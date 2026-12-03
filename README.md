@@ -1,33 +1,33 @@
 # Magíster IA autodidacta
 
-Programa autodidacta de inteligencia artificial aplicada a banca, de nivel diplomado: 20 semanas, unas 5 horas por semana, con Claude y ChatGPT como tutores.
+Programa autodidacta de inteligencia artificial aplicada a banca, de nivel diplomado: 20 semanas, unas 5 horas por semana, con Claude y ChatGPT como tutores y un cuaderno de estudio web desplegado en Vercel (`https://magister-ia.vercel.app/`).
 
-Versión 1.0 · 12 de noviembre de 2026 · Luis Alberto Flores
+Versión 1.2 · 03 de diciembre de 2026 · Luis Alberto Flores
 
-## Qué hay en esta carpeta
+## Estructura del repositorio
 
-| Archivo | Para qué sirve | Dónde se usa |
-| --- | --- | --- |
-| `programa.md` | Malla de 20 semanas, metodología, rúbrica, proyecto final y herramientas | Se sube como archivo a los proyectos de Claude y ChatGPT |
-| `bitacora.md` | Registro semanal de avance, notas, brechas y errores del tutor. Es el puente entre las dos herramientas | Se actualiza cada semana y se vuelve a subir a ambos proyectos |
-| `tutor/instrucciones-claude.md` | Instrucciones del tutor para el proyecto de Claude | Se pegan en las instrucciones del proyecto |
-| `tutor/instrucciones-chatgpt.md` | Las mismas instrucciones, ajustadas para ChatGPT | Se pegan en las instrucciones del proyecto |
-| `tutor/prompt-evaluador.md` | Prompt del evaluador externo y rúbrica | En un chat nuevo, fuera de los proyectos |
-| `tutor/prompts-de-uso.md` | Prompts cortos para cada momento de la semana | En cualquiera de los dos proyectos |
-| `portafolio/` | Entregables de cada semana | Una carpeta por semana |
+| Ruta | Para qué sirve |
+| --- | --- |
+| `programa.md` | Malla de 20 semanas (v1.1 con Paso 0 de apunte semanal), metodología, rúbrica, proyecto final y herramientas |
+| `plantilla-apunte-semanal.md` | Estructura obligatoria y reglas de bibliografía verificada para cada apunte semanal |
+| `memoria.md` | Memoria compartida del estudiante (hechos y decisiones con fecha) |
+| `bitacora.md` | Registro semanal de avance, brechas, condiciones previas, notas y errores del tutor |
+| `registro-cambios.md` | Historial de cambios y sincronización entre herramientas |
+| `tutor/` | Instrucciones de los proyectos de Claude y ChatGPT (v1.1), prompt del evaluador externo y prompts de uso |
+| `portafolio/` | Entregables de cada semana con evidencia, revisión de riesgos y nota del evaluador |
+| `cuaderno/` | Cuaderno de estudio web (HTML/CSS/JS estático publicado en Vercel, 20 semanas + bitácora + buscador global) |
+| `scripts/build-cuaderno.mjs` | Generador Node.js sin dependencias externas que construye `cuaderno/` desde los apuntes `.docx`, `Enlaces_SemanaNN.txt` y `bitacora.md` |
 
-## Reparto entre herramientas
+## Regenerar el cuaderno web
 
-| Momento | Herramienta | Por qué |
-| --- | --- | --- |
-| Clases de agentes, automatización y Copilot Studio | Claude | Bloques más técnicos |
-| Práctica guiada y dudas rápidas | ChatGPT | Es lo que más consume |
-| Cierre semanal y bitácora | Claude | Un solo lugar consolida el avance |
-| Corrección de entregables | La herramienta que no se usó esa semana | Es el evaluador separado que pide el programa |
-| Práctica con Microsoft 365, Power Automate y Copilot Studio | Copilot corporativo | Solo en las semanas 4, 13, 15 y 16, con la licencia del banco |
+```bash
+node scripts/build-cuaderno.mjs
+```
+
+Por defecto lee los apuntes desde `D:\Plugin\Magister IA Autodidacta` (se puede sobreescribir con `--source "<ruta>"`).
 
 ## Reglas
 
-- Este repositorio es **privado** y contiene solo material de estudio.
 - Nunca se suben datos de clientes, información interna del banco ni credenciales.
-- Los entregables usan datos ficticios o públicos.
+- Los entregables y casos usan solo datos ficticios o públicos.
+- Nota de visibilidad: verificar en GitHub Settings si deseas mantener el repositorio público o cambiarlo a privado.

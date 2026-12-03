@@ -1,0 +1,1167 @@
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = join(root, 'cuaderno');
+const defaultSource = 'D:/Plugin/Magister IA Autodidacta';
+const weekId = number => String(number).padStart(2, '0');
+const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+const htmlChars = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => htmlChars[char]);
+const xmlChars = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const unescapeXml = value => value.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/gi, (_, entity) => {
+  if (entity.startsWith('#x')) return String.fromCodePoint(parseInt(entity.slice(2), 16));
+  if (entity.startsWith('#')) return String.fromCodePoint(Number(entity.slice(1)));
+  return xmlChars[entity];
+});
+const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const slug = value => fold(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const compact = value => value.replace(/\s+/g, ' ').trim();
+const lawUrl = 'https://www.bcn.cl/leychile/navegar?idNorma=1230520';
+const lawNote = 'La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.';
+
+function externalLink(url, label = url) {
+  if (!/^https?:\/\//i.test(url)) return escapeHtml(label);
+  return `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
+}
+
+function linkify(text) {
+  let result = '';
+  let offset = 0;
+  for (const match of text.matchAll(/https?:\/\/[^\s<>)]+/gi)) {
+    const url = match[0].replace(/[.,;!?]+$/, '');
+    result += escapeHtml(text.slice(offset, match.index)) + externalLink(url);
+    offset = match.index + url.length;
+  }
+  return result + escapeHtml(text.slice(offset));
+}
+
+function readZip(file) {
+  const zip = readFileSync(file);
+  let end = zip.length - 22;
+  for (; end >= Math.max(0, zip.length - 65_557); end--) {
+    if (zip.readUInt32LE(end) === 0x06054b50 && end + 22 + zip.readUInt16LE(end + 20) === zip.length) break;
+  }
+  if (end < Math.max(0, zip.length - 65_557)) throw new Error(`ZIP incompleto: ${file}`);
+  if (zip.readUInt32LE(end + 4) !== 0) throw new Error(`ZIP dividido: ${file}`);
+  const entries = new Map();
+  const count = zip.readUInt16LE(end + 10);
+  const directoryEnd = zip.readUInt32LE(end + 16) + zip.readUInt32LE(end + 12);
+  let cursor = zip.readUInt32LE(end + 16);
+  if (directoryEnd > end) throw new Error(`Directorio ZIP inválido: ${file}`);
+  for (let index = 0; index < count; index++) {
+    if (cursor + 46 > directoryEnd || zip.readUInt32LE(cursor) !== 0x02014b50) {
+      throw new Error(`Entrada ZIP inválida: ${file}`);
+    }
+    const nameLength = zip.readUInt16LE(cursor + 28);
+    const next = cursor + 46 + nameLength + zip.readUInt16LE(cursor + 30) + zip.readUInt16LE(cursor + 32);
+    if (next > directoryEnd) throw new Error(`Directorio ZIP truncado: ${file}`);
+    const name = zip.toString('utf8', cursor + 46, cursor + 46 + nameLength);
+    entries.set(name, cursor);
+    cursor = next;
+  }
+  return name => {
+    const entry = entries.get(name);
+    if (entry === undefined) return '';
+    const local = zip.readUInt32LE(entry + 42);
+    if (local + 30 > directoryEnd || zip.readUInt32LE(local) !== 0x04034b50 || zip.readUInt16LE(entry + 8) & 1) {
+      throw new Error(`Encabezado ZIP inválido: ${file} (${name})`);
+    }
+    const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    const finish = start + zip.readUInt32LE(entry + 20);
+    const size = zip.readUInt32LE(entry + 24);
+    const method = zip.readUInt16LE(entry + 10);
+    if (finish > directoryEnd || size > 32 * 1024 * 1024 || ![0, 8].includes(method)) {
+      throw new Error(`Compresión ZIP no admitida: ${file} (${name})`);
+    }
+    const bytes = zip.subarray(start, finish);
+    const data = method === 8 ? inflateRawSync(bytes, { maxOutputLength: Math.max(1, size) }) : bytes;
+    if (data.length !== size) throw new Error(`Tamaño ZIP incorrecto: ${file} (${name})`);
+    return data.toString('utf8');
+  };
+}
+
+function xmlTree(xml) {
+  const rootNode = { name: '', children: [], text: '' };
+  const stack = [rootNode];
+  for (const [token] of xml.matchAll(/<!--[^]*?-->|<\?[^]*?\?>|<!\[CDATA\[[^]*?\]\]>|<(?:"[^"]*"|'[^']*'|[^>"'])+>|[^<]+/g)) {
+    const parent = stack.at(-1);
+    if (token.startsWith('<![CDATA[')) {
+      parent.text += token.slice(9, -3);
+    } else if (token.startsWith('<!') || token.startsWith('<?')) {
+      continue;
+    } else if (token.startsWith('</')) {
+      if (stack.length === 1 || parent.tag !== token.slice(2, -1).trim()) throw new Error('XML mal formado');
+      stack.pop();
+    } else if (token.startsWith('<')) {
+      const [, tag, attributes] = /^<([^\s/>]+)([^]*)>$/.exec(token);
+      const attrs = Object.fromEntries(Array.from(attributes.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g),
+        ([, key, doubleQuoted, singleQuoted]) => [key, unescapeXml(doubleQuoted ?? singleQuoted)]));
+      const node = { tag, name: tag.split(':').at(-1), attrs, children: [], text: '' };
+      parent.children.push(node);
+      if (!token.endsWith('/>')) stack.push(node);
+    } else {
+      parent.text += unescapeXml(token);
+    }
+  }
+  if (stack.length !== 1) throw new Error('XML truncado');
+  return rootNode.children[0];
+}
+
+const children = (node, name) => node?.children.filter(child => child.name === name) ?? [];
+const child = (node, name) => children(node, name)[0];
+const wordValue = node => node?.attrs['w:val'];
+const wordOn = node => !!node && !['0', 'false', 'off'].includes(wordValue(node));
+
+function readNumbering(rootNode) {
+  const levels = new Map(children(rootNode, 'abstractNum').map(abstract => [
+    abstract.attrs['w:abstractNumId'],
+    new Map(children(abstract, 'lvl').map(level => [level.attrs['w:ilvl'], level])),
+  ]));
+  const nums = new Map(children(rootNode, 'num').map(num => [num.attrs['w:numId'], num]));
+  return (id, depth) => {
+    const num = nums.get(id);
+    const override = children(num, 'lvlOverride').find(level => Number(level.attrs['w:ilvl']) === depth);
+    const level = child(override, 'lvl') ?? levels.get(wordValue(child(num, 'abstractNumId')))?.get(String(depth));
+    const format = wordValue(child(level, 'numFmt')) ?? 'bullet';
+    const styles = { lowerLetter: 'a', upperLetter: 'A', lowerRoman: 'i', upperRoman: 'I' };
+    return {
+      tag: ['bullet', 'none'].includes(format) ? 'ul' : 'ol',
+      type: styles[format],
+      start: Number(wordValue(child(override, 'startOverride')) ?? wordValue(child(level, 'start')) ?? 1),
+    };
+  };
+}
+
+function wordRuns(paragraph, relationships) {
+  const runs = [];
+  function visit(node, url = '') {
+    if (node.name === 'hyperlink') url = relationships.get(node.attrs['r:id']) ?? '';
+    if (node.name === 'r') {
+      const props = child(node, 'rPr');
+      const text = node.children.map(part => {
+        if (part.name === 't') return part.text;
+        if (part.name === 'br' || part.name === 'cr') return part.attrs['w:type'] === 'page' ? '' : '\n';
+        if (part.name === 'tab') return '\t';
+        if (part.name === 'noBreakHyphen') return '‑';
+        return '';
+      }).join('');
+      if (text) runs.push({ text, url, bold: wordOn(child(props, 'b')), italic: wordOn(child(props, 'i')) });
+      return;
+    }
+    if (!['pPr', 'del'].includes(node.name)) {
+      for (const part of node.children) visit(part, url);
+    }
+  }
+  visit(paragraph);
+  return runs;
+}
+
+function readWord(file) {
+  const part = readZip(file);
+  const body = child(xmlTree(part('word/document.xml')), 'body');
+  if (!body) throw new Error(`Falta el cuerpo del apunte: ${file}`);
+  const numbering = readNumbering(xmlTree(part('word/numbering.xml')));
+  const relationships = new Map(children(xmlTree(part('word/_rels/document.xml.rels')), 'Relationship')
+    .filter(node => node.attrs.TargetMode === 'External')
+    .map(node => [node.attrs.Id, node.attrs.Target]));
+
+  function paragraph(node) {
+    const props = child(node, 'pPr');
+    const style = wordValue(child(props, 'pStyle')) ?? '';
+    const num = child(props, 'numPr');
+    const id = wordValue(child(num, 'numId'));
+    const depth = Number(wordValue(child(num, 'ilvl')) ?? 0);
+    const list = id && id !== '0' ? { id, depth, ...numbering(id, depth) } : null;
+    const runs = wordRuns(node, relationships);
+    return { kind: 'p', style, list, runs, text: runs.map(run => run.text).join('').trim() };
+  }
+
+  function blocks(nodes) {
+    return nodes.flatMap(node => {
+      if (node.name === 'p') {
+        const value = paragraph(node);
+        return value.text ? [value] : [];
+      }
+      if (node.name === 'tbl') {
+        const rows = children(node, 'tr').map(row => ({
+          cells: children(row, 'tc').map(cell => ({
+            blocks: blocks(cell.children),
+            span: Number(wordValue(child(child(cell, 'tcPr'), 'gridSpan')) ?? 1),
+          })),
+        }));
+        return [{ kind: 'table', rows }];
+      }
+      if (node.name === 'sdt') return blocks(child(node, 'sdtContent')?.children ?? []);
+      return [];
+    });
+  }
+  return blocks(body.children);
+}
+
+function renderRuns(paragraph, { skip = 0 } = {}) {
+  const mixedBold = paragraph.runs.some(run => !run.bold && run.text.trim());
+  const groups = [];
+  for (const run of paragraph.runs) {
+    const text = run.text.slice(skip);
+    skip = Math.max(0, skip - run.text.length);
+    if (!text) continue;
+    const style = { bold: mixedBold && run.bold, italic: run.italic, url: run.url };
+    const previous = groups.at(-1);
+    if (previous && previous.bold === style.bold && previous.italic === style.italic && previous.url === style.url) {
+      previous.text += text;
+    } else {
+      groups.push({ ...style, text });
+    }
+  }
+  return groups.map(({ text, bold, italic, url }) => {
+    if (url) return externalLink(url, text);
+    const match = /^(\s*)([^]*?)(\s*)$/.exec(text);
+    if (!match[2]) return escapeHtml(text).replaceAll('\n', '<br>');
+    let content = linkify(match[2]).replaceAll('\n', '<br>');
+    if (italic) content = `<em>${content}</em>`;
+    if (bold) content = `<strong>${content}</strong>`;
+    return escapeHtml(match[1]).replaceAll('\n', '<br>') + content + escapeHtml(match[3]).replaceAll('\n', '<br>');
+  }).join('');
+}
+
+function paragraphHtml(block) {
+  const heading = /^Heading([2-6])$/.exec(block.style);
+  const tag = heading ? `h${Math.min(Number(heading[1]) + 1, 6)}` : 'p';
+  const className = ['Caption', 'Nota'].includes(block.style) ? ' class="study-caption"' : '';
+  const id = block.id ? ` id="${block.id}"` : '';
+  return `<${tag}${className}${id}>${renderRuns(block)}</${tag}>`;
+}
+
+function cellText(cell) {
+  return cell.blocks.filter(block => block.kind === 'p').map(block => block.text).join(' ');
+}
+
+function noteTable(table) {
+  return table.rows.length === 1 && table.rows[0].cells.length === 1;
+}
+
+function captionFor(block, fallback) {
+  return block?.kind === 'p' && block.style === 'Caption' && /^Tabla\b/i.test(block.text) ? block.text : fallback;
+}
+
+function cssLabel(text) {
+  return "'" + compact(text).replace(/['\\]/g, char => '\\' + char) + "'";
+}
+
+function responsiveTable({ id, caption, header, body }) {
+  const labels = header.map(({ text }, index) => `--label-${index + 1}:${cssLabel(text)};`).join('');
+  const head = header.map(({ text, span }) => `<th scope="col"${span > 1 ? ` colspan="${span}"` : ''}>${escapeHtml(text)}</th>`).join('');
+  return `<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="${id}">
+  <table style="${escapeHtml(labels)}">
+    <caption id="${id}">${escapeHtml(caption)}</caption>
+    <thead><tr>${head}</tr></thead>
+    <tbody>
+${body.map(({ id: rowId, cells }) => `      <tr${rowId ? ` id="${rowId}"` : ''}>${cells.map(({ html, span }, index) => {
+    const tag = index === 0 ? 'th scope="row"' : 'td';
+    return `<${tag}${span > 1 ? ` colspan="${span}"` : ''}>${html}</${index === 0 ? 'th' : 'td'}>`;
+  }).join('')}</tr>`).join('\n')}
+    </tbody>
+  </table>
+</div>`;
+}
+
+function renderWordTable(table, context, caption) {
+  if (noteTable(table)) {
+    const [first, ...rest] = table.rows[0].cells[0].blocks;
+    const label = first?.kind === 'p' && !first.list && first.text === first.text.toLocaleUpperCase('es-CL');
+    const note = label ? `<p><strong>${escapeHtml(first.text)}</strong></p>${renderBlocks(rest, context)}`
+      : renderBlocks(table.rows[0].cells[0].blocks, context);
+    return `<div class="study-note">${note}</div>`;
+  }
+  const number = ++context.tables;
+  const [first, ...rows] = table.rows;
+  const header = first.cells.map((cell, index) => ({
+    text: cellText(cell) || (index === 0 ? 'Criterio' : 'sin dato'),
+    span: cell.span,
+  }));
+  const body = rows.map(({ cells }) => ({
+    id: context.glossary?.(cells),
+    cells: cells.map((cell, index) => {
+      if (index === 0) return { html: escapeHtml(cellText(cell)), span: cell.span };
+      const [firstBlock] = cell.blocks;
+      const inline = cell.blocks.length === 1 && firstBlock.kind === 'p' && !firstBlock.list;
+      return { html: inline ? renderRuns(firstBlock) : '\n' + renderBlocks(cell.blocks, context), span: cell.span };
+    }),
+  }));
+  return responsiveTable({
+    id: `tbl-w${context.week}-${number}`,
+    caption: caption ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
+    header,
+    body,
+  });
+}
+
+function renderList(blocks, start) {
+  const { id, tag, type, start: first, depth } = blocks[start].list;
+  let index = start;
+  let items = '';
+  while (index < blocks.length && blocks[index].list?.depth === depth && blocks[index].list?.id === id) {
+    let item = renderRuns(blocks[index++]);
+    while (blocks[index]?.list?.depth > depth) {
+      const nested = renderList(blocks, index);
+      item += nested.html;
+      index = nested.end;
+    }
+    items += `<li>${item}</li>\n`;
+  }
+  const attrs = (type ? ` type="${type}"` : '') + (tag === 'ol' && first !== 1 ? ` start="${first}"` : '');
+  return { html: `<${tag}${attrs}>\n${items}</${tag}>`, end: index };
+}
+
+function renderBlocks(blocks, context) {
+  const output = [];
+  for (let index = 0; index < blocks.length; index++) {
+    const block = blocks[index];
+    if (block.kind === 'table') {
+      const caption = !noteTable(block) && captionFor(blocks[index + 1]);
+      output.push(renderWordTable(block, context, caption || undefined));
+      if (caption) index++;
+    } else if (captionFor(block) && blocks[index + 1]?.kind === 'table' && !noteTable(blocks[index + 1])) {
+      output.push(renderWordTable(blocks[++index], context, block.text));
+    } else if (block.list) {
+      const list = renderList(blocks, index);
+      output.push(list.html);
+      index = list.end - 1;
+    } else {
+      const question = /^\s*Pregunta de control(?: aplicada a banca)?[.:–—]?\s*/i.exec(block.runs.map(run => run.text).join(''));
+      if (question) {
+        output.push(`<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>${renderRuns(block, { skip: question[0].length })}</p></div>
+</details>`);
+      } else {
+        output.push(paragraphHtml(block));
+      }
+    }
+  }
+  return output.join('\n');
+}
+
+function sectionsByHeading(blocks) {
+  const sections = [];
+  let section;
+  for (const block of blocks) {
+    if (block.style === 'Heading1') {
+      section = { title: block.text, blocks: [] };
+      sections.push(section);
+    } else if (section) {
+      section.blocks.push(block);
+    }
+  }
+  return sections;
+}
+
+function readBibliography(content) {
+  const lines = content.split(/\r?\n/).map(line => line.trim());
+  const routeStart = lines.findIndex(line => /^RUTA M[IÍ]NIMA/i.test(line));
+  if (routeStart === -1) throw new Error('Falta la ruta mínima en el archivo de enlaces');
+  const route = [];
+  const categories = [];
+  let category;
+  for (let index = routeStart + 1; index < lines.length; index++) {
+    const line = lines[index];
+    if (!line) continue;
+    if (/^-{3,}$/.test(lines[index + 1] ?? '')) {
+      category = { title: line, entries: [] };
+      categories.push(category);
+      index++;
+      continue;
+    }
+    const item = /^\d+\.\s+(.+)$/.exec(line);
+    const group = category?.entries ?? route;
+    if (item) group.push([item[1]]);
+    else if (group.length) group.at(-1).push(line);
+  }
+  return {
+    source: lines.find(line => line.startsWith('Fuente:')),
+    routeTitle: lines[routeStart].replace(/^RUTA M[IÍ]NIMA DE LA SEMANA/i, 'Ruta mínima de la semana'),
+    route,
+    categories,
+  };
+}
+
+function bibliographyHtml(bibliography, blocks, context) {
+  const routeBox = blocks.find(block => block.kind === 'table' && noteTable(block));
+  const reading = routeBox?.rows[0].cells[0].blocks.slice(1) ?? [];
+  const titlesByUrl = new Map();
+  for (const { entries } of bibliography.categories) {
+    for (const [title, ...notes] of entries) {
+      for (const line of notes) {
+        const url = /^(https?:\/\/\S+)/.exec(line)?.[1];
+        if (url) titlesByUrl.set(url, title);
+      }
+    }
+  }
+  const route = bibliography.route.map((lines, index) => {
+    const links = lines.map(line => {
+      const match = /^(https?:\/\/\S+)(?:\s+(?:·\s+)?(.*))?$/.exec(line);
+      if (!match) return linkify(line);
+      const [, url, label] = match;
+      const bareUrl = url.replace(/[?&]hl=[a-z-]+$/i, '');
+      return externalLink(url, label || titlesByUrl.get(url) || titlesByUrl.get(bareUrl) || url);
+    });
+    const instructions = reading[index] ? `<p>${renderRuns(reading[index])}</p>` : '';
+    const supplemental = context.week === '03' && index === 2
+      ? `<li>${externalLink(lawUrl, 'Ley N° 21.855 publicada en LeyChile')}</li>` : '';
+    return `<li>${instructions}<ul>${supplemental}${links.map(link => `<li>${link}</li>`).join('')}</ul></li>`;
+  });
+  for (const block of reading.slice(route.length)) route.push(`<li>${renderRuns(block)}</li>`);
+  const firstGroup = blocks.findIndex(block => block.style === 'Heading2');
+  const introEnd = routeBox ? blocks.indexOf(routeBox) : (firstGroup < 0 ? blocks.length : firstGroup);
+  const intro = blocks.slice(0, introEnd);
+  const textEntries = new Set(bibliography.categories.flatMap(({ entries }) => entries.flat()).map(compact));
+  const printedUrls = new Set([...titlesByUrl.keys(), ...bibliography.route.flat().map(line => line.split(/\s/)[0])]);
+  const originalGroups = [];
+  let originalGroup;
+  for (const block of blocks) {
+    if (block.style === 'Heading2') {
+      originalGroup = { heading: block, blocks: [] };
+      originalGroups.push(originalGroup);
+    } else if (originalGroup && !textEntries.has(compact(block.text ?? '')) && !printedUrls.has(block.text)) {
+      originalGroup.blocks.push(block);
+    }
+  }
+  const additional = originalGroups.filter(group => group.blocks.length)
+    .map(group => paragraphHtml(group.heading) + '\n' + renderBlocks(group.blocks, context)).join('\n');
+
+  return `${bibliography.source ? `<p class="study-source">${escapeHtml(bibliography.source)}</p>` : ''}
+${renderBlocks(intro, context)}
+<div class="study-note reading-route">
+  <h3>${escapeHtml(bibliography.routeTitle)}</h3>
+  <ol>${route.join('\n')}</ol>
+</div>
+${bibliography.categories.map(({ title, entries }) => {
+    const original = originalGroups.find(({ heading }) => fold(heading.text.replace(/^[\d.]+\s*/, '')) === fold(title));
+    const label = original?.heading.text.replace(/^[\d.]+\s*/, '') ?? title;
+    return `<h3>${escapeHtml(label)}</h3>
+<ul class="bibliography">
+${entries.map(([name, ...notes]) => {
+    const firstUrl = notes.findIndex(line => /^https?:\/\/\S+$/.test(line));
+    const heading = firstUrl < 0 ? linkify(name) : externalLink(notes[firstUrl], name);
+    return `  <li>${heading}${notes.map((line, index) => index !== firstUrl ? `<p>${linkify(line)}</p>` : '').join('')}</li>`;
+  }).join('\n')}
+</ul>`;
+  }).join('\n')}
+${additional ? `<details class="source-notes"><summary>Referencias adicionales del Word</summary>
+<div class="details-body">${additional}</div></details>` : ''}`;
+}
+
+const searchDialog = `<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>`;
+
+function pageHtml({ page, week, title, description, content }) {
+  const current = active => active ? ' aria-current="page"' : '';
+  return `<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="${escapeHtml(description)}">
+  <title>${escapeHtml(title)} · Magíster IA autodidacta</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
+</head>
+<body data-page="${page}"${week ? ` data-week="${week}"` : ''}>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html"${current(page === 'index')}>Malla</a></li>
+          <li><a href="semana-01.html"${current(week === '01')}>Semana actual</a></li>
+          <li><a href="bitacora.html"${current(page === 'bitacora')}>Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+${content}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+${searchDialog}
+  </footer>
+</body>
+</html>
+`;
+}
+
+function hero({ eyebrow, title, lead, extra = '' }) {
+  return `<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">${escapeHtml(eyebrow)}</span>
+    <h1>${escapeHtml(title)}</h1>
+    <p>${escapeHtml(lead)}</p>
+${extra}
+  </div>
+</header>`;
+}
+
+function progressPanel(controls = '') {
+  return `<section class="progress-panel" aria-labelledby="progreso-global-title">
+  <h2 id="progreso-global-title">Avance del programa</h2>
+  <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
+  <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas completadas (0 de 120 hitos)</p>
+${controls}
+</section>`;
+}
+
+function cycleHtml({ week, number }) {
+  const steps = [
+    ['lectura', 'Lectura del apunte y ruta mínima (1 h)'],
+    ['preguntas', 'Sesión de preguntas y autoevaluación con tutor (45 min)'],
+    ['practica', 'Práctica guiada en herramienta real (1,5 h)'],
+    ['entregable', 'Entregable + evidencia + revisión de riesgos (1,25 h)'],
+    ['quiz', 'Quiz de 6 preguntas y cierre en bitácora (30 min)'],
+    ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
+  ];
+  return `<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="${week}">
+  <h2 id="ciclo-heading">Seguimiento de la semana ${number}</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+${steps.map(([id, label], index) => `    <li><label><input type="checkbox" data-step="${id}"> ${index + 1}. ${label}</label></li>`).join('\n')}
+  </ul>
+</section>`;
+}
+
+function quizHtml(blocks, context) {
+  const questions = blocks.filter(block => block.list?.tag === 'ol');
+  if (questions.length !== 10) throw new Error(`Semana ${context.week}: ${questions.length} preguntas de autoevaluación`);
+  const other = blocks.filter(block => !questions.includes(block));
+  return `<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+${renderBlocks(other, context)}
+${questions.map((question, index) => {
+    const key = `w${context.week}-q${index + 1}`;
+    const update = context.week === '03' && /vigencia la Ley 21\.719/.test(question.text)
+      ? '      <p>Considera la <a href="#actualizacion-ley-21855">verificación del 03-12-2026</a> al responder.</p>\n'
+      : '';
+    return `  <details class="quiz-item" data-quiz-id="${key}">
+    <summary>Pregunta ${index + 1}: ${renderRuns(question)}</summary>
+    <div class="details-body">
+${update}      <label class="self-check">
+        <input type="checkbox" data-check-key="${key}">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>`;
+  }).join('\n')}
+</section>`;
+}
+
+function tutorHtml(blocks, context) {
+  const index = blocks.findIndex(block => block.kind === 'table' && noteTable(block)
+    && /^PROMPT PARA LA SESI[OÓ]N/i.test(cellText(block.rows[0].cells[0])));
+  if (index < 0) throw new Error(`Semana ${context.week}: falta el prompt del tutor`);
+  const prompt = blocks[index].rows[0].cells[0].blocks.slice(1).map(block => block.text).join('\n\n');
+  if (!prompt) throw new Error(`Semana ${context.week}: prompt vacío`);
+  const id = `prompt-w${context.week}`;
+  return `<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="${id}">Copiar prompt</button>
+  </div>
+${renderBlocks(blocks.slice(0, index), context)}
+  <pre id="${id}" class="prompt-pre"><code>${escapeHtml(prompt)}</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+${renderBlocks(blocks.slice(index + 1), context)}
+</section>`;
+}
+
+function cleanStyles(fragment) {
+  return fragment.replace(/<style\b[^>]*>[^]*?<\/style>/gi, '');
+}
+
+function sourceVisuals(content) {
+  const figures = new Map();
+  for (const [figure, id] of content.matchAll(/<figure class="week-visual" id="([^"]+)"[^>]*>[^]*?<\/figure>/g)) {
+    figures.set(id, cleanStyles(figure));
+  }
+  const jump = content.match(/<nav\b[^>]*>\s*<ul class="viz-jump"[^>]*>[^]*?<\/ul>\s*<\/nav>/)?.[0];
+  if (figures.size !== 6 || !jump) throw new Error('Semana 01: faltan las figuras originales o su navegación');
+  return { figures, jump: cleanStyles(jump) };
+}
+
+function visual({ id, title, caption, cards, lanes = false, heading = 'h4' }) {
+  const group = lanes ? 'viz-lanes' : 'viz-grid';
+  const item = lanes ? 'viz-lane' : 'viz-card';
+  return `<figure class="week-visual" id="${id}" aria-labelledby="${id}-title">
+  <${heading} id="${id}-title">${escapeHtml(title)}</${heading}>
+  <div class="${group}">
+${cards.map(([label, description]) => `    <div class="${item}"><strong>${escapeHtml(label)}</strong><span>${escapeHtml(description)}</span></div>`).join('\n')}
+  </div>
+  <figcaption>${escapeHtml(caption)}</figcaption>
+</figure>`;
+}
+
+function visualsBySection(week, originals) {
+  if (week === '01') {
+    const placements = [
+      ['3.1', ['visual-generacion']],
+      ['3.3', ['visual-entrenamiento']],
+      ['3.4', ['visual-atencion', 'visual-embeddings']],
+      ['3.5', ['visual-contexto']],
+      ['5.1', ['visual-prompt']],
+    ];
+    return new Map(placements.map(([section, ids]) => [section, ids.map(id => {
+      if (!originals.figures.has(id)) throw new Error(`Semana 01: falta ${id}`);
+      return originals.figures.get(id);
+    }).join('\n')]));
+  }
+  if (week === '02') {
+    return new Map([
+      ['4.2', visual({
+        id: 'visual-sobreajuste-deriva', title: 'Sobreajuste vs. deriva', lanes: true,
+        cards: [
+          ['Sobreajuste · al validar', 'El modelo rinde bien con los datos de entrenamiento y cae con datos que nunca vio. Revisa la separación de datos y la complejidad del modelo.'],
+          ['Deriva · en producción', 'El modelo validado pierde desempeño a medida que cambia la población o la relación entre las variables y el resultado. Monitorea el cambio antes de ajustar o volver a entrenar.'],
+        ],
+        caption: 'Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.',
+      })],
+      ['5.1', visual({
+        id: 'visual-matriz-confusion', title: 'Matriz de confusión en banca',
+        cards: [
+          ['Alerta + se fugó', '150 verdaderos positivos'],
+          ['Alerta + siguió como cliente', '450 falsos positivos'],
+          ['Sin alerta + se fugó', '50 falsos negativos'],
+          ['Sin alerta + siguió como cliente', '9.350 verdaderos negativos'],
+        ],
+        caption: 'Ejemplo del apunte. Si el equipo llama a quienes reciben alerta, realiza 600 llamadas. De ellas, 450 son a personas que no se iban a ir.',
+      })],
+    ]);
+  }
+  if (week === '03') {
+    return new Map([
+      ['8', visual({
+        id: 'visual-clasificacion-datos', title: 'Clasificación de datos en banca', heading: 'h3',
+        cards: [
+          ['Pública', 'Tarifas publicadas y normativa. Se pueden usar según las reglas del ejercicio.'],
+          ['Interna', 'Fichas y minutas. Solo en herramientas corporativas autorizadas.'],
+          ['Confidencial', 'Estrategias y resultados comerciales inéditos. Acceso acotado y entorno autorizado.'],
+          ['Restringida', 'Datos identificables, secreto bancario o credenciales. Exige autorización y controles según la clasificación oficial.'],
+        ],
+        caption: 'Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.',
+      })],
+      ['9.2', visual({
+        id: 'visual-triada-letal', title: 'Tríada letal de inyección de prompts', lanes: true,
+        cards: [
+          ['Acceso a información privada', 'Reduce el alcance al conjunto de datos que exige la tarea.'],
+          ['Lectura de contenido no confiable', 'Trata correos, páginas y adjuntos como datos en un entorno de lectura de acceso acotado.'],
+          ['Salida hacia terceros', 'Retira el permiso de envío o exige aprobación humana y valida los destinatarios fuera del modelo.'],
+        ],
+        caption: 'Revisa las tres capacidades al diseñar el flujo. Separar la lectura del envío reduce el riesgo de divulgación.',
+      })],
+    ]);
+  }
+  return new Map();
+}
+
+function readLegacy(file) {
+  try {
+    return read(file);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  }
+}
+
+function readWeek(course, entry) {
+  const number = Number(entry[0]);
+  const week = weekId(number);
+  const dir = readdirSync(course, { withFileTypes: true })
+    .filter(item => item.isDirectory() && new RegExp(`^Semana ${week}(?:\\s|$)`, 'i').test(item.name));
+  if (dir.length !== 1) throw new Error(`Semana ${week}: esperaba una carpeta de apuntes`);
+  const folder = join(course, dir[0].name);
+  const files = readdirSync(folder).filter(name => /^Apunte_.*\.docx$/i.test(name));
+  if (files.length !== 1) throw new Error(`Semana ${week}: esperaba un archivo Apunte_*.docx`);
+  const blocks = readWord(join(folder, files[0]));
+  const front = blocks.slice(0, blocks.findIndex(block => block.style === 'Heading1'));
+  const metadata = front.find(block => block.kind === 'table' && cellText(block.rows[0].cells[0]).startsWith('FECHA'));
+  const info = Object.fromEntries((metadata?.rows[0].cells ?? []).map(cell => {
+    const [label, ...values] = cell.blocks.map(block => block.text);
+    return [label, values.join(' ')];
+  }));
+  const legacy = readLegacy(join(course, `semana-${week}.html`)) || readLegacy(join(output, `semana-${week}.html`));
+  const originalTitle = legacy.match(/<h1>([^<]+)<\/h1>/)?.[1];
+  const wordTitle = front.find(block => block.style === 'Title')?.text;
+  const completeTitles = [
+    'Cómo funciona un LLM',
+    'Machine learning y datos para gestores',
+    'Datos, regulación chilena y control de acceso',
+  ];
+  const title = completeTitles[number - 1] ?? (originalTitle
+    ? unescapeXml(originalTitle) : (wordTitle?.replace(/^Apunte de estudio:\s*/, '') ?? entry[1]));
+  return {
+    week, number, title, weekTitle: entry[1], planContent: entry[2], deliverable: entry[3],
+    subtitle: front.find(block => block.style === 'Subtitle')?.text ?? entry[2],
+    wordTitle, info, date: info.FECHA?.match(/\d{1,2}-\d{2}-\d{4}/)?.[0] ?? 'sin dato',
+    bibliography: readBibliography(read(join(folder, `Enlaces_Semana${week}.txt`))),
+    sections: sectionsByHeading(blocks),
+    extras: Array.from(legacy.matchAll(/<section class="(?:flow|case|takeaway)"[^>]*>[^]*?<\/section>/g),
+      ([section]) => cleanStyles(section)),
+  };
+}
+
+function sectionId(title) {
+  const plain = fold(title.replace(/^\d+\.\s*/, ''));
+  if (plain.startsWith('autoevaluacion')) return 'autoevaluacion';
+  if (plain.startsWith('como usar este apunte con el tutor')) return 'tutor';
+  if (plain.startsWith('bibliografia')) return 'fuentes';
+  return `capitulo-${/^\d+/.exec(title)?.[0] ?? slug(title)}`;
+}
+
+function weekHtml(entry, entries, originals, items) {
+  const { week, number, title, weekTitle, subtitle, info, date, sections, extras } = entry;
+  const file = `semana-${week}.html`;
+  const context = { week, title, tables: 0, glossary: null };
+  const visuals = visualsBySection(week, originals);
+  const anchors = new Map();
+  const indexItem = (type, title, snippet, id = '') => items.push({
+    type, week, weekTitle, title, snippet: compact(snippet), url: file + (id ? '#' + id : ''),
+  });
+  indexItem('week', title, `${subtitle} · ${entry.planContent}`);
+  const preliminary = number >= 4;
+  let prelim = '';
+  const content = sections.map(section => {
+    let blocks = section.blocks;
+    const id = sectionId(section.title);
+    const textTitle = id === 'fuentes' ? 'Bibliografía y ruta de lectura' : section.title;
+    anchors.set(id, textTitle.replace(/^\d+\.\s*/, ''));
+    const introduction = (week === '03' && id === 'capitulo-3')
+      ? lawNote
+      : (blocks.find(block => block.kind === 'p' && !block.style)?.text ?? textTitle);
+    indexItem('chapter', textTitle, introduction, id);
+
+    if (preliminary && id === 'capitulo-1') {
+      const prelimBlock = blocks.find(block => block.kind === 'table' && noteTable(block)
+        && /^VERSI[OÓ]N PRELIMINAR/i.test(cellText(block.rows[0].cells[0])));
+      if (!prelimBlock) throw new Error(`Semana ${week}: falta el aviso de versión preliminar`);
+      prelim = renderWordTable(prelimBlock, context).replace('class="study-note"', 'class="prelim-banner" role="note"');
+      blocks = blocks.filter(block => block !== prelimBlock);
+    }
+
+    context.title = section.title;
+    const glossary = /^(?:\d+\.\s*)?Glosario/i.test(section.title);
+    let terms = 0;
+    context.glossary = glossary ? cells => {
+      const term = cellText(cells[0]);
+      if (!term) throw new Error(`Semana ${week}: término de glosario sin texto`);
+      const anchor = `glosario-${++terms}-${slug(term)}`;
+      indexItem('glossary', term, cells.slice(1).map(cellText).join(' '), anchor);
+      return anchor;
+    } : null;
+
+    if (id === 'autoevaluacion') return quizHtml(blocks, context);
+    if (id === 'tutor') return tutorHtml(blocks, context);
+    if (id === 'fuentes') {
+      return `<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+${bibliographyHtml(entry.bibliography, blocks, context)}
+</section>`;
+    }
+
+    const chapterNumber = /^\d+/.exec(section.title)?.[0];
+    const parts = [{ number: chapterNumber, blocks: [] }];
+    for (const [index, block] of blocks.entries()) {
+      if (/^Heading[2-6]$/.test(block.style)) {
+        const number = /^\d+(?:\.\d+)+/.exec(block.text)?.[0];
+        const headingId = number ? `capitulo-${number.replaceAll('.', '-')}` : `tema-${slug(block.text)}`;
+        const after = blocks[index + 1];
+        const subSnippet = (week === '03' && number === '3.1')
+          ? lawNote
+          : (after?.kind === 'p' ? after.text : section.title);
+        indexItem('chapter', block.text, subSnippet, headingId);
+        parts.push({ number, blocks: [{ ...block, id: headingId }] });
+      } else {
+        parts.at(-1).blocks.push(block);
+      }
+    }
+    const body = parts.map(part => {
+      let html;
+      if (week === '03' && part.number === '3.1') {
+        const [heading, ...original] = part.blocks;
+        html = `${paragraphHtml(heading)}
+<p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
+<details class="source-notes"><summary>Antecedentes del apunte al 22-11-2026</summary>
+  <div class="details-body">${renderBlocks(original, context)}</div>
+</details>`;
+      } else {
+        html = renderBlocks(part.blocks, context);
+      }
+      return [html, visuals.get(part.number)].filter(Boolean).join('\n');
+    });
+    if (glossary && terms === 0) throw new Error(`Semana ${week}: glosario vacío`);
+    const jump = week === '01' && id === 'capitulo-1' ? originals.jump : '';
+    return `<section class="study-chapter concept" id="${id}">
+  <h2>${escapeHtml(section.title)}</h2>
+${jump}
+${body.join('\n')}
+</section>`;
+  });
+
+  const status = preliminary ? 'Versión preliminar' : 'Apunte completo';
+  if (week === '03') {
+    indexItem('chapter', 'Ley N° 21.855 y nueva vigencia de la Ley 21.719', lawNote, 'actualizacion-ley-21855');
+  }
+  const update = week === '03' ? `<div class="update-banner" role="note" id="actualizacion-ley-21855">
+  <p><strong>Verificación oficial del 03-12-2026</strong></p>
+  <p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
+</div>` : '';
+  const badges = `<div class="hero-badges">
+  <span class="week-badge ${preliminary ? 'badge-prelim' : 'badge-complete'}">${status}</span>
+  <span class="hero-badge">${escapeHtml(info.LECTURA ?? 'sin dato')} de lectura</span>
+  <span class="hero-badge">${escapeHtml(date)}</span>
+</div>`;
+  const pageHero = hero({ eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
+  const prev = entries[number - 2];
+  const next = entries[number];
+  const neighbors = [prev, next].filter(Boolean).map(neighbor =>
+    `<a href="semana-${neighbor.week}.html"><small>Semana ${neighbor.number}</small>${escapeHtml(neighbor.title)}</a>`);
+  for (const extra of extras) {
+    const id = /\bid="([^"]+)"/.exec(extra)?.[1];
+    const label = /<h2>([^<]+)<\/h2>/.exec(extra)?.[1];
+    if (id && label) anchors.set(id, id === 'caso' ? 'Caso ficticio' : unescapeXml(label));
+  }
+  anchors.set('ciclo', 'Seguimiento semanal');
+  const metaDetails = [entry.wordTitle, info.BLOQUE, info.USO].filter(Boolean).join(' · ');
+
+  return pageHtml({ page: 'semana', week, title, description: subtitle, content: `
+${pageHero}
+${prelim || update ? `<div class="wrap">${prelim}${update}</div>` : ''}
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(label)}</a>`).join('\n')}
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${content.join('\n')}
+${extras.join('\n')}
+${cycleHtml(entry)}
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      ${neighbors.join('\n      ')}
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>` });
+}
+
+function markdownTable(lines) {
+  return lines.filter(line => /^\s*\|/.test(line)).map(line => line.trim().slice(1, -1).split('|').map(cell => cell.trim()))
+    .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
+}
+
+function syllabus(markdown) {
+  const begin = markdown.search(/^## Malla curricular\b/m);
+  if (begin < 0) throw new Error('Falta la malla curricular de programa.md');
+  const section = markdown.slice(begin).split(/\r?\n## /)[0];
+  const rows = markdownTable(section.split(/\r?\n/)).slice(1);
+  if (rows.length !== 20 || rows.some(([number], index) => Number(number) !== index + 1)) {
+    throw new Error('La malla curricular debe contener las 20 semanas en orden');
+  }
+  return rows;
+}
+
+function indexHtml(entries) {
+  const blocks = [
+    ['fundamentos', 'Fundamentos y gobierno', 1, 4],
+    ['agentes', 'Agentes y evaluación', 5, 9],
+    ['automatizacion', 'Automatización', 10, 13],
+    ['empresa', 'IA en la empresa', 14, 16],
+    ['estrategia', 'Prototipado y estrategia', 17, 18],
+    ['proyecto', 'Proyecto final', 19, 20],
+  ];
+  const title = 'IA aplicada a banca';
+  const lead = 'Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.';
+  const pageHero = hero({ eyebrow: 'Cuaderno de estudio', title, lead, extra: `<div class="hero-actions">
+  <a class="btn-primary" href="semana-01.html">Abrir semana 1</a>
+  <a class="btn-secondary" href="bitacora.html">Ver bitácora y brechas</a>
+</div>` });
+  return pageHtml({ page: 'index', title: 'Cuaderno de estudio', description: lead, content: `
+${pageHero}
+<div class="wrap index-layout" id="malla">
+  <aside class="sidebar">
+    <h2>Malla curricular</h2>
+    <nav aria-label="Bloques de la malla">
+${blocks.map(([id, label]) => `      <a href="#${id}">${label}</a>`).join('\n')}
+    </nav>
+  </aside>
+  <div>
+${progressPanel()}
+${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}">
+      <h2>${label}</h2>
+      <ul class="week-list">
+${entries.slice(first - 1, last).map(({ week, number, title, date }) => {
+    const complete = number <= 3;
+    return `        <li data-week-card="${week}">
+          <a href="semana-${week}.html">
+            <span class="week-num">Semana ${number}</span>
+            <strong class="week-title">${escapeHtml(title)}<small class="week-status-line">${complete ? 'Apunte completo' : 'Versión preliminar'} · ${escapeHtml(date)}</small></strong>
+            <span class="week-badge ${complete ? 'badge-complete' : 'badge-prelim'}">${complete ? 'Completo' : 'Preliminar'}</span>
+            <span class="week-progress-pill" data-week-progress="${week}" aria-label="Progreso semana ${number}">0/6</span>
+          </a>
+        </li>`;
+  }).join('\n')}
+      </ul>
+    </section>`).join('\n')}
+  </div>
+</div>` });
+}
+
+function markdownInline(text) {
+  let result = '';
+  let offset = 0;
+  for (const match of text.matchAll(/\*\*([^*]+)\*\*|`([^`]+)`/g)) {
+    result += linkify(text.slice(offset, match.index));
+    result += match[1] ? `<strong>${linkify(match[1])}</strong>` : `<code>${escapeHtml(match[2])}</code>`;
+    offset = match.index + match[0].length;
+  }
+  return result + linkify(text.slice(offset));
+}
+
+function markdownBullets(lines) {
+  const bullets = lines.map(line => /^(\s*)-\s+(.+)$/.exec(line)).filter(Boolean);
+  function list(start, depth) {
+    let index = start;
+    const items = [];
+    while (index < bullets.length && bullets[index][1].length === depth) {
+      let text = markdownInline(bullets[index++][2]);
+      if (bullets[index]?.[1].length > depth) {
+        const nested = list(index, bullets[index][1].length);
+        text += nested.html;
+        index = nested.end;
+      }
+      items.push(`<li>${text}</li>`);
+    }
+    return { html: `<ul>\n${items.join('\n')}\n</ul>`, end: index };
+  }
+  return bullets.length ? list(0, bullets[0][1].length).html : '';
+}
+
+function logSections(markdown) {
+  const sections = new Map();
+  let active;
+  for (const line of markdown.replace(/<!--[^]*?-->/g, '').split(/\r?\n/)) {
+    const heading = /^## (.+)$/.exec(line)?.[1];
+    if (heading) {
+      active = [];
+      sections.set(heading, active);
+    } else if (active) {
+      active.push(line);
+    }
+  }
+  return sections;
+}
+
+function logTable(lines, title, id) {
+  const [first, ...rows] = markdownTable(lines);
+  return responsiveTable({
+    id, caption: title, header: first.map(text => ({ text })),
+    body: rows.map(row => ({ cells: row.map((text, index) => ({
+      html: index === 0 ? escapeHtml(text) : markdownInline(text === '—' ? 'sin dato' : text),
+    })) })),
+  });
+}
+
+const progressControls = `<div class="progress-actions">
+  <button id="export-progress" class="btn-secondary" type="button">Exportar avance</button>
+  <button id="import-progress" class="btn-secondary" type="button">Importar avance</button>
+  <input id="import-progress-file" type="file" accept="application/json,.json" hidden>
+  <button id="reset-progress" class="btn-secondary" type="button" command="show-modal" commandfor="reset-progress-dialog">Reiniciar avance</button>
+</div>
+<p id="progress-status" class="progress-meta" role="status" aria-live="polite"></p>
+<dialog id="reset-progress-dialog" class="reset-dialog" closedby="any" aria-labelledby="reset-progress-title">
+  <h2 id="reset-progress-title">Reiniciar el avance</h2>
+  <p>Se borrará el avance guardado en este navegador, incluidas las marcas de las listas de seguimiento y las autoevaluaciones.</p>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" class="btn-secondary" value="cancel" autofocus>Cancelar</button>
+    <button id="confirm-reset-progress" type="submit" class="btn-primary" value="reset">Reiniciar</button>
+  </form>
+</dialog>`;
+
+function bitacoraHtml(markdown, entry) {
+  const sections = logSections(markdown);
+  const status = sections.get('Estado actual');
+  const gapLine = status.find(line => line.startsWith('- Brechas que arrastro:'));
+  const gaps = gapLine.replace(/^- Brechas que arrastro:\s*|\.$/g, '').split(/;\s*/);
+  if (gaps.length !== 11) throw new Error(`Bitácora: esperaba 11 brechas, se encontraron ${gaps.length}`);
+  const conditions = sections.get('Condiciones previas').flatMap(line => {
+    const match = /^- \[([ xX])\] (.+)$/.exec(line);
+    return match ? [{ checked: match[1] !== ' ', label: match[2] }] : [];
+  });
+  const log = [];
+  for (const line of sections.get('Registro semanal')) {
+    const heading = /^### (.+)$/.exec(line)?.[1];
+    if (heading) log.push({ heading, lines: [] });
+    else log.at(-1)?.lines.push(line);
+  }
+  const title = 'Bitácora y progreso';
+  const lead = 'Avance del programa, brechas del diagnóstico y registro semanal.';
+  return pageHtml({ page: 'bitacora', title, description: lead, content: `
+${hero({ eyebrow: 'Cuaderno de estudio', title, lead })}
+<div class="wrap lesson-layout log-layout">
+  <aside class="sidebar">
+    <h2>En esta página</h2>
+    <nav aria-label="Secciones de la bitácora">
+      <a href="#progreso-global-title">Avance del programa</a>
+      <a href="#semana-en-curso">Semana 1 en curso</a>
+      <a href="#brechas">Brechas del diagnóstico</a>
+      <a href="#condiciones-previas">Condiciones previas</a>
+      <a href="#notas-por-bloque">Notas por bloque</a>
+      <a href="#errores-del-tutor">Errores del tutor</a>
+      <a href="#registro-semanal">Registro semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Bitácora del programa">
+${progressPanel(progressControls)}
+    <section class="study-chapter focus-card" id="semana-en-curso">
+      <h2>Semana 1 en curso</h2>
+      ${markdownBullets(status.filter(line => line !== gapLine))}
+      <h3>Pasos para cerrar la semana</h3>
+      <ol>
+        <li>Revisa el apunte y su <a href="semana-01.html#fuentes">ruta mínima</a>. Anota lo que aún te cuesta explicar sobre el mecanismo de un LLM y su calibración.</li>
+        <li>Abre el chat de la semana con el <a href="semana-01.html#tutor">prompt del tutor</a> y responde las preguntas de <a href="semana-01.html#autoevaluacion">autoevaluación</a> de a una.</li>
+        <li>Haz una práctica guiada en la herramienta con datos públicos o ficticios. Guarda evidencia y registra qué tuviste que verificar.</li>
+        <li>Arma tu entregable «${escapeHtml(entry.deliverable)}» y revisa que incluya lo siguiente.
+          <ul class="cycle-list">
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-punto-de-partida"><span>Brechas del diagnóstico y punto de partida.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-resultados"><span>Resultados de aprendizaje esperados por bloque.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-evidencia"><span>Actividades de refuerzo y evidencia para comprobar el avance.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-riesgos"><span>Revisión de riesgos y resguardo de los datos usados en la práctica.</span></label></li>
+          </ul>
+        </li>
+        <li>Responde el quiz de 6 preguntas y registra el cierre. Entrega tu trabajo al evaluador externo en un chat separado y registra la nota.</li>
+      </ol>
+      <a class="btn-primary" href="semana-01.html#ciclo">Marcar hitos de la semana 1</a>
+    </section>
+    <section class="study-chapter" id="brechas">
+      <h2>Brechas del diagnóstico</h2>
+      <p>Marca cada brecha cuando puedas explicarla y demostrar lo aprendido con una evidencia.</p>
+      <ul class="gap-list cycle-list">
+${gaps.map((gap, index) => `        <li><label class="self-check"><input type="checkbox" data-check-key="gap-${weekId(index + 1)}"><span>${markdownInline(gap)}</span></label></li>`).join('\n')}
+      </ul>
+    </section>
+    <section class="study-chapter" id="condiciones-previas">
+      <h2>Condiciones previas</h2>
+      <ul class="cycle-list">
+${conditions.map(({ label, checked }, index) =>
+    checked
+      ? `        <li><label class="self-check"><input type="checkbox" checked disabled><span>${markdownInline(label)}</span></label></li>`
+      : `        <li><label class="self-check"><input type="checkbox" data-check-key="condicion-${index + 1}"><span>${markdownInline(label)}</span></label></li>`).join('\n')}
+      </ul>
+    </section>
+    <section class="study-chapter" id="notas-por-bloque">
+      <h2>Notas por bloque</h2>
+      ${logTable(sections.get('Notas por bloque'), 'Evaluación por bloque', 'tbl-bitacora-1')}
+    </section>
+    <section class="study-chapter" id="errores-del-tutor">
+      <h2>Errores del tutor</h2>
+      ${logTable(sections.get('Errores del tutor'), 'Registro de errores del tutor', 'tbl-bitacora-2')}
+    </section>
+    <section class="study-chapter" id="registro-semanal">
+      <h2>Registro semanal</h2>
+      <div class="update-banner" role="note">
+        <h3>03-12-2026 · Verificación de la Ley N° 21.855</h3>
+        <p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
+      </div>
+${log.map(({ heading, lines }) => `      <h3>${escapeHtml(heading)}</h3>
+      ${markdownBullets(lines)}`).join('\n')}
+    </section>
+  </article>
+</div>` });
+}
+
+function build() {
+  const [, , ...args] = process.argv;
+  if (args.length && (args.length !== 2 || args[0] !== '--source' || !args[1].trim())) {
+    throw new Error('Uso: node scripts/build-cuaderno.mjs [--source "<carpeta del programa>"]');
+  }
+  const course = join(resolve(args[1] ?? defaultSource), '04 Apuntes del Curso');
+  const program = syllabus(read(join(root, 'programa.md')));
+  const log = read(join(root, 'bitacora.md'));
+  const entries = program.map(entry => readWeek(course, entry));
+  const originals = sourceVisuals(read(join(course, 'semana-01.html')));
+  const items = [];
+  const files = entries.map(entry => [`semana-${entry.week}.html`, weekHtml(entry, entries, originals, items)]);
+  files.push(['index.html', indexHtml(entries)], ['bitacora.html', bitacoraHtml(log, entries[0])]);
+  files.push(['busqueda.json', JSON.stringify({ generatedAt: '2026-12-03', items }, null, 2) + '\n']);
+  mkdirSync(output, { recursive: true });
+  for (const [name, content] of files) writeFileSync(join(output, name), content, 'utf8');
+  console.log(`Generados 20 apuntes, la malla, la bitácora y ${items.length} resultados de búsqueda.`);
+}
+
+try {
+  build();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

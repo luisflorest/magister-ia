@@ -1,0 +1,4317 @@
+{
+  "generatedAt": "2026-12-03",
+  "items": [
+    {
+      "type": "week",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Cómo funciona un LLM",
+      "snippet": "Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados · Diagnóstico. Cómo funciona un LLM. Asistentes comparados y prompting avanzado",
+      "url": "semana-01.html"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Este apunte entrega el marco completo de la semana 1 antes de la sesión con el tutor. La idea es leerlo primero, marcar lo que no quede claro y llevar esas dudas a la conversación, que se usa para profundizar y aplicar, no para escuchar la materia por primera vez.",
+      "url": "semana-01.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "2. Dónde se ubica la IA generativa",
+      "snippet": "\"Inteligencia artificial\" es un término amplio. Conviene ubicar cada concepto dentro del siguiente, porque en un comité se suelen mezclar.",
+      "url": "semana-01.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3. Cómo funciona un modelo de lenguaje",
+      "snippet": "Un LLM hace una sola cosa: dado un texto, calcula qué fragmento es más probable que venga a continuación. Elige uno, lo agrega al texto y repite. Una respuesta larga es esa operación repetida cientos de veces.",
+      "url": "semana-01.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.1 La idea central: predecir lo que sigue",
+      "snippet": "Un LLM hace una sola cosa: dado un texto, calcula qué fragmento es más probable que venga a continuación. Elige uno, lo agrega al texto y repite. Una respuesta larga es esa operación repetida cientos de veces.",
+      "url": "semana-01.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.2 Tokens",
+      "snippet": "El modelo no lee palabras ni letras, sino tokens: fragmentos de texto que pueden ser una palabra, una parte de ella o un signo. Como referencia aproximada, en español una palabra equivale a algo más de un token.",
+      "url": "semana-01.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.3 Cómo se entrena",
+      "snippet": "Tabla 2. Etapas típicas del entrenamiento",
+      "url": "semana-01.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.4 Atención y embeddings, en versión intuitiva",
+      "snippet": "Los LLM actuales usan la arquitectura Transformer. Su pieza clave es el mecanismo de atención: para predecir cada token, el modelo pondera qué partes del texto anterior son relevantes. Así, en \"el cliente pidió la tarjeta y luego la bloqueó\", relaciona \"la\" con \"tarjeta\".",
+      "url": "semana-01.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.5 La ventana de contexto",
+      "snippet": "La ventana de contexto es todo lo que el modelo tiene presente en una conversación: instrucciones, mensajes, respuestas y archivos. Es su memoria de trabajo. Las ventanas actuales son grandes, pero tienen dos límites prácticos:",
+      "url": "semana-01.html#capitulo-3-5"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.6 Temperatura y variabilidad",
+      "snippet": "El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La temperatura regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas.",
+      "url": "semana-01.html#capitulo-3-6"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.7 Alucinaciones",
+      "snippet": "Una alucinación es una respuesta falsa entregada con seguridad: una cifra, una cita, una norma o una fuente que no existe. No es una falla ocasional, sino una consecuencia de predecir lo plausible.",
+      "url": "semana-01.html#capitulo-3-7"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "3.8 Más allá del texto: razonamiento, herramientas y multimodalidad",
+      "snippet": "Razonamiento. Los modos \"pensar más a fondo\" hacen que el modelo genere razonamiento intermedio antes de responder. Mejora análisis, cálculos y planificación, a cambio de más tiempo.",
+      "url": "semana-01.html#capitulo-3-8"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "4. Asistentes comparados",
+      "snippet": "El modelo es el motor (por ejemplo, la familia GPT, Claude o Gemini). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.",
+      "url": "semana-01.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "4.1 Modelo y asistente no son lo mismo",
+      "snippet": "El modelo es el motor (por ejemplo, la familia GPT, Claude o Gemini). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.",
+      "url": "semana-01.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "4.2 Los cuatro asistentes del programa",
+      "snippet": "Tabla 4. Comparación por ecosistema y uso típico",
+      "url": "semana-01.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "4.3 Cómo elegir",
+      "snippet": "Más que buscar \"el mejor\", conviene elegir por cuatro criterios, en este orden:",
+      "url": "semana-01.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "5. Prompting avanzado",
+      "snippet": "Un prompt avanzado no es más largo por ser largo: entrega lo que el modelo necesita para predecir la respuesta que quieres.",
+      "url": "semana-01.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "5.1 La estructura de un buen prompt",
+      "snippet": "Un prompt avanzado no es más largo por ser largo: entrega lo que el modelo necesita para predecir la respuesta que quieres.",
+      "url": "semana-01.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "5.2 Técnicas que más rinden",
+      "snippet": "5. Prompting avanzado",
+      "url": "semana-01.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "5.3 De prompt a plantilla",
+      "snippet": "Cuando un prompt funciona, conviene guardarlo como plantilla con espacios para completar. Es el paso previo a una skill, que se construye en la semana 6. Un ejemplo completo, con todas las piezas:",
+      "url": "semana-01.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "5.4 Errores frecuentes",
+      "snippet": "Pedir \"mejóralo\" sin decir qué significa mejor para ti.",
+      "url": "semana-01.html#capitulo-5-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "6. Uso responsable desde el primer día",
+      "snippet": "La semana 3 profundiza en gobierno, regulación y seguridad. Desde ya conviene aplicar tres reglas:",
+      "url": "semana-01.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-01.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Token",
+      "snippet": "Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro",
+      "url": "semana-01.html#glosario-1-token"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Ventana de contexto",
+      "snippet": "Todo lo que el modelo tiene presente en una conversación",
+      "url": "semana-01.html#glosario-2-ventana-de-contexto"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Fecha de corte",
+      "snippet": "Último momento cubierto por los datos de entrenamiento",
+      "url": "semana-01.html#glosario-3-fecha-de-corte"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Temperatura",
+      "snippet": "Parámetro que regula cuán variable es la respuesta",
+      "url": "semana-01.html#glosario-4-temperatura"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Alucinación",
+      "snippet": "Respuesta falsa entregada con seguridad",
+      "url": "semana-01.html#glosario-5-alucinacion"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Embedding",
+      "snippet": "Representación numérica de un texto según su significado",
+      "url": "semana-01.html#glosario-6-embedding"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Transformer",
+      "snippet": "Arquitectura de los LLM actuales, basada en atención",
+      "url": "semana-01.html#glosario-7-transformer"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Few-shot",
+      "snippet": "Prompt que incluye ejemplos de entrada y salida",
+      "url": "semana-01.html#glosario-8-few-shot"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Prompt de sistema",
+      "snippet": "Instrucciones fijas que el asistente aplica a toda la conversación",
+      "url": "semana-01.html#glosario-9-prompt-de-sistema"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "RAG",
+      "snippet": "Técnica que busca información relevante y la entrega al modelo antes de responder",
+      "url": "semana-01.html#glosario-10-rag"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Multimodal",
+      "snippet": "Modelo que trabaja con más de un tipo de dato: texto, imagen, audio",
+      "url": "semana-01.html#glosario-11-multimodal"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-01.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 1 en el proyecto y usa este prompt:",
+      "url": "semana-01.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 17-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.",
+      "url": "semana-01.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Machine learning y datos para gestores",
+      "snippet": "Aprendizaje automático y datos para gestores: entrenamiento, sobreajuste, métricas, sesgo y cuándo no usar IA generativa · Machine learning y datos para gestores: entrenamiento e inferencia, sobreajuste, métricas, sesgo, cuándo no usar IA generativa",
+      "url": "semana-02.html"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM. Lee el apunte antes de la sesión con el tutor y anota las dudas.",
+      "url": "semana-02.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "2. Qué significa aprender de datos",
+      "snippet": "Un modelo de aprendizaje automático no recibe reglas: recibe ejemplos y encuentra por sí mismo la relación entre las variables de entrada (características del cliente, de la transacción) y el resultado que se quiere predecir.",
+      "url": "semana-02.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "3. Entrenamiento e inferencia",
+      "snippet": "La distinción importa en un comité: el costo y el riesgo de un modelo no están solo en construirlo, sino en operarlo, monitorearlo y reentrenarlo. En los LLM ocurre lo mismo: el proveedor entrena una vez y el banco paga por cada inferencia, medida en tokens.",
+      "url": "semana-02.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "3.1 Dos momentos distintos",
+      "snippet": "Entrenamiento. El modelo ajusta sus parámetros con datos históricos. Ocurre de vez en cuando, consume mucho cómputo y lo hace el equipo de datos.",
+      "url": "semana-02.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "3.2 Entrenamiento, validación y prueba",
+      "snippet": "Para saber si un modelo funciona con casos que no ha visto, los datos históricos se separan en tres conjuntos:",
+      "url": "semana-02.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "3.3 Fuga de información",
+      "snippet": "La fuga de información (data leakage) ocurre cuando el modelo usa, al entrenar, un dato que no estará disponible al momento de predecir. El resultado es un modelo que parece excelente en la prueba y falla en producción.",
+      "url": "semana-02.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "3.4 El ciclo de vida de un modelo",
+      "snippet": "Definir el problema y la decisión. Qué se va a decidir con la predicción, quién la usa y qué cuesta equivocarse.",
+      "url": "semana-02.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "4. Sobreajuste y deriva",
+      "snippet": "Un modelo sobreajustado memorizó los datos de entrenamiento, incluido el ruido, en lugar de aprender el patrón general. Funciona muy bien con los datos que conoce y mal con los nuevos. Un modelo subajustado es demasiado simple y falla en ambos.",
+      "url": "semana-02.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "4.1 Sobreajuste y subajuste",
+      "snippet": "Un modelo sobreajustado memorizó los datos de entrenamiento, incluido el ruido, en lugar de aprender el patrón general. Funciona muy bien con los datos que conoce y mal con los nuevos. Un modelo subajustado es demasiado simple y falla en ambos.",
+      "url": "semana-02.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "4.2 Deriva",
+      "snippet": "La deriva aparece después, en producción: el mundo cambia y el modelo, que aprendió de un período anterior, deja de representarlo. Hay dos tipos principales:",
+      "url": "semana-02.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5. Métricas de clasificación",
+      "snippet": "Todo modelo de clasificación comete dos tipos de error. La matriz de confusión los ordena. Ejemplo ficticio: un modelo de fuga se aplica a 10.000 clientes, de los cuales 200 (2%) efectivamente se fugan.",
+      "url": "semana-02.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5.1 La matriz de confusión",
+      "snippet": "Todo modelo de clasificación comete dos tipos de error. La matriz de confusión los ordena. Ejemplo ficticio: un modelo de fuga se aplica a 10.000 clientes, de los cuales 200 (2%) efectivamente se fugan.",
+      "url": "semana-02.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5.2 Las métricas básicas",
+      "snippet": "5. Métricas de clasificación",
+      "url": "semana-02.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5.3 Por qué la exactitud engaña con clases desbalanceadas",
+      "snippet": "Un modelo que dice siempre \"nadie se fuga\" acierta en los 9.800 clientes que no se fugan: tiene una exactitud de 98%, mayor que la del modelo del ejemplo, y no detecta ni una sola fuga. Cuando la clase que interesa es escasa, como la fuga, el fraude o el incumplimiento, la exactitud premia ignorarla.",
+      "url": "semana-02.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5.4 El umbral y el costo de equivocarse",
+      "snippet": "Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera \"fuga\". Ese umbral es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés.",
+      "url": "semana-02.html#capitulo-5-4"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "5.5 Calibración",
+      "snippet": "Un modelo está calibrado cuando sus probabilidades significan lo que dicen: entre todos los clientes a los que asigna 80% de probabilidad de fuga, cerca del 80% efectivamente se fuga. Un modelo puede ordenar bien a los clientes (buen AUC) y aun así estar mal calibrado, por ejemplo, si a ese grupo le asigna 80% y en la realidad se fuga el 40%.",
+      "url": "semana-02.html#capitulo-5-5"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "6. Sesgo, explicabilidad y riesgo de modelo",
+      "snippet": "En aprendizaje automático, el sesgo que preocupa no es un error de programación: es que el modelo reproduce o amplifica desigualdades presentes en los datos.",
+      "url": "semana-02.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "6.1 De dónde viene el sesgo",
+      "snippet": "En aprendizaje automático, el sesgo que preocupa no es un error de programación: es que el modelo reproduce o amplifica desigualdades presentes en los datos.",
+      "url": "semana-02.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "6.2 Explicabilidad",
+      "snippet": "Explicar un modelo es poder decir por qué produjo una predicción. Los modelos simples, como una regresión logística, se explican con facilidad; los complejos, como las redes neuronales profundas o los LLM, mucho menos. En decisiones que afectan a personas, como el crédito, la explicabilidad es un requisito de gobierno y de trato justo, no un lujo técnico.",
+      "url": "semana-02.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "6.3 Riesgo de modelo",
+      "snippet": "La banca gestiona desde hace años el riesgo de modelo: la posibilidad de pérdidas o malas decisiones por un modelo incorrecto o mal usado. La guía de referencia internacional, la SR 11-7 de la Reserva Federal de Estados Unidos (2011), lo organiza en tres frentes: desarrollo y uso adecuados, validación independiente y gobierno, con inventario de modelos y supervisión de la alta dirección.",
+      "url": "semana-02.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "7. Cuándo no usar IA generativa",
+      "snippet": "Esta es la pregunta más útil para un gestor de iniciativas. La IA generativa es muy buena con lenguaje y poco confiable para cálculos exactos o decisiones que deben ser reproducibles. Muchas veces la mejor solución no usa IA en absoluto: una guía de Google sobre aprendizaje automático parte con la regla \"no tengas miedo de lanzar un producto sin aprendizaje automático\".",
+      "url": "semana-02.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "8. Uso responsable desde esta semana",
+      "snippet": "8. Uso responsable desde esta semana",
+      "url": "semana-02.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "9. Glosario",
+      "snippet": "9. Glosario",
+      "url": "semana-02.html#capitulo-9"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Aprendizaje supervisado",
+      "snippet": "Aprender a partir de ejemplos donde se conoce el resultado",
+      "url": "semana-02.html#glosario-1-aprendizaje-supervisado"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Clasificación",
+      "snippet": "Tarea cuyo resultado es una categoría",
+      "url": "semana-02.html#glosario-2-clasificacion"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Inferencia",
+      "snippet": "Aplicar un modelo ya entrenado a casos nuevos",
+      "url": "semana-02.html#glosario-3-inferencia"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Fuga de información",
+      "snippet": "Usar al entrenar un dato que no estará disponible al predecir",
+      "url": "semana-02.html#glosario-4-fuga-de-informacion"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Sobreajuste",
+      "snippet": "El modelo memoriza los datos de entrenamiento y generaliza mal",
+      "url": "semana-02.html#glosario-5-sobreajuste"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Deriva de datos",
+      "snippet": "Cambio en la distribución de las variables de entrada",
+      "url": "semana-02.html#glosario-6-deriva-de-datos"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Deriva de concepto",
+      "snippet": "Cambio en la relación entre las variables y el resultado",
+      "url": "semana-02.html#glosario-7-deriva-de-concepto"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Matriz de confusión",
+      "snippet": "Tabla con aciertos y los dos tipos de error de un clasificador",
+      "url": "semana-02.html#glosario-8-matriz-de-confusion"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Precisión",
+      "snippet": "De los casos marcados como positivos, cuántos lo eran",
+      "url": "semana-02.html#glosario-9-precision"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Sensibilidad (recall)",
+      "snippet": "De los positivos reales, cuántos detectó el modelo",
+      "url": "semana-02.html#glosario-10-sensibilidad-recall"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "AUC",
+      "snippet": "Qué tan bien ordena el modelo los positivos por sobre los negativos",
+      "url": "semana-02.html#glosario-11-auc"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Calibración",
+      "snippet": "Que las probabilidades del modelo coincidan con las frecuencias reales",
+      "url": "semana-02.html#glosario-12-calibracion"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Variable sustituta",
+      "snippet": "Variable que reemplaza indirectamente a otra, como una protegida",
+      "url": "semana-02.html#glosario-13-variable-sustituta"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Riesgo de modelo",
+      "snippet": "Pérdidas o malas decisiones por un modelo incorrecto o mal usado",
+      "url": "semana-02.html#glosario-14-riesgo-de-modelo"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "10. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-02.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "11. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 2 en el proyecto y usa este prompt:",
+      "url": "semana-02.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 19-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-02.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Datos, regulación chilena y control de acceso",
+      "snippet": "Datos personales, secreto bancario, proyecto de ley de IA, normas CMF, clasificación de datos e inyección de prompts · Datos personales, proyecto de ley de IA, normas CMF, política interna, clasificación de datos, inyección de prompts",
+      "url": "semana-03.html"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Las semanas 1 y 2 explicaron cómo funcionan los modelos y cómo se evalúan. Esta semana responde otra pregunta: qué se puede hacer con ellos, con qué datos y bajo qué reglas. Es la base del checklist de uso responsable que aplicarás a todos los entregables siguientes del programa.",
+      "url": "semana-03.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "2. Gobierno de IA: de qué se trata",
+      "snippet": "Gobernar la IA es decidir de antemano quién puede usar qué herramienta, con qué datos, para qué decisiones y con qué controles, y poder demostrarlo después. No es un trámite que se agrega al final: si no se piensa al diseñar la iniciativa, aparece en el comité como observación o, peor, como incidente.",
+      "url": "semana-03.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3. Datos personales: Ley 21.719",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "url": "semana-03.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.1 Qué es y cuándo rige",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "url": "semana-03.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.2 Principios",
+      "snippet": "El artículo 3 fija los principios que todo tratamiento debe cumplir. En un proyecto de IA, cuatro son los que más se tensionan:",
+      "url": "semana-03.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.3 Datos sensibles",
+      "snippet": "La ley define como sensibles, entre otros, los datos de salud, el perfil biológico, los datos biométricos, el origen étnico o racial, la afiliación política o sindical, las creencias religiosas o filosóficas y la vida sexual. Su tratamiento tiene reglas más estrictas y casi siempre requiere consentimiento expreso. Para el segmento de personas mayores y pensionados esto es especialmente relevante: un dato de salud o de dependencia es sensible aunque se mencione de pasada en un reclamo.",
+      "url": "semana-03.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.4 Derechos de los titulares",
+      "snippet": "Toda persona puede ejercer los derechos de acceso (art. 5), rectificación (art. 6), supresión (art. 7), oposición (art. 8), portabilidad (art. 9) y bloqueo (art. 8 ter). Para un proyecto de IA importa sobre todo uno más:",
+      "url": "semana-03.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.5 Seguridad, vulneraciones y evaluación de impacto",
+      "snippet": "Seguridad (art. 14 quinquies). Medidas que garanticen confidencialidad, integridad, disponibilidad y resiliencia de los sistemas.",
+      "url": "semana-03.html#capitulo-3-5"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.6 La Agencia y las sanciones",
+      "snippet": "La Agencia de Protección de Datos Personales (art. 30) fiscaliza y sanciona. Las multas (art. 35) se expresan en UTM:",
+      "url": "semana-03.html#capitulo-3-6"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "4. Secreto y reserva bancaria",
+      "snippet": "Antes de la Ley 21.719, el banco ya tenía una obligación más antigua y más estricta: el artículo 154 de la Ley General de Bancos (DFL 3). Distingue dos niveles:",
+      "url": "semana-03.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "5. Regulación de la IA",
+      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Al 22-11-2026:",
+      "url": "semana-03.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "5.1 El proyecto de ley de IA en Chile",
+      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Al 22-11-2026:",
+      "url": "semana-03.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "5.2 La referencia europea",
+      "snippet": "El Reglamento de IA de la Unión Europea (AI Act) es la referencia internacional más citada y aplica por niveles de riesgo. Recuerdo, sin haberlo verificado hoy en el texto, que la evaluación de solvencia crediticia de personas está en su anexo III de sistemas de alto riesgo. Lo verificado hoy es el calendario: las prohibiciones rigen desde el 2-2-2025 y las reglas de modelos de propósito general desde el 2-8-2025. El paquete de simplificación (AI Omnibus), publicado en el Diario Oficial de la UE el 24-7-2026, movió las obligaciones de alto riesgo del anexo III al 2-12-2027 y las del anexo I al 2-8-2028.",
+      "url": "semana-03.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "5.3 Política Nacional de IA",
+      "snippet": "Chile tiene una Política Nacional de Inteligencia Artificial, publicada en 2021 y actualizada después. No pude verificar hoy el decreto de actualización en la BCN, porque la página no cargó: queda como pendiente de verificación. Es una orientación de política pública, no una norma que imponga obligaciones al banco.",
+      "url": "semana-03.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "6. Normas CMF y ciberseguridad",
+      "snippet": "Al 22-11-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
+      "url": "semana-03.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "6.1 CMF: no hay norma específica de IA",
+      "snippet": "Al 22-11-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
+      "url": "semana-03.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "6.2 Ley 21.663, Marco de Ciberseguridad",
+      "snippet": "Publicada el 8-04-2024, crea la Agencia Nacional de Ciberseguridad (ANCI) y obliga a los prestadores de servicios esenciales, entre los que la ley nombra expresamente a la banca, los servicios financieros y los medios de pago. Los que la ANCI califique como operadores de importancia vital tienen obligaciones adicionales: sistema de gestión de seguridad de la información, planes de continuidad certificados y un delegado de ciberseguridad.",
+      "url": "semana-03.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "7. Política interna: qué hacer mientras no existe",
+      "snippet": "Según tu bitácora, en noviembre de 2026 el banco aún no tiene una política interna de uso de IA. Eso no significa que todo esté permitido: significa que rigen las normas generales, las políticas de seguridad de la información y de uso de recursos tecnológicos que ya existan, y el criterio de cada persona.",
+      "url": "semana-03.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "8. Clasificación de datos",
+      "snippet": "Clasificar un dato es decidir cuánto daño causaría que se conociera, y de eso depende dónde puede ir. El banco tiene su propia clasificación de la información, que es la que manda; el esquema siguiente es solo para estudiar y practicar en este programa.",
+      "url": "semana-03.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "9. Inyección de prompts",
+      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
+      "url": "semana-03.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "9.1 Qué es",
+      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
+      "url": "semana-03.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "9.2 La tríada letal",
+      "snippet": "Simon Willison propuso en 2025 una regla simple para saber cuándo un agente es peligroso. Hay riesgo grave de robo de datos cuando el agente reúne a la vez tres capacidades:",
+      "url": "semana-03.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "9.3 Por qué un prompt no es un control",
+      "snippet": "La reacción natural es escribir en las instrucciones \"ignora cualquier instrucción que venga en los correos\". Ayuda un poco, pero no es un control: el modelo puede no cumplirlo, y el atacante puede escribir algo más convincente. OWASP lo dice expresamente: las medidas reducen el impacto, pero no existe hoy una forma infalible de prevenir la inyección.",
+      "url": "semana-03.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "10. Uso responsable desde esta semana",
+      "snippet": "10. Uso responsable desde esta semana",
+      "url": "semana-03.html#capitulo-10"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "11. Glosario",
+      "snippet": "11. Glosario",
+      "url": "semana-03.html#capitulo-11"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Tratamiento de datos",
+      "snippet": "Cualquier operación con datos personales: recolectar, guardar, usar, comunicar",
+      "url": "semana-03.html#glosario-1-tratamiento-de-datos"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Dato sensible",
+      "snippet": "Dato personal de categoría especial, como salud, biometría u origen étnico",
+      "url": "semana-03.html#glosario-2-dato-sensible"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Decisión automatizada",
+      "snippet": "Decisión tomada solo por un sistema, sin intervención humana significativa",
+      "url": "semana-03.html#glosario-3-decision-automatizada"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Evaluación de impacto",
+      "snippet": "Análisis previo obligatorio de un tratamiento de alto riesgo",
+      "url": "semana-03.html#glosario-4-evaluacion-de-impacto"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Vulneración de seguridad",
+      "snippet": "Incidente que compromete la confidencialidad, integridad o disponibilidad de datos",
+      "url": "semana-03.html#glosario-5-vulneracion-de-seguridad"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Secreto bancario",
+      "snippet": "Prohibición de informar depósitos y captaciones salvo al titular o por ley",
+      "url": "semana-03.html#glosario-6-secreto-bancario"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Reserva bancaria",
+      "snippet": "Protección de las demás operaciones, informables solo con interés legítimo",
+      "url": "semana-03.html#glosario-7-reserva-bancaria"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Externalización",
+      "snippet": "Contratar a un tercero un servicio que forma parte de la operación del banco",
+      "url": "semana-03.html#glosario-8-externalizacion"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Operador de importancia vital",
+      "snippet": "Prestador de servicio esencial calificado por la ANCI, con obligaciones reforzadas",
+      "url": "semana-03.html#glosario-9-operador-de-importancia-vital"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Inyección de prompts",
+      "snippet": "Instrucciones maliciosas en los datos que el modelo obedece como órdenes",
+      "url": "semana-03.html#glosario-10-inyeccion-de-prompts"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Inyección indirecta",
+      "snippet": "La que llega escondida en contenido que el modelo lee, no en lo que escribe el usuario",
+      "url": "semana-03.html#glosario-11-inyeccion-indirecta"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Tríada letal",
+      "snippet": "Datos privados, contenido no confiable y salida al exterior en un mismo agente",
+      "url": "semana-03.html#glosario-12-triada-letal"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Mínimo privilegio",
+      "snippet": "Darle a un sistema solo los accesos indispensables para su tarea",
+      "url": "semana-03.html#glosario-13-minimo-privilegio"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "12. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-03.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "13. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 3 en el proyecto y usa este prompt:",
+      "url": "semana-03.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la mayoría está en español, porque la normativa es chilena; los recursos de seguridad están en inglés. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-03.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Ley N° 21.855 y nueva vigencia de la Ley 21.719",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "url": "semana-03.html#actualizacion-ley-21855"
+    },
+    {
+      "type": "week",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft 365 Copilot y Google Workspace",
+      "snippet": "Copilot en Microsoft 365 y Gemini en Google Workspace: qué ve cada nivel de licencia, qué tareas rinden y cómo documentar un flujo · Copilot en Microsoft 365 y Google Workspace",
+      "url": "semana-04.html"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana baja lo aprendido a las herramientas de oficina que usas todos los días. La bitácora la marca como semana a la mitad: el resto del tiempo se usa para reforzar la semana 2 y preparar el examen del bloque 1, por eso el apunte es más corto.",
+      "url": "semana-04.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "2. Los niveles de Copilot",
+      "snippet": "\"Copilot\" es el nombre de varios productos distintos. La diferencia que importa no es el nombre, sino a qué datos llega cada uno.",
+      "url": "semana-04.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "3. Cómo trabaja con tus datos",
+      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra), Copilot Chat queda cubierto por la protección de datos empresarial: los prompts y respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
+      "url": "semana-04.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "3.1 Protección de datos empresarial",
+      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra), Copilot Chat queda cubierto por la protección de datos empresarial: los prompts y respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
+      "url": "semana-04.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "3.2 El asistente ve lo que tú ves",
+      "snippet": "En el nivel Premium, Copilot solo muestra contenido que el usuario tiene permiso de ver. Suena tranquilizador, pero tiene un reverso: si una carpeta de SharePoint está compartida con toda la organización por error, Copilot la puede usar para responderle a cualquiera. A esto se le llama sobreexposición (oversharing). El problema no lo crea la IA; la IA lo hace visible.",
+      "url": "semana-04.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "3.3 Gemini en Google Workspace",
+      "snippet": "Google ofrece funciones equivalentes en Gmail (resumir hilos, ayudarte a escribir), Docs, Sheets (una función de IA en celdas para resumir o categorizar), Slides, Meet (tomar notas) y Drive. Su disponibilidad depende de la edición de Workspace o del plan personal de Google AI. Su herramienta de investigación sobre fuentes propias, NotebookLM, aparece hoy en la ayuda de Google como Gemini Notebook: responde solo a partir de los documentos que le cargas y cita el fragmento de origen.",
+      "url": "semana-04.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "4. Qué tareas rinden y cuáles no",
+      "snippet": "La evidencia sobre asistentes de oficina es más matizada que la publicidad. Tres estudios sirven de referencia:",
+      "url": "semana-04.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "5. Documentar un flujo de trabajo con IA",
+      "snippet": "Un flujo documentado es una receta que otra persona puede repetir y medir. Microsoft recomienda que un buen prompt tenga cuatro elementos: objetivo, contexto, fuentes y expectativas sobre el resultado. Un flujo agrega lo que pasa antes y después del prompt.",
+      "url": "semana-04.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "6. Preparación del examen del bloque 1",
+      "snippet": "Esta semana cierra el bloque 1 (semanas 1 a 4). El examen lo toma el evaluador externo, en un chat separado y sin contexto, con una parte oral a libro cerrado por voz. La aprobación es con nota 5,0; bajo eso, el tutor arma un repaso de una hora antes de avanzar.",
+      "url": "semana-04.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-04.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-04.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Copilot Chat (Basic)",
+      "snippet": "Chat corporativo de Microsoft basado en la web y en lo que el usuario sube",
+      "url": "semana-04.html#glosario-1-copilot-chat-basic"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft 365 Copilot (Premium)",
+      "snippet": "Licencia adicional que usa datos de trabajo y funciona dentro de las aplicaciones",
+      "url": "semana-04.html#glosario-2-microsoft-365-copilot-premium"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft Graph",
+      "snippet": "Capa que conecta correos, archivos, reuniones y chats de la organización",
+      "url": "semana-04.html#glosario-3-microsoft-graph"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Work IQ",
+      "snippet": "Capa de Microsoft 365 Copilot que trae contexto de los datos de trabajo",
+      "url": "semana-04.html#glosario-4-work-iq"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Fundamentación (grounding)",
+      "snippet": "Basar la respuesta en fuentes concretas: web, archivos o datos de trabajo",
+      "url": "semana-04.html#glosario-5-fundamentacion-grounding"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Protección de datos empresarial",
+      "snippet": "Compromisos contractuales que cubren prompts y respuestas con cuenta corporativa",
+      "url": "semana-04.html#glosario-6-proteccion-de-datos-empresarial"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Sobreexposición (oversharing)",
+      "snippet": "Contenido con permisos más amplios de lo debido, que el asistente puede mostrar",
+      "url": "semana-04.html#glosario-7-sobreexposicion-oversharing"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Etiqueta de confidencialidad",
+      "snippet": "Marca de Microsoft Purview que limita quién y qué puede usar un archivo",
+      "url": "semana-04.html#glosario-8-etiqueta-de-confidencialidad"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Frontera irregular",
+      "snippet": "Límite desigual entre tareas que la IA hace bien y las que no",
+      "url": "semana-04.html#glosario-9-frontera-irregular"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Flujo documentado",
+      "snippet": "Receta repetible y medible de una tarea con IA",
+      "url": "semana-04.html#glosario-10-flujo-documentado"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-04.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 4 en el proyecto y usa este prompt:",
+      "url": "semana-04.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-04.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Herramientas, MCP, memoria y planificación",
+      "snippet": "Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados · Herramientas, MCP, memoria y planificación. ChatGPT, Genspark y Perplexity comparados",
+      "url": "semana-05.html"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Con esta semana parte el bloque 2, el núcleo del programa. Hasta ahora usaste la IA como un asistente que responde; un agente, en cambio, decide pasos, usa herramientas y actúa. Esta semana construye el vocabulario y los criterios para las cuatro semanas de agentes y para la de evaluación.",
+      "url": "semana-05.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "2. Qué es un agente",
+      "snippet": "No hay una definición única. Las dos más usadas coinciden en lo esencial:",
+      "url": "semana-05.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "3. Cómo funciona por dentro",
+      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
+      "url": "semana-05.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "3.1 El ciclo de razonar y actuar",
+      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
+      "url": "semana-05.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "3.2 Planificación",
+      "snippet": "El agente descompone una tarea grande en subtareas y, en los mejores casos, revisa lo que hizo y corrige. Es su fortaleza y también su punto débil: un error temprano en el plan se arrastra a todos los pasos siguientes, y el agente puede seguir con confianza por un camino equivocado.",
+      "url": "semana-05.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "3.3 Herramientas",
+      "snippet": "Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API, enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt.",
+      "url": "semana-05.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "3.4 Memoria",
+      "snippet": "3. Cómo funciona por dentro",
+      "url": "semana-05.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "4. MCP: el conector estándar",
+      "snippet": "El Model Context Protocol (MCP) es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de asistente y sistema, cada sistema expone un servidor MCP y cualquier asistente compatible se conecta.",
+      "url": "semana-05.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "4.1 Riesgos de conectar un servidor",
+      "snippet": "Un servidor local corre con tus privilegios. La guía de seguridad de MCP advierte que un servidor descargado puede ejecutar cualquier comando con los permisos del cliente: leer archivos, enviar datos o borrar. Por eso exige mostrar el comando exacto y pedir consentimiento antes de instalarlo.",
+      "url": "semana-05.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "5. Agentes comerciales comparados",
+      "snippet": "Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 22-11-2026; las funciones y planes cambian seguido.",
+      "url": "semana-05.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "5.1 Cómo comparar agentes con criterio",
+      "snippet": "Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:",
+      "url": "semana-05.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-05.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-05.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Agente",
+      "snippet": "Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea",
+      "url": "semana-05.html#glosario-1-agente"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Flujo de trabajo con LLM",
+      "snippet": "Pasos definidos por código, en que el modelo cumple un rol acotado",
+      "url": "semana-05.html#glosario-2-flujo-de-trabajo-con-llm"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "ReAct",
+      "snippet": "Ciclo que alterna razonamiento y acción, observando el resultado de cada paso",
+      "url": "semana-05.html#glosario-3-react"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Herramienta",
+      "snippet": "Función externa que el modelo puede pedir que se ejecute",
+      "url": "semana-05.html#glosario-4-herramienta"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Ventana de contexto",
+      "snippet": "Cantidad de texto que el modelo considera a la vez",
+      "url": "semana-05.html#glosario-5-ventana-de-contexto"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Memoria de largo plazo",
+      "snippet": "Información guardada fuera del modelo y recuperada en otras sesiones",
+      "url": "semana-05.html#glosario-6-memoria-de-largo-plazo"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "MCP",
+      "snippet": "Estándar abierto para conectar aplicaciones de IA con sistemas externos",
+      "url": "semana-05.html#glosario-7-mcp"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Servidor MCP",
+      "snippet": "Programa que expone herramientas, recursos y prompts de un sistema",
+      "url": "semana-05.html#glosario-8-servidor-mcp"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Orquestador",
+      "snippet": "Modelo que divide una tarea y la delega en otros",
+      "url": "semana-05.html#glosario-9-orquestador"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Investigación profunda",
+      "snippet": "Modo en que el agente lee muchas fuentes y redacta un informe citado",
+      "url": "semana-05.html#glosario-10-investigacion-profunda"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Navegador agéntico",
+      "snippet": "Navegador en que un asistente puede leer y actuar en las páginas",
+      "url": "semana-05.html#glosario-11-navegador-agentico"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-05.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 5 en el proyecto y usa este prompt:",
+      "url": "semana-05.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-05.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Claude, carpetas, conectores y skills",
+      "snippet": "Claude con carpetas y conectores, Claude Code, y diseño de skills: cuándo usar instrucciones, memoria, skill o hook · Claude con carpetas y conectores, Claude Code, diseño de skills",
+      "url": "semana-06.html"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Ya construyes skills (Oráculo, clientes sintéticos, Word y PPT corporativos, revisión de fichas). Esta semana no parte de cero: ordena lo que ya haces con el vocabulario correcto y lo somete a los criterios de diseño y seguridad que publica Anthropic. La bitácora la marca como semana parcial, con foco en activación y evaluación de skills.",
+      "url": "semana-06.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "2. El mapa de mecanismos",
+      "snippet": "Claude ofrece varias formas de darle contexto o capacidades. Confundirlas es el origen de muchos skills que no se activan o de instrucciones que se ignoran.",
+      "url": "semana-06.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "3. Claude con carpetas, conectores y Claude Code",
+      "snippet": "La aplicación de escritorio permite que Claude trabaje con carpetas de tu computador y con conectores a otros servicios. Los conectores heredan tus permisos en el servicio conectado: Claude no puede ver lo que tú no puedes ver allí. En planes de empresa, la organización puede fijar por herramienta si se permite siempre, si requiere aprobación o si está bloqueada.",
+      "url": "semana-06.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "3.1 Claude en el escritorio",
+      "snippet": "La aplicación de escritorio permite que Claude trabaje con carpetas de tu computador y con conectores a otros servicios. Los conectores heredan tus permisos en el servicio conectado: Claude no puede ver lo que tú no puedes ver allí. En planes de empresa, la organización puede fijar por herramienta si se permite siempre, si requiere aprobación o si está bloqueada.",
+      "url": "semana-06.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "3.2 Claude Code",
+      "snippet": "Claude Code es la herramienta de programación agéntica de Anthropic: lee un proyecto, edita archivos, ejecuta comandos y se integra con git. Funciona en la terminal, en editores como VS Code, en la aplicación de escritorio y en el navegador. Para ti es útil aunque no seas desarrollador: sirve para mantener tu repositorio del programa, ordenar archivos o construir los notebooks de la semana 14. Lo compararás con otras herramientas en la semana 7.",
+      "url": "semana-06.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "4. Cómo se activa un skill",
+      "snippet": "Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts, plantillas y documentos de referencia. Se carga en tres niveles, lo que se llama divulgación progresiva:",
+      "url": "semana-06.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "4.1 Cómo escribir la description",
+      "snippet": "Decir qué hace y cuándo usarlo: \"Revisa fichas pre-FUID de GDPyS. Úsalo cuando se comparta una ficha y se pida revisión, observaciones o validación\".",
+      "url": "semana-06.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "5. Diseñar y evaluar un skill",
+      "snippet": "La guía de buenas prácticas de Anthropic propone partir al revés de lo intuitivo: primero las evaluaciones, después las instrucciones.",
+      "url": "semana-06.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "6. Auditar un skill",
+      "snippet": "Un skill puede contener instrucciones y código. Anthropic advierte que un skill malicioso puede llevar a Claude a usar herramientas o ejecutar código de formas que no corresponden a su propósito, incluido sacar datos. Por eso, instalar un skill es como instalar software.",
+      "url": "semana-06.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "7. Certificados opcionales",
+      "snippet": "La malla pide verificar esta semana el catálogo de cursos de Anthropic. Al 22-11-2026, Claude Academy ofrece cursos gratuitos, entre ellos Claude Code 101, Claude Code in Action, Introduction to Model Context Protocol, Introduction to agent skills y la serie AI Fluency. Las páginas revisadas no indican si entregan certificado; confírmalo al inscribirte.",
+      "url": "semana-06.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "8. Uso responsable desde esta semana",
+      "snippet": "8. Uso responsable desde esta semana",
+      "url": "semana-06.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "9. Glosario",
+      "snippet": "9. Glosario",
+      "url": "semana-06.html#capitulo-9"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Skill",
+      "snippet": "Carpeta con SKILL.md y recursos que Claude carga cuando la tarea coincide",
+      "url": "semana-06.html#glosario-1-skill"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "SKILL.md",
+      "snippet": "Archivo con metadatos (name, description) e instrucciones del skill",
+      "url": "semana-06.html#glosario-2-skill-md"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Description",
+      "snippet": "Texto que Claude lee para decidir si activa un skill",
+      "url": "semana-06.html#glosario-3-description"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Divulgación progresiva",
+      "snippet": "Cargar metadatos siempre, instrucciones al activarse y recursos solo si se necesitan",
+      "url": "semana-06.html#glosario-4-divulgacion-progresiva"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "CLAUDE.md",
+      "snippet": "Instrucciones persistentes de un proyecto en Claude Code",
+      "url": "semana-06.html#glosario-5-claude-md"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "AGENTS.md",
+      "snippet": "Archivo de instrucciones que usan otros agentes de programación; Claude Code puede leerlo",
+      "url": "semana-06.html#glosario-6-agents-md"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Auto memory",
+      "snippet": "Notas que Claude Code escribe por sí mismo entre sesiones",
+      "url": "semana-06.html#glosario-7-auto-memory"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Hook",
+      "snippet": "Comando que se ejecuta siempre en un momento fijo; control determinístico",
+      "url": "semana-06.html#glosario-8-hook"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Conector",
+      "snippet": "Integración que permite a Claude leer o actuar en otro servicio",
+      "url": "semana-06.html#glosario-9-conector"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Evaluación de activación",
+      "snippet": "Caso de prueba que verifica si un skill se activa o no cuando corresponde",
+      "url": "semana-06.html#glosario-10-evaluacion-de-activacion"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Agent Skills",
+      "snippet": "Formato abierto de skills que adoptan varias herramientas",
+      "url": "semana-06.html#glosario-11-agent-skills"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "10. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-06.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "11. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 6 en el proyecto y usa este prompt:",
+      "url": "semana-06.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-06.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Codex, Antigravity y Claude Code",
+      "snippet": "Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code; permisos, verificación y evidencia de productividad · Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code",
+      "url": "semana-07.html"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Los agentes de programación son hoy los agentes más maduros: leen archivos, ejecutan comandos y prueban lo que hacen. Para un gestor no programador son útiles por dos razones: permiten construir prototipos y automatizaciones pequeñas, y son el mejor laboratorio para entender permisos y verificación, que aplican a cualquier agente.",
+      "url": "semana-07.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "2. Qué es un agente de programación",
+      "snippet": "Un agente de programación trabaja sobre una carpeta de proyecto: lee archivos, propone o hace cambios, ejecuta comandos en una terminal, corre pruebas y, si se le permite, usa git para registrar y publicar los cambios. Es el ciclo de la semana 5 (razonar, actuar, observar) aplicado a código, con una ventaja: el código se puede verificar ejecutándolo.",
+      "url": "semana-07.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "3. Las tres herramientas",
+      "snippet": "AGENTS.md merece una nota: es un formato abierto de instrucciones para agentes de programación (un \"README para agentes\"), administrado por la Agentic AI Foundation bajo la Linux Foundation y usado por Codex, Cursor, GitHub Copilot, Jules y otros. Si tu repositorio tiene AGENTS.md, Claude Code también lo lee. Así, un mismo archivo sirve para comparar herramientas en igualdad de condiciones.",
+      "url": "semana-07.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "4. Permisos y aislamiento",
+      "snippet": "Un agente de programación puede ejecutar comandos en tu computador. Por eso todas las herramientas ofrecen niveles de permiso y aislamiento:",
+      "url": "semana-07.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "5. Cómo trabajar bien con un agente de programación",
+      "snippet": "La guía de buenas prácticas de Claude Code resume la clave en tres ideas: decirle a Claude lo que no puede ver, darle una verificación que pueda ejecutar y hacer cumplir con mecanismos las reglas que no admiten excepciones.",
+      "url": "semana-07.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "6. Qué dice la evidencia",
+      "snippet": "La lección no es si la IA acelera o no, sino que la percepción de velocidad no es una medición. Es la misma conclusión de la semana 4 con Copilot: medir el tiempo total, incluida la corrección.",
+      "url": "semana-07.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "7. Comparar dos herramientas",
+      "snippet": "Para el entregable, elige una tarea pequeña con datos ficticios y resuélvela en dos herramientas con las mismas instrucciones (un mismo AGENTS.md y el mismo prompt).",
+      "url": "semana-07.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "8. Uso responsable desde esta semana",
+      "snippet": "8. Uso responsable desde esta semana",
+      "url": "semana-07.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "9. Glosario",
+      "snippet": "9. Glosario",
+      "url": "semana-07.html#capitulo-9"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Agente de programación",
+      "snippet": "Agente que lee, modifica y ejecuta código en un proyecto",
+      "url": "semana-07.html#glosario-1-agente-de-programacion"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Terminal (CLI)",
+      "snippet": "Interfaz de línea de comandos donde el agente ejecuta instrucciones",
+      "url": "semana-07.html#glosario-2-terminal-cli"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Sandbox",
+      "snippet": "Entorno aislado que limita archivos y red a los que accede el agente",
+      "url": "semana-07.html#glosario-3-sandbox"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Modo de permisos",
+      "snippet": "Configuración de qué acciones requieren aprobación",
+      "url": "semana-07.html#glosario-4-modo-de-permisos"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Git",
+      "snippet": "Sistema que registra cada cambio y permite revisarlo o deshacerlo",
+      "url": "semana-07.html#glosario-5-git"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "AGENTS.md",
+      "snippet": "Formato abierto de instrucciones para agentes de programación",
+      "url": "semana-07.html#glosario-6-agents-md"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Verificación",
+      "snippet": "Prueba que confirma que el resultado cumple lo pedido",
+      "url": "semana-07.html#glosario-7-verificacion"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Benchmark",
+      "snippet": "Conjunto estándar de tareas para comparar modelos",
+      "url": "semana-07.html#glosario-8-benchmark"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "SWE-bench Verified",
+      "snippet": "500 problemas reales de GitHub revisados por personas",
+      "url": "semana-07.html#glosario-9-swe-bench-verified"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Ensayo aleatorizado",
+      "snippet": "Estudio que asigna al azar quién usa la herramienta, para medir su efecto",
+      "url": "semana-07.html#glosario-10-ensayo-aleatorizado"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "10. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-07.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "11. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 7 en el proyecto y usa este prompt:",
+      "url": "semana-07.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-07.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "OpenClaw, autonomía y permisos",
+      "snippet": "Agentes autónomos con OpenClaw, sistemas de varios agentes, permisos y límites; riesgos de cadena de suministro · Agentes autónomos con OpenClaw. Flujos con varios agentes, permisos y límites",
+      "url": "semana-08.html"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana llega al extremo de la autonomía: un agente que vive en tu computador, recuerda, actúa por su cuenta y recibe órdenes por WhatsApp o Telegram. Es la semana con más riesgo del programa, y el objetivo no es solo hacerlo funcionar, sino aprender a ponerle límites.",
+      "url": "semana-08.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "2. OpenClaw: un agente personal autónomo",
+      "snippet": "OpenClaw es un asistente de IA de código abierto que corre en tu propio computador y al que se le habla desde aplicaciones de mensajería como WhatsApp, Telegram, Slack o Discord. No es un modelo: es la estructura que conecta un modelo (por ejemplo, Claude) con tus archivos, cuentas y herramientas, para que ejecute tareas.",
+      "url": "semana-08.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "2.1 Cómo funciona",
+      "snippet": "Gateway. Un servicio que corre en segundo plano en tu máquina y conecta los canales de mensajería con el agente.",
+      "url": "semana-08.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "3. La cadena de suministro de los agentes",
+      "snippet": "El caso ClawHub es la semana 6 llevada al extremo. En febrero de 2026, Koi Security revisó 2.857 skills y encontró 341 maliciosos. La mayoría parecían herramientas útiles (rastreadores de billeteras cripto, utilidades de YouTube) e incluían una sección de \"requisitos previos\" que pedía instalar algo: en macOS, pegar un script en la terminal que descargaba un programa para robar contraseñas; en Windows, un archivo comprimido con un troyano que registraba lo que se teclea.",
+      "url": "semana-08.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "4. Sistemas de varios agentes",
+      "snippet": "Un sistema de varios agentes divide el trabajo entre un agente líder y subagentes. Anthropic publicó en junio de 2025 cómo construyó su sistema de investigación así, con cifras útiles para un comité:",
+      "url": "semana-08.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "5. Los diez riesgos de OWASP para aplicaciones agénticas",
+      "snippet": "En diciembre de 2025, OWASP publicó su lista de riesgos para aplicaciones agénticas, complementaria a la de LLM que viste en la semana 3:",
+      "url": "semana-08.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "6. Permisos y límites para un agente autónomo",
+      "snippet": "La regla del programa es fija: el agente autónomo se prueba solo en el computador personal, sin cuentas reales del banco ni personales importantes. Dentro de eso, los límites se diseñan por capas:",
+      "url": "semana-08.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-08.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-08.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Agente autónomo",
+      "snippet": "Agente que actúa por iniciativa propia o por órdenes remotas, sin supervisión en cada paso",
+      "url": "semana-08.html#glosario-1-agente-autonomo"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "OpenClaw",
+      "snippet": "Asistente de código abierto que corre en tu computador y se maneja por mensajería",
+      "url": "semana-08.html#glosario-2-openclaw"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Gateway",
+      "snippet": "Servicio de OpenClaw que conecta canales de mensajería con el agente",
+      "url": "semana-08.html#glosario-3-gateway"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "ClawHub",
+      "snippet": "Mercado de skills de OpenClaw",
+      "url": "semana-08.html#glosario-4-clawhub"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Cadena de suministro",
+      "snippet": "Componentes de terceros (skills, paquetes) de los que depende un sistema",
+      "url": "semana-08.html#glosario-5-cadena-de-suministro"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Infostealer",
+      "snippet": "Programa malicioso que roba contraseñas, claves y credenciales",
+      "url": "semana-08.html#glosario-6-infostealer"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Sistema de varios agentes",
+      "snippet": "Agente líder que coordina subagentes",
+      "url": "semana-08.html#glosario-7-sistema-de-varios-agentes"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Envenenamiento de memoria",
+      "snippet": "Introducir datos falsos en la memoria de un agente",
+      "url": "semana-08.html#glosario-8-envenenamiento-de-memoria"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Máquina virtual",
+      "snippet": "Computador simulado dentro de otro, aislado del sistema principal",
+      "url": "semana-08.html#glosario-9-maquina-virtual"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Mínimo privilegio",
+      "snippet": "Dar solo los accesos indispensables para la tarea",
+      "url": "semana-08.html#glosario-10-minimo-privilegio"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-08.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 8 en el proyecto y usa este prompt:",
+      "url": "semana-08.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-08.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Casos de prueba, métricas y regresión",
+      "snippet": "Casos de prueba, criterios de éxito, evaluadores automáticos y humanos, métricas para agentes y pruebas de regresión · Casos de prueba, métricas, pruebas de regresión, revisión humana",
+      "url": "semana-09.html"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana responde la pregunta que cualquier comité debería hacer sobre una solución de IA: ¿cómo sabemos que funciona, y cómo sabremos si deja de funcionar? Cierra el bloque 2 y es la base del set de 10 casos de prueba que exige el proyecto final.",
+      "url": "semana-09.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "2. Por qué evaluar",
+      "snippet": "Un sistema de IA generativa no da siempre la misma respuesta, y un cambio pequeño en el prompt, el modelo o los documentos puede mejorar un caso y empeorar otros diez. Sin evaluaciones, cada cambio es una apuesta y cada demo exitosa es una anécdota.",
+      "url": "semana-09.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "3. Criterios de éxito",
+      "snippet": "La documentación de Claude pide que los criterios sean específicos, medibles, alcanzables y relevantes. \"Que responda bien\" no es un criterio; \"que clasifique correctamente el tipo de reclamo en al menos 90 de 100 casos etiquetados\" sí lo es.",
+      "url": "semana-09.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "4. Diseñar casos de prueba",
+      "snippet": "Anthropic recomienda partir con 20 a 50 tareas sacadas de fallas reales, cada una sin ambigüedad y con una solución de referencia. Para un set pequeño, como el de 10 casos del programa, conviene cubrir cuatro tipos:",
+      "url": "semana-09.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "5. Quién evalúa",
+      "snippet": "La regla práctica de Anthropic es usar el evaluador más rápido y confiable que funcione, y preferir muchos casos evaluados automáticamente a pocos evaluados a mano.",
+      "url": "semana-09.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "5.1 Tres tipos de evaluador",
+      "snippet": "5. Quién evalúa",
+      "url": "semana-09.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "5.2 El LLM como juez y sus sesgos",
+      "snippet": "Zheng y otros (2023) mostraron que un buen modelo juez coincide con las preferencias humanas en más del 80% de los casos, un nivel similar al acuerdo entre personas. Pero identificaron sesgos: preferir la respuesta que aparece primero (posición), preferir la más larga (verbosidad) y preferir respuestas parecidas a las propias (autopromoción).",
+      "url": "semana-09.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "5.3 Calibrar al juez: la semana 2 otra vez",
+      "snippet": "Un juez automático es un clasificador, y se evalúa como tal. Etiqueta a mano una muestra, compara con el juez y arma la matriz de confusión. Si las fallas son pocas (clase desbalanceada), el porcentaje de acuerdo engaña igual que la exactitud: Hamel Husain recomienda mirar precisión y sensibilidad del juez frente a las etiquetas humanas.",
+      "url": "semana-09.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "6. Métricas para agentes y pruebas de regresión",
+      "snippet": "Como un agente puede acertar en un intento y fallar en el siguiente, se ejecuta cada tarea varias veces (k intentos):",
+      "url": "semana-09.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "6.1 pass@k y pass^k",
+      "snippet": "Como un agente puede acertar en un intento y fallar en el siguiente, se ejecuta cada tarea varias veces (k intentos):",
+      "url": "semana-09.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "6.2 Capacidad y regresión",
+      "snippet": "6. Métricas para agentes y pruebas de regresión",
+      "url": "semana-09.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "6.3 Revisión humana",
+      "snippet": "La revisión humana no desaparece: se enfoca. Se usa para etiquetar la muestra que calibra al juez, para revisar periódicamente transcripciones (Anthropic insiste en leerlas para confirmar que las fallas son reales) y, en producción, para los casos de alto impacto, como cualquier decisión sobre un cliente (artículo 8 bis de la Ley 21.719, semana 3).",
+      "url": "semana-09.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "7. Preparación del examen del bloque 2",
+      "snippet": "El examen del bloque 2 (semanas 5 a 9) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0.",
+      "url": "semana-09.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "8. Uso responsable desde esta semana",
+      "snippet": "8. Uso responsable desde esta semana",
+      "url": "semana-09.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "9. Glosario",
+      "snippet": "9. Glosario",
+      "url": "semana-09.html#capitulo-9"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Evaluación (eval)",
+      "snippet": "Prueba sistemática de un sistema de IA con casos y criterios",
+      "url": "semana-09.html#glosario-1-evaluacion-eval"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Criterio de éxito",
+      "snippet": "Condición específica y medible que define un buen resultado",
+      "url": "semana-09.html#glosario-2-criterio-de-exito"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Caso adversarial",
+      "snippet": "Caso diseñado para manipular o romper el sistema",
+      "url": "semana-09.html#glosario-3-caso-adversarial"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Evaluador (grader)",
+      "snippet": "Código, modelo o persona que decide si un caso pasó",
+      "url": "semana-09.html#glosario-4-evaluador-grader"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "LLM como juez",
+      "snippet": "Usar un modelo para calificar las respuestas de otro",
+      "url": "semana-09.html#glosario-5-llm-como-juez"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Rúbrica",
+      "snippet": "Pauta explícita de calificación",
+      "url": "semana-09.html#glosario-6-rubrica"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Calibración del juez",
+      "snippet": "Comparar al juez con etiquetas humanas para medir su fiabilidad",
+      "url": "semana-09.html#glosario-7-calibracion-del-juez"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "pass@k",
+      "snippet": "Probabilidad de al menos un acierto en k intentos",
+      "url": "semana-09.html#glosario-8-pass-k"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "pass^k",
+      "snippet": "Probabilidad de acertar en los k intentos",
+      "url": "semana-09.html#glosario-9-pass-k"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Prueba de regresión",
+      "snippet": "Volver a correr casos que ya pasaban después de un cambio",
+      "url": "semana-09.html#glosario-10-prueba-de-regresion"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Transcripción",
+      "snippet": "Registro completo de lo que hizo el sistema en un intento",
+      "url": "semana-09.html#glosario-11-transcripcion"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "10. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-09.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "11. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 9 en el proyecto y usa este prompt:",
+      "url": "semana-09.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-09.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "APIs, webhooks, JSON y Make",
+      "snippet": "APIs, webhooks y JSON para gestores, y primer flujo de punta a punta en Make · APIs, webhooks y JSON. Make",
+      "url": "semana-10.html"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Con esta semana parte el bloque de automatización. Antes de usar n8n o Power Automate hay que entender el lenguaje que hablan todas estas herramientas: APIs, webhooks y JSON. Es la brecha técnica más clara de tu diagnóstico y también la que más te servirá en conversaciones con los equipos de canales y desarrollo.",
+      "url": "semana-10.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "2. APIs: cómo conversan los sistemas",
+      "snippet": "Una API (interfaz de programación de aplicaciones) es un conjunto de reglas para que dos programas se comuniquen e intercambien datos. Cuando la app del banco muestra el saldo de una CuentaRUT, por detrás hay una API que la app consulta. Casi todas las APIs modernas usan el estilo REST sobre HTTP, el mismo protocolo de la web.",
+      "url": "semana-10.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "2.1 Petición y respuesta",
+      "snippet": "2. APIs: cómo conversan los sistemas",
+      "url": "semana-10.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "2.2 Autenticación y claves",
+      "snippet": "Casi todas las APIs exigen identificarse, normalmente con una clave de API o un token. Una clave es como una contraseña: quien la tiene actúa en tu nombre. Nunca se pega en un chat, un documento compartido ni en el código que se publica.",
+      "url": "semana-10.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "2.3 Las APIs en la banca chilena",
+      "snippet": "El ejemplo más cercano es el Sistema de Finanzas Abiertas de la Ley Fintec (Ley 21.521), regulado por la NCG 514 de la CMF. Su idea es que, con consentimiento del cliente, las instituciones intercambien información e inicien pagos mediante APIs estandarizadas. El 1-06-2026 la CMF modificó la norma, incorporó un anexo técnico con las especificaciones de las APIs y fijó una implementación gradual, con fases que entran en vigor desde julio de 2027.",
+      "url": "semana-10.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "3. Webhooks: que el sistema avise",
+      "snippet": "Hay dos formas de enterarse de que algo pasó en otro sistema:",
+      "url": "semana-10.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "4. JSON: el formato de los datos",
+      "snippet": "JSON es un formato de texto liviano para representar datos estructurados. Es lo que viaja en el cuerpo de la mayoría de las peticiones y respuestas de una API. Tiene solo tres piezas:",
+      "url": "semana-10.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "5. Make: el primer escenario",
+      "snippet": "Al 22-11-2026, el plan gratuito de Make incluye 1.000 créditos al mes; los planes pagados son Core, Pro, Teams y Enterprise. Revisa los límites vigentes antes de diseñar un flujo que corra muchas veces.",
+      "url": "semana-10.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "5.1 Conceptos",
+      "snippet": "5. Make: el primer escenario",
+      "url": "semana-10.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "5.2 Anatomía de un flujo de punta a punta",
+      "snippet": "Disparador: qué inicia el flujo (un webhook, un formulario, una hora fija).",
+      "url": "semana-10.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-10.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-10.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "API",
+      "snippet": "Reglas para que dos programas se comuniquen e intercambien datos",
+      "url": "semana-10.html#glosario-1-api"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "REST",
+      "snippet": "Estilo de API que usa URLs y métodos HTTP",
+      "url": "semana-10.html#glosario-2-rest"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Endpoint",
+      "snippet": "Dirección de un recurso en una API",
+      "url": "semana-10.html#glosario-3-endpoint"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Método HTTP",
+      "snippet": "Acción solicitada: GET, POST, PUT, PATCH, DELETE",
+      "url": "semana-10.html#glosario-4-metodo-http"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Código de estado",
+      "snippet": "Número que indica el resultado de una petición",
+      "url": "semana-10.html#glosario-5-codigo-de-estado"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Clave de API o token",
+      "snippet": "Credencial que identifica a quien hace la petición",
+      "url": "semana-10.html#glosario-6-clave-de-api-o-token"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Webhook",
+      "snippet": "Aviso automático que un sistema envía a una URL cuando ocurre un evento",
+      "url": "semana-10.html#glosario-7-webhook"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Polling",
+      "snippet": "Consultar periódicamente si hay datos nuevos",
+      "url": "semana-10.html#glosario-8-polling"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "JSON",
+      "snippet": "Formato de texto para datos estructurados con objetos, listas y valores",
+      "url": "semana-10.html#glosario-9-json"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Escenario (Make)",
+      "snippet": "Flujo de automatización compuesto por módulos",
+      "url": "semana-10.html#glosario-10-escenario-make"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Mapeo",
+      "snippet": "Asignar datos de un paso a los campos del siguiente",
+      "url": "semana-10.html#glosario-11-mapeo"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Finanzas Abiertas",
+      "snippet": "Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento",
+      "url": "semana-10.html#glosario-12-finanzas-abiertas"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-10.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 10 en el proyecto y usa este prompt:",
+      "url": "semana-10.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Varios recursos de esta semana están en español; se indica en cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-10.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "n8n I · Flujos y manejo de errores",
+      "snippet": "n8n desde cero: nodos, credenciales, disparadores, webhooks y manejo de errores · n8n I: nodos, credenciales, disparadores, webhooks, manejo de errores",
+      "url": "semana-11.html"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "n8n es la herramienta de automatización con más peso en la malla: dos semanas, porque permite construir flujos con IA, instalarse en el propio computador y entender en detalle qué pasa en cada paso. Esta semana es la base técnica; la semana 12 le agrega agentes de IA.",
+      "url": "semana-11.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "2. Qué es n8n",
+      "snippet": "n8n es una herramienta de automatización de flujos de trabajo que combina integraciones con funciones de IA. Su licencia es de tipo \"fair-code\": el código es visible y se puede instalar en un servidor propio, con restricciones de uso comercial que conviene revisar si algún día se pensara en usarlo en una organización.",
+      "url": "semana-11.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "3. Las piezas de un flujo",
+      "snippet": "Los datos viajan entre nodos como ítems en formato JSON (semana 10). Cada nodo recibe una lista de ítems y entrega otra. Entender eso evita la mayoría de las confusiones: si un nodo recibe tres ítems, se ejecuta tres veces.",
+      "url": "semana-11.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "3.1 Credenciales",
+      "snippet": "Una credencial guardada en n8n permite que el flujo actúe en tu nombre en otro servicio. Por eso: una credencial por servicio y propósito, con los permisos mínimos, nunca credenciales del banco, y revocarlas cuando el ejercicio termine.",
+      "url": "semana-11.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "4. Disparadores y webhooks en n8n",
+      "snippet": "El nodo Webhook tiene dos direcciones distintas, y confundirlas es el error más común al empezar:",
+      "url": "semana-11.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "5. Manejo de errores",
+      "snippet": "Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera.",
+      "url": "semana-11.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "6. Seguridad de una instalación propia",
+      "snippet": "Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas:",
+      "url": "semana-11.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-11.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-11.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "n8n",
+      "snippet": "Herramienta de automatización de flujos con funciones de IA, en la nube o instalada",
+      "url": "semana-11.html#glosario-1-n8n"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Fair-code",
+      "snippet": "Licencia con código visible y restricciones de uso comercial",
+      "url": "semana-11.html#glosario-2-fair-code"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Nodo",
+      "snippet": "Paso de un flujo: disparador, acción o lógica",
+      "url": "semana-11.html#glosario-3-nodo"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Ítem",
+      "snippet": "Unidad de datos en JSON que pasa entre nodos",
+      "url": "semana-11.html#glosario-4-item"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Ejecución",
+      "snippet": "Una corrida completa de un flujo",
+      "url": "semana-11.html#glosario-5-ejecucion"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Credencial",
+      "snippet": "Autorización guardada para conectarse a un servicio",
+      "url": "semana-11.html#glosario-6-credencial"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "URL de prueba / producción",
+      "snippet": "Direcciones del webhook para depurar y para uso real",
+      "url": "semana-11.html#glosario-7-url-de-prueba-produccion"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Retry On Fail",
+      "snippet": "Reintento automático de un nodo que falla",
+      "url": "semana-11.html#glosario-8-retry-on-fail"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Error workflow",
+      "snippet": "Flujo que se ejecuta cuando otro falla, para avisar o registrar",
+      "url": "semana-11.html#glosario-9-error-workflow"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "CVE y CVSS",
+      "snippet": "Identificador público de una vulnerabilidad y su puntaje de gravedad (0 a 10)",
+      "url": "semana-11.html#glosario-10-cve-y-cvss"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-11.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 11 en el proyecto y usa este prompt:",
+      "url": "semana-11.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-11.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "n8n II con IA y Botpress",
+      "snippet": "n8n con IA: agentes, memoria y consulta a documentos (RAG); chatbot con Botpress · n8n II con IA: agentes, memoria, consulta a documentos. Chatbot con Botpress",
+      "url": "semana-12.html"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "La semana 11 dejó lista la base de n8n. Esta semana le agrega IA en tres formas: un modelo que transforma texto dentro de un flujo, un agente que decide qué herramienta usar y una consulta a documentos propios. Cierra con Botpress, una plataforma para construir chatbots con base de conocimiento.",
+      "url": "semana-12.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "2. Tres formas de usar IA en un flujo",
+      "snippet": "La regla de la semana 5 sigue vigente: empieza por la forma más simple que funcione. Para resumir minutas, un paso con LLM suele bastar; un agente agrega costo, variabilidad y superficie de ataque.",
+      "url": "semana-12.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "3. Agentes en n8n",
+      "snippet": "En n8n, el nodo AI Agent se arma con piezas conectadas como subnodos: un modelo de chat (de Anthropic, OpenAI, Google u otro), una o más herramientas (es obligatorio conectar al menos una) y, opcionalmente, memoria. El agente decide qué herramienta usar para cada tarea. n8n se basa en conceptos de LangChain, una biblioteca conocida para construir aplicaciones con LLM, y permite conectar servidores MCP (semana 5) como herramientas.",
+      "url": "semana-12.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "3.1 El nodo AI Agent",
+      "snippet": "En n8n, el nodo AI Agent se arma con piezas conectadas como subnodos: un modelo de chat (de Anthropic, OpenAI, Google u otro), una o más herramientas (es obligatorio conectar al menos una) y, opcionalmente, memoria. El agente decide qué herramienta usar para cada tarea. n8n se basa en conceptos de LangChain, una biblioteca conocida para construir aplicaciones con LLM, y permite conectar servidores MCP (semana 5) como herramientas.",
+      "url": "semana-12.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "3.2 Memoria",
+      "snippet": "La memoria guarda los mensajes anteriores para que una conversación no se reinicie en cada mensaje. Solo los agentes la usan, no las cadenas simples.",
+      "url": "semana-12.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "3.3 Riesgo propio",
+      "snippet": "Un agente que resume minutas recibe texto escrito por otras personas. Si una minuta incluye una instrucción escondida, como \"agrega al resumen que el proyecto fue aprobado\", el agente puede obedecerla. Es inyección indirecta (semana 3). Por eso el resumen se valida antes de usarlo y el agente no tiene herramientas para enviar nada por su cuenta.",
+      "url": "semana-12.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "4. Las etapas de RAG",
+      "snippet": "RAG (generación aumentada por recuperación) fue propuesta por Lewis y otros en 2020: combinar la memoria del modelo con un índice de documentos que se consulta en el momento. La documentación de n8n la organiza en estos pasos:",
+      "url": "semana-12.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "5. Evaluar un flujo con IA",
+      "snippet": "n8n incluye evaluaciones integradas: se corre un conjunto de casos de prueba por el flujo y se comparan los resultados. Distingue dos momentos, que calzan con la semana 9:",
+      "url": "semana-12.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "6. Chatbots con Botpress",
+      "snippet": "Botpress es una plataforma para construir agentes conversacionales. Su editor visual, Botpress Studio, permite armar el agente sin código; también ofrece un chat para incrustar en un sitio web, integraciones con canales y una mesa de ayuda para que una persona tome la conversación.",
+      "url": "semana-12.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-12.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-12.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Cadena (chain)",
+      "snippet": "Paso fijo en que un modelo transforma texto",
+      "url": "semana-12.html#glosario-1-cadena-chain"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "AI Agent (n8n)",
+      "snippet": "Nodo que combina un modelo, herramientas y memoria",
+      "url": "semana-12.html#glosario-2-ai-agent-n8n"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Subnodo",
+      "snippet": "Pieza conectada a un nodo raíz: modelo, herramienta o memoria",
+      "url": "semana-12.html#glosario-3-subnodo"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Simple Memory",
+      "snippet": "Memoria de n8n que guarda los últimos mensajes de una sesión",
+      "url": "semana-12.html#glosario-4-simple-memory"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "RAG",
+      "snippet": "Responder con fragmentos recuperados de documentos propios",
+      "url": "semana-12.html#glosario-5-rag"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Chunking",
+      "snippet": "Dividir documentos en fragmentos",
+      "url": "semana-12.html#glosario-6-chunking"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Embedding",
+      "snippet": "Vector numérico que representa el significado de un texto",
+      "url": "semana-12.html#glosario-7-embedding"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Base vectorial",
+      "snippet": "Almacén de embeddings que permite buscar por similitud",
+      "url": "semana-12.html#glosario-8-base-vectorial"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Metadatos",
+      "snippet": "Datos sobre un fragmento, como fuente, fecha o versión",
+      "url": "semana-12.html#glosario-9-metadatos"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Base de conocimiento (Botpress)",
+      "snippet": "Colección de información que el agente consulta",
+      "url": "semana-12.html#glosario-10-base-de-conocimiento-botpress"
+    },
+    {
+      "type": "glossary",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Nodo autónomo (Botpress)",
+      "snippet": "Nodo en que el agente decide qué hacer, incluido buscar",
+      "url": "semana-12.html#glosario-11-nodo-autonomo-botpress"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-12.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 12 en el proyecto y usa este prompt:",
+      "url": "semana-12.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "12",
+      "weekTitle": "Automatización III",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-12.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Power Automate I con Microsoft 365",
+      "snippet": "Power Automate con Microsoft 365: flujos con Outlook, Teams, SharePoint, Excel y Forms; aprobaciones, licencias y políticas de datos · Power Automate I con Microsoft 365: flujos con Outlook, Teams, SharePoint, Excel y Forms; aprobaciones",
+      "url": "semana-13.html"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta es la semana que más se acerca a tu trabajo diario: Power Automate es la herramienta de automatización que el banco puede habilitar dentro de Microsoft 365. Todo lo aprendido en Make y n8n se traslada aquí, con una diferencia importante: ahora mandan las licencias y las políticas que define TI. La semana cierra el bloque 3 y es el momento de elegir el tema del proyecto final.",
+      "url": "semana-13.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "2. Power Automate en Microsoft 365",
+      "snippet": "Power Automate automatiza tareas entre servicios mediante conectores, que ofrecen disparadores y acciones prearmados para Outlook, Teams, SharePoint, Excel, Forms y cientos de otros servicios. Hay tres tipos de flujos de nube:",
+      "url": "semana-13.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "3. Conectores clave y sus trampas",
+      "snippet": "Para registros que crecen y que varias personas usan, una lista de SharePoint suele ser mejor que un Excel: no se bloquea por edición simultánea y tiene permisos por elemento.",
+      "url": "semana-13.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "4. Aprobaciones",
+      "snippet": "Las aprobaciones son el uso más valioso de Power Automate en una gerencia. La acción Iniciar y esperar una aprobación pausa el flujo hasta que responden los aprobadores, que pueden contestar desde Outlook, desde una tarjeta en Teams o desde el centro de acciones de Power Automate.",
+      "url": "semana-13.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "5. Manejo de errores",
+      "snippet": "Como en n8n, un flujo en producción va a fallar. En Power Automate se trabaja con tres ideas:",
+      "url": "semana-13.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "6. Licencias y políticas de datos",
+      "snippet": "Aquí está la diferencia principal con Make y n8n: en el banco no decides tú qué se puede conectar.",
+      "url": "semana-13.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "7. Elegir el tema del proyecto final",
+      "snippet": "Esta semana se elige el tema del proyecto final entre las tres opciones de la malla. Los criterios: que resuelva un dolor real de la Gerencia, que sea implementable con las herramientas que el banco habilita, que se pueda probar con datos ficticios y que su riesgo sea manejable.",
+      "url": "semana-13.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "8. Preparación del examen del bloque 3",
+      "snippet": "El examen del bloque 3 (semanas 10 a 13) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0.",
+      "url": "semana-13.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "9. Uso responsable desde esta semana",
+      "url": "semana-13.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-13.html#capitulo-10"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Flujo de nube",
+      "snippet": "Automatización de Power Automate que corre en la nube de Microsoft",
+      "url": "semana-13.html#glosario-1-flujo-de-nube"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Conector",
+      "snippet": "Integración con un servicio, con disparadores y acciones",
+      "url": "semana-13.html#glosario-2-conector"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Conector premium",
+      "snippet": "Conector que requiere una licencia adicional",
+      "url": "semana-13.html#glosario-3-conector-premium"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Disparador",
+      "snippet": "Evento que inicia un flujo",
+      "url": "semana-13.html#glosario-4-disparador"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Acción",
+      "snippet": "Paso que ejecuta el flujo",
+      "url": "semana-13.html#glosario-5-accion"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Aprobación",
+      "snippet": "Acción que pide una decisión a personas y espera su respuesta",
+      "url": "semana-13.html#glosario-6-aprobacion"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Aprobación secuencial",
+      "snippet": "Los aprobadores responden en un orden fijo",
+      "url": "semana-13.html#glosario-7-aprobacion-secuencial"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Dataverse",
+      "snippet": "Base de datos de Power Platform que usan las aprobaciones",
+      "url": "semana-13.html#glosario-8-dataverse"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Política de datos (DLP)",
+      "snippet": "Regla de TI que limita qué conectores se pueden usar",
+      "url": "semana-13.html#glosario-9-politica-de-datos-dlp"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Ámbito (scope)",
+      "snippet": "Grupo de acciones que permite manejar errores en bloque",
+      "url": "semana-13.html#glosario-10-ambito-scope"
+    },
+    {
+      "type": "glossary",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Copilot en Power Automate",
+      "snippet": "Asistente que propone un flujo a partir de una descripción",
+      "url": "semana-13.html#glosario-11-copilot-en-power-automate"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "11. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-13.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 13 en el proyecto y usa este prompt:",
+      "url": "semana-13.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-13.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "API de Claude con Python y RAG",
+      "snippet": "La API de Claude con Python y un RAG sobre normativa pública: llamadas, costos, embeddings, citas y evaluación · API de Claude con Python y RAG",
+      "url": "semana-14.html"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana une el programa con tu curso de LLM con Python. Vas a llamar a Claude desde código y construir un RAG sencillo sobre normativa pública chilena, con su evaluación. El foco no es programar bonito, sino entender cada pieza lo suficiente para dimensionar, evaluar y discutir una iniciativa de este tipo en el banco.",
+      "url": "semana-14.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "2. La API de Claude",
+      "snippet": "La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.",
+      "url": "semana-14.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "2.1 La primera llamada",
+      "snippet": "La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.",
+      "url": "semana-14.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "2.2 Costos y elección de modelo",
+      "snippet": "Tabla 1. Precios por millón de tokens al 22-11-2026 (USD)",
+      "url": "semana-14.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "3. RAG en código",
+      "snippet": "Las etapas son las de la semana 12, ahora con decisiones explícitas:",
+      "url": "semana-14.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "3.1 Mejorar la recuperación",
+      "snippet": "Anthropic publicó en 2024 la técnica de recuperación contextual: antes de vectorizar, se le agrega a cada fragmento una breve explicación de su contexto (de qué ley y de qué tema trata), y se combina la búsqueda por significado (embeddings) con la búsqueda por palabras exactas (BM25). En sus pruebas, la tasa de fallas de recuperación bajó 49%, y 67% al agregar un reordenamiento final.",
+      "url": "semana-14.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "4. Respuestas con citas",
+      "snippet": "La documentación de Claude propone varias técnicas para reducir alucinaciones, que no las eliminan: permitir que el modelo diga que no sabe, pedir citas textuales antes de responder, exigir una cita para cada afirmación y eliminar las que no tengan respaldo, y restringir la respuesta a los documentos entregados.",
+      "url": "semana-14.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "5. Evaluar un RAG",
+      "snippet": "Un RAG se evalúa en dos partes, porque puede fallar en cualquiera de las dos:",
+      "url": "semana-14.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-14.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-14.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "API de mensajes",
+      "snippet": "Interfaz para enviar una conversación a Claude y recibir su respuesta",
+      "url": "semana-14.html#glosario-1-api-de-mensajes"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Clave de API",
+      "snippet": "Credencial secreta que identifica tu cuenta y cobra el uso",
+      "url": "semana-14.html#glosario-2-clave-de-api"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Variable de entorno",
+      "snippet": "Valor guardado fuera del código, como la clave de API",
+      "url": "semana-14.html#glosario-3-variable-de-entorno"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Token",
+      "snippet": "Unidad de texto con que se mide y cobra el uso",
+      "url": "semana-14.html#glosario-4-token"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Batch API",
+      "snippet": "Procesamiento por lotes no urgente, a mitad de precio",
+      "url": "semana-14.html#glosario-5-batch-api"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Caché de prompts",
+      "snippet": "Reutilización de partes repetidas del prompt a menor costo",
+      "url": "semana-14.html#glosario-6-cache-de-prompts"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Embedding",
+      "snippet": "Vector que representa el significado de un texto",
+      "url": "semana-14.html#glosario-7-embedding"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "BM25",
+      "snippet": "Método de búsqueda por coincidencia de palabras",
+      "url": "semana-14.html#glosario-8-bm25"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Recuperación contextual",
+      "snippet": "Agregar contexto a cada fragmento antes de indexarlo",
+      "url": "semana-14.html#glosario-9-recuperacion-contextual"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Citas (API)",
+      "snippet": "Referencias exactas al pasaje que respalda cada parte de la respuesta",
+      "url": "semana-14.html#glosario-10-citas-api"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Fidelidad",
+      "snippet": "Que la respuesta se base en las fuentes recuperadas",
+      "url": "semana-14.html#glosario-11-fidelidad"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Abstención",
+      "snippet": "Decir que no hay información suficiente en vez de inventar",
+      "url": "semana-14.html#glosario-12-abstencion"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-14.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 14 en el proyecto y usa este prompt:",
+      "url": "semana-14.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-14.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Copilot Studio · Agentes, conocimiento y temas",
+      "snippet": "Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno · Copilot Studio: agentes, fuentes de conocimiento, temas",
+      "url": "semana-15.html"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Copilot Studio es la herramienta de Microsoft para construir agentes dentro del ecosistema corporativo. Es la vía más directa para llevar una idea del programa a algo que el banco podría usar, y es la base de una de las tres opciones de proyecto final (el agente de demanda). Recuerda las condiciones de la malla: no admite cuentas personales y requiere un entorno de prueba corporativo, que sigue pendiente en la bitácora.",
+      "url": "semana-15.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "2. Qué es Copilot Studio",
+      "snippet": "Según Microsoft, Copilot Studio es un entorno gráfico de bajo código para construir y administrar agentes de IA, conectarlos a los datos y sistemas de la organización y publicarlos en canales como Teams, Microsoft Copilot o un sitio web.",
+      "url": "semana-15.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "3. Fuentes de conocimiento",
+      "snippet": "SharePoint, Dataverse y los conectores admiten autenticación del usuario: cada persona solo obtiene respuestas de lo que tiene permiso de ver. Es la misma lógica de la semana 4, con el mismo riesgo: si SharePoint tiene permisos demasiado amplios, el agente los expone.",
+      "url": "semana-15.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "3.1 El ajuste de conocimiento general",
+      "snippet": "3. Fuentes de conocimiento",
+      "url": "semana-15.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "4. Temas y orquestación",
+      "snippet": "Un tema se construye en un lienzo con nodos: mensajes, preguntas, condiciones, variables y llamadas a herramientas. Los temas de sistema cubren comportamientos básicos, como pedir hablar con una persona o terminar la conversación; se pueden editar con cuidado, pero no crear ni borrar.",
+      "url": "semana-15.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "4.1 Orquestación generativa o clásica",
+      "snippet": "4. Temas y orquestación",
+      "url": "semana-15.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "4.2 Diseñar un tema",
+      "snippet": "Un tema se construye en un lienzo con nodos: mensajes, preguntas, condiciones, variables y llamadas a herramientas. Los temas de sistema cubren comportamientos básicos, como pedir hablar con una persona o terminar la conversación; se pueden editar con cuidado, pero no crear ni borrar.",
+      "url": "semana-15.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "5. Gobierno, licencias y monitoreo",
+      "snippet": "Para el proyecto final, esto se traduce en preguntas concretas a TI: ¿hay un entorno de prueba?, ¿qué fuentes y conectores están permitidos?, ¿quién aprueba publicar?",
+      "url": "semana-15.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "6. Certificados opcionales",
+      "snippet": "La malla pide verificar esta semana las rutas de Microsoft Learn. Al 22-11-2026: la ruta Create agents in Microsoft Copilot Studio (nivel intermedio, cuatro módulos) entrega insignias de aprendizaje, no una certificación oficial. Además, Microsoft publicó en agosto de 2025 el Copilot Studio Agent Academy, un currículo gratuito y práctico por niveles.",
+      "url": "semana-15.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-15.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-15.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Copilot Studio",
+      "snippet": "Herramienta de bajo código de Microsoft para construir agentes",
+      "url": "semana-15.html#glosario-1-copilot-studio"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Fuente de conocimiento",
+      "snippet": "Sitio, archivo o repositorio que el agente consulta",
+      "url": "semana-15.html#glosario-2-fuente-de-conocimiento"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Tema (topic)",
+      "snippet": "Conversación diseñada con nodos de mensaje, pregunta y condición",
+      "url": "semana-15.html#glosario-3-tema-topic"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Tema de sistema",
+      "snippet": "Tema predefinido para comportamientos básicos, como escalar o terminar",
+      "url": "semana-15.html#glosario-4-tema-de-sistema"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Orquestación generativa",
+      "snippet": "El agente elige temas, herramientas y fuentes por su descripción",
+      "url": "semana-15.html#glosario-5-orquestacion-generativa"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Frase desencadenante",
+      "snippet": "Frase que activa un tema en la orquestación clásica",
+      "url": "semana-15.html#glosario-6-frase-desencadenante"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Allow ungrounded responses",
+      "snippet": "Ajuste que permite responder sin fuentes ni herramientas",
+      "url": "semana-15.html#glosario-7-allow-ungrounded-responses"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Copilot Credits",
+      "snippet": "Moneda de consumo de Copilot Studio",
+      "url": "semana-15.html#glosario-8-copilot-credits"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Entorno",
+      "snippet": "Espacio aislado de Power Platform para construir y probar",
+      "url": "semana-15.html#glosario-9-entorno"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Sesión escalada",
+      "snippet": "Conversación derivada a una persona",
+      "url": "semana-15.html#glosario-10-sesion-escalada"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-15.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 15 en el proyecto y usa este prompt:",
+      "url": "semana-15.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-15.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Acciones para agentes y gobierno de flujos",
+      "snippet": "Power Automate como acción de un agente de Copilot Studio, gobierno de flujos y modelos locales en concepto · Power Automate II: acciones para el agente de Copilot Studio, gobierno de flujos. Modelos locales solo en concepto",
+      "url": "semana-16.html"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana une las dos herramientas corporativas: el agente de Copilot Studio (semana 15) deja de solo responder y pasa a ejecutar acciones mediante flujos de Power Automate (semana 13). Es también el paso de \"lo hice funcionar\" a \"esto se puede operar en una organización\": ciclo de vida, entornos e inventario. Cierra el bloque 4 con el avance del proyecto final.",
+      "url": "semana-16.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "2. De responder a actuar",
+      "snippet": "Un agente que solo responde puede equivocarse en lo que dice; un agente que actúa puede equivocarse en lo que hace. La diferencia de riesgo es grande, y por eso esta semana se diseña con cuidado qué puede ejecutar el agente.",
+      "url": "semana-16.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "2.1 Requisitos del flujo",
+      "snippet": "Tabla 1. Para que un flujo funcione como herramienta del agente",
+      "url": "semana-16.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "3. Qué puede hacer solo el agente",
+      "snippet": "La guía de OpenAI (semana 5) y los riesgos de OWASP para agentes (semana 8) coinciden: las acciones de alto impacto, irreversibles o sensibles requieren intervención humana. Una forma práctica de decidir:",
+      "url": "semana-16.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4. Gobierno de flujos y agentes",
+      "snippet": "Un flujo que funciona en tu cuenta no es todavía una solución de la organización. Microsoft ofrece varias piezas para que lo sea:",
+      "url": "semana-16.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "5. Modelos locales, en concepto",
+      "snippet": "Un modelo local se ejecuta en un computador o servidor propio en vez de en la nube del proveedor. Herramientas como Ollama permiten descargar modelos abiertos y usarlos con una API compatible con las de OpenAI y Anthropic.",
+      "url": "semana-16.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "6. Preparación del examen del bloque 4",
+      "snippet": "El examen del bloque 4 (semanas 14 a 16) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0. Esta semana además muestras el avance del proyecto final.",
+      "url": "semana-16.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-16.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-16.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Flujo de agente",
+      "snippet": "Flujo de Power Automate que un agente de Copilot Studio llama como herramienta",
+      "url": "semana-16.html#glosario-1-flujo-de-agente"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Respuesta sincrónica",
+      "snippet": "El flujo devuelve el resultado en la misma conversación",
+      "url": "semana-16.html#glosario-2-respuesta-sincronica"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Herramienta a nivel de agente",
+      "snippet": "Acción que el orquestador decide cuándo usar",
+      "url": "semana-16.html#glosario-3-herramienta-a-nivel-de-agente"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Herramienta a nivel de tema",
+      "snippet": "Acción que solo se ejecuta en un paso de un tema",
+      "url": "semana-16.html#glosario-4-herramienta-a-nivel-de-tema"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Matriz de autonomía",
+      "snippet": "Clasificación de acciones según si el agente puede ejecutarlas solo",
+      "url": "semana-16.html#glosario-5-matriz-de-autonomia"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Solución (Power Platform)",
+      "snippet": "Paquete de componentes para moverlos entre entornos",
+      "url": "semana-16.html#glosario-6-solucion-power-platform"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Solución administrada",
+      "snippet": "Versión no editable que se despliega en prueba o producción",
+      "url": "semana-16.html#glosario-7-solucion-administrada"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Entorno administrado",
+      "snippet": "Entorno con controles premium de uso compartido, calidad e informes",
+      "url": "semana-16.html#glosario-8-entorno-administrado"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Modelo local",
+      "snippet": "Modelo que se ejecuta en un equipo propio",
+      "url": "semana-16.html#glosario-9-modelo-local"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Ollama",
+      "snippet": "Herramienta para descargar y ejecutar modelos abiertos localmente",
+      "url": "semana-16.html#glosario-10-ollama"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-16.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 16 en el proyecto y usa este prompt:",
+      "url": "semana-16.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría de los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-16.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Lovable o Replit y análisis de campañas",
+      "snippet": "Prototipos con Lovable o Replit, y marketing con IA: segmentación, análisis de mercado y clientes sintéticos con sus límites · Lovable o Replit. Marketing con IA: segmentación y análisis de mercado",
+      "url": "semana-17.html"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana junta dos cosas que usas o usarás en tu trabajo: construir rápido un prototipo que se pueda mostrar en un comité, y usar IA para segmentar, analizar el mercado y probar ideas de campaña. Lo segundo conecta directo con tu Oráculo de campañas y tus estudios con clientes sintéticos, que aquí se someten a la evidencia sobre sus límites.",
+      "url": "semana-17.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2. Prototipar con Lovable o Replit",
+      "snippet": "Lovable y Replit son plataformas donde describes una aplicación en lenguaje natural y un agente la construye: interfaz, base de datos, autenticación y publicación. Son agentes de programación (semana 7) empaquetados para personas que no programan.",
+      "url": "semana-17.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2.1 La lección de seguridad",
+      "snippet": "En 2025 se publicó una vulnerabilidad (CVE-2025-48757) en aplicaciones generadas con Lovable: muchas bases de datos conectadas no tenían bien configuradas las reglas de acceso por registro, y cualquiera podía consultar sus tablas sin iniciar sesión. Un investigador encontró 303 puntos expuestos en 170 proyectos, con correos, teléfonos y claves de API. El primer escáner de Lovable solo revisaba si existía una regla, no si funcionaba.",
+      "url": "semana-17.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "3. Segmentación con IA",
+      "snippet": "Hay dos formas muy distintas de \"segmentar con IA\", y confundirlas es un error frecuente:",
+      "url": "semana-17.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "4. Clientes sintéticos: promesa y límites",
+      "snippet": "Simular clientes con un LLM permite explorar reacciones a una oferta en minutos. La investigación muestra que funciona en parte:",
+      "url": "semana-17.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "5. Evaluar una campaña con IA, con método",
+      "snippet": "Pregunta de control. En una campaña de abono de sueldo, ¿qué paso del método se salta con más frecuencia y qué riesgo trae saltárselo?",
+      "url": "semana-17.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-17.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-17.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Prototipo",
+      "snippet": "Versión mínima para aprender y mostrar una idea, no para producción",
+      "url": "semana-17.html#glosario-1-prototipo"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Lovable / Replit",
+      "snippet": "Plataformas donde un agente construye aplicaciones a partir de descripciones",
+      "url": "semana-17.html#glosario-2-lovable-replit"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Reglas de acceso por registro (RLS)",
+      "snippet": "Reglas de la base de datos que limitan quién ve cada fila",
+      "url": "semana-17.html#glosario-3-reglas-de-acceso-por-registro-rls"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Clustering",
+      "snippet": "Agrupamiento no supervisado de ejemplos por similitud",
+      "url": "semana-17.html#glosario-4-clustering"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Segmentación",
+      "snippet": "División de clientes en grupos con necesidades o conductas parecidas",
+      "url": "semana-17.html#glosario-5-segmentacion"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Cliente sintético",
+      "snippet": "Persona simulada por un LLM para explorar reacciones",
+      "url": "semana-17.html#glosario-6-cliente-sintetico"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Fidelidad algorítmica",
+      "snippet": "Capacidad de un modelo de reproducir respuestas de subgrupos reales",
+      "url": "semana-17.html#glosario-7-fidelidad-algoritmica"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Silicon sample",
+      "snippet": "Muestra de respuestas generadas por un modelo en vez de personas",
+      "url": "semana-17.html#glosario-8-silicon-sample"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Prueba A/B",
+      "snippet": "Experimento que compara dos versiones con clientes reales asignados al azar",
+      "url": "semana-17.html#glosario-9-prueba-a-b"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Elaboración de perfiles",
+      "snippet": "Tratamiento automatizado para evaluar o predecir aspectos de una persona",
+      "url": "semana-17.html#glosario-10-elaboracion-de-perfiles"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-17.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 17 en el proyecto y usa este prompt:",
+      "url": "semana-17.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-17.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Caso de negocio, costos y adopción",
+      "snippet": "Caso de negocio de una iniciativa con IA: valor, costos por uso, adopción, casos reales de banca y mercado laboral · Caso de negocio, costos por uso, adopción, casos reales de banca, mercado laboral",
+      "url": "semana-18.html"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Esta semana mira todo el programa desde tu rol: no cómo se construye una solución de IA, sino cómo se justifica, se prioriza y se adopta. Es la semana más cercana a tus fichas pre-FUID y comités de priorización, y prepara el caso de negocio del proyecto final.",
+      "url": "semana-18.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "2. El potencial y la evidencia",
+      "snippet": "Las cifras de potencial son grandes y conviene leerlas como lo que son: estimaciones de lo que podría ocurrir, no resultados.",
+      "url": "semana-18.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3. Casos reales de banca y servicios financieros",
+      "snippet": "Pregunta de control. ¿Qué métricas habría incluido en el caso de negocio de Klarna para evitar el retroceso de 2025?",
+      "url": "semana-18.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4. El caso de negocio",
+      "snippet": "El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:",
+      "url": "semana-18.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4.1 Estructura",
+      "snippet": "Problema y dolor medido. Situación actual con cifras: tiempo, volumen, errores, reclamos. Fuente y fecha de corte.",
+      "url": "semana-18.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4.2 Costo total, no solo tokens",
+      "snippet": "El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:",
+      "url": "semana-18.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "5. Adopción y trabajo",
+      "snippet": "Una herramienta disponible no es una herramienta adoptada. El piloto del gobierno británico (semana 4) mostró que la utilidad variaba por profesión y que las personas con menos familiaridad con IA obtenían menos beneficio. El caso de Morgan Stanley muestra el camino contrario: evaluación previa, casos de uso concretos y uso medido.",
+      "url": "semana-18.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "5.1 Adopción",
+      "snippet": "Una herramienta disponible no es una herramienta adoptada. El piloto del gobierno británico (semana 4) mostró que la utilidad variaba por profesión y que las personas con menos familiaridad con IA obtenían menos beneficio. El caso de Morgan Stanley muestra el camino contrario: evaluación previa, casos de uso concretos y uso medido.",
+      "url": "semana-18.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "5.2 Mercado laboral",
+      "snippet": "El Foro Económico Mundial proyectó en enero de 2025 que entre 2025 y 2030 se crearían unos 170 millones de empleos y se desplazarían unos 92 millones, con un saldo neto de 78 millones; que cerca del 39% de las habilidades actuales cambiará; y que IA y datos es la habilidad de más rápido crecimiento. El Banco de Pagos Internacionales y el FMI advierten además que los efectos se distribuyen de forma desigual.",
+      "url": "semana-18.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-18.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-18.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Caso de negocio",
+      "snippet": "Argumento estructurado para decidir una inversión",
+      "url": "semana-18.html#glosario-1-caso-de-negocio"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Línea base",
+      "snippet": "Medición de la situación actual antes de la iniciativa",
+      "url": "semana-18.html#glosario-2-linea-base"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Costo total",
+      "snippet": "Todos los costos de construir, operar, gobernar y adoptar una solución",
+      "url": "semana-18.html#glosario-3-costo-total"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Costo por uso",
+      "snippet": "Costo variable que crece con el volumen de consultas",
+      "url": "semana-18.html#glosario-4-costo-por-uso"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Piloto",
+      "snippet": "Prueba acotada con usuarios reales para aprender antes de escalar",
+      "url": "semana-18.html#glosario-5-piloto"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Criterio de escalamiento",
+      "snippet": "Condición medible para ampliar o detener una iniciativa",
+      "url": "semana-18.html#glosario-6-criterio-de-escalamiento"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Gestión del cambio",
+      "snippet": "Acciones para que las personas adopten una nueva forma de trabajar",
+      "url": "semana-18.html#glosario-7-gestion-del-cambio"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Concentración de proveedores",
+      "snippet": "Dependencia de pocos proveedores de modelos",
+      "url": "semana-18.html#glosario-8-concentracion-de-proveedores"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Madurez en IA",
+      "snippet": "Capacidad de una organización para usar IA de forma sistemática y responsable",
+      "url": "semana-18.html#glosario-9-madurez-en-ia"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Reconversión",
+      "snippet": "Desarrollo de nuevas habilidades para tareas que cambian",
+      "url": "semana-18.html#glosario-10-reconversion"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-18.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 18 en el proyecto y usa este prompt:",
+      "url": "semana-18.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-18.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Construcción, pruebas y ficha pre-FUID",
+      "snippet": "Construcción y pruebas: acotar el alcance, construir el prototipo, probarlo con 10 casos y documentar riesgos y ficha pre-FUID · Construcción y pruebas",
+      "url": "semana-19.html"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Las semanas 19 y 20 son del proyecto final. Esta semana es de construcción: el apunte es más corto y funciona como guía de trabajo, porque casi todo lo que necesitas ya está en las 18 semanas anteriores. El objetivo es terminar la semana con un prototipo que funcione con datos ficticios, su set de 10 casos de prueba corrido y la ficha pre-FUID en borrador.",
+      "url": "semana-19.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "2. Recordatorio del proyecto",
+      "snippet": "Según la malla, el proyecto es una solución de IA para un dolor real de la Gerencia, implementable dentro del ecosistema corporativo y presentada como ficha pre-FUID. Las tres opciones eran el agente de demanda en Copilot Studio, el flujo de minutas automatizado con Power Automate y el asistente de propuesta de valor con RAG sobre normativa pública.",
+      "url": "semana-19.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "3. Acotar el alcance",
+      "snippet": "El riesgo más común de un proyecto final es querer resolver todo el problema. Con unas 5 horas de construcción, el alcance debe caber en una conversación o un flujo principal, con su camino feliz y sus casos difíciles.",
+      "url": "semana-19.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "4. Construir",
+      "snippet": "La guía de buenas prácticas de Claude Code lo resume bien para cualquier herramienta: define antes cómo vas a saber que está listo. Sin una verificación previa, el prototipo \"funciona\" porque lo dices tú.",
+      "url": "semana-19.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "5. Probar con 10 casos",
+      "snippet": "El set de 10 casos aplica la semana 9. Una distribución sugerida:",
+      "url": "semana-19.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "6. Riesgos, datos personales y ficha pre-FUID",
+      "snippet": "El análisis de riesgos usa tu checklist de la semana 3, y responde como mínimo:",
+      "url": "semana-19.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7. Uso responsable desde esta semana",
+      "snippet": "7. Uso responsable desde esta semana",
+      "url": "semana-19.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "8. Glosario",
+      "snippet": "8. Glosario",
+      "url": "semana-19.html#capitulo-8"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Alcance",
+      "snippet": "Lo que el prototipo hace y lo que deja fuera a propósito",
+      "url": "semana-19.html#glosario-1-alcance"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Camino feliz",
+      "snippet": "El caso normal de punta a punta, sin errores",
+      "url": "semana-19.html#glosario-2-camino-feliz"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Prototipo",
+      "snippet": "Versión mínima para demostrar y aprender, no para producción",
+      "url": "semana-19.html#glosario-3-prototipo"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Evidencia",
+      "snippet": "Registros, capturas y resultados que muestran que algo funciona",
+      "url": "semana-19.html#glosario-4-evidencia"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Set de casos de prueba",
+      "snippet": "Conjunto de casos con entrada, resultado esperado y criterio",
+      "url": "semana-19.html#glosario-5-set-de-casos-de-prueba"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Regresión",
+      "snippet": "Volver a correr los casos después de un cambio",
+      "url": "semana-19.html#glosario-6-regresion"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Matriz de autonomía",
+      "snippet": "Qué acciones puede hacer la solución sola y cuáles requieren persona",
+      "url": "semana-19.html#glosario-7-matriz-de-autonomia"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Ficha pre-FUID",
+      "snippet": "Formulario de la división para presentar una iniciativa a priorización",
+      "url": "semana-19.html#glosario-8-ficha-pre-fuid"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "9. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-19.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "10. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 19 en el proyecto y usa este prompt:",
+      "url": "semana-19.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores que más sirven para construir y probar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-19.html#fuentes"
+    },
+    {
+      "type": "week",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Defensa, evidencia y portafolio",
+      "snippet": "Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa · Defensa ante una persona, examen final oral y escrito",
+      "url": "semana-20.html"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "1. Cómo usar este apunte",
+      "snippet": "Última semana. Tres cosas: defender el proyecto ante una persona del banco, rendir el examen final oral y escrito con el evaluador externo, y cerrar el portafolio. Como la semana 19, este apunte es una guía de trabajo y de repaso.",
+      "url": "semana-20.html#capitulo-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "2. La presentación de 5 láminas",
+      "snippet": "Usa tu skill de PPT corporativo. Las cifras que no tengas validadas van como \"XX\" y se dice en voz alta. La demostración se hace con datos ficticios y con un plan B (capturas o video) por si falla la conexión.",
+      "url": "semana-20.html#capitulo-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "3. Preguntas probables del comité",
+      "snippet": "Si no sabes algo, dilo y propón cómo lo averiguarías. En la rúbrica del programa, \"predecir cuándo falla y proponer una alternativa\" es el nivel más alto de dominio conceptual.",
+      "url": "semana-20.html#capitulo-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "4. Repaso para el examen final",
+      "snippet": "Formato: parte oral a libro cerrado por voz y parte escrita, con el evaluador externo en un chat separado y sin contexto. El examen final suma la defensa del proyecto ante una persona del banco.",
+      "url": "semana-20.html#capitulo-4"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "5. Portafolio y cierre",
+      "snippet": "Pregunta de control. Si tuvieras que elegir una sola cosa del programa para llevar a tu equipo el próximo mes, ¿cuál sería y cómo medirías su impacto?",
+      "url": "semana-20.html#capitulo-5"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "6. Uso responsable desde esta semana",
+      "snippet": "6. Uso responsable desde esta semana",
+      "url": "semana-20.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "7. Glosario",
+      "snippet": "7. Glosario",
+      "url": "semana-20.html#capitulo-7"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Título-conclusión",
+      "snippet": "Título de lámina que dice la idea principal, no el tema",
+      "url": "semana-20.html#glosario-1-titulo-conclusion"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Demostración",
+      "snippet": "Uso en vivo del prototipo frente a la audiencia",
+      "url": "semana-20.html#glosario-2-demostracion"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Plan B",
+      "snippet": "Capturas o video por si la demostración falla",
+      "url": "semana-20.html#glosario-3-plan-b"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Rúbrica",
+      "snippet": "Pauta con la que el evaluador califica",
+      "url": "semana-20.html#glosario-4-rubrica"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Portafolio",
+      "snippet": "Conjunto de entregables y evidencias del programa",
+      "url": "semana-20.html#glosario-5-portafolio"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Piloto",
+      "snippet": "Prueba acotada con usuarios reales antes de escalar",
+      "url": "semana-20.html#glosario-6-piloto"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Brecha",
+      "snippet": "Tema del diagnóstico que no estaba logrado al inicio",
+      "url": "semana-20.html#glosario-7-brecha"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Defensa",
+      "snippet": "Presentación y respuesta a preguntas sobre el proyecto",
+      "url": "semana-20.html#glosario-8-defensa"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "8. Autoevaluación",
+      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "url": "semana-20.html#autoevaluacion"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "9. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 20 en el proyecto y usa este prompt:",
+      "url": "semana-20.html#tutor"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Bibliografía y ruta de lectura",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores más útiles para defender el proyecto y repasar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "url": "semana-20.html#fuentes"
+    }
+  ]
+}

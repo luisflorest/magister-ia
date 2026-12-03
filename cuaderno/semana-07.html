@@ -3,52 +3,394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Una comparación de agentes de programación es más informativa cuando evalúa el cambio y las pruebas en el mismo proyecto de ejemplo.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code; permisos, verificación y evidencia de productividad">
   <title>Codex, Antigravity y Claude Code · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="07">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 7 · Agentes III</span>
-        <h1>Codex, Antigravity y Claude Code</h1>
-        <p>Una comparación de agentes de programación es más informativa cuando evalúa el cambio y las pruebas en el mismo proyecto de ejemplo.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Del pedido a la revisión</a>
-          <a href="#tema-2">Comparación controlada</a>
-          <a href="#tema-3">Permisos y ejecución</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Del pedido a la revisión</h2>
-          <p>El flujo habitual incluye leer el proyecto, proponer cambios, editar y ejecutar verificaciones. Una instrucción concreta fija el objetivo y la condición observable de éxito. La persona revisa el diff, el alcance de los permisos y las pruebas realizadas.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Comparación controlada</h2>
-          <p>Para comparar Codex, Antigravity y Claude Code, usa la misma copia inicial, instrucciones equivalentes y los mismos casos de aceptación. Registra cambios fuera de alcance, fallas reproducibles, intervenciones humanas y calidad de la evidencia. Incluye los archivos que cambió cada agente.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Permisos y ejecución</h2>
-          <p>Trabaja en una copia de un repositorio ficticio. Acota lectura, escritura y acceso a red. Guarda versiones antes del cambio para revisar o revertir. Los comandos y dependencias merecen revisión antes de ejecutarse con permisos amplios.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 7 · Agentes III</span>
+    <h1>Codex, Antigravity y Claude Code</h1>
+    <p>Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code; permisos, verificación y evidencia de productividad</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Qué es un agente de programación</a>
+      <a href="#capitulo-3">Las tres herramientas</a>
+      <a href="#capitulo-4">Permisos y aislamiento</a>
+      <a href="#capitulo-5">Cómo trabajar bien con un agente de programación</a>
+      <a href="#capitulo-6">Qué dice la evidencia</a>
+      <a href="#capitulo-7">Comparar dos herramientas</a>
+      <a href="#capitulo-8">Uso responsable desde esta semana</a>
+      <a href="#capitulo-9">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Agentes III · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Los agentes de programación son hoy los agentes más maduros: leen archivos, ejecutan comandos y prueban lo que hacen. Para un gestor no programador son útiles por dos razones: permiten construir prototipos y automatizaciones pequeñas, y son el mejor laboratorio para entender permisos y verificación, que aplican a cualquier agente.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Describir qué hacen Claude Code, Codex y Antigravity, y en qué se parecen y difieren.</li>
+<li>Explicar los modos de permisos y el aislamiento (sandbox) de un agente de programación, y por qué importan.</li>
+<li>Interpretar con cuidado la evidencia de productividad y los benchmarks de programación.</li>
+<li>Comparar dos herramientas en una misma tarea con criterios verificables.</li>
+</ul></div>
+<p>Retoma la diferencia entre CLAUDE.md, AGENTS.md y skill (semana 6) y la evaluación (semana 9). La regla de la malla es estricta: estas herramientas se usan solo en el computador personal, nunca en el del banco ni con cuentas reales.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Qué es un agente de programación</h2>
+
+<p>Un agente de programación trabaja sobre una carpeta de proyecto: lee archivos, propone o hace cambios, ejecuta comandos en una terminal, corre pruebas y, si se le permite, usa git para registrar y publicar los cambios. Es el ciclo de la semana 5 (razonar, actuar, observar) aplicado a código, con una ventaja: <strong>el código se puede verificar ejecutándolo</strong>.</p>
+<p>Para ti, tareas razonables son: un script de Python que limpie un archivo CSV de datos ficticios, una página HTML con una calculadora de beneficios, ordenar y renombrar archivos de una carpeta, o el notebook de RAG de la semana 14.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué un agente de programación es más fácil de evaluar que un agente que redacta un informe?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Las tres herramientas</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-1">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Claude Code (Anthropic)&#39;;--label-3:&#39;Codex (OpenAI)&#39;;--label-4:&#39;Antigravity (Google)&#39;;">
+    <caption id="tbl-w07-1">Tabla 1. Posicionamiento general al 22-11-2026</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Claude Code (Anthropic)</th><th scope="col">Codex (OpenAI)</th><th scope="col">Antigravity (Google)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dónde funciona</th><td>Terminal, VS Code y JetBrains, aplicación de escritorio y navegador</td><td>Aplicación de ChatGPT, CLI, extensión para editores y nube; también desde Slack</td><td>Aplicación de escritorio con editor y vista de gestión de agentes; CLI y SDK desde la versión 2.0</td></tr>
+      <tr><th scope="row">Idea central</th><td>Agente en tu proyecto, con instrucciones, skills, hooks y subagentes</td><td>Agente vinculado a tu cuenta de ChatGPT, local o en la nube</td><td>Plataforma &quot;primero el agente&quot;: varios agentes en paralelo que entregan artefactos revisables</td></tr>
+      <tr><th scope="row">Instrucciones del proyecto</th><td>CLAUDE.md (puede leer AGENTS.md)</td><td>AGENTS.md</td><td>Base de conocimiento propia; reglas del proyecto</td></tr>
+      <tr><th scope="row">Modelos</th><td>Claude</td><td>Modelos de OpenAI</td><td>Gemini; en el lanzamiento también admitía Claude y GPT-OSS</td></tr>
+      <tr><th scope="row">Acceso</th><td>Requiere suscripción de Claude o cuenta de API</td><td>Planes de ChatGPT</td><td>Vista previa gratuita para personas en su lanzamiento (nov. 2025); planes de Google AI</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuentes: documentación de Claude Code, OpenAI (6-10-2025), Google (20-11-2025) y The Next Web (19-05-2026). Verificado el 22-11-2026; cambia seguido.</p>
+<p><strong>AGENTS.md</strong> merece una nota: es un formato abierto de instrucciones para agentes de programación (un &quot;README para agentes&quot;), administrado por la Agentic AI Foundation bajo la Linux Foundation y usado por Codex, Cursor, GitHub Copilot, Jules y otros. Si tu repositorio tiene AGENTS.md, Claude Code también lo lee. Así, un mismo archivo sirve para comparar herramientas en igualdad de condiciones.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Para el entregable, ¿qué archivo de instrucciones usarías para que Claude Code y Codex reciban exactamente las mismas reglas?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Permisos y aislamiento</h2>
+
+<p>Un agente de programación puede ejecutar comandos en tu computador. Por eso todas las herramientas ofrecen <strong>niveles de permiso</strong> y <strong>aislamiento</strong>:</p>
+<ul>
+<li><strong>Permisos por tipo de acción.</strong> En Claude Code, leer archivos dentro de la carpeta de trabajo no requiere aprobación; ejecutar comandos, modificar archivos o leer páginas web, sí, salvo excepciones configurables. Se pueden fijar reglas de permitir y negar.</li>
+<li><strong>Modos.</strong> Desde preguntar todo, hasta un modo automático en que un clasificador revisa lo riesgoso, o un modo de solo planificar sin tocar nada. Codex documenta modos equivalentes de aislamiento y aprobación.</li>
+<li><strong>Aislamiento (sandbox).</strong> Limita qué carpetas y qué red puede tocar el agente, aunque intente otra cosa.</li>
+<li><strong>Git como red de seguridad.</strong> Si el proyecto está en git, cada cambio se puede revisar y deshacer.</li>
+</ul>
+<div class="study-note"><p><strong>LA SEMANA 3 APLICADA</strong></p><p>Un agente de programación que lee una página web o un archivo descargado puede encontrar instrucciones escondidas. Si además tiene acceso a tus archivos y a internet, reúne la tríada letal. Los controles reales son los de esta sección: permisos, aislamiento y revisión de cambios; no la frase &quot;no hagas nada peligroso&quot;.</p></div>
+<p>Riesgos propios de esta categoría: instalar paquetes de software desconocidos que el agente sugiere, borrar o sobrescribir archivos, exponer claves o contraseñas que estén en la carpeta, y publicar código sin revisión.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Vas a pedirle a un agente que ordene tu carpeta de descargas personal. ¿Qué modo de permisos usarías y qué harías antes de empezar?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Cómo trabajar bien con un agente de programación</h2>
+
+<p>La guía de buenas prácticas de Claude Code resume la clave en tres ideas: decirle a Claude lo que no puede ver, darle una verificación que pueda ejecutar y hacer cumplir con mecanismos las reglas que no admiten excepciones.</p>
+<ol>
+<li><strong>Explorar y planificar antes de cambiar.</strong> Pide primero que lea y proponga un plan; revísalo.</li>
+<li><strong>Definir cómo se sabe que está listo.</strong> Una prueba, un resultado esperado o un archivo de ejemplo. Sin verificación, el agente declara éxito por su cuenta.</li>
+<li><strong>Pasos pequeños.</strong> Un cambio a la vez, revisado y guardado en git.</li>
+<li><strong>Reglas en el archivo de instrucciones.</strong> Convenciones y comandos en CLAUDE.md o AGENTS.md.</li>
+<li><strong>Revisar el resultado como si lo hubiera hecho otra persona.</strong> Leer el cambio, ejecutarlo y probar un caso límite.</li>
+</ol>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Pides un script que calcule la edad de clientes ficticios a partir de su fecha de nacimiento. ¿Qué verificación le darías al agente?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Qué dice la evidencia</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-2">
+  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Resultado&#39;;--label-3:&#39;Cómo leerlo&#39;;">
+    <caption id="tbl-w07-2">Tabla 2. Qué dice la evidencia</caption>
+    <thead><tr><th scope="col">Estudio</th><th scope="col">Resultado</th><th scope="col">Cómo leerlo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Peng y otros (2023), GitHub Copilot</th><td>Desarrolladores con la herramienta terminaron una tarea de programación 55,8% más rápido</td><td>Tarea acotada y controlada; no mide calidad ni mantenimiento</td></tr>
+      <tr><th scope="row">METR (10-07-2025), 16 desarrolladores expertos en sus propios proyectos</th><td>Con IA tardaron 19% más, aunque esperaban ir 24% más rápido y creían haberlo logrado</td><td>Herramientas de comienzos de 2025; METR dice que ya no refleja el impacto actual</td></tr>
+      <tr><th scope="row">METR (24-02-2026), actualización</th><td>Estimación de 18% más rápido en desarrolladores que repitieron, con intervalos muy amplios</td><td>Evidencia débil: muchos se negaron a trabajar sin IA, lo que sesga la muestra</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La lección no es si la IA acelera o no, sino que <strong>la percepción de velocidad no es una medición</strong>. Es la misma conclusión de la semana 4 con Copilot: medir el tiempo total, incluida la corrección.</p>
+<p>Los <strong>benchmarks</strong> como SWE-bench miden el porcentaje de problemas reales de GitHub que un modelo resuelve. SWE-bench Verified es un subconjunto de 500 casos revisados por personas. Sirven para comparar modelos, no para predecir cuánto le servirá a tu equipo una herramienta.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un proveedor dice que su agente &quot;resuelve 75% de SWE-bench Verified&quot;. ¿Qué te dice y qué no te dice para una iniciativa del banco?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Comparar dos herramientas</h2>
+
+<p>Para el entregable, elige una tarea pequeña con datos ficticios y resuélvela en dos herramientas con las mismas instrucciones (un mismo AGENTS.md y el mismo prompt).</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-3">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Cómo se mide&#39;;">
+    <caption id="tbl-w07-3">Tabla 2. Criterios de comparación</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Cómo se mide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Funciona</th><td>¿Pasa la verificación definida antes? ¿Y un caso límite?</td></tr>
+      <tr><th scope="row">Intervenciones</th><td>Cuántas veces tuviste que corregir o aclarar</td></tr>
+      <tr><th scope="row">Tiempo</th><td>Tiempo total hasta un resultado verificado</td></tr>
+      <tr><th scope="row">Transparencia</th><td>¿Mostró el plan y los cambios? ¿Pudiste revisar antes de aplicar?</td></tr>
+      <tr><th scope="row">Permisos</th><td>¿Qué pidió hacer? ¿Intentó algo fuera de la carpeta o instaló paquetes?</td></tr>
+      <tr><th scope="row">Calidad del código</th><td>¿Lo entiendes? ¿Otra persona podría mantenerlo?</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Propón una tarea para el entregable que sea útil para tu trabajo, que se pueda verificar en menos de cinco minutos y que use solo datos ficticios.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Codex, Antigravity y agentes similares se instalan solo en el computador personal, nunca en el del banco ni con cuentas reales.</li>
+<li>Trabaja en una carpeta dedicada, con git, sin claves ni documentos personales dentro.</li>
+<li>No aceptes instalar paquetes que no reconozcas; revisa el comando antes de aprobar.</li>
+<li>Ningún cambio se da por bueno sin ejecutar la verificación.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-4">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w07-4">Tabla 4. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-agente-de-programacion"><th scope="row">Agente de programación</th><td>Agente que lee, modifica y ejecuta código en un proyecto</td></tr>
+      <tr id="glosario-2-terminal-cli"><th scope="row">Terminal (CLI)</th><td>Interfaz de línea de comandos donde el agente ejecuta instrucciones</td></tr>
+      <tr id="glosario-3-sandbox"><th scope="row">Sandbox</th><td>Entorno aislado que limita archivos y red a los que accede el agente</td></tr>
+      <tr id="glosario-4-modo-de-permisos"><th scope="row">Modo de permisos</th><td>Configuración de qué acciones requieren aprobación</td></tr>
+      <tr id="glosario-5-git"><th scope="row">Git</th><td>Sistema que registra cada cambio y permite revisarlo o deshacerlo</td></tr>
+      <tr id="glosario-6-agents-md"><th scope="row">AGENTS.md</th><td>Formato abierto de instrucciones para agentes de programación</td></tr>
+      <tr id="glosario-7-verificacion"><th scope="row">Verificación</th><td>Prueba que confirma que el resultado cumple lo pedido</td></tr>
+      <tr id="glosario-8-benchmark"><th scope="row">Benchmark</th><td>Conjunto estándar de tareas para comparar modelos</td></tr>
+      <tr id="glosario-9-swe-bench-verified"><th scope="row">SWE-bench Verified</th><td>500 problemas reales de GitHub revisados por personas</td></tr>
+      <tr id="glosario-10-ensayo-aleatorizado"><th scope="row">Ensayo aleatorizado</th><td>Estudio que asigna al azar quién usa la herramienta, para medir su efecto</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w07-q1">
+    <summary>Pregunta 1: ¿Qué hace un agente de programación que no hace un chat?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q2">
+    <summary>Pregunta 2: Nombra una diferencia entre Claude Code, Codex y Antigravity.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q3">
+    <summary>Pregunta 3: ¿Qué es AGENTS.md y por qué sirve para comparar herramientas?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q4">
+    <summary>Pregunta 4: ¿Por qué los permisos y el aislamiento son controles y una instrucción no lo es?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q5">
+    <summary>Pregunta 5: ¿Qué riesgo trae que un agente instale paquetes por su cuenta?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q6">
+    <summary>Pregunta 6: ¿Por qué hay que darle al agente una verificación antes de que empiece?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q7">
+    <summary>Pregunta 7: ¿Qué encontró METR en 2025 y por qué su actualización de 2026 no es concluyente?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q8">
+    <summary>Pregunta 8: ¿Qué mide SWE-bench y por qué no predice el valor para tu equipo?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q9">
+    <summary>Pregunta 9: ¿Cómo usarías git como red de seguridad?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w07-q10">
+    <summary>Pregunta 10: Describe en voz alta la tarea y los criterios de tu entregable.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w07-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w07">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 7 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w07" class="prompt-pre"><code>Ya leí el apunte de la semana 7: Agentes III. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en permisos, aislamiento y verificación, y en cómo leer la evidencia de productividad. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> la misma tarea resuelta en dos herramientas (por ejemplo, Claude Code y Codex, o Claude Code y Antigravity), en el computador personal y con datos ficticios. Incluye el AGENTS.md común, el prompt, la verificación definida antes de empezar, la tabla de comparación de la sección 6 y la revisión de riesgos de cada herramienta.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana07_AgentesIII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer la guía de buenas prácticas de Claude Code (las secciones sobre verificación y reglas).</p><ul><li><a href="https://code.claude.com/docs/en/best-practices">Anthropic. Best practices for Claude Code. Inglés.</a></li></ul></li>
+<li><p>Leer el anuncio de Google Antigravity y el sitio de AGENTS.md.</p><ul><li><a href="https://developers.googleblog.com/en/build-with-google-antigravity-our-new-agentic-development-platform/">Google (20-11-2025). Build with Google Antigravity, our new agentic development platform. Google Developers Blog. Inglés.</a></li><li><a href="https://agents.md/">AGENTS.md. A simple, open format for guiding coding agents. Inglés.</a></li></ul></li>
+<li><p>Leer el estudio de METR de 2025 y su actualización de 2026.</p><ul><li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR (10-07-2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. Inglés.</a></li><li><a href="https://metr.org/blog/2026-02-24-uplift-update/">METR (24-02-2026). We are changing our developer productivity experiment design. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Documentación oficial</h3>
+<ul class="bibliography">
+  <li><a href="https://code.claude.com/docs/en/overview">Anthropic. Claude Code overview. Inglés.</a><p>Qué es Claude Code, dónde funciona y qué puede hacer. Base de la sección 3.</p></li>
+  <li><a href="https://code.claude.com/docs/en/best-practices">Anthropic. Best practices for Claude Code. Inglés.</a><p>Esencial. Contexto, verificación y reglas sin excepciones. Base de la sección 5.</p></li>
+  <li><a href="https://code.claude.com/docs/en/permissions">Anthropic. Configure permissions. Documentación de Claude Code. Inglés.</a><p>Permisos por tipo de acción, reglas y modos. Base de la sección 4.</p></li>
+  <li><a href="https://developers.openai.com/learn/codex">OpenAI. Codex: learn. OpenAI for Developers. Inglés.</a><p>Centro de aprendizaje de Codex, con enlaces a aislamiento, aprobaciones y AGENTS.md. Complementa las secciones 3 y 4.</p></li>
+  <li><a href="https://agents.md/">AGENTS.md. A simple, open format for guiding coding agents. Inglés.</a><p>Esencial. Qué es AGENTS.md y qué herramientas lo usan. Complementa la sección 3.</p></li>
+</ul>
+<h3>Anuncios y noticias</h3>
+<ul class="bibliography">
+  <li><a href="https://openai.com/index/codex-now-generally-available">OpenAI (6-10-2025). Codex is now generally available. Inglés.</a><p>Superficies de Codex, SDK, integración con Slack y planes. Complementa la sección 3.</p></li>
+  <li><a href="https://developers.googleblog.com/en/build-with-google-antigravity-our-new-agentic-development-platform/">Google (20-11-2025). Build with Google Antigravity, our new agentic development platform. Google Developers Blog. Inglés.</a><p>Esencial. Vista de gestión de agentes, artefactos y control del navegador. Base de la sección 3.</p></li>
+  <li><a href="https://thenextweb.com/news/google-antigravity-2-desktop-cli-sdk-io-2026">The Next Web (19-05-2026). Antigravity turns into a full agentic development platform with desktop app, CLI, and SDK. Inglés.</a><p>Novedades de Antigravity 2.0 y cambios de planes. Complementa la sección 3.</p></li>
+</ul>
+<h3>Estudios y benchmarks</h3>
+<ul class="bibliography">
+  <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR (10-07-2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. Inglés.</a><p>Esencial. El ensayo aleatorizado que encontró 19% más de tiempo con IA. Base de la sección 6.</p></li>
+  <li><a href="https://metr.org/blog/2026-02-24-uplift-update/">METR (24-02-2026). We are changing our developer productivity experiment design. Inglés.</a><p>Por qué sus nuevos datos son evidencia débil y cómo cambia el diseño. Complementa la sección 6.</p></li>
+  <li><a href="https://arxiv.org/abs/2302.06590">Peng, S., Kalliamvakou, E., Cihon, P. y Demirer, M. (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv:2302.06590. Inglés.</a><p>El experimento del 55,8% más rápido. Complementa la sección 6.</p></li>
+  <li><a href="https://www.swebench.com/">SWE-bench. Sitio oficial y tabla de resultados. Inglés.</a><p>Qué mide SWE-bench y SWE-bench Verified. Complementa la sección 6.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Misma tarea y copia inicial</li>
@@ -57,31 +399,58 @@
             <li>Revisión del diff</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Una página ficticia de solicitudes debe ordenar por estado y mantener el filtro al cambiar de vista. La comparación registra qué agente logró ambos comportamientos, qué modificó y qué pruebas corrió.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Un resumen convincente de una propia ejecución aporta menos evidencia que el código, el diff y las pruebas reproducibles.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">OpenAI · Codex</a></li>
-            <li><a href="https://antigravity.google/">Google · Antigravity</a></li>
-            <li><a href="https://code.claude.com/docs/en/overview">Anthropic · Claude Code</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
-          <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="07">
+  <h2 id="ciclo-heading">Seguimiento de la semana 7</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
+      <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

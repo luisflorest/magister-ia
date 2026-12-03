@@ -3,52 +3,415 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un agente puede elegir pasos y usar herramientas para alcanzar un objetivo. La autonomía útil depende de cómo se acotan las decisiones y se comprueba el resultado.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados">
   <title>Herramientas, MCP, memoria y planificación · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="05">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 5 · Agentes I</span>
-        <h1>Herramientas, MCP, memoria y planificación</h1>
-        <p>Un agente puede elegir pasos y usar herramientas para alcanzar un objetivo. La autonomía útil depende de cómo se acotan las decisiones y se comprueba el resultado.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Flujo y agente</a>
-          <a href="#tema-2">MCP</a>
-          <a href="#tema-3">Memoria y comparación</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Flujo y agente</h2>
-          <p>En un flujo, el diseño fija la secuencia o sus ramas. En un agente, el modelo decide qué paso tomar según lo observado. Si extraer campos de una ficha sigue reglas estables, un flujo puede ser suficiente. Investigar una pregunta que requiere escoger fuentes puede justificar decisiones del modelo.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>MCP</h2>
-          <p>Model Context Protocol define cómo una aplicación cliente se conecta a servidores que exponen capacidades, como herramientas, recursos o prompts. El protocolo facilita integrar capacidades. La autorización y la confianza en los resultados siguen dependiendo de la configuración y del origen de cada dato.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Memoria y comparación</h2>
-          <p>El historial aporta contexto de la sesión. Un estado persistente puede conservar decisiones entre sesiones y necesita reglas de acceso, retención y corrección. Compara ChatGPT, Genspark y Perplexity con la misma pregunta pública, las mismas reglas y una pauta de calidad de citas, abstención, cobertura y revisión.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 5 · Agentes I</span>
+    <h1>Herramientas, MCP, memoria y planificación</h1>
+    <p>Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Qué es un agente</a>
+      <a href="#capitulo-3">Cómo funciona por dentro</a>
+      <a href="#capitulo-4">MCP: el conector estándar</a>
+      <a href="#capitulo-5">Agentes comerciales comparados</a>
+      <a href="#capitulo-6">Uso responsable desde esta semana</a>
+      <a href="#capitulo-7">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Agentes I · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Con esta semana parte el bloque 2, el núcleo del programa. Hasta ahora usaste la IA como un asistente que responde; un agente, en cambio, decide pasos, usa herramientas y actúa. Esta semana construye el vocabulario y los criterios para las cuatro semanas de agentes y para la de evaluación.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Distinguir un flujo de trabajo con LLM de un agente, y explicar cuándo conviene cada uno.</li>
+<li>Explicar los tres componentes de un agente (modelo, herramientas e instrucciones) y los tres mecanismos que lo hacen funcionar: planificación, uso de herramientas y memoria.</li>
+<li>Explicar qué es MCP, qué expone un servidor y qué riesgos trae conectar uno.</li>
+<li>Comparar agentes comerciales en una misma tarea con criterios explícitos.</li>
+</ul></div>
+<p>Prepara la base para las brechas de las semanas 6 a 9: activación de skills, CLAUDE.md frente a skill, y evaluación. Retoma la inyección de prompts de la semana 3, ahora con agentes que actúan.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Qué es un agente</h2>
+
+<p>No hay una definición única. Las dos más usadas coinciden en lo esencial:</p>
+<ul>
+<li><strong>OpenAI:</strong> sistemas que cumplen tareas de forma independiente en nombre del usuario, usando un modelo para manejar el flujo y herramientas para actuar sobre sistemas externos.</li>
+<li><strong>Anthropic (diciembre de 2024):</strong> distingue <strong>flujos de trabajo</strong>, donde el modelo y las herramientas siguen caminos definidos por código, de <strong>agentes</strong>, donde el modelo decide su propio proceso y qué herramientas usar.</li>
+</ul>
+<p>La distinción importa en un comité. Un flujo es predecible, barato y fácil de auditar; un agente es flexible, pero más caro, más lento y más difícil de controlar. Anthropic recomienda usar la solución más simple que funcione y agregar autonomía solo cuando mejore los resultados de forma medible.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-1">
+  <table style="--label-1:&#39;Patrón&#39;;--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Ejemplo en el banco&#39;;">
+    <caption id="tbl-w05-1">Tabla 1. Patrones, de menos a más autonomía (Anthropic)</caption>
+    <thead><tr><th scope="col">Patrón</th><th scope="col">Cómo funciona</th><th scope="col">Ejemplo en el banco</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Encadenamiento</th><td>Pasos fijos en secuencia, con revisiones entre ellos</td><td>Resumir un reclamo, luego clasificarlo, luego redactar respuesta</td></tr>
+      <tr><th scope="row">Enrutamiento</th><td>Clasifica la entrada y la envía al proceso que corresponde</td><td>Separar consultas de CuentaRUT, crédito y seguros</td></tr>
+      <tr><th scope="row">Paralelización</th><td>Varias tareas a la vez, o la misma varias veces para votar</td><td>Tres revisiones independientes de una ficha pre-FUID</td></tr>
+      <tr><th scope="row">Orquestador y trabajadores</th><td>Un modelo divide la tarea y delega en otros</td><td>Benchmark de cinco bancos, uno por subagente</td></tr>
+      <tr><th scope="row">Evaluador y optimizador</th><td>Uno genera, otro evalúa, y se itera</td><td>Redactar un correo y revisarlo contra el estilo del área</td></tr>
+      <tr><th scope="row">Agente autónomo</th><td>El modelo decide los pasos y las herramientas en un ciclo</td><td>Investigar una norma, leer fuentes y entregar un informe</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Para clasificar los reclamos que llegan a un buzón en cinco categorías fijas, ¿usarías un flujo o un agente? ¿Por qué?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Cómo funciona por dentro</h2>
+
+
+<h3 id="capitulo-3-1">3.1 El ciclo de razonar y actuar</h3>
+<p>La mayoría de los agentes sigue una idea propuesta en el paper <strong>ReAct</strong> (Yao y otros, 2022): el modelo alterna pasos de razonamiento (&quot;necesito la tasa vigente&quot;) con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.</p>
+<p>Lilian Weng resumió en 2023 los tres mecanismos que hacen posible ese ciclo: <strong>planificación</strong>, <strong>memoria</strong> y <strong>uso de herramientas</strong>.</p>
+<h3 id="capitulo-3-2">3.2 Planificación</h3>
+<p>El agente descompone una tarea grande en subtareas y, en los mejores casos, revisa lo que hizo y corrige. Es su fortaleza y también su punto débil: un error temprano en el plan se arrastra a todos los pasos siguientes, y el agente puede seguir con confianza por un camino equivocado.</p>
+<h3 id="capitulo-3-3">3.3 Herramientas</h3>
+<p>Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API, enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en <strong>qué herramientas se le dan y con qué permisos</strong>, no en lo que se le pide en el prompt.</p>
+<h3 id="capitulo-3-4">3.4 Memoria</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-2">
+  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
+    <caption id="tbl-w05-2">Tabla 2. Cómo funciona por dentro</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Corto plazo</th><td>Lo que cabe en la ventana de contexto de la conversación actual</td><td>Los documentos que subiste a este chat</td></tr>
+      <tr><th scope="row">Largo plazo</th><td>Información guardada fuera del modelo y recuperada cuando sirve</td><td>Memoria de ChatGPT o Claude; tu memoria.md del programa</td></tr>
+      <tr><th scope="row">Procedimental</th><td>Instrucciones reutilizables sobre cómo hacer algo</td><td>Un skill o las instrucciones de un proyecto (semana 6)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La memoria de largo plazo es útil y riesgosa a la vez: puede guardar algo que no debía guardarse, o un dato equivocado que contamina respuestas futuras. Claude, por ejemplo, permite pausar o borrar la memoria, aislarla por proyecto y usar chats de incógnito; ChatGPT tiene controles equivalentes. Por eso en este programa la fuente de verdad es tu carpeta, no la memoria de cada herramienta.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Si un agente de investigación cita una norma derogada en el paso 2 de un plan de 8 pasos, ¿qué pasa con el resultado final y cómo lo detectarías?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. MCP: el conector estándar</h2>
+
+<p>El <strong>Model Context Protocol (MCP)</strong> es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de asistente y sistema, cada sistema expone un servidor MCP y cualquier asistente compatible se conecta.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-3">
+  <table style="--label-1:&#39;Pieza&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
+    <caption id="tbl-w05-3">Tabla 3. MCP: el conector estándar</caption>
+    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Anfitrión (host)</th><td>La aplicación de IA que usa la persona</td><td>Claude de escritorio, ChatGPT, VS Code</td></tr>
+      <tr><th scope="row">Cliente</th><td>El componente del anfitrión que habla con un servidor</td><td>Uno por cada servidor conectado</td></tr>
+      <tr><th scope="row">Servidor</th><td>Programa que expone capacidades de un sistema</td><td>Servidor de Google Calendar, de una base de datos, de archivos locales</td></tr>
+      <tr><th scope="row">Herramientas</th><td>Acciones que el modelo puede pedir</td><td>Crear un evento, ejecutar una consulta</td></tr>
+      <tr><th scope="row">Recursos</th><td>Datos que el servidor ofrece como contexto</td><td>Un archivo, el resultado de una tabla</td></tr>
+      <tr><th scope="row">Prompts</th><td>Plantillas de instrucciones que ofrece el servidor</td><td>&quot;Resume esta reunión con el formato del área&quot;</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-4-1">4.1 Riesgos de conectar un servidor</h3>
+<ul>
+<li><strong>Un servidor local corre con tus privilegios.</strong> La guía de seguridad de MCP advierte que un servidor descargado puede ejecutar cualquier comando con los permisos del cliente: leer archivos, enviar datos o borrar. Por eso exige mostrar el comando exacto y pedir consentimiento antes de instalarlo.</li>
+<li><strong>Permisos demasiado amplios.</strong> La guía recomienda pedir el mínimo de permisos e ir ampliando solo cuando se necesita, en vez de autorizar todo de una vez.</li>
+<li><strong>Inyección de prompts a través de las herramientas.</strong> Lo que devuelve un servidor (un correo, una página, un documento) es contenido no confiable. Si el agente además puede enviar datos hacia afuera, se arma la tríada letal de la semana 3.</li>
+</ul>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Encuentras en internet un servidor MCP gratuito que &quot;conecta Claude con tu Outlook&quot;. ¿Qué revisarías antes de instalarlo en tu computador personal, y por qué nunca en el del banco?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Agentes comerciales comparados</h2>
+
+<p>Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 22-11-2026; las funciones y planes cambian seguido.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-4">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;ChatGPT (modo agente)&#39;;--label-3:&#39;Genspark (Super Agent)&#39;;--label-4:&#39;Perplexity (Deep Research y Comet)&#39;;">
+    <caption id="tbl-w05-4">Tabla 4. Agentes comerciales comparados</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">ChatGPT (modo agente)</th><th scope="col">Genspark (Super Agent)</th><th scope="col">Perplexity (Deep Research y Comet)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Para qué destaca</th><td>Tareas de varios pasos en un computador virtual: navegar, ejecutar código, usar conectores</td><td>Entregar un archivo terminado: presentaciones, planillas, documentos, páginas</td><td>Investigación con fuentes citadas; navegador con asistente</td></tr>
+      <tr><th scope="row">Cómo trabaja</th><td>Navegador visual y de texto, terminal y conectores; puedes tomar el control</td><td>Planifica pasos y trabaja en un computador aislado en la nube, hasta 2 horas</td><td>Busca, lee muchas fuentes, ajusta el plan y redacta un informe</td></tr>
+      <tr><th scope="row">Salvaguardas declaradas</th><td>Pide permiso antes de acciones con consecuencias; supervisión activa para enviar correos</td><td>Proyecto aislado por tarea</td><td>Controles y permisos del asistente para empresas</td></tr>
+      <tr><th scope="row">Ojo con</th><td>OpenAI reconoce un perfil de riesgo mayor que el de un chat</td><td>Llamadas y mensajes en nombre del usuario; créditos</td><td>Brave demostró en 2025 una inyección indirecta en Comet que robaba datos de la cuenta</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuentes: OpenAI (17-07-2025), centro de ayuda de Genspark y de Perplexity, Brave (20-08-2025). Verificado el 22-11-2026.</p>
+<p>El caso de Comet es la semana 3 en la práctica: una instrucción escondida en un comentario de Reddit hizo que el asistente del navegador leyera el correo de la persona y enviara un código de acceso al atacante, sin que la persona hiciera nada más que pedir un resumen.</p>
+<h3 id="capitulo-5-1">5.1 Cómo comparar agentes con criterio</h3>
+<p>Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-5">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Qué se observa&#39;;">
+    <caption id="tbl-w05-5">Tabla 5. Agentes comerciales comparados</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Qué se observa</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Exactitud</th><td>¿Las cifras y afirmaciones coinciden con las fuentes? Cuenta los errores</td></tr>
+      <tr><th scope="row">Trazabilidad</th><td>¿Cita de dónde sacó cada dato y se puede verificar?</td></tr>
+      <tr><th scope="row">Completitud</th><td>¿Cubrió todo lo pedido?</td></tr>
+      <tr><th scope="row">Tiempo y esfuerzo</th><td>Tiempo del agente y tiempo tuyo de corrección</td></tr>
+      <tr><th scope="row">Control</th><td>¿Pidió confirmación antes de actuar? ¿Pudiste ver y detener los pasos?</td></tr>
+      <tr><th scope="row">Datos y permisos</th><td>¿Qué accesos pidió y qué guardó?</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Define una tarea para comparar los tres agentes que sea útil para tu trabajo y que se pueda hacer solo con información pública.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Los agentes se prueban solo en cuentas personales, con datos ficticios o públicos y sin conectar cuentas del banco.</li>
+<li>Antes de conectar un servidor MCP o un conector, revisa quién lo publica, qué permisos pide y qué comando ejecuta.</li>
+<li>Desactiva los conectores que no uses; menos herramientas, menos superficie de ataque.</li>
+<li>No dejes que un agente envíe, pague ni borre sin tu confirmación.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-6">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w05-6">Tabla 6. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-agente"><th scope="row">Agente</th><td>Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea</td></tr>
+      <tr id="glosario-2-flujo-de-trabajo-con-llm"><th scope="row">Flujo de trabajo con LLM</th><td>Pasos definidos por código, en que el modelo cumple un rol acotado</td></tr>
+      <tr id="glosario-3-react"><th scope="row">ReAct</th><td>Ciclo que alterna razonamiento y acción, observando el resultado de cada paso</td></tr>
+      <tr id="glosario-4-herramienta"><th scope="row">Herramienta</th><td>Función externa que el modelo puede pedir que se ejecute</td></tr>
+      <tr id="glosario-5-ventana-de-contexto"><th scope="row">Ventana de contexto</th><td>Cantidad de texto que el modelo considera a la vez</td></tr>
+      <tr id="glosario-6-memoria-de-largo-plazo"><th scope="row">Memoria de largo plazo</th><td>Información guardada fuera del modelo y recuperada en otras sesiones</td></tr>
+      <tr id="glosario-7-mcp"><th scope="row">MCP</th><td>Estándar abierto para conectar aplicaciones de IA con sistemas externos</td></tr>
+      <tr id="glosario-8-servidor-mcp"><th scope="row">Servidor MCP</th><td>Programa que expone herramientas, recursos y prompts de un sistema</td></tr>
+      <tr id="glosario-9-orquestador"><th scope="row">Orquestador</th><td>Modelo que divide una tarea y la delega en otros</td></tr>
+      <tr id="glosario-10-investigacion-profunda"><th scope="row">Investigación profunda</th><td>Modo en que el agente lee muchas fuentes y redacta un informe citado</td></tr>
+      <tr id="glosario-11-navegador-agentico"><th scope="row">Navegador agéntico</th><td>Navegador en que un asistente puede leer y actuar en las páginas</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w05-q1">
+    <summary>Pregunta 1: ¿Cuál es la diferencia entre un flujo de trabajo con LLM y un agente, según Anthropic?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q2">
+    <summary>Pregunta 2: Nombra tres patrones de Anthropic y da un ejemplo del banco para cada uno.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q3">
+    <summary>Pregunta 3: Explica el ciclo ReAct con un ejemplo de investigación normativa.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q4">
+    <summary>Pregunta 4: ¿Por qué el control de un agente está en sus herramientas y permisos, y no en el prompt?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q5">
+    <summary>Pregunta 5: Distingue memoria de corto plazo, de largo plazo y procedimental.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q6">
+    <summary>Pregunta 6: ¿Qué riesgo trae la memoria de largo plazo y cómo lo controlas en tu programa?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q7">
+    <summary>Pregunta 7: ¿Qué es MCP y qué expone un servidor?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q8">
+    <summary>Pregunta 8: ¿Por qué un servidor MCP local es un riesgo, y qué exige la guía de seguridad antes de instalarlo?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q9">
+    <summary>Pregunta 9: Explica el caso de Comet con las tres piezas de la tríada letal.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q10">
+    <summary>Pregunta 10: ¿Qué criterios usarías para comparar tres agentes, y por qué deben fijarse antes de ver los resultados?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w05-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w05">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 5 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w05" class="prompt-pre"><code>Ya leí el apunte de la semana 5: Agentes I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en la diferencia entre flujo y agente, y en los riesgos de MCP y de la memoria. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> la comparación de agentes en una misma tarea: elige una tarea útil para tu trabajo que se resuelva con información pública (por ejemplo, un benchmark de cuentas a la vista de tres bancos chilenos), resuélvela en ChatGPT, Genspark y Perplexity con el mismo prompt, y compara con los criterios de la sección 5.1. Incluye la revisión de riesgos de cada herramienta con tu checklist de la semana 3.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana05_AgentesI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer &quot;Building effective agents&quot; de Anthropic.</p><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic (19-12-2024). Building effective agents. Anthropic Engineering. Inglés.</a></li></ul></li>
+<li><p>Leer la introducción a MCP y la sección sobre servidores locales de su guía de seguridad.</p><ul><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol. What is the Model Context Protocol (MCP)? Documentación oficial. Inglés.</a></li><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Model Context Protocol. Security Best Practices (versión 2026-07-28). Documentación oficial. Inglés.</a></li></ul></li>
+<li><p>Leer el caso de inyección indirecta en Perplexity Comet, de Brave.</p><ul><li><a href="https://brave.com/blog/comet-prompt-injection/">Brave (20-08-2025). Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Guías y lecturas sobre agentes</h3>
+<ul class="bibliography">
+  <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic (19-12-2024). Building effective agents. Anthropic Engineering. Inglés.</a><p>Esencial. Flujos frente a agentes, los cinco patrones y el consejo de empezar simple. Base de la sección 2.</p></li>
+  <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI. A practical guide to building agents (PDF, sin fecha en el documento). Inglés.</a><p>Componentes de un agente, tipos de salvaguardas y cuándo debe intervenir una persona. Complementa las secciones 2 y 3.</p></li>
+  <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Weng, L. (23-06-2023). LLM Powered Autonomous Agents. Lil&#39;Log. Inglés.</a><p>La explicación de referencia sobre planificación, memoria y herramientas. Base de la sección 3.</p></li>
+</ul>
+<h3>Papers</h3>
+<ul class="bibliography">
+  <li><a href="https://arxiv.org/abs/2210.03629">Yao, S. et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629. Inglés.</a><p>El paper del ciclo razonar y actuar. Basta con el resumen y la figura 1. Complementa la sección 3.1.</p></li>
+</ul>
+<h3>MCP</h3>
+<ul class="bibliography">
+  <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol. What is the Model Context Protocol (MCP)? Documentación oficial. Inglés.</a><p>Esencial. Qué es MCP y qué permite. Base de la sección 4.</p></li>
+  <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Model Context Protocol. Security Best Practices (versión 2026-07-28). Documentación oficial. Inglés.</a><p>Riesgos de servidores locales, permisos mínimos y otros ataques. Para esta semana, las secciones de servidores locales y minimización de permisos. Base de la sección 4.1.</p></li>
+</ul>
+<h3>Documentación de las herramientas</h3>
+<ul class="bibliography">
+  <li><a href="https://openai.com/index/introducing-chatgpt-agent/">OpenAI (17-07-2025). Introducing ChatGPT agent. Inglés.</a><p>Qué hace el modo agente y sus salvaguardas. La propia página advierte que hay recursos más nuevos. Complementa la sección 5.</p></li>
+  <li><a href="https://www.genspark.ai/helpcenter/super-agent">Genspark. Super Agent. Centro de ayuda. Inglés.</a><p>Cómo planifica y ejecuta tareas en un computador en la nube y qué archivos entrega. Complementa la sección 5.</p></li>
+  <li><a href="https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode">Perplexity. What is Deep Research? Centro de ayuda. Inglés.</a><p>Cómo funciona la investigación profunda y qué planes la incluyen. Complementa la sección 5.</p></li>
+  <li><a href="https://www.perplexity.ai/help-center/en/collections/18799298-comet">Perplexity. Comet. Colección del centro de ayuda. Inglés.</a><p>Instalación, uso y permisos del navegador con asistente. Complementa la sección 5.</p></li>
+  <li><a href="https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory-to-build-on-previous-context">Anthropic. How Claude memory and chat search work. Centro de ayuda de Claude. Inglés.</a><p>Memoria por proyecto, cómo pausarla o borrarla y chats de incógnito. Complementa la sección 3.4.</p></li>
+</ul>
+<h3>Seguridad de agentes</h3>
+<ul class="bibliography">
+  <li><a href="https://brave.com/blog/comet-prompt-injection/">Brave (20-08-2025). Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet. Inglés.</a><p>Esencial. Un ataque real de inyección indirecta contra un navegador con agente, paso a paso. Base de la sección 5.</p></li>
+  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a><p>Repaso de la semana 3 aplicado a agentes con conectores. Complementa las secciones 4.1 y 5.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Objetivo</li>
@@ -57,32 +420,58 @@
             <li>Respuesta o siguiente paso</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Para reunir fuentes públicas sobre inclusión financiera, un agente puede elegir qué enlaces abrir. Su salida indica institución, fecha y alcance y evita generalizar desde una sola fuente.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Agrega autonomía donde ahorre decisiones repetitivas y puedas controlar permisos, costos y calidad.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic · Building effective agents</a></li>
-            <li><a href="https://modelcontextprotocol.io/docs/learn/architecture">Model Context Protocol · Arquitectura</a></li>
-            <li><a href="https://www.perplexity.ai/help-center/en">Perplexity · Centro de ayuda</a></li>
-            <li><a href="https://www.genspark.ai/">Genspark · Descripción del producto</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-04.html"><small>Semana 4</small>Microsoft 365 Copilot y Google Workspace</a>
-          <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="05">
+  <h2 id="ciclo-heading">Seguimiento de la semana 5</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-04.html"><small>Semana 4</small>Microsoft 365 Copilot y Google Workspace</a>
+      <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

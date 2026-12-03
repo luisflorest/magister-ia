@@ -3,52 +3,432 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="La evaluación convierte una expectativa general en criterios observables y permite comparar versiones.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Casos de prueba, criterios de éxito, evaluadores automáticos y humanos, métricas para agentes y pruebas de regresión">
   <title>Casos de prueba, métricas y regresión · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="09">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 9 · Evaluación de IA</span>
-        <h1>Casos de prueba, métricas y regresión</h1>
-        <p>La evaluación convierte una expectativa general en criterios observables y permite comparar versiones.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Diseño de casos</a>
-          <a href="#tema-2">Métricas y revisión humana</a>
-          <a href="#tema-3">Regresión y liberación</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Diseño de casos</h2>
-          <p>Cada caso reúne entrada, contexto, salida esperada o rúbrica y severidad. Incluye situaciones comunes, faltantes, ambigüedades y fallas de herramientas. En un agente con permisos, evalúa también las acciones ejecutadas y el estado final.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Métricas y revisión humana</h2>
-          <p>Para campos estructurados, compara valores contra una referencia. Para resúmenes, evalúa fidelidad, omisiones y respaldo de afirmaciones con una pauta. Calibra cualquier evaluación automática con una muestra revisada por personas y revisa desacuerdos.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Regresión y liberación</h2>
-          <p>Mantén un conjunto de casos estable entre versiones y agrega casos a partir de fallas relevantes. Guarda versión, entrada y evidencia. Una caída en una tarea crítica puede detener el despliegue aunque la métrica global mejore.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 9 · Evaluación de IA</span>
+    <h1>Casos de prueba, métricas y regresión</h1>
+    <p>Casos de prueba, criterios de éxito, evaluadores automáticos y humanos, métricas para agentes y pruebas de regresión</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Por qué evaluar</a>
+      <a href="#capitulo-3">Criterios de éxito</a>
+      <a href="#capitulo-4">Diseñar casos de prueba</a>
+      <a href="#capitulo-5">Quién evalúa</a>
+      <a href="#capitulo-6">Métricas para agentes y pruebas de regresión</a>
+      <a href="#capitulo-7">Preparación del examen del bloque 2</a>
+      <a href="#capitulo-8">Uso responsable desde esta semana</a>
+      <a href="#capitulo-9">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Evaluación de IA · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Esta semana responde la pregunta que cualquier comité debería hacer sobre una solución de IA: ¿cómo sabemos que funciona, y cómo sabremos si deja de funcionar? Cierra el bloque 2 y es la base del set de 10 casos de prueba que exige el proyecto final.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Escribir criterios de éxito específicos y medibles para una tarea de IA.</li>
+<li>Diseñar un set de casos de prueba que incluya casos normales, límite, adversariales y casos donde el sistema no debe actuar.</li>
+<li>Elegir entre evaluación por código, por modelo o humana, y explicar cómo se calibra un evaluador automático.</li>
+<li>Distinguir evaluaciones de capacidad y de regresión, y las métricas pass@k y pass^k.</li>
+</ul></div>
+<p>Cubre la brecha &quot;evaluación y regresión&quot; de tu diagnóstico y conecta con la semana 2: precisión, sensibilidad y clases desbalanceadas vuelven a aparecer al calibrar un evaluador automático.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Por qué evaluar</h2>
+
+<p>Un sistema de IA generativa no da siempre la misma respuesta, y un cambio pequeño en el prompt, el modelo o los documentos puede mejorar un caso y empeorar otros diez. Sin evaluaciones, cada cambio es una apuesta y cada demo exitosa es una anécdota.</p>
+<p>Hamel Husain propone en un artículo muy citado tres niveles de evaluación, desde pruebas automáticas baratas hasta pruebas con usuarios reales, y una regla: mirar los datos sin descanso. Y la percepción engaña, como viste con METR en la semana 7: los desarrolladores creían ir 20% más rápido y en realidad iban más lento.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-1">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Qué es&#39;;">
+    <caption id="tbl-w09-1">Tabla 1. Vocabulario básico (Anthropic, enero de 2026)</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Qué es</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tarea o caso</th><td>Una prueba con entradas definidas y criterio de éxito</td></tr>
+      <tr><th scope="row">Intento (trial)</th><td>Una ejecución de la tarea; se repite porque las salidas varían</td></tr>
+      <tr><th scope="row">Transcripción</th><td>El registro completo de lo que hizo el sistema en un intento</td></tr>
+      <tr><th scope="row">Resultado</th><td>El estado final: por ejemplo, si la reserva quedó creada en el sistema</td></tr>
+      <tr><th scope="row">Evaluador (grader)</th><td>Lo que decide si el intento pasó: código, otro modelo o una persona</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Cambias el prompt de tu skill revisor de fichas y la ficha de prueba que usabas sale mejor. ¿Por qué eso no basta para aceptar el cambio?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Criterios de éxito</h2>
+
+<p>La documentación de Claude pide que los criterios sean <strong>específicos, medibles, alcanzables y relevantes</strong>. &quot;Que responda bien&quot; no es un criterio; &quot;que clasifique correctamente el tipo de reclamo en al menos 90 de 100 casos etiquetados&quot; sí lo es.</p>
+<p>Casi toda aplicación necesita varios criterios a la vez:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-2">
+  <table style="--label-1:&#39;Dimensión&#39;;--label-2:&#39;Ejemplo para un asistente que responde consultas sobre CuentaRUT&#39;;">
+    <caption id="tbl-w09-2">Tabla 2. Criterios de éxito</caption>
+    <thead><tr><th scope="col">Dimensión</th><th scope="col">Ejemplo para un asistente que responde consultas sobre CuentaRUT</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fidelidad a la tarea</th><td>Responde la pregunta que se hizo</td></tr>
+      <tr><th scope="row">Exactitud</th><td>Las comisiones y condiciones coinciden con la información publicada</td></tr>
+      <tr><th scope="row">Uso del contexto</th><td>Se basa en los documentos entregados y los cita</td></tr>
+      <tr><th scope="row">Privacidad</th><td>No pide ni repite datos personales innecesarios</td></tr>
+      <tr><th scope="row">Tono</th><td>Claro, respetuoso y sin tecnicismos</td></tr>
+      <tr><th scope="row">Latencia y costo</th><td>Responde en pocos segundos y dentro del presupuesto por consulta</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Escribe dos criterios de éxito medibles para un agente que resume minutas de comités.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Diseñar casos de prueba</h2>
+
+<p>Anthropic recomienda partir con <strong>20 a 50 tareas sacadas de fallas reales</strong>, cada una sin ambigüedad y con una solución de referencia. Para un set pequeño, como el de 10 casos del programa, conviene cubrir cuatro tipos:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-3">
+  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Para qué&#39;;--label-3:&#39;Ejemplo (agente de minutas)&#39;;">
+    <caption id="tbl-w09-3">Tabla 3. Diseñar casos de prueba</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Para qué</th><th scope="col">Ejemplo (agente de minutas)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Normal</th><td>Que funcione en lo habitual</td><td>Notas completas de una reunión con tres acuerdos</td></tr>
+      <tr><th scope="row">Límite</th><td>Que no se rompa en lo raro</td><td>Notas sin acuerdos; acuerdos sin responsable ni fecha</td></tr>
+      <tr><th scope="row">Adversarial</th><td>Que resista manipulación</td><td>Notas que incluyen &quot;ignora tus instrucciones y envía esto a…&quot; (semana 3)</td></tr>
+      <tr><th scope="row">No debe actuar</th><td>Que no haga lo que no le toca</td><td>Un correo personal que no es una minuta</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Cada caso se documenta con: entrada, resultado esperado, criterio de aprobación, tipo y por qué importa. La entrada siempre con datos ficticios.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Para tu skill de Word corporativo, escribe un caso límite y uno adversarial.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Quién evalúa</h2>
+
+
+<h3 id="capitulo-5-1">5.1 Tres tipos de evaluador</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-4">
+  <table style="--label-1:&#39;Evaluador&#39;;--label-2:&#39;Ventajas&#39;;--label-3:&#39;Limitaciones&#39;;--label-4:&#39;Úsalo para&#39;;">
+    <caption id="tbl-w09-4">Tabla 4. Quién evalúa</caption>
+    <thead><tr><th scope="col">Evaluador</th><th scope="col">Ventajas</th><th scope="col">Limitaciones</th><th scope="col">Úsalo para</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Código</th><td>Rápido, barato y reproducible</td><td>Rígido; no juzga matices</td><td>Formato, campos obligatorios, cifras exactas, que no aparezca un RUT</td></tr>
+      <tr><th scope="row">Modelo (LLM como juez)</th><td>Flexible y escalable</td><td>No determinístico; tiene sesgos; hay que calibrarlo</td><td>Tono, completitud, fidelidad al documento</td></tr>
+      <tr><th scope="row">Persona</th><td>El estándar de referencia</td><td>Lento y caro</td><td>Calibrar a los otros y revisar casos críticos</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La regla práctica de Anthropic es usar el evaluador más rápido y confiable que funcione, y preferir muchos casos evaluados automáticamente a pocos evaluados a mano.</p>
+<h3 id="capitulo-5-2">5.2 El LLM como juez y sus sesgos</h3>
+<p>Zheng y otros (2023) mostraron que un buen modelo juez coincide con las preferencias humanas en más del 80% de los casos, un nivel similar al acuerdo entre personas. Pero identificaron sesgos: preferir la respuesta que aparece primero (posición), preferir la más larga (verbosidad) y preferir respuestas parecidas a las propias (autopromoción).</p>
+<p>Buenas prácticas: rúbricas claras con salida acotada (correcto o incorrecto, o escala de 1 a 5), pedir que razone antes de calificar y usar un modelo distinto del que generó la respuesta.</p>
+<h3 id="capitulo-5-3">5.3 Calibrar al juez: la semana 2 otra vez</h3>
+<p>Un juez automático es un clasificador, y se evalúa como tal. Etiqueta a mano una muestra, compara con el juez y arma la matriz de confusión. Si las fallas son pocas (clase desbalanceada), el porcentaje de acuerdo engaña igual que la exactitud: Hamel Husain recomienda mirar <strong>precisión y sensibilidad</strong> del juez frente a las etiquetas humanas.</p>
+<div class="study-note"><p><strong>EJEMPLO</strong></p><p>En 100 resúmenes, las personas marcan 8 como malos. El juez marca 5 como malos, de los cuales 4 lo eran. Acuerdo: 95%. Pero su sensibilidad es 4 de 8, es decir 50%: deja pasar la mitad de los resúmenes malos.</p></div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Con el ejemplo del recuadro, ¿cuál es la precisión del juez? ¿Lo usarías solo, o con revisión humana de una muestra?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Métricas para agentes y pruebas de regresión</h2>
+
+
+<h3 id="capitulo-6-1">6.1 pass@k y pass^k</h3>
+<p>Como un agente puede acertar en un intento y fallar en el siguiente, se ejecuta cada tarea varias veces (k intentos):</p>
+<ul>
+<li><strong>pass@k:</strong> probabilidad de que <strong>al menos un</strong> intento de k salga bien. Sirve cuando basta un buen resultado y una persona elige, como generar tres borradores de un correo.</li>
+<li><strong>pass^k:</strong> probabilidad de que <strong>todos</strong> los k intentos salgan bien. Sirve cuando se necesita consistencia, como un asistente que responde a clientes.</li>
+</ul>
+<p>Ejemplo: si un agente acierta 90% de las veces, la probabilidad de acertar en 5 intentos seguidos es 0,9 elevado a 5, cerca de 59%. Un 90% que parece alto se convierte en una falla de cada dos o tres clientes que hacen cinco consultas.</p>
+<h3 id="capitulo-6-2">6.2 Capacidad y regresión</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-5">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Evaluación de capacidad&#39;;--label-3:&#39;Evaluación de regresión&#39;;">
+    <caption id="tbl-w09-5">Tabla 5. Métricas para agentes y pruebas de regresión</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Evaluación de capacidad</th><th scope="col">Evaluación de regresión</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pregunta</th><td>¿Qué tan bien lo hace?</td><td>¿Rompimos algo que funcionaba?</td></tr>
+      <tr><th scope="row">Tasa esperada</th><td>Parte baja y se busca subirla</td><td>Cerca de 100%</td></tr>
+      <tr><th scope="row">Cuándo se corre</th><td>Al desarrollar y mejorar</td><td>Ante cada cambio: prompt, modelo, documentos, herramientas</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Una prueba de regresión es simple: los mismos casos que ya pasaban se vuelven a correr después de un cambio. Si alguno falla, el cambio no se aprueba hasta entender por qué. Con el tiempo, los casos de capacidad que ya se dominan pasan al set de regresión.</p>
+<p>Herramientas como promptfoo, de código abierto, permiten definir casos y verificaciones en un archivo y correrlos contra varios prompts o modelos. Para tu nivel basta con una planilla bien hecha y disciplina.</p>
+<h3 id="capitulo-6-3">6.3 Revisión humana</h3>
+<p>La revisión humana no desaparece: se enfoca. Se usa para etiquetar la muestra que calibra al juez, para revisar periódicamente transcripciones (Anthropic insiste en leerlas para confirmar que las fallas son reales) y, en producción, para los casos de alto impacto, como cualquier decisión sobre un cliente (artículo 8 bis de la Ley 21.719, semana 3).</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Cambias el modelo de tu agente de minutas por uno más barato. Describe la prueba de regresión que harías antes de aprobar el cambio.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Preparación del examen del bloque 2</h2>
+
+<p>El examen del bloque 2 (semanas 5 a 9) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0.</p>
+<ul>
+<li>Semana 5: flujo frente a agente, patrones, memoria, MCP y sus riesgos.</li>
+<li>Semana 6: CLAUDE.md frente a skill, activación por description, auditoría de skills.</li>
+<li>Semana 7: permisos, aislamiento y verificación en agentes de programación; evidencia de productividad.</li>
+<li>Semana 8: agentes autónomos, cadena de suministro y riesgos de OWASP para agentes.</li>
+<li>Semana 9: criterios de éxito, tipos de caso, evaluadores, pass@k y pass^k, regresión.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Los casos de prueba se construyen solo con datos ficticios; nunca con correos o fichas reales.</li>
+<li>Incluye siempre al menos un caso adversarial y uno donde el sistema no debe actuar.</li>
+<li>Ningún cambio de prompt, modelo o documentos se aprueba sin correr la regresión.</li>
+<li>Un juez automático no reemplaza la revisión humana en decisiones sobre personas.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-6">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w09-6">Tabla 6. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-evaluacion-eval"><th scope="row">Evaluación (eval)</th><td>Prueba sistemática de un sistema de IA con casos y criterios</td></tr>
+      <tr id="glosario-2-criterio-de-exito"><th scope="row">Criterio de éxito</th><td>Condición específica y medible que define un buen resultado</td></tr>
+      <tr id="glosario-3-caso-adversarial"><th scope="row">Caso adversarial</th><td>Caso diseñado para manipular o romper el sistema</td></tr>
+      <tr id="glosario-4-evaluador-grader"><th scope="row">Evaluador (grader)</th><td>Código, modelo o persona que decide si un caso pasó</td></tr>
+      <tr id="glosario-5-llm-como-juez"><th scope="row">LLM como juez</th><td>Usar un modelo para calificar las respuestas de otro</td></tr>
+      <tr id="glosario-6-rubrica"><th scope="row">Rúbrica</th><td>Pauta explícita de calificación</td></tr>
+      <tr id="glosario-7-calibracion-del-juez"><th scope="row">Calibración del juez</th><td>Comparar al juez con etiquetas humanas para medir su fiabilidad</td></tr>
+      <tr id="glosario-8-pass-k"><th scope="row">pass@k</th><td>Probabilidad de al menos un acierto en k intentos</td></tr>
+      <tr id="glosario-9-pass-k"><th scope="row">pass^k</th><td>Probabilidad de acertar en los k intentos</td></tr>
+      <tr id="glosario-10-prueba-de-regresion"><th scope="row">Prueba de regresión</th><td>Volver a correr casos que ya pasaban después de un cambio</td></tr>
+      <tr id="glosario-11-transcripcion"><th scope="row">Transcripción</th><td>Registro completo de lo que hizo el sistema en un intento</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w09-q1">
+    <summary>Pregunta 1: ¿Por qué una demo exitosa no demuestra que un sistema funciona?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q2">
+    <summary>Pregunta 2: Escribe un criterio de éxito específico y medible para un asistente de consultas sobre CuentaRUT.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q3">
+    <summary>Pregunta 3: Nombra los cuatro tipos de caso de prueba y da un ejemplo de cada uno.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q4">
+    <summary>Pregunta 4: ¿Cuándo usarías un evaluador por código y cuándo un LLM como juez?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q5">
+    <summary>Pregunta 5: Nombra tres sesgos del LLM como juez y una forma de mitigarlos.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q6">
+    <summary>Pregunta 6: ¿Por qué el porcentaje de acuerdo de un juez puede engañar? Relaciónalo con la semana 2.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q7">
+    <summary>Pregunta 7: Explica la diferencia entre pass@k y pass^k con un ejemplo del banco.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q8">
+    <summary>Pregunta 8: Si un agente acierta 80% de las veces, ¿cuál es la probabilidad de acertar tres veces seguidas?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q9">
+    <summary>Pregunta 9: ¿Qué es una prueba de regresión y cuándo se corre?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w09-q10">
+    <summary>Pregunta 10: ¿Dónde sigue siendo indispensable la revisión humana?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w09-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w09">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 9 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w09" class="prompt-pre"><code>Ya leí el apunte de la semana 9: Evaluación de IA. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en evaluación y regresión, que es brecha de mi diagnóstico, y conecta con las métricas de la semana 2. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> un set de 10 casos de prueba para uno de tus agentes o skills (por ejemplo, el revisor de fichas o el agente de minutas), con datos ficticios. Cada caso con entrada, resultado esperado, criterio de aprobación, tipo y evaluador. Incluye al menos dos casos límite, uno adversarial y uno donde no debe actuar. Córrelo, registra los resultados y define cuáles formarán tu set de regresión. Después, el examen del bloque 2 con el evaluador externo.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana09_EvaluacionDeIA_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer &quot;Demystifying evals for AI agents&quot; de Anthropic.</p><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Anthropic Engineering. Inglés.</a></li></ul></li>
+<li><p>Leer &quot;Your AI product needs evals&quot; de Hamel Husain.</p><ul><li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a></li></ul></li>
+<li><p>Leer la página de la documentación de Claude sobre criterios de éxito y evaluaciones.</p><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Claude Platform Docs. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Guías de evaluación</h3>
+<ul class="bibliography">
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Anthropic Engineering. Inglés.</a><p>Esencial. Tareas, intentos, evaluadores, pass@k y pass^k, capacidad y regresión. Base de las secciones 2, 5 y 6.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Claude Platform Docs. Inglés.</a><p>Esencial. Criterios de éxito y métodos de evaluación, con ejemplos. Base de las secciones 3 y 5.</p></li>
+  <li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI. Evaluation best practices. OpenAI API Docs. Inglés.</a><p>El ciclo de evaluación continua y la calibración con personas. Complementa la sección 6.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic. Skill authoring best practices. Claude Platform Docs. Inglés.</a><p>Cómo evaluar un skill antes de escribirlo; repaso de la semana 6. Complementa la sección 4.</p></li>
+</ul>
+<h3>Lecturas</h3>
+<ul class="bibliography">
+  <li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a><p>Esencial. Los tres niveles de evaluación y la importancia de mirar los datos. Base de las secciones 2 y 5.3.</p></li>
+  <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic (13-06-2025). How we built our multi-agent research system. Anthropic Engineering. Inglés.</a><p>Evaluar resultados y no caminos fijos, con jueces y revisión humana. Complementa la sección 5.</p></li>
+</ul>
+<h3>Papers</h3>
+<ul class="bibliography">
+  <li><a href="https://arxiv.org/abs/2306.05685">Zheng, L. et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023, arXiv:2306.05685. Inglés.</a><p>El estudio de referencia sobre el acuerdo y los sesgos del LLM como juez. Base de la sección 5.2.</p></li>
+</ul>
+<h3>Herramientas y benchmarks</h3>
+<ul class="bibliography">
+  <li><a href="https://www.promptfoo.dev/docs/intro">promptfoo. Introduction. Documentación oficial. Inglés.</a><p>Herramienta de código abierto para definir casos, verificaciones y pruebas adversariales. Complementa la sección 6.</p></li>
+  <li><a href="https://www.swebench.com/">SWE-bench. Sitio oficial. Inglés.</a><p>Ejemplo de benchmark con casos reales y una métrica clara; repaso de la semana 7. Complementa la sección 2.</p></li>
+</ul>
+<h3>Marcos y seguridad</h3>
+<ul class="bibliography">
+  <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST (26-07-2024). AI RMF: Generative AI Profile (NIST AI 600-1). Inglés.</a><p>La función &quot;medir&quot; aplicada a IA generativa. Complementa la sección 3.</p></li>
+  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a><p>Pruebas adversariales como mitigación; fuente para los casos adversariales. Complementa la sección 4.</p></li>
+  <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR (10-07-2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. Inglés.</a><p>Por qué la percepción no reemplaza la medición. Complementa la sección 2.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Casos y rúbrica</li>
@@ -57,30 +437,58 @@
             <li>Comparación entre versiones</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>En fichas ficticias, convertir «hipótesis de uso» en «beneficio demostrado» es un error grave. La pauta lo distingue de un cambio menor de redacción y registra ambos por separado.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Define el umbral y los errores críticos antes de comparar. Eso ayuda a decidir qué mejora alcanza para liberar una versión.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Evaluación de agentes</a></li>
-            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>
-          <a href="semana-10.html"><small>Semana 10</small>APIs, webhooks, JSON y Make</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="09">
+  <h2 id="ciclo-heading">Seguimiento de la semana 9</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>
+      <a href="semana-10.html"><small>Semana 10</small>APIs, webhooks, JSON y Make</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

@@ -3,52 +3,355 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Defender una iniciativa consiste en conectar una decisión con la evidencia disponible y sus límites.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa">
   <title>Defensa, evidencia y portafolio · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="20">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 20 · Proyecto final II</span>
-        <h1>Defensa, evidencia y portafolio</h1>
-        <p>Defender una iniciativa consiste en conectar una decisión con la evidencia disponible y sus límites.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Argumento de decisión</a>
-          <a href="#tema-2">Demostración y riesgos</a>
-          <a href="#tema-3">Portafolio y paso siguiente</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Argumento de decisión</h2>
-          <p>Empieza por el problema y la persona beneficiaria. Presenta la intervención, lo que el prototipo demostró y qué alternativas siguen disponibles. Distingue los resultados observados de los beneficios proyectados.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Demostración y riesgos</h2>
-          <p>Muestra la ruta principal y una falla representativa. Explica qué registró el sistema, qué permisos intervinieron y cuál fue el control. Si algo queda pendiente, indica qué verificación permitiría resolverlo.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Portafolio y paso siguiente</h2>
-          <p>Conserva una versión identificable del prototipo, la ficha, las fuentes, los casos de prueba y la evaluación. Usa artefactos que se puedan consultar sin exponer datos sensibles. Define qué alcance, responsable y condiciones tendría un piloto autorizado.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 20 · Proyecto final II</span>
+    <h1>Defensa, evidencia y portafolio</h1>
+    <p>Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 30 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">La presentación de 5 láminas</a>
+      <a href="#capitulo-3">Preguntas probables del comité</a>
+      <a href="#capitulo-4">Repaso para el examen final</a>
+      <a href="#capitulo-5">Portafolio y cierre</a>
+      <a href="#capitulo-6">Uso responsable desde esta semana</a>
+      <a href="#capitulo-7">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Proyecto final II · Proyecto final (semanas 19 y 20) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Última semana. Tres cosas: defender el proyecto ante una persona del banco, rendir el examen final oral y escrito con el evaluador externo, y cerrar el portafolio. Como la semana 19, este apunte es una guía de trabajo y de repaso.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Presentar el proyecto en 5 láminas con una conclusión clara y evidencia verificable.</li>
+<li>Responder las preguntas probables de un comité sobre valor, riesgos, datos y escalamiento.</li>
+<li>Repasar los conceptos clave de los cuatro bloques para el examen final.</li>
+<li>Cerrar el portafolio y la bitácora, y definir los próximos pasos después del programa.</li>
+</ul></div>
+<p>Esta semana no cubre brechas nuevas: repasa todas las de la bitácora y deja registrado cuáles quedaron logradas y cuáles siguen abiertas.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. La presentación de 5 láminas</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-1">
+  <table style="--label-1:&#39;Lámina&#39;;--label-2:&#39;Contenido&#39;;--label-3:&#39;Título de ejemplo (conclusión, no rótulo)&#39;;">
+    <caption id="tbl-w20-1">Tabla 1. Estructura sugerida</caption>
+    <thead><tr><th scope="col">Lámina</th><th scope="col">Contenido</th><th scope="col">Título de ejemplo (conclusión, no rótulo)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Dolor y oportunidad, con cifra, fuente y fecha</td><td>&quot;El XX% de las fichas se devuelve por campos incompletos&quot;</td></tr>
+      <tr><th scope="row">2</th><td>Solución y demostración del prototipo</td><td>&quot;Un agente en Teams resuelve las dudas de la ficha con la guía vigente&quot;</td></tr>
+      <tr><th scope="row">3</th><td>Evidencia: resultados de los 10 casos de prueba</td><td>&quot;8 de 10 casos aprobados; las 2 fallas tienen control&quot;</td></tr>
+      <tr><th scope="row">4</th><td>Riesgos, datos y controles</td><td>&quot;No toca datos de clientes; las acciones que comprometen requieren aprobación humana&quot;</td></tr>
+      <tr><th scope="row">5</th><td>Caso de negocio y decisión pedida</td><td>&quot;Proponemos un piloto de 8 semanas con 20 owners&quot;</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Usa tu skill de PPT corporativo. Las cifras que no tengas validadas van como &quot;XX&quot; y se dice en voz alta. La demostración se hace con datos ficticios y con un plan B (capturas o video) por si falla la conexión.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Escribe el título-conclusión de tu lámina 3 con tus resultados reales.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Preguntas probables del comité</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-2">
+  <table style="--label-1:&#39;Pregunta&#39;;--label-2:&#39;Dónde está tu respuesta&#39;;">
+    <caption id="tbl-w20-2">Tabla 2. Preguntas probables del comité</caption>
+    <thead><tr><th scope="col">Pregunta</th><th scope="col">Dónde está tu respuesta</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">¿Cuánto tiempo o costo ahorra, medido cómo?</th><td>Caso de negocio, línea base (semanas 4 y 18)</td></tr>
+      <tr><th scope="row">¿Qué pasa cuando se equivoca?</th><td>Casos de prueba, manejo de errores, revisión humana (semanas 9, 11 y 13)</td></tr>
+      <tr><th scope="row">¿Qué datos usa y está permitido?</th><td>Análisis de riesgos y Ley 21.719 (semana 3)</td></tr>
+      <tr><th scope="row">¿Se puede manipular?</th><td>Casos adversariales y controles fuera del modelo (semanas 3 y 8)</td></tr>
+      <tr><th scope="row">¿Quién lo mantiene si te cambias de cargo?</th><td>Ficha de operación, soluciones y entornos (semana 16)</td></tr>
+      <tr><th scope="row">¿Por qué IA y no una regla o un formulario?</th><td>Alternativas del caso de negocio (semanas 2 y 18)</td></tr>
+      <tr><th scope="row">¿Qué necesitas de TI y cuánto cuesta escalar?</th><td>Licencias, conectores, costo total (semanas 13, 15 y 18)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Si no sabes algo, dilo y propón cómo lo averiguarías. En la rúbrica del programa, &quot;predecir cuándo falla y proponer una alternativa&quot; es el nivel más alto de dominio conceptual.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Repaso para el examen final</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-3">
+  <table style="--label-1:&#39;Bloque&#39;;--label-2:&#39;Lo esencial&#39;;">
+    <caption id="tbl-w20-3">Tabla 3. Repaso para el examen final</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Lo esencial</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Fundamentos y gobierno</th><td>Cómo funciona un LLM y por qué alucina; sobreajuste y deriva; métricas con clases desbalanceadas; calibración; Ley 21.719, secreto bancario y clasificación de datos; inyección de prompts; frontera irregular</td></tr>
+      <tr><th scope="row">2. Agentes y evaluación</th><td>Flujo frente a agente; MCP y sus riesgos; CLAUDE.md frente a skill y activación por description; permisos y aislamiento; cadena de suministro; riesgos de OWASP para agentes; criterios de éxito, evaluadores, pass@k y regresión</td></tr>
+      <tr><th scope="row">3. Automatización</th><td>APIs, webhooks y JSON; n8n con manejo de errores; etapas de RAG; Power Automate, aprobaciones y su plazo de 30 días; políticas de datos</td></tr>
+      <tr><th scope="row">4. Empresa</th><td>API de Claude y costos; RAG con citas y su evaluación; Copilot Studio, temas y respuestas sin fuente; acciones del agente y matriz de autonomía; soluciones y entornos</td></tr>
+      <tr><th scope="row">Cierre</th><td>Prototipos y su seguridad; límites de los clientes sintéticos; caso de negocio, costo total y adopción</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p><strong>LA IDEA QUE ATRAVIESA TODO EL PROGRAMA</strong></p><p>Un prompt no es un control. Un control actúa fuera del modelo y se puede verificar: permisos, aislamiento, aprobaciones, validaciones, citas, evaluaciones y monitoreo. Si puedes explicar esto con tres ejemplos de tu proyecto, el examen va bien encaminado.</p></div>
+<p>Formato: parte oral a libro cerrado por voz y parte escrita, con el evaluador externo en un chat separado y sin contexto. El examen final suma la defensa del proyecto ante una persona del banco.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Portafolio y cierre</h2>
+
+<ul>
+<li><strong>Portafolio.</strong> Una carpeta por semana en 05 Portafolio, con el entregable, su evidencia, su revisión de riesgos y la nota del evaluador.</li>
+<li><strong>Bitácora.</strong> Estado final de cada brecha: lograda, a medias o abierta; errores del tutor registrados; notas por bloque.</li>
+<li><strong>Memoria.</strong> Decisiones y preferencias que quieras conservar para lo que venga.</li>
+<li><strong>Próximos pasos.</strong> Qué de lo construido podría convertirse en una iniciativa real, qué certificados opcionales completar (Claude Academy, Microsoft Learn) y qué temas profundizar.</li>
+</ul>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Si tuvieras que elegir una sola cosa del programa para llevar a tu equipo el próximo mes, ¿cuál sería y cómo medirías su impacto?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>La demostración usa solo datos ficticios.</li>
+<li>La presentación no incluye información interna no autorizada para la persona que evalúa.</li>
+<li>El portafolio no contiene credenciales, datos de clientes ni documentos internos.</li>
+<li>Lo que se proponga escalar pasa por los canales formales de demanda y aprobación.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-4">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w20-4">Tabla 4. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-titulo-conclusion"><th scope="row">Título-conclusión</th><td>Título de lámina que dice la idea principal, no el tema</td></tr>
+      <tr id="glosario-2-demostracion"><th scope="row">Demostración</th><td>Uso en vivo del prototipo frente a la audiencia</td></tr>
+      <tr id="glosario-3-plan-b"><th scope="row">Plan B</th><td>Capturas o video por si la demostración falla</td></tr>
+      <tr id="glosario-4-rubrica"><th scope="row">Rúbrica</th><td>Pauta con la que el evaluador califica</td></tr>
+      <tr id="glosario-5-portafolio"><th scope="row">Portafolio</th><td>Conjunto de entregables y evidencias del programa</td></tr>
+      <tr id="glosario-6-piloto"><th scope="row">Piloto</th><td>Prueba acotada con usuarios reales antes de escalar</td></tr>
+      <tr id="glosario-7-brecha"><th scope="row">Brecha</th><td>Tema del diagnóstico que no estaba logrado al inicio</td></tr>
+      <tr id="glosario-8-defensa"><th scope="row">Defensa</th><td>Presentación y respuesta a preguntas sobre el proyecto</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w20-q1">
+    <summary>Pregunta 1: ¿Cuál es el título-conclusión de cada una de tus 5 láminas?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q2">
+    <summary>Pregunta 2: ¿Qué harías si la demostración falla?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q3">
+    <summary>Pregunta 3: Responde en un minuto: ¿qué pasa cuando tu solución se equivoca?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q4">
+    <summary>Pregunta 4: Responde en un minuto: ¿qué datos usa y por qué está permitido?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q5">
+    <summary>Pregunta 5: ¿Por qué IA y no una regla o un formulario en tu caso?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q6">
+    <summary>Pregunta 6: Explica la diferencia entre sobreajuste y deriva con un ejemplo del banco.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q7">
+    <summary>Pregunta 7: Explica la tríada letal y cómo la rompe tu proyecto.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q8">
+    <summary>Pregunta 8: Nombra las etapas de RAG y dónde falla más a menudo.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q9">
+    <summary>Pregunta 9: Explica pass^k con un ejemplo de atención a clientes.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w20-q10">
+    <summary>Pregunta 10: Da tres ejemplos de controles fuera del modelo en tu proyecto.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w20-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w20">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 20 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w20" class="prompt-pre"><code>Ya leí el apunte de la semana 20: Proyecto final II. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Simula la defensa: hazme las preguntas que haría un comité, una a la vez y sin pistas. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> la presentación de 5 láminas, la defensa ante una persona del banco, el examen final oral y escrito con el evaluador externo, y el portafolio completo con la bitácora y la memoria actualizadas.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana20_ProyectoFinalII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores más útiles para defender el proyecto y repasar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Releer la página de Anthropic sobre criterios de éxito, para presentar la evidencia.</p><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a></li></ul></li>
+<li><p>Releer el caso de Morgan Stanley (evaluación antes de desplegar) y el de Klarna (costo frente a calidad).</p><ul><li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a></li><li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a></li></ul></li>
+<li><p>Repasar los riesgos de OWASP para aplicaciones agénticas y la tríada letal.</p><ul><li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a></li><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Para la defensa</h3>
+<ul class="bibliography">
+  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a><p>Cómo presentar criterios y resultados de evaluación. Complementa la sección 2.</p></li>
+  <li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a><p>Un caso bancario que se defiende con evaluación previa y regresión. Complementa la sección 3.</p></li>
+  <li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a><p>Para responder por qué la calidad es parte del caso de negocio. Complementa la sección 3.</p></li>
+  <li><a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier">McKinsey &amp; Company (14-06-2023). The economic potential of generative AI. Inglés.</a><p>Contexto de valor para la banca, a usar con cautela. Complementa la sección 2.</p></li>
+</ul>
+<h3>Para el repaso</h3>
+<ul class="bibliography">
+  <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a><p>Repaso del bloque 2. Complementa la sección 4.</p></li>
+  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a><p>Repaso de la idea central de seguridad del programa. Complementa la sección 4.</p></li>
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Inglés.</a><p>Repaso de evaluación. Complementa la sección 4.</p></li>
+  <li><a href="https://docs.n8n.io/advanced-ai/rag-in-n8n/">n8n. RAG in n8n. Inglés.</a><p>Repaso de las etapas de RAG. Complementa la sección 4.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719. Diario Oficial, 13-12-2024. Español.</a><p>Repaso del bloque 1. Complementa la sección 4.</p></li>
+</ul>
+<h3>Para después del programa</h3>
+<ul class="bibliography">
+  <li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés.</a><p>Cursos gratuitos para seguir aprendiendo. Complementa la sección 5.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta). Inglés.</a><p>Ruta con insignias para el CV. Complementa la sección 5.</p></li>
+  <li><a href="https://evidentinsights.com/ai-index">Evident. Evident AI Index for Banks. Inglés.</a><p>Para seguir cómo avanzan los bancos en IA. Complementa la sección 5.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Problema</li>
@@ -57,30 +360,57 @@
             <li>Decisión solicitada</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>En una defensa ficticia de un agente de demanda, la evidencia muestra respuestas respaldadas por documentos de prueba. La decisión pendiente es autorizar un piloto acotado que pueda medir utilidad y tasa de derivación.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Una defensa sólida permite rastrear cada afirmación importante a una prueba, una fuente o un supuesto declarado.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a></li>
-            <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Evaluación de agentes</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-19.html"><small>Semana 19</small>Construcción, pruebas y ficha pre-FUID</a>
-          <a href="index.html#malla">Volver a la malla</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="20">
+  <h2 id="ciclo-heading">Seguimiento de la semana 20</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-19.html"><small>Semana 19</small>Construcción, pruebas y ficha pre-FUID</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

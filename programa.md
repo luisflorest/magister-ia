@@ -1,6 +1,6 @@
 # Programa autodidacta de IA con Claude
 
-Versión 1.0 · 12 de noviembre de 2026 · Luis Alberto Flores
+Versión 1.1 · 17 de noviembre de 2026 (agrega el apunte de estudio semanal) · Luis Alberto Flores
 
 ## Veredicto: es factible, con tres límites
 
@@ -76,11 +76,13 @@ La regulación cambia seguido: el tutor verifica el día de la clase la vigencia
 
 Cada semana sigue el mismo ciclo de unas 5 horas, en un chat llamado "Semana N – Tema". El tutor enseña y da retroalimentación, pero no pone la nota: eso lo hace un evaluador separado.
 
-1. **Clase (1 h).** El tutor mide lo que ya sé, explica con preguntas y casos de banca, y busca en la web lo que haya cambiado.
-2. **Práctica guiada (2 h).** Ejercicios paso a paso en la herramienta real. El tutor da pistas, no la solución.
-3. **Entregable (1,5 h).** Lo hago yo, con evidencia de que funciona y su revisión de riesgos, y lo guardo en `portafolio/semana-NN/`.
-4. **Quiz y cierre (30 min).** Seis preguntas: 3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo. El tutor entrega el bloque de bitácora.
-5. **Nota.** El entregable se corrige en un chat fuera de los proyectos, con otro modelo y sin contexto, usando `tutor/prompt-evaluador.md`.
+0. **Apunte de estudio (inicio de semana).** Lo primero que entrega el tutor es un apunte en Word con el marco completo del tema, según `claude/plantilla-apunte-semanal.md`: contenido, preguntas de control, glosario, autoevaluación y bibliografía verificada. Cubre las brechas de la bitácora que correspondan a la semana.
+1. **Lectura (1 h).** Leo el apunte y la ruta mínima de la bibliografía, y anoto mis dudas.
+2. **Sesión de preguntas (45 min).** Parte solo cuando confirmo que leí el apunte. El tutor resuelve mis dudas, me hace la autoevaluación de a una pregunta y profundiza donde mi respuesta queda incompleta.
+3. **Práctica guiada (1,5 h).** Ejercicios paso a paso en la herramienta real. El tutor da pistas, no la solución.
+4. **Entregable (1,25 h).** Lo hago yo, con evidencia de que funciona y su revisión de riesgos, y lo guardo en `portafolio/semana-NN/`.
+5. **Quiz y cierre (30 min).** Seis preguntas: 3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo. El tutor entrega el bloque de bitácora.
+6. **Nota.** El entregable se corrige en un chat fuera de los proyectos, con otro modelo y sin contexto, usando `tutor/prompt-evaluador.md`.
 
 ### Rúbrica de entregables (escala de 1 a 7)
 

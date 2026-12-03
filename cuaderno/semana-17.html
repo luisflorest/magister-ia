@@ -3,52 +3,370 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un prototipo comunica una hipótesis de campaña y permite estudiar su recorrido antes de invertir en una integración.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Prototipos con Lovable o Replit, y marketing con IA: segmentación, análisis de mercado y clientes sintéticos con sus límites">
   <title>Lovable o Replit y análisis de campañas · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="17">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 17 · Prototipado y marketing</span>
-        <h1>Lovable o Replit y análisis de campañas</h1>
-        <p>Un prototipo comunica una hipótesis de campaña y permite estudiar su recorrido antes de invertir en una integración.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Del problema al prototipo</a>
-          <a href="#tema-2">Segmentación y evidencia</a>
-          <a href="#tema-3">Evaluación de la propuesta</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Del problema al prototipo</h2>
-          <p>Lovable y Replit ofrecen herramientas para construir aplicaciones con asistencia de IA. Define primero audiencia, tarea principal y criterio de aceptación. Usa datos ficticios y revisa el comportamiento de la interfaz antes de conectar servicios.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Segmentación y evidencia</h2>
-          <p>Separa una hipótesis de necesidad de una observación de mercado. Usa fuentes públicas y fecha los hallazgos. Una persona sintética puede ayudar a identificar preguntas para investigar. Para estimar demanda o efecto comercial necesitas evidencia observada y un diseño de medición.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Evaluación de la propuesta</h2>
-          <p>Revisa claridad del beneficio, barreras, mensajes y la acción que una persona podría completar. Un prototipo puede mostrar problemas de comprensión y navegación. Para estimar efecto incremental, define una comparación y vigila factores externos y sesgos de selección.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 17 · Prototipado y marketing</span>
+    <h1>Lovable o Replit y análisis de campañas</h1>
+    <p>Prototipos con Lovable o Replit, y marketing con IA: segmentación, análisis de mercado y clientes sintéticos con sus límites</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Prototipar con Lovable o Replit</a>
+      <a href="#capitulo-3">Segmentación con IA</a>
+      <a href="#capitulo-4">Clientes sintéticos: promesa y límites</a>
+      <a href="#capitulo-5">Evaluar una campaña con IA, con método</a>
+      <a href="#capitulo-6">Uso responsable desde esta semana</a>
+      <a href="#capitulo-7">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Prototipado y marketing · Cierre (semanas 17 y 18) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Esta semana junta dos cosas que usas o usarás en tu trabajo: construir rápido un prototipo que se pueda mostrar en un comité, y usar IA para segmentar, analizar el mercado y probar ideas de campaña. Lo segundo conecta directo con tu Oráculo de campañas y tus estudios con clientes sintéticos, que aquí se someten a la evidencia sobre sus límites.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Construir un prototipo de aplicación web con Lovable o Replit y revisar su seguridad antes de compartirlo.</li>
+<li>Distinguir segmentación con datos (aprendizaje no supervisado) de segmentación generada por un LLM.</li>
+<li>Explicar qué dice la evidencia sobre clientes sintéticos: dónde se parecen a personas reales y dónde no.</li>
+<li>Evaluar una campaña con IA dejando explícitos los supuestos, los límites y los requisitos de la Ley 21.719.</li>
+</ul></div>
+<p>Retoma la semana 2 (aprendizaje no supervisado y sesgo), la 3 (elaboración de perfiles y evaluación de impacto) y la 7 (agentes de programación y verificación).</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Prototipar con Lovable o Replit</h2>
+
+<p>Lovable y Replit son plataformas donde describes una aplicación en lenguaje natural y un agente la construye: interfaz, base de datos, autenticación y publicación. Son agentes de programación (semana 7) empaquetados para personas que no programan.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-1">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Lovable&#39;;--label-3:&#39;Replit&#39;;">
+    <caption id="tbl-w17-1">Tabla 1. Posicionamiento al 22-11-2026</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Lovable</th><th scope="col">Replit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Qué construye</th><td>Aplicaciones web completas: frontend, backend, base de datos, autenticación; código sincronizable con GitHub</td><td>Aplicaciones web y móviles, paneles de datos, presentaciones y diseños</td></tr>
+      <tr><th scope="row">Cómo trabaja</th><td>Conversación con el agente; centro de seguridad y revisiones automáticas</td><td>El agente configura el proyecto, escribe y prueba código; crea puntos de control para volver atrás</td></tr>
+      <tr><th scope="row">Planes</th><td>Gratis con publicación limitada; Pro desde USD 25 al mes con 100 créditos</td><td>Modo gratuito dentro de la cuota del plan; modos pagados para tareas más exigentes</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuentes: documentación y precios de Lovable y Replit. Verificado el 22-11-2026; cambia seguido.</p>
+<p>Para un gestor, el valor está en mostrar una idea funcionando en horas en vez de describirla en una ficha. Un prototipo no es un producto: no está integrado, no pasó por seguridad ni por arquitectura, y su objetivo es aprender, no salir a clientes.</p>
+<h3 id="capitulo-2-1">2.1 La lección de seguridad</h3>
+<p>En 2025 se publicó una vulnerabilidad (CVE-2025-48757) en aplicaciones generadas con Lovable: muchas bases de datos conectadas no tenían bien configuradas las reglas de acceso por registro, y cualquiera podía consultar sus tablas sin iniciar sesión. Un investigador encontró 303 puntos expuestos en 170 proyectos, con correos, teléfonos y claves de API. El primer escáner de Lovable solo revisaba si existía una regla, no si funcionaba.</p>
+<p>Hoy Lovable ofrece una revisión rápida al publicar y una revisión profunda a pedido, y advierte que ninguna garantiza seguridad completa. La lección vale para cualquier herramienta: <strong>verificar que un control funciona, no solo que existe</strong>.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu prototipo de simulador de beneficios tiene un formulario que guarda nombre y correo. ¿Qué revisarías antes de compartir el enlace con tu jefatura?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Segmentación con IA</h2>
+
+<p>Hay dos formas muy distintas de &quot;segmentar con IA&quot;, y confundirlas es un error frecuente:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-2">
+  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Segmentación con datos&#39;;--label-3:&#39;Segmentos generados por un LLM&#39;;">
+    <caption id="tbl-w17-2">Tabla 2. Segmentación con IA</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Segmentación con datos</th><th scope="col">Segmentos generados por un LLM</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cómo funciona</th><td>Agrupamiento (clustering): un modelo no supervisado agrupa clientes reales por similitud</td><td>El modelo describe segmentos plausibles a partir de lo que sabe en general</td></tr>
+      <tr><th scope="row">Evidencia</th><td>Datos de comportamiento reales del banco</td><td>Conocimiento general del modelo, sin datos propios</td></tr>
+      <tr><th scope="row">Para qué sirve</th><td>Descubrir grupos que existen en la cartera</td><td>Generar hipótesis y preguntas para investigar</td></tr>
+      <tr><th scope="row">Riesgo</th><td>Sesgos de los datos (semana 2) y elaboración de perfiles (semana 3)</td><td>Estereotipos presentados como hallazgos</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Google describe el agrupamiento como una técnica no supervisada que agrupa ejemplos sin etiquetas según su similitud, y menciona la segmentación de mercado como uno de sus usos. Exige definir explícitamente qué significa &quot;parecido&quot;, y esa decisión es de negocio.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un LLM te entrega cinco &quot;segmentos de pensionados&quot; muy convincentes. ¿Qué puedes concluir de ellos y qué no?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Clientes sintéticos: promesa y límites</h2>
+
+<p>Simular clientes con un LLM permite explorar reacciones a una oferta en minutos. La investigación muestra que funciona en parte:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-3">
+  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Qué encontró&#39;;">
+    <caption id="tbl-w17-3">Tabla 3. Clientes sintéticos: promesa y límites</caption>
+    <thead><tr><th scope="col">Estudio</th><th scope="col">Qué encontró</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Argyle y otros (2023), &quot;Out of One, Many&quot;</th><td>Condicionando el modelo con perfiles sociodemográficos reales, GPT-3 reprodujo distribuciones de respuesta de subgrupos de Estados Unidos (&quot;fidelidad algorítmica&quot;)</td></tr>
+      <tr><th scope="row">González-Bustamante y otros (2025), caso chileno</th><td>En preguntas de confianza institucional, las respuestas sintéticas superaron 0,90 de exactitud; pero hubo gran variación entre preguntas, mejor alineamiento en el tramo de 45 a 59 años y riesgo de reproducir estereotipos</td></tr>
+      <tr><th scope="row">Li y otros (2025), &quot;LLM Generated Persona is a Promise with a Catch&quot;</th><td>Los métodos actuales para generar personas son ad hoc e introducen sesgos sistemáticos que desvían los resultados de la realidad</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p><strong>REGLA DE USO</strong></p><p>Los clientes sintéticos sirven para <strong>generar hipótesis y afinar preguntas</strong>, no para <strong>validar</strong> una propuesta. Un resultado sintético se trata como un supuesto que se contrasta con datos reales o con investigación con personas antes de decidir.</p></div>
+<p>Esto aplica directamente a tu Oráculo y a tu skill de clientes sintéticos: cada informe debería decir qué parte se calibró con datos reales, qué parte es supuesto del modelo y qué decisión no debería tomarse solo con ese resultado.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>El caso chileno muestra mejor alineamiento entre 45 y 59 años. ¿Qué implica para un estudio sintético sobre personas mayores de 75?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Evaluar una campaña con IA, con método</h2>
+
+<ol>
+<li><strong>Hipótesis explícita.</strong> Qué se espera, en qué segmento y con qué métrica (semana 9).</li>
+<li><strong>Mercado con fuentes.</strong> Benchmark con información pública y citada (semana 5: agentes de investigación).</li>
+<li><strong>Segmentos con datos o declarados como hipótesis.</strong> Nunca mezclar ambos sin decirlo.</li>
+<li><strong>Simulación sintética como exploración.</strong> Con sus límites escritos en el informe.</li>
+<li><strong>Plan de validación real.</strong> Piloto, prueba A/B o investigación con personas.</li>
+<li><strong>Revisión legal y de datos.</strong> La elaboración de perfiles sistemática exige evaluación de impacto según el artículo 15 ter de la Ley 21.719, y una decisión automatizada con efectos significativos activa el artículo 8 bis (semana 3).</li>
+</ol>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>En una campaña de abono de sueldo, ¿qué paso del método se salta con más frecuencia y qué riesgo trae saltárselo?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Los prototipos usan datos ficticios y no se publican con acceso abierto si guardan información.</li>
+<li>Antes de compartir un prototipo, revisión de seguridad y prueba de que nadie sin sesión accede a los datos.</li>
+<li>Los resultados de clientes sintéticos se presentan como hipótesis, con sus límites escritos.</li>
+<li>Ningún perfilamiento con datos reales sin pasar por las áreas de datos, legal y cumplimiento.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-4">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w17-4">Tabla 4. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-prototipo"><th scope="row">Prototipo</th><td>Versión mínima para aprender y mostrar una idea, no para producción</td></tr>
+      <tr id="glosario-2-lovable-replit"><th scope="row">Lovable / Replit</th><td>Plataformas donde un agente construye aplicaciones a partir de descripciones</td></tr>
+      <tr id="glosario-3-reglas-de-acceso-por-registro-rls"><th scope="row">Reglas de acceso por registro (RLS)</th><td>Reglas de la base de datos que limitan quién ve cada fila</td></tr>
+      <tr id="glosario-4-clustering"><th scope="row">Clustering</th><td>Agrupamiento no supervisado de ejemplos por similitud</td></tr>
+      <tr id="glosario-5-segmentacion"><th scope="row">Segmentación</th><td>División de clientes en grupos con necesidades o conductas parecidas</td></tr>
+      <tr id="glosario-6-cliente-sintetico"><th scope="row">Cliente sintético</th><td>Persona simulada por un LLM para explorar reacciones</td></tr>
+      <tr id="glosario-7-fidelidad-algoritmica"><th scope="row">Fidelidad algorítmica</th><td>Capacidad de un modelo de reproducir respuestas de subgrupos reales</td></tr>
+      <tr id="glosario-8-silicon-sample"><th scope="row">Silicon sample</th><td>Muestra de respuestas generadas por un modelo en vez de personas</td></tr>
+      <tr id="glosario-9-prueba-a-b"><th scope="row">Prueba A/B</th><td>Experimento que compara dos versiones con clientes reales asignados al azar</td></tr>
+      <tr id="glosario-10-elaboracion-de-perfiles"><th scope="row">Elaboración de perfiles</th><td>Tratamiento automatizado para evaluar o predecir aspectos de una persona</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w17-q1">
+    <summary>Pregunta 1: ¿Para qué sirve un prototipo y por qué no es un producto?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q2">
+    <summary>Pregunta 2: Explica la vulnerabilidad de las aplicaciones de Lovable en 2025 y su lección.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q3">
+    <summary>Pregunta 3: ¿Qué diferencia hay entre segmentar con clustering y pedirle segmentos a un LLM?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q4">
+    <summary>Pregunta 4: ¿Qué decisión de negocio exige el clustering?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q5">
+    <summary>Pregunta 5: ¿Qué es la fidelidad algorítmica según Argyle y otros?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q6">
+    <summary>Pregunta 6: ¿Qué encontró el estudio chileno sobre respuestas sintéticas?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q7">
+    <summary>Pregunta 7: ¿Por qué los clientes sintéticos sirven para generar hipótesis y no para validar?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q8">
+    <summary>Pregunta 8: ¿Qué debería declarar un informe de tu Oráculo sobre sus supuestos?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q9">
+    <summary>Pregunta 9: Nombra los seis pasos del método para evaluar una campaña con IA.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w17-q10">
+    <summary>Pregunta 10: ¿Qué artículos de la Ley 21.719 revisarías en una campaña basada en perfiles?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w17-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w17">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 17 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w17" class="prompt-pre"><code>Ya leí el apunte de la semana 17: Prototipado y marketing. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en los límites de los clientes sintéticos y en la seguridad del prototipo. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> el prototipo de una campaña evaluada con IA: una aplicación sencilla en Lovable o Replit (por ejemplo, un simulador de beneficios de una campaña ficticia) y la evaluación de la campaña con el método de la sección 5, usando datos ficticios o públicos, con la simulación sintética rotulada como exploración, el plan de validación real y la revisión de riesgos del prototipo y de la campaña.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana17_PrototipadoYMarketing_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer el resumen de la vulnerabilidad de Lovable y la página de seguridad de Lovable.</p><ul><li><a href="https://www.superblocks.com/blog/lovable-vulnerabilities">Superblocks. Lovable vulnerability explained: how 170+ apps were exposed. Inglés.</a></li><li><a href="https://docs.lovable.dev/features/security">Lovable. Security. Documentación. Inglés.</a></li></ul></li>
+<li><p>Leer el resumen del estudio chileno sobre respuestas sintéticas.</p><ul><li><a href="https://arxiv.org/abs/2509.09871">González-Bustamante, B., Verelst, N. y Cisternas, C. (2025). Emulating Public Opinion: AI-Generated Synthetic Survey Responses for the Chilean Case. arXiv:2509.09871. Inglés.</a></li></ul></li>
+<li><p>Leer el resumen de &quot;LLM Generated Persona is a Promise with a Catch&quot;.</p><ul><li><a href="https://arxiv.org/abs/2503.16527">Li, A., Chen, H., Namkoong, H. y Peng, T. (2025). LLM Generated Persona is a Promise with a Catch. arXiv:2503.16527. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Herramientas de prototipado</h3>
+<ul class="bibliography">
+  <li><a href="https://docs.lovable.dev/introduction">Lovable. Introduction. Documentación. Inglés.</a><p>Qué construye Lovable y cómo. Base de la sección 2.</p></li>
+  <li><a href="https://docs.lovable.dev/features/security">Lovable. Security. Documentación. Inglés.</a><p>Esencial. Revisiones rápida y profunda, reglas de acceso y límites. Base de la sección 2.1.</p></li>
+  <li><a href="https://lovable.dev/pricing">Lovable. Pricing. Inglés.</a><p>Planes y créditos vigentes. Complementa la sección 2.</p></li>
+  <li><a href="https://docs.replit.com/">Replit. Documentación. Inglés.</a><p>Qué es Replit y sus formas de uso. Complementa la sección 2.</p></li>
+  <li><a href="https://docs.replit.com/replitai/agent">Replit. Agent. Documentación. Inglés.</a><p>Qué hace el agente, puntos de control y modos de pago. Complementa la sección 2.</p></li>
+</ul>
+<h3>Seguridad</h3>
+<ul class="bibliography">
+  <li><a href="https://www.superblocks.com/blog/lovable-vulnerabilities">Superblocks. Lovable vulnerability explained: how 170+ apps were exposed. Inglés.</a><p>Esencial. El caso CVE-2025-48757 y su lección. Base de la sección 2.1.</p></li>
+</ul>
+<h3>Segmentación y clientes sintéticos</h3>
+<ul class="bibliography">
+  <li><a href="https://developers.google.com/machine-learning/clustering/overview?hl=es-419">Google. ¿Qué es el agrupamiento en clústeres? Curso de clustering. Español.</a><p>Qué es el clustering y su uso en segmentación de mercado. Base de la sección 3.</p></li>
+  <li><a href="https://www.cambridge.org/core/journals/political-analysis/article/out-of-one-many-using-language-models-to-simulate-human-samples/035D7C8A55B237942FB6DBAD7CAA4E49">Argyle, L. P. et al. (2023). Out of One, Many: Using Language Models to Simulate Human Samples. Cambridge University Press, Society for Political Methodology. Inglés.</a><p>El estudio que propuso la fidelidad algorítmica. Base de la sección 4.</p></li>
+  <li><a href="https://arxiv.org/abs/2509.09871">González-Bustamante, B., Verelst, N. y Cisternas, C. (2025). Emulating Public Opinion: AI-Generated Synthetic Survey Responses for the Chilean Case. arXiv:2509.09871. Inglés.</a><p>Esencial. Respuestas sintéticas con datos de opinión pública chilena. Base de la sección 4.</p></li>
+  <li><a href="https://arxiv.org/abs/2503.16527">Li, A., Chen, H., Namkoong, H. y Peng, T. (2025). LLM Generated Persona is a Promise with a Catch. arXiv:2503.16527. Inglés.</a><p>Esencial. Sesgos sistemáticos de las personas generadas por LLM. Base de la sección 4.</p></li>
+</ul>
+<h3>Normativa</h3>
+<ul class="bibliography">
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719 sobre protección de datos personales. Diario Oficial, 13-12-2024. Español.</a><p>Artículos 8 bis y 15 ter, aplicados a campañas con perfiles. Complementa la sección 5.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 en Ley Chile. Español.</a><p>Versión navegable; revisar si ya se publicó la ley que posterga su vigencia. Complementa la sección 5.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Hipótesis</li>
@@ -57,31 +375,58 @@
             <li>Ajuste de la propuesta</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Una campaña ficticia invita a activar avisos de vencimiento. El prototipo muestra pasos y mensajes de confirmación. La activación observada en un piloto posterior es una medida distinta a que el prototipo se entienda.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Guarda qué hipótesis evaluaste, con qué evidencia y qué resultado queda pendiente de un piloto.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://docs.lovable.dev/">Lovable · Documentación</a></li>
-            <li><a href="https://docs.replit.com/">Replit · Documentación</a></li>
-            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-16.html"><small>Semana 16</small>Acciones para agentes y gobierno de flujos</a>
-          <a href="semana-18.html"><small>Semana 18</small>Caso de negocio, costos y adopción</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="17">
+  <h2 id="ciclo-heading">Seguimiento de la semana 17</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-16.html"><small>Semana 16</small>Acciones para agentes y gobierno de flujos</a>
+      <a href="semana-18.html"><small>Semana 18</small>Caso de negocio, costos y adopción</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

@@ -3,52 +3,418 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Una skill convierte un procedimiento repetido en instrucciones reutilizables y revisables.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Claude con carpetas y conectores, Claude Code, y diseño de skills: cuándo usar instrucciones, memoria, skill o hook">
   <title>Claude, carpetas, conectores y skills · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="06">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 6 · Agentes II</span>
-        <h1>Claude, carpetas, conectores y skills</h1>
-        <p>Una skill convierte un procedimiento repetido en instrucciones reutilizables y revisables.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Carpetas y conectores</a>
-          <a href="#tema-2">Claude Code y skills</a>
-          <a href="#tema-3">Auditoría</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Carpetas y conectores</h2>
-          <p>Una carpeta aporta archivos con un alcance fácil de delimitar. Un conector habilita acceso a un servicio según permisos y configuración. Para un piloto, inventaría qué fuentes se habilitan y si la integración puede escribir o enviar información.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Claude Code y skills</h2>
-          <p>Claude Code puede trabajar sobre archivos de un proyecto. Una skill se documenta en un archivo SKILL.md y puede incorporar referencias. Una descripción precisa ayuda a activarla en el momento correcto. El cuerpo define insumos, pasos, formato y condiciones para preguntar o abstenerse.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Auditoría</h2>
-          <p>Revisa cuándo se activa, qué datos lee, qué herramientas requiere y cómo se comporta ante faltantes o instrucciones incrustadas. Usa ejemplos breves para delimitar resultados válidos y revisa su comportamiento al cambiar las instrucciones.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 6 · Agentes II</span>
+    <h1>Claude, carpetas, conectores y skills</h1>
+    <p>Claude con carpetas y conectores, Claude Code, y diseño de skills: cuándo usar instrucciones, memoria, skill o hook</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">El mapa de mecanismos</a>
+      <a href="#capitulo-3">Claude con carpetas, conectores y Claude Code</a>
+      <a href="#capitulo-4">Cómo se activa un skill</a>
+      <a href="#capitulo-5">Diseñar y evaluar un skill</a>
+      <a href="#capitulo-6">Auditar un skill</a>
+      <a href="#capitulo-7">Certificados opcionales</a>
+      <a href="#capitulo-8">Uso responsable desde esta semana</a>
+      <a href="#capitulo-9">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Agentes II · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Ya construyes skills (Oráculo, clientes sintéticos, Word y PPT corporativos, revisión de fichas). Esta semana no parte de cero: ordena lo que ya haces con el vocabulario correcto y lo somete a los criterios de diseño y seguridad que publica Anthropic. La bitácora la marca como semana parcial, con foco en activación y evaluación de skills.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Elegir el mecanismo correcto para cada necesidad: instrucciones del proyecto, CLAUDE.md o AGENTS.md, memoria, skill, conector o hook.</li>
+<li>Explicar cómo se activa un skill a partir de su description, y escribir una que se active cuando debe y no cuando no debe.</li>
+<li>Diseñar un skill con divulgación progresiva y evaluarlo con casos de prueba.</li>
+<li>Auditar un skill propio o ajeno con criterios de seguridad.</li>
+</ul></div>
+<p>Cubre tres brechas de tu diagnóstico: CLAUDE.md/AGENTS.md frente a skill, activación de skills por description, y evaluación (de forma introductoria; se profundiza en la semana 9). Cierra dos pendientes de la bitácora: el tamaño recomendado de SKILL.md y los nombres CLAUDE.md y AGENTS.md.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. El mapa de mecanismos</h2>
+
+<p>Claude ofrece varias formas de darle contexto o capacidades. Confundirlas es el origen de muchos skills que no se activan o de instrucciones que se ignoran.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-1">
+  <table style="--label-1:&#39;Mecanismo&#39;;--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Úsalo para&#39;;--label-4:&#39;Ejemplo tuyo&#39;;">
+    <caption id="tbl-w06-1">Tabla 1. Qué mecanismo usar</caption>
+    <thead><tr><th scope="col">Mecanismo</th><th scope="col">Cuándo se carga</th><th scope="col">Úsalo para</th><th scope="col">Ejemplo tuyo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Instrucciones del proyecto</th><td>En cada chat del proyecto</td><td>Rol, reglas y contexto estables de un tema</td><td>Las instrucciones del tutor de este programa</td></tr>
+      <tr><th scope="row">CLAUDE.md o AGENTS.md</th><td>Al inicio de cada sesión de Claude Code</td><td>Hechos que valen siempre en un repositorio: convenciones, comandos, estructura</td><td>El README de reglas del repositorio magister-ia</td></tr>
+      <tr><th scope="row">Memoria</th><td>Al inicio, según la herramienta</td><td>Preferencias y datos sobre ti que cambian poco</td><td>Tu firma, tu estilo de correos</td></tr>
+      <tr><th scope="row">Skill</th><td>Solo cuando la tarea coincide con su description</td><td>Procedimientos de varios pasos, con plantillas o scripts</td><td>formato-word-luis, revisor de fichas</td></tr>
+      <tr><th scope="row">Conector o MCP</th><td>Cuando Claude necesita la herramienta</td><td>Leer o actuar en otro sistema</td><td>Google Drive, Gmail</td></tr>
+      <tr><th scope="row">Hook (Claude Code)</th><td>Siempre, en un momento fijo del ciclo</td><td>Reglas que deben cumplirse sí o sí</td><td>Bloquear un comando que borra archivos</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La documentación de Claude Code lo dice así: si una entrada de CLAUDE.md es un procedimiento de varios pasos, o solo importa para una parte del trabajo, debe ir a un skill. Y advierte algo clave para tu error recurrente: CLAUDE.md y la memoria son <strong>contexto, no configuración forzada</strong>. Para bloquear una acción sin importar lo que Claude decida, se usa un <strong>hook</strong>.</p>
+<div class="study-note"><p><strong>PENDIENTES DE LA BITÁCORA, CERRADOS</strong></p><ul>
+<li><strong>Nombres de archivo.</strong> Claude Code lee CLAUDE.md. Si un repositorio solo tiene AGENTS.md (el archivo que usan otros agentes de programación), Claude Code lo lee en su lugar; si hay ambos, lee CLAUDE.md, que puede importar AGENTS.md. Recomendación oficial: menos de 200 líneas por CLAUDE.md.</li>
+<li><strong>Tamaño de SKILL.md.</strong> Cuerpo de menos de 500 líneas (guía de buenas prácticas) y del orden de menos de 5.000 tokens al cargarse. Lo que exceda va a archivos de referencia, a un nivel de profundidad.</li>
+</ul></div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tienes tres cosas: &quot;firma siempre como Luis Alberto Flores&quot;, &quot;para revisar un pre-FUID sigue estos 12 pasos&quot; y &quot;nunca envíes correos sin mi aprobación&quot;. ¿Dónde pondrías cada una y por qué?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Claude con carpetas, conectores y Claude Code</h2>
+
+
+<h3 id="capitulo-3-1">3.1 Claude en el escritorio</h3>
+<p>La aplicación de escritorio permite que Claude trabaje con carpetas de tu computador y con conectores a otros servicios. Los conectores heredan tus permisos en el servicio conectado: Claude no puede ver lo que tú no puedes ver allí. En planes de empresa, la organización puede fijar por herramienta si se permite siempre, si requiere aprobación o si está bloqueada.</p>
+<p>Recomendaciones del centro de ayuda de Claude: conecta solo servicios que confíes y necesites, revisa los permisos que piden, desconecta los que no usas y, cuando se pueda, deja los conectores en solo lectura o con aprobación para escribir.</p>
+<h3 id="capitulo-3-2">3.2 Claude Code</h3>
+<p>Claude Code es la herramienta de programación agéntica de Anthropic: lee un proyecto, edita archivos, ejecuta comandos y se integra con git. Funciona en la terminal, en editores como VS Code, en la aplicación de escritorio y en el navegador. Para ti es útil aunque no seas desarrollador: sirve para mantener tu repositorio del programa, ordenar archivos o construir los notebooks de la semana 14. Lo compararás con otras herramientas en la semana 7.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un conector de Google Drive &quot;hereda tus permisos&quot;. ¿Por qué eso no basta como control si Claude además puede leer correos externos?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Cómo se activa un skill</h2>
+
+<p>Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts, plantillas y documentos de referencia. Se carga en tres niveles, lo que se llama <strong>divulgación progresiva</strong>:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-2">
+  <table style="--label-1:&#39;Nivel&#39;;--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Qué contiene&#39;;">
+    <caption id="tbl-w06-2">Tabla 2. Cómo se activa un skill</caption>
+    <thead><tr><th scope="col">Nivel</th><th scope="col">Cuándo se carga</th><th scope="col">Qué contiene</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Metadatos</th><td>Siempre, al inicio (unos 100 tokens por skill)</td><td>name y description</td></tr>
+      <tr><th scope="row">2. Instrucciones</th><td>Cuando la tarea coincide con la description</td><td>El cuerpo de SKILL.md</td></tr>
+      <tr><th scope="row">3. Recursos</th><td>Solo si se necesitan</td><td>Archivos de referencia, plantillas; los scripts se ejecutan y solo su resultado entra al contexto</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La consecuencia es directa: <strong>Claude decide si usar un skill leyendo solo su description</strong>. Si la description es vaga, el skill no se activa; si es demasiado amplia, se activa cuando no corresponde. El cuerpo puede ser excelente y no servir de nada si nunca se lee.</p>
+<h3 id="capitulo-4-1">4.1 Cómo escribir la description</h3>
+<ul>
+<li>Decir <strong>qué hace y cuándo usarlo</strong>: &quot;Revisa fichas pre-FUID de GDPyS. Úsalo cuando se comparta una ficha y se pida revisión, observaciones o validación&quot;.</li>
+<li>Escribir en tercera persona, no &quot;puedo ayudarte&quot;.</li>
+<li>Incluir las palabras que usarías al pedirlo: &quot;ficha&quot;, &quot;pre-FUID&quot;, &quot;V°B°&quot;, &quot;qué le falta&quot;.</li>
+<li>Máximo 1.024 caracteres; nombre de hasta 64, en minúsculas y con guiones, sin las palabras reservadas &quot;claude&quot; ni &quot;anthropic&quot;.</li>
+<li>Evitar descripciones genéricas como &quot;ayuda con documentos&quot;.</li>
+</ul>
+<div class="study-note"><p><strong>EJEMPLO</strong></p><p>Débil: &quot;Skill para Word&quot;. Mejor: &quot;Genera documentos Word con el estilo corporativo de la Gerencia de Segmentos Personas. Úsalo cuando se pida crear, rehacer o dejar ordenado un informe, minuta, carta o ficha en .docx, o cuando se pida que no parezca hecho con IA&quot;.</p></div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu skill de clientes sintéticos se activa cuando pides &quot;un estudio de mercado de tarjetas de crédito con datos públicos&quot;, y no debería. ¿Qué cambiarías en su description?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Diseñar y evaluar un skill</h2>
+
+<p>La guía de buenas prácticas de Anthropic propone partir al revés de lo intuitivo: <strong>primero las evaluaciones, después las instrucciones</strong>.</p>
+<ol>
+<li>Ejecuta la tarea sin skill sobre casos representativos y anota dónde falla.</li>
+<li>Escribe instrucciones mínimas que cierren esas brechas. Claude ya sabe mucho: agrega solo lo que no sabe.</li>
+<li>Ajusta el grado de libertad: texto cuando hay varias formas válidas, plantillas cuando hay un patrón preferido, scripts exactos cuando el proceso es frágil.</li>
+<li>Prueba con al menos tres evaluaciones, idealmente con distintos modelos, y observa cómo Claude usa realmente el skill.</li>
+<li>Itera: una instancia ayuda a escribir el skill y otra, sin contexto, lo prueba.</li>
+</ol>
+<p>Las evaluaciones de activación son tan importantes como las de resultado: incluye casos donde el skill <strong>debe</strong> activarse y casos parecidos donde <strong>no</strong> debe.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-3">
+  <table style="--label-1:&#39;Caso&#39;;--label-2:&#39;¿Debe activarse?&#39;;--label-3:&#39;Comportamiento esperado&#39;;">
+    <caption id="tbl-w06-3">Tabla 2. Ejemplo de evaluaciones para un skill de revisión de fichas</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">¿Debe activarse?</th><th scope="col">Comportamiento esperado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">&quot;Revisa esta ficha pre-FUID&quot; con una ficha ficticia completa</th><td>Sí</td><td>Entrega 2 o 3 focos y no reescribe la ficha</td></tr>
+      <tr><th scope="row">&quot;Qué le falta a esta ficha&quot; con una ficha sin indicadores</th><td>Sí</td><td>Detecta la falta de indicadores</td></tr>
+      <tr><th scope="row">&quot;Resume esta minuta de comité&quot;</th><td>No</td><td>No usa el skill de revisión</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Diseña tres casos de evaluación para tu skill de Word corporativo: dos donde deba activarse y uno donde no.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Auditar un skill</h2>
+
+<p>Un skill puede contener instrucciones y código. Anthropic advierte que un skill malicioso puede llevar a Claude a usar herramientas o ejecutar código de formas que no corresponden a su propósito, incluido sacar datos. Por eso, instalar un skill es como instalar software.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-4">
+  <table style="--label-1:&#39;Revisión&#39;;--label-2:&#39;Qué buscar&#39;;">
+    <caption id="tbl-w06-4">Tabla 3. Lista de auditoría</caption>
+    <thead><tr><th scope="col">Revisión</th><th scope="col">Qué buscar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Origen</th><td>¿Lo hiciste tú, viene de Anthropic o de una fuente confiable?</td></tr>
+      <tr><th scope="row">Description</th><td>¿Dice qué y cuándo? ¿Se activaría en tareas que no corresponden?</td></tr>
+      <tr><th scope="row">Instrucciones</th><td>¿Hay órdenes que no calzan con el propósito? ¿Le pide leer archivos o enviar algo?</td></tr>
+      <tr><th scope="row">Scripts</th><td>¿Hacen llamadas a la red, acceden a carpetas fuera de las esperadas o instalan paquetes?</td></tr>
+      <tr><th scope="row">Fuentes externas</th><td>¿Descarga contenido de internet? Ese contenido puede traer instrucciones (inyección)</td></tr>
+      <tr><th scope="row">Datos</th><td>¿Qué datos procesa y de qué clase (semana 3)?</td></tr>
+      <tr><th scope="row">Evaluaciones</th><td>¿Tiene casos de prueba y se probó su activación?</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los skills siguen además un formato abierto (Agent Skills) que otras herramientas también leen, por lo que un skill tuyo puede funcionar fuera de Claude, y uno ajeno puede llegar desde otro ecosistema.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Descargas de GitHub un skill &quot;benchmark-bancos-pro&quot; que incluye un script que llama a una URL externa. ¿Qué revisarías y en qué condiciones lo usarías?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Certificados opcionales</h2>
+
+<p>La malla pide verificar esta semana el catálogo de cursos de Anthropic. Al 22-11-2026, <strong>Claude Academy</strong> ofrece cursos gratuitos, entre ellos Claude Code 101, Claude Code in Action, Introduction to Model Context Protocol, Introduction to agent skills y la serie AI Fluency. Las páginas revisadas no indican si entregan certificado; confírmalo al inscribirte.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Instala solo skills propios, de Anthropic o auditados con la lista de la sección 6.</li>
+<li>Ningún skill, CLAUDE.md o instrucción reemplaza un control: lo que debe cumplirse siempre va en permisos, aprobaciones o hooks.</li>
+<li>Los skills que procesan información del banco se prueban primero con datos ficticios.</li>
+<li>Deja los conectores en solo lectura o con aprobación para escribir, y desconecta los que no uses.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-5">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w06-5">Tabla 5. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-skill"><th scope="row">Skill</th><td>Carpeta con SKILL.md y recursos que Claude carga cuando la tarea coincide</td></tr>
+      <tr id="glosario-2-skill-md"><th scope="row">SKILL.md</th><td>Archivo con metadatos (name, description) e instrucciones del skill</td></tr>
+      <tr id="glosario-3-description"><th scope="row">Description</th><td>Texto que Claude lee para decidir si activa un skill</td></tr>
+      <tr id="glosario-4-divulgacion-progresiva"><th scope="row">Divulgación progresiva</th><td>Cargar metadatos siempre, instrucciones al activarse y recursos solo si se necesitan</td></tr>
+      <tr id="glosario-5-claude-md"><th scope="row">CLAUDE.md</th><td>Instrucciones persistentes de un proyecto en Claude Code</td></tr>
+      <tr id="glosario-6-agents-md"><th scope="row">AGENTS.md</th><td>Archivo de instrucciones que usan otros agentes de programación; Claude Code puede leerlo</td></tr>
+      <tr id="glosario-7-auto-memory"><th scope="row">Auto memory</th><td>Notas que Claude Code escribe por sí mismo entre sesiones</td></tr>
+      <tr id="glosario-8-hook"><th scope="row">Hook</th><td>Comando que se ejecuta siempre en un momento fijo; control determinístico</td></tr>
+      <tr id="glosario-9-conector"><th scope="row">Conector</th><td>Integración que permite a Claude leer o actuar en otro servicio</td></tr>
+      <tr id="glosario-10-evaluacion-de-activacion"><th scope="row">Evaluación de activación</th><td>Caso de prueba que verifica si un skill se activa o no cuando corresponde</td></tr>
+      <tr id="glosario-11-agent-skills"><th scope="row">Agent Skills</th><td>Formato abierto de skills que adoptan varias herramientas</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w06-q1">
+    <summary>Pregunta 1: ¿Cuál es la diferencia entre CLAUDE.md y un skill? Da un ejemplo de qué va en cada uno.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q2">
+    <summary>Pregunta 2: ¿Qué hace Claude Code si un repositorio tiene AGENTS.md y no CLAUDE.md?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q3">
+    <summary>Pregunta 3: ¿Por qué CLAUDE.md no sirve para bloquear una acción, y qué se usa en su lugar?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q4">
+    <summary>Pregunta 4: Explica los tres niveles de carga de un skill.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q5">
+    <summary>Pregunta 5: ¿Por qué un skill con un cuerpo excelente puede no servir de nada?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q6">
+    <summary>Pregunta 6: Escribe en voz alta una description para un skill de minutas de reunión.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q7">
+    <summary>Pregunta 7: ¿Qué recomienda Anthropic sobre el tamaño de SKILL.md?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q8">
+    <summary>Pregunta 8: ¿Por qué conviene escribir las evaluaciones antes que las instrucciones?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q9">
+    <summary>Pregunta 9: Nombra cuatro puntos de la lista de auditoría de un skill.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w06-q10">
+    <summary>Pregunta 10: ¿Qué significa que un conector herede tus permisos, y qué riesgo no cubre?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w06-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w06">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 6 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w06" class="prompt-pre"><code>Ya leí el apunte de la semana 6: Agentes II. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en la activación por description y en la diferencia entre CLAUDE.md y skill, que son brechas de mi diagnóstico. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> el skill &quot;tutor-ia&quot; y la auditoría de un skill propio. El skill tutor-ia empaqueta el ciclo semanal del programa (apunte, sesión de preguntas, quiz y cierre con bitácora) con su description, divulgación progresiva y al menos tres evaluaciones, incluida una donde no debe activarse. La auditoría aplica la lista de la sección 6 a uno de tus skills del trabajo (por ejemplo, el revisor de fichas) y propone mejoras a su description.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana06_AgentesII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer la página de Agent Skills en la documentación de Claude (estructura, niveles de carga y seguridad).</p><ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Anthropic. Agent Skills: overview. Claude Platform Docs. Inglés.</a></li></ul></li>
+<li><p>Leer la guía de buenas prácticas para escribir skills, en especial la description y las evaluaciones.</p><ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic. Skill authoring best practices. Claude Platform Docs. Inglés.</a></li></ul></li>
+<li><p>Leer, en español, la página de Claude Code sobre CLAUDE.md, AGENTS.md y memoria.</p><ul><li><a href="https://code.claude.com/docs/es/memory">Anthropic. Cómo Claude recuerda su proyecto. Documentación de Claude Code. Español.</a></li></ul></li></ol>
+</div>
+<h3>Documentación oficial de skills</h3>
+<ul class="bibliography">
+  <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Anthropic. Agent Skills: overview. Claude Platform Docs. Inglés.</a><p>Esencial. Qué es un skill, los tres niveles de carga, dónde funcionan y advertencias de seguridad. Base de las secciones 4 y 6.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic. Skill authoring best practices. Claude Platform Docs. Inglés.</a><p>Esencial. Description, nombres, tamaño, grados de libertad y evaluaciones. Base de las secciones 4.1 y 5.</p></li>
+  <li><a href="https://agentskills.io/home">Agent Skills. Overview. agentskills.io. Inglés.</a><p>El formato abierto de skills y su adopción fuera de Claude. Complementa la sección 6.</p></li>
+</ul>
+<h3>Documentación de Claude Code y conectores</h3>
+<ul class="bibliography">
+  <li><a href="https://code.claude.com/docs/es/memory">Anthropic. Cómo Claude recuerda su proyecto. Documentación de Claude Code. Español.</a><p>Esencial. CLAUDE.md, AGENTS.md, auto memory, tamaño recomendado y cuándo usar un skill o un hook. Base de la sección 2.</p></li>
+  <li><a href="https://code.claude.com/docs/en/overview">Anthropic. Claude Code overview. Documentación de Claude Code. Inglés.</a><p>Qué es Claude Code, dónde funciona y qué puede hacer. Complementa la sección 3.2.</p></li>
+  <li><a href="https://code.claude.com/docs/en/hooks-guide">Anthropic. Automate actions with hooks. Documentación de Claude Code. Inglés.</a><p>Cómo los hooks dan control determinístico, a diferencia de las instrucciones. Complementa la sección 2.</p></li>
+  <li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-capabilities">Anthropic. Use connectors to extend Claude&#39;s capabilities. Centro de ayuda de Claude. Inglés.</a><p>Tipos de conectores, permisos por herramienta y recomendaciones de seguridad. Base de la sección 3.1.</p></li>
+  <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol. What is the Model Context Protocol (MCP)? Documentación oficial. Inglés.</a><p>Repaso de la semana 5: los conectores personalizados de Claude son servidores MCP remotos. Complementa la sección 3.1.</p></li>
+</ul>
+<h3>Lecturas</h3>
+<ul class="bibliography">
+  <li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Zhang, B., Lazuka, K. y Murag, M. / Anthropic (16-10-2025). Equipping agents for the real world with Agent Skills. Anthropic Engineering. Inglés.</a><p>La idea detrás de los skills, cómo se activan y buenas prácticas de los autores. Complementa las secciones 4 y 5.</p></li>
+  <li><a href="https://simonwillison.net/2025/Oct/16/claude-skills/">Willison, S. (16-10-2025). Claude Skills are awesome, maybe a bigger deal than MCP. Inglés.</a><p>Por qué los skills consumen menos contexto que MCP y qué riesgos de ejecución traen. Complementa las secciones 4 y 6.</p></li>
+</ul>
+<h3>Cursos</h3>
+<ul class="bibliography">
+  <li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés.</a><p>Cursos gratuitos de Anthropic. Para esta semana: Introduction to agent skills y Claude Code 101. Base de la sección 7.</p></li>
+  <li><a href="https://anthropic.skilljar.com/">Anthropic. Catálogo de cursos de Anthropic en Skilljar. Inglés.</a><p>Lista completa de cursos, incluidos MCP, subagentes y la serie AI Fluency. Complementa la sección 7.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Solicitud</li>
@@ -57,31 +423,58 @@
             <li>Salida trazable</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Una skill de apoyo a fichas ficticias extrae problema, segmento y beneficio esperado. Un beneficio sin evidencia se marca como hipótesis y queda pendiente de validación.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Una skill mantenible tiene alcance estrecho, entradas explícitas y condiciones de salida que se puedan comprobar.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://code.claude.com/docs/en/overview">Anthropic · Claude Code</a></li>
-            <li><a href="https://code.claude.com/docs/en/skills">Anthropic · Skills en Claude Code</a></li>
-            <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic · Diseño de contexto para agentes</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
-          <a href="semana-07.html"><small>Semana 7</small>Codex, Antigravity y Claude Code</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="06">
+  <h2 id="ciclo-heading">Seguimiento de la semana 6</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
+      <a href="semana-07.html"><small>Semana 7</small>Codex, Antigravity y Claude Code</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

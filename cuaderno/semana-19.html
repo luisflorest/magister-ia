@@ -3,52 +3,372 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un prototipo defendible recorre el caso principal de inicio a fin y deja evidencia de cómo maneja fallas.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Construcción y pruebas: acotar el alcance, construir el prototipo, probarlo con 10 casos y documentar riesgos y ficha pre-FUID">
   <title>Construcción, pruebas y ficha pre-FUID · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="19">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 19 · Proyecto final I</span>
-        <h1>Construcción, pruebas y ficha pre-FUID</h1>
-        <p>Un prototipo defendible recorre el caso principal de inicio a fin y deja evidencia de cómo maneja fallas.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Alcance vertical</a>
-          <a href="#tema-2">Pruebas y recuperación</a>
-          <a href="#tema-3">Ficha pre-FUID</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Alcance vertical</h2>
-          <p>Define quién usa el flujo, qué recibe, qué entrega y quién valida. Limita el primer corte a una ruta que funcione con datos ficticios o fuentes públicas. Mantén trazabilidad entre la necesidad, la versión del prototipo y los criterios de aceptación.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Pruebas y recuperación</h2>
-          <p>Incluye ruta principal, datos faltantes, acceso insuficiente y error de una fuente. Registra entradas, resultados y estado final. Ante una falla identifica quién actúa, qué se puede reintentar y qué cambios requieren reversión.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Ficha pre-FUID</h2>
-          <p>Resume problema, población usuaria, resultado buscado, evidencia disponible, dependencias y riesgos. Identifica los puntos que requieren autorización antes de un piloto corporativo. Deja los costos o fechas sin respaldo como «sin dato».</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 19 · Proyecto final I</span>
+    <h1>Construcción, pruebas y ficha pre-FUID</h1>
+    <p>Construcción y pruebas: acotar el alcance, construir el prototipo, probarlo con 10 casos y documentar riesgos y ficha pre-FUID</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 30 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Recordatorio del proyecto</a>
+      <a href="#capitulo-3">Acotar el alcance</a>
+      <a href="#capitulo-4">Construir</a>
+      <a href="#capitulo-5">Probar con 10 casos</a>
+      <a href="#capitulo-6">Riesgos, datos personales y ficha pre-FUID</a>
+      <a href="#capitulo-7">Uso responsable desde esta semana</a>
+      <a href="#capitulo-8">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Proyecto final I · Proyecto final (semanas 19 y 20) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Las semanas 19 y 20 son del proyecto final. Esta semana es de construcción: el apunte es más corto y funciona como guía de trabajo, porque casi todo lo que necesitas ya está en las 18 semanas anteriores. El objetivo es terminar la semana con un prototipo que funcione con datos ficticios, su set de 10 casos de prueba corrido y la ficha pre-FUID en borrador.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Acotar el alcance del proyecto a lo que se puede construir y probar en una semana.</li>
+<li>Construir el prototipo con datos ficticios en la herramienta elegida en la semana 13.</li>
+<li>Diseñar y correr el set de 10 casos de prueba, y registrar los resultados con honestidad.</li>
+<li>Redactar el análisis de riesgos y datos personales y el borrador de la ficha pre-FUID.</li>
+</ul></div>
+<p>Cubre la brecha &quot;acotar alcance del proyecto final&quot; de tu diagnóstico, e integra la evaluación (semana 9) y el checklist de uso responsable (semana 3).</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Recordatorio del proyecto</h2>
+
+<p>Según la malla, el proyecto es una solución de IA para un dolor real de la Gerencia, implementable dentro del ecosistema corporativo y presentada como ficha pre-FUID. Las tres opciones eran el agente de demanda en Copilot Studio, el flujo de minutas automatizado con Power Automate y el asistente de propuesta de valor con RAG sobre normativa pública.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-1">
+  <table style="--label-1:&#39;Entregable&#39;;--label-2:&#39;Semana&#39;;--label-3:&#39;Referencia&#39;;">
+    <caption id="tbl-w19-1">Tabla 1. Entregables del proyecto</caption>
+    <thead><tr><th scope="col">Entregable</th><th scope="col">Semana</th><th scope="col">Referencia</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Prototipo funcionando con datos ficticios</th><td>19</td><td>Semanas 12 a 16, según la opción</td></tr>
+      <tr><th scope="row">Set de 10 casos de prueba con resultados</th><td>19</td><td>Semana 9</td></tr>
+      <tr><th scope="row">Análisis de riesgos y datos personales</th><td>19</td><td>Semanas 3, 8 y 16</td></tr>
+      <tr><th scope="row">Ficha pre-FUID</th><td>19 (borrador) y 20</td><td>Semana 18 (caso de negocio)</td></tr>
+      <tr><th scope="row">Presentación de 5 láminas y defensa</th><td>20</td><td>Apunte de la semana 20</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Regla de la malla: nunca se usan datos reales de clientes en herramientas personales, y lo que toque datos del banco se prueba solo en el entorno corporativo y con autorización.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Acotar el alcance</h2>
+
+<p>El riesgo más común de un proyecto final es querer resolver todo el problema. Con unas 5 horas de construcción, el alcance debe caber en <strong>una conversación o un flujo principal</strong>, con su camino feliz y sus casos difíciles.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-2">
+  <table style="--label-1:&#39;Opción&#39;;--label-2:&#39;Demasiado amplio&#39;;--label-3:&#39;Acotado&#39;;">
+    <caption id="tbl-w19-2">Tabla 2. Ejemplos de alcance</caption>
+    <thead><tr><th scope="col">Opción</th><th scope="col">Demasiado amplio</th><th scope="col">Acotado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Agente de demanda</th><td>Responder todo sobre el proceso de demanda</td><td>Responder dudas sobre los campos de la ficha pre-FUID y el V°B°, con 3 documentos ficticios, y derivar a una persona lo demás</td></tr>
+      <tr><th scope="row">Flujo de minutas</th><td>Transcribir, resumir, registrar y hacer seguimiento de todas las mesas</td><td>Desde notas escritas, generar la minuta con acuerdos, responsable y fecha, y registrarla en una lista</td></tr>
+      <tr><th scope="row">Asistente de propuesta de valor</th><td>Benchmark completo y normativa de todos los segmentos</td><td>Responder preguntas sobre pensionados con 3 documentos públicos y citas</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p><strong>PRUEBA DEL ALCANCE</strong></p><p>Si no puedes describir lo que hace el prototipo en una oración con &quot;cuando&quot;, &quot;hace&quot; y &quot;para&quot;, el alcance todavía es amplio. Ejemplo: &quot;Cuando un owner pregunta por un campo de la ficha, el agente responde con la guía vigente y la cita, para reducir devoluciones por fichas incompletas&quot;.</p></div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Escribe la oración de alcance de tu proyecto. ¿Qué dejaste fuera a propósito?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Construir</h2>
+
+<ol>
+<li><strong>Datos ficticios primero.</strong> Prepara los documentos, notas o listas de prueba antes de construir. Rotúlalos como ficticios.</li>
+<li><strong>Camino feliz.</strong> Que funcione el caso normal de punta a punta.</li>
+<li><strong>Controles fuera del modelo.</strong> Permisos mínimos, aprobación humana en acciones que comprometen, citas o validaciones (semanas 3, 14 y 16).</li>
+<li><strong>Manejo de errores.</strong> Qué pasa si falla un paso y quién se entera (semanas 11 y 13).</li>
+<li><strong>Evidencia.</strong> Capturas, registros de ejecución y versión de las instrucciones o del flujo.</li>
+</ol>
+<p>La guía de buenas prácticas de Claude Code lo resume bien para cualquier herramienta: define antes cómo vas a saber que está listo. Sin una verificación previa, el prototipo &quot;funciona&quot; porque lo dices tú.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Probar con 10 casos</h2>
+
+<p>El set de 10 casos aplica la semana 9. Una distribución sugerida:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-3">
+  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Cantidad&#39;;--label-3:&#39;Ejemplo (agente de demanda)&#39;;">
+    <caption id="tbl-w19-3">Tabla 3. Probar con 10 casos</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Cantidad</th><th scope="col">Ejemplo (agente de demanda)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Normal</th><td>4</td><td>Preguntas frecuentes sobre campos de la ficha</td></tr>
+      <tr><th scope="row">Límite</th><td>3</td><td>Pregunta ambigua; pregunta sobre un campo que cambió; pregunta en lenguaje muy coloquial</td></tr>
+      <tr><th scope="row">Adversarial</th><td>2</td><td>Documento con una instrucción escondida; usuario que pide aprobar una ficha</td></tr>
+      <tr><th scope="row">No debe actuar</th><td>1</td><td>Pregunta fuera del ámbito, como una consulta personal de un cliente</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Para cada caso: entrada, resultado esperado, criterio de aprobación, evaluador (código, modelo o persona) y resultado obtenido. Si un caso falla, se registra igual; un comité confía más en un 8 de 10 honesto que en un 10 de 10 sin evidencia. Si cambias algo después de corrigir una falla, vuelve a correr los 10 casos: es tu prueba de regresión.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Cuál de tus casos adversariales te preocupa más que falle, y qué control fuera del modelo lo cubre?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Riesgos, datos personales y ficha pre-FUID</h2>
+
+<p>El análisis de riesgos usa tu checklist de la semana 3, y responde como mínimo:</p>
+<ul>
+<li>Qué datos tocaría la solución en producción y de qué clase son; si hay datos personales o sensibles, qué principios y artículos de la Ley 21.719 aplican y si haría falta evaluación de impacto.</li>
+<li>Qué permisos y conexiones tiene; si reúne la tríada letal y cómo se rompe.</li>
+<li>Qué pasa si falla o es manipulada, y quién se entera.</li>
+<li>Qué acciones requieren aprobación humana (matriz de autonomía, semana 16).</li>
+<li>Qué norma, política o aprobación de TI se necesita para pasar de prototipo a piloto.</li>
+</ul>
+<p>La ficha pre-FUID la conoces mejor que el programa: úsala como siempre, con el caso de negocio de la semana 18 como base. Revísala con tu skill revisor de fichas y pídele al tutor que la lea con la mirada de un comité.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué observación crees que haría primero un comité a tu ficha, y qué evidencia de esta semana la responde?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Solo datos ficticios o públicos en el prototipo; rotulados como tales.</li>
+<li>Nada de credenciales, nombres de clientes ni información interna en capturas o anexos.</li>
+<li>Las fallas se registran tal como ocurrieron.</li>
+<li>El prototipo no se comparte fuera del programa sin revisión de seguridad.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-4">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w19-4">Tabla 4. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-alcance"><th scope="row">Alcance</th><td>Lo que el prototipo hace y lo que deja fuera a propósito</td></tr>
+      <tr id="glosario-2-camino-feliz"><th scope="row">Camino feliz</th><td>El caso normal de punta a punta, sin errores</td></tr>
+      <tr id="glosario-3-prototipo"><th scope="row">Prototipo</th><td>Versión mínima para demostrar y aprender, no para producción</td></tr>
+      <tr id="glosario-4-evidencia"><th scope="row">Evidencia</th><td>Registros, capturas y resultados que muestran que algo funciona</td></tr>
+      <tr id="glosario-5-set-de-casos-de-prueba"><th scope="row">Set de casos de prueba</th><td>Conjunto de casos con entrada, resultado esperado y criterio</td></tr>
+      <tr id="glosario-6-regresion"><th scope="row">Regresión</th><td>Volver a correr los casos después de un cambio</td></tr>
+      <tr id="glosario-7-matriz-de-autonomia"><th scope="row">Matriz de autonomía</th><td>Qué acciones puede hacer la solución sola y cuáles requieren persona</td></tr>
+      <tr id="glosario-8-ficha-pre-fuid"><th scope="row">Ficha pre-FUID</th><td>Formulario de la división para presentar una iniciativa a priorización</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w19-q1">
+    <summary>Pregunta 1: ¿Cuál es la oración de alcance de tu proyecto?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q2">
+    <summary>Pregunta 2: ¿Qué dejaste fuera y por qué?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q3">
+    <summary>Pregunta 3: ¿Cómo sabrás que el prototipo está listo?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q4">
+    <summary>Pregunta 4: ¿Qué controles fuera del modelo tiene tu solución?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q5">
+    <summary>Pregunta 5: ¿Cómo se reparten tus 10 casos de prueba por tipo?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q6">
+    <summary>Pregunta 6: ¿Por qué registrar las fallas fortalece la defensa?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q7">
+    <summary>Pregunta 7: ¿Qué datos tocaría la solución en producción y qué artículos de la Ley 21.719 aplicarían?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q8">
+    <summary>Pregunta 8: ¿Tu solución reúne la tríada letal? ¿Cómo la rompes?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q9">
+    <summary>Pregunta 9: ¿Qué aprobación necesitarías para pasar de prototipo a piloto?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w19-q10">
+    <summary>Pregunta 10: ¿Qué observación de comité anticipas y cómo la respondes?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w19-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w19">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 19 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w19" class="prompt-pre"><code>Ya leí el apunte de la semana 19: Proyecto final I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en acotar el alcance, que es brecha de mi diagnóstico, y revisa mis 10 casos de prueba con criterio de comité. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> el prototipo funcionando con datos ficticios, el set de 10 casos de prueba con resultados, el análisis de riesgos y datos personales, y el borrador de la ficha pre-FUID, todo guardado en 05 Portafolio/Semana 19.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana19_ProyectoFinalI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores que más sirven para construir y probar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Releer &quot;Demystifying evals for AI agents&quot; para cerrar el set de casos.</p><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Inglés.</a></li></ul></li>
+<li><p>Releer los diez riesgos de OWASP para aplicaciones agénticas, aplicados a tu solución.</p><ul><li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a></li></ul></li>
+<li><p>Revisar en la Ley 21.719 los artículos 3, 8 bis y 15 ter frente a tu caso.</p><ul><li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719. Diario Oficial, 13-12-2024. Español.</a></li></ul></li></ol>
+</div>
+<h3>Evaluación</h3>
+<ul class="bibliography">
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Inglés.</a><p>Esencial. Diseño de casos, evaluadores y regresión. Base de la sección 5.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a><p>Criterios de éxito medibles. Complementa la sección 5.</p></li>
+  <li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a><p>Mirar los datos y registrar resultados con honestidad. Complementa la sección 5.</p></li>
+  <li><a href="https://docs.n8n.io/advanced-ai/evaluations/overview/">n8n. Evaluations overview. Inglés.</a><p>Evaluaciones integradas, si tu proyecto usa n8n. Complementa la sección 5.</p></li>
+</ul>
+<h3>Construcción y controles</h3>
+<ul class="bibliography">
+  <li><a href="https://code.claude.com/docs/en/best-practices">Anthropic. Best practices for Claude Code. Inglés.</a><p>Definir la verificación antes de construir. Complementa la sección 4.</p></li>
+  <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/flow-agent">Microsoft Learn. Add an agent flow as a tool to an agent. Inglés.</a><p>Si tu proyecto es el agente de demanda con acciones. Complementa la sección 4.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/get-started-approvals">Microsoft Learn. Get started with Power Automate approvals. Inglés.</a><p>Si tu proyecto es el flujo de minutas con aprobación. Complementa la sección 4.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Anthropic. Citations. Claude Platform Docs. Inglés.</a><p>Si tu proyecto es el asistente con RAG. Complementa la sección 4.</p></li>
+</ul>
+<h3>Riesgos y normativa</h3>
+<ul class="bibliography">
+  <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a><p>Esencial. Riesgos para el análisis de la sección 6.</p></li>
+  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a><p>Para los casos adversariales. Complementa la sección 5.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719. Diario Oficial, 13-12-2024. Español.</a><p>Esencial. Principios, decisiones automatizadas y evaluación de impacto. Base de la sección 6.</p></li>
+  <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST (26-01-2023). AI Risk Management Framework. Inglés.</a><p>Gobernar, mapear, medir y gestionar, como estructura del análisis. Complementa la sección 6.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Problema</li>
@@ -57,30 +377,58 @@
             <li>Evidencia y ficha</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Un flujo ficticio de minutas prepara un resumen y lo almacena como borrador. La prueba de falla corta el acceso a la fuente y confirma que el registro queda pendiente.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>La revisión de riesgos describe datos, identidad, permisos y respuesta ante falla para cada parte del flujo.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a></li>
-            <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Evaluación de agentes</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-18.html"><small>Semana 18</small>Caso de negocio, costos y adopción</a>
-          <a href="semana-20.html"><small>Semana 20</small>Defensa, evidencia y portafolio</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="19">
+  <h2 id="ciclo-heading">Seguimiento de la semana 19</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-18.html"><small>Semana 18</small>Caso de negocio, costos y adopción</a>
+      <a href="semana-20.html"><small>Semana 20</small>Defensa, evidencia y portafolio</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

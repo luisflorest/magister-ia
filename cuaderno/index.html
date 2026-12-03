@@ -3,100 +3,305 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Material de lectura para las 20 semanas de IA aplicada a banca.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.">
   <title>Cuaderno de estudio · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="index">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Cuaderno de estudio</span>
-        <h1>IA aplicada a banca</h1>
-        <p>Apuntes de estudio del programa de IA aplicada a banca minorista y gestión de iniciativas.</p>
-        <a class="button" href="semana-01.html">Abrir semana 1</a>
-      </div>
-    </header>
-    <div class="wrap index-layout" id="malla">
-      <aside class="sidebar">
-        <h2>Bloques</h2>
-        <nav aria-label="Bloques de la malla">
-          <a href="#fundamentos">Fundamentos y gobierno</a>
-          <a href="#agentes">Agentes y evaluación</a>
-          <a href="#automatizacion">Automatización</a>
-          <a href="#empresa">IA en la empresa</a>
-          <a href="#estrategia">Prototipado y estrategia</a>
-          <a href="#proyecto">Proyecto final</a>
-        </nav>
-      </aside>
-      <div>
-        <p class="index-note">Las semanas 1 a 3 tienen el apunte completo y su bibliografía. Las semanas 4 a 20 muestran la síntesis de la malla y quedan pendientes del apunte semanal.</p>
-        <section class="block" id="fundamentos">
-          <span class="eyebrow">Semanas 1 a 4</span>
-          <h2>Fundamentos y gobierno</h2>
-          <ul class="week-list">
-            <li><a href="semana-01.html"><span>Semana 1</span><strong>Cómo funciona un LLM<small>Apunte completo</small></strong></a></li>
-            <li><a href="semana-02.html"><span>Semana 2</span><strong>Machine learning y datos para gestores<small>Apunte completo</small></strong></a></li>
-            <li><a href="semana-03.html"><span>Semana 3</span><strong>Datos, regulación chilena y control de acceso<small>Apunte completo</small></strong></a></li>
-            <li><a href="semana-04.html"><span>Semana 4</span><strong>Microsoft 365 Copilot y Google Workspace</strong></a></li>
-          </ul>
-        </section>
-        <section class="block" id="agentes">
-          <span class="eyebrow">Semanas 5 a 9</span>
-          <h2>Agentes y evaluación</h2>
-          <ul class="week-list">
-            <li><a href="semana-05.html"><span>Semana 5</span><strong>Herramientas, MCP, memoria y planificación</strong></a></li>
-            <li><a href="semana-06.html"><span>Semana 6</span><strong>Claude, carpetas, conectores y skills</strong></a></li>
-            <li><a href="semana-07.html"><span>Semana 7</span><strong>Codex, Antigravity y Claude Code</strong></a></li>
-            <li><a href="semana-08.html"><span>Semana 8</span><strong>OpenClaw, autonomía y permisos</strong></a></li>
-            <li><a href="semana-09.html"><span>Semana 9</span><strong>Casos de prueba, métricas y regresión</strong></a></li>
-          </ul>
-        </section>
-        <section class="block" id="automatizacion">
-          <span class="eyebrow">Semanas 10 a 13</span>
-          <h2>Automatización</h2>
-          <ul class="week-list">
-            <li><a href="semana-10.html"><span>Semana 10</span><strong>APIs, webhooks, JSON y Make</strong></a></li>
-            <li><a href="semana-11.html"><span>Semana 11</span><strong>n8n I · Flujos y manejo de errores</strong></a></li>
-            <li><a href="semana-12.html"><span>Semana 12</span><strong>n8n II con IA y Botpress</strong></a></li>
-            <li><a href="semana-13.html"><span>Semana 13</span><strong>Power Automate I con Microsoft 365</strong></a></li>
-          </ul>
-        </section>
-        <section class="block" id="empresa">
-          <span class="eyebrow">Semanas 14 a 16</span>
-          <h2>IA en la empresa</h2>
-          <ul class="week-list">
-            <li><a href="semana-14.html"><span>Semana 14</span><strong>API de Claude con Python y RAG</strong></a></li>
-            <li><a href="semana-15.html"><span>Semana 15</span><strong>Copilot Studio · Agentes, conocimiento y temas</strong></a></li>
-            <li><a href="semana-16.html"><span>Semana 16</span><strong>Acciones para agentes y gobierno de flujos</strong></a></li>
-          </ul>
-        </section>
-        <section class="block" id="estrategia">
-          <span class="eyebrow">Semanas 17 a 18</span>
-          <h2>Prototipado y estrategia</h2>
-          <ul class="week-list">
-            <li><a href="semana-17.html"><span>Semana 17</span><strong>Lovable o Replit y análisis de campañas</strong></a></li>
-            <li><a href="semana-18.html"><span>Semana 18</span><strong>Caso de negocio, costos y adopción</strong></a></li>
-          </ul>
-        </section>
-        <section class="block" id="proyecto">
-          <span class="eyebrow">Semanas 19 a 20</span>
-          <h2>Proyecto final</h2>
-          <ul class="week-list">
-            <li><a href="semana-19.html"><span>Semana 19</span><strong>Construcción, pruebas y ficha pre-FUID</strong></a></li>
-            <li><a href="semana-20.html"><span>Semana 20</span><strong>Defensa, evidencia y portafolio</strong></a></li>
-          </ul>
-        </section>
-      </div>
-    </div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Cuaderno de estudio</span>
+    <h1>IA aplicada a banca</h1>
+    <p>Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.</p>
+<div class="hero-actions">
+  <a class="btn-primary" href="semana-01.html">Abrir semana 1</a>
+  <a class="btn-secondary" href="bitacora.html">Ver bitácora y brechas</a>
+</div>
+  </div>
+</header>
+<div class="wrap index-layout" id="malla">
+  <aside class="sidebar">
+    <h2>Malla curricular</h2>
+    <nav aria-label="Bloques de la malla">
+      <a href="#fundamentos">Fundamentos y gobierno</a>
+      <a href="#agentes">Agentes y evaluación</a>
+      <a href="#automatizacion">Automatización</a>
+      <a href="#empresa">IA en la empresa</a>
+      <a href="#estrategia">Prototipado y estrategia</a>
+      <a href="#proyecto">Proyecto final</a>
+    </nav>
+  </aside>
+  <div>
+<section class="progress-panel" aria-labelledby="progreso-global-title">
+  <h2 id="progreso-global-title">Avance del programa</h2>
+  <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
+  <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas completadas (0 de 120 hitos)</p>
+
+</section>
+    <section class="block" id="fundamentos">
+      <h2>Fundamentos y gobierno</h2>
+      <ul class="week-list">
+        <li data-week-card="01">
+          <a href="semana-01.html">
+            <span class="week-num">Semana 1</span>
+            <strong class="week-title">Cómo funciona un LLM<small class="week-status-line">Apunte completo · 17-11-2026</small></strong>
+            <span class="week-badge badge-complete">Completo</span>
+            <span class="week-progress-pill" data-week-progress="01" aria-label="Progreso semana 1">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="02">
+          <a href="semana-02.html">
+            <span class="week-num">Semana 2</span>
+            <strong class="week-title">Machine learning y datos para gestores<small class="week-status-line">Apunte completo · 19-11-2026</small></strong>
+            <span class="week-badge badge-complete">Completo</span>
+            <span class="week-progress-pill" data-week-progress="02" aria-label="Progreso semana 2">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="03">
+          <a href="semana-03.html">
+            <span class="week-num">Semana 3</span>
+            <strong class="week-title">Datos, regulación chilena y control de acceso<small class="week-status-line">Apunte completo · 22-11-2026</small></strong>
+            <span class="week-badge badge-complete">Completo</span>
+            <span class="week-progress-pill" data-week-progress="03" aria-label="Progreso semana 3">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="04">
+          <a href="semana-04.html">
+            <span class="week-num">Semana 4</span>
+            <strong class="week-title">Microsoft 365 Copilot y Google Workspace<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="04" aria-label="Progreso semana 4">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="block" id="agentes">
+      <h2>Agentes y evaluación</h2>
+      <ul class="week-list">
+        <li data-week-card="05">
+          <a href="semana-05.html">
+            <span class="week-num">Semana 5</span>
+            <strong class="week-title">Herramientas, MCP, memoria y planificación<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="05" aria-label="Progreso semana 5">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="06">
+          <a href="semana-06.html">
+            <span class="week-num">Semana 6</span>
+            <strong class="week-title">Claude, carpetas, conectores y skills<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="06" aria-label="Progreso semana 6">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="07">
+          <a href="semana-07.html">
+            <span class="week-num">Semana 7</span>
+            <strong class="week-title">Codex, Antigravity y Claude Code<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="07" aria-label="Progreso semana 7">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="08">
+          <a href="semana-08.html">
+            <span class="week-num">Semana 8</span>
+            <strong class="week-title">OpenClaw, autonomía y permisos<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="08" aria-label="Progreso semana 8">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="09">
+          <a href="semana-09.html">
+            <span class="week-num">Semana 9</span>
+            <strong class="week-title">Casos de prueba, métricas y regresión<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="09" aria-label="Progreso semana 9">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="block" id="automatizacion">
+      <h2>Automatización</h2>
+      <ul class="week-list">
+        <li data-week-card="10">
+          <a href="semana-10.html">
+            <span class="week-num">Semana 10</span>
+            <strong class="week-title">APIs, webhooks, JSON y Make<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="10" aria-label="Progreso semana 10">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="11">
+          <a href="semana-11.html">
+            <span class="week-num">Semana 11</span>
+            <strong class="week-title">n8n I · Flujos y manejo de errores<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="11" aria-label="Progreso semana 11">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="12">
+          <a href="semana-12.html">
+            <span class="week-num">Semana 12</span>
+            <strong class="week-title">n8n II con IA y Botpress<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="12" aria-label="Progreso semana 12">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="13">
+          <a href="semana-13.html">
+            <span class="week-num">Semana 13</span>
+            <strong class="week-title">Power Automate I con Microsoft 365<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="13" aria-label="Progreso semana 13">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="block" id="empresa">
+      <h2>IA en la empresa</h2>
+      <ul class="week-list">
+        <li data-week-card="14">
+          <a href="semana-14.html">
+            <span class="week-num">Semana 14</span>
+            <strong class="week-title">API de Claude con Python y RAG<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="14" aria-label="Progreso semana 14">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="15">
+          <a href="semana-15.html">
+            <span class="week-num">Semana 15</span>
+            <strong class="week-title">Copilot Studio · Agentes, conocimiento y temas<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="15" aria-label="Progreso semana 15">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="16">
+          <a href="semana-16.html">
+            <span class="week-num">Semana 16</span>
+            <strong class="week-title">Acciones para agentes y gobierno de flujos<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="16" aria-label="Progreso semana 16">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="block" id="estrategia">
+      <h2>Prototipado y estrategia</h2>
+      <ul class="week-list">
+        <li data-week-card="17">
+          <a href="semana-17.html">
+            <span class="week-num">Semana 17</span>
+            <strong class="week-title">Lovable o Replit y análisis de campañas<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="17" aria-label="Progreso semana 17">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="18">
+          <a href="semana-18.html">
+            <span class="week-num">Semana 18</span>
+            <strong class="week-title">Caso de negocio, costos y adopción<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="18" aria-label="Progreso semana 18">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="block" id="proyecto">
+      <h2>Proyecto final</h2>
+      <ul class="week-list">
+        <li data-week-card="19">
+          <a href="semana-19.html">
+            <span class="week-num">Semana 19</span>
+            <strong class="week-title">Construcción, pruebas y ficha pre-FUID<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="19" aria-label="Progreso semana 19">0/6</span>
+          </a>
+        </li>
+        <li data-week-card="20">
+          <a href="semana-20.html">
+            <span class="week-num">Semana 20</span>
+            <strong class="week-title">Defensa, evidencia y portafolio<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
+            <span class="week-badge badge-prelim">Preliminar</span>
+            <span class="week-progress-pill" data-week-progress="20" aria-label="Progreso semana 20">0/6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

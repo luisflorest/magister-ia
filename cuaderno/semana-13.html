@@ -3,52 +3,422 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un flujo de aprobación conecta una solicitud con la persona responsable y deja un estado que el equipo puede consultar.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Power Automate con Microsoft 365: flujos con Outlook, Teams, SharePoint, Excel y Forms; aprobaciones, licencias y políticas de datos">
   <title>Power Automate I con Microsoft 365 · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="13">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 13 · Automatización IV</span>
-        <h1>Power Automate I con Microsoft 365</h1>
-        <p>Un flujo de aprobación conecta una solicitud con la persona responsable y deja un estado que el equipo puede consultar.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Disparadores y conectores</a>
-          <a href="#tema-2">Aprobaciones y trazabilidad</a>
-          <a href="#tema-3">Gobierno en Power Platform</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Disparadores y conectores</h2>
-          <p>Una respuesta de Forms o un evento en SharePoint pueden dar inicio al flujo. Outlook y Teams sirven como canales de aviso. Excel puede apoyar pilotos acotados. Evalúa un registro con controles de acceso y concurrencia cuando varias personas actualicen estados.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Aprobaciones y trazabilidad</h2>
-          <p>Define un responsable, las decisiones disponibles y el comportamiento ante vencimiento. Registra identificador, estado, fecha y comentario según corresponda. Mantén el dato de estado en una fuente que se pueda verificar después del aviso.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Gobierno en Power Platform</h2>
-          <p>Confirma entorno, licencia, credenciales y políticas de datos con TI. Las políticas de datos pueden restringir conectores y cómo se combinan. Acota qué aparece en avisos y bitácoras. Si una aprobación queda pendiente, define un camino de escalamiento y revisión.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 13 · Automatización IV</span>
+    <h1>Power Automate I con Microsoft 365</h1>
+    <p>Power Automate con Microsoft 365: flujos con Outlook, Teams, SharePoint, Excel y Forms; aprobaciones, licencias y políticas de datos</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 45 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Power Automate en Microsoft 365</a>
+      <a href="#capitulo-3">Conectores clave y sus trampas</a>
+      <a href="#capitulo-4">Aprobaciones</a>
+      <a href="#capitulo-5">Manejo de errores</a>
+      <a href="#capitulo-6">Licencias y políticas de datos</a>
+      <a href="#capitulo-7">Elegir el tema del proyecto final</a>
+      <a href="#capitulo-8">Preparación del examen del bloque 3</a>
+      <a href="#capitulo-9">Uso responsable desde esta semana</a>
+      <a href="#capitulo-10">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Automatización IV · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Esta es la semana que más se acerca a tu trabajo diario: Power Automate es la herramienta de automatización que el banco puede habilitar dentro de Microsoft 365. Todo lo aprendido en Make y n8n se traslada aquí, con una diferencia importante: ahora mandan las licencias y las políticas que define TI. La semana cierra el bloque 3 y es el momento de elegir el tema del proyecto final.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Distinguir los tres tipos de flujos de nube y armar uno con disparador, acciones y manejo de errores.</li>
+<li>Diseñar un flujo de aprobación eligiendo el tipo adecuado y considerando sus límites de tiempo.</li>
+<li>Explicar qué conectores son estándar o premium y qué son las políticas de datos (DLP) que define TI.</li>
+<li>Elegir el tema del proyecto final con criterios de valor, factibilidad y riesgo.</li>
+</ul></div>
+<p>Cierra un pendiente de la bitácora: el plazo de las aprobaciones en Power Automate. La malla prevé que, si la licencia no llega, esta semana se hace con equivalentes en n8n y la parte de Microsoft se estudia en Microsoft Learn.</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Power Automate en Microsoft 365</h2>
+
+<p>Power Automate automatiza tareas entre servicios mediante <strong>conectores</strong>, que ofrecen disparadores y acciones prearmados para Outlook, Teams, SharePoint, Excel, Forms y cientos de otros servicios. Hay tres tipos de flujos de nube:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-1">
+  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Qué lo inicia&#39;;--label-3:&#39;Ejemplo en tu trabajo&#39;;">
+    <caption id="tbl-w13-1">Tabla 1. Power Automate en Microsoft 365</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Qué lo inicia</th><th scope="col">Ejemplo en tu trabajo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Automatizado</th><td>Un evento</td><td>Llega una respuesta a un formulario de Forms de solicitud de demanda y se registra en una lista de SharePoint</td></tr>
+      <tr><th scope="row">Instantáneo</th><td>Un botón o una acción manual</td><td>Desde una fila de la lista, enviar a aprobación del V°B° divisional</td></tr>
+      <tr><th scope="row">Programado</th><td>Una hora fija</td><td>Cada lunes, enviar por Teams los compromisos vencidos de la semana</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Copilot en Power Automate permite crear un flujo describiéndolo con la forma &quot;cuando pase X, haz Y&quot;; propone el disparador y las acciones y luego se revisan. Microsoft advierte que está optimizado para inglés y que su disponibilidad depende de la región, así que lo que proponga se revisa paso a paso.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Clasifica: un recordatorio diario de tareas, un flujo que guarda adjuntos de correos de un remitente y un botón para pedir revisión de una ficha.</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Conectores clave y sus trampas</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-2">
+  <table style="--label-1:&#39;Conector&#39;;--label-2:&#39;Uso típico&#39;;--label-3:&#39;Cuidado con&#39;;">
+    <caption id="tbl-w13-2">Tabla 2. Conectores clave y sus trampas</caption>
+    <thead><tr><th scope="col">Conector</th><th scope="col">Uso típico</th><th scope="col">Cuidado con</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Outlook</th><td>Disparar con correos que cumplen condiciones; enviar avisos</td><td>Filtrar bien el disparador para no procesar todo el buzón</td></tr>
+      <tr><th scope="row">Teams</th><td>Publicar mensajes o tarjetas en un canal; aprobaciones</td><td>Mensajes masivos; quién ve el canal</td></tr>
+      <tr><th scope="row">SharePoint</th><td>Listas como base de datos de iniciativas o compromisos</td><td>Permisos de la lista y del sitio (semana 4: sobreexposición)</td></tr>
+      <tr><th scope="row">Excel Online (Business)</th><td>Leer o agregar filas</td><td>Los datos deben estar en una tabla; archivo de hasta 25 MB; no editarlo a mano mientras el flujo escribe, porque se puede bloquear hasta 6 minutos</td></tr>
+      <tr><th scope="row">Forms</th><td>Disparar con nuevas respuestas</td><td>Qué datos personales pide el formulario</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuente: documentación de conectores de Microsoft. Verificado el 22-11-2026.</p>
+<p>Para registros que crecen y que varias personas usan, una lista de SharePoint suele ser mejor que un Excel: no se bloquea por edición simultánea y tiene permisos por elemento.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu flujo de compromisos escribe en un Excel que también editas a mano. A veces falla con error 502 o queda bloqueado. ¿Qué cambiarías?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Aprobaciones</h2>
+
+<p>Las aprobaciones son el uso más valioso de Power Automate en una gerencia. La acción <strong>Iniciar y esperar una aprobación</strong> pausa el flujo hasta que responden los aprobadores, que pueden contestar desde Outlook, desde una tarjeta en Teams o desde el centro de acciones de Power Automate.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-3">
+  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Úsalo para&#39;;">
+    <caption id="tbl-w13-3">Tabla 1. Tipos de aprobación</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Cómo funciona</th><th scope="col">Úsalo para</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Aprobar/Rechazar, todos deben aprobar</th><td>Sigue cuando todos responden o al primer rechazo</td><td>Visto bueno de varias áreas</td></tr>
+      <tr><th scope="row">Aprobar/Rechazar, el primero en responder</th><td>La primera respuesta resuelve</td><td>Cualquiera de dos jefaturas puede aprobar</td></tr>
+      <tr><th scope="row">Respuestas personalizadas, esperar todas o una</th><td>Opciones definidas por ti</td><td>&quot;Aprobado&quot;, &quot;Requiere ajustes&quot;, &quot;Rechazado&quot;</td></tr>
+      <tr><th scope="row">Secuencial</th><td>Los aprobadores responden en orden</td><td>Jefatura directa, luego subgerencia, luego gerencia</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuente: Microsoft Learn, Get started with Power Automate approvals (actualizado el 29-04-2026).</p>
+<div class="study-note"><p><strong>PENDIENTE DE LA BITÁCORA, CERRADO: EL PLAZO</strong></p><p>Una ejecución de un flujo de nube puede durar como máximo <strong>30 días</strong>, contados desde su inicio e incluidas las esperas de aprobación. Pasado ese plazo, los pasos pendientes expiran (Microsoft Learn, límites de Power Automate, actualizado el 11-11-2026). Para aprobaciones que pueden tardar más, el diseño debe incluir recordatorios y una ruta para cuando expiran.</p></div>
+<p>Otros requisitos: las aprobaciones usan una base de datos de Dataverse en el entorno, y para responder se necesita una licencia que incluya Power Automate.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Diseña la aprobación del V°B° divisional de una ficha: ¿qué tipo usarías, qué pasa si nadie responde en 10 días y qué queda registrado?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Manejo de errores</h2>
+
+<p>Como en n8n, un flujo en producción va a fallar. En Power Automate se trabaja con tres ideas:</p>
+<ul>
+<li><strong>Comprobador de flujo:</strong> antes de guardar, señala errores y advertencias de diseño.</li>
+<li><strong>Configurar &quot;ejecutar después de&quot;:</strong> una acción puede correr solo si la anterior falló, se omitió o expiró, para avisar o registrar.</li>
+<li><strong>Ámbitos (scopes):</strong> agrupar acciones en un bloque &quot;intentar&quot; y otro &quot;capturar&quot; que se ejecuta si el primero falla.</li>
+</ul>
+<p>La documentación sobre &quot;ejecutar después de&quot; y ámbitos no se verificó hoy; revísala en Microsoft Learn al construir el flujo.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué harías para enterarte si tu flujo programado del lunes falló?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Licencias y políticas de datos</h2>
+
+<p>Aquí está la diferencia principal con Make y n8n: en el banco no decides tú qué se puede conectar.</p>
+<ul>
+<li><strong>Licencias.</strong> Las licencias de Microsoft 365 incluyen un conjunto limitado de capacidades de Power Automate. Los <strong>conectores premium</strong> requieren una licencia que los incluya, como Power Automate Premium. Qué incluye exactamente tu licencia se confirma con TI.</li>
+<li><strong>Políticas de datos (DLP).</strong> Los administradores definen políticas que controlan qué conectores se pueden usar. Si un conector está bloqueado, no se puede guardar un flujo que lo use, y los flujos que violan la política quedan suspendidos. Los cambios de política se aplican normalmente en una hora y, como máximo, en 24.</li>
+<li><strong>Límites de servicio.</strong> Además del plazo de 30 días, hay límites de ejecuciones y de peticiones que dependen de la licencia.</li>
+</ul>
+<p>Por eso, antes de diseñar cualquier flujo para el trabajo, la primera pregunta a TI es qué conectores están habilitados, como dice la malla.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Diseñaste un flujo que usa un conector de un servicio externo y al guardarlo aparece un error de política. ¿Qué significa y qué haces?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Elegir el tema del proyecto final</h2>
+
+<p>Esta semana se elige el tema del proyecto final entre las tres opciones de la malla. Los criterios: que resuelva un dolor real de la Gerencia, que sea implementable con las herramientas que el banco habilita, que se pueda probar con datos ficticios y que su riesgo sea manejable.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-4">
+  <table style="--label-1:&#39;Opción&#39;;--label-2:&#39;Herramientas&#39;;--label-3:&#39;A favor&#39;;--label-4:&#39;A considerar&#39;;">
+    <caption id="tbl-w13-4">Tabla 4. Elegir el tema del proyecto final</caption>
+    <thead><tr><th scope="col">Opción</th><th scope="col">Herramientas</th><th scope="col">A favor</th><th scope="col">A considerar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Agente de demanda</th><td>Copilot Studio (semana 15)</td><td>Dolor claro: dudas sobre fichas y V°B°</td><td>Requiere entorno de prueba y documentos internos aprobados</td></tr>
+      <tr><th scope="row">Flujo de minutas automatizado</th><td>Power Automate (semanas 13 y 16)</td><td>Ahorro de tiempo medible y frecuente</td><td>En el banco no está disponible descargar transcripciones de reuniones; el flujo debe partir de notas o de lo que Teams permita</td></tr>
+      <tr><th scope="row">Asistente de propuesta de valor</th><td>RAG (semana 14)</td><td>Usa normativa CMF pública y benchmark; sin datos internos</td><td>Menos integrado al ecosistema corporativo</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Puntúa las tres opciones de 1 a 5 en valor, factibilidad y riesgo. ¿Cuál gana y qué tendría que pasar para que cambies de opinión?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Preparación del examen del bloque 3</h2>
+
+<p>El examen del bloque 3 (semanas 10 a 13) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0.</p>
+<ul>
+<li>Semana 10: APIs, códigos de estado, webhook frente a consulta periódica, JSON y Make.</li>
+<li>Semana 11: nodos, ítems, credenciales, webhooks de prueba y producción, manejo de errores y seguridad de n8n.</li>
+<li>Semana 12: cadena frente a agente, memoria, etapas de RAG y Botpress.</li>
+<li>Semana 13: tipos de flujo, aprobaciones y su plazo, conectores premium y políticas de datos.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Antes de diseñar, confirma con TI qué conectores están habilitados y qué incluye tu licencia.</li>
+<li>Los flujos de prueba usan listas y formularios con datos ficticios.</li>
+<li>Ningún flujo envía información fuera del banco ni a cuentas personales.</li>
+<li>Todo flujo productivo tiene responsable, aviso de errores y documentación.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-5">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w13-5">Tabla 5. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-flujo-de-nube"><th scope="row">Flujo de nube</th><td>Automatización de Power Automate que corre en la nube de Microsoft</td></tr>
+      <tr id="glosario-2-conector"><th scope="row">Conector</th><td>Integración con un servicio, con disparadores y acciones</td></tr>
+      <tr id="glosario-3-conector-premium"><th scope="row">Conector premium</th><td>Conector que requiere una licencia adicional</td></tr>
+      <tr id="glosario-4-disparador"><th scope="row">Disparador</th><td>Evento que inicia un flujo</td></tr>
+      <tr id="glosario-5-accion"><th scope="row">Acción</th><td>Paso que ejecuta el flujo</td></tr>
+      <tr id="glosario-6-aprobacion"><th scope="row">Aprobación</th><td>Acción que pide una decisión a personas y espera su respuesta</td></tr>
+      <tr id="glosario-7-aprobacion-secuencial"><th scope="row">Aprobación secuencial</th><td>Los aprobadores responden en un orden fijo</td></tr>
+      <tr id="glosario-8-dataverse"><th scope="row">Dataverse</th><td>Base de datos de Power Platform que usan las aprobaciones</td></tr>
+      <tr id="glosario-9-politica-de-datos-dlp"><th scope="row">Política de datos (DLP)</th><td>Regla de TI que limita qué conectores se pueden usar</td></tr>
+      <tr id="glosario-10-ambito-scope"><th scope="row">Ámbito (scope)</th><td>Grupo de acciones que permite manejar errores en bloque</td></tr>
+      <tr id="glosario-11-copilot-en-power-automate"><th scope="row">Copilot en Power Automate</th><td>Asistente que propone un flujo a partir de una descripción</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w13-q1">
+    <summary>Pregunta 1: Nombra los tres tipos de flujo de nube y da un ejemplo de tu trabajo para cada uno.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q2">
+    <summary>Pregunta 2: ¿Por qué una lista de SharePoint suele ser mejor que un Excel para un registro compartido?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q3">
+    <summary>Pregunta 3: ¿Qué condición debe cumplir un Excel para que el conector lea o agregue filas?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q4">
+    <summary>Pregunta 4: Describe los tipos de aprobación y cuándo usarías el secuencial.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q5">
+    <summary>Pregunta 5: ¿Cuánto puede durar como máximo una ejecución con una aprobación pendiente, y qué pasa después?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q6">
+    <summary>Pregunta 6: ¿Desde dónde pueden responder los aprobadores?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q7">
+    <summary>Pregunta 7: ¿Qué es un conector premium y qué licencia requiere?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q8">
+    <summary>Pregunta 8: ¿Qué es una política de datos y qué pasa con un flujo que la viola?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q9">
+    <summary>Pregunta 9: ¿Cómo te enterarías de que un flujo falló?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w13-q10">
+    <summary>Pregunta 10: Explica en voz alta qué opción de proyecto final elegirías y por qué.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w13-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w13">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 13 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w13" class="prompt-pre"><code>Ya leí el apunte de la semana 13: Automatización IV. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en aprobaciones, límites de licencia y políticas de datos. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> un flujo de aprobación o de seguimiento útil para tu trabajo, construido en Power Automate con datos ficticios (si la licencia no está disponible, el equivalente en n8n con la parte de Microsoft estudiada en Microsoft Learn). Incluye el diseño, la evidencia de una ejecución, el manejo de errores, el plan para aprobaciones que superen el plazo y la revisión de riesgos. Además, el tema del proyecto final elegido, con la tabla de la sección 7. Después, el examen del bloque 3.</p>
+<p class="study-caption">Antes de construir, confirma con TI los conectores habilitados. Si algún paso requiere un conector bloqueado, no busques rodeos: documenta la limitación.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana13_AutomatizacionIV_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer la guía de aprobaciones de Power Automate y la tabla de límites de duración.</p><ul><li><a href="https://learn.microsoft.com/en-us/power-automate/get-started-approvals">Microsoft Learn. Get started with Power Automate approvals (actualizado el 29-04-2026). Inglés.</a></li><li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config">Microsoft Learn. Página de límites y configuración de Power Automate (actualizada el 11-11-2026). Inglés.</a></li></ul></li>
+<li><p>Leer la página de políticas de datos de Power Platform.</p><ul><li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Microsoft Learn. Data policies (Power Platform). Inglés.</a></li></ul></li>
+<li><p>Hacer los dos primeros módulos de la ruta &quot;Automate a business process using Power Automate&quot;.</p><ul><li><a href="https://learn.microsoft.com/en-us/training/paths/automate-process-power-automate/">Microsoft Learn. Automate a business process using Power Automate (ruta, nivel principiante). Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Documentación de Power Automate</h3>
+<ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/overview-cloud">Microsoft Learn. Overview of cloud flows. Inglés.</a><p>Tipos de flujos y conectores. Base de la sección 2.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/create-cloud-flow-using-copilot">Microsoft Learn. Create your first cloud flow using Copilot (actualizado el 18-09-2026). Inglés.</a><p>Cómo crear un flujo describiéndolo y sus limitaciones. Complementa la sección 2.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/get-started-approvals">Microsoft Learn. Get started with Power Automate approvals (actualizado el 29-04-2026). Inglés.</a><p>Esencial. Tipos de aprobación, dónde se responde y requisitos. Base de la sección 4.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config">Microsoft Learn. Página de límites y configuración de Power Automate (actualizada el 11-11-2026). Inglés.</a><p>Esencial. El plazo de 30 días y otros límites. Base de las secciones 4 y 6.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/error-checker">Microsoft Learn. Find and fix errors with flow checker. Inglés.</a><p>El comprobador de flujos. Complementa la sección 5.</p></li>
+</ul>
+<h3>Conectores</h3>
+<ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/connectors/connectors">Microsoft Learn. Connectors documentation. Inglés.</a><p>Índice de conectores estándar y premium. Complementa la sección 3.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/">Microsoft Learn. Excel Online (Business) connector. Inglés.</a><p>Limitaciones conocidas: tablas, tamaño y edición simultánea. Base de la sección 3.</p></li>
+</ul>
+<h3>Licencias y gobierno</h3>
+<ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types">Microsoft Learn. Types of Power Automate licenses (actualizado el 22-09-2026). Inglés.</a><p>Qué incluye cada licencia y cuándo se necesita la premium. Base de la sección 6.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Microsoft Learn. Data policies (Power Platform). Inglés.</a><p>Esencial. Qué son las políticas de datos y qué pasa con los flujos que las violan. Base de la sección 6.</p></li>
+</ul>
+<h3>Cursos</h3>
+<ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/training/paths/automate-process-power-automate/">Microsoft Learn. Automate a business process using Power Automate (ruta, nivel principiante). Inglés.</a><p>Siete módulos, incluidos aprobaciones, políticas de datos y AI Builder. Complementa todo el apunte; opcional para el CV.</p></li>
+</ul>
+<h3>Repaso</h3>
+<ul class="bibliography">
+  <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a><p>Comparar el manejo de errores de n8n con el de Power Automate. Complementa la sección 5.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy">Microsoft Learn. Data, privacy, and security for Microsoft 365 Copilot. Inglés.</a><p>Repaso de la semana 4: permisos y sobreexposición en SharePoint. Complementa la sección 3.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Solicitud</li>
@@ -58,30 +428,58 @@
             <li>Aviso</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Una ficha ficticia entra desde Forms. Tras la revisión, el estado queda actualizado en el registro y el aviso incluye solo el identificador. Un fallo del aviso no borra la decisión.</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Trata registro, aprobación y notificación como etapas observables. Así puedes recuperar el flujo desde el punto correcto.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://learn.microsoft.com/en-us/power-automate/">Microsoft Learn · Power Automate</a></li>
-            <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Microsoft Learn · Políticas de datos en Power Platform</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-12.html"><small>Semana 12</small>n8n II con IA y Botpress</a>
-          <a href="semana-14.html"><small>Semana 14</small>API de Claude con Python y RAG</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="13">
+  <h2 id="ciclo-heading">Seguimiento de la semana 13</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-12.html"><small>Semana 12</small>n8n II con IA y Botpress</a>
+      <a href="semana-14.html"><small>Semana 14</small>API de Claude con Python y RAG</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

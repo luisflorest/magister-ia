@@ -3,52 +3,400 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Los asistentes de oficina aprovechan el contexto de los documentos y aplicaciones disponibles para preparar material que una persona revisa.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Copilot en Microsoft 365 y Gemini en Google Workspace: qué ve cada nivel de licencia, qué tareas rinden y cómo documentar un flujo">
   <title>Microsoft 365 Copilot y Google Workspace · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
 </head>
-<body>
+<body data-page="semana" data-week="04">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="mast">
-    <div class="wrap">
-      <a class="brand" href="index.html">Magíster IA autodidacta</a>
-      <a class="malla" href="index.html#malla">Malla curricular</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="contenido">
-    <header class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Semana 4 · Ofimática con IA</span>
-        <h1>Microsoft 365 Copilot y Google Workspace</h1>
-        <p>Los asistentes de oficina aprovechan el contexto de los documentos y aplicaciones disponibles para preparar material que una persona revisa.</p>
-      </div>
-    </header>
-    <div class="wrap lesson-layout">
-      <aside class="sidebar">
-        <h2>En esta lectura</h2>
-        <nav aria-label="Secciones de la lectura">
-          <a href="#tema-1">Contexto de trabajo</a>
-          <a href="#tema-2">Resumen, redacción y análisis</a>
-          <a href="#tema-3">Revisión antes de circular</a>
-          <a href="#esquema">Esquema</a>
-          <a href="#caso">Caso ficticio</a>
-          <a href="#fuentes">Fuentes</a>
-        </nav>
-      </aside>
-      <article class="reading" aria-label="Material de estudio">
-        <section class="concept" id="tema-1">
-          <h2>Contexto de trabajo</h2>
-          <p>Microsoft 365 Copilot y Gemini en Google Workspace ofrecen asistencia en sus respectivos entornos. Las funciones, el acceso a información y las condiciones de uso dependen de la configuración, los permisos y la licencia. Antes de comparar, comprueba qué información estuvo al alcance de cada asistente.</p>
-        </section>
-        <section class="concept" id="tema-2">
-          <h2>Resumen, redacción y análisis</h2>
-          <p>En una minuta pide acuerdos, responsables y fechas con referencias al fragmento original. Para un correo, define audiencia y acción esperada. En una planilla, revisa filtros, rangos y denominadores antes de reutilizar una cifra en una presentación.</p>
-        </section>
-        <section class="concept" id="tema-3">
-          <h2>Revisión antes de circular</h2>
-          <p>Separa hechos, inferencias y pendientes. Verifica nombres, cifras y citas contra el original. Usa borradores y restringe el acceso a una carpeta de prueba. Si el asistente ve documentos de más, revisar los permisos del repositorio precede cualquier mejora del prompt.</p>
-        </section>
-        <section class="flow" id="esquema">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Semana 4 · Ofimática con IA</span>
+    <h1>Microsoft 365 Copilot y Google Workspace</h1>
+    <p>Copilot en Microsoft 365 y Gemini en Google Workspace: qué ve cada nivel de licencia, qué tareas rinden y cómo documentar un flujo</p>
+<div class="hero-badges">
+  <span class="week-badge badge-prelim">Versión preliminar</span>
+  <span class="hero-badge">Unos 35 minutos de lectura</span>
+  <span class="hero-badge">22-11-2026</span>
+</div>
+  </div>
+</header>
+<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap lesson-layout">
+  <aside class="sidebar">
+    <h2>En esta lectura</h2>
+    <nav aria-label="Secciones de la lectura">
+      <a href="#capitulo-1">Cómo usar este apunte</a>
+      <a href="#capitulo-2">Los niveles de Copilot</a>
+      <a href="#capitulo-3">Cómo trabaja con tus datos</a>
+      <a href="#capitulo-4">Qué tareas rinden y cuáles no</a>
+      <a href="#capitulo-5">Documentar un flujo de trabajo con IA</a>
+      <a href="#capitulo-6">Preparación del examen del bloque 1</a>
+      <a href="#capitulo-7">Uso responsable desde esta semana</a>
+      <a href="#capitulo-8">Glosario</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+      <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#fuentes">Bibliografía y ruta de lectura</a>
+      <a href="#esquema">Cómo se conecta</a>
+      <a href="#caso">Caso ficticio</a>
+      <a href="#ciclo">Seguimiento semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Material de estudio">
+    <p class="study-meta">Apunte de estudio: Ofimática con IA · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+<section class="study-chapter concept" id="capitulo-1">
+  <h2>1. Cómo usar este apunte</h2>
+
+<p>Esta semana baja lo aprendido a las herramientas de oficina que usas todos los días. La bitácora la marca como semana a la mitad: el resto del tiempo se usa para reforzar la semana 2 y preparar el examen del bloque 1, por eso el apunte es más corto.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Distinguir los niveles de Copilot (gratuito, Copilot Chat y Microsoft 365 Copilot) por los datos que pueden usar y las aplicaciones donde funcionan.</li>
+<li>Explicar por qué un asistente de oficina muestra lo que el usuario ya tiene permiso de ver, y qué riesgo crea eso.</li>
+<li>Elegir, con evidencia, en qué tareas de oficina conviene la IA y en cuáles no.</li>
+<li>Documentar un flujo de trabajo con IA de modo que otra persona lo pueda repetir y medir.</li>
+</ul></div>
+<p>Cierra un pendiente de la bitácora: qué es la función &quot;IQ&quot; de Copilot. También conecta con la semana 2 (cuándo no usar IA generativa y cómo medir) y con la semana 3 (clasificación de datos).</p>
+</section>
+<section class="study-chapter concept" id="capitulo-2">
+  <h2>2. Los niveles de Copilot</h2>
+
+<p>&quot;Copilot&quot; es el nombre de varios productos distintos. La diferencia que importa no es el nombre, sino <strong>a qué datos llega</strong> cada uno.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-1">
+  <table style="--label-1:&#39;Nivel&#39;;--label-2:&#39;Licencia&#39;;--label-3:&#39;Datos que usa&#39;;--label-4:&#39;Dónde funciona&#39;;">
+    <caption id="tbl-w04-1">Tabla 1. Niveles de Copilot según Microsoft (noviembre de 2026)</caption>
+    <thead><tr><th scope="col">Nivel</th><th scope="col">Licencia</th><th scope="col">Datos que usa</th><th scope="col">Dónde funciona</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Microsoft Copilot (gratuito)</th><td>Cuenta personal</td><td>Web</td><td>copilot.microsoft.com y la app de consumo</td></tr>
+      <tr><th scope="row">Copilot Chat (Basic)</th><td>Incluido en licencias Microsoft 365 elegibles</td><td>Web y los archivos que subes; contenido abierto en Outlook o Teams</td><td>copilot.cloud.microsoft, Outlook, Teams</td></tr>
+      <tr><th scope="row">Microsoft 365 Copilot (Premium)</th><td>Licencia adicional</td><td>Web y datos de trabajo: correos, reuniones, chats y archivos, vía Microsoft Graph y Work IQ</td><td>Además, dentro de Word, Excel, PowerPoint y OneNote</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Fuente: Microsoft Learn, Copilot overview (actualizado el 17-11-2026) y soporte de Microsoft. Verificado el 22-11-2026.</p>
+<p>Tu licencia en el banco es Copilot Chat (Basic) con Copilot en Outlook. En la práctica, eso significa que el asistente no busca por sí solo en tus correos ni en SharePoint: trabaja con lo que le subes en el mensaje o con el correo o la reunión que tienes abierta.</p>
+<div class="study-note"><p><strong>PENDIENTE DE LA BITÁCORA: LA FUNCIÓN &quot;IQ&quot;</strong></p><p>Microsoft llama <strong>Work IQ</strong> a la capa que permite a Microsoft 365 Copilot (Premium) traer automáticamente información de tus datos de trabajo, junto con Microsoft Graph. Según la documentación de Microsoft al 17-11-2026, es parte del nivel Premium; Copilot Chat (Basic) no la usa.</p></div>
+<p>Otras diferencias del nivel Basic: los agentes personalizados con acceso a datos de la organización se cobran por uso, y el acceso es estándar, que puede limitarse en horas de alta demanda.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Con tu licencia actual, ¿puedes pedirle a Copilot &quot;resume lo que se habló sobre CuentaRUT en mis correos de la semana&quot;? ¿Qué tendrías que hacer para lograr algo parecido?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-3">
+  <h2>3. Cómo trabaja con tus datos</h2>
+
+
+<h3 id="capitulo-3-1">3.1 Protección de datos empresarial</h3>
+<p>Cuando entras con tu cuenta corporativa (Microsoft Entra), Copilot Chat queda cubierto por la <strong>protección de datos empresarial</strong>: los prompts y respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.</p>
+<h3 id="capitulo-3-2">3.2 El asistente ve lo que tú ves</h3>
+<p>En el nivel Premium, Copilot solo muestra contenido que el usuario tiene permiso de ver. Suena tranquilizador, pero tiene un reverso: si una carpeta de SharePoint está compartida con toda la organización por error, Copilot la puede usar para responderle a cualquiera. A esto se le llama <strong>sobreexposición</strong> (oversharing). El problema no lo crea la IA; la IA lo hace visible.</p>
+<p>Por eso, antes de habilitar asistentes con acceso a datos de trabajo, las organizaciones revisan permisos y usan <strong>etiquetas de confidencialidad</strong> (Microsoft Purview), que el asistente respeta.</p>
+<h3 id="capitulo-3-3">3.3 Gemini en Google Workspace</h3>
+<p>Google ofrece funciones equivalentes en Gmail (resumir hilos, ayudarte a escribir), Docs, Sheets (una función de IA en celdas para resumir o categorizar), Slides, Meet (tomar notas) y Drive. Su disponibilidad depende de la edición de Workspace o del plan personal de Google AI. Su herramienta de investigación sobre fuentes propias, NotebookLM, aparece hoy en la ayuda de Google como <strong>Gemini Notebook</strong>: responde solo a partir de los documentos que le cargas y cita el fragmento de origen.</p>
+<p>Para tu caso, Google Workspace sirve como referencia de comparación y para uso personal con datos ficticios o públicos: el banco trabaja con Microsoft 365.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un colega dice que Copilot es seguro porque &quot;solo ve lo que yo puedo ver&quot;. ¿Qué le responderías?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-4">
+  <h2>4. Qué tareas rinden y cuáles no</h2>
+
+<p>La evidencia sobre asistentes de oficina es más matizada que la publicidad. Tres estudios sirven de referencia:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-2">
+  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Qué encontró&#39;;">
+    <caption id="tbl-w04-2">Tabla 2. Qué tareas rinden y cuáles no</caption>
+    <thead><tr><th scope="col">Estudio</th><th scope="col">Qué encontró</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Gobierno del Reino Unido, 20.000 funcionarios (sep. a dic. 2024; informe del 2-06-2025)</th><td>Ahorro declarado de 26 minutos al día y alta satisfacción. Menos útil en trabajo complejo o con muchos datos, y siempre con supervisión humana. El ahorro es autoinformado.</td></tr>
+      <tr><th scope="row">Departamento de Negocios y Comercio del Reino Unido, 1.000 licencias (informe de agosto de 2025)</th><td>Resúmenes y correos, más rápidos y mejores. Presentaciones, más rápidas pero de peor calidad. Análisis en Excel, más lento y de peor calidad. Sin evidencia sólida de mejor productividad.</td></tr>
+      <tr><th scope="row">Dell&#39;Acqua y otros, 758 consultores de BCG (2023)</th><td>Dentro de lo que la IA hace bien: 12,2% más tareas, 25,1% más rápido y más de 40% de mejor calidad. Fuera de esa frontera, 19 puntos menos de probabilidad de llegar a la respuesta correcta.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los autores del estudio de BCG llaman a esto la <strong>frontera irregular</strong>: tareas que parecen igual de difíciles caen a distintos lados de lo que la IA hace bien, y no es obvio de antemano cuál es cuál. Brynjolfsson y otros encontraron algo complementario en un centro de atención: 14% más casos resueltos por hora en promedio, y 34% en el personal nuevo.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-3">
+  <table style="--label-1:&#39;Tarea&#39;;--label-2:&#39;¿Conviene?&#39;;--label-3:&#39;Cuidado con&#39;;">
+    <caption id="tbl-w04-3">Tabla 2. Guía práctica para tu trabajo</caption>
+    <thead><tr><th scope="col">Tarea</th><th scope="col">¿Conviene?</th><th scope="col">Cuidado con</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Resumir un hilo de correos o un documento largo</th><td>Sí</td><td>Que omita un acuerdo o una cifra; contrasta con el original</td></tr>
+      <tr><th scope="row">Redactar un correo a partir de tus puntos</th><td>Sí</td><td>Tono y nombres; usa tu estilo y firma</td></tr>
+      <tr><th scope="row">Minuta a partir de notas o transcripción</th><td>Sí</td><td>Acuerdos sin responsable o fecha; márcalos como &quot;sin dato&quot;</td></tr>
+      <tr><th scope="row">Primer borrador de una presentación</th><td>Con cuidado</td><td>Calidad y exactitud: el ahorro se pierde en correcciones</td></tr>
+      <tr><th scope="row">Cálculos o análisis en Excel</th><td>No como fuente de la cifra</td><td>Errores silenciosos de rango y denominador; calcula con fórmulas</td></tr>
+      <tr><th scope="row">Revisar una ficha contra un checklist</th><td>Sí</td><td>Que el checklist sea tuyo y explícito</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p><strong>CONEXIÓN CON LA SEMANA 2</strong></p><p>Mide el tiempo total, no solo el de preparación: tiempo con IA más tiempo de corrección, frente al tiempo sin IA. Si no mides la corrección, el ahorro parece mayor de lo que es.</p></div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué el estudio del Reino Unido no permite concluir que Copilot aumentó la productividad, aunque los usuarios declararon ahorrar 26 minutos al día?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-5">
+  <h2>5. Documentar un flujo de trabajo con IA</h2>
+
+<p>Un flujo documentado es una receta que otra persona puede repetir y medir. Microsoft recomienda que un buen prompt tenga cuatro elementos: <strong>objetivo</strong>, <strong>contexto</strong>, <strong>fuentes</strong> y <strong>expectativas</strong> sobre el resultado. Un flujo agrega lo que pasa antes y después del prompt.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-4">
+  <table style="--label-1:&#39;Campo&#39;;--label-2:&#39;Qué se escribe&#39;;">
+    <caption id="tbl-w04-4">Tabla 3. Ficha de un flujo</caption>
+    <thead><tr><th scope="col">Campo</th><th scope="col">Qué se escribe</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tarea y frecuencia</th><td>Qué se hace, cada cuánto y quién lo usa</td></tr>
+      <tr><th scope="row">Herramienta y licencia</th><td>Por ejemplo: Copilot Chat (Basic) con cuenta corporativa</td></tr>
+      <tr><th scope="row">Entrada y clasificación</th><td>Qué se le entrega y de qué clase es el dato (semana 3)</td></tr>
+      <tr><th scope="row">Prompt</th><td>Texto completo, con objetivo, contexto, fuentes y expectativas</td></tr>
+      <tr><th scope="row">Revisión</th><td>Qué se verifica contra el original y quién lo hace</td></tr>
+      <tr><th scope="row">Medición</th><td>Tiempo sin IA, tiempo con IA y tiempo de corrección; errores encontrados</td></tr>
+      <tr><th scope="row">Riesgos</th><td>Qué pasa si se equivoca y cómo se detecta</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Ejemplo con datos ficticios: una minuta de la mesa de demanda a partir de tus notas. Entrada: notas escritas por ti, clase interna, por lo que va solo a la herramienta corporativa. Revisión: cada acuerdo tiene responsable y fecha; lo que falta queda como &quot;sin dato&quot; y no se completa por suposición.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>En la ficha de un flujo para resumir correos de un canal, ¿qué escribirías en &quot;Revisión&quot; y en &quot;Riesgos&quot;?</p></div>
+</details>
+</section>
+<section class="study-chapter concept" id="capitulo-6">
+  <h2>6. Preparación del examen del bloque 1</h2>
+
+<p>Esta semana cierra el bloque 1 (semanas 1 a 4). El examen lo toma el evaluador externo, en un chat separado y sin contexto, con una parte oral a libro cerrado por voz. La aprobación es con nota 5,0; bajo eso, el tutor arma un repaso de una hora antes de avanzar.</p>
+<ul>
+<li>Semana 1: cómo funciona un LLM, alucinaciones y calibración, prompting.</li>
+<li>Semana 2: sobreajuste y deriva, métricas con clases desbalanceadas, cuándo no usar IA generativa.</li>
+<li>Semana 3: Ley 21.719, secreto bancario, clasificación de datos, inyección de prompts.</li>
+<li>Semana 4: niveles de Copilot, permisos, frontera irregular y flujos documentados.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-7">
+  <h2>7. Uso responsable desde esta semana</h2>
+
+<ul>
+<li>Con la cuenta corporativa, solo herramientas autorizadas; nunca pegues contenido del banco en una cuenta personal.</li>
+<li>Todo resumen o minuta generado se coteja con el original antes de circular.</li>
+<li>Las cifras se calculan con fórmulas o sistemas, no con el asistente.</li>
+<li>Cada flujo documentado incluye su ficha de riesgos.</li>
+</ul>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Glosario</h2>
+
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-5">
+  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+    <caption id="tbl-w04-5">Tabla 5. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-copilot-chat-basic"><th scope="row">Copilot Chat (Basic)</th><td>Chat corporativo de Microsoft basado en la web y en lo que el usuario sube</td></tr>
+      <tr id="glosario-2-microsoft-365-copilot-premium"><th scope="row">Microsoft 365 Copilot (Premium)</th><td>Licencia adicional que usa datos de trabajo y funciona dentro de las aplicaciones</td></tr>
+      <tr id="glosario-3-microsoft-graph"><th scope="row">Microsoft Graph</th><td>Capa que conecta correos, archivos, reuniones y chats de la organización</td></tr>
+      <tr id="glosario-4-work-iq"><th scope="row">Work IQ</th><td>Capa de Microsoft 365 Copilot que trae contexto de los datos de trabajo</td></tr>
+      <tr id="glosario-5-fundamentacion-grounding"><th scope="row">Fundamentación (grounding)</th><td>Basar la respuesta en fuentes concretas: web, archivos o datos de trabajo</td></tr>
+      <tr id="glosario-6-proteccion-de-datos-empresarial"><th scope="row">Protección de datos empresarial</th><td>Compromisos contractuales que cubren prompts y respuestas con cuenta corporativa</td></tr>
+      <tr id="glosario-7-sobreexposicion-oversharing"><th scope="row">Sobreexposición (oversharing)</th><td>Contenido con permisos más amplios de lo debido, que el asistente puede mostrar</td></tr>
+      <tr id="glosario-8-etiqueta-de-confidencialidad"><th scope="row">Etiqueta de confidencialidad</th><td>Marca de Microsoft Purview que limita quién y qué puede usar un archivo</td></tr>
+      <tr id="glosario-9-frontera-irregular"><th scope="row">Frontera irregular</th><td>Límite desigual entre tareas que la IA hace bien y las que no</td></tr>
+      <tr id="glosario-10-flujo-documentado"><th scope="row">Flujo documentado</th><td>Receta repetible y medible de una tarea con IA</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
+  <div class="section-head-row">
+    <h2 id="autoeval-heading">Autoevaluación</h2>
+    <button type="button" class="btn-secondary" commandfor="autoevaluacion" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span>
+      <span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+  <details class="quiz-item" data-quiz-id="w04-q1">
+    <summary>Pregunta 1: ¿Qué datos puede usar Copilot Chat (Basic) y cuáles no?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q1">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q2">
+    <summary>Pregunta 2: ¿Qué agrega la licencia Premium y qué es Work IQ?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q2">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q3">
+    <summary>Pregunta 3: ¿Por qué la protección de datos empresarial depende de con qué cuenta entras?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q3">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q4">
+    <summary>Pregunta 4: Explica la sobreexposición con un ejemplo de SharePoint.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q4">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q5">
+    <summary>Pregunta 5: ¿Qué tareas mejoraron y cuáles empeoraron en el piloto del Departamento de Negocios y Comercio del Reino Unido?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q5">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q6">
+    <summary>Pregunta 6: ¿Qué es la frontera irregular y qué consecuencia tiene para un gestor?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q6">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q7">
+    <summary>Pregunta 7: ¿Por qué hay que medir el tiempo de corrección?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q7">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q8">
+    <summary>Pregunta 8: Nombra los cuatro elementos de un buen prompt según Microsoft y aplícalos a un correo de seguimiento a un canal.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q8">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q9">
+    <summary>Pregunta 9: ¿Qué diferencia a Gemini Notebook (NotebookLM) de un chat general?</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q9">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w04-q10">
+    <summary>Pregunta 10: Diseña en voz alta la ficha de un flujo para preparar la pre-lectura de un comité.</summary>
+    <div class="details-body">
+      <label class="self-check">
+        <input type="checkbox" data-check-key="w04-q10">
+        <span>La respondí con precisión sin mirar el apunte</span>
+      </label>
+    </div>
+  </details>
+</section>
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  <div class="section-head-row">
+    <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
+    <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w04">Copiar prompt</button>
+  </div>
+<p>Después de leer, abre el chat de la semana 4 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w04" class="prompt-pre"><code>Ya leí el apunte de la semana 4: Ofimática con IA. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Conecta cada respuesta con la semana 2 (medir) y la semana 3 (clasificar datos). Termina con un caso aplicado a mi trabajo.</code></pre>
+  <p class="copy-status sr-only" role="status" aria-live="polite"></p>
+<p><strong>Entregable de la semana:</strong> tres flujos documentados de tu trabajo, con la ficha de la sección 5, usando solo datos ficticios o públicos en las pruebas. Cada flujo incluye el prompt completo, la medición de tiempo (sin IA, con IA y corrección) y su revisión de riesgos con el checklist de la semana 3. Después, el examen del bloque 1 con el evaluador externo.</p>
+</section>
+<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<p class="study-source">Fuente: Apunte_Semana04_OfimaticaConIA_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="study-note reading-route">
+  <h3>Ruta mínima de la semana (unas 2 horas)</h3>
+  <ol><li><p>Leer la página de Microsoft Learn sobre Copilot Chat (niveles, datos y agentes).</p><ul><li><a href="https://learn.microsoft.com/en-us/copilot/overview">Microsoft Learn. Microsoft 365 Copilot Chat: overview (actualizado el 17-11-2026). Inglés, con versión en español en el selector de idioma.</a></li></ul></li>
+<li><p>Leer el informe del experimento del gobierno del Reino Unido (resumen y hallazgos).</p><ul><li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html">Government Digital Service (2-06-2025). Microsoft 365 Copilot Experiment: Cross-Government Findings Report. GOV.UK. Inglés.</a></li></ul></li>
+<li><p>Leer el resumen del paper de la frontera irregular (Dell&#39;Acqua y otros).</p><ul><li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321">Dell&#39;Acqua, F., McFowland, E., Mollick, E. et al. (2023). Navigating the Jagged Technological Frontier. Harvard Business School Working Paper, SSRN 4573321. Inglés.</a></li></ul></li></ol>
+</div>
+<h3>Documentación oficial de Microsoft</h3>
+<ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/copilot/overview">Microsoft Learn. Microsoft 365 Copilot Chat: overview (actualizado el 17-11-2026). Inglés, con versión en español en el selector de idioma.</a><p>Esencial. Niveles de licencia, datos que usa cada uno, agentes y protección de datos empresarial. Base de la sección 2.</p></li>
+  <li><a href="https://support.microsoft.com/en-au/topic/what-s-the-difference-between-using-copilot-chat-with-or-without-a-microsoft-365-copilot-license-5810b659-fbe0-48ee-9fe6-d731fe86cdeb">Microsoft Support. What&#39;s the difference between using Copilot Chat with or without a Microsoft 365 Copilot license? Inglés.</a><p>Comparación directa entre tu licencia y la Premium. Complementa la sección 2.</p></li>
+  <li><a href="https://support.microsoft.com/topic/understanding-the-different-microsoft-copilot-experiences-cfff4791-694a-4d90-9c9c-1eb3fb28e842">Microsoft Support. What&#39;s the difference between Microsoft Copilot (free) and Copilot in Microsoft 365 (actualizado el 10-11-2026). Inglés.</a><p>Por qué no se mezclan cuentas personales y corporativas. Complementa la sección 3.1.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy">Microsoft Learn. Data, privacy, and security for Microsoft 365 Copilot (actualizado el 3-11-2026). Inglés.</a><p>Permisos, entrenamiento de modelos, etiquetas de confidencialidad y residencia de datos. Base de la sección 3.2.</p></li>
+  <li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/write-a-great-prompt-in-microsoft-365-copilot">Microsoft Support. Write a great prompt in Microsoft 365 Copilot (actualizado en febrero de 2026). Inglés.</a><p>Los cuatro elementos de un prompt: objetivo, contexto, fuentes y expectativas. Complementa la sección 5.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/training/paths/craft-effective-prompts-copilot-microsoft-365">Microsoft Learn. Work smarter with AI (ruta de aprendizaje, nivel principiante). Inglés.</a><p>Curso breve y gratuito sobre fundamentación, agentes y uso responsable en el trabajo. Opcional, para el CV.</p></li>
+</ul>
+<h3>Documentación oficial de Google</h3>
+<ul class="bibliography">
+  <li><a href="https://support.google.com/docs/answer/13952129?hl=en">Google. Get started with Google Workspace with Gemini. Ayuda de Google. Inglés, con versión en español.</a><p>Funciones de Gemini en Gmail, Docs, Sheets, Slides, Meet y Drive, y qué planes las incluyen. Base de la sección 3.3.</p></li>
+  <li><a href="https://support.google.com/notebooklm/answer/16164461">Google. Learn about Gemini Notebook. Ayuda de Google. Inglés.</a><p>Cómo funciona el asistente que responde solo con tus fuentes y su política de uso de datos. Complementa la sección 3.3.</p></li>
+</ul>
+<h3>Informes y estudios</h3>
+<ul class="bibliography">
+  <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html">Government Digital Service (2-06-2025). Microsoft 365 Copilot Experiment: Cross-Government Findings Report. GOV.UK. Inglés.</a><p>Esencial. El piloto con 20.000 funcionarios: ahorro declarado, satisfacción y limitaciones. Base de la sección 4.</p></li>
+  <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-pilot-dbt-evaluation-report">Department for Business and Trade (28-08-2025). Microsoft 365 Copilot pilot: DBT evaluation report. GOV.UK. Inglés.</a><p>Evaluación más rigurosa, con resultados por tipo de tarea. El informe completo está en PDF desde la página. Complementa la sección 4.</p></li>
+  <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321">Dell&#39;Acqua, F., McFowland, E., Mollick, E. et al. (2023). Navigating the Jagged Technological Frontier. Harvard Business School Working Paper, SSRN 4573321. Inglés.</a><p>Esencial. El experimento con consultores de BCG y la idea de frontera irregular. Base de la sección 4.</p></li>
+  <li><a href="https://www.nber.org/papers/w31161">Brynjolfsson, E., Li, D. y Raymond, L. (2023). Generative AI at Work. NBER Working Paper 31161. Inglés.</a><p>IA generativa en un centro de atención: más casos resueltos y mayor efecto en personal nuevo. Complementa la sección 4.</p></li>
+</ul>
+<h3>Noticias</h3>
+<ul class="bibliography">
+  <li><a href="https://www.theregister.com/2025/09/04/m365_copilot_uk_government">The Register (4-09-2025). UK government trial of M365 Copilot finds no clear productivity boost. Inglés.</a><p>Resumen periodístico de la evaluación del Departamento de Negocios y Comercio, con las cifras por tarea. Complementa la sección 4.</p></li>
+</ul>
+
+</section>
+<section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
             <li>Fuente autorizada</li>
@@ -57,30 +405,58 @@
             <li>Uso por la persona responsable</li>
           </ol>
         </section>
-        <section class="case" id="caso">
+<section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
           <p>Una minuta ficticia dice que una mejora «se revisará con Canales». El resumen la clasifica como pendiente de revisión, con responsable y fecha como «sin dato».</p>
         </section>
-        <section class="takeaway">
+<section class="takeaway">
           <h2>Para recordar</h2>
           <p>Mide el tiempo de preparación junto con el tiempo de corrección. Ese total refleja mejor el aporte al flujo.</p>
         </section>
-        <section class="refs" id="fuentes">
-          <h2>Fuentes</h2>
-          <p>Consultadas el 22 de noviembre de 2026.</p>
-          <ul>
-            <li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/">Microsoft Learn · Microsoft 365 Copilot</a></li>
-            <li><a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/google-workspace-with-gemini">Google · Workspace con Gemini</a></li>
-          </ul>
-        </section>
-        <nav class="neighbors" aria-label="Lecturas adyacentes">
-          <a href="semana-03.html"><small>Semana 3</small>Datos, regulación chilena y control de acceso</a>
-          <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
-        </nav>
-      </article>
-    </div>
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="04">
+  <h2 id="ciclo-heading">Seguimiento de la semana 4</h2>
+  <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
+  <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
+  <ul class="cycle-list">
+    <li><label><input type="checkbox" data-step="lectura"> 1. Lectura del apunte y ruta mínima (1 h)</label></li>
+    <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
+    <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
+    <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
+  </ul>
+</section>
+    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      <a href="semana-03.html"><small>Semana 3</small>Datos, regulación chilena y control de acceso</a>
+      <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>
+  </article>
+</div>
   </main>
-  <footer><div class="wrap">Cuaderno de estudio · IA aplicada a banca</div></footer>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
 </body>
 </html>

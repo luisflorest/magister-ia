@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Avance del programa, brechas del diagnóstico y registro semanal.">
+  <title>Bitácora y progreso · Magíster IA autodidacta</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="cuaderno.js" defer></script>
+</head>
+<body data-page="bitacora">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="bitacora.html" aria-current="page">Bitácora y progreso</a></li>
+          <li>
+            <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
+              <span class="icon-search" aria-hidden="true"></span>
+              <span>Buscar</span>
+              <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Cuaderno de estudio</span>
+    <h1>Bitácora y progreso</h1>
+    <p>Avance del programa, brechas del diagnóstico y registro semanal.</p>
+
+  </div>
+</header>
+<div class="wrap lesson-layout log-layout">
+  <aside class="sidebar">
+    <h2>En esta página</h2>
+    <nav aria-label="Secciones de la bitácora">
+      <a href="#progreso-global-title">Avance del programa</a>
+      <a href="#semana-en-curso">Semana 1 en curso</a>
+      <a href="#brechas">Brechas del diagnóstico</a>
+      <a href="#condiciones-previas">Condiciones previas</a>
+      <a href="#notas-por-bloque">Notas por bloque</a>
+      <a href="#errores-del-tutor">Errores del tutor</a>
+      <a href="#registro-semanal">Registro semanal</a>
+    </nav>
+  </aside>
+  <article class="reading" aria-label="Bitácora del programa">
+<section class="progress-panel" aria-labelledby="progreso-global-title">
+  <h2 id="progreso-global-title">Avance del programa</h2>
+  <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
+  <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas completadas (0 de 120 hitos)</p>
+<div class="progress-actions">
+  <button id="export-progress" class="btn-secondary" type="button">Exportar avance</button>
+  <button id="import-progress" class="btn-secondary" type="button">Importar avance</button>
+  <input id="import-progress-file" type="file" accept="application/json,.json" hidden>
+  <button id="reset-progress" class="btn-secondary" type="button" command="show-modal" commandfor="reset-progress-dialog">Reiniciar avance</button>
+</div>
+<p id="progress-status" class="progress-meta" role="status" aria-live="polite"></p>
+<dialog id="reset-progress-dialog" class="reset-dialog" closedby="any" aria-labelledby="reset-progress-title">
+  <h2 id="reset-progress-title">Reiniciar el avance</h2>
+  <p>Se borrará el avance guardado en este navegador, incluidas las marcas de las listas de seguimiento y las autoevaluaciones.</p>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" class="btn-secondary" value="cancel" autofocus>Cancelar</button>
+    <button id="confirm-reset-progress" type="submit" class="btn-primary" value="reset">Reiniciar</button>
+  </form>
+</dialog>
+</section>
+    <section class="study-chapter focus-card" id="semana-en-curso">
+      <h2>Semana 1 en curso</h2>
+      <ul>
+<li>Semana en curso: 1 (diagnóstico hecho el 13-11; apunte de estudio entregado el 17-11; falta sesión de preguntas, práctica, entregable y quiz). Apuntes de las semanas 2 (19-11) y 3 (22-11) entregados por adelantado; apuntes de las semanas 4 a 20 generados el 22-11 como versión preliminar.</li>
+<li>Herramienta de la última sesión: Claude (22-11-2026)</li>
+<li>Patrón detectado: buen criterio de riesgo, permisos y gobierno; débil en fundamentos técnicos y vocabulario. Error recurrente: usar &quot;instruirle a la IA&quot; como control.</li>
+<li>Ajuste de ritmo propuesto: semana 4 a la mitad (refuerzo a semana 2); semana 6 parcial (foco en activación y evaluación de skills). Reforzar semanas 1, 2, 3, 9, 10 a 12 y 14.</li>
+</ul>
+      <h3>Pasos para cerrar la semana</h3>
+      <ol>
+        <li>Revisa el apunte y su <a href="semana-01.html#fuentes">ruta mínima</a>. Anota lo que aún te cuesta explicar sobre el mecanismo de un LLM y su calibración.</li>
+        <li>Abre el chat de la semana con el <a href="semana-01.html#tutor">prompt del tutor</a> y responde las preguntas de <a href="semana-01.html#autoevaluacion">autoevaluación</a> de a una.</li>
+        <li>Haz una práctica guiada en la herramienta con datos públicos o ficticios. Guarda evidencia y registra qué tuviste que verificar.</li>
+        <li>Arma tu entregable «Mapa de brechas y resultados de aprendizaje por bloque» y revisa que incluya lo siguiente.
+          <ul class="cycle-list">
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-punto-de-partida"><span>Brechas del diagnóstico y punto de partida.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-resultados"><span>Resultados de aprendizaje esperados por bloque.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-evidencia"><span>Actividades de refuerzo y evidencia para comprobar el avance.</span></label></li>
+            <li><label class="self-check"><input type="checkbox" data-check-key="mapa-riesgos"><span>Revisión de riesgos y resguardo de los datos usados en la práctica.</span></label></li>
+          </ul>
+        </li>
+        <li>Responde el quiz de 6 preguntas y registra el cierre. Entrega tu trabajo al evaluador externo en un chat separado y registra la nota.</li>
+      </ol>
+      <a class="btn-primary" href="semana-01.html#ciclo">Marcar hitos de la semana 1</a>
+    </section>
+    <section class="study-chapter" id="brechas">
+      <h2>Brechas del diagnóstico</h2>
+      <p>Marca cada brecha cuando puedas explicarla y demostrar lo aprendido con una evidencia.</p>
+      <ul class="gap-list cycle-list">
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-01"><span>mecanismo de LLM y calibración</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-02"><span>sobreajuste vs. deriva y métricas con clases desbalanceadas</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-03"><span>inyección de prompt</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-04"><span>CLAUDE.md/AGENTS.md vs. skill</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-05"><span>activación de skills por description</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-06"><span>evaluación y regresión</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-07"><span>API vs. webhook y JSON</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-08"><span>n8n desde cero</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-09"><span>etapas de RAG</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-10"><span>temas en Copilot Studio</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="gap-11"><span>acotar alcance del proyecto final</span></label></li>
+      </ul>
+    </section>
+    <section class="study-chapter" id="condiciones-previas">
+      <h2>Condiciones previas</h2>
+      <ul class="cycle-list">
+        <li><label class="self-check"><input type="checkbox" data-check-key="condicion-1"><span>Política interna del banco sobre uso de IA con herramientas personales: pendiente. En noviembre de 2026 aún no existe una política interna de IA en el banco (urgente: bloquea entregable semana 3 y proyecto final)</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="condicion-2"><span>Entorno de prueba de Copilot Studio: pendiente</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="condicion-3"><span>Conectores habilitados de Power Automate: pendiente</span></label></li>
+        <li><label class="self-check"><input type="checkbox" data-check-key="condicion-4"><span>Memoria activada en Claude y ChatGPT: pendiente</span></label></li>
+      </ul>
+    </section>
+    <section class="study-chapter" id="notas-por-bloque">
+      <h2>Notas por bloque</h2>
+      <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-bitacora-1">
+  <table style="--label-1:&#39;Bloque&#39;;--label-2:&#39;Semanas&#39;;--label-3:&#39;Nota del evaluador&#39;;--label-4:&#39;Herramienta que evaluó&#39;;">
+    <caption id="tbl-bitacora-1">Evaluación por bloque</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Semanas</th><th scope="col">Nota del evaluador</th><th scope="col">Herramienta que evaluó</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Fundamentos y gobierno</th><td>1 a 4</td><td>sin dato</td><td>sin dato</td></tr>
+      <tr><th scope="row">2. Agentes y evaluación</th><td>5 a 9</td><td>sin dato</td><td>sin dato</td></tr>
+      <tr><th scope="row">3. Automatización</th><td>10 a 13</td><td>sin dato</td><td>sin dato</td></tr>
+      <tr><th scope="row">4. Empresa</th><td>14 a 16</td><td>sin dato</td><td>sin dato</td></tr>
+      <tr><th scope="row">Proyecto final y examen</th><td>19 y 20</td><td>sin dato</td><td>sin dato</td></tr>
+    </tbody>
+  </table>
+</div>
+    </section>
+    <section class="study-chapter" id="errores-del-tutor">
+      <h2>Errores del tutor</h2>
+      <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-bitacora-2">
+  <table style="--label-1:&#39;Semana&#39;;--label-2:&#39;Herramienta&#39;;--label-3:&#39;Error&#39;;--label-4:&#39;Cómo se detectó&#39;;">
+    <caption id="tbl-bitacora-2">Registro de errores del tutor</caption>
+    <thead><tr><th scope="col">Semana</th><th scope="col">Herramienta</th><th scope="col">Error</th><th scope="col">Cómo se detectó</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Claude</td><td>Informó 20 recursos en la bibliografía del apunte; eran 21</td><td>Al extraer los enlaces a Enlaces_Semana01.txt (17-11-2026)</td></tr>
+    </tbody>
+  </table>
+</div>
+    </section>
+    <section class="study-chapter" id="registro-semanal">
+      <h2>Registro semanal</h2>
+      <div class="update-banner" role="note">
+        <h3>03-12-2026 · Verificación de la Ley N° 21.855</h3>
+        <p>La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Texto oficial en LeyChile</a>.</p>
+      </div>
+      <h3>Semanas 4 a 20 – Apuntes de estudio, versión preliminar (22-11-2026)</h3>
+      <ul>
+<li>Herramienta usada: Claude.</li>
+<li>Decisión de Luis: generar por adelantado todos los apuntes restantes e ir actualizando las versiones cuando corresponda cada semana.</li>
+<li>Entregado: 17 apuntes (Apunte_SemanaNN_Tema_20261122.docx, de 6 a 8 páginas cada uno, con 12 a 13 recursos verificados el 22-11-2026) y sus Enlaces_SemanaNN.txt, en la carpeta de cada semana; enlaces agregados a Enlaces_Todas_las_semanas.txt.</li>
+<li>Cada apunte lleva un recuadro de versión preliminar y un prompt que pide al tutor reverificar fuentes y ajustar a las brechas antes de partir la semana.</li>
+<li>Brechas cubiertas: CLAUDE.md/AGENTS.md vs. skill y activación por description (S6); evaluación y regresión (S9); API vs. webhook y JSON (S10); n8n desde cero (S11); etapas de RAG (S12 y S14); temas en Copilot Studio (S15); acotar alcance del proyecto final (S19).</li>
+<li>Pendientes de verificación cerrados (22-11-2026): función &quot;IQ&quot; = Work IQ, parte de Microsoft 365 Copilot Premium (S4); SKILL.md con cuerpo de menos de 500 líneas y menos de 5.000 tokens (S6); Claude Code lee CLAUDE.md y, si no existe, AGENTS.md; CLAUDE.md de menos de 200 líneas (S6 y S7); una ejecución de Power Automate dura máximo 30 días incluidas aprobaciones pendientes (S13); ajuste &quot;Allow ungrounded responses&quot; en Copilot Studio (S15).</li>
+<li>Limitaciones: los apuntes 4 a 20 son más breves que los de las semanas 1 a 3 (6 a 8 páginas frente a 10 a 12); varios títulos de fuentes se citan de forma descriptiva cuando no se pudo confirmar el título exacto. Política Nacional de IA y anexo III del AI Act siguen sin verificar.</li>
+<li>Próximo paso: terminar la semana 1; al iniciar cada semana, pedir al tutor la revisión del apunte preliminar.</li>
+</ul>
+      <h3>Semana 3 – Apunte de estudio (22-11-2026, entregado por adelantado)</h3>
+      <ul>
+<li>Herramienta usada: Claude.</li>
+<li>Entregado: Apunte_Semana03_GobiernoySeguridad_20261122.docx (12 páginas: gobierno de IA con NIST AI RMF, Ley 21.719 con principios, datos sensibles, art. 8 bis, seguridad, vulneraciones, evaluación de impacto y sanciones; secreto y reserva bancaria; proyecto de ley de IA, AI Act y Política Nacional; normas CMF y Ley 21.663; política interna; clasificación de datos; inyección de prompts y tríada letal; glosario, autoevaluación y bibliografía de 19 recursos verificados) y Enlaces_Semana03.txt.</li>
+<li>Brechas cubiertas: inyección de prompt; error recurrente &quot;instruirle a la IA&quot; como control (tabla instrucción frente a control).</li>
+<li>Fuentes verificadas (22-11-2026, actualizada el 03-12-2026):<ul>
+<li>Secreto y reserva bancaria, art. 154 DFL 3 (Ley General de Bancos): <a href="https://iura.cl/dfl-3-minhda/154">https://iura.cl/dfl-3-minhda/154</a> y <a href="https://www.cmfchile.cl/educa/621/w3-article-27149.html">https://www.cmfchile.cl/educa/621/w3-article-27149.html</a></li>
+<li><strong>Postergación de la Ley 21.719 (verificada el 03-12-2026):</strong> promulgada y publicada oficialmente como <strong>Ley N° 21.855</strong> (Boletín 18.623-07) el <strong>23-11-2026</strong> en el Diario Oficial N° 44.606 (<a href="https://www.bcn.cl/leychile">https://www.bcn.cl/leychile</a>). Posterga la entrada en vigencia de la Ley 21.719 al <strong>15-10-2027</strong> (la fecha original del 01-12-2026 quedó sin efecto) y amplía el Consejo Directivo de la Agencia de Protección de Datos Personales de 3 a 5 integrantes; obligaciones, derechos y régimen de multas se mantienen intactos.</li>
+<li>Proyecto de ley de IA (boletines 16.821-19 y 15.869-19): idea de legislar aprobada en comisión del Senado el 4-11-2026; indicaciones hasta el 4-12 (tentativo).</li>
+<li>RAN 20-7: en consulta desde el 7-04-2026; sin versión definitiva encontrada.</li>
+</ul></li>
+<li>Pendiente de verificar: decreto de actualización de la Política Nacional de IA (la página de BCN no cargó); clasificación del scoring de crédito en el anexo III del AI Act (dicho de memoria en el apunte). (Cerrado el 03-12-2026: publicación de Ley 21.855 que posterga Ley 21.719 al 15-10-2027.)</li>
+<li>Limitación: el entregable (checklist de uso responsable) se construye sin política interna de IA del banco; se ajusta cuando exista.</li>
+<li>Próximo paso: terminar el ciclo de la semana 1 y luego la semana 2, antes de partir con este apunte.</li>
+</ul>
+      <h3>Semana 2 – Apunte de estudio (19-11-2026, entregado por adelantado)</h3>
+      <ul>
+<li>Herramienta usada: Claude.</li>
+<li>Entregado: Apunte_Semana02_FundamentosII_20261119.docx (11 páginas: aprender de datos, entrenamiento e inferencia, fuga de información, sobreajuste y deriva, métricas de clasificación con matriz de confusión, clases desbalanceadas, umbral, ROC/AUC, calibración, sesgo, explicabilidad, riesgo de modelo y cuándo no usar IA generativa; glosario, autoevaluación y bibliografía de 19 recursos verificados) y Enlaces_Semana02.txt.</li>
+<li>Brechas cubiertas: sobreajuste vs. deriva; métricas con clases desbalanceadas; calibración (incluye su conexión con los LLM, pendiente de la semana 1); &quot;un prompt no es un control&quot;.</li>
+<li>Próximo paso: terminar primero la semana 1 (sesión de preguntas, práctica, entregable y quiz) y luego partir la semana 2 con la lectura de este apunte.</li>
+</ul>
+      <h3>Semana 1 – Apunte de estudio (17-11-2026)</h3>
+      <ul>
+<li>Herramienta usada: Claude.</li>
+<li>Entregado: Apunte_Semana1_FundamentosI_20261117.docx (10 páginas: cómo funciona un LLM, asistentes comparados, prompting avanzado, glosario, autoevaluación y bibliografía de 21 recursos verificados) y Enlaces_Semana01.txt.</li>
+<li>Pendiente del apunte: la brecha &quot;calibración&quot; solo se trata de pasada en la sección de alucinaciones; evaluar agregar una subsección.</li>
+<li>Próximo paso: leer el apunte con la ruta mínima de la bibliografía y abrir la sesión de preguntas con el prompt de la sección 9 del apunte.</li>
+</ul>
+      <h3>Semana 1 – Diagnóstico (13-11-2026, parcial)</h3>
+      <ul>
+<li>Herramienta usada: Claude.</li>
+<li>Temas vistos: examen de diagnóstico de 15 preguntas sobre los 4 bloques y el proyecto final.</li>
+<li>Resultado del quiz: no aplica (diagnóstico). Logrado: 1 (P4). A medias: 8 (P1, P3, P6, P7, P8, P12, P14, P15). No logrado: 6 (P2, P5, P9, P10, P11, P13).</li>
+<li>Brechas: mecanismo de LLM y calibración; sobreajuste vs. deriva y métricas con clases desbalanceadas; inyección de prompt; CLAUDE.md/AGENTS.md vs. skill; activación de skills por description; evaluación y regresión; API vs. webhook y JSON; n8n; etapas de RAG; temas en Copilot Studio; acotar alcance del proyecto final (se usa solo con datos ficticios).</li>
+<li>Errores del tutor: ninguno informado.</li>
+<li>Fuentes verificadas (13-11-2026):<ul>
+<li>Ley 21.719 entra en vigencia el 1-12-2026: <a href="https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales">https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales</a></li>
+<li>Proyecto del Ejecutivo para postergarla al 1-12-2027: <a href="https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md">https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md</a></li>
+<li>Estado del proyecto a octubre 2026 (primer trámite, sin votación): <a href="https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/">https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/</a></li>
+</ul></li>
+<li>Pendiente de verificar: artículo de secreto bancario en la Ley General de Bancos y estado actual del proyecto de postergación en senado.cl (semana 3, verificado el 22-11-2026); función &quot;IQ&quot; de Copilot (semana 4); tamaño recomendado de SKILL.md (semana 6); nombres CLAUDE.md y AGENTS.md (semana 7); plazo de aprobaciones en Power Automate (semana 13); ajuste de conocimiento general en Copilot Studio (semana 15). Todos verificados el 22-11-2026 (ver entrada de semanas 4 a 20).</li>
+<li>Próximo paso: clase de semana 1 (cómo funciona un LLM y calibración). Entregable: mapa de brechas, que arma Luis a partir de esta lista.</li>
+</ul>
+    </section>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="search-dialog-head">
+    <h1 id="buscar-title">Buscar en el cuaderno</h1>
+    <form method="dialog">
+      <button class="dialog-close" value="close" aria-label="Cerrar buscador">Cerrar</button>
+    </form>
+  </div>
+  <div class="search-dialog-body">
+    <label class="sr-only" for="buscar-input">Buscar semanas, temas o términos del glosario</label>
+    <input id="buscar-input" class="search-input" type="search" placeholder="Ej. RAG, Ley 21.719, temperatura, n8n, Copilot…" autocomplete="off" autofocus>
+    <div class="search-filters" role="group" aria-label="Filtrar resultados">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">Todo</button>
+      <button type="button" class="filter-chip" data-filter="week" aria-pressed="false">Semanas</button>
+      <button type="button" class="filter-chip" data-filter="glossary" aria-pressed="false">Glosario</button>
+      <button type="button" class="filter-chip" data-filter="chapter" aria-pressed="false">Secciones</button>
+    </div>
+    <p id="buscar-status" class="search-status" role="status" aria-live="polite">Escribe para buscar en las 20 semanas y el glosario global.</p>
+    <ul id="buscar-results" class="search-results"></ul>
+  </div>
+</dialog>
+  </footer>
+</body>
+</html>
