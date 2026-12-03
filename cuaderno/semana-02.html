@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
 </head>
-<body data-page="semana" data-week="02">
+<body data-page="semana" data-week="02" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -57,16 +57,19 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 2 · Fundamentos II</span>
-    <h1>Machine learning y datos para gestores</h1>
-    <p>Aprendizaje automático y datos para gestores: entrenamiento, sobreajuste, métricas, sesgo y cuándo no usar IA generativa</p>
-<div class="hero-badges">
-  <span class="week-badge badge-complete">Apunte completo</span>
-  <span class="hero-badge">Unos 50 minutos de lectura</span>
-  <span class="hero-badge">19-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 2 · Fundamentos II</span>
+      <h1>Machine learning y datos para gestores</h1>
+      <p>Aprendizaje automático y datos para gestores: entrenamiento, sobreajuste, métricas, sesgo y cuándo no usar IA generativa</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 50 minutos de lectura</span>
+        <span class="hero-badge">19-11-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-02/hero-ml.svg" alt="Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
 
@@ -92,10 +95,27 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Fundamentos II · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#visual-deriva">Sobreajuste y deriva</a></li>
+    <li><a href="#visual-matriz">Matriz de confusión</a></li>
+    <li><a href="#sim-ml-title">Simulador de umbral</a></li>
+    <li><a href="#sim-chooser-title">Selector de técnica</a></li>
+  </ul>
+</nav>
 <p>La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM. Lee el apunte antes de la sesión con el tutor y anota las dudas.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Distinguir entrenamiento de inferencia y explicar para qué sirve separar los datos en entrenamiento, validación y prueba.</li>
@@ -105,6 +125,12 @@
 <li>Reconocer fuentes de sesgo y decidir, para un caso del banco, si conviene una regla, un modelo predictivo o IA generativa.</li>
 </ul></div>
 <p>Esta semana cubre tres brechas de tu diagnóstico: sobreajuste frente a deriva, métricas con clases desbalanceadas y calibración. También aborda el error recurrente de usar &quot;instruirle a la IA&quot; como si fuera un control.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Qué significa aprender de datos</h2>
@@ -124,8 +150,18 @@
 <p>Dentro del aprendizaje supervisado hay dos tareas principales. En la <strong>clasificación</strong> el resultado es una categoría (se fuga o no, fraude o no). En la <strong>regresión</strong> es un número (saldo esperado, monto de consumo). Casi todos los modelos predictivos de un banco minorista son de clasificación, y por eso esta semana se concentra en sus métricas.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para estimar cuánto gastará un cliente con su tarjeta el próximo mes, ¿se trata de clasificación o de regresión? ¿Y para decidir a quién ofrecerle un aumento de cupo?</p></div>
+  <div class="details-body"><p>Para estimar cuánto gastará un cliente con su tarjeta el próximo mes, ¿se trata de clasificación o de regresión? ¿Y para decidir a quién ofrecerle un aumento de cupo?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Distingue si el resultado que quieres predecir es un monto o una categoría. Para el aumento de cupo, define primero cuál sería la clase positiva.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Entrenamiento e inferencia</h2>
@@ -151,6 +187,10 @@
   </table>
 </div>
 <p>Cuando los datos tienen orden temporal, como casi todo en banca, la separación debe respetar el tiempo: se entrena con meses anteriores y se prueba con meses posteriores. Así la prueba se parece a la realidad, en la que el modelo siempre predice el futuro.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información.">
+  <img src="assets/semana-02/fuga-y-particion.svg" alt="Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información." loading="lazy" decoding="async">
+  <figcaption>Fija la fecha en que harás la predicción y usa solo variables conocidas en ese momento.</figcaption>
+</figure>
 <h3 id="capitulo-3-3">3.3 Fuga de información</h3>
 <p>La <strong>fuga de información</strong> (data leakage) ocurre cuando el modelo usa, al entrenar, un dato que no estará disponible al momento de predecir. El resultado es un modelo que parece excelente en la prueba y falla en producción.</p>
 <div class="study-note"><p><strong>EJEMPLO</strong></p><p>Un modelo de fuga usa la variable &quot;cantidad de reclamos en el mes del cierre de la cuenta&quot;. En los datos históricos predice muy bien, pero al momento de decidir a quién retener ese dato aún no existe. La pregunta clave es: ¿esta variable se conoce antes del momento en que se toma la decisión?</p></div>
@@ -165,8 +205,18 @@
 </ol>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>En un modelo de propensión a contratar un crédito de consumo, ¿qué variable podría producir fuga de información?</p></div>
+  <div class="details-body"><p>En un modelo de propensión a contratar un crédito de consumo, ¿qué variable podría producir fuga de información?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Fija la fecha en que se hará la oferta. Revisa si alguna variable se registra después de que la persona contrata el crédito.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Sobreajuste y deriva</h2>
@@ -176,6 +226,17 @@
 <p>Un modelo <strong>sobreajustado</strong> memorizó los datos de entrenamiento, incluido el ruido, en lugar de aprender el patrón general. Funciona muy bien con los datos que conoce y mal con los nuevos. Un modelo <strong>subajustado</strong> es demasiado simple y falla en ambos.</p>
 <p>Es el equilibrio entre <strong>sesgo</strong> (error por simplificar demasiado) y <strong>varianza</strong> (error por ser demasiado sensible a los datos de entrenamiento). La señal típica del sobreajuste es una brecha grande entre el desempeño en entrenamiento y en prueba: por ejemplo, 95% en entrenamiento y 70% en prueba.</p>
 <p>Cómo se combate: más datos, un modelo más simple, menos variables, regularización (penalizar la complejidad) y validación cruzada (evaluar con varias particiones de los datos).</p>
+<div class="yt-facade" data-yt-id="EuBBz3bI-aA" data-yt-title="StatQuest · Bias and Variance">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: StatQuest · Bias and Variance">
+    <img src="https://i.ytimg.com/vi/EuBBz3bI-aA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">6 min · Inglés / subt. ES</span>
+  </button>
+  <div class="yt-meta">
+    <strong>StatQuest · Bias and Variance</strong>
+    <p>Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste.</p>
+  </div>
+</div>
 <h3 id="capitulo-4-2">4.2 Deriva</h3>
 <p>La <strong>deriva</strong> aparece después, en producción: el mundo cambia y el modelo, que aprendió de un período anterior, deja de representarlo. Hay dos tipos principales:</p>
 <ul>
@@ -197,16 +258,26 @@
 </div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un modelo de fraude que funcionaba bien empieza a fallar tres meses después de un cambio en la app que habilitó un nuevo medio de pago. ¿Es sobreajuste o deriva? ¿De qué tipo?</p></div>
+  <div class="details-body"><p>Un modelo de fraude que funcionaba bien empieza a fallar tres meses después de un cambio en la app que habilitó un nuevo medio de pago. ¿Es sobreajuste o deriva? ¿De qué tipo?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.</p></div>
+    </details></div>
 </details>
-<figure class="week-visual" id="visual-sobreajuste-deriva" aria-labelledby="visual-sobreajuste-deriva-title">
-  <h4 id="visual-sobreajuste-deriva-title">Sobreajuste vs. deriva</h4>
+<figure class="week-visual" id="visual-deriva" aria-labelledby="visual-deriva-title">
+  <h4 id="visual-deriva-title">Sobreajuste vs. deriva</h4>
   <div class="viz-lanes">
     <div class="viz-lane"><strong>Sobreajuste · al validar</strong><span>El modelo rinde bien con los datos de entrenamiento y cae con datos que nunca vio. Revisa la separación de datos y la complejidad del modelo.</span></div>
     <div class="viz-lane"><strong>Deriva · en producción</strong><span>El modelo validado pierde desempeño a medida que cambia la población o la relación entre las variables y el resultado. Monitorea el cambio antes de ajustar o volver a entrenar.</span></div>
   </div>
   <figcaption>Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.</figcaption>
 </figure>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Métricas de clasificación</h2>
@@ -226,8 +297,8 @@
   </table>
 </div>
 <p class="study-caption">Datos ficticios, construidos para el ejercicio.</p>
-<figure class="week-visual" id="visual-matriz-confusion" aria-labelledby="visual-matriz-confusion-title">
-  <h4 id="visual-matriz-confusion-title">Matriz de confusión en banca</h4>
+<figure class="week-visual" id="visual-matriz" aria-labelledby="visual-matriz-title">
+  <h4 id="visual-matriz-title">Matriz de confusión en banca</h4>
   <div class="viz-grid">
     <div class="viz-card"><strong>Alerta + se fugó</strong><span>150 verdaderos positivos</span></div>
     <div class="viz-card"><strong>Alerta + siguió como cliente</strong><span>450 falsos positivos</span></div>
@@ -252,6 +323,18 @@
 <h3 id="capitulo-5-3">5.3 Por qué la exactitud engaña con clases desbalanceadas</h3>
 <p>Un modelo que dice siempre &quot;nadie se fuga&quot; acierta en los 9.800 clientes que no se fugan: tiene una exactitud de <strong>98%</strong>, mayor que la del modelo del ejemplo, y no detecta ni una sola fuga. Cuando la clase que interesa es escasa, como la fuga, el fraude o el incumplimiento, la exactitud premia ignorarla.</p>
 <p>Por eso, en estos casos se miran la precisión, la sensibilidad y el F1, junto con una métrica de negocio: por ejemplo, qué porcentaje de las fugas se concentra en el 10% de clientes con mayor puntaje.</p>
+<section class="interactive-lab" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
+  <span class="lab-kicker">Laboratorio interactivo · Clases desbalanceadas y umbral</span>
+  <h4 id="sim-ml-title">Cómo cambia la matriz de confusión al mover el umbral</h4>
+  <p class="lab-prompt">Cartera ficticia: <strong>1.000 transacciones</strong> con <strong>2% de fraude</strong> (20 fraudes reales, 980 legítimas).</p>
+  <div class="lab-controls">
+    <label for="ml-threshold-slider">Umbral de alerta: <strong data-ml-threshold-val>0.50</strong></label>
+    <input id="ml-threshold-slider" type="range" min="0.10" max="0.90" step="0.05" value="0.50" data-ml-threshold>
+  </div>
+  <div class="sim-matrix" data-ml-matrix></div>
+  <div class="sim-metrics" data-ml-metrics></div>
+  <p class="lab-feedback" data-ml-feedback role="status" aria-live="polite"></p>
+</section>
 <h3 id="capitulo-5-4">5.4 El umbral y el costo de equivocarse</h3>
 <p>Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera &quot;fuga&quot;. Ese <strong>umbral</strong> es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-6">
@@ -266,14 +349,35 @@
   </table>
 </div>
 <p>La curva <strong>ROC</strong> muestra el desempeño del modelo en todos los umbrales posibles, y el <strong>AUC</strong> (área bajo esa curva) resume en un número qué tan bien ordena el modelo los casos positivos por sobre los negativos. Un AUC de 0,5 equivale a azar; uno de 1, a un orden perfecto.</p>
+<div class="yt-facade" data-yt-id="4jRBRDbJemM" data-yt-title="StatQuest · ROC and AUC, Clearly Explained!">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: StatQuest · ROC and AUC, Clearly Explained!">
+    <img src="https://i.ytimg.com/vi/4jRBRDbJemM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">16 min · Inglés / subt. ES</span>
+  </button>
+  <div class="yt-meta">
+    <strong>StatQuest · ROC and AUC, Clearly Explained!</strong>
+    <p>Sigue cómo se construye la curva ROC al variar el umbral de alerta.</p>
+  </div>
+</div>
 <h3 id="capitulo-5-5">5.5 Calibración</h3>
 <p>Un modelo está <strong>calibrado</strong> cuando sus probabilidades significan lo que dicen: entre todos los clientes a los que asigna 80% de probabilidad de fuga, cerca del 80% efectivamente se fuga. Un modelo puede ordenar bien a los clientes (buen AUC) y aun así estar mal calibrado, por ejemplo, si a ese grupo le asigna 80% y en la realidad se fuga el 40%.</p>
 <p>La calibración importa cuando la probabilidad se usa como número y no solo para ordenar: para dimensionar la capacidad del centro de contacto, estimar pérdidas esperadas o comparar el valor esperado de dos campañas. Se revisa con un <strong>diagrama de fiabilidad</strong>, que compara la probabilidad predicha con la frecuencia real observada, y se corrige con técnicas de recalibración.</p>
 <div class="study-note"><p><strong>CONEXIÓN CON LA SEMANA 1</strong></p><p>Los LLM tampoco están bien calibrados en lo que dicen: un modelo puede afirmar algo con total seguridad y estar equivocado. Por eso la seguridad del tono de una respuesta no es evidencia de que sea correcta, y las cifras se verifican siempre contra una fuente.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Con la matriz de confusión del ejemplo, ¿cuántas llamadas haría el equipo de retención y cuántas serían a clientes que no pensaban irse?</p></div>
+  <div class="details-body"><p>Con la matriz de confusión del ejemplo, ¿cuántas llamadas haría el equipo de retención y cuántas serían a clientes que no pensaban irse?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Sesgo, explicabilidad y riesgo de modelo</h2>
@@ -296,14 +400,35 @@
 <p>Un caso conocido: en 2018, Reuters informó que Amazon abandonó una herramienta de selección de personal que penalizaba currículos con la palabra &quot;women&#39;s&quot;. Se había entrenado con postulaciones de diez años, mayoritariamente de hombres. Quitar esa palabra no bastó, porque el modelo podía encontrar otras variables sustitutas.</p>
 <h3 id="capitulo-6-2">6.2 Explicabilidad</h3>
 <p>Explicar un modelo es poder decir por qué produjo una predicción. Los modelos simples, como una regresión logística, se explican con facilidad; los complejos, como las redes neuronales profundas o los LLM, mucho menos. En decisiones que afectan a personas, como el crédito, la explicabilidad es un requisito de gobierno y de trato justo, no un lujo técnico.</p>
+<div class="yt-facade" data-yt-id="aircAruvnKk" data-yt-title="3Blue1Brown · But what is a neural network?">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · But what is a neural network?">
+    <img src="https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">19 min · Audio/subt. ES</span>
+  </button>
+  <div class="yt-meta">
+    <strong>3Blue1Brown · But what is a neural network?</strong>
+    <p>Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción.</p>
+  </div>
+</div>
 <h3 id="capitulo-6-3">6.3 Riesgo de modelo</h3>
 <p>La banca gestiona desde hace años el <strong>riesgo de modelo</strong>: la posibilidad de pérdidas o malas decisiones por un modelo incorrecto o mal usado. La guía de referencia internacional, la SR 11-7 de la Reserva Federal de Estados Unidos (2011), lo organiza en tres frentes: desarrollo y uso adecuados, validación independiente y gobierno, con inventario de modelos y supervisión de la alta dirección.</p>
 <p>El Banco de Pagos Internacionales (BIS) concluye en 2024 que la IA intensifica sobre todo riesgos que ya existían, como el de modelo y el de privacidad de datos, y que la IA generativa agrega riesgos propios, como las alucinaciones. La regulación chilena se revisa en la semana 3.</p>
 <div class="study-note"><p><strong>UN PROMPT NO ES UN CONTROL</strong></p><p>Escribir en las instrucciones &quot;no uses datos sensibles&quot; o &quot;no inventes cifras&quot; ayuda, pero no es un control: el modelo puede no cumplirlo. Un control actúa fuera del modelo y se puede verificar: permisos de acceso a los datos, validación del resultado contra una fuente, revisión humana antes de usar la respuesta, registro y monitoreo.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un modelo de preaprobación de créditos no usa el sexo como variable, pero sí la comuna y el tipo de establecimiento educacional. ¿Qué riesgo de sesgo ves y cómo lo revisarías?</p></div>
+  <div class="details-body"><p>Un modelo de preaprobación de créditos no usa el sexo como variable, pero sí la comuna y el tipo de establecimiento educacional. ¿Qué riesgo de sesgo ves y cómo lo revisarías?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Cuándo no usar IA generativa</h2>
@@ -326,8 +451,28 @@
 <p>Señales de que la IA generativa no es la respuesta: la tarea exige el mismo resultado cada vez; el error es caro y difícil de detectar; los datos son tablas, no texto; existe una regla clara; o hay que explicar la decisión a un cliente o a un regulador.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para priorizar a qué clientes llamar en una campaña de retención, y luego redactar el guion de la llamada, ¿qué herramienta usarías en cada paso?</p></div>
+  <div class="details-body"><p>Para priorizar a qué clientes llamar en una campaña de retención, y luego redactar el guion de la llamada, ¿qué herramienta usarías en cada paso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.</p></div>
+    </details></div>
 </details>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica.">
+  <img src="assets/semana-02/regla-ml-llm.svg" alt="Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica." loading="lazy" decoding="async">
+  <figcaption>Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas.</figcaption>
+</figure>
+<section class="interactive-lab" data-sim="ml-chooser" aria-labelledby="sim-chooser-title">
+  <span class="lab-kicker">Laboratorio interactivo · Regla, ML clásico o LLM</span>
+  <h4 id="sim-chooser-title">Elige la técnica adecuada para 4 casos bancarios</h4>
+  <div class="scenario-list" data-scenario-list></div>
+  <p class="lab-feedback" data-scenario-summary role="status" aria-live="polite">Responde los 4 casos para ver tu diagnóstico.</p>
+</section>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Uso responsable desde esta semana</h2>
@@ -337,11 +482,21 @@
 <li>Antes de aceptar una métrica, pregunta sobre qué datos se midió y con qué umbral.</li>
 <li>En toda propuesta de modelo, pregunta quién lo monitorea después de implementarlo.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-9">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (14)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-9" data-glossary-table>
   <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w02-9">Tabla 9. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
@@ -362,6 +517,25 @@
       <tr id="glosario-14-riesgo-de-modelo"><th scope="row">Riesgo de modelo</th><td>Pérdidas o malas decisiones por un modelo incorrecto o mal usado</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w02-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Aprendizaje supervisado</span>
+    <span class="flashcard-back">Aprender a partir de ejemplos donde se conoce el resultado</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 14</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Aprendizaje supervisado","definition":"Aprender a partir de ejemplos donde se conoce el resultado"},{"term":"Clasificación","definition":"Tarea cuyo resultado es una categoría"},{"term":"Inferencia","definition":"Aplicar un modelo ya entrenado a casos nuevos"},{"term":"Fuga de información","definition":"Usar al entrenar un dato que no estará disponible al predecir"},{"term":"Sobreajuste","definition":"El modelo memoriza los datos de entrenamiento y generaliza mal"},{"term":"Deriva de datos","definition":"Cambio en la distribución de las variables de entrada"},{"term":"Deriva de concepto","definition":"Cambio en la relación entre las variables y el resultado"},{"term":"Matriz de confusión","definition":"Tabla con aciertos y los dos tipos de error de un clasificador"},{"term":"Precisión","definition":"De los casos marcados como positivos, cuántos lo eran"},{"term":"Sensibilidad (recall)","definition":"De los positivos reales, cuántos detectó el modelo"},{"term":"AUC","definition":"Qué tan bien ordena el modelo los positivos por sobre los negativos"},{"term":"Calibración","definition":"Que las probabilidades del modelo coincidan con las frecuencias reales"},{"term":"Variable sustituta","definition":"Variable que reemplaza indirectamente a otra, como una protegida"},{"term":"Riesgo de modelo","definition":"Pérdidas o malas decisiones por un modelo incorrecto o mal usado"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -476,52 +650,83 @@
 <p><strong>Entregable de la semana:</strong> tres casos del banco, con datos ficticios o públicos. Para cada uno: la decisión que se quiere apoyar, qué técnica corresponde (regla, modelo predictivo o IA generativa) y por qué, qué métrica usarías para evaluarla y cuál es el error más caro. Lo construyes tú; el tutor te da pistas.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana02_FundamentosII_20261119.docx · Enlaces verificados el 19-11-2026</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 19-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver el video de StatQuest sobre sesgo y varianza.</p><ul><li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a></li></ul></li>
-<li><p>Leer, en el curso de Google en español, las páginas de métricas de clasificación y de conjuntos de datos desbalanceados.</p><ul><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419">https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=es-419">https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=es-419</a></li></ul></li>
+<li><p>Leer, en el curso de Google en español, las páginas de métricas de clasificación y de conjuntos de datos desbalanceados.</p><ul><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419">Google. Classification: Accuracy, recall, precision, and related metrics. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=es-419">Google. Datasets: Class-imbalanced datasets. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a></li></ul></li>
 <li><p>Leer la nota de Reuters sobre la herramienta de selección de personal de Amazon.</p><ul><li><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a></li></ul></li></ol>
 </div>
-<h3>Videos</h3>
-<ul class="bibliography">
-  <li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a><p>Esencial. Explicación visual y breve de sesgo, varianza y sobreajuste. Complementa la sección 4.1.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=4jRBRDbJemM">Starmer, J. / StatQuest. ROC and AUC, Clearly Explained! YouTube. Inglés.</a><p>Para profundizar. Cómo se construye la curva ROC variando el umbral y qué mide el AUC. Complementa la sección 5.4.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=aircAruvnKk">Sanderson, G. / 3Blue1Brown. But what is a neural network? Deep learning, capítulo 1. YouTube. Inglés.</a><p>Para profundizar. Qué es una red neuronal y cómo aprende, con animaciones. Da contexto a los modelos complejos de la sección 6.2.</p></li>
-</ul>
-<h3>Curso y guías técnicas</h3>
-<ul class="bibliography">
+<p class="study-source">Fuente: Apunte_Semana02_FundamentosII_20261119.docx · Enlaces verificados el 19-11-2026</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 19-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w02" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w02" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Videos <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Esencial. Explicación visual y breve de sesgo, varianza y sobreajuste. Complementa la sección 4.1.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=4jRBRDbJemM">Starmer, J. / StatQuest. ROC and AUC, Clearly Explained! YouTube. Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Para profundizar. Cómo se construye la curva ROC variando el umbral y qué mide el AUC. Complementa la sección 5.4.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=aircAruvnKk">Sanderson, G. / 3Blue1Brown. But what is a neural network? Deep learning, capítulo 1. YouTube. Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Para profundizar. Qué es una red neuronal y cómo aprende, con animaciones. Da contexto a los modelos complejos de la sección 6.2.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Curso y guías técnicas <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://developers.google.com/machine-learning/crash-course?hl=es-419">Google. Curso intensivo de aprendizaje automático. Google for Developers. Español.</a><p>Curso gratuito y modular. Para esta semana: los módulos de clasificación y de conjuntos de datos, generalización y sobreajuste.</p></li>
-  <li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google. Classification: Accuracy, recall, precision, and related metrics. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a><p>Esencial. Las métricas de la sección 5, con el ejemplo de por qué la exactitud engaña en datos desbalanceados.</p></li>
-  <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">Google. Datasets: Class-imbalanced datasets. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a><p>Esencial. Qué son las clases desbalanceadas y cómo se tratan al entrenar. Complementa la sección 5.3.</p></li>
+  <li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google. Classification: Accuracy, recall, precision, and related metrics. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Las métricas de la sección 5, con el ejemplo de por qué la exactitud engaña en datos desbalanceados.</p></li>
+  <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">Google. Datasets: Class-imbalanced datasets. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué son las clases desbalanceadas y cómo se tratan al entrenar. Complementa la sección 5.3.</p></li>
   <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Zinkevich, M. Rules of Machine Learning: Best Practices for ML Engineering. Google for Developers. Inglés.</a><p>Reglas prácticas para decidir cuándo usar aprendizaje automático y cómo partir. La regla 1 respalda la sección 7.</p></li>
   <li><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn. Probability calibration. Documentación de scikit-learn. Inglés.</a><p>Qué es un modelo calibrado, cómo leer un diagrama de fiabilidad y cómo recalibrar. Complementa la sección 5.5; útil para tu curso de Python.</p></li>
   <li><a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI. What is data drift in ML, and how to detect and handle it. Inglés.</a><p>Diferencia entre deriva de datos y de concepto, con ejemplos de comercio. Complementa la sección 4.2.</p></li>
-</ul>
-<h3>Libros digitales</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Libros digitales <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.statlearning.com/">James, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. An Introduction to Statistical Learning, con ediciones en R y en Python (2023). Inglés.</a><p>El texto introductorio de referencia. El sitio ofrece el PDF de cada edición. Para esta semana: los capítulos de aprendizaje estadístico, clasificación y remuestreo.</p></li>
   <li><a href="https://christophm.github.io/interpretable-ml-book/">Molnar, C. Interpretable Machine Learning: A Guide for Making Black Box Models Explainable, 3.ª edición. Inglés, gratuito en línea.</a><p>Cómo explicar las predicciones de un modelo. Complementa la sección 6.2.</p></li>
   <li><a href="https://fairmlbook.org/">Barocas, S., Hardt, M. y Narayanan, A. (2023). Fairness and Machine Learning: Limitations and Opportunities. MIT Press. Inglés, gratuito en línea.</a><p>La referencia sobre equidad en aprendizaje automático. Complementa la sección 6.1.</p></li>
-</ul>
-<h3>Papers</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Papers <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://arxiv.org/abs/1706.04599">Guo, C., Pleiss, G., Sun, Y. y Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. arXiv:1706.04599.</a><p>Muestra que las redes neuronales modernas tienden a estar sobreconfiadas. Base de la sección 5.5; basta con el resumen y la introducción.</p></li>
   <li><a href="https://arxiv.org/abs/1908.09635">Mehrabi, N. et al. (2019). A Survey on Bias and Fairness in Machine Learning. arXiv:1908.09635.</a><p>Revisión de los tipos de sesgo y de las definiciones de equidad. Complementa la sección 6.1.</p></li>
   <li><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems">Sculley, D. et al. (2015). Hidden Technical Debt in Machine Learning Systems. NeurIPS 2015.</a><p>Por qué mantener un modelo en producción cuesta más que construirlo. Complementa las secciones 3.1 y 3.4.</p></li>
-</ul>
-<h3>Regulación y riesgo de modelo en banca</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Regulación y riesgo de modelo en banca <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm">Federal Reserve y OCC (2011). SR 11-7: Guidance on Model Risk Management. Inglés.</a><p>La guía de referencia sobre riesgo de modelo en bancos. Base de la sección 6.3.</p></li>
   <li><a href="https://www.bis.org/fsi/publ/insights63.htm">Crisanto, J. C., Leuterio, C. B., Prenio, J. y Yong, J. (2024). Regulating AI in the financial sector: recent developments and main challenges. BIS, FSI Insights 63. Inglés.</a><p>Panorama de cómo los reguladores abordan la IA en bancos y seguros. Complementa la sección 6.3 y prepara la semana 3.</p></li>
   <li><a href="https://www.bis.org/fsi/fsipapers24.htm">Perez-Cruz, F., Prenio, J., Restoy, F. y Yong, J. (2025). Managing explanations: how regulators can address AI explainability. BIS, FSI Occasional Papers 24. Inglés.</a><p>La explicabilidad de modelos complejos desde la mirada del supervisor. Complementa la sección 6.2.</p></li>
-</ul>
-<h3>Noticias</h3>
-<ul class="bibliography">
-  <li><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a><p>Esencial. El caso de la sección 6.1, contado por la fuente original.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Noticias <span class="bib-count">(1)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. El caso de la sección 6.1, contado por la fuente original.</p></li>
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

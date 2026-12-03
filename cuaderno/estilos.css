@@ -2152,6 +2152,81 @@ li[data-study-state="done"] > .week-card-link {
   font-size: 0.91rem;
 }
 
+/* Compressed Bibliography Accordion (#fuentes across all 20 weeks) */
+.bib-accordion {
+  margin-block-start: 1.35rem;
+}
+
+.bib-head-row {
+  margin-block-end: 0.7rem;
+}
+
+.bib-head-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.bib-group {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color 0.16s ease;
+}
+
+.bib-group[open] {
+  border-color: var(--border-strong);
+}
+
+.bib-group > summary {
+  padding: 0.72rem 0.95rem;
+  font-size: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.bib-count {
+  margin-inline-start: auto;
+  padding: 0.08rem 0.5rem;
+  border-radius: 1e5px;
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.bib-group > .details-body {
+  padding: 0.55rem 1rem 0.85rem 1.25rem;
+}
+
+.bib-group .bibliography {
+  margin: 0 !important;
+}
+
+.bib-group .bibliography li {
+  padding: 0.58rem 0;
+}
+
+.bib-tag {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-inline-start: 0.45rem;
+  padding: 0.08rem 0.52rem;
+  border-radius: 1e5px;
+  background: var(--bg-teal-tint);
+  color: var(--badge-complete-ink);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+
 /* Tutor Prompt Box */
 .prompt-pre {
   margin: 0.85rem 0 0;
@@ -2616,6 +2691,308 @@ li[data-study-state="done"] > .week-card-link {
 .prompt-piece-empty {
   color: var(--ink-secondary);
   font-style: italic;
+}
+
+/* Semana 2 & 3 Interactive Labs (Confusion Matrix, Metrics & Scenario Labs) */
+.sim-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-block: 0.95rem;
+}
+
+.sim-cell {
+  display: grid;
+  gap: 0.22rem;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-inline-start-width: 4px;
+  background: var(--bg-canvas);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sim-cell[data-cell="vp"] {
+  background: var(--bg-teal-tint);
+  border-inline-start-color: var(--accent);
+}
+
+.sim-cell[data-cell="fn"] {
+  background: var(--state-active-bg);
+  border-inline-start-color: var(--warm);
+}
+
+.sim-cell[data-cell="fp"] {
+  background: var(--badge-prelim-bg);
+  border-inline-start-color: var(--badge-prelim-ink);
+}
+
+.sim-cell[data-cell="vn"] {
+  background: var(--bg-elevated);
+  border-inline-start-color: var(--border-strong);
+}
+
+.sim-cell-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.sim-cell-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.45rem;
+  border-radius: 1e5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+.sim-cell[data-cell="vp"] .sim-cell-code {
+  color: var(--badge-complete-ink);
+  border-color: var(--accent);
+}
+
+.sim-cell[data-cell="fn"] .sim-cell-code {
+  color: var(--state-active-ink);
+  border-color: var(--warm);
+}
+
+.sim-cell[data-cell="fp"] .sim-cell-code {
+  color: var(--badge-prelim-ink);
+  border-color: var(--badge-prelim-ink);
+}
+
+.sim-cell[data-cell="vn"] .sim-cell-code {
+  color: var(--ink-secondary);
+}
+
+.sim-cell-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 3.2vw, 1.78rem);
+  font-weight: 800;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.sim-cell-label {
+  font-size: 0.82rem;
+  line-height: 1.36;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+}
+
+.sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.6rem;
+  margin-block: 0 0.95rem;
+}
+
+.sim-metric {
+  display: grid;
+  gap: 0.16rem;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sim-metric.is-caution {
+  background: var(--state-active-bg);
+  border-color: var(--warm);
+}
+
+.sim-metric-label {
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.sim-metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.sim-metric-sub {
+  font-size: 0.76rem;
+  line-height: 1.32;
+  color: var(--ink-secondary);
+}
+
+.sim-metric-warn {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  margin-block-start: 0.22rem;
+  padding: 0.1rem 0.48rem;
+  border-radius: 1e5px;
+  font-size: 0.71rem;
+  font-weight: 750;
+  line-height: 1.3;
+  background: var(--warm);
+  color: var(--warm-contrast);
+}
+
+.sim-metric-warn[hidden] {
+  display: none;
+}
+
+/* Scenario Classification & Decision Labs (Weeks 2 & 3) */
+.scenario-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-block: 0.85rem 0.95rem;
+}
+
+.scenario-card {
+  display: grid;
+  gap: 0.65rem;
+  min-inline-size: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--border-strong);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.scenario-card[data-state="correct"] {
+  background: var(--bg-teal-tint);
+  border-color: var(--accent);
+  border-inline-start-color: var(--accent);
+}
+
+.scenario-card[data-state="review"] {
+  background: var(--state-active-bg);
+  border-color: var(--warm);
+  border-inline-start-color: var(--warm);
+}
+
+.scenario-prompt {
+  margin: 0 !important;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  max-inline-size: none !important;
+}
+
+.scenario-num {
+  display: inline-block;
+  margin-inline-end: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.scenario-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.option-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  max-inline-size: 100%;
+  padding: 0.44rem 0.78rem;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.36;
+  text-align: start;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow-wrap: break-word;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.option-btn:hover {
+  background: var(--bg-tint);
+  border-color: var(--accent);
+}
+
+.option-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.scenario-card[data-state="review"] .option-btn[aria-pressed="true"] {
+  background: var(--warm);
+  color: var(--warm-contrast);
+  border-color: var(--warm);
+}
+
+.scenario-card[data-state="review"] .option-btn.is-expected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.scenario-result {
+  margin: 0 !important;
+  padding: 0.65rem 0.82rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  max-inline-size: none !important;
+}
+
+.scenario-result[hidden] {
+  display: none;
+}
+
+.scenario-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-end: 0.45rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 1e5px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  line-height: 1.35;
+  vertical-align: baseline;
+}
+
+.scenario-card[data-state="correct"] .scenario-verdict {
+  background: var(--badge-complete-bg);
+  color: var(--badge-complete-ink);
+  border: 1px solid var(--accent);
+}
+
+.scenario-card[data-state="review"] .scenario-verdict {
+  background: var(--state-active-bg);
+  color: var(--state-active-ink);
+  border: 1px solid var(--warm);
 }
 
 /* Glossary Switcher & Flashcard Deck */
@@ -3895,6 +4272,27 @@ dialog::backdrop {
   .control-hint > .details-body {
     padding-inline-start: 1rem;
   }
+
+  .bib-group > .details-body {
+    padding: 0.5rem 0.8rem 0.75rem;
+  }
+
+  .sim-matrix {
+    gap: 0.48rem;
+  }
+
+  .sim-cell {
+    padding: 0.62rem 0.68rem;
+  }
+
+  .scenario-card {
+    padding: 0.78rem 0.82rem;
+  }
+
+  .option-btn {
+    padding: 0.44rem 0.68rem;
+    font-size: 0.82rem;
+  }
 }
 
 /* ==========================================================================
@@ -3902,7 +4300,8 @@ dialog::backdrop {
    ========================================================================== */
 
 @media (max-width: 640px) {
-  .editorial-figure {
+  .editorial-figure,
+  .hero-art {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     max-inline-size: 100%;
@@ -3912,13 +4311,23 @@ dialog::backdrop {
     inline-size: 40rem;
     max-inline-size: none;
   }
+
+  .hero-art img[src$=".svg"] {
+    inline-size: 38rem;
+    max-inline-size: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mini-bar-fill,
   .prob-fill,
   .yt-trigger img,
-  .flashcard {
+  .flashcard,
+  .bib-group,
+  .sim-cell,
+  .sim-metric,
+  .scenario-card,
+  .option-btn {
     transition: none !important;
   }
 }
@@ -3941,8 +4350,24 @@ dialog::backdrop {
   .cycle-panel,
   .tutor-box,
   .week-visual,
+  .bib-group,
+  .bib-count,
+  .bib-tag,
+  .sim-cell,
+  .sim-metric,
+  .scenario-card,
+  .option-btn,
+  .scenario-result,
+  .scenario-verdict,
   dialog {
     border: 1px solid CanvasText;
+  }
+
+  .sim-metric-warn {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border: 1px solid Highlight;
   }
 
   .site-menu a[aria-current="page"] {
@@ -4060,8 +4485,22 @@ dialog::backdrop {
   .case,
   .concept,
   .study-note,
+  .bib-group,
+  .sim-matrix,
+  .sim-metrics,
+  .scenario-card,
   .study-table tr {
     break-inside: avoid;
+  }
+
+  .bib-tag,
+  .bib-count,
+  .sim-cell-code,
+  .sim-metric-warn,
+  .scenario-verdict {
+    background: transparent;
+    color: #000000;
+    border: 1px solid #666666;
   }
 
   .table-wrapper,
@@ -4071,8 +4510,9 @@ dialog::backdrop {
     container-type: normal;
   }
 
-  details::details-content {
-    content-visibility: visible;
+  details::details-content,
+  details:not([open])::details-content {
+    content-visibility: visible !important;
     block-size: auto !important;
   }
 }

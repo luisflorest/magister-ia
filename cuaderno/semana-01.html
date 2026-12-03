@@ -133,7 +133,7 @@
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Dónde se ubica la IA generativa</h2>
-<figure class="editorial-figure">
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM.">
   <img src="assets/semana-01/jerarquia-ia.svg" alt="Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM." loading="lazy" decoding="async">
   <figcaption>En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta.</figcaption>
 </figure>
@@ -341,7 +341,7 @@
     </tbody>
   </table>
 </div>
-<figure class="editorial-figure">
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.">
   <img src="assets/semana-01/alucinacion-vs-evidencia.svg" alt="Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato." loading="lazy" decoding="async">
   <figcaption>Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.</figcaption>
 </figure>
@@ -386,7 +386,7 @@
   </table>
 </div>
 <p class="study-caption">Las versiones de modelo, funciones y precios cambian cada pocos meses. La tabla describe el posicionamiento general; el tutor debe verificar lo vigente al estudiarlo.</p>
-<figure class="editorial-figure">
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot.">
   <img src="assets/semana-01/cuatro-ecosistemas.svg" alt="Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot." loading="lazy" decoding="async">
   <figcaption>Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso.</figcaption>
 </figure>
@@ -550,7 +550,7 @@
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w01-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Token</span>
     <span class="flashcard-back">Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro</span>
@@ -682,62 +682,85 @@
 
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana1_FundamentosI_20261117.docx · Enlaces verificados el 17-11-2026 · Opciones de video en español verificadas el 22-11-2026</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 17-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver la charla de Andrej Karpathy, Intro to Large Language Models (1 hora).</p><ul><li><a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Charla de Karpathy en español</a></li></ul></li>
 <li><p>Ver el capítulo 5 de 3Blue1Brown sobre Transformers (menos de media hora).</p><ul><li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Capítulo 5 con audio en español</a></li></ul></li>
 <li><p>Leer la guía de Microsoft sobre indicaciones para Copilot, en español (15 minutos).</p><ul><li><a href="https://support.microsoft.com/es-es/topic/aprenda-sobre-los-mensajes-de-copilot-f6c3b467-f07c-4db1-ae54-ffac96184dd5">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a></li></ul></li></ol>
 </div>
-<h3>Videos</h3>
-<ul class="bibliography">
-  <li><a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Karpathy, A. (2023). Introducción a los modelos de lenguaje de gran escala. Versión en español publicada por Luis Eduardo de Miguel.</a><p>Esencial. La mejor introducción general: qué es un LLM, cómo se entrena y hacia dónde va. Complementa las secciones 2 y 3.</p></li>
+<p class="study-source">Fuente: Apunte_Semana1_FundamentosI_20261117.docx · Enlaces verificados el 17-11-2026 · Opciones de video en español verificadas el 22-11-2026</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 17-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w01" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w01" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Videos <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Karpathy, A. (2023). Introducción a los modelos de lenguaje de gran escala. Versión en español publicada por Luis Eduardo de Miguel.</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Esencial. La mejor introducción general: qué es un LLM, cómo se entrena y hacia dónde va. Complementa las secciones 2 y 3.</p></li>
   <li><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy, A. (2025). Deep Dive into LLMs like ChatGPT. Audio en inglés con subtítulos traducibles al español.</a><p>Para profundizar. Recorre en detalle tokens, preentrenamiento, ajuste fino, aprendizaje por refuerzo y alucinaciones. Se puede ver por capítulos. En YouTube, selecciona Configuración → Subtítulos → Traducción automática → Español.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Sanderson, G. / 3Blue1Brown (2024). Transformers, the tech behind LLMs. Deep Learning, capítulo 5. Audio y subtítulos en español.</a><p>Esencial. Explicación visual de cómo el modelo predice el siguiente token y qué son los embeddings. Complementa las secciones 3.1 y 3.4.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=eMlx5fFNoYc">Sanderson, G. / 3Blue1Brown (2024). Attention in transformers, step-by-step. Deep Learning, capítulo 6. Audio y subtítulos en español.</a><p>Para profundizar. El mecanismo de atención, paso a paso y con animaciones.</p></li>
-</ul>
-<h3>Lecturas divulgativas</h3>
-<ul class="bibliography">
+  <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Sanderson, G. / 3Blue1Brown (2024). Transformers, the tech behind LLMs. Deep Learning, capítulo 5. Audio y subtítulos en español.</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Esencial. Explicación visual de cómo el modelo predice el siguiente token y qué son los embeddings. Complementa las secciones 3.1 y 3.4.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=eMlx5fFNoYc">Sanderson, G. / 3Blue1Brown (2024). Attention in transformers, step-by-step. Deep Learning, capítulo 6. Audio y subtítulos en español.</a> <span class="bib-tag">Video en la lectura</span><p>Para profundizar. El mecanismo de atención, paso a paso y con animaciones.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Lecturas divulgativas <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">Wolfram, S. (2023). What Is ChatGPT Doing … and Why Does It Work? Stephen Wolfram Writings. Inglés.</a><p>Ensayo largo y accesible sobre la predicción del siguiente token, la temperatura y los embeddings. Ideal para leer por partes.</p></li>
   <li><a href="https://jalammar.github.io/illustrated-transformer/">Alammar, J. The Illustrated Transformer. Blog. Inglés, con dos traducciones al español enlazadas en la página.</a><p>Referencia clásica para entender la arquitectura Transformer con diagramas.</p></li>
   <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model">Anthropic (2025). Tracing the thoughts of a large language model. Inglés.</a><p>Investigación reciente sobre qué ocurre dentro del modelo cuando razona. Útil para entender por qué los modelos no siempre hacen lo que dicen hacer.</p></li>
-</ul>
-<h3>Libro de referencia</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Libro de referencia <span class="bib-count">(1)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky, D. y Martin, J. H. Speech and Language Processing, 3.ª edición (borrador de agosto de 2026). Stanford University. Inglés, gratuito en línea.</a><p>El texto de referencia universitario. Para esta semana: capítulos 5 (Embeddings), 7 (Transformers and Pretraining) y 8 (Post-training).</p></li>
-</ul>
-<h3>Papers fundamentales</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Papers fundamentales <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://arxiv.org/abs/1706.03762">Vaswani, A. et al. (2017). Attention Is All You Need. arXiv:1706.03762.</a><p>El paper que introdujo la arquitectura Transformer. Basta con leer el resumen y la introducción.</p></li>
   <li><a href="https://arxiv.org/abs/2005.14165">Brown, T. B. et al. (2020). Language Models are Few-Shot Learners. arXiv:2005.14165.</a><p>Presentó GPT-3 y mostró que los ejemplos en el prompt (few-shot) cambian el desempeño. Base de la sección 5.2.</p></li>
   <li><a href="https://arxiv.org/abs/2203.02155">Ouyang, L. et al. (2022). Training language models to follow instructions with human feedback. arXiv:2203.02155.</a><p>Describe el ajuste con instrucciones y con preferencias humanas. Base de la sección 3.3.</p></li>
   <li><a href="https://arxiv.org/abs/2201.11903">Wei, J. et al. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv:2201.11903.</a><p>Muestra que pedir razonamiento paso a paso mejora los resultados en problemas complejos. Base de la técnica &quot;razonar antes de responder&quot;.</p></li>
   <li><a href="https://arxiv.org/abs/2307.03172">Liu, N. F. et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172.</a><p>Evidencia de que los modelos aprovechan peor la información ubicada en la mitad de textos largos. Base de la sección 3.5.</p></li>
   <li><a href="https://openai.com/index/why-language-models-hallucinate/">Kalai, A. T. et al. (2025). Why Language Models Hallucinate. arXiv:2509.04664. Con resumen divulgativo de OpenAI.</a><p>Explica por qué el entrenamiento y la evaluación premian adivinar en lugar de reconocer incertidumbre. Base de la sección 3.7.</p></li>
-</ul>
-<h3>Guías oficiales de prompting</h3>
-<ul class="bibliography">
-  <li><a href="https://support.microsoft.com/es-es/topic/aprenda-sobre-los-mensajes-de-copilot-f6c3b467-f07c-4db1-ae54-ffac96184dd5">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a><p>Esencial para el contexto del banco: los cuatro elementos de una indicación en Copilot, con ejemplos de trabajo.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Guías oficiales de prompting <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://support.microsoft.com/es-es/topic/aprenda-sobre-los-mensajes-de-copilot-f6c3b467-f07c-4db1-ae54-ffac96184dd5">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial para el contexto del banco: los cuatro elementos de una indicación en Copilot, con ejemplos de trabajo.</p></li>
   <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic. Prompting best practices. Claude Platform Docs. Inglés.</a><p>Guía detallada de claridad, ejemplos, etiquetas XML, roles, razonamiento y encadenamiento de prompts.</p></li>
   <li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI. Prompt engineering. OpenAI API Docs. Inglés.</a><p>Roles de los mensajes, formato con Markdown y XML, ejemplos y diferencias al trabajar con modelos de razonamiento.</p></li>
   <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Google. Prompt design strategies. Gemini API Docs. Inglés.</a><p>Instrucciones claras, zero-shot y few-shot, contexto, descomposición de tareas y parámetros como la temperatura.</p></li>
   <li><a href="https://www.promptingguide.ai/es">DAIR.AI. Guía de Ingeniería de Prompt. Español.</a><p>Compendio abierto de técnicas de prompting, con ejemplos y enlaces a los papers originales.</p></li>
-</ul>
-<h3>Cursos y panorama general</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Cursos y panorama general <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.elementsofai.com/es/">Universidad de Helsinki y MinnaLearn. Elements of AI: Introducción a la IA. Curso en línea gratuito. Español.</a><p>Curso introductorio que cubre la ubicación de la IA, el aprendizaje automático y las redes neuronales. Refuerza la sección 2.</p></li>
   <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI (2026). The 2026 AI Index Report. Inglés.</a><p>Informe anual con datos sobre desempeño de modelos, inversión, adopción y regulación. Útil como respaldo de cifras en presentaciones.</p></li>
-</ul>
-<details class="source-notes"><summary>Referencias adicionales del Word</summary>
-<div class="details-body"><h3>10.1 Videos</h3>
-<p>Karpathy, A. (2023). [1hr Talk] Intro to Large Language Models. YouTube. Inglés, con subtítulos automáticos.</p>
-<p><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">https://www.youtube.com/watch?v=zjkBMFhNj_g</a></p>
-<p>Karpathy, A. (2025). Deep Dive into LLMs like ChatGPT. YouTube. Inglés, más de 3 horas.</p>
-<p>Para profundizar. Recorre en detalle tokens, preentrenamiento, ajuste fino, aprendizaje por refuerzo y alucinaciones. Se puede ver por capítulos.</p>
-<p>Sanderson, G. / 3Blue1Brown (2024). Transformers, the tech behind LLMs. Deep Learning, capítulo 5. YouTube. Inglés.</p>
-<p>Sanderson, G. / 3Blue1Brown (2024). Attention in transformers, step-by-step. Deep Learning, capítulo 6. Inglés.</p>
-<p><a href="https://www.3blue1brown.com/lessons/attention">https://www.3blue1brown.com/lessons/attention</a></p></div></details>
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

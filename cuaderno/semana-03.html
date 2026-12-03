@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
 </head>
-<body data-page="semana" data-week="03">
+<body data-page="semana" data-week="03" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -57,16 +57,19 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 3 · Gobierno y seguridad</span>
-    <h1>Datos, regulación chilena y control de acceso</h1>
-    <p>Datos personales, secreto bancario, proyecto de ley de IA, normas CMF, clasificación de datos e inyección de prompts</p>
-<div class="hero-badges">
-  <span class="week-badge badge-complete">Apunte completo</span>
-  <span class="hero-badge">Unos 55 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 3 · Gobierno y seguridad</span>
+      <h1>Datos, regulación chilena y control de acceso</h1>
+      <p>Datos personales, secreto bancario, proyecto de ley de IA, normas CMF, clasificación de datos e inyección de prompts</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 55 minutos de lectura</span>
+        <span class="hero-badge">22-11-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-03/hero-gobierno.svg" alt="Los cuatro pilares del marco NIST rodean los datos bancarios, protegidos por controles técnicos y normas chilenas." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
 <div class="wrap"><div class="update-banner" role="note" id="actualizacion-ley-21855">
@@ -97,10 +100,27 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 11 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Gobierno y seguridad · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#visual-clasificacion">Clasificación de datos</a></li>
+    <li><a href="#visual-triada">Tríada letal</a></li>
+    <li><a href="#sim-data-title">Clasificador de datos</a></li>
+    <li><a href="#sim-control-title">Instrucciones y controles</a></li>
+  </ul>
+</nav>
 <p>Las semanas 1 y 2 explicaron cómo funcionan los modelos y cómo se evalúan. Esta semana responde otra pregunta: qué se puede hacer con ellos, con qué datos y bajo qué reglas. Es la base del checklist de uso responsable que aplicarás a todos los entregables siguientes del programa.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Explicar los principios, derechos y obligaciones de la Ley 21.719 que más afectan a un proyecto de IA, en especial las decisiones automatizadas y la evaluación de impacto.</li>
@@ -111,6 +131,12 @@
 </ul></div>
 <p>Cubre la brecha &quot;inyección de prompt&quot; de tu diagnóstico, vuelve sobre el error recurrente de usar &quot;instruirle a la IA&quot; como control y cierra dos pendientes de la bitácora: el artículo de secreto bancario en la Ley General de Bancos y el estado del proyecto que posterga la Ley 21.719.</p>
 <div class="study-note"><p><strong>ADVERTENCIA</strong></p><p>Este apunte es material de estudio, no asesoría legal. Las normas y proyectos se verificaron el 22-11-2026 en las fuentes de la bibliografía; varios están en trámite y pueden cambiar en días. Antes de usar un dato normativo en un comité, vuelve a revisar la fuente y consulta a las áreas legales y de cumplimiento del banco.</p></div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Gobierno de IA: de qué se trata</h2>
@@ -133,8 +159,18 @@
 <p>En la banca, este gobierno no parte de cero: se apoya en lo que ya existe para el riesgo de modelo (semana 2), el riesgo operacional, la seguridad de la información y la externalización de servicios. La pregunta práctica es qué agrega la IA a cada uno.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para un asistente que resume reclamos de clientes en el centro de contacto, responde las cuatro preguntas de la tabla en una línea cada una.</p></div>
+  <div class="details-body"><p>Para un asistente que resume reclamos de clientes en el centro de contacto, responde las cuatro preguntas de la tabla en una línea cada una.</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Recorre las cuatro preguntas de la tabla. Vincula cada respuesta con el uso de reclamos, el riesgo para las personas y la revisión del resumen.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Datos personales: Ley 21.719</h2>
@@ -196,8 +232,18 @@
 <p>La ley también contempla un <strong>modelo de prevención de infracciones</strong> voluntario (arts. 49 a 51), cuyo elemento mínimo es un delegado de protección de datos con autonomía, y que la Agencia puede certificar. Tenerlo puede atenuar las sanciones.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un piloto quiere usar un LLM para clasificar reclamos de clientes pensionados, varios de los cuales mencionan enfermedades. ¿Qué principios y artículos de la ley revisarías antes de partir?</p></div>
+  <div class="details-body"><p>Un piloto quiere usar un LLM para clasificar reclamos de clientes pensionados, varios de los cuales mencionan enfermedades. ¿Qué principios y artículos de la ley revisarías antes de partir?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Secreto y reserva bancaria</h2>
@@ -218,8 +264,18 @@
 <p>La consecuencia para la IA es directa: el saldo de una CuentaRUT, los movimientos de una cuenta o el detalle de un depósito están bajo secreto. Pegarlos en una herramienta externa no autorizada es comunicarlos a un tercero, aunque nadie más los lea.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Están bajo secreto o bajo reserva estos datos: el saldo promedio de una cuenta de ahorro, el monto de un crédito de consumo, y el hecho de que un cliente recibe su sueldo en el banco?</p></div>
+  <div class="details-body"><p>¿Están bajo secreto o bajo reserva estos datos: el saldo promedio de una cuenta de ahorro, el monto de un crédito de consumo, y el hecho de que un cliente recibe su sueldo en el banco?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Regulación de la IA</h2>
@@ -239,13 +295,26 @@
 <p>Chile tiene una Política Nacional de Inteligencia Artificial, publicada en 2021 y actualizada después. No pude verificar hoy el decreto de actualización en la BCN, porque la página no cargó: queda como pendiente de verificación. Es una orientación de política pública, no una norma que imponga obligaciones al banco.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si el proyecto chileno se aprobara con su texto actual, ¿en qué nivel de riesgo quedaría un modelo que preaprueba créditos de consumo? ¿Y un asistente que redacta respuestas a reclamos con revisión humana?</p></div>
+  <div class="details-body"><p>Si el proyecto chileno se aprobara con su texto actual, ¿en qué nivel de riesgo quedaría un modelo que preaprueba créditos de consumo? ¿Y un asistente que redacta respuestas a reclamos con revisión humana?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Normas CMF y ciberseguridad</h2>
 
-
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Mapa que reúne protección de datos, secreto y reserva bancaria, ciberseguridad y el proyecto de ley de IA.">
+  <img src="assets/semana-03/marco-regulatorio-chile.svg" alt="Mapa que reúne protección de datos, secreto y reserva bancaria, ciberseguridad y el proyecto de ley de IA." loading="lazy" decoding="async">
+  <figcaption>Ubica qué norma aplica al dato y al proceso. Revisa el estado del proyecto de ley de IA al usarlo como referencia.</figcaption>
+</figure>
 <h3 id="capitulo-6-1">6.1 CMF: no hay norma específica de IA</h3>
 <p>Al 22-11-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:</p>
 <ul>
@@ -270,8 +339,18 @@
 <p>Una filtración a través de un asistente de IA puede ser al mismo tiempo un incidente de ciberseguridad (Ley 21.663), una vulneración de datos personales (Ley 21.719) y una infracción al secreto bancario. Por eso el plan de respuesta debe pensarse antes de lanzar la herramienta.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un agente conectado al correo reenvía por error datos de clientes a una dirección externa. ¿Qué normas se activan y qué plazo corre primero?</p></div>
+  <div class="details-body"><p>Un agente conectado al correo reenvía por error datos de clientes a una dirección externa. ¿Qué normas se activan y qué plazo corre primero?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Política interna: qué hacer mientras no existe</h2>
@@ -288,8 +367,18 @@
 <div class="study-note"><p><strong>REGLA DE TRABAJO DE ESTE PROGRAMA</strong></p><p>Mientras no exista política, en herramientas personales (Claude, ChatGPT) solo entran datos públicos o ficticios. Las herramientas corporativas se usan dentro de lo que su licencia y las políticas vigentes permitan, y ante la duda se pregunta a seguridad de la información antes de usar.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si mañana tuvieras que proponer a tu jefatura las tres primeras reglas de una política de IA para la subgerencia, ¿cuáles serían y por qué esas?</p></div>
+  <div class="details-body"><p>Si mañana tuvieras que proponer a tu jefatura las tres primeras reglas de una política de IA para la subgerencia, ¿cuáles serían y por qué esas?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Clasificación de datos</h2>
@@ -315,23 +404,44 @@
 </ul>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Clasifica: el número de clientes con abono de sueldo por región a septiembre de 2026; el texto de un reclamo con el nombre borrado pero con la sucursal y la fecha; la tasa publicada de un crédito de consumo.</p></div>
+  <div class="details-body"><p>Clasifica: el número de clientes con abono de sueldo por región a septiembre de 2026; el texto de un reclamo con el nombre borrado pero con la sucursal y la fecha; la tasa publicada de un crédito de consumo.</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.</p></div>
+    </details></div>
 </details>
-<figure class="week-visual" id="visual-clasificacion-datos" aria-labelledby="visual-clasificacion-datos-title">
-  <h3 id="visual-clasificacion-datos-title">Clasificación de datos en banca</h3>
+<figure class="week-visual" id="visual-clasificacion" aria-labelledby="visual-clasificacion-title">
+  <h3 id="visual-clasificacion-title">Clasificación de datos en banca</h3>
   <div class="viz-grid">
     <div class="viz-card"><strong>Pública</strong><span>Tarifas publicadas y normativa. Se pueden usar según las reglas del ejercicio.</span></div>
     <div class="viz-card"><strong>Interna</strong><span>Fichas y minutas. Solo en herramientas corporativas autorizadas.</span></div>
     <div class="viz-card"><strong>Confidencial</strong><span>Estrategias y resultados comerciales inéditos. Acceso acotado y entorno autorizado.</span></div>
-    <div class="viz-card"><strong>Restringida</strong><span>Datos identificables, secreto bancario o credenciales. Exige autorización y controles según la clasificación oficial.</span></div>
+    <div class="viz-card"><strong>Restringida</strong><span>Datos identificables, secreto bancario o credenciales. Nunca en IA personal; exige autorización y controles según la clasificación oficial.</span></div>
   </div>
   <figcaption>Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.</figcaption>
 </figure>
+<section class="interactive-lab" data-sim="data-classifier" aria-labelledby="sim-data-title">
+  <span class="lab-kicker">Laboratorio interactivo · Clasificación de datos en banca</span>
+  <h4 id="sim-data-title">¿Qué nivel tiene cada insumo y dónde puede usarse?</h4>
+  <div class="scenario-list" data-classifier-list></div>
+  <p class="lab-feedback" data-classifier-summary role="status" aria-live="polite">Evalúa los 5 insumos bancarios para comprobar tu criterio.</p>
+</section>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Inyección de prompts</h2>
 
-
+<section class="interactive-lab" data-sim="control-checker" aria-labelledby="sim-control-title">
+  <span class="lab-kicker">Laboratorio interactivo · Instrucción frente a control técnico</span>
+  <h4 id="sim-control-title">Identifica qué medidas resisten una inyección de prompts</h4>
+  <div class="scenario-list" data-control-list></div>
+  <p class="lab-feedback" data-control-summary role="status" aria-live="polite">Clasifica las 5 medidas propuestas para el agente.</p>
+</section>
 <h3 id="capitulo-9-1">9.1 Qué es</h3>
 <p>Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La <strong>inyección de prompts</strong> aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-7">
@@ -346,6 +456,10 @@
 </div>
 <p>La indirecta es la más peligrosa, porque el usuario legítimo no ve el ataque: solo pidió un resumen. Fue descrita por Greshake y otros en 2023 y es la razón por la que los agentes con acceso a correo, archivos o navegador son un riesgo distinto al de un chat.</p>
 <p>No hay que confundirla con el <strong>jailbreak</strong>, que busca que el modelo se salte sus propias salvaguardas de contenido, por ejemplo haciéndolo actuar como un personaje. A veces se combinan, pero el problema de fondo de la inyección es otro: el modelo trata datos como si fueran órdenes.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo.">
+  <img src="assets/semana-03/instruccion-vs-control.svg" alt="Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo." loading="lazy" decoding="async">
+  <figcaption>Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles.</figcaption>
+</figure>
 <h3 id="capitulo-9-2">9.2 La tríada letal</h3>
 <p>Simon Willison propuso en 2025 una regla simple para saber cuándo un agente es peligroso. Hay riesgo grave de robo de datos cuando el agente reúne a la vez tres capacidades:</p>
 <ol>
@@ -354,8 +468,8 @@
 <li><strong>Capacidad de comunicarse hacia afuera</strong>, como enviar un correo, llamar a una API o abrir un enlace.</li>
 </ol>
 <p>Con las tres juntas, basta una instrucción escondida en el contenido no confiable para que el agente tome los datos privados y los envíe. La defensa más sólida es de diseño: <strong>quitarle al agente al menos una de las tres</strong>.</p>
-<figure class="week-visual" id="visual-triada-letal" aria-labelledby="visual-triada-letal-title">
-  <h4 id="visual-triada-letal-title">Tríada letal de inyección de prompts</h4>
+<figure class="week-visual" id="visual-triada" aria-labelledby="visual-triada-title">
+  <h4 id="visual-triada-title">Tríada letal de inyección de prompts</h4>
   <div class="viz-lanes">
     <div class="viz-lane"><strong>Acceso a información privada</strong><span>Reduce el alcance al conjunto de datos que exige la tarea.</span></div>
     <div class="viz-lane"><strong>Lectura de contenido no confiable</strong><span>Trata correos, páginas y adjuntos como datos en un entorno de lectura de acceso acotado.</span></div>
@@ -381,8 +495,18 @@
 <div class="study-note"><p><strong>TU ERROR RECURRENTE, EN UNA FRASE</strong></p><p>Cuando propongas un control, pregúntate: ¿sigue funcionando si el modelo desobedece? Si la respuesta es no, es una instrucción, no un control.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un agente de Power Automate lee los correos que llegan a un buzón de reclamos, los clasifica con un LLM y responde automáticamente a los clientes. ¿Cuáles de las tres capacidades de la tríada tiene y qué cambiarías en el diseño?</p></div>
+  <div class="details-body"><p>Un agente de Power Automate lee los correos que llegan a un buzón de reclamos, los clasifica con un LLM y responde automáticamente a los clientes. ¿Cuáles de las tres capacidades de la tríada tiene y qué cambiarías en el diseño?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Uso responsable desde esta semana</h2>
@@ -393,11 +517,21 @@
 <li>Ningún diseño de agente queda aprobado si reúne la tríada letal sin una aprobación humana en el paso de envío.</li>
 <li>Las normas se citan con fuente y fecha de verificación; las que están en trámite se presentan como tales.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-11">
   <h2>11. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-9">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (13)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-9" data-glossary-table>
   <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w03-9">Tabla 9. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
@@ -417,6 +551,25 @@
       <tr id="glosario-13-minimo-privilegio"><th scope="row">Mínimo privilegio</th><td>Darle a un sistema solo los accesos indispensables para su tarea</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w03-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Tratamiento de datos</span>
+    <span class="flashcard-back">Cualquier operación con datos personales: recolectar, guardar, usar, comunicar</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 13</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Tratamiento de datos","definition":"Cualquier operación con datos personales: recolectar, guardar, usar, comunicar"},{"term":"Dato sensible","definition":"Dato personal de categoría especial, como salud, biometría u origen étnico"},{"term":"Decisión automatizada","definition":"Decisión tomada solo por un sistema, sin intervención humana significativa"},{"term":"Evaluación de impacto","definition":"Análisis previo obligatorio de un tratamiento de alto riesgo"},{"term":"Vulneración de seguridad","definition":"Incidente que compromete la confidencialidad, integridad o disponibilidad de datos"},{"term":"Secreto bancario","definition":"Prohibición de informar depósitos y captaciones salvo al titular o por ley"},{"term":"Reserva bancaria","definition":"Protección de las demás operaciones, informables solo con interés legítimo"},{"term":"Externalización","definition":"Contratar a un tercero un servicio que forma parte de la operación del banco"},{"term":"Operador de importancia vital","definition":"Prestador de servicio esencial calificado por la ANCI, con obligaciones reforzadas"},{"term":"Inyección de prompts","definition":"Instrucciones maliciosas en los datos que el modelo obedece como órdenes"},{"term":"Inyección indirecta","definition":"La que llega escondida en contenido que el modelo lee, no en lo que escribe el usuario"},{"term":"Tríada letal","definition":"Datos privados, contenido no confiable y salida al exterior en un mismo agente"},{"term":"Mínimo privilegio","definition":"Darle a un sistema solo los accesos indispensables para su tarea"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-11" data-chapter-anchor="capitulo-11" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -533,45 +686,69 @@
 <p class="study-caption">Limitación: como el banco aún no tiene política interna de IA, el checklist se basa en las normas generales y en la regla de trabajo de la sección 7. Cuando exista la política, se ajusta.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana03_GobiernoySeguridad_20261122.docx · Enlaces verificados el 22-11-2026</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la mayoría está en español, porque la normativa es chilena; los recursos de seguridad están en inglés. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer la ficha OWASP LLM01:2025 sobre inyección de prompts, completa.</p><ul><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a></li></ul></li>
 <li><p>Leer el artículo de Simon Willison sobre la tríada letal.</p><ul><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents: private data, untrusted content, and external communication. Inglés.</a></li></ul></li>
-<li><p>Leer la nota de tusdatosprotegidos.cl sobre la postergación y, en el texto de la Ley 21.719, los artículos 3 y 8 bis.</p><ul><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley N° 21.855 publicada en LeyChile</a></li><li><a href="https://tusdatosprotegidos.cl/blog/postergacion-ley-21719-octubre-2027">Tus Datos Protegidos (actualizado el 17-11-2026). Nota sobre la postergación de la Ley 21.719 a octubre de 2027. Español.</a></li><li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">(artículos 3 y 8 bis)</a></li></ul></li></ol>
+<li><p>Leer la nota de tusdatosprotegidos.cl sobre la postergación y, en el texto de la Ley 21.719, los artículos 3 y 8 bis.</p><ul><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley N° 21.855 publicada en LeyChile</a></li><li><a href="https://tusdatosprotegidos.cl/blog/postergacion-ley-21719-octubre-2027">Tus Datos Protegidos (actualizado el 17-11-2026). Nota sobre la postergación de la Ley 21.719 a octubre de 2027. Español.</a> · Antecedente previo a la promulgación de la Ley 21.855.</li><li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">(artículos 3 y 8 bis)</a></li></ul></li></ol>
 </div>
-<h3>Normativa chilena</h3>
-<ul class="bibliography">
-  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Diario Oficial, 13-12-2024. Español.</a><p>Esencial. Texto oficial publicado. Para esta semana: artículos 2, 3, 8 bis, 14 quinquies, 14 sexies, 15 ter, 35 y primero transitorio. Base de la sección 3.</p></li>
-  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 en Ley Chile. Español.</a><p>Versión navegable y, cuando se publique la postergación, versión actualizada. Complementa la sección 3.</p></li>
+<p class="study-source">Fuente: Apunte_Semana03_GobiernoySeguridad_20261122.docx · Enlaces verificados el 22-11-2026</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la mayoría está en español, porque la normativa es chilena; los recursos de seguridad están en inglés. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w03" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w03" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Normativa chilena <span class="bib-count">(7)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley N° 21.855 · LeyChile</a> <span class="bib-tag">En ruta mínima</span><p>La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Diario Oficial, 13-12-2024. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Texto oficial publicado. Para esta semana: artículos 2, 3, 8 bis, 14 quinquies, 14 sexies, 15 ter, 35 y primero transitorio. Base de la sección 3.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 en Ley Chile. Español.</a><p>Versión navegable con la modificación de la Ley 21.855. Complementa la sección 3.</p></li>
   <li><a href="https://iura.cl/dfl-3-minhda/154">DFL 3, Ley General de Bancos, artículo 154. iura.cl. Español.</a><p>Texto del artículo sobre secreto y reserva bancaria. Base de la sección 4.</p></li>
   <li><a href="https://www.cmfchile.cl/educa/621/w3-article-27149.html">CMF Educa. Secreto y reserva bancaria. Comisión para el Mercado Financiero. Español.</a><p>Explicación oficial y breve de la diferencia entre secreto y reserva. Complementa la sección 4.</p></li>
   <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/04/08/43820/01/2475674.pdf">Ley 21.663, Ley Marco de Ciberseguridad. Diario Oficial, 8-04-2024. Español.</a><p>Texto oficial. Para esta semana: artículos 4 (servicios esenciales), 8 (operadores de importancia vital) y 9 (reporte de incidentes). Base de la sección 6.2.</p></li>
   <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">CMF (7-04-2026). CMF publica en consulta una modificación a la norma sobre externalización de servicios de las instituciones financieras. Español.</a><p>Comunicado oficial de la consulta del capítulo 20-7 de la RAN. Complementa la sección 6.1.</p></li>
-</ul>
-<h3>Estado legislativo y noticias</h3>
-<ul class="bibliography">
-  <li><a href="https://tusdatosprotegidos.cl/blog/postergacion-ley-21719-octubre-2027">Tus Datos Protegidos (actualizado el 17-11-2026). Nota sobre la postergación de la Ley 21.719 a octubre de 2027. Español.</a><p>Esencial. Estado del proyecto de postergación, con fechas y cambios. Base del recuadro de la sección 3.1.</p></li>
-  <li><a href="https://thenextsecurity.cl/insights/congreso-despacha-postergacion-ley-21719-octubre-2027/">The Next Security (18-11-2026). Nota sobre el despacho de la postergación de la Ley 21.719 por el Congreso. Español.</a><p>Segunda fuente sobre el despacho, con el detalle del Consejo Directivo de la Agencia. Complementa la sección 3.1.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Estado legislativo y noticias <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://tusdatosprotegidos.cl/blog/postergacion-ley-21719-octubre-2027">Tus Datos Protegidos (actualizado el 17-11-2026). Nota sobre la postergación de la Ley 21.719 a octubre de 2027. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Estado del proyecto de postergación, con fechas y cambios. Base del recuadro de la sección 3.1.</p><p>Antecedente previo a la promulgación de la Ley 21.855.</p></li>
+  <li><a href="https://thenextsecurity.cl/insights/congreso-despacha-postergacion-ley-21719-octubre-2027/">The Next Security (18-11-2026). Nota sobre el despacho de la postergación de la Ley 21.719 por el Congreso. Español.</a><p>Segunda fuente sobre el despacho, con el detalle del Consejo Directivo de la Agencia. Complementa la sección 3.1.</p><p>Antecedente previo a la promulgación de la Ley 21.855.</p></li>
   <li><a href="https://www.latribuna.cl/politica/2026/11/04/chile-avanza-hacia-una-ley-que-podria-prohibir-usos-de-la-inteligencia-artificial-y-aplicar-multas-millonarias.html">La Tribuna (4-11-2026). Chile avanza hacia una ley que podría prohibir usos de la inteligencia artificial y aplicar multas millonarias. Español.</a><p>Estado del proyecto de ley de IA en el Senado y la indicación anunciada por el Gobierno. Complementa la sección 5.1.</p></li>
   <li><a href="https://www.cnnchile.com/pais/avanza-en-el-senado-proyecto-de-ley-que-regula-los-sistemas-de-inteligencia-artificial-en-chile-como-funciona/">CNN Chile (noviembre de 2026). Nota sobre el avance en el Senado del proyecto de ley que regula los sistemas de IA. Español.</a><p>Explicación de los niveles de riesgo y las prohibiciones del proyecto. Complementa la sección 5.1.</p></li>
   <li><a href="https://sanesteban.consulting/2026/11/19/chile-2026-observatorio-normativa-tecnologica-financiera/">San Esteban Consulting (19-11-2026). Observatorio de normativa tecnológica financiera, Chile 2026. Español.</a><p>Panorama de las normas tecnológicas que afectan a la banca en 2026, incluida la consulta de la RAN 20-7. Complementa la sección 6.</p></li>
   <li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">Future of Privacy Forum. The AI Act implementation timeline: what changes under the AI Omnibus. Inglés.</a><p>Calendario actualizado del reglamento europeo tras el paquete de simplificación. Complementa la sección 5.2.</p></li>
-</ul>
-<h3>Seguridad de LLM e inyección de prompts</h3>
-<ul class="bibliography">
-  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a><p>Esencial. Definición, tipos, escenarios de ataque y mitigaciones. Base de la sección 9.</p></li>
-  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents: private data, untrusted content, and external communication. Inglés.</a><p>Esencial. La regla de la tríada letal, con ejemplos reales. Base de la sección 9.2.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Seguridad de LLM e inyección de prompts <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Definición, tipos, escenarios de ataque y mitigaciones. Base de la sección 9.</p></li>
+  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents: private data, untrusted content, and external communication. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. La regla de la tríada letal, con ejemplos reales. Base de la sección 9.2.</p></li>
   <li><a href="https://www.ibm.com/think/topics/prompt-injection">Kosinski, M. y Forrest, A. / IBM Think. What is a prompt injection attack? Inglés.</a><p>Introducción divulgativa, con la diferencia entre inyección y jailbreak. Complementa la sección 9.1.</p></li>
   <li><a href="https://arxiv.org/abs/2302.12173">Greshake, K. et al. (2023). Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173. Inglés.</a><p>El paper que describió la inyección indirecta. Basta con el resumen y la introducción. Complementa la sección 9.1.</p></li>
-</ul>
-<h3>Marcos de gobierno de IA</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Marcos de gobierno de IA <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST (26-01-2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). Inglés.</a><p>El marco de las cuatro funciones de la sección 2. La página tiene el documento y recursos de apoyo.</p></li>
   <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST (26-07-2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). Inglés.</a><p>Los riesgos propios de la IA generativa y las acciones sugeridas. Complementa la sección 2.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

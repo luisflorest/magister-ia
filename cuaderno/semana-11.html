@@ -364,39 +364,62 @@
 <p><strong>Entregable de la semana:</strong> un flujo en n8n con datos ficticios, que reciba datos por un webhook autenticado, los transforme y los escriba en una planilla personal, con manejo de errores completo (reintento, salida de error y flujo de errores que te avise). Incluye la captura del flujo, una ejecución exitosa y una fallida, y su revisión de riesgos, en especial credenciales y exposición del webhook.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana11_AutomatizacionII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer, en la documentación de n8n, las páginas de nodos y del nodo Webhook.</p><ul><li><a href="https://docs.n8n.io/workflows/components/nodes/">n8n. Work with nodes. Inglés.</a></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n. Webhook node. Inglés.</a></li></ul></li>
 <li><p>Leer la página de manejo de errores de n8n.</p><ul><li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a></li></ul></li>
 <li><p>Hacer el primer curso de la academia de n8n (N8N101) y leer el resumen de Rapid7 sobre las vulnerabilidades de 2026.</p><ul><li><a href="https://learn.n8n.io/">n8n Academy. Cursos N8N101, N8N102 y N8N103. Inglés.</a></li><li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (8-01-2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a></li></ul></li></ol>
 </div>
-<h3>Documentación oficial de n8n</h3>
-<ul class="bibliography">
+<p class="study-source">Fuente: Apunte_Semana11_AutomatizacionII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w11" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w11" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Documentación oficial de n8n <span class="bib-count">(7)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://docs.n8n.io/">n8n. Documentación: inicio. Inglés.</a><p>Qué es n8n, licencia y formas de instalarlo. Base de la sección 2.</p></li>
-  <li><a href="https://docs.n8n.io/workflows/components/nodes/">n8n. Work with nodes. Inglés.</a><p>Esencial. Tipos de nodos y configuración de reintentos y errores. Base de las secciones 3 y 5.</p></li>
-  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n. Webhook node. Inglés.</a><p>Esencial. URLs de prueba y producción, autenticación y modos de respuesta. Base de la sección 4.</p></li>
-  <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a><p>Esencial. Flujos de errores, Error Trigger y Stop and Error. Base de la sección 5.</p></li>
+  <li><a href="https://docs.n8n.io/workflows/components/nodes/">n8n. Work with nodes. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Tipos de nodos y configuración de reintentos y errores. Base de las secciones 3 y 5.</p></li>
+  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n. Webhook node. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. URLs de prueba y producción, autenticación y modos de respuesta. Base de la sección 4.</p></li>
+  <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Flujos de errores, Error Trigger y Stop and Error. Base de la sección 5.</p></li>
   <li><a href="https://docs.n8n.io/credentials/">n8n. Credentials. Inglés.</a><p>Índice de guías para autenticar cada nodo. Complementa la sección 3.1.</p></li>
   <li><a href="https://docs.n8n.io/hosting/securing/overview/">n8n. Securing n8n. Inglés.</a><p>Recomendaciones de seguridad para instalaciones propias. Base de la sección 6.</p></li>
   <li><a href="https://n8n.io/pricing/">n8n. Pricing. Inglés.</a><p>Planes por ejecuciones y límites de la prueba. Complementa la sección 2.</p></li>
-</ul>
-<h3>Cursos</h3>
-<ul class="bibliography">
-  <li><a href="https://learn.n8n.io/">n8n Academy. Cursos N8N101, N8N102 y N8N103. Inglés.</a><p>Ruta oficial de aprendizaje, desde el primer flujo hasta IA y pruebas. Complementa todo el apunte.</p></li>
-</ul>
-<h3>Seguridad</h3>
-<ul class="bibliography">
-  <li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (8-01-2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a><p>Las vulnerabilidades críticas de comienzos de 2026, versiones afectadas y qué hacer. Base de la sección 6.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Cursos <span class="bib-count">(1)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.n8n.io/">n8n Academy. Cursos N8N101, N8N102 y N8N103. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Ruta oficial de aprendizaje, desde el primer flujo hasta IA y pruebas. Complementa todo el apunte.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Seguridad <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (8-01-2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Las vulnerabilidades críticas de comienzos de 2026, versiones afectadas y qué hacer. Base de la sección 6.</p></li>
   <li><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-011/">Cyber Security Agency of Singapore (6-02-2026). Critical vulnerability in n8n platform (AL-2026-011). Inglés.</a><p>Aviso oficial sobre CVE-2026-25049 y medidas temporales. Complementa la sección 6.</p></li>
-</ul>
-<h3>Repaso de la semana 10</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Repaso de la semana 10 <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a><p>Webhook frente a sondeo, aplicado al nodo Webhook. Complementa la sección 4.</p></li>
   <li><a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/JSON">MDN Web Docs. Trabajar con JSON. Español.</a><p>Cómo leer los ítems que pasan entre nodos. Complementa la sección 3.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

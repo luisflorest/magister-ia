@@ -350,36 +350,55 @@
 <p><strong>Entregable de la semana:</strong> un flujo de n8n con un agente de IA (o un paso con LLM, si justificas por qué basta) que resuma minutas ficticias en un formato fijo: acuerdos, responsable, fecha y pendientes, marcando &quot;sin dato&quot; lo que falte. Incluye cuatro casos de prueba (normal, sin acuerdos, acuerdos incompletos e instrucción escondida), sus resultados y la revisión de riesgos. Opcional: el chatbot de Botpress de la sección 6.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana12_AutomatizacionIII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer en la documentación de n8n la página sobre RAG y la de memoria.</p><ul><li><a href="https://docs.n8n.io/advanced-ai/rag-in-n8n/">n8n. RAG in n8n. Inglés.</a></li><li><a href="https://docs.n8n.io/advanced-ai/examples/understand-memory/">n8n. How memory works. Inglés.</a></li></ul></li>
 <li><p>Leer la página del nodo AI Agent y la de evaluaciones de n8n.</p><ul><li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">n8n. AI Agent node. Inglés.</a></li><li><a href="https://docs.n8n.io/advanced-ai/evaluations/overview/">n8n. Evaluations overview. Inglés.</a></li></ul></li>
 <li><p>Leer la introducción a las bases de conocimiento de Botpress.</p><ul><li><a href="https://botpress.com/docs/studio/concepts/knowledge-base/introduction/">Botpress. Knowledge Bases. Inglés.</a></li></ul></li></ol>
 </div>
-<h3>Documentación de n8n</h3>
-<ul class="bibliography">
+<p class="study-source">Fuente: Apunte_Semana12_AutomatizacionIII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w12" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w12" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Documentación de n8n <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://docs.n8n.io/advanced-ai/">n8n. Integrating AI in n8n (Advanced AI). Inglés.</a><p>Panorama de agentes, herramientas, memoria, MCP y evaluaciones en n8n. Base de la sección 2.</p></li>
-  <li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">n8n. AI Agent node. Inglés.</a><p>Esencial. Cómo se arma un agente con modelo y herramientas. Base de la sección 3.1.</p></li>
-  <li><a href="https://docs.n8n.io/advanced-ai/examples/understand-memory/">n8n. How memory works. Inglés.</a><p>Tipos de memoria y cuándo se usan. Base de la sección 3.2.</p></li>
-  <li><a href="https://docs.n8n.io/advanced-ai/rag-in-n8n/">n8n. RAG in n8n. Inglés.</a><p>Esencial. Las etapas de RAG con los nodos de n8n. Base de la sección 4.</p></li>
-  <li><a href="https://docs.n8n.io/advanced-ai/evaluations/overview/">n8n. Evaluations overview. Inglés.</a><p>Evaluación liviana y con métricas de flujos con IA. Base de la sección 5.</p></li>
+  <li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">n8n. AI Agent node. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Cómo se arma un agente con modelo y herramientas. Base de la sección 3.1.</p></li>
+  <li><a href="https://docs.n8n.io/advanced-ai/examples/understand-memory/">n8n. How memory works. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Tipos de memoria y cuándo se usan. Base de la sección 3.2.</p></li>
+  <li><a href="https://docs.n8n.io/advanced-ai/rag-in-n8n/">n8n. RAG in n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Las etapas de RAG con los nodos de n8n. Base de la sección 4.</p></li>
+  <li><a href="https://docs.n8n.io/advanced-ai/evaluations/overview/">n8n. Evaluations overview. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Evaluación liviana y con métricas de flujos con IA. Base de la sección 5.</p></li>
   <li><a href="https://learn.n8n.io/">n8n Academy. Curso N8N103: AI, testing and best practices. Inglés.</a><p>Curso oficial sobre IA y pruebas en n8n. Complementa las secciones 3 a 5.</p></li>
-</ul>
-<h3>Documentación de Botpress</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Documentación de Botpress <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://botpress.com/docs">Botpress. Documentación. Inglés.</a><p>Studio, integraciones, chat web y mesa de ayuda. Base de la sección 6.</p></li>
-  <li><a href="https://botpress.com/docs/studio/concepts/knowledge-base/introduction/">Botpress. Knowledge Bases. Inglés.</a><p>Esencial. Fuentes, búsqueda y uso de las bases de conocimiento. Base de la sección 6.</p></li>
+  <li><a href="https://botpress.com/docs/studio/concepts/knowledge-base/introduction/">Botpress. Knowledge Bases. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Fuentes, búsqueda y uso de las bases de conocimiento. Base de la sección 6.</p></li>
   <li><a href="https://botpress.com/pricing">Botpress. Pricing. Inglés.</a><p>Planes y límites vigentes. Complementa la sección 6.</p></li>
-</ul>
-<h3>Papers y lecturas</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Papers y lecturas <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://arxiv.org/abs/2005.11401">Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 2020, arXiv:2005.11401. Inglés.</a><p>El paper que propuso RAG. Basta con el resumen y la figura 1. Complementa la sección 4.</p></li>
   <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic (19-12-2024). Building effective agents. Inglés.</a><p>Repaso de la semana 5: cuándo un paso fijo basta y cuándo conviene un agente. Complementa la sección 2.</p></li>
   <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a><p>Inyección indirecta, aplicada a un agente que lee minutas. Complementa la sección 3.3.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

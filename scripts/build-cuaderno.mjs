@@ -21,6 +21,7 @@ const slug = value => fold(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 const compact = value => value.replace(/\s+/g, ' ').trim();
 const lawUrl = 'https://www.bcn.cl/leychile/navegar?idNorma=1230520';
 const lawNote = 'La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.';
+const interactiveWeek = week => ['01', '02', '03'].includes(week);
 
 function externalLink(url, label = url) {
   if (!/^https?:\/\//i.test(url)) return escapeHtml(label);
@@ -296,7 +297,7 @@ function renderWordTable(table, context, caption) {
     caption: caption ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
     header,
     body,
-    glossaryTable: context.week === '01' && Boolean(context.glossary),
+    glossaryTable: interactiveWeek(context.week) && Boolean(context.glossary),
   });
 }
 
@@ -394,70 +395,183 @@ function readBibliography(content) {
   };
 }
 
+function referenceUrl(value) {
+  if (!/^https?:\/\/\S+$/i.test(value)) return '';
+  const url = new URL(value);
+  const host = url.hostname.replace(/^www\./, '');
+  const path = url.pathname.replace(/\/+$/, '');
+  let videoId;
+  if (host === 'youtu.be') videoId = path.slice(1);
+  if (['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+    videoId = url.searchParams.get('v') || /^\/(?:embed|shorts|live)\/([^/]+)$/.exec(path)?.[1];
+  }
+  if (videoId) return `youtube:${videoId}`;
+  // Keep query parameters that identify the resource itself.
+  const identifier = { 'bcn.cl': 'idNorma', 'papers.ssrn.com': 'abstract_id' }[host];
+  const id = identifier && url.searchParams.get(identifier);
+  return host + path + (id ? `?${identifier}=${id}` : '');
+}
+
+function referenceTitle(value) {
+  const title = slug(value).replace(/sanderson(?:-g)?(?:-3blue1brown)?/g, '3blue1brown');
+  if (title.startsWith('karpathy-') &&
+      /intro-to-large-language-models|introduccion-a-los-modelos-de-lenguaje-de-gran-escala/.test(title)) {
+    return 'karpathy-intro-to-large-language-models';
+  }
+  return title;
+}
+
+function sameReferenceTitle(left, right) {
+  if (left === right) return true;
+  const a = left.split('-');
+  const b = right.split('-');
+  const mismatch = a.findIndex((word, index) => word !== b[index]);
+  const prefixLength = mismatch < 0 ? a.length : mismatch;
+  return prefixLength >= 6 && prefixLength >= Math.min(a.length, b.length) * 0.7;
+}
+
+function wordBibliography(blocks) {
+  const groups = [];
+  let group;
+  let entry = [];
+  for (const block of blocks) {
+    if (block.style === 'Heading2') {
+      if (entry.length) group.entries.push(entry);
+      group = { title: block.text.replace(/^[\d.]+\s*/, ''), entries: [] };
+      groups.push(group);
+      entry = [];
+    } else if (group && block.kind === 'p') {
+      // In the Word sources a URL paragraph ends each reference.
+      entry.push(block.text);
+      const url = block.runs.find(run => run.url)?.url;
+      if (referenceUrl(block.text) || url) {
+        if (url && url !== block.text) entry.push(url);
+        group.entries.push(entry);
+        entry = [];
+      }
+    }
+  }
+  if (entry.length) group.entries.push(entry);
+  return groups;
+}
+
+function bibliographyItems(entries, routeUrls, videoIds) {
+  const seen = new Set();
+  return entries.flatMap(([name, ...notes]) => {
+    const urls = notes.map(referenceUrl).filter(Boolean);
+    const unique = notes.filter(line => {
+      const key = referenceUrl(line);
+      if (!key) return true;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    const firstUrl = unique.findIndex(line => referenceUrl(line));
+    if (urls.length && firstUrl < 0) return [];
+    const heading = firstUrl < 0 ? linkify(name) : externalLink(unique[firstUrl], name);
+    const tags = [
+      urls.some(url => routeUrls.has(url)) && 'En ruta mínima',
+      urls.some(url => videoIds.has(url)) && 'Video en la lectura',
+    ].filter(Boolean).map(tag => ` <span class="bib-tag">${tag}</span>`).join('');
+    const description = unique.filter((_, index) => index !== firstUrl).map(line => `<p>${linkify(line)}</p>`).join('');
+    return `  <li>${heading}${tags}${description}</li>`;
+  });
+}
+
 function bibliographyHtml(bibliography, blocks, context) {
   const routeBox = blocks.find(block => block.kind === 'table' && noteTable(block));
   const reading = routeBox?.rows[0].cells[0].blocks.slice(1) ?? [];
+  const wordGroups = wordBibliography(blocks);
+  const historicalNote = 'Antecedente previo a la promulgación de la Ley 21.855.';
+  const categories = bibliography.categories.map(({ title, entries }) => {
+    const label = wordGroups.find(group => fold(group.title) === fold(title))?.title ?? title;
+    if (context.week !== '03') return { title: label, entries };
+    if (fold(title) === 'normativa chilena') {
+      return {
+        title: label,
+        entries: [
+          ['Ley N° 21.855 · LeyChile', lawNote, lawUrl],
+          ...entries.map(([name, ...notes]) => [name, ...notes.map(line =>
+            line.replace('Versión navegable y, cuando se publique la postergación, versión actualizada.',
+              'Versión navegable con la modificación de la Ley 21.855.'))]),
+        ],
+      };
+    }
+    return { title: label, entries: entries.map(entry =>
+      /^(Tus Datos Protegidos|The Next Security)\b/.test(entry[0]) ? [...entry, historicalNote] : entry) };
+  });
   const titlesByUrl = new Map();
-  for (const { entries } of bibliography.categories) {
+  const titles = [];
+  for (const { entries } of categories) {
     for (const [title, ...notes] of entries) {
+      titles.push(referenceTitle(title));
       for (const line of notes) {
-        const url = /^(https?:\/\/\S+)/.exec(line)?.[1];
+        const url = referenceUrl(line);
         if (url) titlesByUrl.set(url, title);
       }
     }
   }
+  const routeUrls = new Set();
   const route = bibliography.route.map((lines, index) => {
     const links = lines.map(line => {
       const match = /^(https?:\/\/\S+)(?:\s+(?:·\s+)?(.*))?$/.exec(line);
       if (!match) return linkify(line);
       const [, url, label] = match;
-      const bareUrl = url.replace(/[?&]hl=[a-z-]+$/i, '');
-      return externalLink(url, label || titlesByUrl.get(url) || titlesByUrl.get(bareUrl) || url);
+      const key = referenceUrl(url);
+      routeUrls.add(key);
+      const link = externalLink(url, label || titlesByUrl.get(key) || url);
+      return context.week === '03' && key.startsWith('tusdatosprotegidos.cl/')
+        ? `${link} · ${historicalNote}` : link;
     });
     const instructions = reading[index] ? `<p>${renderRuns(reading[index])}</p>` : '';
-    const supplemental = context.week === '03' && index === 2
-      ? `<li>${externalLink(lawUrl, 'Ley N° 21.855 publicada en LeyChile')}</li>` : '';
-    return `<li>${instructions}<ul>${supplemental}${links.map(link => `<li>${link}</li>`).join('')}</ul></li>`;
+    if (context.week === '03' && index === 2) {
+      const key = referenceUrl(lawUrl);
+      if (!routeUrls.has(key)) links.unshift(externalLink(lawUrl, 'Ley N° 21.855 publicada en LeyChile'));
+      routeUrls.add(key);
+    }
+    return `<li>${instructions}<ul>${links.map(link => `<li>${link}</li>`).join('')}</ul></li>`;
   });
   for (const block of reading.slice(route.length)) route.push(`<li>${renderRuns(block)}</li>`);
   const firstGroup = blocks.findIndex(block => block.style === 'Heading2');
   const introEnd = routeBox ? blocks.indexOf(routeBox) : (firstGroup < 0 ? blocks.length : firstGroup);
   const intro = blocks.slice(0, introEnd);
-  const textEntries = new Set(bibliography.categories.flatMap(({ entries }) => entries.flat()).map(compact));
-  const printedUrls = new Set([...titlesByUrl.keys(), ...bibliography.route.flat().map(line => line.split(/\s/)[0])]);
-  const originalGroups = [];
-  let originalGroup;
-  for (const block of blocks) {
-    if (block.style === 'Heading2') {
-      originalGroup = { heading: block, blocks: [] };
-      originalGroups.push(originalGroup);
-    } else if (originalGroup && !textEntries.has(compact(block.text ?? '')) && !printedUrls.has(block.text)) {
-      originalGroup.blocks.push(block);
-    }
+  const printedUrls = new Set([...titlesByUrl.keys(), ...routeUrls, ...context.videoIds]);
+  const additional = [];
+  for (const [name, ...notes] of wordGroups.flatMap(group => group.entries)) {
+    const title = referenceTitle(name);
+    const urls = notes.map(referenceUrl).filter(Boolean);
+    if (urls.some(url => printedUrls.has(url)) || titles.some(known => sameReferenceTitle(known, title))) continue;
+    additional.push([name, ...notes]);
+    titles.push(title);
+    for (const url of urls) printedUrls.add(url);
   }
-  const additional = originalGroups.filter(group => group.blocks.length)
-    .map(group => paragraphHtml(group.heading) + '\n' + renderBlocks(group.blocks, context)).join('\n');
-
-  return `${bibliography.source ? `<p class="study-source">${escapeHtml(bibliography.source)}</p>` : ''}
-${renderBlocks(intro, context)}
-<div class="study-note reading-route">
+  if (additional.length) categories.push({ title: 'Referencias adicionales del Word', entries: additional });
+  const accordionId = `bib-accordion-w${context.week}`;
+  return `<div class="study-note reading-route">
   <h3>${escapeHtml(bibliography.routeTitle)}</h3>
   <ol>${route.join('\n')}</ol>
 </div>
-${bibliography.categories.map(({ title, entries }) => {
-    const original = originalGroups.find(({ heading }) => fold(heading.text.replace(/^[\d.]+\s*/, '')) === fold(title));
-    const label = original?.heading.text.replace(/^[\d.]+\s*/, '') ?? title;
-    return `<h3>${escapeHtml(label)}</h3>
-<ul class="bibliography">
-${entries.map(([name, ...notes]) => {
-    const firstUrl = notes.findIndex(line => /^https?:\/\/\S+$/.test(line));
-    const heading = firstUrl < 0 ? linkify(name) : externalLink(notes[firstUrl], name);
-    return `  <li>${heading}${notes.map((line, index) => index !== firstUrl ? `<p>${linkify(line)}</p>` : '').join('')}</li>`;
+${bibliography.source ? `<p class="study-source">${escapeHtml(bibliography.source)}</p>` : ''}
+${renderBlocks(intro, context)}
+<div class="accordion bib-accordion" id="${accordionId}" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="${accordionId}" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+${categories.map(({ title, entries }) => {
+    const items = bibliographyItems(entries, routeUrls, context.videoIds);
+    return `  <details class="bib-group">
+    <summary>${escapeHtml(title)} <span class="bib-count">(${items.length})</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+${items.join('\n')}
+      </ul>
+    </div>
+  </details>`;
   }).join('\n')}
-</ul>`;
-  }).join('\n')}
-${additional ? `<details class="source-notes"><summary>Referencias adicionales del Word</summary>
-<div class="details-body">${additional}</div></details>` : ''}`;
+</div>`;
 }
 
 const searchDialog = `<dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
@@ -502,7 +616,7 @@ function pageHtml({ page, week, title, description, content }) {
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
 </head>
-<body data-page="${page}"${week ? ` data-week="${week}"` : ''}${week === '01' ? ' data-pilot="true"' : ''}>
+<body data-page="${page}"${week ? ` data-week="${week}"` : ''}${interactiveWeek(week) ? ' data-pilot="true"' : ''}>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -686,7 +800,7 @@ function visualsBySection(week, originals) {
   if (week === '02') {
     return new Map([
       ['4.2', visual({
-        id: 'visual-sobreajuste-deriva', title: 'Sobreajuste vs. deriva', lanes: true,
+        id: 'visual-deriva', title: 'Sobreajuste vs. deriva', lanes: true,
         cards: [
           ['Sobreajuste · al validar', 'El modelo rinde bien con los datos de entrenamiento y cae con datos que nunca vio. Revisa la separación de datos y la complejidad del modelo.'],
           ['Deriva · en producción', 'El modelo validado pierde desempeño a medida que cambia la población o la relación entre las variables y el resultado. Monitorea el cambio antes de ajustar o volver a entrenar.'],
@@ -694,7 +808,7 @@ function visualsBySection(week, originals) {
         caption: 'Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.',
       })],
       ['5.1', visual({
-        id: 'visual-matriz-confusion', title: 'Matriz de confusión en banca',
+        id: 'visual-matriz', title: 'Matriz de confusión en banca',
         cards: [
           ['Alerta + se fugó', '150 verdaderos positivos'],
           ['Alerta + siguió como cliente', '450 falsos positivos'],
@@ -708,17 +822,17 @@ function visualsBySection(week, originals) {
   if (week === '03') {
     return new Map([
       ['8', visual({
-        id: 'visual-clasificacion-datos', title: 'Clasificación de datos en banca', heading: 'h3',
+        id: 'visual-clasificacion', title: 'Clasificación de datos en banca', heading: 'h3',
         cards: [
           ['Pública', 'Tarifas publicadas y normativa. Se pueden usar según las reglas del ejercicio.'],
           ['Interna', 'Fichas y minutas. Solo en herramientas corporativas autorizadas.'],
           ['Confidencial', 'Estrategias y resultados comerciales inéditos. Acceso acotado y entorno autorizado.'],
-          ['Restringida', 'Datos identificables, secreto bancario o credenciales. Exige autorización y controles según la clasificación oficial.'],
+          ['Restringida', 'Datos identificables, secreto bancario o credenciales. Nunca en IA personal; exige autorización y controles según la clasificación oficial.'],
         ],
         caption: 'Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.',
       })],
       ['9.2', visual({
-        id: 'visual-triada-letal', title: 'Tríada letal de inyección de prompts', lanes: true,
+        id: 'visual-triada', title: 'Tríada letal de inyección de prompts', lanes: true,
         cards: [
           ['Acceso a información privada', 'Reduce el alcance al conjunto de datos que exige la tarea.'],
           ['Lectura de contenido no confiable', 'Trata correos, páginas y adjuntos como datos en un entorno de lectura de acceso acotado.'],
@@ -785,7 +899,17 @@ function sectionId(title) {
   return `capitulo-${/^\d+/.exec(title)?.[0] ?? slug(title)}`;
 }
 
-function pilotHero({ eyebrow, title, lead, extra }) {
+const pilotArtwork = {
+  '01': ['hero-llm.jpg', 1376, 768,
+    'Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token'],
+  '02': ['hero-ml.svg', 920, 512,
+    'Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases.'],
+  '03': ['hero-gobierno.svg', 920, 512,
+    'Los cuatro pilares del marco NIST rodean los datos bancarios, protegidos por controles técnicos y normas chilenas.'],
+};
+
+function pilotHero({ week, eyebrow, title, lead, extra }) {
+  const [image, width, height, alt] = pilotArtwork[week];
   return `<header class="lesson-hero-editorial">
   <div class="wrap lesson-hero-grid">
     <div class="lesson-hero-copy">
@@ -794,12 +918,12 @@ function pilotHero({ eyebrow, title, lead, extra }) {
       <p>${escapeHtml(lead)}</p>
       ${extra.replaceAll('\n', '\n      ')}
     </div>
-    <figure class="hero-art"><img src="assets/semana-01/hero-llm.jpg" alt="Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token" width="1376" height="768" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-art"><img src="assets/semana-${week}/${image}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>`;
 }
 
-const comfortBar = `    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+const comfortBar = chapterCount => `    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -807,12 +931,12 @@ const comfortBar = `    <div class="comfort-bar" role="region" aria-label="Prefe
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de ${chapterCount} secciones leídas</span>
     </div>`;
 
-function editorialFigure(file, alt, caption) {
-  return `<figure class="editorial-figure">
-  <img src="assets/semana-01/${file}.svg" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
+function editorialFigure(week, file, alt, caption) {
+  return `<figure class="editorial-figure" role="region" tabindex="0" aria-label="${escapeHtml(alt)}">
+  <img src="assets/semana-${week}/${file}.svg" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
   <figcaption>${escapeHtml(caption)}</figcaption>
 </figure>`;
 }
@@ -832,11 +956,11 @@ function youtubeFacade(id, title, duration, description) {
 </div>`;
 }
 
-const hierarchyFigure = editorialFigure('jerarquia-ia',
+const hierarchyFigure = editorialFigure('01', 'jerarquia-ia',
   'Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM.',
   'En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta.');
 
-const pilotExtras = new Map([
+const weekOneExtras = new Map([
   ['3.3', `<div class="yt-grid">
 ${youtubeFacade('eiJUl90Qw38', 'Andrej Karpathy · Introducción a los LLM (español)', '59:47 · Español',
     'Complementa secciones 2 y 3 · Ruta mínima esencial.')}
@@ -857,10 +981,10 @@ ${youtubeFacade('wjZofJX0v4M', '3Blue1Brown · Transformers (capítulo 5)', '27 
   <ul class="prob-bars" data-prob-bars></ul>
   <p class="lab-output" data-temp-output role="status" aria-live="polite"></p>
 </section>`],
-  ['3.7', editorialFigure('alucinacion-vs-evidencia',
+  ['3.7', editorialFigure('01', 'alucinacion-vs-evidencia',
     'Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.',
     'Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.')],
-  ['4.2', editorialFigure('cuatro-ecosistemas',
+  ['4.2', editorialFigure('01', 'cuatro-ecosistemas',
     'Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot.',
     'Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso.')],
   ['5.3', `<section class="interactive-lab" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
@@ -885,14 +1009,114 @@ ${youtubeFacade('wjZofJX0v4M', '3Blue1Brown · Transformers (capítulo 5)', '27 
 </section>`],
 ]);
 
+const weekTwoExtras = new Map([
+  ['3.2', editorialFigure('02', 'fuga-y-particion',
+    'Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información.',
+    'Fija la fecha en que harás la predicción y usa solo variables conocidas en ese momento.')],
+  ['4.1', youtubeFacade('EuBBz3bI-aA', 'StatQuest · Bias and Variance', '6 min · Inglés / subt. ES',
+    'Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste.')],
+  ['5.3', `<section class="interactive-lab" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
+  <span class="lab-kicker">Laboratorio interactivo · Clases desbalanceadas y umbral</span>
+  <h4 id="sim-ml-title">Cómo cambia la matriz de confusión al mover el umbral</h4>
+  <p class="lab-prompt">Cartera ficticia: <strong>1.000 transacciones</strong> con <strong>2% de fraude</strong> (20 fraudes reales, 980 legítimas).</p>
+  <div class="lab-controls">
+    <label for="ml-threshold-slider">Umbral de alerta: <strong data-ml-threshold-val>0.50</strong></label>
+    <input id="ml-threshold-slider" type="range" min="0.10" max="0.90" step="0.05" value="0.50" data-ml-threshold>
+  </div>
+  <div class="sim-matrix" data-ml-matrix></div>
+  <div class="sim-metrics" data-ml-metrics></div>
+  <p class="lab-feedback" data-ml-feedback role="status" aria-live="polite"></p>
+</section>`],
+  ['5.4', youtubeFacade('4jRBRDbJemM', 'StatQuest · ROC and AUC, Clearly Explained!', '16 min · Inglés / subt. ES',
+    'Sigue cómo se construye la curva ROC al variar el umbral de alerta.')],
+  ['6.2', youtubeFacade('aircAruvnKk', '3Blue1Brown · But what is a neural network?', '19 min · Audio/subt. ES',
+    'Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción.')],
+  ['7', `${editorialFigure('02', 'regla-ml-llm',
+    'Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica.',
+    'Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas.')}
+<section class="interactive-lab" data-sim="ml-chooser" aria-labelledby="sim-chooser-title">
+  <span class="lab-kicker">Laboratorio interactivo · Regla, ML clásico o LLM</span>
+  <h4 id="sim-chooser-title">Elige la técnica adecuada para 4 casos bancarios</h4>
+  <div class="scenario-list" data-scenario-list></div>
+  <p class="lab-feedback" data-scenario-summary role="status" aria-live="polite">Responde los 4 casos para ver tu diagnóstico.</p>
+</section>`],
+]);
+
+const weekThreeExtras = new Map([
+  ['6', editorialFigure('03', 'marco-regulatorio-chile',
+    'Mapa que reúne protección de datos, secreto y reserva bancaria, ciberseguridad y el proyecto de ley de IA.',
+    'Ubica qué norma aplica al dato y al proceso. Revisa el estado del proyecto de ley de IA al usarlo como referencia.')],
+  ['8', `<section class="interactive-lab" data-sim="data-classifier" aria-labelledby="sim-data-title">
+  <span class="lab-kicker">Laboratorio interactivo · Clasificación de datos en banca</span>
+  <h4 id="sim-data-title">¿Qué nivel tiene cada insumo y dónde puede usarse?</h4>
+  <div class="scenario-list" data-classifier-list></div>
+  <p class="lab-feedback" data-classifier-summary role="status" aria-live="polite">Evalúa los 5 insumos bancarios para comprobar tu criterio.</p>
+</section>`],
+  ['9', `<section class="interactive-lab" data-sim="control-checker" aria-labelledby="sim-control-title">
+  <span class="lab-kicker">Laboratorio interactivo · Instrucción frente a control técnico</span>
+  <h4 id="sim-control-title">Identifica qué medidas resisten una inyección de prompts</h4>
+  <div class="scenario-list" data-control-list></div>
+  <p class="lab-feedback" data-control-summary role="status" aria-live="polite">Clasifica las 5 medidas propuestas para el agente.</p>
+</section>`],
+  ['9.1', editorialFigure('03', 'instruccion-vs-control',
+    'Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo.',
+    'Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles.')],
+]);
+
+const pilotExtras = { '01': weekOneExtras, '02': weekTwoExtras, '03': weekThreeExtras };
+
 const pilotHints = {
-  'capitulo-2': 'Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.',
-  'capitulo-3': 'Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.',
-  'capitulo-4': 'Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.',
-  'capitulo-5': 'Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.',
+  '01': {
+    2: 'Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.',
+    3: 'Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.',
+    4: 'Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.',
+    5: 'Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.',
+  },
+  '02': {
+    2: 'Distingue si el resultado que quieres predecir es un monto o una categoría. Para el aumento de cupo, define primero cuál sería la clase positiva.',
+    3: 'Fija la fecha en que se hará la oferta. Revisa si alguna variable se registra después de que la persona contrata el crédito.',
+    4: 'Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.',
+    5: 'Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.',
+    6: 'Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.',
+    7: 'Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.',
+  },
+  '03': {
+    2: 'Recorre las cuatro preguntas de la tabla. Vincula cada respuesta con el uso de reclamos, el riesgo para las personas y la revisión del resumen.',
+    3: 'Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.',
+    4: 'Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.',
+    5: 'Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.',
+    6: 'Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.',
+    7: 'Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.',
+    8: 'Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.',
+    9: 'Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.',
+  },
 };
 
-function pilotGlossary(table, cards) {
+const pilotJumps = {
+  '02': [
+    ['visual-deriva', 'Sobreajuste y deriva'],
+    ['visual-matriz', 'Matriz de confusión'],
+    ['sim-ml-title', 'Simulador de umbral'],
+    ['sim-chooser-title', 'Selector de técnica'],
+  ],
+  '03': [
+    ['visual-clasificacion', 'Clasificación de datos'],
+    ['visual-triada', 'Tríada letal'],
+    ['sim-data-title', 'Clasificador de datos'],
+    ['sim-control-title', 'Instrucciones y controles'],
+  ],
+};
+
+function visualJump(week, originals) {
+  if (week === '01') return originals.jump;
+  return `<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+${pilotJumps[week].map(([id, label]) => `    <li><a href="#${id}">${label}</a></li>`).join('\n')}
+  </ul>
+</nav>`;
+}
+
+function pilotGlossary(week, table, cards) {
   const [first] = cards;
   // Escape raw HTML tag openers while keeping the script text valid JSON.
   const data = JSON.stringify(cards).replaceAll('<', '\\u003c');
@@ -901,7 +1125,7 @@ function pilotGlossary(table, cards) {
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (${cards.length})</button>
 </div>
 ${table}
-<div class="flashcard-deck" data-flashcards hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w${week}-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">${escapeHtml(first.term)}</span>
     <span class="flashcard-back">${escapeHtml(first.definition)}</span>
@@ -916,9 +1140,9 @@ ${table}
 </div>`;
 }
 
-function chapterFooter(id) {
+function chapterFooter(week, id) {
   return `<div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w01-${id}" data-chapter-anchor="${id}" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w${week}-${id}" data-chapter-anchor="${id}" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -927,11 +1151,12 @@ function chapterFooter(id) {
 
 function weekHtml(entry, entries, originals, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras } = entry;
-  const pilot = week === '01';
+  const pilot = interactiveWeek(week);
   const file = `semana-${week}.html`;
-  const context = { week, title, tables: 0, glossary: null };
+  const context = { week, title, tables: 0, glossary: null, videoIds: new Set() };
   const visuals = visualsBySection(week, originals);
   const anchors = new Map();
+  let chapterCount = 0;
   const indexItem = (type, title, snippet, id = '') => items.push({
     type, week, weekTitle, title, snippet: compact(snippet), url: file + (id ? '#' + id : ''),
   });
@@ -956,10 +1181,11 @@ function weekHtml(entry, entries, originals, items) {
       blocks = blocks.filter(block => block !== prelimBlock);
     }
 
+    const chapterNumber = /^capitulo-(\d+)$/.exec(id)?.[1];
     context.title = section.title;
-    context.controlHint = pilot ? pilotHints[id] : undefined;
+    context.controlHint = pilotHints[week]?.[chapterNumber];
     const glossary = /^(?:\d+\.\s*)?Glosario/i.test(section.title);
-    const cards = pilot && id === 'capitulo-7' ? [] : null;
+    const cards = pilot && glossary ? [] : null;
     let terms = 0;
     context.glossary = glossary ? cells => {
       const term = cellText(cells[0]);
@@ -979,7 +1205,6 @@ ${bibliographyHtml(entry.bibliography, blocks, context)}
 </section>`;
     }
 
-    const chapterNumber = /^\d+/.exec(section.title)?.[0];
     const parts = [{ number: chapterNumber, blocks: [] }];
     for (const [index, block] of blocks.entries()) {
       if (/^Heading[2-6]$/.test(block.style)) {
@@ -1007,17 +1232,20 @@ ${bibliographyHtml(entry.bibliography, blocks, context)}
       } else {
         html = renderBlocks(part.blocks, context);
       }
-      const supplement = pilot ? pilotExtras.get(part.number) : '';
+      const supplement = pilotExtras[week]?.get(part.number) ?? '';
+      for (const [, id] of supplement.matchAll(/data-yt-id="([^"]+)"/g)) context.videoIds.add(`youtube:${id}`);
       return [html, visuals.get(part.number), supplement].filter(Boolean).join('\n');
     });
     if ((glossary || cards) && terms === 0) throw new Error(`Semana ${week}: glosario vacío`);
-    const intro = pilot ? ({ 'capitulo-1': originals.jump, 'capitulo-2': hierarchyFigure }[id] ?? '') : '';
+    const intro = pilot && chapterNumber === '1' ? visualJump(week, originals)
+      : week === '01' && chapterNumber === '2' ? hierarchyFigure : '';
     const chapterBody = body.join('\n');
-    const footer = pilot && /^capitulo-[1-7]$/.test(id) ? '\n' + chapterFooter(id) : '';
+    const footer = pilot && chapterNumber ? '\n' + chapterFooter(week, id) : '';
+    if (footer) chapterCount++;
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
 ${intro}
-${cards ? pilotGlossary(chapterBody, cards) : chapterBody}${footer}
+${cards ? pilotGlossary(week, chapterBody, cards) : chapterBody}${footer}
 </section>`;
   });
 
@@ -1034,7 +1262,7 @@ ${cards ? pilotGlossary(chapterBody, cards) : chapterBody}${footer}
   <span class="hero-badge">${escapeHtml(info.LECTURA ?? 'sin dato')} de lectura</span>
   <span class="hero-badge">${escapeHtml(date)}</span>
 </div>`;
-  const pageHero = (pilot ? pilotHero : hero)({ eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
+  const pageHero = (pilot ? pilotHero : hero)({ week, eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
   const prev = entries[number - 2];
   const next = entries[number];
   const neighbors = [prev, next].filter(Boolean).map(neighbor =>
@@ -1058,7 +1286,7 @@ ${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(labe
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
-${pilot ? comfortBar + '\n' : ''}    <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${pilot ? comfortBar(chapterCount) + '\n' : ''}    <p class="study-meta">${escapeHtml(metaDetails)}</p>
 ${content.join('\n')}
 ${extras.join('\n')}
 ${cycleHtml(entry)}
@@ -1139,8 +1367,8 @@ ${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}
       <h2>${label}</h2>
       <ul class="week-list">
 ${entries.slice(first - 1, last).map(({ week, number, title, date }) => {
-    const tag = number === 1 ? '<span class="pilot-tag">Edición interactiva</span>'
-      : number >= 4 ? '<span class="draft-tag">Borrador</span>' : '';
+    const tag = interactiveWeek(week) ? '<span class="pilot-tag">Edición interactiva</span>'
+      : '<span class="draft-tag">Borrador</span>';
     return `        <li data-week-card="${week}" data-study-state="idle">
           <a href="semana-${week}.html" class="week-card-link">
             <span class="week-num">Sem. ${week}</span>

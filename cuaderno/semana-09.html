@@ -391,42 +391,69 @@
 <p><strong>Entregable de la semana:</strong> un set de 10 casos de prueba para uno de tus agentes o skills (por ejemplo, el revisor de fichas o el agente de minutas), con datos ficticios. Cada caso con entrada, resultado esperado, criterio de aprobación, tipo y evaluador. Incluye al menos dos casos límite, uno adversarial y uno donde no debe actuar. Córrelo, registra los resultados y define cuáles formarán tu set de regresión. Después, el examen del bloque 2 con el evaluador externo.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana09_EvaluacionDeIA_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer &quot;Demystifying evals for AI agents&quot; de Anthropic.</p><ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Anthropic Engineering. Inglés.</a></li></ul></li>
 <li><p>Leer &quot;Your AI product needs evals&quot; de Hamel Husain.</p><ul><li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a></li></ul></li>
 <li><p>Leer la página de la documentación de Claude sobre criterios de éxito y evaluaciones.</p><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Claude Platform Docs. Inglés.</a></li></ul></li></ol>
 </div>
-<h3>Guías de evaluación</h3>
-<ul class="bibliography">
-  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Anthropic Engineering. Inglés.</a><p>Esencial. Tareas, intentos, evaluadores, pass@k y pass^k, capacidad y regresión. Base de las secciones 2, 5 y 6.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Claude Platform Docs. Inglés.</a><p>Esencial. Criterios de éxito y métodos de evaluación, con ejemplos. Base de las secciones 3 y 5.</p></li>
+<p class="study-source">Fuente: Apunte_Semana09_EvaluacionDeIA_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w09" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w09" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>Guías de evaluación <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Anthropic Engineering. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Tareas, intentos, evaluadores, pass@k y pass^k, capacidad y regresión. Base de las secciones 2, 5 y 6.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Claude Platform Docs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Criterios de éxito y métodos de evaluación, con ejemplos. Base de las secciones 3 y 5.</p></li>
   <li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI. Evaluation best practices. OpenAI API Docs. Inglés.</a><p>El ciclo de evaluación continua y la calibración con personas. Complementa la sección 6.</p></li>
   <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic. Skill authoring best practices. Claude Platform Docs. Inglés.</a><p>Cómo evaluar un skill antes de escribirlo; repaso de la semana 6. Complementa la sección 4.</p></li>
-</ul>
-<h3>Lecturas</h3>
-<ul class="bibliography">
-  <li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a><p>Esencial. Los tres niveles de evaluación y la importancia de mirar los datos. Base de las secciones 2 y 5.3.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Lecturas <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://hamel.dev/blog/posts/evals/">Husain, H. (29-03-2024). Your AI Product Needs Evals. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Los tres niveles de evaluación y la importancia de mirar los datos. Base de las secciones 2 y 5.3.</p></li>
   <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic (13-06-2025). How we built our multi-agent research system. Anthropic Engineering. Inglés.</a><p>Evaluar resultados y no caminos fijos, con jueces y revisión humana. Complementa la sección 5.</p></li>
-</ul>
-<h3>Papers</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Papers <span class="bib-count">(1)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://arxiv.org/abs/2306.05685">Zheng, L. et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023, arXiv:2306.05685. Inglés.</a><p>El estudio de referencia sobre el acuerdo y los sesgos del LLM como juez. Base de la sección 5.2.</p></li>
-</ul>
-<h3>Herramientas y benchmarks</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Herramientas y benchmarks <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.promptfoo.dev/docs/intro">promptfoo. Introduction. Documentación oficial. Inglés.</a><p>Herramienta de código abierto para definir casos, verificaciones y pruebas adversariales. Complementa la sección 6.</p></li>
   <li><a href="https://www.swebench.com/">SWE-bench. Sitio oficial. Inglés.</a><p>Ejemplo de benchmark con casos reales y una métrica clara; repaso de la semana 7. Complementa la sección 2.</p></li>
-</ul>
-<h3>Marcos y seguridad</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Marcos y seguridad <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST (26-07-2024). AI RMF: Generative AI Profile (NIST AI 600-1). Inglés.</a><p>La función &quot;medir&quot; aplicada a IA generativa. Complementa la sección 3.</p></li>
   <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a><p>Pruebas adversariales como mitigación; fuente para los casos adversariales. Complementa la sección 4.</p></li>
   <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR (10-07-2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. Inglés.</a><p>Por qué la percepción no reemplaza la medición. Complementa la sección 2.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>

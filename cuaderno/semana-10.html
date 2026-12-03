@@ -353,36 +353,55 @@
 <p><strong>Entregable de la semana:</strong> un flujo de punta a punta en Make, con cuentas personales y datos ficticios: un disparador (idealmente un webhook), al menos una transformación o filtro y una acción final. Entrega la captura del escenario, un ejemplo del JSON que recibe, el registro de una ejecución exitosa y una fallida, y su revisión de riesgos.</p>
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
-<p class="study-source">Fuente: Apunte_Semana10_AutomatizacionI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Varios recursos de esta semana están en español; se indica en cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer la guía de Postman &quot;What is an API?&quot; y, en español, la página de MDN sobre los fundamentos de HTTP.</p><ul><li><a href="https://www.postman.com/what-is-an-api/">Postman. What is an API? A beginner&#39;s guide to APIs. Inglés.</a></li><li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Overview">MDN Web Docs. Página de introducción a HTTP (petición, respuesta, métodos y códigos). Español.</a></li></ul></li>
 <li><p>Leer, en español, la página de GitHub sobre webhooks (webhook frente a sondeo).</p><ul><li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a></li></ul></li>
 <li><p>Leer en el centro de ayuda de Make las páginas de webhooks y de mapeo.</p><ul><li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a></li><li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a></li></ul></li></ol>
 </div>
-<h3>APIs, HTTP y JSON</h3>
-<ul class="bibliography">
-  <li><a href="https://www.postman.com/what-is-an-api/">Postman. What is an API? A beginner&#39;s guide to APIs. Inglés.</a><p>Esencial. Qué es una API, tipos y ciclo de petición y respuesta. Base de la sección 2.</p></li>
-  <li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Overview">MDN Web Docs. Página de introducción a HTTP (petición, respuesta, métodos y códigos). Español.</a><p>Esencial. Peticiones, respuestas, métodos y códigos de estado. Base de la sección 2.1.</p></li>
+<p class="study-source">Fuente: Apunte_Semana10_AutomatizacionI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
+<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Varios recursos de esta semana están en español; se indica en cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<div class="accordion bib-accordion" id="bib-accordion-w10" role="group" aria-label="Recursos complementarios por categoría">
+  <div class="section-head-row bib-head-row">
+    <h3>Recursos para profundizar</h3>
+    <button type="button" class="btn-secondary" commandfor="bib-accordion-w10" command="--toggle-all" aria-expanded="false">
+      <span class="expand">Abrir todas</span><span class="collapse">Cerrar todas</span>
+    </button>
+  </div>
+  <details class="bib-group">
+    <summary>APIs, HTTP y JSON <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.postman.com/what-is-an-api/">Postman. What is an API? A beginner&#39;s guide to APIs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué es una API, tipos y ciclo de petición y respuesta. Base de la sección 2.</p></li>
+  <li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Overview">MDN Web Docs. Página de introducción a HTTP (petición, respuesta, métodos y códigos). Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Peticiones, respuestas, métodos y códigos de estado. Base de la sección 2.1.</p></li>
   <li><a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/JSON">MDN Web Docs. Trabajar con JSON. Español.</a><p>Qué es JSON y cómo se lee, con ejemplos. Base de la sección 4.</p></li>
   <li><a href="https://www.json.org/json-es.html">JSON.org. Introducción a JSON. Español.</a><p>La definición oficial y breve del formato. Complementa la sección 4.</p></li>
-  <li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a><p>Esencial. Qué es un webhook y cuándo conviene frente al sondeo de la API. Base de la sección 3.</p></li>
-</ul>
-<h3>Make</h3>
-<ul class="bibliography">
+  <li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué es un webhook y cuándo conviene frente al sondeo de la API. Base de la sección 3.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Make <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://help.make.com/key-concepts">Make. Key concepts. Centro de ayuda. Inglés.</a><p>Índice de conceptos: escenarios, conexiones, módulos y datos. Complementa la sección 5.1.</p></li>
-  <li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a><p>Disparadores instantáneos, consulta periódica y webhooks personalizados. Complementa las secciones 3 y 5.</p></li>
-  <li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a><p>Cómo pasar datos entre módulos y qué es un bundle. Complementa la sección 5.1.</p></li>
+  <li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Disparadores instantáneos, consulta periódica y webhooks personalizados. Complementa las secciones 3 y 5.</p></li>
+  <li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cómo pasar datos entre módulos y qué es un bundle. Complementa la sección 5.1.</p></li>
   <li><a href="https://help.make.com/credits-and-operations.md">Make. Credits and operations. Centro de ayuda. Inglés.</a><p>Diferencia entre operaciones y créditos. Complementa la sección 5.1.</p></li>
   <li><a href="https://www.make.com/en/pricing">Make. Pricing. Inglés.</a><p>Planes vigentes y créditos del plan gratuito. Complementa la sección 5.1.</p></li>
-</ul>
-<h3>Banca y seguridad</h3>
-<ul class="bibliography">
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Banca y seguridad <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
   <li><a href="https://www.cmfchile.cl/portal/prensa/615/w3-article-110881.html">CMF (1-06-2026). CMF modifica la normativa que regula el Sistema de Finanzas Abiertas e incorpora anexo técnico. Español.</a><p>Las APIs en la regulación financiera chilena y su calendario. Base de la sección 2.3.</p></li>
   <li><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">OWASP. API Security Top 10, edición 2023. Inglés.</a><p>Los diez riesgos de seguridad más comunes en APIs, como autorización rota o consumo sin límites. Complementa las secciones 2.2 y 3.</p></li>
-</ul>
-
+      </ul>
+    </div>
+  </details>
+</div>
 </section>
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
