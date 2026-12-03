@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
 </head>
-<body data-page="semana" data-week="01">
+<body data-page="semana" data-week="01" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -57,16 +57,19 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 1 · Fundamentos I</span>
-    <h1>Cómo funciona un LLM</h1>
-    <p>Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados</p>
-<div class="hero-badges">
-  <span class="week-badge badge-complete">Apunte completo</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">17-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 1 · Fundamentos I</span>
+      <h1>Cómo funciona un LLM</h1>
+      <p>Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 45 minutos de lectura</span>
+        <span class="hero-badge">17-11-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-01/hero-llm.jpg" alt="Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token" width="1376" height="768" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
 
@@ -90,6 +93,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Fundamentos I · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -111,10 +124,19 @@
 <li>Escribir prompts con estructura, ejemplos y verificación, y convertir un prompt que funciona en una plantilla reutilizable.</li>
 </ul></div>
 <p>Cada sección termina con una pregunta de control. Al final hay un glosario, una autoevaluación de 10 preguntas y una bibliografía con recursos disponibles en internet para profundizar.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Dónde se ubica la IA generativa</h2>
-
+<figure class="editorial-figure">
+  <img src="assets/semana-01/jerarquia-ia.svg" alt="Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM." loading="lazy" decoding="async">
+  <figcaption>En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta.</figcaption>
+</figure>
 <p>&quot;Inteligencia artificial&quot; es un término amplio. Conviene ubicar cada concepto dentro del siguiente, porque en un comité se suelen mezclar.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-1">
   <table style="--label-1:&#39;Concepto&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo en banca&#39;;">
@@ -132,8 +154,18 @@
 <p>La diferencia práctica más importante: un modelo predictivo clásico entrega un número o una categoría (probabilidad de fuga, sí o no), y se evalúa con métricas claras. Un LLM entrega lenguaje, que es más flexible pero más difícil de evaluar. Esta diferencia se profundiza en la semana 2.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si quieres priorizar qué clientes llamar por riesgo de fuga, ¿usarías un LLM o un modelo predictivo? ¿Por qué?</p></div>
+  <div class="details-body"><p>Si quieres priorizar qué clientes llamar por riesgo de fuga, ¿usarías un LLM o un modelo predictivo? ¿Por qué?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Cómo funciona un modelo de lenguaje</h2>
@@ -204,6 +236,30 @@
             </div>
             <figcaption>Una instrucción nueva cambia la entrada de la inferencia y, por eso, puede cambiar la respuesta. <a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Karpathy · Introducción a los LLM</a></figcaption>
           </figure>
+<div class="yt-grid">
+<div class="yt-facade" data-yt-id="eiJUl90Qw38" data-yt-title="Andrej Karpathy · Introducción a los LLM (español)">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Andrej Karpathy · Introducción a los LLM (español)">
+    <img src="https://i.ytimg.com/vi/eiJUl90Qw38/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">59:47 · Español</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Andrej Karpathy · Introducción a los LLM (español)</strong>
+    <p>Complementa secciones 2 y 3 · Ruta mínima esencial.</p>
+  </div>
+</div>
+<div class="yt-facade" data-yt-id="wjZofJX0v4M" data-yt-title="3Blue1Brown · Transformers (capítulo 5)">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · Transformers (capítulo 5)">
+    <img src="https://i.ytimg.com/vi/wjZofJX0v4M/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">27 min · Audio español</span>
+  </button>
+  <div class="yt-meta">
+    <strong>3Blue1Brown · Transformers (capítulo 5)</strong>
+    <p>Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings.</p>
+  </div>
+</div>
+</div>
 <h3 id="capitulo-3-4">3.4 Atención y embeddings, en versión intuitiva</h3>
 <p>Los LLM actuales usan la arquitectura <strong>Transformer</strong>. Su pieza clave es el mecanismo de <strong>atención</strong>: para predecir cada token, el modelo pondera qué partes del texto anterior son relevantes. Así, en &quot;el cliente pidió la tarjeta y luego la bloqueó&quot;, relaciona &quot;la&quot; con &quot;tarjeta&quot;.</p>
 <p>Un <strong>embedding</strong> es la representación de un texto como una lista de números, de forma que textos con significado parecido quedan cerca. Es la base de la búsqueda semántica y de RAG, que se estudian en la semana 14.</p>
@@ -225,6 +281,17 @@
             </div>
             <figcaption>Un modelo de embeddings orientado a búsqueda semántica puede representar frases de intención similar como vectores cercanos. Los grupos son conceptuales. La calidad de la búsqueda se comprueba con consultas reales de prueba.</figcaption>
           </figure>
+<div class="yt-facade" data-yt-id="eMlx5fFNoYc" data-yt-title="3Blue1Brown · Atención en Transformers (capítulo 6)">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · Atención en Transformers (capítulo 6)">
+    <img src="https://i.ytimg.com/vi/eMlx5fFNoYc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">26 min · Audio español</span>
+  </button>
+  <div class="yt-meta">
+    <strong>3Blue1Brown · Atención en Transformers (capítulo 6)</strong>
+    <p>Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto.</p>
+  </div>
+</div>
 <h3 id="capitulo-3-5">3.5 La ventana de contexto</h3>
 <p>La ventana de contexto es todo lo que el modelo tiene presente en una conversación: instrucciones, mensajes, respuestas y archivos. Es su memoria de trabajo. Las ventanas actuales son grandes, pero tienen dos límites prácticos:</p>
 <ul>
@@ -248,6 +315,18 @@
           </figure>
 <h3 id="capitulo-3-6">3.6 Temperatura y variabilidad</h3>
 <p>El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La <strong>temperatura</strong> regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas.</p>
+<section class="interactive-lab" data-sim="temperature" aria-labelledby="sim-temp-title">
+  <span class="lab-kicker">Laboratorio interactivo · Predicción y temperatura</span>
+  <h4 id="sim-temp-title">Cómo cambia la elección del siguiente token</h4>
+  <p class="lab-prompt">Contexto bancario: <q>El cliente reportó un cargo desconocido y el ejecutivo…</q></p>
+  <div class="lab-controls">
+    <label for="temp-slider">Temperatura: <strong data-temp-value>0.3</strong></label>
+    <input id="temp-slider" type="range" min="0" max="1.2" step="0.1" value="0.3" data-temp-slider>
+    <button type="button" class="btn-primary" data-temp-sample>Muestrear siguiente token</button>
+  </div>
+  <ul class="prob-bars" data-prob-bars></ul>
+  <p class="lab-output" data-temp-output role="status" aria-live="polite"></p>
+</section>
 <h3 id="capitulo-3-7">3.7 Alucinaciones</h3>
 <p>Una alucinación es una respuesta falsa entregada con seguridad: una cifra, una cita, una norma o una fuente que no existe. No es una falla ocasional, sino una consecuencia de predecir lo plausible.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-3">
@@ -262,6 +341,10 @@
     </tbody>
   </table>
 </div>
+<figure class="editorial-figure">
+  <img src="assets/semana-01/alucinacion-vs-evidencia.svg" alt="Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato." loading="lazy" decoding="async">
+  <figcaption>Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.</figcaption>
+</figure>
 <h3 id="capitulo-3-8">3.8 Más allá del texto: razonamiento, herramientas y multimodalidad</h3>
 <ul>
 <li><strong>Razonamiento.</strong> Los modos &quot;pensar más a fondo&quot; hacen que el modelo genere razonamiento intermedio antes de responder. Mejora análisis, cálculos y planificación, a cambio de más tiempo.</li>
@@ -270,8 +353,18 @@
 </ul>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un asistente te da el número exacto de una circular de la CMF de 2026. ¿Qué tres preguntas te haces antes de usar ese dato?</p></div>
+  <div class="details-body"><p>Un asistente te da el número exacto de una circular de la CMF de 2026. ¿Qué tres preguntas te haces antes de usar ese dato?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Asistentes comparados</h2>
@@ -293,6 +386,10 @@
   </table>
 </div>
 <p class="study-caption">Las versiones de modelo, funciones y precios cambian cada pocos meses. La tabla describe el posicionamiento general; el tutor debe verificar lo vigente al estudiarlo.</p>
+<figure class="editorial-figure">
+  <img src="assets/semana-01/cuatro-ecosistemas.svg" alt="Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot." loading="lazy" decoding="async">
+  <figcaption>Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso.</figcaption>
+</figure>
 <h3 id="capitulo-4-3">4.3 Cómo elegir</h3>
 <p>Más que buscar &quot;el mejor&quot;, conviene elegir por cuatro criterios, en este orden:</p>
 <ol>
@@ -303,8 +400,18 @@
 </ol>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para resumir los correos de un proyecto del banco, ¿qué asistente corresponde y por qué no los otros tres?</p></div>
+  <div class="details-body"><p>Para resumir los correos de un proyecto del banco, ¿qué asistente corresponde y por qué no los otros tres?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Prompting avanzado</h2>
@@ -358,6 +465,26 @@
 <h3 id="capitulo-5-3">5.3 De prompt a plantilla</h3>
 <p>Cuando un prompt funciona, conviene guardarlo como plantilla con espacios para completar. Es el paso previo a una skill, que se construye en la semana 6. Un ejemplo completo, con todas las piezas:</p>
 <div class="study-note"><p><strong>EJEMPLO DE PROMPT AVANZADO</strong></p><p>Actúa como analista de experiencia de clientes de un banco chileno. Voy a presentar en un comité la decisión de ampliar un piloto de bienvenida digital de 5 a 8 sucursales.<br><br>Compara las dos alternativas usando solo la información de &lt;ficha&gt;…&lt;/ficha&gt;. Primero analiza paso a paso; luego entrega una tabla con ventajas, riesgos y esfuerzo, y una recomendación de 3 líneas.<br><br>No inventes cifras. Si falta un dato para decidir, nómbralo al final como &quot;información faltante&quot;. Al terminar, revisa tu tabla contra la ficha y marca con (?) lo que no esté respaldado.</p></div>
+<section class="interactive-lab" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
+  <span class="lab-kicker">Laboratorio interactivo · Anatomía de un prompt</span>
+  <h4 id="sim-prompt-title">Activa las 7 piezas y observa cómo cambia la calidad</h4>
+  <div class="prompt-toggles" role="group" aria-label="Componentes del prompt">
+    <label class="toggle-chip"><input type="checkbox" data-piece="rol" checked><span>1. Rol</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="contexto" checked><span>2. Contexto</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="tarea" checked><span>3. Tarea</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="insumo"><span>4. Insumo delimitado</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="formato"><span>5. Formato</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="restricciones"><span>6. Restricciones</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="ejemplos"><span>7. Ejemplo</span></label>
+  </div>
+  <div class="prompt-score-row">
+    <span class="prompt-score-label" data-prompt-score>3 de 7 piezas activas</span>
+    <progress class="prompt-score-bar" max="7" value="3" data-prompt-meter aria-label="Nivel de completitud del prompt"></progress>
+    <button type="button" class="btn-secondary" data-prompt-copy>Copiar prompt armado</button>
+  </div>
+  <pre class="prompt-preview" data-prompt-preview></pre>
+  <p class="lab-feedback" data-prompt-feedback role="status" aria-live="polite"></p>
+</section>
 <h3 id="capitulo-5-4">5.4 Errores frecuentes</h3>
 <ul>
 <li>Pedir &quot;mejóralo&quot; sin decir qué significa mejor para ti.</li>
@@ -368,8 +495,18 @@
 </ul>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Toma un prompt que hayas usado esta semana. ¿Cuáles de los siete componentes le faltaban?</p></div>
+  <div class="details-body"><p>Toma un prompt que hayas usado esta semana. ¿Cuáles de los siete componentes le faltaban?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.</p></div>
+    </details></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde el primer día</h2>
@@ -380,11 +517,21 @@
 <li>Ningún dato de clientes en ejercicios de estudio: usa casos ficticios o públicos.</li>
 <li>Todo resultado que vayas a usar lo revisas tú: el modelo propone, la persona responde.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-7">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-7" data-glossary-table>
   <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w01-7">Tabla 7. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
@@ -402,6 +549,25 @@
       <tr id="glosario-11-multimodal"><th scope="row">Multimodal</th><td>Modelo que trabaja con más de un tipo de dato: texto, imagen, audio</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Token</span>
+    <span class="flashcard-back">Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Token","definition":"Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro"},{"term":"Ventana de contexto","definition":"Todo lo que el modelo tiene presente en una conversación"},{"term":"Fecha de corte","definition":"Último momento cubierto por los datos de entrenamiento"},{"term":"Temperatura","definition":"Parámetro que regula cuán variable es la respuesta"},{"term":"Alucinación","definition":"Respuesta falsa entregada con seguridad"},{"term":"Embedding","definition":"Representación numérica de un texto según su significado"},{"term":"Transformer","definition":"Arquitectura de los LLM actuales, basada en atención"},{"term":"Few-shot","definition":"Prompt que incluye ejemplos de entrada y salida"},{"term":"Prompt de sistema","definition":"Instrucciones fijas que el asistente aplica a toda la conversación"},{"term":"RAG","definition":"Técnica que busca información relevante y la entrega al modelo antes de responder"},{"term":"Multimodal","definition":"Modelo que trabaja con más de un tipo de dato: texto, imagen, audio"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">

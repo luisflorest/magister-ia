@@ -251,10 +251,10 @@ function cssLabel(text) {
   return "'" + compact(text).replace(/['\\]/g, char => '\\' + char) + "'";
 }
 
-function responsiveTable({ id, caption, header, body }) {
+function responsiveTable({ id, caption, header, body, glossaryTable }) {
   const labels = header.map(({ text }, index) => `--label-${index + 1}:${cssLabel(text)};`).join('');
   const head = header.map(({ text, span }) => `<th scope="col"${span > 1 ? ` colspan="${span}"` : ''}>${escapeHtml(text)}</th>`).join('');
-  return `<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="${id}">
+  return `<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="${id}"${glossaryTable ? ' data-glossary-table' : ''}>
   <table style="${escapeHtml(labels)}">
     <caption id="${id}">${escapeHtml(caption)}</caption>
     <thead><tr>${head}</tr></thead>
@@ -296,6 +296,7 @@ function renderWordTable(table, context, caption) {
     caption: caption ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
     header,
     body,
+    glossaryTable: context.week === '01' && Boolean(context.glossary),
   });
 }
 
@@ -333,9 +334,14 @@ function renderBlocks(blocks, context) {
     } else {
       const question = /^\s*Pregunta de control(?: aplicada a banca)?[.:–—]?\s*/i.exec(block.runs.map(run => run.text).join(''));
       if (question) {
+        const hint = context.controlHint ? `
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>${escapeHtml(context.controlHint)}</p></div>
+    </details>` : '';
         output.push(`<details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>${renderRuns(block, { skip: question[0].length })}</p></div>
+  <div class="details-body"><p>${renderRuns(block, { skip: question[0].length })}</p>${hint}</div>
 </details>`);
       } else {
         output.push(paragraphHtml(block));
@@ -496,7 +502,7 @@ function pageHtml({ page, week, title, description, content }) {
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
 </head>
-<body data-page="${page}"${week ? ` data-week="${week}"` : ''}>
+<body data-page="${page}"${week ? ` data-week="${week}"` : ''}${week === '01' ? ' data-pilot="true"' : ''}>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -566,21 +572,22 @@ ${controls}
 </section>`;
 }
 
+const cycleSteps = [
+  ['lectura', 'Lectura del apunte y ruta mínima (1 h)'],
+  ['preguntas', 'Sesión de preguntas y autoevaluación con tutor (45 min)'],
+  ['practica', 'Práctica guiada en herramienta real (1,5 h)'],
+  ['entregable', 'Entregable + evidencia + revisión de riesgos (1,25 h)'],
+  ['quiz', 'Quiz de 6 preguntas y cierre en bitácora (30 min)'],
+  ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
+];
+
 function cycleHtml({ week, number }) {
-  const steps = [
-    ['lectura', 'Lectura del apunte y ruta mínima (1 h)'],
-    ['preguntas', 'Sesión de preguntas y autoevaluación con tutor (45 min)'],
-    ['practica', 'Práctica guiada en herramienta real (1,5 h)'],
-    ['entregable', 'Entregable + evidencia + revisión de riesgos (1,25 h)'],
-    ['quiz', 'Quiz de 6 preguntas y cierre en bitácora (30 min)'],
-    ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
-  ];
   return `<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="${week}">
   <h2 id="ciclo-heading">Seguimiento de la semana ${number}</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
   <ul class="cycle-list">
-${steps.map(([id, label], index) => `    <li><label><input type="checkbox" data-step="${id}"> ${index + 1}. ${label}</label></li>`).join('\n')}
+${cycleSteps.map(([id, label], index) => `    <li><label><input type="checkbox" data-step="${id}"> ${index + 1}. ${label}</label></li>`).join('\n')}
   </ul>
 </section>`;
 }
@@ -778,8 +785,149 @@ function sectionId(title) {
   return `capitulo-${/^\d+/.exec(title)?.[0] ?? slug(title)}`;
 }
 
+function pilotHero({ eyebrow, title, lead, extra }) {
+  return `<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">${escapeHtml(eyebrow)}</span>
+      <h1>${escapeHtml(title)}</h1>
+      <p>${escapeHtml(lead)}</p>
+      ${extra.replaceAll('\n', '\n      ')}
+    </div>
+    <figure class="hero-art"><img src="assets/semana-01/hero-llm.jpg" alt="Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token" width="1376" height="768" fetchpriority="high" decoding="async"></figure>
+  </div>
+</header>`;
+}
+
+const comfortBar = `    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>`;
+
+function editorialFigure(file, alt, caption) {
+  return `<figure class="editorial-figure">
+  <img src="assets/semana-01/${file}.svg" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
+  <figcaption>${escapeHtml(caption)}</figcaption>
+</figure>`;
+}
+
+function youtubeFacade(id, title, duration, description) {
+  const label = escapeHtml(title);
+  return `<div class="yt-facade" data-yt-id="${id}" data-yt-title="${label}">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: ${label}">
+    <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">${escapeHtml(duration)}</span>
+  </button>
+  <div class="yt-meta">
+    <strong>${label}</strong>
+    <p>${escapeHtml(description)}</p>
+  </div>
+</div>`;
+}
+
+const hierarchyFigure = editorialFigure('jerarquia-ia',
+  'Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM.',
+  'En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta.');
+
+const pilotExtras = new Map([
+  ['3.3', `<div class="yt-grid">
+${youtubeFacade('eiJUl90Qw38', 'Andrej Karpathy · Introducción a los LLM (español)', '59:47 · Español',
+    'Complementa secciones 2 y 3 · Ruta mínima esencial.')}
+${youtubeFacade('wjZofJX0v4M', '3Blue1Brown · Transformers (capítulo 5)', '27 min · Audio español',
+    'Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings.')}
+</div>`],
+  ['3.4', youtubeFacade('eMlx5fFNoYc', '3Blue1Brown · Atención en Transformers (capítulo 6)', '26 min · Audio español',
+    'Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto.')],
+  ['3.6', `<section class="interactive-lab" data-sim="temperature" aria-labelledby="sim-temp-title">
+  <span class="lab-kicker">Laboratorio interactivo · Predicción y temperatura</span>
+  <h4 id="sim-temp-title">Cómo cambia la elección del siguiente token</h4>
+  <p class="lab-prompt">Contexto bancario: <q>El cliente reportó un cargo desconocido y el ejecutivo…</q></p>
+  <div class="lab-controls">
+    <label for="temp-slider">Temperatura: <strong data-temp-value>0.3</strong></label>
+    <input id="temp-slider" type="range" min="0" max="1.2" step="0.1" value="0.3" data-temp-slider>
+    <button type="button" class="btn-primary" data-temp-sample>Muestrear siguiente token</button>
+  </div>
+  <ul class="prob-bars" data-prob-bars></ul>
+  <p class="lab-output" data-temp-output role="status" aria-live="polite"></p>
+</section>`],
+  ['3.7', editorialFigure('alucinacion-vs-evidencia',
+    'Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.',
+    'Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.')],
+  ['4.2', editorialFigure('cuatro-ecosistemas',
+    'Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot.',
+    'Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso.')],
+  ['5.3', `<section class="interactive-lab" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
+  <span class="lab-kicker">Laboratorio interactivo · Anatomía de un prompt</span>
+  <h4 id="sim-prompt-title">Activa las 7 piezas y observa cómo cambia la calidad</h4>
+  <div class="prompt-toggles" role="group" aria-label="Componentes del prompt">
+    <label class="toggle-chip"><input type="checkbox" data-piece="rol" checked><span>1. Rol</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="contexto" checked><span>2. Contexto</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="tarea" checked><span>3. Tarea</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="insumo"><span>4. Insumo delimitado</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="formato"><span>5. Formato</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="restricciones"><span>6. Restricciones</span></label>
+    <label class="toggle-chip"><input type="checkbox" data-piece="ejemplos"><span>7. Ejemplo</span></label>
+  </div>
+  <div class="prompt-score-row">
+    <span class="prompt-score-label" data-prompt-score>3 de 7 piezas activas</span>
+    <progress class="prompt-score-bar" max="7" value="3" data-prompt-meter aria-label="Nivel de completitud del prompt"></progress>
+    <button type="button" class="btn-secondary" data-prompt-copy>Copiar prompt armado</button>
+  </div>
+  <pre class="prompt-preview" data-prompt-preview></pre>
+  <p class="lab-feedback" data-prompt-feedback role="status" aria-live="polite"></p>
+</section>`],
+]);
+
+const pilotHints = {
+  'capitulo-2': 'Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.',
+  'capitulo-3': 'Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.',
+  'capitulo-4': 'Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.',
+  'capitulo-5': 'Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.',
+};
+
+function pilotGlossary(table, cards) {
+  const [first] = cards;
+  // Escape raw HTML tag openers while keeping the script text valid JSON.
+  const data = JSON.stringify(cards).replaceAll('<', '\\u003c');
+  return `<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (${cards.length})</button>
+</div>
+${table}
+<div class="flashcard-deck" data-flashcards hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">${escapeHtml(first.term)}</span>
+    <span class="flashcard-back">${escapeHtml(first.definition)}</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de ${cards.length}</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>${data}</script>
+</div>`;
+}
+
+function chapterFooter(id) {
+  return `<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-${id}" data-chapter-anchor="${id}" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>`;
+}
+
 function weekHtml(entry, entries, originals, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras } = entry;
+  const pilot = week === '01';
   const file = `semana-${week}.html`;
   const context = { week, title, tables: 0, glossary: null };
   const visuals = visualsBySection(week, originals);
@@ -809,13 +957,17 @@ function weekHtml(entry, entries, originals, items) {
     }
 
     context.title = section.title;
+    context.controlHint = pilot ? pilotHints[id] : undefined;
     const glossary = /^(?:\d+\.\s*)?Glosario/i.test(section.title);
+    const cards = pilot && id === 'capitulo-7' ? [] : null;
     let terms = 0;
     context.glossary = glossary ? cells => {
       const term = cellText(cells[0]);
       if (!term) throw new Error(`Semana ${week}: término de glosario sin texto`);
       const anchor = `glosario-${++terms}-${slug(term)}`;
-      indexItem('glossary', term, cells.slice(1).map(cellText).join(' '), anchor);
+      const definition = cells.slice(1).map(cellText).join(' ');
+      indexItem('glossary', term, definition, anchor);
+      cards?.push({ term: compact(term), definition: compact(definition) });
       return anchor;
     } : null;
 
@@ -855,14 +1007,17 @@ ${bibliographyHtml(entry.bibliography, blocks, context)}
       } else {
         html = renderBlocks(part.blocks, context);
       }
-      return [html, visuals.get(part.number)].filter(Boolean).join('\n');
+      const supplement = pilot ? pilotExtras.get(part.number) : '';
+      return [html, visuals.get(part.number), supplement].filter(Boolean).join('\n');
     });
-    if (glossary && terms === 0) throw new Error(`Semana ${week}: glosario vacío`);
-    const jump = week === '01' && id === 'capitulo-1' ? originals.jump : '';
+    if ((glossary || cards) && terms === 0) throw new Error(`Semana ${week}: glosario vacío`);
+    const intro = pilot ? ({ 'capitulo-1': originals.jump, 'capitulo-2': hierarchyFigure }[id] ?? '') : '';
+    const chapterBody = body.join('\n');
+    const footer = pilot && /^capitulo-[1-7]$/.test(id) ? '\n' + chapterFooter(id) : '';
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
-${jump}
-${body.join('\n')}
+${intro}
+${cards ? pilotGlossary(chapterBody, cards) : chapterBody}${footer}
 </section>`;
   });
 
@@ -879,7 +1034,7 @@ ${body.join('\n')}
   <span class="hero-badge">${escapeHtml(info.LECTURA ?? 'sin dato')} de lectura</span>
   <span class="hero-badge">${escapeHtml(date)}</span>
 </div>`;
-  const pageHero = hero({ eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
+  const pageHero = (pilot ? pilotHero : hero)({ eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
   const prev = entries[number - 2];
   const next = entries[number];
   const neighbors = [prev, next].filter(Boolean).map(neighbor =>
@@ -903,7 +1058,7 @@ ${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(labe
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
-    <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${pilot ? comfortBar + '\n' : ''}    <p class="study-meta">${escapeHtml(metaDetails)}</p>
 ${content.join('\n')}
 ${extras.join('\n')}
 ${cycleHtml(entry)}
@@ -941,13 +1096,36 @@ function indexHtml(entries) {
     ['proyecto', 'Proyecto final', 19, 20],
   ];
   const title = 'IA aplicada a banca';
-  const lead = 'Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.';
-  const pageHero = hero({ eyebrow: 'Cuaderno de estudio', title, lead, extra: `<div class="hero-actions">
-  <a class="btn-primary" href="semana-01.html">Abrir semana 1</a>
-  <a class="btn-secondary" href="bitacora.html">Ver bitácora y brechas</a>
-</div>` });
+  const lead = 'Tu escritorio de estudio: apuntes interactivos, práctica guiada y seguimiento real semana a semana.';
+  const desk = `<header class="desk-hero">
+  <div class="wrap study-desk">
+    <div class="desk-main">
+      <span class="eyebrow">PROGRAMA AUTODIDACTA · 20 SEMANAS</span>
+      <h1>${title}</h1>
+      <p>${lead}</p>
+      <div class="active-week-card">
+        <h2>Semana 1 en curso · ${escapeHtml(entries[0].weekTitle)}</h2>
+        <p id="desk-next-step" data-next-step>Siguiente paso: 1. ${escapeHtml(cycleSteps[0][1])}</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="semana-01.html">Continuar Semana 1</a>
+          <a class="btn-secondary" href="bitacora.html">Bitácora y brechas</a>
+        </div>
+      </div>
+    </div>
+    <section class="desk-progress-card" aria-labelledby="progreso-global-title">
+      <h2 id="progreso-global-title">Tu avance real</h2>
+      <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
+      <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas logradas · 0 de 120 hitos</p>
+      <div class="desk-stats">
+        <div><strong data-stat-weeks>0/20</strong><span>Semanas logradas</span></div>
+        <div><strong data-stat-steps>0/120</strong><span>Hitos completados</span></div>
+        <div><strong data-stat-gaps>0/11</strong><span>Brechas cerradas</span></div>
+      </div>
+    </section>
+  </div>
+</header>`;
   return pageHtml({ page: 'index', title: 'Cuaderno de estudio', description: lead, content: `
-${pageHero}
+${desk}
 <div class="wrap index-layout" id="malla">
   <aside class="sidebar">
     <h2>Malla curricular</h2>
@@ -956,18 +1134,27 @@ ${blocks.map(([id, label]) => `      <a href="#${id}">${label}</a>`).join('\n')}
     </nav>
   </aside>
   <div>
-${progressPanel()}
-${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}">
+${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}" data-block="${id}">
+      <span class="eyebrow">Semanas ${first} a ${last}</span>
       <h2>${label}</h2>
       <ul class="week-list">
 ${entries.slice(first - 1, last).map(({ week, number, title, date }) => {
-    const complete = number <= 3;
-    return `        <li data-week-card="${week}">
-          <a href="semana-${week}.html">
-            <span class="week-num">Semana ${number}</span>
-            <strong class="week-title">${escapeHtml(title)}<small class="week-status-line">${complete ? 'Apunte completo' : 'Versión preliminar'} · ${escapeHtml(date)}</small></strong>
-            <span class="week-badge ${complete ? 'badge-complete' : 'badge-prelim'}">${complete ? 'Completo' : 'Preliminar'}</span>
-            <span class="week-progress-pill" data-week-progress="${week}" aria-label="Progreso semana ${number}">0/6</span>
+    const tag = number === 1 ? '<span class="pilot-tag">Edición interactiva</span>'
+      : number >= 4 ? '<span class="draft-tag">Borrador</span>' : '';
+    return `        <li data-week-card="${week}" data-study-state="idle">
+          <a href="semana-${week}.html" class="week-card-link">
+            <span class="week-num">Sem. ${week}</span>
+            <span class="week-info">
+              <strong class="week-title">${escapeHtml(title)}</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte ${escapeHtml(date)}</span>${tag ? '\n                ' + tag : ''}
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="${week}">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="${week}" aria-label="Progreso semana ${number}">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="${week}"></span></span>
+            </span>
           </a>
         </li>`;
   }).join('\n')}
@@ -1041,7 +1228,7 @@ const progressControls = `<div class="progress-actions">
 <p id="progress-status" class="progress-meta" role="status" aria-live="polite"></p>
 <dialog id="reset-progress-dialog" class="reset-dialog" closedby="any" aria-labelledby="reset-progress-title">
   <h2 id="reset-progress-title">Reiniciar el avance</h2>
-  <p>Se borrará el avance guardado en este navegador, incluidas las marcas de las listas de seguimiento y las autoevaluaciones.</p>
+  <p>Se borrará el avance guardado en este navegador, incluidas las listas de seguimiento, las secciones leídas, las flashcards dominadas y las autoevaluaciones.</p>
   <form method="dialog" class="dialog-actions">
     <button type="submit" class="btn-secondary" value="cancel" autofocus>Cancelar</button>
     <button id="confirm-reset-progress" type="submit" class="btn-primary" value="reset">Reiniciar</button>

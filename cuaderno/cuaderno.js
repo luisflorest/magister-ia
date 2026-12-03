@@ -1,7 +1,9 @@
 /* ==========================================================================
    Cuaderno de Estudio · Magíster IA Autodidacta
-   Interactive study tracking, responsive navbar, theme toggle, native modal
-   search, accordions, copy prompt, and progressive fallbacks.
+   Interactive study tracking, reading preferences, study desk sync, responsive
+   navbar, theme toggle, native modal search, YouTube facades, interactive labs
+   (temperature simulator, 7-piece prompt lab, glossary flashcards, chapter
+   read tracking), accordions, copy prompt, and progressive fallbacks.
    ========================================================================== */
 
 (() => {
@@ -9,17 +11,58 @@
 
   const COLOR_SCHEME_KEY = "color-scheme";
   const PROGRESS_KEY = "magister-ia:progress:v1";
+  const PREFS_KEY = "magister-ia:prefs:v1";
   const TOTAL_WEEKS = 20;
-  const VALID_STEPS = new Set([
+  const TOTAL_GAPS = 11;
+  const VALID_FONT_SCALES = new Set(["sm", "md", "lg"]);
+  const STEP_ORDER = [
     "lectura",
     "preguntas",
     "practica",
     "entregable",
     "quiz",
     "evaluador",
-  ]);
+  ];
+  const VALID_STEPS = new Set(STEP_ORDER);
+  const STEP_LABELS = {
+    lectura: "1. Lectura del apunte y ruta mínima (1 h)",
+    preguntas: "2. Sesión de preguntas y autoevaluación con tutor (45 min)",
+    practica: "3. Práctica guiada en herramienta real (1,5 h)",
+    entregable: "4. Entregable + evidencia + revisión de riesgos (1,25 h)",
+    quiz: "5. Quiz de 6 preguntas y cierre en bitácora (30 min)",
+    evaluador: "6. Nota del evaluador externo (chat separado, mínimo 5,0)",
+  };
+  const STUDY_STATE_LABELS = {
+    idle: "Sin iniciar",
+    active: "En curso",
+    done: "Lograda",
+  };
   const STEPS_PER_WEEK = VALID_STEPS.size;
   const TOTAL_STEPS = TOTAL_WEEKS * STEPS_PER_WEEK;
+
+  /* ------------------------------------------------------------------------
+     Shared Utilities
+     ------------------------------------------------------------------------ */
+  function isPlainObject(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  async function copyTextWithFallback(text) {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    textarea.remove();
+    if (!copied) throw new Error("Copy failed");
+  }
 
   /* ------------------------------------------------------------------------
      1. Directional Cross-Document View Transitions
@@ -149,7 +192,89 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Single-Tree Responsive Navbar (ResizeObserver + Popover Attribute)
+     4. Reading Comfort Preferences (Font Scale + Focus Mode)
+     ------------------------------------------------------------------------ */
+  function initReadingPrefs() {
+    const root = document.documentElement;
+    const scaleButtons = Array.from(document.querySelectorAll("[data-font-scale-btn]"));
+    const focusToggle = document.getElementById("focus-mode-toggle");
+
+    const loadPrefs = () => {
+      const defaults = { fontScale: "md", focusMode: false };
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        if (!isPlainObject(parsed)) return defaults;
+        const fontScale = VALID_FONT_SCALES.has(parsed.fontScale) ? parsed.fontScale : "md";
+        const focusMode = parsed.focusMode === true;
+        return { fontScale, focusMode };
+      } catch {
+        return defaults;
+      }
+    };
+
+    const savePrefs = (prefs) => {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      } catch {
+        // Apply preference even if storage is unavailable
+      }
+    };
+
+    let prefs = loadPrefs();
+
+    const applyPrefs = () => {
+      root.dataset.fontScale = prefs.fontScale;
+      root.dataset.focusMode = String(Boolean(focusToggle) && prefs.focusMode);
+
+      for (const btn of scaleButtons) {
+        const isCurrent = btn.dataset.fontScaleBtn === prefs.fontScale;
+        btn.setAttribute("aria-pressed", String(isCurrent));
+      }
+
+      if (focusToggle) {
+        focusToggle.setAttribute("aria-pressed", String(prefs.focusMode));
+      }
+    };
+
+    for (const btn of scaleButtons) {
+      btn.addEventListener("click", () => {
+        const nextScale = btn.dataset.fontScaleBtn;
+        if (!nextScale || !VALID_FONT_SCALES.has(nextScale)) return;
+        prefs = { ...prefs, fontScale: nextScale };
+        savePrefs(prefs);
+        applyPrefs();
+      });
+    }
+
+    if (focusToggle) {
+      focusToggle.addEventListener("click", () => {
+        prefs = { ...prefs, focusMode: !prefs.focusMode };
+        savePrefs(prefs);
+        applyPrefs();
+      });
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === PREFS_KEY || event.key === null) {
+        prefs = loadPrefs();
+        applyPrefs();
+      }
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        prefs = loadPrefs();
+        applyPrefs();
+      }
+    });
+
+    applyPrefs();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Single-Tree Responsive Navbar (ResizeObserver + Popover Attribute)
      ------------------------------------------------------------------------ */
   function initResponsiveNavbar() {
     const header = document.querySelector(".site-header");
@@ -239,7 +364,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Native <dialog> Fallbacks (closedby="any" + Invoker Commands)
+     6. Native <dialog> Fallbacks (closedby="any" + Invoker Commands)
      ------------------------------------------------------------------------ */
   function toggleAccordionAll(accordion, button) {
     if (!accordion || !button) return;
@@ -310,7 +435,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Native <details> Accordion Expand/Collapse All Sync
+     7. Native <details> Accordion Expand/Collapse All Sync
      ------------------------------------------------------------------------ */
   function initAccordionSync() {
     const syncButtonState = (accordion) => {
@@ -351,7 +476,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Global Search Modal (Lazy busqueda.json + Spanish Accent Normalization)
+     8. Global Search Modal (Lazy busqueda.json + Spanish Accent Normalization)
      ------------------------------------------------------------------------ */
   function normalizeText(value) {
     return String(value || "")
@@ -604,7 +729,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Study Progress Persistence (localStorage + Index/Week/Bitácora Sync)
+     9. Study Progress Store (localStorage + Study Desk + Week + Bitácora Sync)
      ------------------------------------------------------------------------ */
   function createEmptyProgress() {
     return { version: 1, updatedAt: null, weeks: {}, checks: {} };
@@ -612,13 +737,13 @@
 
   function sanitizeProgress(raw) {
     const clean = createEmptyProgress();
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+    if (!isPlainObject(raw)) return clean;
 
-    if (raw.weeks && typeof raw.weeks === "object" && !Array.isArray(raw.weeks)) {
+    if (isPlainObject(raw.weeks)) {
       for (let w = 1; w <= TOTAL_WEEKS; w += 1) {
         const key = String(w).padStart(2, "0");
         const weekObj = raw.weeks[key];
-        if (!weekObj || typeof weekObj !== "object" || Array.isArray(weekObj)) continue;
+        if (!isPlainObject(weekObj)) continue;
         const cleanWeek = {};
         let hasAny = false;
         for (const step of VALID_STEPS) {
@@ -631,7 +756,7 @@
       }
     }
 
-    if (raw.checks && typeof raw.checks === "object" && !Array.isArray(raw.checks)) {
+    if (isPlainObject(raw.checks)) {
       for (const [key, val] of Object.entries(raw.checks)) {
         if (
           val === true &&
@@ -684,12 +809,121 @@
     return count;
   }
 
-  function initStudyProgress() {
+  function countClosedGaps(state) {
+    let closed = 0;
+    for (let i = 1; i <= TOTAL_GAPS; i += 1) {
+      const key = `gap-${String(i).padStart(2, "0")}`;
+      if (state.checks[key] === true) closed += 1;
+    }
+    return closed;
+  }
+
+  const progressListeners = new Set();
+
+  function createProgressStore() {
     let state = loadProgress();
 
+    const notify = () => {
+      for (const fn of progressListeners) {
+        fn(state);
+      }
+    };
+
+    const getState = () => state;
+
+    const setCheck = (key, checked) => {
+      if (
+        typeof key !== "string" ||
+        !key.length ||
+        key.length > 80 ||
+        key === "__proto__" ||
+        key === "constructor" ||
+        key === "prototype"
+      ) {
+        return;
+      }
+      if (checked) {
+        state.checks[key] = true;
+      } else {
+        delete state.checks[key];
+      }
+      saveProgress(state);
+      notify();
+    };
+
+    const setWeekStep = (weekKey, step, checked) => {
+      if (!weekKey || !VALID_STEPS.has(step)) return;
+      if (!state.weeks[weekKey]) state.weeks[weekKey] = {};
+      if (checked) {
+        state.weeks[weekKey][step] = true;
+      } else {
+        delete state.weeks[weekKey][step];
+        if (Object.keys(state.weeks[weekKey]).length === 0) {
+          delete state.weeks[weekKey];
+        }
+      }
+      saveProgress(state);
+      notify();
+    };
+
+    const replaceState = (nextState, persist = true) => {
+      state = sanitizeProgress(nextState);
+      if (persist) saveProgress(state);
+      notify();
+    };
+
+    const resetState = () => {
+      try {
+        localStorage.removeItem(PROGRESS_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      state = createEmptyProgress();
+      notify();
+    };
+
+    const reloadFromStorage = () => {
+      state = loadProgress();
+      notify();
+    };
+
+    // Cross-tab progress synchronization
+    window.addEventListener("storage", (event) => {
+      if (event.key === PROGRESS_KEY || event.key === null) {
+        reloadFromStorage();
+      }
+    });
+
+    // bfcache resync on Back/Forward navigation so stale state never overwrites newer progress
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        reloadFromStorage();
+      }
+    });
+
+    return {
+      getState,
+      setCheck,
+      setWeekStep,
+      replaceState,
+      resetState,
+      notify,
+      subscribe(fn) {
+        progressListeners.add(fn);
+      },
+    };
+  }
+
+  function initStudyProgress(store) {
     const globalBar = document.getElementById("global-progress");
     const globalText = document.getElementById("global-progress-text");
     const statusEl = document.getElementById("progress-status");
+    const deskCard = document.querySelector(".desk-progress-card");
+    const statWeeksEls = Array.from(document.querySelectorAll("[data-stat-weeks]"));
+    const statStepsEls = Array.from(document.querySelectorAll("[data-stat-steps]"));
+    const statGapsEls = Array.from(document.querySelectorAll("[data-stat-gaps]"));
+    const deskNextStepEl = document.getElementById("desk-next-step");
+    const weekCards = Array.from(document.querySelectorAll("[data-week-card]"));
     const weekChecklists = Array.from(document.querySelectorAll("[data-week-checklist]"));
     const checkInputs = Array.from(
       document.querySelectorAll('input[type="checkbox"][data-check-key]')
@@ -700,7 +934,7 @@
       if (statusEl) statusEl.textContent = msg;
     };
 
-    const renderGlobalProgress = () => {
+    const renderGlobalProgress = (state) => {
       let totalCompletedSteps = 0;
       let completedWeeks = 0;
 
@@ -711,16 +945,78 @@
         if (count === STEPS_PER_WEEK) completedWeeks += 1;
       }
 
+      const closedGaps = countClosedGaps(state);
+
       if (globalBar) {
         globalBar.max = TOTAL_STEPS;
         globalBar.value = totalCompletedSteps;
       }
 
       if (globalText) {
-        globalText.textContent = `${completedWeeks} de ${TOTAL_WEEKS} semanas completadas (${totalCompletedSteps} de ${TOTAL_STEPS} hitos)`;
+        globalText.textContent = deskCard
+          ? `${completedWeeks} de ${TOTAL_WEEKS} semanas logradas · ${totalCompletedSteps} de ${TOTAL_STEPS} hitos`
+          : `${completedWeeks} de ${TOTAL_WEEKS} semanas completadas (${totalCompletedSteps} de ${TOTAL_STEPS} hitos)`;
       }
 
+      for (const el of statWeeksEls) {
+        el.textContent = `${completedWeeks}/${TOTAL_WEEKS}`;
+      }
+      for (const el of statStepsEls) {
+        el.textContent = `${totalCompletedSteps}/${TOTAL_STEPS}`;
+      }
+      for (const el of statGapsEls) {
+        el.textContent = `${closedGaps}/${TOTAL_GAPS}`;
+      }
+
+      if (deskNextStepEl) {
+        const week1 = state.weeks["01"] || {};
+        const nextStep = STEP_ORDER.find((step) => week1[step] !== true);
+        deskNextStepEl.textContent = nextStep
+          ? `Siguiente paso: ${STEP_LABELS[nextStep]}`
+          : "¡Semana 1 completa! Puedes pasar a Semana 2.";
+      }
+
+      const handledPills = new Set();
+
+      for (const card of weekCards) {
+        const weekKey = card.dataset.weekCard;
+        if (!weekKey) continue;
+        const count = countWeekSteps(state, weekKey);
+        const studyState =
+          count === STEPS_PER_WEEK ? "done" : count > 0 ? "active" : "idle";
+        const isComplete = studyState === "done";
+        const isStarted = studyState === "active";
+
+        card.dataset.studyState = studyState;
+        card.classList.toggle("is-complete", isComplete);
+        card.classList.toggle("is-started", isStarted);
+
+        const stateBadge = card.querySelector(`[data-week-state="${weekKey}"]`);
+        if (stateBadge) {
+          stateBadge.textContent = STUDY_STATE_LABELS[studyState];
+        }
+
+        const pill = card.querySelector(`[data-week-progress="${weekKey}"]`);
+        if (pill) {
+          handledPills.add(pill);
+          pill.textContent = `${count}/${STEPS_PER_WEEK}`;
+          pill.setAttribute(
+            "aria-label",
+            `Progreso semana ${Number(weekKey)}: ${count} de ${STEPS_PER_WEEK} pasos`
+          );
+          pill.classList.toggle("is-complete", isComplete);
+          pill.classList.toggle("is-started", isStarted);
+        }
+
+        const barFill = card.querySelector(`[data-week-bar="${weekKey}"]`);
+        if (barFill) {
+          barFill.style.width = `${Math.round((count / STEPS_PER_WEEK) * 100)}%`;
+        }
+      }
+
+      // Sync any standalone progress pills outside [data-week-card]
       for (const pill of weekPills) {
+        if (handledPills.has(pill)) continue;
         const weekKey = pill.dataset.weekProgress;
         if (!weekKey) continue;
         const count = countWeekSteps(state, weekKey);
@@ -734,16 +1030,10 @@
         );
         pill.classList.toggle("is-complete", isComplete);
         pill.classList.toggle("is-started", isStarted);
-
-        const card = pill.closest("[data-week-card]");
-        if (card) {
-          card.classList.toggle("is-complete", isComplete);
-          card.classList.toggle("is-started", isStarted);
-        }
       }
     };
 
-    const renderWeekChecklists = () => {
+    const renderWeekChecklists = (state) => {
       for (const section of weekChecklists) {
         const weekKey = section.dataset.weekChecklist;
         if (!weekKey) continue;
@@ -772,7 +1062,7 @@
       }
     };
 
-    const renderCheckKeys = () => {
+    const renderCheckKeys = (state) => {
       for (const checkbox of checkInputs) {
         const key = checkbox.dataset.checkKey;
         const checked = Boolean(key && state.checks[key] === true);
@@ -785,11 +1075,13 @@
       }
     };
 
-    const renderAll = () => {
-      renderWeekChecklists();
-      renderCheckKeys();
-      renderGlobalProgress();
+    const renderAll = (state) => {
+      renderWeekChecklists(state);
+      renderCheckKeys(state);
+      renderGlobalProgress(state);
     };
+
+    store.subscribe(renderAll);
 
     // Listen to weekly cycle checkbox changes
     for (const section of weekChecklists) {
@@ -803,20 +1095,7 @@
         }
         const step = input.dataset.step;
         if (!step || !VALID_STEPS.has(step)) return;
-
-        if (!state.weeks[weekKey]) state.weeks[weekKey] = {};
-        if (input.checked) {
-          state.weeks[weekKey][step] = true;
-        } else {
-          delete state.weeks[weekKey][step];
-          if (Object.keys(state.weeks[weekKey]).length === 0) {
-            delete state.weeks[weekKey];
-          }
-        }
-
-        saveProgress(state);
-        renderWeekChecklists();
-        renderGlobalProgress();
+        store.setWeekStep(weekKey, step, input.checked);
       });
     }
 
@@ -825,16 +1104,7 @@
       checkbox.addEventListener("change", () => {
         const key = checkbox.dataset.checkKey;
         if (!key) return;
-        if (checkbox.checked) {
-          state.checks[key] = true;
-        } else {
-          delete state.checks[key];
-        }
-        saveProgress(state);
-        const quizItem = checkbox.closest(".quiz-item");
-        if (quizItem) {
-          quizItem.classList.toggle("is-done", checkbox.checked);
-        }
+        store.setCheck(key, checkbox.checked);
       });
     }
 
@@ -842,6 +1112,7 @@
     const exportBtn = document.getElementById("export-progress");
     if (exportBtn) {
       exportBtn.addEventListener("click", () => {
+        const state = store.getState();
         const payload = {
           version: 1,
           exportedAt: new Date().toISOString(),
@@ -864,7 +1135,7 @@
       });
     }
 
-    // Bitácora: Import progress JSON
+    // Bitácora: Import progress JSON (strict plain-object validation)
     const importBtn = document.getElementById("import-progress");
     const importInput = document.getElementById("import-progress-file");
     if (importBtn && importInput) {
@@ -878,16 +1149,13 @@
         try {
           const text = await file.text();
           const parsed = JSON.parse(text);
-          const isPlainObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
           if (
-            !isPlainObj(parsed) ||
-            (!isPlainObj(parsed.weeks) && !isPlainObj(parsed.checks))
+            !isPlainObject(parsed) ||
+            (!isPlainObject(parsed.weeks) && !isPlainObject(parsed.checks))
           ) {
             throw new Error("Formato inválido");
           }
-          state = sanitizeProgress(parsed);
-          saveProgress(state);
-          renderAll();
+          store.replaceState(parsed, true);
           announceStatus("Avance importado y sincronizado en este navegador.");
         } catch {
           announceStatus("No se pudo importar el archivo: verifica que sea un JSON de avance válido.");
@@ -905,58 +1173,637 @@
         // Always reset returnValue so stale values never leak on Esc/backdrop close
         resetDialog.returnValue = "";
         if (choice === "reset") {
-          try {
-            localStorage.removeItem(PROGRESS_KEY);
-          } catch {
-            // Ignore storage errors
-          }
-          state = createEmptyProgress();
-          renderAll();
+          store.resetState();
           announceStatus("Avance reiniciado en este navegador.");
         }
       });
     }
 
-    // Cross-tab progress synchronization
-    window.addEventListener("storage", (event) => {
-      if (event.key === PROGRESS_KEY || event.key === null) {
-        state = loadProgress();
-        renderAll();
-      }
-    });
-
-    // bfcache resync on Back/Forward navigation so stale state never overwrites newer progress
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        state = loadProgress();
-        renderAll();
-      }
-    });
-
-    renderAll();
+    renderAll(store.getState());
   }
 
   /* ------------------------------------------------------------------------
-     9. Copy Tutor Prompt Button
+     10. Chapter Read Tracking (Section Footers + Comfort Bar + Sidebar TOC)
      ------------------------------------------------------------------------ */
-  function initCopyPromptButtons() {
-    const copyWithFallback = async (text) => {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return;
+  function initChapterReadTracking(store) {
+    const buttons = Array.from(document.querySelectorAll("button[data-chapter-read]"));
+    const summaryEl = document.getElementById("chapter-read-summary");
+    if (!buttons.length && !summaryEl) return;
+
+    const getLabelSpan = (btn) =>
+      btn.querySelector("span:not(.chapter-check)") || btn;
+
+    const syncChapters = (state) => {
+      let readCount = 0;
+
+      for (const btn of buttons) {
+        const key = btn.dataset.chapterRead;
+        const anchor = btn.dataset.chapterAnchor;
+        const isRead = Boolean(key && state.checks[key] === true);
+        if (isRead) readCount += 1;
+
+        btn.setAttribute("aria-pressed", String(isRead));
+        const labelEl = getLabelSpan(btn);
+        if (labelEl) {
+          labelEl.textContent = isRead ? "Sección leída" : "Marcar sección leída";
+        }
+
+        if (anchor) {
+          const escapedAnchor =
+            typeof CSS !== "undefined" && typeof CSS.escape === "function"
+              ? CSS.escape(anchor)
+              : anchor.replace(/[^A-Za-z0-9_-]/g, "");
+          const tocLink = document.querySelector(`.sidebar nav a[href="#${escapedAnchor}"]`);
+          if (tocLink) {
+            tocLink.classList.toggle("is-read", isRead);
+          }
+        }
       }
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand("copy");
-      textarea.remove();
-      if (!copied) throw new Error("Copy failed");
+
+      if (summaryEl) {
+        const total = buttons.length || 7;
+        summaryEl.textContent = `${readCount} de ${total} secciones leídas`;
+      }
     };
 
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.chapterRead;
+        if (!key) return;
+        const next = store.getState().checks[key] !== true;
+        store.setCheck(key, next);
+      });
+    }
+
+    store.subscribe(syncChapters);
+    syncChapters(store.getState());
+  }
+
+  /* ------------------------------------------------------------------------
+     11. YouTube Facade Lazy Player (Privacy-Enhanced Embed)
+     ------------------------------------------------------------------------ */
+  function initYouTubeFacades() {
+    const facades = Array.from(document.querySelectorAll(".yt-facade"));
+    if (!facades.length) return;
+
+    const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+    for (const facade of facades) {
+      const trigger = facade.querySelector(".yt-trigger");
+      if (!trigger) continue;
+
+      trigger.addEventListener("click", () => {
+        const id = (facade.dataset.ytId || "").trim();
+        if (!YT_ID_RE.test(id)) return;
+
+        const title = facade.dataset.ytTitle || "Video educativo";
+        const embed = document.createElement("div");
+        embed.className = "yt-embed";
+
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+        embed.appendChild(iframe);
+        trigger.replaceWith(embed);
+        iframe.tabIndex = -1;
+        iframe.focus();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Micro-Interaction 1 — Temperature & Next-Token Simulator
+     ------------------------------------------------------------------------ */
+  function initTemperatureSim() {
+    const labs = Array.from(document.querySelectorAll('[data-sim="temperature"]'));
+    if (!labs.length) return;
+
+    const TOKENS = [
+      {
+        token: "bloqueó",
+        logit: 3.4,
+        note: "Acción operativa estándar más probable",
+      },
+      {
+        token: "inició",
+        logit: 2.9,
+        note: "Acción coherente: iniciar gestión de desconocimiento",
+      },
+      {
+        token: "revisó",
+        logit: 2.4,
+        note: "Plausible y prudente: verificar movimientos",
+      },
+      {
+        token: "ofreció",
+        logit: 1.1,
+        note: "Menos habitual: aparece al subir la temperatura",
+      },
+      {
+        token: "reembolsó",
+        logit: 0.2,
+        note: "Riesgoso/alucinación de política: aparece con temperatura alta",
+      },
+    ];
+
+    const computeProbs = (temp) => {
+      if (temp <= 0.001) {
+        return TOKENS.map((_, idx) => (idx === 0 ? 1 : 0));
+      }
+      const T = Math.max(0.05, temp);
+      const maxLogit = Math.max(...TOKENS.map((t) => t.logit));
+      const exps = TOKENS.map((t) => Math.exp((t.logit - maxLogit) / T));
+      const sum = exps.reduce((acc, val) => acc + val, 0);
+      return exps.map((val) => val / sum);
+    };
+
+    const getTempExplanation = (temp) => {
+      if (temp <= 0.001) {
+        return "T = 0.0 (determinista): el modelo elige siempre el token más probable («bloqueó», 100%). Ideal para clasificación, extracción y tareas auditables.";
+      }
+      if (temp <= 0.4) {
+        return `T = ${temp.toFixed(1)} (baja): concentra la probabilidad en verbos operativos prudentes («bloqueó», «inició», «revisó») y casi descarta salidas fuera de política.`;
+      }
+      if (temp <= 0.8) {
+        return `T = ${temp.toFixed(1)} (media): aumenta la variedad expresiva, pero abre espacio a continuaciones menos habituales como «ofreció».`;
+      }
+      return `T = ${temp.toFixed(1)} (alta): aplana la distribución y vuelve plausible «reembolsó» sin verificación previa — más creatividad, mayor riesgo de alucinación de política.`;
+    };
+
+    const supportsAccentColor =
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("accent-color", "auto");
+
+    for (const lab of labs) {
+      const slider = lab.querySelector("[data-temp-slider]");
+      const valueEl = lab.querySelector("[data-temp-value]");
+      const sampleBtn = lab.querySelector("[data-temp-sample]");
+      const barsList = lab.querySelector("[data-prob-bars]");
+      const outputEl = lab.querySelector("[data-temp-output]");
+      if (!slider || !barsList) continue;
+
+      // Build stable DOM rows once so bar width transitions animate smoothly
+      barsList.textContent = "";
+      const rowEls = TOKENS.map((entry) => {
+        const li = document.createElement("li");
+        li.className = "prob-row";
+
+        const tokenSpan = document.createElement("span");
+        tokenSpan.className = "prob-token";
+        tokenSpan.textContent = entry.token;
+
+        const trackSpan = document.createElement("span");
+        trackSpan.className = "prob-track";
+        trackSpan.setAttribute("aria-hidden", "true");
+
+        const fillSpan = document.createElement("span");
+        fillSpan.className = "prob-fill";
+        trackSpan.appendChild(fillSpan);
+
+        const pctSpan = document.createElement("span");
+        pctSpan.className = "prob-pct";
+
+        li.appendChild(tokenSpan);
+        li.appendChild(trackSpan);
+        li.appendChild(pctSpan);
+        barsList.appendChild(li);
+
+        return { li, fillSpan, pctSpan };
+      });
+
+      const parsedInit = slider.value === "" ? NaN : Number(slider.value);
+      let currentTemp = Number.isNaN(parsedInit) ? 0.3 : parsedInit;
+      let currentProbs = computeProbs(currentTemp);
+
+      const updateSliderProgress = () => {
+        const min = Number(slider.min) || 0;
+        const max = Number(slider.max) || 1.2;
+        const ratio = max > min ? ((currentTemp - min) / (max - min)) * 100 : 0;
+        if (!supportsAccentColor) {
+          slider.style.setProperty("--progress", `${ratio.toFixed(1)}%`);
+        }
+      };
+
+      const renderBars = (sampledIdx = -1, showNote = true) => {
+        currentProbs = computeProbs(currentTemp);
+        if (valueEl) valueEl.textContent = currentTemp.toFixed(1);
+        updateSliderProgress();
+
+        for (let i = 0; i < TOKENS.length; i += 1) {
+          const pct = currentProbs[i] * 100;
+          const row = rowEls[i];
+          row.fillSpan.style.inlineSize = `${pct.toFixed(1)}%`;
+          row.pctSpan.textContent = `${pct.toFixed(1)}%`;
+          row.li.classList.toggle("is-sampled", i === sampledIdx);
+        }
+
+        if (outputEl && showNote) {
+          outputEl.textContent = getTempExplanation(currentTemp);
+        }
+      };
+
+      slider.addEventListener("input", () => {
+        currentTemp = Number(slider.value);
+        if (Number.isNaN(currentTemp)) currentTemp = 0.3;
+        renderBars(-1, true);
+      });
+
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", () => {
+          const r = Math.random();
+          let cumulative = 0;
+          let pickedIdx = TOKENS.length - 1;
+          for (let i = 0; i < currentProbs.length; i += 1) {
+            cumulative += currentProbs[i];
+            if (r <= cumulative) {
+              pickedIdx = i;
+              break;
+            }
+          }
+
+          renderBars(pickedIdx, false);
+          if (outputEl) {
+            const chosen = TOKENS[pickedIdx];
+            const pct = (currentProbs[pickedIdx] * 100).toFixed(1);
+            outputEl.textContent = `Muestra (T = ${currentTemp.toFixed(1)}): «El cliente reportó un cargo desconocido y el ejecutivo ${chosen.token}…» — ${chosen.note} (${pct}%).`;
+          }
+        });
+      }
+
+      renderBars(-1, true);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Micro-Interaction 2 — 7-Piece Prompt Lab
+     ------------------------------------------------------------------------ */
+  function initPromptLab() {
+    const labs = Array.from(document.querySelectorAll('[data-sim="prompt-lab"]'));
+    if (!labs.length) return;
+
+    const PIECES = [
+      {
+        key: "rol",
+        tag: "[ROL]",
+        tone: "teal",
+        text: "Actúa como analista senior de experiencia de clientes en banca minorista chilena.",
+      },
+      {
+        key: "contexto",
+        tag: "[CONTEXTO]",
+        tone: "teal",
+        text: "Preparamos el comité semanal sobre reclamos por cargos desconocidos en tarjeta de débito.",
+      },
+      {
+        key: "tarea",
+        tag: "[TAREA]",
+        tone: "teal",
+        text: "Resume las causas principales y propone 3 acciones priorizadas para el equipo de sucursales.",
+      },
+      {
+        key: "insumo",
+        tag: "[INSUMO DELIMITADO]",
+        tone: "warm",
+        text: "Usa únicamente los 42 casos ficticios dentro de <reclamos>…</reclamos>.",
+      },
+      {
+        key: "formato",
+        tag: "[FORMATO]",
+        tone: "teal",
+        text: "Entrega una tabla Markdown (Causa | Frecuencia | Acción) y un resumen ejecutivo de máximo 5 líneas.",
+      },
+      {
+        key: "restricciones",
+        tag: "[RESTRICCIONES]",
+        tone: "warm",
+        text: "No inventes cifras ni plazos normativos; si un dato no aparece en <reclamos>, escribe «No informado».",
+      },
+      {
+        key: "ejemplos",
+        tag: "[EJEMPLO]",
+        tone: "teal",
+        text: "Ejemplo de fila esperada: | Doble cobro POS | 14 casos | Verificar reversa automática antes de escalar |.",
+      },
+    ];
+
+    const getDiagnosis = (activeKeys) => {
+      const count = activeKeys.size;
+      if (count === 0) {
+        return "Activa al menos una pieza para armar un prompt verificable.";
+      }
+      if (count === PIECES.length) {
+        return "7/7 completo: prompt auditable, acotado al insumo y listo para guardar como plantilla reutilizable.";
+      }
+      if (!activeKeys.has("tarea")) {
+        return "Falta la tarea: sin verbo concreto, el modelo puede divagar o entregar un resumen genérico.";
+      }
+      if (!activeKeys.has("insumo")) {
+        return "Falta insumo delimitado: el modelo responderá con generalidades de entrenamiento en vez de trabajar sobre tus casos.";
+      }
+      if (!activeKeys.has("restricciones")) {
+        return "Faltan restricciones: sin límites explícitos, el modelo tiende a rellenar cifras o plazos normativos cuando falta un dato.";
+      }
+      if (!activeKeys.has("formato")) {
+        return "Falta formato: la estructura cambiará entre ejecuciones y será más difícil comparar o llevar al comité.";
+      }
+      if (!activeKeys.has("ejemplos")) {
+        return "Muy sólido; agregar un ejemplo (few-shot) fija el tono exacto y el nivel de granularidad de cada fila.";
+      }
+      if (!activeKeys.has("rol") || !activeKeys.has("contexto")) {
+        return "Buena base operativa; sumar rol y contexto afina el vocabulario bancario y la audiencia del comité.";
+      }
+      return "Prompt en construcción: sigue combinando piezas para reducir ambigüedad.";
+    };
+
+    for (const lab of labs) {
+      const checkboxes = Array.from(
+        lab.querySelectorAll('input[type="checkbox"][data-piece]')
+      );
+      const scoreEl = lab.querySelector("[data-prompt-score]");
+      const meterEl = lab.querySelector("[data-prompt-meter]");
+      const previewEl = lab.querySelector("[data-prompt-preview]");
+      const feedbackEl = lab.querySelector("[data-prompt-feedback]");
+      const copyBtn = lab.querySelector("[data-prompt-copy]");
+      if (!checkboxes.length || !previewEl) continue;
+
+      let plainPrompt = "";
+      let copyResetTimer = null;
+      const defaultCopyLabel = copyBtn ? copyBtn.textContent.trim() : "Copiar prompt armado";
+
+      const renderLab = () => {
+        const activeKeys = new Set(
+          checkboxes.filter((cb) => cb.checked).map((cb) => cb.dataset.piece)
+        );
+        const activePieces = PIECES.filter((piece) => activeKeys.has(piece.key));
+        const count = activePieces.length;
+
+        previewEl.textContent = "";
+        if (count === 0) {
+          const emptySpan = document.createElement("span");
+          emptySpan.className = "prompt-piece-empty";
+          emptySpan.textContent = "(Selecciona piezas arriba para previsualizar el prompt armado)";
+          previewEl.appendChild(emptySpan);
+          plainPrompt = "";
+        } else {
+          const lines = [];
+          for (const piece of activePieces) {
+            const lineSpan = document.createElement("span");
+            lineSpan.className = "prompt-piece";
+            lineSpan.dataset.pieceTone = piece.tone;
+
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "prompt-piece-tag";
+            tagSpan.textContent = `${piece.tag} `;
+
+            lineSpan.appendChild(tagSpan);
+            lineSpan.appendChild(document.createTextNode(piece.text));
+            previewEl.appendChild(lineSpan);
+            lines.push(`${piece.tag} ${piece.text}`);
+          }
+          plainPrompt = lines.join("\n");
+        }
+
+        if (scoreEl) {
+          scoreEl.textContent = `${count} de ${PIECES.length} piezas activas`;
+        }
+        if (meterEl) {
+          meterEl.max = PIECES.length;
+          meterEl.value = count;
+        }
+        if (feedbackEl) {
+          feedbackEl.textContent = getDiagnosis(activeKeys);
+        }
+      };
+
+      for (const cb of checkboxes) {
+        cb.addEventListener("change", renderLab);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          if (!plainPrompt) {
+            if (feedbackEl) {
+              feedbackEl.textContent = "Activa al menos una pieza antes de copiar el prompt.";
+            }
+            return;
+          }
+          try {
+            await copyTextWithFallback(plainPrompt);
+            copyBtn.textContent = "Copiado";
+            copyBtn.classList.add("is-copied");
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtn.textContent = defaultCopyLabel;
+              copyBtn.classList.remove("is-copied");
+            }, 2200);
+          } catch {
+            if (feedbackEl) {
+              feedbackEl.textContent =
+                "No se pudo copiar automáticamente; selecciona el texto en el recuadro.";
+            }
+          }
+        });
+      }
+
+      renderLab();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Micro-Interaction 3 — Glossary Table / Flashcards Mode
+     ------------------------------------------------------------------------ */
+  function initGlossaryFlashcards(store) {
+    const deck = document.querySelector("[data-flashcards]");
+    if (!deck) return;
+
+    const section = deck.closest("section") || document;
+    const modeButtons = Array.from(section.querySelectorAll("[data-glossary-mode]"));
+    const tableWrap = section.querySelector("[data-glossary-table]");
+    const flipBtn = deck.querySelector("[data-flashcard-flip]");
+    const prevBtn = deck.querySelector("[data-fc-prev]");
+    const nextBtn = deck.querySelector("[data-fc-next]");
+    const counterEl = deck.querySelector("[data-fc-counter]");
+    const knownCheckbox = deck.querySelector("[data-fc-known]");
+
+    // Parse card data from embedded JSON script, falling back to table rows
+    const loadCards = () => {
+      const dataScript = deck.querySelector("script[data-flashcards-data]");
+      if (dataScript) {
+        try {
+          const parsed = JSON.parse(dataScript.textContent || "[]");
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed
+              .map((entry) => ({
+                term: String(entry?.term ?? entry?.termino ?? "").trim(),
+                definition: String(entry?.definition ?? entry?.definicion ?? "").trim(),
+              }))
+              .filter((entry) => entry.term && entry.definition);
+          }
+        } catch {
+          // Fall through to table parsing
+        }
+      }
+
+      if (tableWrap) {
+        const rows = Array.from(tableWrap.querySelectorAll("tbody tr"));
+        return rows
+          .map((row) => {
+            const term = row.querySelector("th")?.textContent?.trim() || "";
+            const definition = row.querySelector("td")?.textContent?.trim() || "";
+            return { term, definition };
+          })
+          .filter((entry) => entry.term && entry.definition);
+      }
+
+      return [];
+    };
+
+    const cards = loadCards();
+    if (!cards.length) return;
+
+    // Switch between table view and flashcards view
+    const setGlossaryMode = (mode) => {
+      const showCards = mode === "cards";
+      for (const other of modeButtons) {
+        other.setAttribute("aria-pressed", String(other.dataset.glossaryMode === mode));
+      }
+      if (tableWrap) tableWrap.hidden = showCards;
+      deck.hidden = !showCards;
+    };
+
+    for (const btn of modeButtons) {
+      btn.addEventListener("click", () => {
+        setGlossaryMode(btn.dataset.glossaryMode === "cards" ? "cards" : "table");
+      });
+    }
+
+    const revealGlossaryHash = () => {
+      if (window.location.hash.startsWith("#glosario-")) {
+        setGlossaryMode("table");
+      }
+    };
+    revealGlossaryHash();
+    window.addEventListener("hashchange", revealGlossaryHash);
+
+    if (!flipBtn) return;
+
+    // Ensure clean front/back DOM elements exist inside flipBtn
+    let frontEl = flipBtn.querySelector(".flashcard-front");
+    let backEl = flipBtn.querySelector(".flashcard-back");
+    if (!frontEl) {
+      frontEl = document.createElement("span");
+      frontEl.className = "flashcard-front";
+      flipBtn.appendChild(frontEl);
+    }
+    if (!backEl) {
+      backEl = document.createElement("span");
+      backEl.className = "flashcard-back";
+      flipBtn.appendChild(backEl);
+    }
+
+    const ensureTextSlot = (container, attr, hintText) => {
+      let slot = container.querySelector(`[${attr}]`);
+      if (!slot) {
+        const existingHint = container.querySelector(".flashcard-hint");
+        slot = document.createElement("span");
+        slot.setAttribute(attr, "");
+        if (existingHint) {
+          container.insertBefore(slot, existingHint);
+        } else {
+          container.textContent = "";
+          container.appendChild(slot);
+          const hint = document.createElement("span");
+          hint.className = "flashcard-hint";
+          hint.textContent = hintText;
+          container.appendChild(hint);
+        }
+      }
+      return slot;
+    };
+
+    const termSlot = ensureTextSlot(frontEl, "data-fc-term", "Toca o presiona Enter para ver la definición");
+    const defSlot = ensureTextSlot(backEl, "data-fc-def", "Toca para volver al término");
+
+    let masteredBadge = flipBtn.querySelector(".flashcard-mastered-badge");
+    if (!masteredBadge) {
+      masteredBadge = document.createElement("span");
+      masteredBadge.className = "flashcard-mastered-badge";
+      masteredBadge.textContent = "Dominado";
+      masteredBadge.hidden = true;
+      flipBtn.appendChild(masteredBadge);
+    }
+
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    const getCardKey = (idx) => `fc-w01-${idx}`;
+
+    const renderCard = (state = store.getState()) => {
+      const card = cards[currentIndex];
+      const key = getCardKey(currentIndex);
+      const isKnown = state.checks[key] === true;
+
+      termSlot.textContent = card.term;
+      defSlot.textContent = card.definition;
+
+      flipBtn.setAttribute("aria-pressed", String(isFlipped));
+      flipBtn.classList.toggle("is-known", isKnown);
+      masteredBadge.hidden = !isKnown;
+
+      if (knownCheckbox instanceof HTMLInputElement) {
+        knownCheckbox.checked = isKnown;
+      }
+
+      if (counterEl) {
+        let masteredCount = 0;
+        for (let i = 0; i < cards.length; i += 1) {
+          if (state.checks[getCardKey(i)] === true) masteredCount += 1;
+        }
+        counterEl.textContent = `${currentIndex + 1} de ${cards.length} · ${masteredCount} dominados`;
+      }
+    };
+
+    flipBtn.addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderCard();
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+        isFlipped = false;
+        renderCard();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % cards.length;
+        isFlipped = false;
+        renderCard();
+      });
+    }
+
+    if (knownCheckbox instanceof HTMLInputElement) {
+      knownCheckbox.addEventListener("change", () => {
+        store.setCheck(getCardKey(currentIndex), knownCheckbox.checked);
+      });
+    }
+
+    store.subscribe(renderCard);
+    renderCard(store.getState());
+  }
+
+  /* ------------------------------------------------------------------------
+     15. Copy Tutor Prompt Button
+     ------------------------------------------------------------------------ */
+  function initCopyPromptButtons() {
     for (const button of document.querySelectorAll(".copy-prompt-btn[data-copy-target]")) {
       const defaultLabel = button.textContent.trim();
       let resetTimer = null;
@@ -971,7 +1818,7 @@
         const text = source.textContent.trim();
 
         try {
-          await copyWithFallback(text);
+          await copyTextWithFallback(text);
           button.textContent = "Copiado";
           button.classList.add("is-copied");
           if (liveStatus) liveStatus.textContent = "Prompt copiado al portapapeles.";
@@ -983,7 +1830,8 @@
           }, 2200);
         } catch {
           if (liveStatus) {
-            liveStatus.textContent = "No se pudo copiar automáticamente; selecciona el texto manualmente.";
+            liveStatus.textContent =
+              "No se pudo copiar automáticamente; selecciona el texto manualmente.";
           }
         }
       });
@@ -991,7 +1839,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Sidebar Active Section Tracking (Progressive Enhancement)
+     16. Sidebar Active Section Tracking (Progressive Enhancement)
      ------------------------------------------------------------------------ */
   function initSidebarActiveTracking() {
     if (typeof IntersectionObserver !== "function") return;
@@ -1037,13 +1885,21 @@
   /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
+  const progressStore = createProgressStore();
+
   initScrollProgressFallback();
   initThemeToggle();
+  initReadingPrefs();
   initResponsiveNavbar();
   initDialogAndInvokerFallbacks();
   initAccordionSync();
   initGlobalSearch();
-  initStudyProgress();
+  initStudyProgress(progressStore);
+  initChapterReadTracking(progressStore);
+  initYouTubeFacades();
+  initTemperatureSim();
+  initPromptLab();
+  initGlossaryFlashcards(progressStore);
   initCopyPromptButtons();
   initSidebarActiveTracking();
 })();

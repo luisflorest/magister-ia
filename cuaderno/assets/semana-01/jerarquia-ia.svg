@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-jerarquia d-jerarquia">
+  <title id="t-jerarquia">Dónde se ubica la IA generativa dentro de la Inteligencia Artificial</title>
+  <desc id="d-jerarquia">Diagrama editorial concéntrico: Inteligencia artificial contiene Aprendizaje automático, que contiene Aprendizaje profundo, que contiene IA generativa, que contiene Modelos de lenguaje grandes (LLM), cada uno con un ejemplo de banca minorista.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .ring-1 { fill: #efe9dc; stroke: #8d9eab; stroke-width: 1.5; }
+      .ring-2 { fill: #e5eee9; stroke: #4b8a84; stroke-width: 1.5; }
+      .ring-3 { fill: #d7eae6; stroke: #1e7d78; stroke-width: 1.5; }
+      .ring-4 { fill: #f6e4d5; stroke: #c25e28; stroke-width: 1.75; }
+      .ring-5 { fill: #142236; stroke: #0d736f; stroke-width: 2; }
+      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 14px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-inv { font: 700 15px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .sub { font: 400 12.5px "Segoe UI", system-ui, sans-serif; fill: #44566a; }
+      .sub-inv { font: 400 12px "Segoe UI", system-ui, sans-serif; fill: #cfe6e3; }
+      .tag { font: 700 11px "Segoe UI", system-ui, sans-serif; fill: #c25e28; }
+      .line { stroke: #8d9eab; stroke-width: 1.25; stroke-dasharray: 4 4; fill: none; }
+      .dot-teal { fill: #0d736f; }
+      .dot-terra { fill: #c25e28; }
+      .dot-navy { fill: #142236; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="14"/>
+  <text class="kicker" x="32" y="38">MAPA CONCEPTUAL · SECCIÓN 2</text>
+  <text class="h1" x="32" y="66">De lo general a lo particular en banca</text>
+
+  <!-- Nested architectural boxes (left) -->
+  <rect class="ring-1" x="32" y="88" width="470" height="320" rx="14"/>
+  <text class="lbl" x="50" y="114">1. Inteligencia artificial</text>
+  <text class="sub" x="234" y="114">Sistemas que ejecutan tareas cognitivas</text>
+
+  <rect class="ring-2" x="50" y="130" width="434" height="262" rx="12"/>
+  <text class="lbl" x="68" y="156">2. Aprendizaje automático (ML)</text>
+  <text class="sub" x="290" y="156">Aprende patrones de datos</text>
+
+  <rect class="ring-3" x="68" y="172" width="398" height="204" rx="10"/>
+  <text class="lbl" x="86" y="198">3. Aprendizaje profundo</text>
+  <text class="sub" x="266" y="198">Redes neuronales multicapa</text>
+
+  <rect class="ring-4" x="86" y="214" width="362" height="146" rx="10"/>
+  <text class="lbl" x="104" y="240">4. IA generativa</text>
+  <text class="sub" x="228" y="240">Crea texto, imagen, audio o código</text>
+
+  <rect class="ring-5" x="104" y="258" width="326" height="86" rx="8"/>
+  <text class="lbl-inv" x="122" y="287">5. Modelo de lenguaje grande (LLM)</text>
+  <text class="sub-inv" x="122" y="309">Motor detrás de ChatGPT, Claude, Gemini y Copilot</text>
+  <text class="sub-inv" x="122" y="328">Entrega lenguaje flexible · requiere verificación</text>
+
+  <!-- Right callout legend: Predictivo vs Generativo -->
+  <path class="line" d="M 484 152 L 538 152"/>
+  <circle class="dot-teal" cx="538" cy="152" r="4"/>
+  <rect x="552" y="102" width="336" height="122" rx="10" fill="#fffdf8" stroke="#d5cfc2" stroke-width="1.25"/>
+  <text class="kicker" x="570" y="126">MODELO PREDICTIVO CLÁSICO (ML)</text>
+  <text class="lbl" x="570" y="150">Entrega un número o categoría</text>
+  <text class="sub" x="570" y="173">• Ejemplo: probabilidad de fuga o fraude (0–100%)</text>
+  <text class="sub" x="570" y="193">• Se evalúa con métricas exactas (Semana 2)</text>
+  <text class="sub" x="570" y="211">• Ideal para priorizar listas de clientes</text>
+
+  <path class="line" d="M 430 300 L 538 300"/>
+  <circle class="dot-terra" cx="538" cy="300" r="4"/>
+  <rect x="552" y="246" width="336" height="142" rx="10" fill="#fffdf8" stroke="#c25e28" stroke-width="1.4"/>
+  <text class="tag" x="570" y="270">MODELO GENERATIVO (LLM)</text>
+  <text class="lbl" x="570" y="294">Entrega lenguaje natural</text>
+  <text class="sub" x="570" y="317">• Ejemplo: borrador de respuesta a un reclamo</text>
+  <text class="sub" x="570" y="337">• Resumir fichas de iniciativas o minutas</text>
+  <text class="sub" x="570" y="357">• Más flexible, pero más difícil de evaluar</text>
+  <text class="sub" x="570" y="375">• Exige delimitar fuentes y revisión humana</text>
+</svg>

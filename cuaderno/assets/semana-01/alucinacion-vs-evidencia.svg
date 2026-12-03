@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="t-aluc d-aluc">
+  <title id="t-aluc">Alucinación frente a respuesta fundamentada en banca</title>
+  <desc id="d-aluc">Infografía de dos paneles: a la izquierda Lo plausible sin fuente verificada, donde un LLM inventa una circular con tono seguro; a la derecha Lo fundamentado con documento adjunto, permiso para decir sin dato y revisión humana.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .panel-l { fill: #fffaf6; stroke: #d89b79; stroke-width: 1.5; }
+      .panel-r { fill: #f7fcfa; stroke: #63aba3; stroke-width: 1.5; }
+      .badge-l { fill: #fae6d9; }
+      .badge-r { fill: #d8f0eb; }
+      .btxt-l { font: 700 11.5px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #9c4317; }
+      .btxt-r { font: 700 11.5px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0a5854; }
+      .title { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; }
+      .body { font: 400 13px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .strong { font: 700 13px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .quote-l { fill: #fffdf8; stroke: #c25e28; stroke-width: 1.25; stroke-dasharray: 5 4; }
+      .quote-r { fill: #fffdf8; stroke: #0d736f; stroke-width: 1.5; }
+      .mono { font: 600 12.5px Consolas, "Courier New", monospace; fill: #142236; }
+      .warn { fill: #c25e28; }
+      .ok { fill: #0d736f; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="430" rx="14"/>
+  <text class="kicker" x="32" y="38">SECCIÓN 3.7 · ALUCINACIONES</text>
+  <text class="h1" x="32" y="66">El modelo predice lo plausible, no lo verdadero</text>
+
+  <!-- Left panel: Plausible / Hallucination -->
+  <rect class="panel-l" x="32" y="88" width="414" height="314" rx="12"/>
+  <rect class="badge-l" x="52" y="108" width="166" height="24" rx="12"/>
+  <text class="btxt-l" x="66" y="124">LO PLAUSIBLE · RIESGO</text>
+  <text class="title" x="52" y="158">Sin fuente ni permiso para dudar</text>
+
+  <rect class="quote-l" x="52" y="176" width="374" height="92" rx="8"/>
+  <text class="mono" x="68" y="201">«Según la Circular CMF N° 2.419 de 2026,</text>
+  <text class="mono" x="68" y="221">el plazo máximo de respuesta es 48 horas.»</text>
+  <circle class="warn" cx="76" cy="248" r="8"/>
+  <text x="73" y="252" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">!</text>
+  <text class="body" x="92" y="252" fill="#9c4317">Suena formal, pero el número puede no existir.</text>
+
+  <text class="strong" x="52" y="296">Por qué ocurre:</text>
+  <text class="body" x="52" y="318">• Completa el patrón más probable en español bancario.</text>
+  <text class="body" x="52" y="340">• No distingue un dato memorizado de uno inventado.</text>
+  <text class="body" x="52" y="362">• Cifras, fechas y normas son el punto más frágil.</text>
+  <text class="body" x="52" y="384">• Sin evidencia adjunta, «inventar» puntúa como responder.</text>
+
+  <!-- Right panel: Grounded / Verified -->
+  <rect class="panel-r" x="474" y="88" width="414" height="314" rx="12"/>
+  <rect class="badge-r" x="494" y="108" width="212" height="24" rx="12"/>
+  <text class="btxt-r" x="508" y="124">LO FUNDAMENTADO · CONTROL</text>
+  <text class="title" x="494" y="158">Con fuente delimitada y revisión</text>
+
+  <rect class="quote-r" x="494" y="176" width="374" height="92" rx="8"/>
+  <text class="mono" x="510" y="201">«La ficha adjunta indica objetivo y canal,</text>
+  <text class="mono" x="510" y="221">pero el plazo aparece como: [sin dato].»</text>
+  <circle class="ok" cx="518" cy="248" r="8"/>
+  <path d="M514 248 l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="body" x="534" y="252" fill="#0a5854">Cita el insumo y declara explícitamente el faltante.</text>
+
+  <text class="strong" x="494" y="296">Tres barreras prácticas:</text>
+  <text class="body" x="494" y="318">1. Entrega el documento o activa búsqueda con cita.</text>
+  <text class="body" x="494" y="340">2. Autoriza al modelo: «si falta un dato, escribe sin dato».</text>
+  <text class="body" x="494" y="362">3. Verifica cifras y normas contra la fuente original.</text>
+  <text class="body" x="494" y="384">Regla de oro: el modelo propone, la persona responde.</text>
+</svg>

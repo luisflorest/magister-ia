@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="t-eco d-eco">
+  <title id="t-eco">Los cuatro asistentes del programa según datos y entorno</title>
+  <desc id="d-eco">Cuadrante comparativo de ChatGPT, Claude, Gemini y Microsoft Copilot con sus fortalezas principales y contexto de uso recomendado en banca.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .card { fill: #fffdf8; stroke: #d7d0c2; stroke-width: 1.4; }
+      .card-corp { fill: #f3faf8; stroke: #0d736f; stroke-width: 2; }
+      .name { font: 700 18px Georgia, "Times New Roman", serif; fill: #142236; }
+      .org { font: 600 11.5px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.06em; fill: #5a6d80; text-transform: uppercase; }
+      .body { font: 400 13px "Segoe UI", system-ui, sans-serif; fill: #35495e; }
+      .pill { fill: #efe9dc; }
+      .pill-corp { fill: #d4efe9; }
+      .ptxt { font: 700 11.5px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .ptxt-corp { font: 700 11.5px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .foot { font: 600 12px "Segoe UI", system-ui, sans-serif; fill: #4a5d72; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="420" rx="14"/>
+  <text class="kicker" x="32" y="38">SECCIÓN 4 · MODELO VS. ASISTENTE</text>
+  <text class="h1" x="32" y="66">Elegir por datos, integración, tarea y límites</text>
+
+  <!-- 1. ChatGPT -->
+  <rect class="card" x="32" y="88" width="416" height="138" rx="12"/>
+  <circle cx="64" cy="122" r="16" fill="#e6f0f4" stroke="#3a5f82" stroke-width="1.5"/>
+  <circle cx="64" cy="122" r="6" fill="#3a5f82"/>
+  <text class="name" x="92" y="121">ChatGPT</text>
+  <text class="org" x="92" y="138">OPENAI</text>
+  <text class="body" x="52" y="166">Fuerte en uso general, voz, proyectos y ecosistema amplio.</text>
+  <rect class="pill" x="52" y="182" width="246" height="26" rx="13"/>
+  <text class="ptxt" x="66" y="199">Entorno: estudio personal y práctica</text>
+
+  <!-- 2. Claude -->
+  <rect class="card" x="472" y="88" width="416" height="138" rx="12"/>
+  <circle cx="504" cy="122" r="16" fill="#f7e8dc" stroke="#c25e28" stroke-width="1.5"/>
+  <rect x="498" y="116" width="12" height="12" rx="2" fill="#c25e28"/>
+  <text class="name" x="532" y="121">Claude</text>
+  <text class="org" x="532" y="138">ANTHROPIC</text>
+  <text class="body" x="492" y="166">Fuerte en redacción, documentos largos, skills y código.</text>
+  <rect class="pill" x="492" y="182" width="268" height="26" rx="13"/>
+  <text class="ptxt" x="506" y="199">Entorno: análisis, tutoría y desarrollo</text>
+
+  <!-- 3. Gemini -->
+  <rect class="card" x="32" y="244" width="416" height="138" rx="12"/>
+  <circle cx="64" cy="278" r="16" fill="#eaf0f9" stroke="#3b63a8" stroke-width="1.5"/>
+  <polygon points="64,268 68,274 74,278 68,282 64,288 60,282 54,278 60,274" fill="#3b63a8"/>
+  <text class="name" x="92" y="277">Gemini</text>
+  <text class="org" x="92" y="294">GOOGLE</text>
+  <text class="body" x="52" y="322">Fuerte en Google Workspace, búsqueda y multimodalidad.</text>
+  <rect class="pill" x="52" y="338" width="252" height="26" rx="13"/>
+  <text class="ptxt" x="66" y="355">Entorno: organizaciones con Google</text>
+
+  <!-- 4. Microsoft Copilot (highlighted corporate) -->
+  <rect class="card-corp" x="472" y="244" width="416" height="138" rx="12"/>
+  <circle cx="504" cy="278" r="16" fill="#d4efe9" stroke="#0d736f" stroke-width="1.5"/>
+  <path d="M504 268 l9 4 v6 c0 5-3.8 8.6-9 10 c-5.2-1.4-9-5-9-10 v-6 z" fill="#0d736f"/>
+  <text class="name" x="532" y="277">Microsoft Copilot</text>
+  <text class="org" x="532" y="294">MICROSOFT 365 · ENTORNO BANCO</text>
+  <text class="body" x="492" y="322">Integrado a Outlook, Teams y M365 con resguardo corporativo.</text>
+  <rect class="pill-corp" x="492" y="338" width="318" height="26" rx="13"/>
+  <text class="ptxt-corp" x="506" y="355">Único entorno autorizado para material laboral</text>
+
+  <text class="foot" x="32" y="404">Orden de decisión: 1. Política de datos  →  2. Dónde vive la información  →  3. Tipo de tarea  →  4. Costo y licencia</text>
+</svg>

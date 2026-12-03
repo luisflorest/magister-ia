@@ -12,7 +12,7 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.">
+  <meta name="description" content="Tu escritorio de estudio: apuntes interactivos, práctica guiada y seguimiento real semana a semana.">
   <title>Cuaderno de estudio · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
@@ -57,15 +57,31 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Cuaderno de estudio</span>
-    <h1>IA aplicada a banca</h1>
-    <p>Apuntes de las 20 semanas del programa de IA aplicada a banca minorista y gestión de iniciativas.</p>
-<div class="hero-actions">
-  <a class="btn-primary" href="semana-01.html">Abrir semana 1</a>
-  <a class="btn-secondary" href="bitacora.html">Ver bitácora y brechas</a>
-</div>
+<header class="desk-hero">
+  <div class="wrap study-desk">
+    <div class="desk-main">
+      <span class="eyebrow">PROGRAMA AUTODIDACTA · 20 SEMANAS</span>
+      <h1>IA aplicada a banca</h1>
+      <p>Tu escritorio de estudio: apuntes interactivos, práctica guiada y seguimiento real semana a semana.</p>
+      <div class="active-week-card">
+        <h2>Semana 1 en curso · Fundamentos I</h2>
+        <p id="desk-next-step" data-next-step>Siguiente paso: 1. Lectura del apunte y ruta mínima (1 h)</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="semana-01.html">Continuar Semana 1</a>
+          <a class="btn-secondary" href="bitacora.html">Bitácora y brechas</a>
+        </div>
+      </div>
+    </div>
+    <section class="desk-progress-card" aria-labelledby="progreso-global-title">
+      <h2 id="progreso-global-title">Tu avance real</h2>
+      <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
+      <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas logradas · 0 de 120 hitos</p>
+      <div class="desk-stats">
+        <div><strong data-stat-weeks>0/20</strong><span>Semanas logradas</span></div>
+        <div><strong data-stat-steps>0/120</strong><span>Hitos completados</span></div>
+        <div><strong data-stat-gaps>0/11</strong><span>Brechas cerradas</span></div>
+      </div>
+    </section>
   </div>
 </header>
 <div class="wrap index-layout" id="malla">
@@ -81,198 +97,376 @@
     </nav>
   </aside>
   <div>
-<section class="progress-panel" aria-labelledby="progreso-global-title">
-  <h2 id="progreso-global-title">Avance del programa</h2>
-  <progress id="global-progress" max="120" value="0" aria-labelledby="progreso-global-title"></progress>
-  <p id="global-progress-text" class="progress-meta" role="status" aria-live="polite">0 de 20 semanas completadas (0 de 120 hitos)</p>
-
-</section>
-    <section class="block" id="fundamentos">
+    <section class="block" id="fundamentos" data-block="fundamentos">
+      <span class="eyebrow">Semanas 1 a 4</span>
       <h2>Fundamentos y gobierno</h2>
       <ul class="week-list">
-        <li data-week-card="01">
-          <a href="semana-01.html">
-            <span class="week-num">Semana 1</span>
-            <strong class="week-title">Cómo funciona un LLM<small class="week-status-line">Apunte completo · 17-11-2026</small></strong>
-            <span class="week-badge badge-complete">Completo</span>
-            <span class="week-progress-pill" data-week-progress="01" aria-label="Progreso semana 1">0/6</span>
+        <li data-week-card="01" data-study-state="idle">
+          <a href="semana-01.html" class="week-card-link">
+            <span class="week-num">Sem. 01</span>
+            <span class="week-info">
+              <strong class="week-title">Cómo funciona un LLM</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 17-11-2026</span>
+                <span class="pilot-tag">Edición interactiva</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="01">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="01" aria-label="Progreso semana 1">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="01"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="02">
-          <a href="semana-02.html">
-            <span class="week-num">Semana 2</span>
-            <strong class="week-title">Machine learning y datos para gestores<small class="week-status-line">Apunte completo · 19-11-2026</small></strong>
-            <span class="week-badge badge-complete">Completo</span>
-            <span class="week-progress-pill" data-week-progress="02" aria-label="Progreso semana 2">0/6</span>
+        <li data-week-card="02" data-study-state="idle">
+          <a href="semana-02.html" class="week-card-link">
+            <span class="week-num">Sem. 02</span>
+            <span class="week-info">
+              <strong class="week-title">Machine learning y datos para gestores</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 19-11-2026</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="02">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="02" aria-label="Progreso semana 2">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="02"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="03">
-          <a href="semana-03.html">
-            <span class="week-num">Semana 3</span>
-            <strong class="week-title">Datos, regulación chilena y control de acceso<small class="week-status-line">Apunte completo · 22-11-2026</small></strong>
-            <span class="week-badge badge-complete">Completo</span>
-            <span class="week-progress-pill" data-week-progress="03" aria-label="Progreso semana 3">0/6</span>
+        <li data-week-card="03" data-study-state="idle">
+          <a href="semana-03.html" class="week-card-link">
+            <span class="week-num">Sem. 03</span>
+            <span class="week-info">
+              <strong class="week-title">Datos, regulación chilena y control de acceso</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="03">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="03" aria-label="Progreso semana 3">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="03"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="04">
-          <a href="semana-04.html">
-            <span class="week-num">Semana 4</span>
-            <strong class="week-title">Microsoft 365 Copilot y Google Workspace<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="04" aria-label="Progreso semana 4">0/6</span>
+        <li data-week-card="04" data-study-state="idle">
+          <a href="semana-04.html" class="week-card-link">
+            <span class="week-num">Sem. 04</span>
+            <span class="week-info">
+              <strong class="week-title">Microsoft 365 Copilot y Google Workspace</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="04">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="04" aria-label="Progreso semana 4">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="04"></span></span>
+            </span>
           </a>
         </li>
       </ul>
     </section>
-    <section class="block" id="agentes">
+    <section class="block" id="agentes" data-block="agentes">
+      <span class="eyebrow">Semanas 5 a 9</span>
       <h2>Agentes y evaluación</h2>
       <ul class="week-list">
-        <li data-week-card="05">
-          <a href="semana-05.html">
-            <span class="week-num">Semana 5</span>
-            <strong class="week-title">Herramientas, MCP, memoria y planificación<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="05" aria-label="Progreso semana 5">0/6</span>
+        <li data-week-card="05" data-study-state="idle">
+          <a href="semana-05.html" class="week-card-link">
+            <span class="week-num">Sem. 05</span>
+            <span class="week-info">
+              <strong class="week-title">Herramientas, MCP, memoria y planificación</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="05">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="05" aria-label="Progreso semana 5">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="05"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="06">
-          <a href="semana-06.html">
-            <span class="week-num">Semana 6</span>
-            <strong class="week-title">Claude, carpetas, conectores y skills<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="06" aria-label="Progreso semana 6">0/6</span>
+        <li data-week-card="06" data-study-state="idle">
+          <a href="semana-06.html" class="week-card-link">
+            <span class="week-num">Sem. 06</span>
+            <span class="week-info">
+              <strong class="week-title">Claude, carpetas, conectores y skills</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="06">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="06" aria-label="Progreso semana 6">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="06"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="07">
-          <a href="semana-07.html">
-            <span class="week-num">Semana 7</span>
-            <strong class="week-title">Codex, Antigravity y Claude Code<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="07" aria-label="Progreso semana 7">0/6</span>
+        <li data-week-card="07" data-study-state="idle">
+          <a href="semana-07.html" class="week-card-link">
+            <span class="week-num">Sem. 07</span>
+            <span class="week-info">
+              <strong class="week-title">Codex, Antigravity y Claude Code</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="07">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="07" aria-label="Progreso semana 7">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="07"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="08">
-          <a href="semana-08.html">
-            <span class="week-num">Semana 8</span>
-            <strong class="week-title">OpenClaw, autonomía y permisos<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="08" aria-label="Progreso semana 8">0/6</span>
+        <li data-week-card="08" data-study-state="idle">
+          <a href="semana-08.html" class="week-card-link">
+            <span class="week-num">Sem. 08</span>
+            <span class="week-info">
+              <strong class="week-title">OpenClaw, autonomía y permisos</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="08">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="08" aria-label="Progreso semana 8">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="08"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="09">
-          <a href="semana-09.html">
-            <span class="week-num">Semana 9</span>
-            <strong class="week-title">Casos de prueba, métricas y regresión<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="09" aria-label="Progreso semana 9">0/6</span>
+        <li data-week-card="09" data-study-state="idle">
+          <a href="semana-09.html" class="week-card-link">
+            <span class="week-num">Sem. 09</span>
+            <span class="week-info">
+              <strong class="week-title">Casos de prueba, métricas y regresión</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="09">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="09" aria-label="Progreso semana 9">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="09"></span></span>
+            </span>
           </a>
         </li>
       </ul>
     </section>
-    <section class="block" id="automatizacion">
+    <section class="block" id="automatizacion" data-block="automatizacion">
+      <span class="eyebrow">Semanas 10 a 13</span>
       <h2>Automatización</h2>
       <ul class="week-list">
-        <li data-week-card="10">
-          <a href="semana-10.html">
-            <span class="week-num">Semana 10</span>
-            <strong class="week-title">APIs, webhooks, JSON y Make<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="10" aria-label="Progreso semana 10">0/6</span>
+        <li data-week-card="10" data-study-state="idle">
+          <a href="semana-10.html" class="week-card-link">
+            <span class="week-num">Sem. 10</span>
+            <span class="week-info">
+              <strong class="week-title">APIs, webhooks, JSON y Make</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="10">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="10" aria-label="Progreso semana 10">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="10"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="11">
-          <a href="semana-11.html">
-            <span class="week-num">Semana 11</span>
-            <strong class="week-title">n8n I · Flujos y manejo de errores<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="11" aria-label="Progreso semana 11">0/6</span>
+        <li data-week-card="11" data-study-state="idle">
+          <a href="semana-11.html" class="week-card-link">
+            <span class="week-num">Sem. 11</span>
+            <span class="week-info">
+              <strong class="week-title">n8n I · Flujos y manejo de errores</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="11">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="11" aria-label="Progreso semana 11">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="11"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="12">
-          <a href="semana-12.html">
-            <span class="week-num">Semana 12</span>
-            <strong class="week-title">n8n II con IA y Botpress<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="12" aria-label="Progreso semana 12">0/6</span>
+        <li data-week-card="12" data-study-state="idle">
+          <a href="semana-12.html" class="week-card-link">
+            <span class="week-num">Sem. 12</span>
+            <span class="week-info">
+              <strong class="week-title">n8n II con IA y Botpress</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="12">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="12" aria-label="Progreso semana 12">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="12"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="13">
-          <a href="semana-13.html">
-            <span class="week-num">Semana 13</span>
-            <strong class="week-title">Power Automate I con Microsoft 365<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="13" aria-label="Progreso semana 13">0/6</span>
+        <li data-week-card="13" data-study-state="idle">
+          <a href="semana-13.html" class="week-card-link">
+            <span class="week-num">Sem. 13</span>
+            <span class="week-info">
+              <strong class="week-title">Power Automate I con Microsoft 365</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="13">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="13" aria-label="Progreso semana 13">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="13"></span></span>
+            </span>
           </a>
         </li>
       </ul>
     </section>
-    <section class="block" id="empresa">
+    <section class="block" id="empresa" data-block="empresa">
+      <span class="eyebrow">Semanas 14 a 16</span>
       <h2>IA en la empresa</h2>
       <ul class="week-list">
-        <li data-week-card="14">
-          <a href="semana-14.html">
-            <span class="week-num">Semana 14</span>
-            <strong class="week-title">API de Claude con Python y RAG<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="14" aria-label="Progreso semana 14">0/6</span>
+        <li data-week-card="14" data-study-state="idle">
+          <a href="semana-14.html" class="week-card-link">
+            <span class="week-num">Sem. 14</span>
+            <span class="week-info">
+              <strong class="week-title">API de Claude con Python y RAG</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="14">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="14" aria-label="Progreso semana 14">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="14"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="15">
-          <a href="semana-15.html">
-            <span class="week-num">Semana 15</span>
-            <strong class="week-title">Copilot Studio · Agentes, conocimiento y temas<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="15" aria-label="Progreso semana 15">0/6</span>
+        <li data-week-card="15" data-study-state="idle">
+          <a href="semana-15.html" class="week-card-link">
+            <span class="week-num">Sem. 15</span>
+            <span class="week-info">
+              <strong class="week-title">Copilot Studio · Agentes, conocimiento y temas</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="15">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="15" aria-label="Progreso semana 15">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="15"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="16">
-          <a href="semana-16.html">
-            <span class="week-num">Semana 16</span>
-            <strong class="week-title">Acciones para agentes y gobierno de flujos<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="16" aria-label="Progreso semana 16">0/6</span>
+        <li data-week-card="16" data-study-state="idle">
+          <a href="semana-16.html" class="week-card-link">
+            <span class="week-num">Sem. 16</span>
+            <span class="week-info">
+              <strong class="week-title">Acciones para agentes y gobierno de flujos</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="16">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="16" aria-label="Progreso semana 16">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="16"></span></span>
+            </span>
           </a>
         </li>
       </ul>
     </section>
-    <section class="block" id="estrategia">
+    <section class="block" id="estrategia" data-block="estrategia">
+      <span class="eyebrow">Semanas 17 a 18</span>
       <h2>Prototipado y estrategia</h2>
       <ul class="week-list">
-        <li data-week-card="17">
-          <a href="semana-17.html">
-            <span class="week-num">Semana 17</span>
-            <strong class="week-title">Lovable o Replit y análisis de campañas<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="17" aria-label="Progreso semana 17">0/6</span>
+        <li data-week-card="17" data-study-state="idle">
+          <a href="semana-17.html" class="week-card-link">
+            <span class="week-num">Sem. 17</span>
+            <span class="week-info">
+              <strong class="week-title">Lovable o Replit y análisis de campañas</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="17">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="17" aria-label="Progreso semana 17">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="17"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="18">
-          <a href="semana-18.html">
-            <span class="week-num">Semana 18</span>
-            <strong class="week-title">Caso de negocio, costos y adopción<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="18" aria-label="Progreso semana 18">0/6</span>
+        <li data-week-card="18" data-study-state="idle">
+          <a href="semana-18.html" class="week-card-link">
+            <span class="week-num">Sem. 18</span>
+            <span class="week-info">
+              <strong class="week-title">Caso de negocio, costos y adopción</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="18">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="18" aria-label="Progreso semana 18">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="18"></span></span>
+            </span>
           </a>
         </li>
       </ul>
     </section>
-    <section class="block" id="proyecto">
+    <section class="block" id="proyecto" data-block="proyecto">
+      <span class="eyebrow">Semanas 19 a 20</span>
       <h2>Proyecto final</h2>
       <ul class="week-list">
-        <li data-week-card="19">
-          <a href="semana-19.html">
-            <span class="week-num">Semana 19</span>
-            <strong class="week-title">Construcción, pruebas y ficha pre-FUID<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="19" aria-label="Progreso semana 19">0/6</span>
+        <li data-week-card="19" data-study-state="idle">
+          <a href="semana-19.html" class="week-card-link">
+            <span class="week-num">Sem. 19</span>
+            <span class="week-info">
+              <strong class="week-title">Construcción, pruebas y ficha pre-FUID</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="19">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="19" aria-label="Progreso semana 19">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="19"></span></span>
+            </span>
           </a>
         </li>
-        <li data-week-card="20">
-          <a href="semana-20.html">
-            <span class="week-num">Semana 20</span>
-            <strong class="week-title">Defensa, evidencia y portafolio<small class="week-status-line">Versión preliminar · 22-11-2026</small></strong>
-            <span class="week-badge badge-prelim">Preliminar</span>
-            <span class="week-progress-pill" data-week-progress="20" aria-label="Progreso semana 20">0/6</span>
+        <li data-week-card="20" data-study-state="idle">
+          <a href="semana-20.html" class="week-card-link">
+            <span class="week-num">Sem. 20</span>
+            <span class="week-info">
+              <strong class="week-title">Defensa, evidencia y portafolio</strong>
+              <span class="week-meta-row">
+                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="draft-tag">Borrador</span>
+              </span>
+            </span>
+            <span class="week-study-col">
+              <span class="study-state-badge" data-week-state="20">Sin iniciar</span>
+              <span class="week-progress-pill" data-week-progress="20" aria-label="Progreso semana 20">0/6</span>
+              <span class="mini-bar" aria-hidden="true"><span class="mini-bar-fill" data-week-bar="20"></span></span>
+            </span>
           </a>
         </li>
       </ul>
