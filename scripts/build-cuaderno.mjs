@@ -723,8 +723,9 @@ const cycleSteps = [
   ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
 ];
 
-function cycleHtml({ week, number }) {
-  return `<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="${week}">
+function cycleHtml({ week, number }, immersive = false) {
+  const skip = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+  return `<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="${week}"${skip}>
   <h2 id="ciclo-heading">Seguimiento de la semana ${number}</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -779,7 +780,8 @@ function tutorHtml(blocks, context) {
   for (const [oldText, newText] of context.edition?.tutorReplacements ?? []) prompt = prompt.replace(oldText, newText);
   if (!prompt) throw new Error(`Semana ${context.week}: prompt vacío`);
   const id = `prompt-w${context.week}`;
-  return `<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+  const skip = context.immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+  return `<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading"${skip}>
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="${id}">Copiar prompt</button>
@@ -850,16 +852,37 @@ function editorialHero({ week, eyebrow, title, lead, extra, artwork }) {
 </header>`;
 }
 
-const comfortBar = chapterCount => `    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+const comfortBar = (chapterCount, immersive = false) => {
+  const ttsControls = immersive ? `
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>` : '';
+  const statusBar = immersive ? `
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+      </div>
+    </div>` : '';
+  const barAttrs = immersive ? ' data-nosnippet' : '';
+  return `    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura"${barAttrs}>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
         <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
-      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>${ttsControls}
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de ${chapterCount} secciones leídas</span>
-    </div>`;
+    </div>${statusBar}`;
+};
 
 function editorialFigure(week, { file, alt, caption }) {
   return `<figure class="editorial-figure" role="region" tabindex="0" aria-label="${escapeHtml(alt)}">
@@ -868,9 +891,10 @@ function editorialFigure(week, { file, alt, caption }) {
 </figure>`;
 }
 
-function youtubeFacade({ id, title, duration, description }) {
+function youtubeFacade({ id, title, duration, description }, immersive = false) {
   const label = escapeHtml(title);
-  return `<div class="yt-facade" data-yt-id="${id}" data-yt-title="${label}">
+  const skip = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+  return `<div class="yt-facade" data-yt-id="${id}" data-yt-title="${label}"${skip}>
   <button type="button" class="yt-trigger" aria-label="Reproducir video: ${label}">
     <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -889,22 +913,31 @@ function renderSupplements(components, context) {
       case 'figure':
         return editorialFigure(context.week, component);
       case 'lab':
-        return component.html;
+        return context.immersive
+          ? component.html.replace('<section class="interactive-lab"', '<section class="interactive-lab" data-nosnippet data-tts-skip="true"')
+          : component.html;
       case 'video':
         context.videoIds.add('youtube:' + component.id);
         if (component.inBibliography) context.bibliographyVideos.push(component);
-        return youtubeFacade(component);
-      case 'video-grid':
-        return `<div class="yt-grid">\n${renderSupplements(component.videos, context)}\n</div>`;
+        return youtubeFacade(component, context.immersive);
+      case 'video-grid': {
+        const skip = context.immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+        return `<div class="yt-grid"${skip}>\n${renderSupplements(component.videos, context)}\n</div>`;
+      }
       default:
         throw new Error(`Suplemento no reconocido: ${component.type}`);
     }
   }).join('\n');
 }
 
-function visualJump(jump) {
-  if (typeof jump === 'string') return jump;
-  return `<nav aria-label="Esquemas y laboratorios de la semana">
+function visualJump(jump, immersive = false) {
+  if (typeof jump === 'string') {
+    return immersive
+      ? jump.replace('<nav ', '<nav data-tts-skip="true" ')
+      : jump;
+  }
+  const skip = immersive ? ' data-tts-skip="true"' : '';
+  return `<nav aria-label="Esquemas y laboratorios de la semana"${skip}>
   <ul class="viz-jump" role="list">
 ${jump.map(([id, label]) => `    <li><a href="#${escapeHtml(id)}">${escapeHtml(label)}</a></li>`).join('\n')}
   </ul>
@@ -922,14 +955,15 @@ ${paragraphs.map(paragraph => `  <p>${updateParagraph(paragraph)}</p>`).join('\n
 </div>`;
 }
 
-function glossaryHtml(week, table, cards) {
+function glossaryHtml(week, table, cards, immersive = false) {
   const [first] = cards;
-  return `<div class="view-switch" role="group" aria-label="Vista del glosario">
+  const skip = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+  return `<div class="view-switch" role="group" aria-label="Vista del glosario"${skip}>
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (${cards.length})</button>
 </div>
 ${table}
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w${week}-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w${week}-" hidden${skip}>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">${escapeHtml(first.term)}</span>
     <span class="flashcard-back">${escapeHtml(first.definition)}</span>
@@ -944,8 +978,14 @@ ${table}
 </div>`;
 }
 
-function chapterFooter(week, id) {
-  return `<div class="chapter-footer">
+function chapterFooter(week, id, immersive = false) {
+  const attrs = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+  const listenBtn = immersive ? `
+  <button type="button" class="chapter-listen-btn" data-tts-section="${id}" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>` : '';
+  return `<div class="chapter-footer"${attrs}>${listenBtn}
   <button type="button" class="chapter-read-btn" data-chapter-read="w${week}-${id}" data-chapter-anchor="${id}" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -956,8 +996,9 @@ function chapterFooter(week, id) {
 function weekHtml(entry, entries, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
   const { update, history } = edition ?? {};
+  const immersive = number <= 4;
   const file = `semana-${week}.html`;
-  const context = { week, title, edition, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
+  const context = { week, title, edition, immersive, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();
   let chapterCount = 0;
   const indexItem = (type, title, snippet, id = '') => items.push({
@@ -1011,7 +1052,8 @@ function weekHtml(entry, entries, items) {
     if (id === 'autoevaluacion') return quizHtml(blocks, context);
     if (id === 'tutor') return tutorHtml(blocks, context);
     if (id === 'fuentes') {
-      return `<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+      const skip = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
+      return `<section class="study-chapter refs" id="fuentes"${skip}><h2>Bibliografía y ruta de lectura</h2>
 ${bibliographyHtml(entry.bibliography, blocks, context)}
 </section>`;
     }
@@ -1048,15 +1090,15 @@ ${contextParagraph}<p>${updateParagraph(update.paragraphs[0])}</p>
       return [html, ...visuals, supplements].filter(Boolean).join('\n');
     });
     if (glossary && cards.length === 0) throw new Error(`Semana ${week}: glosario vacío`);
-    const intro = edition?.visualJump && chapterNumber === '1' ? visualJump(edition.visualJump)
+    const intro = edition?.visualJump && chapterNumber === '1' ? visualJump(edition.visualJump, immersive)
       : renderSupplements(edition?.chapterIntros?.[chapterNumber], context);
     const chapterBody = body.join('\n');
     chapterCount++;
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
 ${intro}
-${glossary ? glossaryHtml(week, chapterBody, cards) : chapterBody}
-${chapterFooter(week, id)}
+${glossary ? glossaryHtml(week, chapterBody, cards, immersive) : chapterBody}
+${chapterFooter(week, id, immersive)}
 </section>`;
   });
 
@@ -1077,6 +1119,28 @@ ${chapterFooter(week, id)}
   anchors.set('ciclo', 'Seguimiento semanal');
   const metaDetails = [entry.wordTitle, info.BLOQUE, info.USO].filter(Boolean).join(' · ');
 
+  const neighborsNav = `    <nav class="neighbors" aria-label="Lecturas adyacentes">
+      ${neighbors.join('\n      ')}
+      <a href="index.html#malla">Volver a la malla</a>
+    </nav>`;
+  const readingRegion = immersive ? `  <div class="lesson-column">
+${comfortBar(chapterCount, true)}
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${content.join('\n')}
+${extras.map(({ html }) => html).join('\n')}
+${cycleHtml(entry, true)}
+    </article>
+${neighborsNav}
+  </div>` : `  <article class="reading" aria-label="Material de estudio">
+${comfortBar(chapterCount, false)}
+    <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${content.join('\n')}
+${extras.map(({ html }) => html).join('\n')}
+${cycleHtml(entry, false)}
+${neighborsNav}
+  </article>`;
+
   return pageHtml({ page: 'semana', week, title, description: subtitle, edition, content: `
 ${pageHero}
 ${prelim || update ? `<div class="wrap">${prelim}${update ? updateBanner(update) : ''}</div>` : ''}
@@ -1087,17 +1151,7 @@ ${prelim || update ? `<div class="wrap">${prelim}${update ? updateBanner(update)
 ${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(label)}</a>`).join('\n')}
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-${comfortBar(chapterCount)}
-    <p class="study-meta">${escapeHtml(metaDetails)}</p>
-${content.join('\n')}
-${extras.map(({ html }) => html).join('\n')}
-${cycleHtml(entry)}
-    <nav class="neighbors" aria-label="Lecturas adyacentes">
-      ${neighbors.join('\n      ')}
-      <a href="index.html#malla">Volver a la malla</a>
-    </nav>
-  </article>
+${readingRegion}
 </div>` });
 }
 

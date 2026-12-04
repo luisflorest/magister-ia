@@ -98,8 +98,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -107,12 +107,29 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Ofimática con IA · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Ofimática con IA · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-<nav aria-label="Esquemas y laboratorios de la semana">
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
   <ul class="viz-jump" role="list">
     <li><a href="#visual-permisos">Permisos en SharePoint</a></li>
     <li><a href="#visual-flujo">Ficha de flujo documentado</a></li>
@@ -129,7 +146,11 @@
 <li>Documentar un flujo de trabajo con IA de modo que otra persona lo pueda repetir y medir.</li>
 </ul></div>
 <p>Cierra un pendiente de la bitácora: qué es la función &quot;IQ&quot; de Copilot. También conecta con la semana 2 (cuándo no usar IA generativa y cómo medir) y con la semana 3 (clasificación de datos).</p>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -164,7 +185,11 @@
       <div class="details-body"><p>Distingue lo que Copilot Chat puede leer en el contexto abierto de lo que exigiría una búsqueda automática en el buzón. Piensa cómo reunir insumos autorizados para el resumen.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -194,7 +219,7 @@
   <img src="assets/semana-04/niveles-copilot-oversharing.svg" alt="Tres niveles de Copilot y un archivo de SharePoint expuesto por permisos demasiado amplios." loading="lazy" decoding="async">
   <figcaption>La sobreexposición empieza en el permiso. Revisa quién puede acceder al contenido y aplica las etiquetas que correspondan.</figcaption>
 </figure>
-<div class="yt-facade" data-yt-id="F1ARVMTBAak" data-yt-title="Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot &amp; Purview)">
+<div class="yt-facade" data-yt-id="F1ARVMTBAak" data-yt-title="Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot &amp; Purview)" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot &amp; Purview)">
     <img src="https://i.ytimg.com/vi/F1ARVMTBAak/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -216,7 +241,11 @@
       <div class="details-body"><p>Imagina un archivo de SharePoint compartido por error con toda la organización. Distingue respetar los permisos vigentes de comprobar que estén bien asignados.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -266,7 +295,7 @@
   <img src="assets/semana-04/frontera-irregular-flujo.svg" alt="Ejemplos de tareas de oficina a ambos lados de la frontera irregular y cálculo del ahorro neto." loading="lazy" decoding="async">
   <figcaption>Descuenta el tiempo de preparación con IA y el de corrección del tiempo que habría tomado la tarea sin IA.</figcaption>
 </figure>
-<div class="yt-facade" data-yt-id="dPJ6Bxsky0s" data-yt-title="Stanford Digital Economy Lab · Ethan Mollick: &quot;Navigating the Jagged Technological Frontier&quot;">
+<div class="yt-facade" data-yt-id="dPJ6Bxsky0s" data-yt-title="Stanford Digital Economy Lab · Ethan Mollick: &quot;Navigating the Jagged Technological Frontier&quot;" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Stanford Digital Economy Lab · Ethan Mollick: &quot;Navigating the Jagged Technological Frontier&quot;">
     <img src="https://i.ytimg.com/vi/dPJ6Bxsky0s/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -277,7 +306,7 @@
     <p>Ethan Mollick explica por qué conviene medir el desempeño de la IA tarea por tarea.</p>
   </div>
 </div>
-<section class="interactive-lab" data-sim="roi-ofimatica" aria-labelledby="sim-roi-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="roi-ofimatica" aria-labelledby="sim-roi-title">
   <span class="lab-kicker">Laboratorio interactivo · Frontera irregular y medición real</span>
   <h3 id="sim-roi-title">Calcula el ahorro neto real incluyendo la corrección</h3>
   <p class="lab-prompt">Elige una tarea de oficina bancaria y ajusta los tiempos reales para comprobar si el ahorro sobrevive a la revisión humana.</p>
@@ -299,7 +328,11 @@
   <div class="sim-metrics" data-roi-metrics></div>
   <p class="lab-feedback" data-roi-feedback role="status" aria-live="polite"></p>
 </section>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -347,7 +380,7 @@
   </div>
   <figcaption>Usa la ficha para que otra persona pueda repetir el flujo y comprobar su ahorro neto.</figcaption>
 </figure>
-<section class="interactive-lab" data-sim="flow-builder" aria-labelledby="sim-flow-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="flow-builder" aria-labelledby="sim-flow-title">
   <span class="lab-kicker">Laboratorio interactivo · Entregable de la semana</span>
   <h4 id="sim-flow-title">Construye y valida una ficha de flujo documentado</h4>
   <p class="lab-prompt">Completa los 7 campos de la tabla, revisa las alertas de gobierno (S3) y copia tu ficha lista en Markdown para el portafolio.</p>
@@ -383,7 +416,11 @@
   </div>
   <pre class="prompt-preview" data-flow-preview></pre>
 </section>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -400,7 +437,7 @@
 <li>Semana 3: Ley 21.719 / Ley 21.855 (vigencia 15-10-2027), secreto bancario, clasificación de datos, inyección de prompts.</li>
 <li>Semana 4: niveles de Copilot, permisos, frontera irregular y flujos documentados.</li>
 </ul>
-<section class="interactive-lab" data-sim="block1-exam" aria-labelledby="sim-exam-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="block1-exam" aria-labelledby="sim-exam-title">
   <span class="lab-kicker">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>
   <h3 id="sim-exam-title">Práctica a libro cerrado: 12 preguntas integradoras</h3>
   <p class="lab-prompt">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>
@@ -432,7 +469,11 @@
   </div>
   <p class="lab-feedback" data-exam-summary role="status" aria-live="polite"></p>
 </section>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -448,7 +489,11 @@
 <li>Las cifras se calculan con fórmulas o sistemas, no con el asistente.</li>
 <li>Cada flujo documentado incluye su ficha de riesgos.</li>
 </ul>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -458,7 +503,7 @@
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Glosario</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
 </div>
@@ -480,7 +525,7 @@
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w04-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w04-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Copilot Chat (Basic)</span>
     <span class="flashcard-back">Chat corporativo de Microsoft basado en la web y en lo que el usuario sube</span>
@@ -493,7 +538,11 @@
   </div>
   <script type="application/json" data-flashcards-data>[{"term":"Copilot Chat (Basic)","definition":"Chat corporativo de Microsoft basado en la web y en lo que el usuario sube"},{"term":"Microsoft 365 Copilot (Premium)","definition":"Licencia adicional que usa datos de trabajo y funciona dentro de las aplicaciones"},{"term":"Microsoft Graph","definition":"Capa que conecta correos, archivos, reuniones y chats de la organización"},{"term":"Work IQ","definition":"Capa de Microsoft 365 Copilot que trae contexto de los datos de trabajo"},{"term":"Fundamentación (grounding)","definition":"Basar la respuesta en fuentes concretas: web, archivos o datos de trabajo"},{"term":"Protección de datos empresarial","definition":"Compromisos contractuales que cubren prompts y respuestas con cuenta corporativa"},{"term":"Sobreexposición (oversharing)","definition":"Contenido con permisos más amplios de lo debido, que el asistente puede mostrar"},{"term":"Etiqueta de confidencialidad","definition":"Marca de Microsoft Purview que limita quién y qué puede usar un archivo"},{"term":"Frontera irregular","definition":"Límite desigual entre tareas que la IA hace bien y las que no"},{"term":"Flujo documentado","definition":"Receta repetible y medible de una tarea con IA"}]</script>
 </div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w04-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -601,7 +650,7 @@
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w04">Copiar prompt</button>
@@ -611,7 +660,7 @@
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 <p><strong>Entregable de la semana:</strong> tres flujos documentados de tu trabajo, con la ficha de la sección 5, usando solo datos ficticios o públicos en las pruebas. Cada flujo incluye el prompt completo, la medición de tiempo (sin IA, con IA y corrección) y su revisión de riesgos con el checklist de la semana 3. Después, el examen del bloque 1 con el evaluador externo.</p>
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer la página de Microsoft Learn sobre Copilot Chat (niveles, datos y agentes).</p><ul><li><a href="https://learn.microsoft.com/en-us/copilot/overview">Microsoft Learn. Microsoft 365 Copilot Chat: overview (actualizado el 17-11-2026). Inglés, con versión en español en el selector de idioma.</a></li></ul></li>
@@ -697,7 +746,7 @@
           <h2>Para recordar</h2>
           <p>Mide el tiempo de preparación junto con el tiempo de corrección. Ese total refleja mejor el aporte al flujo.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="04">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="04" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 4</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -710,12 +759,13 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-03.html"><small>Semana 3</small>Datos, regulación chilena y control de acceso</a>
       <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

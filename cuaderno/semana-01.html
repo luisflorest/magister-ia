@@ -93,8 +93,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -102,12 +102,29 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Fundamentos I · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Fundamentos I · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-<nav aria-label="Esquemas de la semana">
+<nav data-tts-skip="true" aria-label="Esquemas de la semana">
             <ul class="viz-jump" role="list">
               <li><a href="#visual-generacion">Generación de texto</a></li>
               <li><a href="#visual-entrenamiento">Entrenamiento e inferencia</a></li>
@@ -125,7 +142,11 @@
 <li>Escribir prompts con estructura, ejemplos y verificación, y convertir un prompt que funciona en una plantilla reutilizable.</li>
 </ul></div>
 <p>Cada sección termina con una pregunta de control. Al final hay un glosario, una autoevaluación de 10 preguntas y una bibliografía con recursos disponibles en internet para profundizar.</p>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -161,7 +182,11 @@
       <div class="details-body"><p>Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -237,8 +262,8 @@
             </div>
             <figcaption>Una instrucción nueva cambia la entrada de la inferencia y, por eso, puede cambiar la respuesta. <a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Karpathy · Introducción a los LLM</a></figcaption>
           </figure>
-<div class="yt-grid">
-<div class="yt-facade" data-yt-id="eiJUl90Qw38" data-yt-title="Andrej Karpathy · Introducción a los LLM (español)">
+<div class="yt-grid" data-nosnippet data-tts-skip="true">
+<div class="yt-facade" data-yt-id="eiJUl90Qw38" data-yt-title="Andrej Karpathy · Introducción a los LLM (español)" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Andrej Karpathy · Introducción a los LLM (español)">
     <img src="https://i.ytimg.com/vi/eiJUl90Qw38/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -249,7 +274,7 @@
     <p>Complementa secciones 2 y 3 · Ruta mínima esencial.</p>
   </div>
 </div>
-<div class="yt-facade" data-yt-id="wjZofJX0v4M" data-yt-title="3Blue1Brown · Transformers (capítulo 5)">
+<div class="yt-facade" data-yt-id="wjZofJX0v4M" data-yt-title="3Blue1Brown · Transformers (capítulo 5)" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · Transformers (capítulo 5)">
     <img src="https://i.ytimg.com/vi/wjZofJX0v4M/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -282,7 +307,7 @@
             </div>
             <figcaption>Un modelo de embeddings orientado a búsqueda semántica puede representar frases de intención similar como vectores cercanos. Los grupos son conceptuales. La calidad de la búsqueda se comprueba con consultas reales de prueba.</figcaption>
           </figure>
-<div class="yt-facade" data-yt-id="eMlx5fFNoYc" data-yt-title="3Blue1Brown · Atención en Transformers (capítulo 6)">
+<div class="yt-facade" data-yt-id="eMlx5fFNoYc" data-yt-title="3Blue1Brown · Atención en Transformers (capítulo 6)" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · Atención en Transformers (capítulo 6)">
     <img src="https://i.ytimg.com/vi/eMlx5fFNoYc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -316,7 +341,7 @@
           </figure>
 <h3 id="capitulo-3-6">3.6 Temperatura y variabilidad</h3>
 <p>El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La <strong>temperatura</strong> regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas.</p>
-<section class="interactive-lab" data-sim="temperature" aria-labelledby="sim-temp-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="temperature" aria-labelledby="sim-temp-title">
   <span class="lab-kicker">Laboratorio interactivo · Predicción y temperatura</span>
   <h4 id="sim-temp-title">Cómo cambia la elección del siguiente token</h4>
   <p class="lab-prompt">Contexto bancario: <q>El cliente reportó un cargo desconocido y el ejecutivo…</q></p>
@@ -360,7 +385,11 @@
       <div class="details-body"><p>Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -407,7 +436,11 @@
       <div class="details-body"><p>Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -466,7 +499,7 @@
 <h3 id="capitulo-5-3">5.3 De prompt a plantilla</h3>
 <p>Cuando un prompt funciona, conviene guardarlo como plantilla con espacios para completar. Es el paso previo a una skill, que se construye en la semana 6. Un ejemplo completo, con todas las piezas:</p>
 <div class="study-note"><p><strong>EJEMPLO DE PROMPT AVANZADO</strong></p><p>Actúa como analista de experiencia de clientes de un banco chileno. Voy a presentar en un comité la decisión de ampliar un piloto de bienvenida digital de 5 a 8 sucursales.<br><br>Compara las dos alternativas usando solo la información de &lt;ficha&gt;…&lt;/ficha&gt;. Primero analiza paso a paso; luego entrega una tabla con ventajas, riesgos y esfuerzo, y una recomendación de 3 líneas.<br><br>No inventes cifras. Si falta un dato para decidir, nómbralo al final como &quot;información faltante&quot;. Al terminar, revisa tu tabla contra la ficha y marca con (?) lo que no esté respaldado.</p></div>
-<section class="interactive-lab" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
   <span class="lab-kicker">Laboratorio interactivo · Anatomía de un prompt</span>
   <h4 id="sim-prompt-title">Activa las 7 piezas y observa cómo cambia la calidad</h4>
   <div class="prompt-toggles" role="group" aria-label="Componentes del prompt">
@@ -502,7 +535,11 @@
       <div class="details-body"><p>Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -518,7 +555,11 @@
 <li>Ningún dato de clientes en ejercicios de estudio: usa casos ficticios o públicos.</li>
 <li>Todo resultado que vayas a usar lo revisas tú: el modelo propone, la persona responde.</li>
 </ul>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -528,7 +569,7 @@
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
 </div>
@@ -551,7 +592,7 @@
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w01-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w01-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Token</span>
     <span class="flashcard-back">Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro</span>
@@ -564,7 +605,11 @@
   </div>
   <script type="application/json" data-flashcards-data>[{"term":"Token","definition":"Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro"},{"term":"Ventana de contexto","definition":"Todo lo que el modelo tiene presente en una conversación"},{"term":"Fecha de corte","definition":"Último momento cubierto por los datos de entrenamiento"},{"term":"Temperatura","definition":"Parámetro que regula cuán variable es la respuesta"},{"term":"Alucinación","definition":"Respuesta falsa entregada con seguridad"},{"term":"Embedding","definition":"Representación numérica de un texto según su significado"},{"term":"Transformer","definition":"Arquitectura de los LLM actuales, basada en atención"},{"term":"Few-shot","definition":"Prompt que incluye ejemplos de entrada y salida"},{"term":"Prompt de sistema","definition":"Instrucciones fijas que el asistente aplica a toda la conversación"},{"term":"RAG","definition":"Técnica que busca información relevante y la entrega al modelo antes de responder"},{"term":"Multimodal","definition":"Modelo que trabaja con más de un tipo de dato: texto, imagen, audio"}]</script>
 </div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -672,7 +717,7 @@
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w01">Copiar prompt</button>
@@ -682,7 +727,7 @@
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver la charla de Andrej Karpathy, Intro to Large Language Models (1 hora).</p><ul><li><a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Charla de Karpathy en español</a></li></ul></li>
@@ -777,7 +822,7 @@
           <h2>Banca y gestión de iniciativas</h2>
           <p>En una ficha ficticia de mejora de la app, el plazo viene vacío. El asistente resume el problema, conserva el alcance descrito y devuelve el plazo como «sin dato». La persona a cargo valida cada afirmación contra la ficha antes de usar el resumen.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="01">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="01" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 1</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -790,11 +835,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-02.html"><small>Semana 2</small>Machine learning y datos para gestores</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

@@ -1726,6 +1726,507 @@
   }
 
   /* ------------------------------------------------------------------------
+     15. Built-in Speech Reader (Web Speech API, Semanas 1–4)
+     ------------------------------------------------------------------------ */
+  function initSpeechReader() {
+    const ttsBar = document.querySelector("[data-tts-bar]");
+    if (!ttsBar) return;
+
+    const toggleBtn = ttsBar.querySelector("[data-tts-toggle]");
+    const labelEl = ttsBar.querySelector("[data-tts-label]");
+    const stopBtn = ttsBar.querySelector("[data-tts-stop]");
+    const rateBtn = ttsBar.querySelector("[data-tts-rate]");
+    const statusBar = document.querySelector("[data-tts-status-bar]");
+    const statusText = document.querySelector("[data-tts-status]");
+    const announceEl = document.querySelector("[data-tts-announce]");
+    const prevBtn = document.querySelector("[data-tts-prev]");
+    const nextBtn = document.querySelector("[data-tts-next]");
+    const sectionButtons = Array.from(document.querySelectorAll("[data-tts-section]"));
+    const article = document.querySelector("article.reading");
+
+    const supported =
+      typeof window.speechSynthesis === "object" &&
+      window.speechSynthesis !== null &&
+      typeof window.SpeechSynthesisUtterance === "function";
+
+    if (!supported || !article || !toggleBtn) {
+      ttsBar.hidden = true;
+      if (statusBar) statusBar.hidden = true;
+      for (const btn of sectionButtons) btn.hidden = true;
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    const RATES = [1, 1.25, 1.5, 0.85];
+    const RATE_STORAGE_KEY = "cuaderno-tts-rate";
+    const SKIP_SELECTOR = [
+      "[data-tts-skip='true']",
+      "[hidden]",
+      "details:not([open])",
+      "table",
+      "pre",
+      "nav",
+      "button",
+      ".interactive-lab",
+      ".chapter-footer",
+      ".yt-grid",
+      ".yt-facade",
+      ".view-switch",
+      ".flashcard-deck",
+      ".study-source",
+    ].join(", ");
+
+    let rateIndex = 0;
+    try {
+      const savedRate = Number(window.localStorage.getItem(RATE_STORAGE_KEY));
+      const idx = RATES.indexOf(savedRate);
+      if (idx >= 0) rateIndex = idx;
+    } catch {
+      // Storage unavailable
+    }
+
+    let selectedVoice = null;
+    let queue = [];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let isPaused = false;
+    let activeScopeId = null;
+    let activeElement = null;
+    let currentUtterance = null;
+    let sessionId = 0;
+
+    const announce = (msg) => {
+      if (!announceEl || !msg) return;
+      announceEl.textContent = "";
+      window.setTimeout(() => {
+        announceEl.textContent = msg;
+      }, 20);
+    };
+
+    const formatRate = (rate) => `${String(rate).replace(".", ",")}×`;
+
+    const syncRateButton = () => {
+      if (!rateBtn) return;
+      const rate = RATES[rateIndex];
+      const text = formatRate(rate);
+      rateBtn.textContent = text;
+      rateBtn.setAttribute("aria-label", `Velocidad de lectura: ${text}`);
+    };
+
+    const pickSpanishVoice = () => {
+      let voices = [];
+      try {
+        voices = synth.getVoices() || [];
+      } catch {
+        voices = [];
+      }
+      if (!voices.length) return;
+      const score = (voice) => {
+        const lang = (voice.lang || "").toLowerCase();
+        if (!lang.startsWith("es")) return -1;
+        const name = (voice.name || "").toLowerCase();
+        const isNatural = /natural|neural|online|google/.test(name);
+        let pts = 30;
+        if (lang === "es-cl") pts += 40;
+        else if (lang === "es-419" || lang === "es-mx" || lang === "es-us") pts += 25;
+        else if (lang === "es-es") pts += 20;
+        else pts += 10;
+        if (isNatural) pts += 50;
+        return pts;
+      };
+      let best = null;
+      let bestScore = -1;
+      for (const voice of voices) {
+        const pts = score(voice);
+        if (pts > bestScore) {
+          bestScore = pts;
+          best = voice;
+        }
+      }
+      if (best) selectedVoice = best;
+    };
+
+    pickSpanishVoice();
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", pickSpanishVoice);
+    } else if ("onvoiceschanged" in synth) {
+      synth.onvoiceschanged = pickSpanishVoice;
+    }
+
+    const cleanSpeechText = (raw) =>
+      String(raw || "")
+        .replace(/https?:\/\/\S+/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const extractVisibleText = (el) => {
+      if (!el.querySelector("details:not([open]), [data-tts-skip='true'], [hidden], button, nav")) {
+        return cleanSpeechText(el.textContent);
+      }
+      const clone = el.cloneNode(true);
+      for (const hiddenDetails of clone.querySelectorAll("details:not([open])")) {
+        for (const child of Array.from(hiddenDetails.children)) {
+          if (child.tagName !== "SUMMARY") child.remove();
+        }
+      }
+      for (const skipped of clone.querySelectorAll("[data-tts-skip='true'], [hidden], button, nav")) {
+        skipped.remove();
+      }
+      return cleanSpeechText(clone.textContent);
+    };
+
+    const splitIntoChunks = (text, maxLen = 155) => {
+      if (text.length <= maxLen) return [text];
+      const sentences = text.split(/(?<=[.!?…;:])\s+/).filter(Boolean);
+      const chunks = [];
+      let buffer = "";
+      for (const sentence of sentences) {
+        if (sentence.length > maxLen) {
+          if (buffer) {
+            chunks.push(buffer);
+            buffer = "";
+          }
+          const words = sentence.split(/\s+/);
+          let line = "";
+          for (const word of words) {
+            const candidate = line ? `${line} ${word}` : word;
+            if (candidate.length > maxLen && line) {
+              chunks.push(line);
+              line = word;
+            } else {
+              line = candidate;
+            }
+          }
+          if (line) chunks.push(line);
+          continue;
+        }
+        const candidate = buffer ? `${buffer} ${sentence}` : sentence;
+        if (candidate.length > maxLen && buffer) {
+          chunks.push(buffer);
+          buffer = sentence;
+        } else {
+          buffer = candidate;
+        }
+      }
+      if (buffer) chunks.push(buffer);
+      return chunks;
+    };
+
+    const collectSections = (scopeSection) => {
+      if (scopeSection) return [scopeSection];
+      return Array.from(
+        article.querySelectorAll("section.study-chapter.concept, section#esquema, section#caso, section.takeaway")
+      ).filter((section) => !section.closest("[data-tts-skip='true']") && section.dataset.ttsSkip !== "true");
+    };
+
+    const pushItemChunks = (items, text, element, sectionId, sectionTitle) => {
+      if (!text || text.length < 2) return;
+      for (const chunk of splitIntoChunks(text)) {
+        items.push({ text: chunk, element, sectionId, sectionTitle });
+      }
+    };
+
+    const buildQueue = (scopeSection = null) => {
+      const items = [];
+      const sections = collectSections(scopeSection);
+      for (const section of sections) {
+        const headingEl = section.querySelector(":scope > h2");
+        const sectionTitle = cleanSpeechText(headingEl?.textContent || section.id || "Lectura");
+        const isExplicitGlossary = Boolean(scopeSection && section.querySelector("[data-flashcards]"));
+        const nodes = section.querySelectorAll("h2, h3, h4, p, li, dt, dd, figcaption, .viz-card, .viz-lane, .viz-outside");
+        for (const el of nodes) {
+          if (el.closest(SKIP_SELECTOR)) continue;
+          if (el.tagName === "P" && el.closest("li, .viz-card, .viz-lane")) continue;
+          if (el.matches(".viz-card, .viz-lane")) {
+            const strongText = cleanSpeechText(el.querySelector("strong")?.textContent);
+            const rest = cleanSpeechText(el.querySelector("span")?.textContent);
+            const combined = strongText && rest ? `${strongText}: ${rest}` : extractVisibleText(el);
+            pushItemChunks(items, combined, el, section.id || "", sectionTitle);
+            continue;
+          }
+          pushItemChunks(items, extractVisibleText(el), el, section.id || "", sectionTitle);
+        }
+        if (isExplicitGlossary) {
+          const rows = section.querySelectorAll("table tbody tr");
+          for (const row of rows) {
+            const term = cleanSpeechText(row.querySelector("th")?.textContent);
+            const def = Array.from(row.querySelectorAll("td"))
+              .map((td) => cleanSpeechText(td.textContent))
+              .filter(Boolean)
+              .join(". ");
+            const line = term && def ? `${term}: ${def}` : term || def;
+            pushItemChunks(items, line, row, section.id || "", sectionTitle);
+          }
+        }
+      }
+      return items;
+    };
+
+    const clearHighlight = () => {
+      if (activeElement) {
+        activeElement.classList.remove("is-tts-reading");
+        activeElement = null;
+      }
+    };
+
+    const highlightElement = (el) => {
+      if (activeElement === el) return;
+      clearHighlight();
+      if (!el) return;
+      activeElement = el;
+      activeElement.classList.add("is-tts-reading");
+      const reducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try {
+        activeElement.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      } catch {
+        activeElement.scrollIntoView();
+      }
+    };
+
+    const syncUI = (customMessage = null) => {
+      const state = isPlaying ? "playing" : isPaused ? "paused" : "idle";
+      toggleBtn.dataset.ttsState = state;
+      if (labelEl) {
+        if (isPlaying) labelEl.textContent = "Pausar";
+        else if (isPaused) labelEl.textContent = "Continuar";
+        else labelEl.textContent = "Escuchar";
+      }
+      toggleBtn.setAttribute(
+        "aria-label",
+        isPlaying ? "Pausar lectura en voz alta" : isPaused ? "Continuar lectura en voz alta" : "Escuchar lectura en voz alta"
+      );
+
+      if (stopBtn) stopBtn.hidden = !isPlaying && !isPaused;
+
+      const currentItem = queue[currentIndex] || null;
+      const activeSectionId = isPlaying || isPaused ? (currentItem?.sectionId || activeScopeId) : null;
+
+      for (const btn of sectionButtons) {
+        const isActiveSection = Boolean(activeSectionId && btn.dataset.ttsSection === activeSectionId && isPlaying);
+        btn.dataset.ttsState = isActiveSection ? "playing" : "idle";
+        const textSpan = btn.querySelector("span:last-child");
+        if (textSpan) {
+          textSpan.textContent = isActiveSection ? "Pausar sección" : "Escuchar sección";
+        }
+      }
+
+      if (statusBar && statusText) {
+        const visible = isPlaying || isPaused || Boolean(customMessage);
+        statusBar.hidden = !visible;
+        if (customMessage) {
+          statusText.textContent = customMessage;
+        } else if (currentItem) {
+          const prefix = isPlaying ? "Leyendo" : "En pausa";
+          const voiceTag = selectedVoice ? ` · ${selectedVoice.lang}` : "";
+          statusText.textContent = `${prefix} (${currentIndex + 1}/${queue.length}): ${currentItem.sectionTitle}${voiceTag}`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = !queue.length || currentIndex <= 0;
+      if (nextBtn) nextBtn.disabled = !queue.length || currentIndex >= queue.length - 1;
+    };
+
+    const stopPlayback = (message = null, shouldAnnounce = false) => {
+      sessionId += 1;
+      currentUtterance = null;
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+      isPlaying = false;
+      isPaused = false;
+      activeScopeId = null;
+      queue = [];
+      currentIndex = 0;
+      clearHighlight();
+      syncUI(message);
+      if (shouldAnnounce && message) announce(message);
+    };
+
+    const pausePlayback = () => {
+      if (!isPlaying) return;
+      sessionId += 1;
+      currentUtterance = null;
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+      isPlaying = false;
+      isPaused = true;
+      syncUI();
+      announce("Lectura en pausa.");
+    };
+
+    const speakFromCurrent = () => {
+      if (!queue.length || currentIndex >= queue.length) {
+        stopPlayback("Lectura finalizada.", true);
+        return;
+      }
+      const mySession = ++sessionId;
+      currentUtterance = null;
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+
+      const item = queue[currentIndex];
+      isPlaying = true;
+      isPaused = false;
+      highlightElement(item.element);
+      syncUI();
+
+      const utterance = new window.SpeechSynthesisUtterance(item.text);
+      currentUtterance = utterance;
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang || "es-CL";
+      } else {
+        utterance.lang = "es-CL";
+      }
+      utterance.rate = RATES[rateIndex];
+
+      utterance.onend = () => {
+        if (mySession !== sessionId || !isPlaying) return;
+        currentUtterance = null;
+        currentIndex += 1;
+        if (currentIndex < queue.length) {
+          speakFromCurrent();
+        } else {
+          stopPlayback("Lectura finalizada.", true);
+        }
+      };
+
+      utterance.onerror = (event) => {
+        if (mySession !== sessionId) return;
+        currentUtterance = null;
+        const code = event?.error || "";
+        if (code === "canceled" || code === "interrupted") {
+          isPlaying = false;
+          isPaused = true;
+          syncUI();
+          announce("Lectura interrumpida.");
+          return;
+        }
+        stopPlayback("No se pudo reproducir el audio en este navegador.", true);
+      };
+
+      try {
+        synth.speak(utterance);
+      } catch {
+        stopPlayback("No se pudo iniciar la lectura en voz alta.", true);
+      }
+    };
+
+    const startScope = (sectionId = null) => {
+      const scopeEl = sectionId ? document.getElementById(sectionId) : null;
+      const items = buildQueue(scopeEl);
+      if (!items.length) {
+        stopPlayback("No hay texto narrable en esta sección.", true);
+        return;
+      }
+      queue = items;
+      currentIndex = 0;
+      activeScopeId = sectionId;
+      announce(`Iniciando lectura en voz alta: ${items[0].sectionTitle}.`);
+      speakFromCurrent();
+    };
+
+    const jumpElement = (direction) => {
+      if (!queue.length) return;
+      const currentEl = queue[currentIndex]?.element;
+      let target = currentIndex + direction;
+      while (target >= 0 && target < queue.length && queue[target].element === currentEl) {
+        target += direction;
+      }
+      if (direction < 0 && target >= 0) {
+        const prevEl = queue[target].element;
+        while (target > 0 && queue[target - 1].element === prevEl) {
+          target -= 1;
+        }
+      }
+      target = Math.max(0, Math.min(queue.length - 1, target));
+      currentIndex = target;
+      if (isPlaying) {
+        speakFromCurrent();
+      } else {
+        highlightElement(queue[currentIndex].element);
+        syncUI();
+      }
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pausePlayback();
+      } else if (isPaused && queue.length) {
+        announce("Reanudando lectura.");
+        speakFromCurrent();
+      } else {
+        startScope(null);
+      }
+    });
+
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
+        toggleBtn.focus();
+        stopPlayback(null);
+        announce("Lectura detenida.");
+      });
+    }
+
+    if (rateBtn) {
+      rateBtn.addEventListener("click", () => {
+        rateIndex = (rateIndex + 1) % RATES.length;
+        try {
+          window.localStorage.setItem(RATE_STORAGE_KEY, String(RATES[rateIndex]));
+        } catch {
+          // Ignore storage error
+        }
+        syncRateButton();
+        if (isPlaying && queue.length) {
+          speakFromCurrent();
+        }
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => jumpElement(-1));
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => jumpElement(1));
+    }
+
+    for (const btn of sectionButtons) {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.ttsSection;
+        if (!targetId) return;
+        const currentSectionId = queue[currentIndex]?.sectionId || activeScopeId;
+        if (isPlaying && currentSectionId === targetId) {
+          pausePlayback();
+        } else if (isPaused && currentSectionId === targetId && queue.length) {
+          announce("Reanudando sección.");
+          speakFromCurrent();
+        } else {
+          startScope(targetId);
+        }
+      });
+    }
+
+    window.addEventListener("pagehide", () => stopPlayback(null));
+
+    syncRateButton();
+    syncUI(null);
+  }
+
+  /* ------------------------------------------------------------------------
      Bootstrap & Modular Labs Bridge
      ------------------------------------------------------------------------ */
   const progressStore = createProgressStore();
@@ -1750,4 +2251,5 @@
   initGlossaryFlashcards(progressStore);
   initCopyPromptButtons();
   initSidebarActiveTracking();
+  initSpeechReader();
 })();

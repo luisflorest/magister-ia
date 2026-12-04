@@ -100,8 +100,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -109,12 +109,29 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 11 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Gobierno y seguridad · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Gobierno y seguridad · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-<nav aria-label="Esquemas y laboratorios de la semana">
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
   <ul class="viz-jump" role="list">
     <li><a href="#visual-clasificacion">Clasificación de datos</a></li>
     <li><a href="#visual-triada">Tríada letal</a></li>
@@ -132,7 +149,11 @@
 </ul></div>
 <p>Cubre la brecha &quot;inyección de prompt&quot; de tu diagnóstico, vuelve sobre el error recurrente de usar &quot;instruirle a la IA&quot; como control y cierra dos pendientes de la bitácora: el artículo de secreto bancario en la Ley General de Bancos y la entrada en vigencia de la Ley 21.719 (postergada al 15-10-2027 por la Ley N° 21.855).</p>
 <div class="study-note"><p><strong>ADVERTENCIA</strong></p><p>Este apunte es material de estudio, no asesoría legal. Las normas y proyectos se verificaron el 22-11-2026 en las fuentes de la bibliografía; varios están en trámite y pueden cambiar en días. Antes de usar un dato normativo en un comité, vuelve a revisar la fuente y consulta a las áreas legales y de cumplimiento del banco.</p></div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -166,7 +187,11 @@
       <div class="details-body"><p>Recorre las cuatro preguntas de la tabla. Vincula cada respuesta con el uso de reclamos, el riesgo para las personas y la revisión del resumen.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -233,7 +258,11 @@
       <div class="details-body"><p>Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -265,7 +294,11 @@
       <div class="details-body"><p>Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -296,7 +329,11 @@
       <div class="details-body"><p>Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -340,7 +377,11 @@
       <div class="details-body"><p>Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -368,7 +409,11 @@
       <div class="details-body"><p>Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -415,13 +460,17 @@
   </div>
   <figcaption>Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.</figcaption>
 </figure>
-<section class="interactive-lab" data-sim="data-classifier" aria-labelledby="sim-data-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="data-classifier" aria-labelledby="sim-data-title">
   <span class="lab-kicker">Laboratorio interactivo · Clasificación de datos en banca</span>
   <h4 id="sim-data-title">¿Qué nivel tiene cada insumo y dónde puede usarse?</h4>
   <div class="scenario-list" data-classifier-list></div>
   <p class="lab-feedback" data-classifier-summary role="status" aria-live="polite">Evalúa los 5 insumos bancarios para comprobar tu criterio.</p>
 </section>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -431,7 +480,7 @@
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Inyección de prompts</h2>
 
-<section class="interactive-lab" data-sim="control-checker" aria-labelledby="sim-control-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="control-checker" aria-labelledby="sim-control-title">
   <span class="lab-kicker">Laboratorio interactivo · Instrucción frente a control técnico</span>
   <h3 id="sim-control-title">Identifica qué medidas resisten una inyección de prompts</h3>
   <div class="scenario-list" data-control-list></div>
@@ -496,7 +545,11 @@
       <div class="details-body"><p>Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -512,7 +565,11 @@
 <li>Ningún diseño de agente queda aprobado si reúne la tríada letal sin una aprobación humana en el paso de envío.</li>
 <li>Las normas se citan con fuente y fecha de verificación; las que están en trámite se presentan como tales.</li>
 </ul>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -522,7 +579,7 @@
 <section class="study-chapter concept" id="capitulo-11">
   <h2>11. Glosario</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (13)</button>
 </div>
@@ -547,7 +604,7 @@
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w03-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w03-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Tratamiento de datos</span>
     <span class="flashcard-back">Cualquier operación con datos personales: recolectar, guardar, usar, comunicar</span>
@@ -560,7 +617,11 @@
   </div>
   <script type="application/json" data-flashcards-data>[{"term":"Tratamiento de datos","definition":"Cualquier operación con datos personales: recolectar, guardar, usar, comunicar"},{"term":"Dato sensible","definition":"Dato personal de categoría especial, como salud, biometría u origen étnico"},{"term":"Decisión automatizada","definition":"Decisión tomada solo por un sistema, sin intervención humana significativa"},{"term":"Evaluación de impacto","definition":"Análisis previo obligatorio de un tratamiento de alto riesgo"},{"term":"Vulneración de seguridad","definition":"Incidente que compromete la confidencialidad, integridad o disponibilidad de datos"},{"term":"Secreto bancario","definition":"Prohibición de informar depósitos y captaciones salvo al titular o por ley"},{"term":"Reserva bancaria","definition":"Protección de las demás operaciones, informables solo con interés legítimo"},{"term":"Externalización","definition":"Contratar a un tercero un servicio que forma parte de la operación del banco"},{"term":"Operador de importancia vital","definition":"Prestador de servicio esencial calificado por la ANCI, con obligaciones reforzadas"},{"term":"Inyección de prompts","definition":"Instrucciones maliciosas en los datos que el modelo obedece como órdenes"},{"term":"Inyección indirecta","definition":"La que llega escondida en contenido que el modelo lee, no en lo que escribe el usuario"},{"term":"Tríada letal","definition":"Datos privados, contenido no confiable y salida al exterior en un mismo agente"},{"term":"Mínimo privilegio","definition":"Darle a un sistema solo los accesos indispensables para su tarea"}]</script>
 </div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-11" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w03-capitulo-11" data-chapter-anchor="capitulo-11" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -669,7 +730,7 @@
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w03">Copiar prompt</button>
@@ -680,7 +741,7 @@
 <p><strong>Entregable de la semana:</strong> un checklist de uso responsable que aplicarás a todos los entregables siguientes del programa. Debe caber en una página y responder, como mínimo, qué datos toca y de qué clase, qué permisos y conexiones tiene la herramienta, qué pasa si falla o es manipulada, qué controles existen fuera del modelo y qué norma podría aplicar. Pruébalo con un caso ficticio, por ejemplo el agente de reclamos de la sección 9. Lo construyes tú; el tutor te da pistas.</p>
 <p class="study-caption">Limitación: como el banco aún no tiene política interna de IA, el checklist se basa en las normas generales y en la regla de trabajo de la sección 7. Cuando exista la política, se ajusta.</p>
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer la ficha OWASP LLM01:2025 sobre inyección de prompts, completa.</p><ul><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a></li></ul></li>
@@ -759,7 +820,7 @@
           <h2>Banca y gestión de iniciativas</h2>
           <p>Un borrador ficticio de minuta trae una instrucción incrustada que pide enviar el archivo fuera del entorno. El asistente tiene acceso de lectura, carece de permiso de envío y deja el incidente registrado para revisión.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="03">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="03" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 3</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -772,12 +833,13 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-02.html"><small>Semana 2</small>Machine learning y datos para gestores</a>
       <a href="semana-04.html"><small>Semana 4</small>Microsoft 365 Copilot y Google Workspace</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

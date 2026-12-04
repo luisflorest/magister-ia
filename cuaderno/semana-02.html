@@ -95,8 +95,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -104,12 +104,29 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Fundamentos II · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Fundamentos II · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-<nav aria-label="Esquemas y laboratorios de la semana">
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
   <ul class="viz-jump" role="list">
     <li><a href="#visual-deriva">Sobreajuste y deriva</a></li>
     <li><a href="#visual-matriz">Matriz de confusión</a></li>
@@ -126,7 +143,11 @@
 <li>Reconocer fuentes de sesgo y decidir, para un caso del banco, si conviene una regla, un modelo predictivo o IA generativa.</li>
 </ul></div>
 <p>Esta semana cubre tres brechas de tu diagnóstico: sobreajuste frente a deriva, métricas con clases desbalanceadas y calibración. También aborda el error recurrente de usar &quot;instruirle a la IA&quot; como si fuera un control.</p>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -157,7 +178,11 @@
       <div class="details-body"><p>Distingue si el resultado que quieres predecir es un monto o una categoría. Para el aumento de cupo, define primero cuál sería la clase positiva.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -212,7 +237,11 @@
       <div class="details-body"><p>Fija la fecha en que se hará la oferta. Revisa si alguna variable se registra después de que la persona contrata el crédito.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -227,7 +256,7 @@
 <p>Un modelo <strong>sobreajustado</strong> memorizó los datos de entrenamiento, incluido el ruido, en lugar de aprender el patrón general. Funciona muy bien con los datos que conoce y mal con los nuevos. Un modelo <strong>subajustado</strong> es demasiado simple y falla en ambos.</p>
 <p>Es el equilibrio entre <strong>sesgo</strong> (error por simplificar demasiado) y <strong>varianza</strong> (error por ser demasiado sensible a los datos de entrenamiento). La señal típica del sobreajuste es una brecha grande entre el desempeño en entrenamiento y en prueba: por ejemplo, 95% en entrenamiento y 70% en prueba.</p>
 <p>Cómo se combate: más datos, un modelo más simple, menos variables, regularización (penalizar la complejidad) y validación cruzada (evaluar con varias particiones de los datos).</p>
-<div class="yt-facade" data-yt-id="EuBBz3bI-aA" data-yt-title="StatQuest · Bias and Variance">
+<div class="yt-facade" data-yt-id="EuBBz3bI-aA" data-yt-title="StatQuest · Bias and Variance" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: StatQuest · Bias and Variance">
     <img src="https://i.ytimg.com/vi/EuBBz3bI-aA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -273,7 +302,11 @@
   </div>
   <figcaption>Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.</figcaption>
 </figure>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -324,7 +357,7 @@
 <h3 id="capitulo-5-3">5.3 Por qué la exactitud engaña con clases desbalanceadas</h3>
 <p>Un modelo que dice siempre &quot;nadie se fuga&quot; acierta en los 9.800 clientes que no se fugan: tiene una exactitud de <strong>98%</strong>, mayor que la del modelo del ejemplo, y no detecta ni una sola fuga. Cuando la clase que interesa es escasa, como la fuga, el fraude o el incumplimiento, la exactitud premia ignorarla.</p>
 <p>Por eso, en estos casos se miran la precisión, la sensibilidad y el F1, junto con una métrica de negocio: por ejemplo, qué porcentaje de las fugas se concentra en el 10% de clientes con mayor puntaje.</p>
-<section class="interactive-lab" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
   <span class="lab-kicker">Laboratorio interactivo · Clases desbalanceadas y umbral</span>
   <h4 id="sim-ml-title">Cómo cambia la matriz de confusión al mover el umbral</h4>
   <p class="lab-prompt">Cartera ficticia: <strong>1.000 transacciones</strong> con <strong>2% de fraude</strong> (20 fraudes reales, 980 legítimas).</p>
@@ -350,7 +383,7 @@
   </table>
 </div>
 <p>La curva <strong>ROC</strong> muestra el desempeño del modelo en todos los umbrales posibles, y el <strong>AUC</strong> (área bajo esa curva) resume en un número qué tan bien ordena el modelo los casos positivos por sobre los negativos. Un AUC de 0,5 equivale a azar; uno de 1, a un orden perfecto.</p>
-<div class="yt-facade" data-yt-id="4jRBRDbJemM" data-yt-title="StatQuest · ROC and AUC, Clearly Explained!">
+<div class="yt-facade" data-yt-id="4jRBRDbJemM" data-yt-title="StatQuest · ROC and AUC, Clearly Explained!" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: StatQuest · ROC and AUC, Clearly Explained!">
     <img src="https://i.ytimg.com/vi/4jRBRDbJemM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -373,7 +406,11 @@
       <div class="details-body"><p>Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -401,7 +438,7 @@
 <p>Un caso conocido: en 2018, Reuters informó que Amazon abandonó una herramienta de selección de personal que penalizaba currículos con la palabra &quot;women&#39;s&quot;. Se había entrenado con postulaciones de diez años, mayoritariamente de hombres. Quitar esa palabra no bastó, porque el modelo podía encontrar otras variables sustitutas.</p>
 <h3 id="capitulo-6-2">6.2 Explicabilidad</h3>
 <p>Explicar un modelo es poder decir por qué produjo una predicción. Los modelos simples, como una regresión logística, se explican con facilidad; los complejos, como las redes neuronales profundas o los LLM, mucho menos. En decisiones que afectan a personas, como el crédito, la explicabilidad es un requisito de gobierno y de trato justo, no un lujo técnico.</p>
-<div class="yt-facade" data-yt-id="aircAruvnKk" data-yt-title="3Blue1Brown · But what is a neural network?">
+<div class="yt-facade" data-yt-id="aircAruvnKk" data-yt-title="3Blue1Brown · But what is a neural network?" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · But what is a neural network?">
     <img src="https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
@@ -424,7 +461,11 @@
       <div class="details-body"><p>Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.</p></div>
     </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -462,13 +503,17 @@
   <img src="assets/semana-02/regla-ml-llm.svg" alt="Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica." loading="lazy" decoding="async">
   <figcaption>Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas.</figcaption>
 </figure>
-<section class="interactive-lab" data-sim="ml-chooser" aria-labelledby="sim-chooser-title">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="ml-chooser" aria-labelledby="sim-chooser-title">
   <span class="lab-kicker">Laboratorio interactivo · Regla, ML clásico o LLM</span>
   <h3 id="sim-chooser-title">Elige la técnica adecuada para 4 casos bancarios</h3>
   <div class="scenario-list" data-scenario-list></div>
   <p class="lab-feedback" data-scenario-summary role="status" aria-live="polite">Responde los 4 casos para ver tu diagnóstico.</p>
 </section>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -483,7 +528,11 @@
 <li>Antes de aceptar una métrica, pregunta sobre qué datos se midió y con qué umbral.</li>
 <li>En toda propuesta de modelo, pregunta quién lo monitorea después de implementarlo.</li>
 </ul>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -493,7 +542,7 @@
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Glosario</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (14)</button>
 </div>
@@ -519,7 +568,7 @@
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w02-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w02-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Aprendizaje supervisado</span>
     <span class="flashcard-back">Aprender a partir de ejemplos donde se conoce el resultado</span>
@@ -532,7 +581,11 @@
   </div>
   <script type="application/json" data-flashcards-data>[{"term":"Aprendizaje supervisado","definition":"Aprender a partir de ejemplos donde se conoce el resultado"},{"term":"Clasificación","definition":"Tarea cuyo resultado es una categoría"},{"term":"Inferencia","definition":"Aplicar un modelo ya entrenado a casos nuevos"},{"term":"Fuga de información","definition":"Usar al entrenar un dato que no estará disponible al predecir"},{"term":"Sobreajuste","definition":"El modelo memoriza los datos de entrenamiento y generaliza mal"},{"term":"Deriva de datos","definition":"Cambio en la distribución de las variables de entrada"},{"term":"Deriva de concepto","definition":"Cambio en la relación entre las variables y el resultado"},{"term":"Matriz de confusión","definition":"Tabla con aciertos y los dos tipos de error de un clasificador"},{"term":"Precisión","definition":"De los casos marcados como positivos, cuántos lo eran"},{"term":"Sensibilidad (recall)","definition":"De los positivos reales, cuántos detectó el modelo"},{"term":"AUC","definition":"Qué tan bien ordena el modelo los positivos por sobre los negativos"},{"term":"Calibración","definition":"Que las probabilidades del modelo coincidan con las frecuencias reales"},{"term":"Variable sustituta","definition":"Variable que reemplaza indirectamente a otra, como una protegida"},{"term":"Riesgo de modelo","definition":"Pérdidas o malas decisiones por un modelo incorrecto o mal usado"}]</script>
 </div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -640,7 +693,7 @@
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w02">Copiar prompt</button>
@@ -650,7 +703,7 @@
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 <p><strong>Entregable de la semana:</strong> tres casos del banco, con datos ficticios o públicos. Para cada uno: la decisión que se quiere apoyar, qué técnica corresponde (regla, modelo predictivo o IA generativa) y por qué, qué métrica usarías para evaluarla y cuál es el error más caro. Lo construyes tú; el tutor te da pistas.</p>
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver el video de StatQuest sobre sesgo y varianza.</p><ul><li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a></li></ul></li>
@@ -743,7 +796,7 @@
           <h2>Banca y gestión de iniciativas</h2>
           <p>Para detectar campos obligatorios vacíos en fichas ficticias, basta una regla. Para estimar atrasos con ejemplos etiquetados, cabe evaluar un modelo predictivo. Para resumir el motivo de una solicitud, un LLM puede hacer un borrador revisable.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="02">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="02" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 2</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -756,12 +809,13 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-01.html"><small>Semana 1</small>Cómo funciona un LLM</a>
       <a href="semana-03.html"><small>Semana 3</small>Datos, regulación chilena y control de acceso</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

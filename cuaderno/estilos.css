@@ -1417,10 +1417,16 @@ html[data-focus-mode="true"] .lesson-layout > .sidebar {
   display: none;
 }
 
-html[data-focus-mode="true"] .lesson-layout > .reading {
+html[data-focus-mode="true"] .lesson-layout > .reading,
+html[data-focus-mode="true"] .lesson-layout > .lesson-column {
   inline-size: 100%;
   max-inline-size: 740px;
   margin-inline: auto;
+}
+
+.lesson-column {
+  min-inline-size: 0;
+  max-inline-size: 790px;
 }
 
 .index-layout > *,
@@ -1561,6 +1567,104 @@ html[data-focus-mode="true"] .lesson-layout > .reading {
   font-weight: 650;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
+}
+
+/* Built-in Speech Reader Controls (S1–S4) */
+.tts-group {
+  gap: 0.3rem;
+}
+
+.tts-group[hidden],
+.tts-stop-btn[hidden],
+.chapter-listen-btn[hidden] {
+  display: none;
+}
+
+.tts-play-btn {
+  gap: 0.42rem;
+}
+
+.tts-play-btn[data-tts-state="playing"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.tts-rate-btn {
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 3.1rem;
+}
+
+.tts-icon {
+  display: inline-block;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z'/%3E%3C/svg%3E");
+}
+
+.tts-play-btn[data-tts-state="playing"] .tts-icon,
+.chapter-listen-btn[data-tts-state="playing"] .tts-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 5h4v14H6zm8 0h4v14h-4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 5h4v14H6zm8 0h4v14h-4z'/%3E%3C/svg%3E");
+}
+
+.tts-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+  margin-block: -0.95rem 1.45rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--bg-teal-tint);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.tts-status-bar[hidden] {
+  display: none;
+}
+
+.tts-status-text {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.tts-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tts-step-btn {
+  padding: 0.22rem 0.56rem;
+  font-size: 0.8rem;
+}
+
+.is-tts-reading {
+  background: var(--bg-teal-tint);
+  border-radius: var(--radius-sm);
+  box-shadow: -0.55rem 0 0 var(--bg-teal-tint), 0.35rem 0 0 var(--bg-teal-tint), inset 3px 0 0 var(--accent);
+  scroll-margin-top: 6rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-tts-reading {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
@@ -2026,9 +2130,43 @@ li[data-study-state="done"] > .week-card-link {
 .chapter-footer {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
   margin-block-start: 1.45rem;
   padding-block-start: 0.85rem;
   border-block-start: 1px dashed var(--border-subtle);
+}
+
+.chapter-footer:has(.chapter-listen-btn:not([hidden])) {
+  justify-content: space-between;
+}
+
+.chapter-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.88rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--ink-secondary);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1e5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chapter-listen-btn:hover {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+.chapter-listen-btn[data-tts-state="playing"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
 }
 
 .chapter-read-btn {
@@ -4194,6 +4332,8 @@ details:not([open])::details-content {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
   margin-block-start: 2.3rem;
+  font-size: var(--reading-font-size);
+  line-height: 1.45;
 }
 
 .neighbors a {
@@ -4740,6 +4880,7 @@ dialog::backdrop {
   .active-week-card,
   .desk-progress-card,
   .comfort-bar,
+  .tts-status-bar,
   .interactive-lab,
   .yt-facade,
   .editorial-figure,
@@ -4796,10 +4937,27 @@ dialog::backdrop {
     border-block-end: 3px solid Highlight;
   }
 
-  :is(.icon-menu, .icon-search, .icon-moon, .icon-sun),
+  :is(.icon-menu, .icon-search, .icon-moon, .icon-sun, .tts-icon),
   details summary::before {
     forced-color-adjust: none;
     background-color: CanvasText;
+  }
+
+  .tts-play-btn[data-tts-state="playing"],
+  .chapter-listen-btn[data-tts-state="playing"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .tts-play-btn[data-tts-state="playing"] .tts-icon,
+  .chapter-listen-btn[data-tts-state="playing"] .tts-icon {
+    background-color: HighlightText;
+  }
+
+  .is-tts-reading {
+    outline: 2px solid Highlight;
   }
 
   .mini-bar-fill,
@@ -4848,6 +5006,7 @@ dialog::backdrop {
   .site-header,
   .sidebar,
   .comfort-bar,
+  .tts-status-bar,
   .chapter-footer,
   .yt-grid,
   .yt-facade,
@@ -4899,8 +5058,14 @@ dialog::backdrop {
     padding: 0;
   }
 
-  .reading {
+  .reading,
+  .lesson-column {
     max-inline-size: none;
+  }
+
+  .is-tts-reading {
+    background: transparent;
+    box-shadow: none;
   }
 
   [data-glossary-table][hidden] {
