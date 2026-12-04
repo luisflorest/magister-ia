@@ -1,0 +1,140 @@
+{
+  "heroArt": {
+    "file": "hero-ml.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases."
+  },
+  "labScripts": [
+    "labs/bloque-1.js"
+  ],
+  "visualJump": [
+    [
+      "visual-deriva",
+      "Sobreajuste y deriva"
+    ],
+    [
+      "visual-matriz",
+      "Matriz de confusión"
+    ],
+    [
+      "sim-ml-title",
+      "Simulador de umbral"
+    ],
+    [
+      "sim-chooser-title",
+      "Selector de técnica"
+    ]
+  ],
+  "visuals": {
+    "4.2": [
+      {
+        "id": "visual-deriva",
+        "title": "Sobreajuste vs. deriva",
+        "caption": "Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.",
+        "cards": [
+          [
+            "Sobreajuste · al validar",
+            "El modelo rinde bien con los datos de entrenamiento y cae con datos que nunca vio. Revisa la separación de datos y la complejidad del modelo."
+          ],
+          [
+            "Deriva · en producción",
+            "El modelo validado pierde desempeño a medida que cambia la población o la relación entre las variables y el resultado. Monitorea el cambio antes de ajustar o volver a entrenar."
+          ]
+        ],
+        "lanes": true,
+        "heading": "h4"
+      }
+    ],
+    "5.1": [
+      {
+        "id": "visual-matriz",
+        "title": "Matriz de confusión en banca",
+        "caption": "Ejemplo del apunte. Si el equipo llama a quienes reciben alerta, realiza 600 llamadas. De ellas, 450 son a personas que no se iban a ir.",
+        "cards": [
+          [
+            "Alerta + se fugó",
+            "150 verdaderos positivos"
+          ],
+          [
+            "Alerta + siguió como cliente",
+            "450 falsos positivos"
+          ],
+          [
+            "Sin alerta + se fugó",
+            "50 falsos negativos"
+          ],
+          [
+            "Sin alerta + siguió como cliente",
+            "9.350 verdaderos negativos"
+          ]
+        ],
+        "lanes": false,
+        "heading": "h4"
+      }
+    ]
+  },
+  "supplements": {
+    "7": [
+      {
+        "type": "figure",
+        "file": "regla-ml-llm",
+        "alt": "Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica.",
+        "caption": "Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"ml-chooser\" aria-labelledby=\"sim-chooser-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Regla, ML clásico o LLM</span>\n  <h3 id=\"sim-chooser-title\">Elige la técnica adecuada para 4 casos bancarios</h3>\n  <div class=\"scenario-list\" data-scenario-list></div>\n  <p class=\"lab-feedback\" data-scenario-summary role=\"status\" aria-live=\"polite\">Responde los 4 casos para ver tu diagnóstico.</p>\n</section>"
+      }
+    ],
+    "3.2": [
+      {
+        "type": "figure",
+        "file": "fuga-y-particion",
+        "alt": "Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información.",
+        "caption": "Fija la fecha en que harás la predicción y usa solo variables conocidas en ese momento."
+      }
+    ],
+    "4.1": [
+      {
+        "type": "video",
+        "id": "EuBBz3bI-aA",
+        "title": "StatQuest · Bias and Variance",
+        "duration": "6 min · Inglés / subt. ES",
+        "description": "Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste."
+      }
+    ],
+    "5.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"threshold-ml\" aria-labelledby=\"sim-ml-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Clases desbalanceadas y umbral</span>\n  <h4 id=\"sim-ml-title\">Cómo cambia la matriz de confusión al mover el umbral</h4>\n  <p class=\"lab-prompt\">Cartera ficticia: <strong>1.000 transacciones</strong> con <strong>2% de fraude</strong> (20 fraudes reales, 980 legítimas).</p>\n  <div class=\"lab-controls\">\n    <label for=\"ml-threshold-slider\">Umbral de alerta: <strong data-ml-threshold-val>0.50</strong></label>\n    <input id=\"ml-threshold-slider\" type=\"range\" min=\"0.10\" max=\"0.90\" step=\"0.05\" value=\"0.50\" data-ml-threshold>\n  </div>\n  <div class=\"sim-matrix\" data-ml-matrix></div>\n  <div class=\"sim-metrics\" data-ml-metrics></div>\n  <p class=\"lab-feedback\" data-ml-feedback role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
+    ],
+    "5.4": [
+      {
+        "type": "video",
+        "id": "4jRBRDbJemM",
+        "title": "StatQuest · ROC and AUC, Clearly Explained!",
+        "duration": "16 min · Inglés / subt. ES",
+        "description": "Sigue cómo se construye la curva ROC al variar el umbral de alerta."
+      }
+    ],
+    "6.2": [
+      {
+        "type": "video",
+        "id": "aircAruvnKk",
+        "title": "3Blue1Brown · But what is a neural network?",
+        "duration": "19 min · Audio/subt. ES",
+        "description": "Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción."
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Distingue si el resultado que quieres predecir es un monto o una categoría. Para el aumento de cupo, define primero cuál sería la clase positiva.",
+    "3": "Fija la fecha en que se hará la oferta. Revisa si alguna variable se registra después de que la persona contrata el crédito.",
+    "4": "Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.",
+    "5": "Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.",
+    "6": "Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.",
+    "7": "Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso."
+  }
+}

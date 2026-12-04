@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Estrategia · Cierre (semanas 17 y 18) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,13 +112,19 @@
 <li>Explicar los efectos de la IA en el trabajo y cómo se gestiona la adopción.</li>
 </ul></div>
 <p>Integra la semana 4 (medir tiempo total), la 9 (evaluación), la 14 (costos por token) y la 3 (gobierno y riesgos).</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. El potencial y la evidencia</h2>
 
 <p>Las cifras de potencial son grandes y conviene leerlas como lo que son: estimaciones de lo que podría ocurrir, no resultados.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-1">
-  <table style="--label-1:&#39;Fuente&#39;;--label-2:&#39;Qué dice&#39;;">
+  <table style="--label-2:&#39;Qué dice&#39;;">
     <caption id="tbl-w18-1">Tabla 1. El potencial y la evidencia</caption>
     <thead><tr><th scope="col">Fuente</th><th scope="col">Qué dice</th></tr></thead>
     <tbody>
@@ -123,12 +139,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un proveedor cita el rango de McKinsey para banca en su presentación. ¿Qué le preguntarías para convertir esa cifra en algo útil para tu iniciativa?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Casos reales de banca y servicios financieros</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-2">
-  <table style="--label-1:&#39;Caso&#39;;--label-2:&#39;Qué hizo&#39;;--label-3:&#39;Qué enseña&#39;;">
+  <table style="--label-2:&#39;Qué hizo&#39;;--label-3:&#39;Qué enseña&#39;;">
     <caption id="tbl-w18-2">Tabla 2. Casos reales de banca y servicios financieros</caption>
     <thead><tr><th scope="col">Caso</th><th scope="col">Qué hizo</th><th scope="col">Qué enseña</th></tr></thead>
     <tbody>
@@ -143,6 +165,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué métricas habría incluido en el caso de negocio de Klarna para evitar el retroceso de 2025?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. El caso de negocio</h2>
@@ -161,7 +189,7 @@
 <h3 id="capitulo-4-2">4.2 Costo total, no solo tokens</h3>
 <p>El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-3">
-  <table style="--label-1:&#39;Componente&#39;;--label-2:&#39;Ejemplos&#39;;">
+  <table style="--label-2:&#39;Ejemplos&#39;;">
     <caption id="tbl-w18-3">Tabla 3. El caso de negocio</caption>
     <thead><tr><th scope="col">Componente</th><th scope="col">Ejemplos</th></tr></thead>
     <tbody>
@@ -179,6 +207,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>En una iniciativa de resúmenes de reclamos, ¿qué componente del costo crees que sería el mayor y por qué?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Adopción y trabajo</h2>
@@ -194,6 +228,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Si tu iniciativa ahorra 20% del tiempo de un equipo del centro de contacto, ¿cómo lo presentarías en el caso de negocio?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -204,12 +244,22 @@
 <li>Los beneficios incluyen calidad y experiencia, no solo costo.</li>
 <li>Los efectos en personas se presentan con cuidado y lenguaje inclusivo.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w18-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -225,6 +275,25 @@
       <tr id="glosario-10-reconversion"><th scope="row">Reconversión</th><td>Desarrollo de nuevas habilidades para tareas que cambian</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w18-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Caso de negocio</span>
+    <span class="flashcard-back">Argumento estructurado para decidir una inversión</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Caso de negocio","definition":"Argumento estructurado para decidir una inversión"},{"term":"Línea base","definition":"Medición de la situación actual antes de la iniciativa"},{"term":"Costo total","definition":"Todos los costos de construir, operar, gobernar y adoptar una solución"},{"term":"Costo por uso","definition":"Costo variable que crece con el volumen de consultas"},{"term":"Piloto","definition":"Prueba acotada con usuarios reales para aprender antes de escalar"},{"term":"Criterio de escalamiento","definition":"Condición medible para ampliar o detener una iniciativa"},{"term":"Gestión del cambio","definition":"Acciones para que las personas adopten una nueva forma de trabajar"},{"term":"Concentración de proveedores","definition":"Dependencia de pocos proveedores de modelos"},{"term":"Madurez en IA","definition":"Capacidad de una organización para usar IA de forma sistemática y responsable"},{"term":"Reconversión","definition":"Desarrollo de nuevas habilidades para tareas que cambian"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -437,6 +506,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -457,6 +527,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

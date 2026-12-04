@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -93,6 +93,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Automatización IV · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -105,13 +115,19 @@
 <li>Elegir el tema del proyecto final con criterios de valor, factibilidad y riesgo.</li>
 </ul></div>
 <p>Cierra un pendiente de la bitácora: el plazo de las aprobaciones en Power Automate. La malla prevé que, si la licencia no llega, esta semana se hace con equivalentes en n8n y la parte de Microsoft se estudia en Microsoft Learn.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Power Automate en Microsoft 365</h2>
 
 <p>Power Automate automatiza tareas entre servicios mediante <strong>conectores</strong>, que ofrecen disparadores y acciones prearmados para Outlook, Teams, SharePoint, Excel, Forms y cientos de otros servicios. Hay tres tipos de flujos de nube:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-1">
-  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Qué lo inicia&#39;;--label-3:&#39;Ejemplo en tu trabajo&#39;;">
+  <table style="--label-2:&#39;Qué lo inicia&#39;;--label-3:&#39;Ejemplo en tu trabajo&#39;;">
     <caption id="tbl-w13-1">Tabla 1. Power Automate en Microsoft 365</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Qué lo inicia</th><th scope="col">Ejemplo en tu trabajo</th></tr></thead>
     <tbody>
@@ -126,12 +142,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Clasifica: un recordatorio diario de tareas, un flujo que guarda adjuntos de correos de un remitente y un botón para pedir revisión de una ficha.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Conectores clave y sus trampas</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-2">
-  <table style="--label-1:&#39;Conector&#39;;--label-2:&#39;Uso típico&#39;;--label-3:&#39;Cuidado con&#39;;">
+  <table style="--label-2:&#39;Uso típico&#39;;--label-3:&#39;Cuidado con&#39;;">
     <caption id="tbl-w13-2">Tabla 2. Conectores clave y sus trampas</caption>
     <thead><tr><th scope="col">Conector</th><th scope="col">Uso típico</th><th scope="col">Cuidado con</th></tr></thead>
     <tbody>
@@ -149,13 +171,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Tu flujo de compromisos escribe en un Excel que también editas a mano. A veces falla con error 502 o queda bloqueado. ¿Qué cambiarías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Aprobaciones</h2>
 
 <p>Las aprobaciones son el uso más valioso de Power Automate en una gerencia. La acción <strong>Iniciar y esperar una aprobación</strong> pausa el flujo hasta que responden los aprobadores, que pueden contestar desde Outlook, desde una tarjeta en Teams o desde el centro de acciones de Power Automate.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-3">
-  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Úsalo para&#39;;">
+  <table style="--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Úsalo para&#39;;">
     <caption id="tbl-w13-3">Tabla 1. Tipos de aprobación</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Cómo funciona</th><th scope="col">Úsalo para</th></tr></thead>
     <tbody>
@@ -173,6 +201,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Diseña la aprobación del V°B° divisional de una ficha: ¿qué tipo usarías, qué pasa si nadie responde en 10 días y qué queda registrado?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Manejo de errores</h2>
@@ -188,6 +222,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué harías para enterarte si tu flujo programado del lunes falló?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Licencias y políticas de datos</h2>
@@ -203,13 +243,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Diseñaste un flujo que usa un conector de un servicio externo y al guardarlo aparece un error de política. ¿Qué significa y qué haces?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Elegir el tema del proyecto final</h2>
 
 <p>Esta semana se elige el tema del proyecto final entre las tres opciones de la malla. Los criterios: que resuelva un dolor real de la Gerencia, que sea implementable con las herramientas que el banco habilita, que se pueda probar con datos ficticios y que su riesgo sea manejable.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-4">
-  <table style="--label-1:&#39;Opción&#39;;--label-2:&#39;Herramientas&#39;;--label-3:&#39;A favor&#39;;--label-4:&#39;A considerar&#39;;">
+  <table style="--label-2:&#39;Herramientas&#39;;--label-3:&#39;A favor&#39;;--label-4:&#39;A considerar&#39;;">
     <caption id="tbl-w13-4">Tabla 4. Elegir el tema del proyecto final</caption>
     <thead><tr><th scope="col">Opción</th><th scope="col">Herramientas</th><th scope="col">A favor</th><th scope="col">A considerar</th></tr></thead>
     <tbody>
@@ -223,6 +269,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Puntúa las tres opciones de 1 a 5 en valor, factibilidad y riesgo. ¿Cuál gana y qué tendría que pasar para que cambies de opinión?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Preparación del examen del bloque 3</h2>
@@ -234,6 +286,12 @@
 <li>Semana 12: cadena frente a agente, memoria, etapas de RAG y Botpress.</li>
 <li>Semana 13: tipos de flujo, aprobaciones y su plazo, conectores premium y políticas de datos.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Uso responsable desde esta semana</h2>
@@ -244,12 +302,22 @@
 <li>Ningún flujo envía información fuera del banco ni a cuentas personales.</li>
 <li>Todo flujo productivo tiene responsable, aviso de errores y documentación.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-5">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w13-5" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w13-5">Tabla 5. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -266,6 +334,25 @@
       <tr id="glosario-11-copilot-en-power-automate"><th scope="row">Copilot en Power Automate</th><td>Asistente que propone un flujo a partir de una descripción</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w13-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Flujo de nube</span>
+    <span class="flashcard-back">Automatización de Power Automate que corre en la nube de Microsoft</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Flujo de nube","definition":"Automatización de Power Automate que corre en la nube de Microsoft"},{"term":"Conector","definition":"Integración con un servicio, con disparadores y acciones"},{"term":"Conector premium","definition":"Conector que requiere una licencia adicional"},{"term":"Disparador","definition":"Evento que inicia un flujo"},{"term":"Acción","definition":"Paso que ejecuta el flujo"},{"term":"Aprobación","definition":"Acción que pide una decisión a personas y espera su respuesta"},{"term":"Aprobación secuencial","definition":"Los aprobadores responden en un orden fijo"},{"term":"Dataverse","definition":"Base de datos de Power Platform que usan las aprobaciones"},{"term":"Política de datos (DLP)","definition":"Regla de TI que limita qué conectores se pueden usar"},{"term":"Ámbito (scope)","definition":"Grupo de acciones que permite manejar errores en bloque"},{"term":"Copilot en Power Automate","definition":"Asistente que propone un flujo a partir de una descripción"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w13-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -487,6 +574,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -507,6 +595,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -91,6 +91,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Empresa II · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -103,13 +113,19 @@
 <li>Identificar los controles de gobierno, licencias y monitoreo de un agente corporativo.</li>
 </ul></div>
 <p>Cubre la brecha &quot;temas en Copilot Studio&quot; de tu diagnóstico y cierra un pendiente de la bitácora: el ajuste de conocimiento general. Conecta con la semana 6: la description manda, también aquí.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Qué es Copilot Studio</h2>
 
 <p>Según Microsoft, Copilot Studio es un entorno gráfico de bajo código para construir y administrar agentes de IA, conectarlos a los datos y sistemas de la organización y publicarlos en canales como Teams, Microsoft Copilot o un sitio web.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-1">
-  <table style="--label-1:&#39;Pieza&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;En un agente de demanda&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;En un agente de demanda&#39;;">
     <caption id="tbl-w15-1">Tabla 1. Qué es Copilot Studio</caption>
     <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">En un agente de demanda</th></tr></thead>
     <tbody>
@@ -125,12 +141,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para un agente de demanda, ¿qué iría en instrucciones, qué en conocimiento y qué en un tema?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Fuentes de conocimiento</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-2">
-  <table style="--label-1:&#39;Fuente&#39;;--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Límite en modo generativo&#39;;">
+  <table style="--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Límite en modo generativo&#39;;">
     <caption id="tbl-w15-2">Tabla 1. Tipos de fuente (Microsoft Learn, actualizado el 4-08-2026)</caption>
     <thead><tr><th scope="col">Fuente</th><th scope="col">Cómo funciona</th><th scope="col">Límite en modo generativo</th></tr></thead>
     <tbody>
@@ -150,6 +172,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Por qué Microsoft dice que desactivar el ajuste no garantiza nada? ¿Qué control agregarías, en la línea de tu error recurrente?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Temas y orquestación</h2>
@@ -157,7 +185,7 @@
 
 <h3 id="capitulo-4-1">4.1 Orquestación generativa o clásica</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-3">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Generativa (por defecto en agentes nuevos)&#39;;--label-3:&#39;Clásica&#39;;">
+  <table style="--label-2:&#39;Generativa (por defecto en agentes nuevos)&#39;;--label-3:&#39;Clásica&#39;;">
     <caption id="tbl-w15-3">Tabla 3. Temas y orquestación</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Generativa (por defecto en agentes nuevos)</th><th scope="col">Clásica</th></tr></thead>
     <tbody>
@@ -178,6 +206,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe la descripción de dos temas del agente de demanda que no se confundan entre sí.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Gobierno, licencias y monitoreo</h2>
@@ -194,11 +228,23 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Las métricas muestran que 30% de las sesiones terminan escaladas. ¿Qué revisarías primero: temas, conocimiento o instrucciones?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Certificados opcionales</h2>
 
 <p>La malla pide verificar esta semana las rutas de Microsoft Learn. Al 22-11-2026: la ruta <strong>Create agents in Microsoft Copilot Studio</strong> (nivel intermedio, cuatro módulos) entrega insignias de aprendizaje, no una certificación oficial. Además, Microsoft publicó en agosto de 2025 el <strong>Copilot Studio Agent Academy</strong>, un currículo gratuito y práctico por niveles.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Uso responsable desde esta semana</h2>
@@ -209,12 +255,22 @@
 <li>Respuestas sin fuente desactivadas y búsqueda web desactivada en agentes sobre procedimientos internos.</li>
 <li>Ningún agente se publica fuera del entorno de prueba sin aprobación de TI.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w15-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -230,6 +286,25 @@
       <tr id="glosario-10-sesion-escalada"><th scope="row">Sesión escalada</th><td>Conversación derivada a una persona</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w15-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Copilot Studio</span>
+    <span class="flashcard-back">Herramienta de bajo código de Microsoft para construir agentes</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Copilot Studio","definition":"Herramienta de bajo código de Microsoft para construir agentes"},{"term":"Fuente de conocimiento","definition":"Sitio, archivo o repositorio que el agente consulta"},{"term":"Tema (topic)","definition":"Conversación diseñada con nodos de mensaje, pregunta y condición"},{"term":"Tema de sistema","definition":"Tema predefinido para comportamientos básicos, como escalar o terminar"},{"term":"Orquestación generativa","definition":"El agente elige temas, herramientas y fuentes por su descripción"},{"term":"Frase desencadenante","definition":"Frase que activa un tema en la orquestación clásica"},{"term":"Allow ungrounded responses","definition":"Ajuste que permite responder sin fuentes ni herramientas"},{"term":"Copilot Credits","definition":"Moneda de consumo de Copilot Studio"},{"term":"Entorno","definition":"Espacio aislado de Power Platform para construir y probar"},{"term":"Sesión escalada","definition":"Conversación derivada a una persona"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -435,6 +510,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -455,6 +531,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

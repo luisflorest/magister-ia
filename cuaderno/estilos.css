@@ -470,8 +470,7 @@ main {
 
 /* Editorial headings with balanced line-wrapping */
 h1,
-h2,
-.editorial-title {
+h2 {
   font-family: var(--font-serif);
   text-wrap: balance;
 }
@@ -1023,8 +1022,7 @@ a:hover {
   box-shadow: 0 4px 16px var(--shadow-color);
 }
 
-.active-week-card .eyebrow,
-.active-week-kicker {
+.active-week-card .eyebrow {
   display: block;
   font-size: 0.78rem;
   font-weight: 750;
@@ -1035,8 +1033,7 @@ a:hover {
 }
 
 .active-week-card h2,
-.active-week-card h3,
-.active-week-title {
+.active-week-card h3 {
   margin: 0 0 0.35rem;
   font-family: var(--font-serif);
   font-size: 1.24rem;
@@ -1053,8 +1050,7 @@ a:hover {
   max-inline-size: none;
 }
 
-.active-week-card .hero-actions,
-.active-week-card .desk-actions {
+.active-week-card .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
@@ -1119,7 +1115,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Editorial Lesson Hero (semana-01.html) & Art Plates
+   Editorial Lesson Hero (Interactive Editions) & Art Plates
    ========================================================================== */
 
 .lesson-hero-editorial {
@@ -1138,6 +1134,10 @@ a:hover {
 
 .lesson-hero-editorial > .wrap > *,
 .lesson-hero-grid > * {
+  min-inline-size: 0;
+}
+
+.lesson-hero-copy {
   min-inline-size: 0;
 }
 
@@ -1228,7 +1228,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Legacy Hero & Banners (bitacora.html & semana-02..20.html)
+   Standard Hero & Banners (bitacora.html & standard week editions)
    ========================================================================== */
 
 .hero {
@@ -1719,7 +1719,7 @@ progress::-moz-progress-bar {
   color: var(--ink-primary);
 }
 
-/* Pilot week-card-link (3-column clear separation: num | info | study-col) */
+/* Study Desk week-card-link (3-column clear separation: num | info | study-col) */
 .week-list a.week-card-link {
   grid-template-columns: 5.2rem minmax(0, 1fr) auto;
   gap: 0.75rem 1rem;
@@ -1851,14 +1851,6 @@ li[data-study-state="active"] > .week-card-link {
 
 li[data-study-state="done"] > .week-card-link {
   box-shadow: inset 3px 0 0 var(--accent);
-}
-
-.week-status-line {
-  display: block;
-  margin-block-start: 0.14rem;
-  color: var(--ink-secondary);
-  font-size: 0.84rem;
-  font-weight: 500;
 }
 
 .week-progress-pill {
@@ -2139,7 +2131,7 @@ li[data-study-state="done"] > .week-card-link {
   padding-block-start: 1rem;
 }
 
-/* Focus Card (Bitácora Semana 1 en curso) */
+/* Focus Card (Bitácora — semana activa) */
 .focus-card {
   border-inline-start: 4px solid var(--warm);
 }
@@ -2433,9 +2425,11 @@ li[data-study-state="done"] > .week-card-link {
   color: var(--warm);
 }
 
+.interactive-lab h3,
 .interactive-lab h4 {
   font-family: var(--font-serif);
   font-size: clamp(1.15rem, 2.5vw, 1.38rem);
+  font-weight: 700;
   line-height: 1.24;
   margin: 0.3rem 0 0.78rem;
   color: var(--ink-primary);
@@ -2716,7 +2710,7 @@ li[data-study-state="done"] > .week-card-link {
   font-style: italic;
 }
 
-/* Semana 2 & 3 Interactive Labs (Confusion Matrix, Metrics & Scenario Labs) */
+/* Block 1 Interactive Labs — Confusion Matrix, Metrics & Scenario Labs */
 .sim-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2879,7 +2873,7 @@ li[data-study-state="done"] > .week-card-link {
   display: none;
 }
 
-/* Scenario Classification & Decision Labs (Weeks 2 & 3) */
+/* Scenario Classification & Decision Labs (Block 1) */
 .scenario-list {
   display: grid;
   gap: 0.8rem;
@@ -3018,7 +3012,7 @@ li[data-study-state="done"] > .week-card-link {
   border: 1px solid var(--warm);
 }
 
-/* Semana 4 Interactive Labs (ROI Frontier, Flow Builder & Block 1 Oral Exam) */
+/* Block 1 Interactive Labs — ROI Frontier, Flow Builder & Oral Exam */
 
 /* Lab 1: ROI / Irregular Frontier Calculator */
 .roi-presets {
@@ -3530,8 +3524,7 @@ li[data-study-state="done"] > .week-card-link {
   display: none;
 }
 
-.flashcard-controls,
-.fc-controls {
+.flashcard-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3539,38 +3532,11 @@ li[data-study-state="done"] > .week-card-link {
   gap: 0.65rem 1rem;
 }
 
-.fc-nav-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 [data-fc-counter] {
   font-size: 0.88rem;
   font-weight: 650;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
-}
-
-.fc-known-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.42rem 0.78rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  font-size: 0.88rem;
-  font-weight: 650;
-  color: var(--ink-primary);
-  cursor: pointer;
-}
-
-.fc-known-toggle:has(input:checked) {
-  background: var(--badge-complete-bg);
-  border-color: var(--accent);
-  color: var(--badge-complete-ink);
 }
 
 /* ==========================================================================
@@ -4887,7 +4853,7 @@ dialog::backdrop {
   .yt-facade,
   .view-switch,
   .flashcard-controls,
-  .fc-controls,
+  [data-glossary-cards],
   .neighbors,
   .reading-progress,
   .progress-actions,
@@ -4898,7 +4864,6 @@ dialog::backdrop {
   .exam-timer-group,
   .exam-nav,
   .hero-actions,
-  .desk-actions,
   .viz-jump,
   [command="--toggle-all"],
   dialog,
@@ -4936,6 +4901,10 @@ dialog::backdrop {
 
   .reading {
     max-inline-size: none;
+  }
+
+  [data-glossary-table][hidden] {
+    display: block !important;
   }
 
   .week-visual,

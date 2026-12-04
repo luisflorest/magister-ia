@@ -1,0 +1,159 @@
+{
+  "heroArt": {
+    "file": "hero-gobierno.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Los cuatro pilares del marco NIST rodean los datos bancarios, protegidos por controles técnicos y normas chilenas."
+  },
+  "labScripts": [
+    "labs/bloque-1.js"
+  ],
+  "visualJump": [
+    [
+      "visual-clasificacion",
+      "Clasificación de datos"
+    ],
+    [
+      "visual-triada",
+      "Tríada letal"
+    ],
+    [
+      "sim-data-title",
+      "Clasificador de datos"
+    ],
+    [
+      "sim-control-title",
+      "Instrucciones y controles"
+    ]
+  ],
+  "visuals": {
+    "8": [
+      {
+        "id": "visual-clasificacion",
+        "title": "Clasificación de datos en banca",
+        "caption": "Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.",
+        "cards": [
+          [
+            "Pública",
+            "Tarifas publicadas y normativa. Se pueden usar según las reglas del ejercicio."
+          ],
+          [
+            "Interna",
+            "Fichas y minutas. Solo en herramientas corporativas autorizadas."
+          ],
+          [
+            "Confidencial",
+            "Estrategias y resultados comerciales inéditos. Acceso acotado y entorno autorizado."
+          ],
+          [
+            "Restringida",
+            "Datos identificables, secreto bancario o credenciales. Nunca en IA personal; exige autorización y controles según la clasificación oficial."
+          ]
+        ],
+        "lanes": false,
+        "heading": "h3"
+      }
+    ],
+    "9.2": [
+      {
+        "id": "visual-triada",
+        "title": "Tríada letal de inyección de prompts",
+        "caption": "Revisa las tres capacidades al diseñar el flujo. Separar la lectura del envío reduce el riesgo de divulgación.",
+        "cards": [
+          [
+            "Acceso a información privada",
+            "Reduce el alcance al conjunto de datos que exige la tarea."
+          ],
+          [
+            "Lectura de contenido no confiable",
+            "Trata correos, páginas y adjuntos como datos en un entorno de lectura de acceso acotado."
+          ],
+          [
+            "Salida hacia terceros",
+            "Retira el permiso de envío o exige aprobación humana y valida los destinatarios fuera del modelo."
+          ]
+        ],
+        "lanes": true,
+        "heading": "h4"
+      }
+    ]
+  },
+  "supplements": {
+    "6": [
+      {
+        "type": "figure",
+        "file": "marco-regulatorio-chile",
+        "alt": "Mapa que reúne protección de datos, secreto y reserva bancaria, ciberseguridad y el proyecto de ley de IA.",
+        "caption": "Ubica qué norma aplica al dato y al proceso. Revisa el estado del proyecto de ley de IA al usarlo como referencia."
+      }
+    ],
+    "8": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"data-classifier\" aria-labelledby=\"sim-data-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Clasificación de datos en banca</span>\n  <h4 id=\"sim-data-title\">¿Qué nivel tiene cada insumo y dónde puede usarse?</h4>\n  <div class=\"scenario-list\" data-classifier-list></div>\n  <p class=\"lab-feedback\" data-classifier-summary role=\"status\" aria-live=\"polite\">Evalúa los 5 insumos bancarios para comprobar tu criterio.</p>\n</section>"
+      }
+    ],
+    "9": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"control-checker\" aria-labelledby=\"sim-control-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Instrucción frente a control técnico</span>\n  <h3 id=\"sim-control-title\">Identifica qué medidas resisten una inyección de prompts</h3>\n  <div class=\"scenario-list\" data-control-list></div>\n  <p class=\"lab-feedback\" data-control-summary role=\"status\" aria-live=\"polite\">Clasifica las 5 medidas propuestas para el agente.</p>\n</section>"
+      }
+    ],
+    "9.1": [
+      {
+        "type": "figure",
+        "file": "instruccion-vs-control",
+        "alt": "Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo.",
+        "caption": "Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles."
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Recorre las cuatro preguntas de la tabla. Vincula cada respuesta con el uso de reclamos, el riesgo para las personas y la revisión del resumen.",
+    "3": "Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.",
+    "4": "Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.",
+    "5": "Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.",
+    "6": "Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.",
+    "7": "Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.",
+    "8": "Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.",
+    "9": "Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación."
+  },
+  "verifiedDate": "03-12-2026",
+  "update": {
+    "id": "actualizacion-ley-21855",
+    "title": "Ley N° 21.855 y nueva vigencia de la Ley 21.719",
+    "dateLabel": "Verificación oficial del 03-12-2026",
+    "paragraphs": [
+      {
+        "text": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Texto oficial en LeyChile"
+        }
+      }
+    ]
+  },
+  "history": {
+    "subsection": "3.1",
+    "context": "La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó en el Diario Oficial el 13-12-2024 y reemplaza en lo sustantivo a la antigua Ley 19.628, que sigue rigiendo mientras entra en vigencia el nuevo régimen (su fecha original era el 1-12-2026).",
+    "summary": "Antecedentes del apunte al 22-11-2026",
+    "text": "Al 22-11-2026, el Congreso ya había despachado el Boletín 18.623-07. El apunte lo consignaba como pendiente de promulgación. El Diario Oficial registra que se promulgó el 19-11-2026 y se publicó el 23-11-2026 como Ley N° 21.855, que fijó la vigencia de la Ley 21.719 para el 15-10-2027."
+  },
+  "textReplacements": [
+    [
+      "el estado del proyecto que posterga la Ley 21.719.",
+      "la entrada en vigencia de la Ley 21.719 (postergada al 15-10-2027 por la Ley N° 21.855)."
+    ]
+  ],
+  "quiz": {
+    "1": "¿Cuándo entra en vigencia la Ley 21.719 tras la publicación de la Ley N° 21.855 y qué ajuste introdujo esta última en el Consejo Directivo de la Agencia?"
+  },
+  "bibliographySourceSuffix": "Ley N° 21.855 verificada el 03-12-2026",
+  "bibliographyIntro": "La bibliografía del apunte se verificó el 22-11-2026 y la Ley N° 21.855 se verificó el 03-12-2026. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+  "tutorReplacements": [
+    [
+      "Antes de partir, verifica si ya se publicó la ley que posterga la Ley 21.719.",
+      "Antes de partir, revisa la nueva vigencia de la Ley 21.719 y los cambios al Consejo Directivo que introdujo la Ley N° 21.855."
+    ]
+  ]
+}

@@ -2,7 +2,7 @@
 
 Programa autodidacta de inteligencia artificial aplicada a banca, de nivel diplomado: 20 semanas, unas 5 horas por semana, con Claude y ChatGPT como tutores y un cuaderno de estudio web desplegado en Vercel (`https://magister-ia.vercel.app/`).
 
-Versión 1.2 · 03 de diciembre de 2026 · Luis Alberto Flores
+Versión 1.3 · 04 de diciembre de 2026 · Luis Alberto Flores
 
 ## Estructura del repositorio
 
@@ -15,8 +15,8 @@ Versión 1.2 · 03 de diciembre de 2026 · Luis Alberto Flores
 | `registro-cambios.md` | Historial de cambios y sincronización entre herramientas |
 | `tutor/` | Instrucciones de los proyectos de Claude y ChatGPT (v1.1), prompt del evaluador externo y prompts de uso |
 | `portafolio/` | Entregables de cada semana con evidencia, revisión de riesgos y nota del evaluador |
-| `cuaderno/` | Cuaderno de estudio web (HTML/CSS/JS estático publicado en Vercel, 20 semanas + bitácora + buscador global) |
-| `scripts/build-cuaderno.mjs` | Generador Node.js sin dependencias externas que construye `cuaderno/` desde los apuntes `.docx`, `Enlaces_SemanaNN.txt` y `bitacora.md` |
+| `cuaderno/` | Cuaderno de estudio web estático publicado en Vercel (`index.html`, 20 semanas, `bitacora.html`, `busqueda.json`, core `cuaderno.js` y laboratorios modulares en `cuaderno/labs/`) |
+| `scripts/build-cuaderno.mjs` | Generador Node.js sin dependencias externas que construye `cuaderno/` de forma autocontenida desde `scripts/data/` (`base-sections.json` y `weeks/semana-NN.json`) |
 
 ## Regenerar el cuaderno web
 
@@ -24,7 +24,11 @@ Versión 1.2 · 03 de diciembre de 2026 · Luis Alberto Flores
 node scripts/build-cuaderno.mjs
 ```
 
-Por defecto lee los apuntes desde `D:\Plugin\Magister IA Autodidacta` (se puede sobreescribir con `--source "<ruta>"`).
+Por defecto se construye de forma autocontenida desde el snapshot versionado en `scripts/data/` (no requiere los `.docx` externos). Para reimportar apuntes actualizados desde Word (`04 Apuntes del Curso`) y actualizar `scripts/data/base-sections.json`, ejecuta:
+
+```bash
+node scripts/build-cuaderno.mjs --source "D:\Plugin\Magister IA Autodidacta"
+```
 
 ## Reglas
 

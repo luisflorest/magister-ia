@@ -16,6 +16,7 @@
   <title>Microsoft 365 Copilot y Google Workspace · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/bloque-1.js" defer></script>
 </head>
 <body data-page="semana" data-week="04" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -30,7 +31,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -140,7 +141,7 @@
 
 <p>&quot;Copilot&quot; es el nombre de varios productos distintos. La diferencia que importa no es el nombre, sino <strong>a qué datos llega</strong> cada uno.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-1">
-  <table style="--label-1:&#39;Nivel&#39;;--label-2:&#39;Licencia&#39;;--label-3:&#39;Datos que usa&#39;;--label-4:&#39;Dónde funciona&#39;;">
+  <table style="--label-2:&#39;Licencia&#39;;--label-3:&#39;Datos que usa&#39;;--label-4:&#39;Dónde funciona&#39;;">
     <caption id="tbl-w04-1">Tabla 1. Niveles de Copilot según Microsoft (noviembre de 2026)</caption>
     <thead><tr><th scope="col">Nivel</th><th scope="col">Licencia</th><th scope="col">Datos que usa</th><th scope="col">Dónde funciona</th></tr></thead>
     <tbody>
@@ -227,7 +228,7 @@
 
 <p>La evidencia sobre asistentes de oficina es más matizada que la publicidad. Tres estudios sirven de referencia:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-2">
-  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Qué encontró&#39;;">
+  <table style="--label-2:&#39;Qué encontró&#39;;">
     <caption id="tbl-w04-2">Tabla 2. Qué tareas rinden y cuáles no</caption>
     <thead><tr><th scope="col">Estudio</th><th scope="col">Qué encontró</th></tr></thead>
     <tbody>
@@ -239,7 +240,7 @@
 </div>
 <p>Los autores del estudio de BCG llaman a esto la <strong>frontera irregular</strong>: tareas que parecen igual de difíciles caen a distintos lados de lo que la IA hace bien, y no es obvio de antemano cuál es cuál. Brynjolfsson y otros encontraron algo complementario en un centro de atención: 14% más casos resueltos por hora en promedio, y 34% en el personal nuevo.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-3">
-  <table style="--label-1:&#39;Tarea&#39;;--label-2:&#39;¿Conviene?&#39;;--label-3:&#39;Cuidado con&#39;;">
+  <table style="--label-2:&#39;¿Conviene?&#39;;--label-3:&#39;Cuidado con&#39;;">
     <caption id="tbl-w04-3">Tabla 3. Guía práctica para tu trabajo</caption>
     <thead><tr><th scope="col">Tarea</th><th scope="col">¿Conviene?</th><th scope="col">Cuidado con</th></tr></thead>
     <tbody>
@@ -278,7 +279,7 @@
 </div>
 <section class="interactive-lab" data-sim="roi-ofimatica" aria-labelledby="sim-roi-title">
   <span class="lab-kicker">Laboratorio interactivo · Frontera irregular y medición real</span>
-  <h4 id="sim-roi-title">Calcula el ahorro neto real incluyendo la corrección</h4>
+  <h3 id="sim-roi-title">Calcula el ahorro neto real incluyendo la corrección</h3>
   <p class="lab-prompt">Elige una tarea de oficina bancaria y ajusta los tiempos reales para comprobar si el ahorro sobrevive a la revisión humana.</p>
   <div class="roi-presets" role="group" aria-label="Elegir tarea bancaria" data-roi-presets></div>
   <div class="roi-sliders">
@@ -310,7 +311,7 @@
 
 <p>Un flujo documentado es una receta que otra persona puede repetir y medir. Microsoft recomienda que un buen prompt tenga cuatro elementos: <strong>objetivo</strong>, <strong>contexto</strong>, <strong>fuentes</strong> y <strong>expectativas</strong> sobre el resultado. Un flujo agrega lo que pasa antes y después del prompt.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-4">
-  <table style="--label-1:&#39;Campo&#39;;--label-2:&#39;Qué se escribe&#39;;">
+  <table style="--label-2:&#39;Qué se escribe&#39;;">
     <caption id="tbl-w04-4">Tabla 4. Ficha de un flujo</caption>
     <thead><tr><th scope="col">Campo</th><th scope="col">Qué se escribe</th></tr></thead>
     <tbody>
@@ -401,7 +402,7 @@
 </ul>
 <section class="interactive-lab" data-sim="block1-exam" aria-labelledby="sim-exam-title">
   <span class="lab-kicker">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>
-  <h4 id="sim-exam-title">Práctica a libro cerrado: 12 preguntas integradoras</h4>
+  <h3 id="sim-exam-title">Práctica a libro cerrado: 12 preguntas integradoras</h3>
   <p class="lab-prompt">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>
   <div class="exam-toolbar">
     <span class="exam-counter" data-exam-counter role="status" aria-live="polite">Pregunta 1 de 12 · Semana 1</span>
@@ -462,7 +463,7 @@
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
 </div>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-5" data-glossary-table>
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w04-5">Tabla 5. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -719,6 +720,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -739,6 +741,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

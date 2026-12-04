@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -92,6 +92,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Agentes II · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -104,13 +114,19 @@
 <li>Auditar un skill propio o ajeno con criterios de seguridad.</li>
 </ul></div>
 <p>Cubre tres brechas de tu diagnóstico: CLAUDE.md/AGENTS.md frente a skill, activación de skills por description, y evaluación (de forma introductoria; se profundiza en la semana 9). Cierra dos pendientes de la bitácora: el tamaño recomendado de SKILL.md y los nombres CLAUDE.md y AGENTS.md.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. El mapa de mecanismos</h2>
 
 <p>Claude ofrece varias formas de darle contexto o capacidades. Confundirlas es el origen de muchos skills que no se activan o de instrucciones que se ignoran.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-1">
-  <table style="--label-1:&#39;Mecanismo&#39;;--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Úsalo para&#39;;--label-4:&#39;Ejemplo tuyo&#39;;">
+  <table style="--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Úsalo para&#39;;--label-4:&#39;Ejemplo tuyo&#39;;">
     <caption id="tbl-w06-1">Tabla 1. Qué mecanismo usar</caption>
     <thead><tr><th scope="col">Mecanismo</th><th scope="col">Cuándo se carga</th><th scope="col">Úsalo para</th><th scope="col">Ejemplo tuyo</th></tr></thead>
     <tbody>
@@ -132,6 +148,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Tienes tres cosas: &quot;firma siempre como Luis Alberto Flores&quot;, &quot;para revisar un pre-FUID sigue estos 12 pasos&quot; y &quot;nunca envíes correos sin mi aprobación&quot;. ¿Dónde pondrías cada una y por qué?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Claude con carpetas, conectores y Claude Code</h2>
@@ -146,13 +168,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un conector de Google Drive &quot;hereda tus permisos&quot;. ¿Por qué eso no basta como control si Claude además puede leer correos externos?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Cómo se activa un skill</h2>
 
 <p>Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts, plantillas y documentos de referencia. Se carga en tres niveles, lo que se llama <strong>divulgación progresiva</strong>:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-2">
-  <table style="--label-1:&#39;Nivel&#39;;--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Qué contiene&#39;;">
+  <table style="--label-2:&#39;Cuándo se carga&#39;;--label-3:&#39;Qué contiene&#39;;">
     <caption id="tbl-w06-2">Tabla 2. Cómo se activa un skill</caption>
     <thead><tr><th scope="col">Nivel</th><th scope="col">Cuándo se carga</th><th scope="col">Qué contiene</th></tr></thead>
     <tbody>
@@ -176,6 +204,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Tu skill de clientes sintéticos se activa cuando pides &quot;un estudio de mercado de tarjetas de crédito con datos públicos&quot;, y no debería. ¿Qué cambiarías en su description?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Diseñar y evaluar un skill</h2>
@@ -190,7 +224,7 @@
 </ol>
 <p>Las evaluaciones de activación son tan importantes como las de resultado: incluye casos donde el skill <strong>debe</strong> activarse y casos parecidos donde <strong>no</strong> debe.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-3">
-  <table style="--label-1:&#39;Caso&#39;;--label-2:&#39;¿Debe activarse?&#39;;--label-3:&#39;Comportamiento esperado&#39;;">
+  <table style="--label-2:&#39;¿Debe activarse?&#39;;--label-3:&#39;Comportamiento esperado&#39;;">
     <caption id="tbl-w06-3">Tabla 2. Ejemplo de evaluaciones para un skill de revisión de fichas</caption>
     <thead><tr><th scope="col">Caso</th><th scope="col">¿Debe activarse?</th><th scope="col">Comportamiento esperado</th></tr></thead>
     <tbody>
@@ -204,13 +238,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Diseña tres casos de evaluación para tu skill de Word corporativo: dos donde deba activarse y uno donde no.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Auditar un skill</h2>
 
 <p>Un skill puede contener instrucciones y código. Anthropic advierte que un skill malicioso puede llevar a Claude a usar herramientas o ejecutar código de formas que no corresponden a su propósito, incluido sacar datos. Por eso, instalar un skill es como instalar software.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-4">
-  <table style="--label-1:&#39;Revisión&#39;;--label-2:&#39;Qué buscar&#39;;">
+  <table style="--label-2:&#39;Qué buscar&#39;;">
     <caption id="tbl-w06-4">Tabla 3. Lista de auditoría</caption>
     <thead><tr><th scope="col">Revisión</th><th scope="col">Qué buscar</th></tr></thead>
     <tbody>
@@ -229,11 +269,23 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Descargas de GitHub un skill &quot;benchmark-bancos-pro&quot; que incluye un script que llama a una URL externa. ¿Qué revisarías y en qué condiciones lo usarías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Certificados opcionales</h2>
 
 <p>La malla pide verificar esta semana el catálogo de cursos de Anthropic. Al 22-11-2026, <strong>Claude Academy</strong> ofrece cursos gratuitos, entre ellos Claude Code 101, Claude Code in Action, Introduction to Model Context Protocol, Introduction to agent skills y la serie AI Fluency. Las páginas revisadas no indican si entregan certificado; confírmalo al inscribirte.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Uso responsable desde esta semana</h2>
@@ -244,12 +296,22 @@
 <li>Los skills que procesan información del banco se prueban primero con datos ficticios.</li>
 <li>Deja los conectores en solo lectura o con aprobación para escribir, y desconecta los que no uses.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-5">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-5" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w06-5">Tabla 5. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -266,6 +328,25 @@
       <tr id="glosario-11-agent-skills"><th scope="row">Agent Skills</th><td>Formato abierto de skills que adoptan varias herramientas</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w06-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Skill</span>
+    <span class="flashcard-back">Carpeta con SKILL.md y recursos que Claude carga cuando la tarea coincide</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Skill","definition":"Carpeta con SKILL.md y recursos que Claude carga cuando la tarea coincide"},{"term":"SKILL.md","definition":"Archivo con metadatos (name, description) e instrucciones del skill"},{"term":"Description","definition":"Texto que Claude lee para decidir si activa un skill"},{"term":"Divulgación progresiva","definition":"Cargar metadatos siempre, instrucciones al activarse y recursos solo si se necesitan"},{"term":"CLAUDE.md","definition":"Instrucciones persistentes de un proyecto en Claude Code"},{"term":"AGENTS.md","definition":"Archivo de instrucciones que usan otros agentes de programación; Claude Code puede leerlo"},{"term":"Auto memory","definition":"Notas que Claude Code escribe por sí mismo entre sesiones"},{"term":"Hook","definition":"Comando que se ejecuta siempre en un momento fijo; control determinístico"},{"term":"Conector","definition":"Integración que permite a Claude leer o actuar en otro servicio"},{"term":"Evaluación de activación","definition":"Caso de prueba que verifica si un skill se activa o no cuando corresponde"},{"term":"Agent Skills","definition":"Formato abierto de skills que adoptan varias herramientas"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w06-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -478,6 +559,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -498,6 +580,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

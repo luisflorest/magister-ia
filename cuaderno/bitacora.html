@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html" aria-current="page">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -153,7 +153,7 @@
     <section class="study-chapter" id="notas-por-bloque">
       <h2>Notas por bloque</h2>
       <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-bitacora-1">
-  <table style="--label-1:&#39;Bloque&#39;;--label-2:&#39;Semanas&#39;;--label-3:&#39;Nota del evaluador&#39;;--label-4:&#39;Herramienta que evaluó&#39;;">
+  <table style="--label-2:&#39;Semanas&#39;;--label-3:&#39;Nota del evaluador&#39;;--label-4:&#39;Herramienta que evaluó&#39;;">
     <caption id="tbl-bitacora-1">Evaluación por bloque</caption>
     <thead><tr><th scope="col">Bloque</th><th scope="col">Semanas</th><th scope="col">Nota del evaluador</th><th scope="col">Herramienta que evaluó</th></tr></thead>
     <tbody>
@@ -169,7 +169,7 @@
     <section class="study-chapter" id="errores-del-tutor">
       <h2>Errores del tutor</h2>
       <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-bitacora-2">
-  <table style="--label-1:&#39;Semana&#39;;--label-2:&#39;Herramienta&#39;;--label-3:&#39;Error&#39;;--label-4:&#39;Cómo se detectó&#39;;">
+  <table style="--label-2:&#39;Herramienta&#39;;--label-3:&#39;Error&#39;;--label-4:&#39;Cómo se detectó&#39;;">
     <caption id="tbl-bitacora-2">Registro de errores del tutor</caption>
     <thead><tr><th scope="col">Semana</th><th scope="col">Herramienta</th><th scope="col">Error</th><th scope="col">Cómo se detectó</th></tr></thead>
     <tbody>
@@ -232,8 +232,8 @@
 <li>Brechas: mecanismo de LLM y calibración; sobreajuste vs. deriva y métricas con clases desbalanceadas; inyección de prompt; CLAUDE.md/AGENTS.md vs. skill; activación de skills por description; evaluación y regresión; API vs. webhook y JSON; n8n; etapas de RAG; temas en Copilot Studio; acotar alcance del proyecto final (se usa solo con datos ficticios).</li>
 <li>Errores del tutor: ninguno informado.</li>
 <li>Fuentes verificadas (13-11-2026):<ul>
-<li>Ley 21.719 entra en vigencia el 1-12-2026: <a href="https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales">https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales</a></li>
-<li>Proyecto del Ejecutivo para postergarla al 1-12-2027: <a href="https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md">https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md</a></li>
+<li>Fecha de vigencia original de la Ley 21.719 al 13-11-2026 (1-12-2026): <a href="https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales">https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales</a></li>
+<li>Proyecto del Ejecutivo para postergarla al 1-12-2027: <a href="https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-presenta-proyecto-postergar-entrada-vigor-nueva-ley-proteccion-datos">https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-presenta-proyecto-postergar-entrada-vigor-nueva-ley-proteccion-datos</a></li>
 <li>Estado del proyecto a octubre 2026 (primer trámite, sin votación): <a href="https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/">https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/</a></li>
 </ul></li>
 <li>Pendiente de verificar: artículo de secreto bancario en la Ley General de Bancos y estado actual del proyecto de postergación en senado.cl (semana 3, verificado el 22-11-2026); función &quot;IQ&quot; de Copilot (semana 4); tamaño recomendado de SKILL.md (semana 6); nombres CLAUDE.md y AGENTS.md (semana 7); plazo de aprobaciones en Power Automate (semana 13); ajuste de conocimiento general en Copilot Studio (semana 15). Todos verificados el 22-11-2026 (ver entrada de semanas 4 a 20).</li>
@@ -245,6 +245,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -265,6 +266,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

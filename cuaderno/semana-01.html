@@ -16,6 +16,7 @@
   <title>Cómo funciona un LLM · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/bloque-1.js" defer></script>
 </head>
 <body data-page="semana" data-week="01" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -30,7 +31,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html" aria-current="page">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link aria-current="page">Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -139,7 +140,7 @@
 </figure>
 <p>&quot;Inteligencia artificial&quot; es un término amplio. Conviene ubicar cada concepto dentro del siguiente, porque en un comité se suelen mezclar.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-1">
-  <table style="--label-1:&#39;Concepto&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo en banca&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo en banca&#39;;">
     <caption id="tbl-w01-1">Tabla 1. De lo general a lo particular</caption>
     <thead><tr><th scope="col">Concepto</th><th scope="col">Qué es</th><th scope="col">Ejemplo en banca</th></tr></thead>
     <tbody>
@@ -216,7 +217,7 @@
 </ul>
 <h3 id="capitulo-3-3">3.3 Cómo se entrena</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-2">
-  <table style="--label-1:&#39;Etapa&#39;;--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Qué aporta&#39;;">
+  <table style="--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Qué aporta&#39;;">
     <caption id="tbl-w01-2">Tabla 2. Etapas típicas del entrenamiento</caption>
     <thead><tr><th scope="col">Etapa</th><th scope="col">Qué ocurre</th><th scope="col">Qué aporta</th></tr></thead>
     <tbody>
@@ -330,7 +331,7 @@
 <h3 id="capitulo-3-7">3.7 Alucinaciones</h3>
 <p>Una alucinación es una respuesta falsa entregada con seguridad: una cifra, una cita, una norma o una fuente que no existe. No es una falla ocasional, sino una consecuencia de predecir lo plausible.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-3">
-  <table style="--label-1:&#39;Aumenta el riesgo&#39;;--label-2:&#39;Cómo reducirlo&#39;;">
+  <table style="--label-2:&#39;Cómo reducirlo&#39;;">
     <caption id="tbl-w01-3">Tabla 3. Cuándo aumenta el riesgo y cómo reducirlo</caption>
     <thead><tr><th scope="col">Aumenta el riesgo</th><th scope="col">Cómo reducirlo</th></tr></thead>
     <tbody>
@@ -374,7 +375,7 @@
 <p>El <strong>modelo</strong> es el motor (por ejemplo, la familia GPT, Claude o Gemini). El <strong>asistente</strong> es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.</p>
 <h3 id="capitulo-4-2">4.2 Los cuatro asistentes del programa</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-4">
-  <table style="--label-1:&#39;Asistente&#39;;--label-2:&#39;Empresa&#39;;--label-3:&#39;Fuerte en&#39;;--label-4:&#39;Contexto natural&#39;;">
+  <table style="--label-2:&#39;Empresa&#39;;--label-3:&#39;Fuerte en&#39;;--label-4:&#39;Contexto natural&#39;;">
     <caption id="tbl-w01-4">Tabla 4. Comparación por ecosistema y uso típico</caption>
     <thead><tr><th scope="col">Asistente</th><th scope="col">Empresa</th><th scope="col">Fuerte en</th><th scope="col">Contexto natural</th></tr></thead>
     <tbody>
@@ -420,7 +421,7 @@
 <h3 id="capitulo-5-1">5.1 La estructura de un buen prompt</h3>
 <p>Un prompt avanzado no es más largo por ser largo: entrega lo que el modelo necesita para predecir la respuesta que quieres.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-5">
-  <table style="--label-1:&#39;Componente&#39;;--label-2:&#39;Qué entrega&#39;;--label-3:&#39;Ejemplo&#39;;">
+  <table style="--label-2:&#39;Qué entrega&#39;;--label-3:&#39;Ejemplo&#39;;">
     <caption id="tbl-w01-5">Tabla 5. Componentes de un prompt</caption>
     <thead><tr><th scope="col">Componente</th><th scope="col">Qué entrega</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
@@ -448,7 +449,7 @@
           </figure>
 <h3 id="capitulo-5-2">5.2 Técnicas que más rinden</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-6">
-  <table style="--label-1:&#39;Técnica&#39;;--label-2:&#39;En qué consiste&#39;;--label-3:&#39;Cuándo usarla&#39;;">
+  <table style="--label-2:&#39;En qué consiste&#39;;--label-3:&#39;Cuándo usarla&#39;;">
     <caption id="tbl-w01-6">Tabla 6. Prompting avanzado</caption>
     <thead><tr><th scope="col">Técnica</th><th scope="col">En qué consiste</th><th scope="col">Cuándo usarla</th></tr></thead>
     <tbody>
@@ -532,7 +533,7 @@
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
 </div>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-7" data-glossary-table>
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w01-7">Tabla 7. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -798,6 +799,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -818,6 +820,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

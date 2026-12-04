@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Automatización I · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,6 +112,12 @@
 <li>Construir en Make un escenario de punta a punta con disparador, transformación y acción.</li>
 </ul></div>
 <p>Cubre la brecha &quot;API frente a webhook y JSON&quot; de tu diagnóstico.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. APIs: cómo conversan los sistemas</h2>
@@ -109,7 +125,7 @@
 <p>Una <strong>API</strong> (interfaz de programación de aplicaciones) es un conjunto de reglas para que dos programas se comuniquen e intercambien datos. Cuando la app del banco muestra el saldo de una CuentaRUT, por detrás hay una API que la app consulta. Casi todas las APIs modernas usan el estilo <strong>REST</strong> sobre HTTP, el mismo protocolo de la web.</p>
 <h3 id="capitulo-2-1">2.1 Petición y respuesta</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-1">
-  <table style="--label-1:&#39;Parte&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
     <caption id="tbl-w10-1">Tabla 1. APIs: cómo conversan los sistemas</caption>
     <thead><tr><th scope="col">Parte</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
@@ -130,13 +146,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un flujo que consulta una API devuelve 401. Otro devuelve 429. ¿Qué significa cada uno y qué revisarías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Webhooks: que el sistema avise</h2>
 
 <p>Hay dos formas de enterarse de que algo pasó en otro sistema:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-2">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Consulta periódica (polling)&#39;;--label-3:&#39;Webhook&#39;;">
+  <table style="--label-2:&#39;Consulta periódica (polling)&#39;;--label-3:&#39;Webhook&#39;;">
     <caption id="tbl-w10-2">Tabla 2. Webhooks: que el sistema avise</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Consulta periódica (polling)</th><th scope="col">Webhook</th></tr></thead>
     <tbody>
@@ -155,6 +177,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Quieres que un flujo reaccione cada vez que alguien responde un formulario de inscripción a un taller. ¿Webhook o consulta periódica? ¿Por qué?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. JSON: el formato de los datos</h2>
@@ -172,6 +200,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>En el JSON de ejemplo, ¿cómo saber cuántas sucursales atienden el sábado? ¿Qué tipo de valor es &quot;atiende_sabado&quot;?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Make: el primer escenario</h2>
@@ -179,7 +213,7 @@
 
 <h3 id="capitulo-5-1">5.1 Conceptos</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-3">
-  <table style="--label-1:&#39;Concepto&#39;;--label-2:&#39;Qué es&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;">
     <caption id="tbl-w10-3">Tabla 3. Make: el primer escenario</caption>
     <thead><tr><th scope="col">Concepto</th><th scope="col">Qué es</th></tr></thead>
     <tbody>
@@ -206,6 +240,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>En ese ejemplo, ¿qué módulo es el disparador, dónde está la decisión y qué pasa si la planilla no está disponible?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -216,12 +256,22 @@
 <li>Cada conexión se autoriza con los permisos mínimos y se revoca cuando no se usa.</li>
 <li>Antes de activar un flujo, estima cuántos créditos consumirá.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (12)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w10-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -239,6 +289,25 @@
       <tr id="glosario-12-finanzas-abiertas"><th scope="row">Finanzas Abiertas</th><td>Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w10-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">API</span>
+    <span class="flashcard-back">Reglas para que dos programas se comuniquen e intercambien datos</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 12</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"API","definition":"Reglas para que dos programas se comuniquen e intercambien datos"},{"term":"REST","definition":"Estilo de API que usa URLs y métodos HTTP"},{"term":"Endpoint","definition":"Dirección de un recurso en una API"},{"term":"Método HTTP","definition":"Acción solicitada: GET, POST, PUT, PATCH, DELETE"},{"term":"Código de estado","definition":"Número que indica el resultado de una petición"},{"term":"Clave de API o token","definition":"Credencial que identifica a quien hace la petición"},{"term":"Webhook","definition":"Aviso automático que un sistema envía a una URL cuando ocurre un evento"},{"term":"Polling","definition":"Consultar periódicamente si hay datos nuevos"},{"term":"JSON","definition":"Formato de texto para datos estructurados con objetos, listas y valores"},{"term":"Escenario (Make)","definition":"Flujo de automatización compuesto por módulos"},{"term":"Mapeo","definition":"Asignar datos de un paso a los campos del siguiente"},{"term":"Finanzas Abiertas","definition":"Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -387,7 +456,7 @@
   <li><a href="https://help.make.com/key-concepts">Make. Key concepts. Centro de ayuda. Inglés.</a><p>Índice de conceptos: escenarios, conexiones, módulos y datos. Complementa la sección 5.1.</p></li>
   <li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Disparadores instantáneos, consulta periódica y webhooks personalizados. Complementa las secciones 3 y 5.</p></li>
   <li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cómo pasar datos entre módulos y qué es un bundle. Complementa la sección 5.1.</p></li>
-  <li><a href="https://help.make.com/credits-and-operations.md">Make. Credits and operations. Centro de ayuda. Inglés.</a><p>Diferencia entre operaciones y créditos. Complementa la sección 5.1.</p></li>
+  <li><a href="https://help.make.com/credits-and-operations">Make. Credits and operations. Centro de ayuda. Inglés.</a><p>Diferencia entre operaciones y créditos. Complementa la sección 5.1.</p></li>
   <li><a href="https://www.make.com/en/pricing">Make. Pricing. Inglés.</a><p>Planes vigentes y créditos del plan gratuito. Complementa la sección 5.1.</p></li>
       </ul>
     </div>
@@ -444,6 +513,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -464,6 +534,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

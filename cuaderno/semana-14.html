@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Empresa I · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,6 +112,12 @@
 <li>Reducir alucinaciones con citas y evaluar el RAG en recuperación y en respuesta.</li>
 </ul></div>
 <p>Profundiza la brecha &quot;etapas de RAG&quot; (semana 12, ahora con código) y aplica la evaluación de la semana 9.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. La API de Claude</h2>
@@ -110,7 +126,7 @@
 <h3 id="capitulo-2-1">2.1 La primera llamada</h3>
 <p>La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-1">
-  <table style="--label-1:&#39;Parámetro&#39;;--label-2:&#39;Qué controla&#39;;">
+  <table style="--label-2:&#39;Qué controla&#39;;">
     <caption id="tbl-w14-1">Tabla 1. La API de Claude</caption>
     <thead><tr><th scope="col">Parámetro</th><th scope="col">Qué controla</th></tr></thead>
     <tbody>
@@ -124,7 +140,7 @@
 <div class="study-note"><p><strong>LA CLAVE DE API ES UNA CONTRASEÑA</strong></p><p>Va en una variable de entorno o un archivo .env que no se sube a GitHub, nunca escrita en el código ni en el notebook que compartes. Si se filtra, se revoca en la consola de inmediato. Recuerda que tu repositorio del programa es público.</p></div>
 <h3 id="capitulo-2-2">2.2 Costos y elección de modelo</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-2">
-  <table style="--label-1:&#39;Modelo&#39;;--label-2:&#39;Entrada&#39;;--label-3:&#39;Salida&#39;;">
+  <table style="--label-2:&#39;Entrada&#39;;--label-3:&#39;Salida&#39;;">
     <caption id="tbl-w14-2">Tabla 1. Precios por millón de tokens al 22-11-2026 (USD)</caption>
     <thead><tr><th scope="col">Modelo</th><th scope="col">Entrada</th><th scope="col">Salida</th></tr></thead>
     <tbody>
@@ -141,13 +157,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Cuánto costaría el mismo volumen en Sonnet 5.5? ¿Qué tendría que mostrar la evaluación para justificar la diferencia?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. RAG en código</h2>
 
 <p>Las etapas son las de la semana 12, ahora con decisiones explícitas:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-3">
-  <table style="--label-1:&#39;Etapa&#39;;--label-2:&#39;Decisión&#39;;--label-3:&#39;Pista para tu notebook&#39;;">
+  <table style="--label-2:&#39;Decisión&#39;;--label-3:&#39;Pista para tu notebook&#39;;">
     <caption id="tbl-w14-3">Tabla 3. RAG en código</caption>
     <thead><tr><th scope="col">Etapa</th><th scope="col">Decisión</th><th scope="col">Pista para tu notebook</th></tr></thead>
     <tbody>
@@ -167,6 +189,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Si alguien pregunta &quot;¿qué dice el 8 bis?&quot;, ¿qué podría fallar en una búsqueda solo por embeddings y cómo lo corregirías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Respuestas con citas</h2>
@@ -178,13 +206,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Cómo comprobarías automáticamente que una respuesta de tu RAG no inventó un artículo?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Evaluar un RAG</h2>
 
 <p>Un RAG se evalúa en dos partes, porque puede fallar en cualquiera de las dos:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-4">
-  <table style="--label-1:&#39;Parte&#39;;--label-2:&#39;Pregunta&#39;;--label-3:&#39;Cómo medirla con un set pequeño&#39;;">
+  <table style="--label-2:&#39;Pregunta&#39;;--label-3:&#39;Cómo medirla con un set pequeño&#39;;">
     <caption id="tbl-w14-4">Tabla 4. Evaluar un RAG</caption>
     <thead><tr><th scope="col">Parte</th><th scope="col">Pregunta</th><th scope="col">Cómo medirla con un set pequeño</th></tr></thead>
     <tbody>
@@ -200,6 +234,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe tres preguntas para tu set: una que el RAG debe responder, una ambigua y una cuya respuesta no esté en los documentos.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -210,12 +250,22 @@
 <li>Estima el costo antes de correr pruebas grandes y usa Haiku para iterar.</li>
 <li>Las respuestas sobre normativa llevan la advertencia de que no son asesoría legal.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-5">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (12)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-5" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w14-5">Tabla 5. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -233,6 +283,25 @@
       <tr id="glosario-12-abstencion"><th scope="row">Abstención</th><td>Decir que no hay información suficiente en vez de inventar</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w14-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">API de mensajes</span>
+    <span class="flashcard-back">Interfaz para enviar una conversación a Claude y recibir su respuesta</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 12</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"API de mensajes","definition":"Interfaz para enviar una conversación a Claude y recibir su respuesta"},{"term":"Clave de API","definition":"Credencial secreta que identifica tu cuenta y cobra el uso"},{"term":"Variable de entorno","definition":"Valor guardado fuera del código, como la clave de API"},{"term":"Token","definition":"Unidad de texto con que se mide y cobra el uso"},{"term":"Batch API","definition":"Procesamiento por lotes no urgente, a mitad de precio"},{"term":"Caché de prompts","definition":"Reutilización de partes repetidas del prompt a menor costo"},{"term":"Embedding","definition":"Vector que representa el significado de un texto"},{"term":"BM25","definition":"Método de búsqueda por coincidencia de palabras"},{"term":"Recuperación contextual","definition":"Agregar contexto a cada fragmento antes de indexarlo"},{"term":"Citas (API)","definition":"Referencias exactas al pasaje que respalda cada parte de la respuesta"},{"term":"Fidelidad","definition":"Que la respuesta se base en las fuentes recuperadas"},{"term":"Abstención","definition":"Decir que no hay información suficiente en vez de inventar"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -445,6 +514,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -465,6 +535,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

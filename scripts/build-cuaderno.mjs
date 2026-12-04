@@ -5,9 +5,11 @@ import { inflateRawSync } from 'node:zlib';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'cuaderno');
-const defaultSource = 'D:/Plugin/Magister IA Autodidacta';
+const dataDirectory = join(root, 'scripts', 'data');
 const weekId = number => String(number).padStart(2, '0');
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+const readJson = file => JSON.parse(read(file));
+const scriptJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const htmlChars = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => htmlChars[char]);
 const xmlChars = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -19,16 +21,12 @@ const unescapeXml = value => value.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f
 const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const slug = value => fold(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const compact = value => value.replace(/\s+/g, ' ').trim();
-const lawUrl = 'https://www.bcn.cl/leychile/navegar?idNorma=1230520';
-const lawNote = 'La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.';
-const weekFourDate = '04-12-2026';
-const workIqUrl = 'https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq-api-overview';
-const workIqNote = 'Work IQ está incluido en Microsoft 365 Copilot (Premium). El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits.';
-const interactiveWeek = week => ['01', '02', '03', '04'].includes(week);
+const makeCreditsUrl = 'https://help.make.com/credits-and-operations';
+const canonicalUrl = url => url === makeCreditsUrl + '.md' ? makeCreditsUrl : url;
 
-function externalLink(url, label = url) {
+function externalLink(url, label = canonicalUrl(url)) {
   if (!/^https?:\/\//i.test(url)) return escapeHtml(label);
-  return `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
+  return `<a href="${escapeHtml(canonicalUrl(url))}">${escapeHtml(label)}</a>`;
 }
 
 function linkify(text) {
@@ -256,10 +254,10 @@ function cssLabel(text) {
 }
 
 function responsiveTable({ id, caption, header, body, glossaryTable }) {
-  const labels = header.map(({ text }, index) => `--label-${index + 1}:${cssLabel(text)};`).join('');
+  const labels = header.slice(1).map(({ text }, index) => `--label-${index + 2}:${cssLabel(text)};`).join('');
   const head = header.map(({ text, span }) => `<th scope="col"${span > 1 ? ` colspan="${span}"` : ''}>${escapeHtml(text)}</th>`).join('');
   return `<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="${id}"${glossaryTable ? ' data-glossary-table' : ''}>
-  <table style="${escapeHtml(labels)}">
+  <table${labels ? ` style="${escapeHtml(labels)}"` : ''}>
     <caption id="${id}">${escapeHtml(caption)}</caption>
     <thead><tr>${head}</tr></thead>
     <tbody>
@@ -276,8 +274,9 @@ function renderWordTable(table, context, caption) {
   if (noteTable(table)) {
     const [first, ...rest] = table.rows[0].cells[0].blocks;
     if (context.week === '04' && first?.text.startsWith('PENDIENTE DE LA BITÁCORA: LA FUNCIÓN')) {
+      const workIq = context.edition.update.paragraphs[0];
       return `<div class="study-note"><p><strong>Work IQ y Copilot Credits</strong></p>
-<p>Microsoft usa Work IQ junto con Microsoft Graph para incorporar contexto de trabajo. ${escapeHtml(workIqNote)} ${externalLink(workIqUrl, 'Documentación de Microsoft Learn')}.</p></div>`;
+<p>Microsoft usa Work IQ junto con Microsoft Graph para incorporar contexto de trabajo. ${updateParagraph(workIq)}</p></div>`;
     }
     const label = first?.kind === 'p' && !first.list && first.text === first.text.toLocaleUpperCase('es-CL');
     const note = label ? `<p><strong>${escapeHtml(first.text)}</strong></p>${renderBlocks(rest, context)}`
@@ -305,7 +304,7 @@ function renderWordTable(table, context, caption) {
       ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
     header,
     body,
-    glossaryTable: interactiveWeek(context.week) && Boolean(context.glossary),
+    glossaryTable: Boolean(context.glossary),
   });
 }
 
@@ -353,7 +352,11 @@ function renderBlocks(blocks, context) {
   <div class="details-body"><p>${renderRuns(block, { skip: question[0].length })}</p>${hint}</div>
 </details>`);
       } else {
-        output.push(paragraphHtml(block));
+        let html = paragraphHtml(block);
+        for (const [from, to] of context.edition?.textReplacements ?? []) {
+          html = html.replace(escapeHtml(from), escapeHtml(to));
+        }
+        output.push(html);
       }
     }
   }
@@ -405,7 +408,7 @@ function readBibliography(content) {
 
 function referenceUrl(value) {
   if (!/^https?:\/\/\S+$/i.test(value)) return '';
-  const url = new URL(value);
+  const url = new URL(canonicalUrl(value));
   const host = url.hostname.replace(/^www\./, '');
   const path = url.pathname.replace(/\/+$/, '');
   let videoId;
@@ -487,18 +490,23 @@ function bibliographyItems(entries, routeUrls, videoIds) {
 }
 
 function bibliographyHtml(bibliography, blocks, context) {
+  const { edition, week, bibliographyVideos } = context;
+  const law = week === '03' ? edition.update.paragraphs[0] : null;
   const routeBox = blocks.find(block => block.kind === 'table' && noteTable(block));
   const reading = routeBox?.rows[0].cells[0].blocks.slice(1) ?? [];
   const wordGroups = wordBibliography(blocks);
   const historicalNote = 'Antecedente previo a la promulgación de la Ley 21.855.';
   const categories = bibliography.categories.map(({ title, entries }) => {
     const label = wordGroups.find(group => fold(group.title) === fold(title))?.title ?? title;
-    if (context.week !== '03') return { title: label, entries };
+    if (week === '17') return { title: label, entries: entries.map(([name, ...notes]) => [name, ...notes.map(line =>
+      line.replace('Versión navegable; revisar si ya se publicó la ley que posterga su vigencia.',
+        'Versión navegable actualizada por la Ley N° 21.855, que fija la vigencia al 15-10-2027.'))]) };
+    if (!law) return { title: label, entries };
     if (fold(title) === 'normativa chilena') {
       return {
         title: label,
         entries: [
-          ['Ley N° 21.855 · LeyChile', lawNote, lawUrl],
+          ['Ley N° 21.855 · LeyChile', law.text, law.source.url],
           ...entries.map(([name, ...notes]) => [name, ...notes.map(line =>
             line.replace('Versión navegable y, cuando se publique la postergación, versión actualizada.',
               'Versión navegable con la modificación de la Ley 21.855.'))]),
@@ -508,8 +516,8 @@ function bibliographyHtml(bibliography, blocks, context) {
     return { title: label, entries: entries.map(entry =>
       /^(Tus Datos Protegidos|The Next Security)\b/.test(entry[0]) ? [...entry, historicalNote] : entry) };
   });
-  if (context.week === '04') {
-    categories.unshift({ title: 'Videos', entries: weekFourVideos.map(({ id, title, description }) =>
+  if (bibliographyVideos.length) {
+    categories.unshift({ title: 'Videos', entries: bibliographyVideos.map(({ id, title, description }) =>
       [title, description, `https://www.youtube.com/watch?v=${id}`]) });
   }
   const titlesByUrl = new Map();
@@ -531,12 +539,15 @@ function bibliographyHtml(bibliography, blocks, context) {
       const [, url, label] = match;
       const key = referenceUrl(url);
       routeUrls.add(key);
-      const link = externalLink(url, label || titlesByUrl.get(key) || url);
-      return context.week === '03' && key.startsWith('tusdatosprotegidos.cl/')
+      const linkLabel = law && label === '(artículos 3 y 8 bis)'
+        ? 'Ley 21.719 (Diario Oficial, artículos 3 y 8 bis)' : label;
+      const link = externalLink(url, linkLabel || titlesByUrl.get(key));
+      return law && key.startsWith('tusdatosprotegidos.cl/')
         ? `${link} · ${historicalNote}` : link;
     });
     const instructions = reading[index] ? `<p>${renderRuns(reading[index])}</p>` : '';
-    if (context.week === '03' && index === 2) {
+    if (law && index === 2) {
+      const lawUrl = law.source.url;
       const key = referenceUrl(lawUrl);
       if (!routeUrls.has(key)) links.unshift(externalLink(lawUrl, 'Ley N° 21.855 publicada en LeyChile'));
       routeUrls.add(key);
@@ -559,14 +570,16 @@ function bibliographyHtml(bibliography, blocks, context) {
   }
   if (additional.length) categories.push({ title: 'Referencias adicionales del Word', entries: additional });
   const accordionId = `bib-accordion-w${context.week}`;
+  const sourceNote = bibliography.source && edition?.bibliographySourceSuffix
+    ? bibliography.source.replace(/ \(versión preliminar\)$/, '') + ' · ' + edition.bibliographySourceSuffix
+    : bibliography.source;
   return `<div class="study-note reading-route">
   <h3>${escapeHtml(bibliography.routeTitle)}</h3>
   <ol>${route.join('\n')}</ol>
 </div>
-${bibliography.source ? `<p class="study-source">${escapeHtml(context.week === '04'
-    ? 'Fuente: Apunte_Semana04_OfimaticaConIA_20261122.docx · Enlaces verificados el 22-11-2026 · Videos oficiales y Work IQ verificados el 04-12-2026' : bibliography.source)}</p>` : ''}
-${context.week === '04'
-    ? '<p>Recursos verificados en internet (base 22-11-2026; videos de Microsoft Mechanics y Stanford Digital Economy Lab más licenciamiento Work IQ verificados el 04-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.</p>'
+${sourceNote ? `<p class="study-source">${escapeHtml(sourceNote)}</p>` : ''}
+${edition?.bibliographyIntro
+    ? `<p>${escapeHtml(edition.bibliographyIntro)}</p>`
     : renderBlocks(intro, context)}
 <div class="accordion bib-accordion" id="${accordionId}" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
@@ -610,7 +623,7 @@ const searchDialog = `<dialog id="buscar-dialog" class="search-dialog" closedby=
   </div>
 </dialog>`;
 
-function pageHtml({ page, week, title, description, content }) {
+function pageHtml({ page, week, title, description, content, edition }) {
   const current = active => active ? ' aria-current="page"' : '';
   return `<!doctype html>
 <html lang="es-CL">
@@ -630,8 +643,8 @@ function pageHtml({ page, week, title, description, content }) {
   <title>${escapeHtml(title)} · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
-</head>
-<body data-page="${page}"${week ? ` data-week="${week}"` : ''}${interactiveWeek(week) ? ' data-pilot="true"' : ''}>
+${(edition?.labScripts ?? []).map(script => `  <script src="${escapeHtml(script)}" defer></script>\n`).join('')}</head>
+<body data-page="${page}"${week ? ` data-week="${week}"` : ''}${edition ? ' data-pilot="true"' : ''}>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -644,7 +657,7 @@ function pageHtml({ page, week, title, description, content }) {
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html"${current(page === 'index')}>Malla</a></li>
-          <li><a href="semana-01.html"${current(week === '01')}>Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link${current(week === '01')}>Semana actual</a></li>
           <li><a href="bitacora.html"${current(page === 'bitacora')}>Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -674,8 +687,8 @@ ${content}
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
-${searchDialog}
   </footer>
+${searchDialog}
 </body>
 </html>
 `;
@@ -740,11 +753,13 @@ function quizHtml(blocks, context) {
 ${renderBlocks(other, context)}
 ${questions.map((question, index) => {
     const key = `w${context.week}-q${index + 1}`;
-    const update = context.week === '03' && /vigencia la Ley 21\.719/.test(question.text)
-      ? '      <p>Considera la <a href="#actualizacion-ley-21855">verificación del 03-12-2026</a> al responder.</p>\n'
+    const { quiz, update: banner, verifiedDate } = context.edition ?? {};
+    const revised = quiz?.[index + 1];
+    const update = revised && banner
+      ? `      <p>Considera la <a href="#${escapeHtml(banner.id)}">verificación del ${escapeHtml(verifiedDate)}</a> al responder.</p>\n`
       : '';
     return `  <details class="quiz-item" data-quiz-id="${key}">
-    <summary>Pregunta ${index + 1}: ${renderRuns(question)}</summary>
+    <summary>Pregunta ${index + 1}: ${revised ? escapeHtml(revised) : renderRuns(question)}</summary>
     <div class="details-body">
 ${update}      <label class="self-check">
         <input type="checkbox" data-check-key="${key}">
@@ -760,11 +775,8 @@ function tutorHtml(blocks, context) {
   const index = blocks.findIndex(block => block.kind === 'table' && noteTable(block)
     && /^PROMPT PARA LA SESI[OÓ]N/i.test(cellText(block.rows[0].cells[0])));
   if (index < 0) throw new Error(`Semana ${context.week}: falta el prompt del tutor`);
-  const sourcePrompt = blocks[index].rows[0].cells[0].blocks.slice(1).map(block => block.text).join('\n\n');
-  const prompt = context.week === '04' ? sourcePrompt.replace(
-    'Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.',
-    `Usa la edición verificada el ${weekFourDate}. Revisa si Microsoft 365 Copilot cambió desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial.`,
-  ) : sourcePrompt;
+  let prompt = blocks[index].rows[0].cells[0].blocks.slice(1).map(block => block.text).join('\n\n');
+  for (const [oldText, newText] of context.edition?.tutorReplacements ?? []) prompt = prompt.replace(oldText, newText);
   if (!prompt) throw new Error(`Semana ${context.week}: prompt vacío`);
   const id = `prompt-w${context.week}`;
   return `<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
@@ -779,21 +791,8 @@ ${renderBlocks(blocks.slice(index + 1), context)}
 </section>`;
 }
 
-function cleanStyles(fragment) {
-  return fragment.replace(/<style\b[^>]*>[^]*?<\/style>/gi, '');
-}
-
-function sourceVisuals(content) {
-  const figures = new Map();
-  for (const [figure, id] of content.matchAll(/<figure class="week-visual" id="([^"]+)"[^>]*>[^]*?<\/figure>/g)) {
-    figures.set(id, cleanStyles(figure));
-  }
-  const jump = content.match(/<nav\b[^>]*>\s*<ul class="viz-jump"[^>]*>[^]*?<\/ul>\s*<\/nav>/)?.[0];
-  if (figures.size !== 6 || !jump) throw new Error('Semana 01: faltan las figuras originales o su navegación');
-  return { figures, jump: cleanStyles(jump) };
-}
-
-function visual({ id, title, caption, cards, lanes = false, heading = 'h4' }) {
+function visual({ html, id, title, caption, cards, lanes = false, heading = 'h4' }) {
+  if (html) return html;
   const group = lanes ? 'viz-lanes' : 'viz-grid';
   const item = lanes ? 'viz-lane' : 'viz-card';
   return `<figure class="week-visual" id="${id}" aria-labelledby="${id}-title">
@@ -805,107 +804,7 @@ ${cards.map(([label, description]) => `    <div class="${item}"><strong>${escape
 </figure>`;
 }
 
-function visualsBySection(week, originals) {
-  if (week === '01') {
-    const placements = [
-      ['3.1', ['visual-generacion']],
-      ['3.3', ['visual-entrenamiento']],
-      ['3.4', ['visual-atencion', 'visual-embeddings']],
-      ['3.5', ['visual-contexto']],
-      ['5.1', ['visual-prompt']],
-    ];
-    return new Map(placements.map(([section, ids]) => [section, ids.map(id => {
-      if (!originals.figures.has(id)) throw new Error(`Semana 01: falta ${id}`);
-      return originals.figures.get(id);
-    }).join('\n')]));
-  }
-  if (week === '02') {
-    return new Map([
-      ['4.2', visual({
-        id: 'visual-deriva', title: 'Sobreajuste vs. deriva', lanes: true,
-        cards: [
-          ['Sobreajuste · al validar', 'El modelo rinde bien con los datos de entrenamiento y cae con datos que nunca vio. Revisa la separación de datos y la complejidad del modelo.'],
-          ['Deriva · en producción', 'El modelo validado pierde desempeño a medida que cambia la población o la relación entre las variables y el resultado. Monitorea el cambio antes de ajustar o volver a entrenar.'],
-        ],
-        caption: 'Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.',
-      })],
-      ['5.1', visual({
-        id: 'visual-matriz', title: 'Matriz de confusión en banca',
-        cards: [
-          ['Alerta + se fugó', '150 verdaderos positivos'],
-          ['Alerta + siguió como cliente', '450 falsos positivos'],
-          ['Sin alerta + se fugó', '50 falsos negativos'],
-          ['Sin alerta + siguió como cliente', '9.350 verdaderos negativos'],
-        ],
-        caption: 'Ejemplo del apunte. Si el equipo llama a quienes reciben alerta, realiza 600 llamadas. De ellas, 450 son a personas que no se iban a ir.',
-      })],
-    ]);
-  }
-  if (week === '03') {
-    return new Map([
-      ['8', visual({
-        id: 'visual-clasificacion', title: 'Clasificación de datos en banca', heading: 'h3',
-        cards: [
-          ['Pública', 'Tarifas publicadas y normativa. Se pueden usar según las reglas del ejercicio.'],
-          ['Interna', 'Fichas y minutas. Solo en herramientas corporativas autorizadas.'],
-          ['Confidencial', 'Estrategias y resultados comerciales inéditos. Acceso acotado y entorno autorizado.'],
-          ['Restringida', 'Datos identificables, secreto bancario o credenciales. Nunca en IA personal; exige autorización y controles según la clasificación oficial.'],
-        ],
-        caption: 'Esquema de estudio. Para practicar en herramientas personales, usa datos públicos o ficticios.',
-      })],
-      ['9.2', visual({
-        id: 'visual-triada', title: 'Tríada letal de inyección de prompts', lanes: true,
-        cards: [
-          ['Acceso a información privada', 'Reduce el alcance al conjunto de datos que exige la tarea.'],
-          ['Lectura de contenido no confiable', 'Trata correos, páginas y adjuntos como datos en un entorno de lectura de acceso acotado.'],
-          ['Salida hacia terceros', 'Retira el permiso de envío o exige aprobación humana y valida los destinatarios fuera del modelo.'],
-        ],
-        caption: 'Revisa las tres capacidades al diseñar el flujo. Separar la lectura del envío reduce el riesgo de divulgación.',
-      })],
-    ]);
-  }
-  if (week === '04') {
-    return new Map([
-      ['3.2', visual({
-        id: 'visual-permisos', title: 'Capas de permisos y sobreexposición en SharePoint',
-        cards: [
-          ['Identidad corporativa', 'La cuenta de Microsoft Entra identifica a la persona y sus grupos.'],
-          ['Permisos de SharePoint', 'Los permisos del sitio, de la biblioteca y del archivo determinan qué contenido puede consultar.'],
-          ['Confidencialidad', 'Las etiquetas de Microsoft Purview pueden imponer restricciones de acceso y uso.'],
-          ['Sobreexposición', 'Un permiso demasiado amplio puede hacer que Copilot recupere un archivo accesible que no se quería compartir.'],
-        ],
-        caption: 'Antes de activar Copilot con datos de trabajo, revisa los grupos, los enlaces compartidos y las etiquetas de los documentos.',
-      })],
-      ['5', visual({
-        id: 'visual-flujo', title: 'Anatomía de un flujo documentado de 7 campos', heading: 'h3',
-        cards: [
-          ['Tarea y frecuencia', 'Describe qué se hace, cada cuánto y quién usa el resultado.'],
-          ['Herramienta y licencia', 'Registra el asistente autorizado, la licencia y la cuenta.'],
-          ['Entrada y clasificación', 'Identifica el insumo y su clase de dato según la Semana 3.'],
-          ['Prompt', 'Deja el texto completo con objetivo, contexto, fuentes y expectativas.'],
-          ['Revisión', 'Define quién coteja el borrador y qué verifica contra el original.'],
-          ['Medición', 'Anota el tiempo sin IA, el tiempo con IA y la corrección. Registra los errores.'],
-          ['Riesgos', 'Documenta qué puede fallar y qué control detecta el error antes de usar el resultado.'],
-        ],
-        caption: 'Usa la ficha para que otra persona pueda repetir el flujo y comprobar su ahorro neto.',
-      })],
-    ]);
-  }
-  return new Map();
-}
-
-function readLegacy(file) {
-  try {
-    return read(file);
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return '';
-  }
-}
-
-function readWeek(course, entry) {
-  const number = Number(entry[0]);
-  const week = weekId(number);
+function importWeek(course, week) {
   const dir = readdirSync(course, { withFileTypes: true })
     .filter(item => item.isDirectory() && new RegExp(`^Semana ${week}(?:\\s|$)`, 'i').test(item.name));
   if (dir.length !== 1) throw new Error(`Semana ${week}: esperaba una carpeta de apuntes`);
@@ -919,24 +818,12 @@ function readWeek(course, entry) {
     const [label, ...values] = cell.blocks.map(block => block.text);
     return [label, values.join(' ')];
   }));
-  const legacy = readLegacy(join(course, `semana-${week}.html`)) || readLegacy(join(output, `semana-${week}.html`));
-  const originalTitle = legacy.match(/<h1>([^<]+)<\/h1>/)?.[1];
   const wordTitle = front.find(block => block.style === 'Title')?.text;
-  const completeTitles = [
-    'Cómo funciona un LLM',
-    'Machine learning y datos para gestores',
-    'Datos, regulación chilena y control de acceso',
-  ];
-  const title = completeTitles[number - 1] ?? (originalTitle
-    ? unescapeXml(originalTitle) : (wordTitle?.replace(/^Apunte de estudio:\s*/, '') ?? entry[1]));
   return {
-    week, number, title, weekTitle: entry[1], planContent: entry[2], deliverable: entry[3],
-    subtitle: front.find(block => block.style === 'Subtitle')?.text ?? entry[2],
-    wordTitle, info, date: week === '04' ? weekFourDate : info.FECHA?.match(/\d{1,2}-\d{2}-\d{4}/)?.[0] ?? 'sin dato',
+    subtitle: front.find(block => block.style === 'Subtitle')?.text,
+    wordTitle, info, date: info.FECHA?.match(/\d{1,2}-\d{2}-\d{4}/)?.[0] ?? 'sin dato',
     bibliography: readBibliography(read(join(folder, `Enlaces_Semana${week}.txt`))),
     sections: sectionsByHeading(blocks),
-    extras: Array.from(legacy.matchAll(/<section class="(?:flow|case|takeaway)"[^>]*>[^]*?<\/section>/g),
-      ([section]) => cleanStyles(section)),
   };
 }
 
@@ -948,19 +835,8 @@ function sectionId(title) {
   return `capitulo-${/^\d+/.exec(title)?.[0] ?? slug(title)}`;
 }
 
-const pilotArtwork = {
-  '01': ['hero-llm.jpg', 1376, 768,
-    'Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token'],
-  '02': ['hero-ml.svg', 920, 512,
-    'Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases.'],
-  '03': ['hero-gobierno.svg', 920, 512,
-    'Los cuatro pilares del marco NIST rodean los datos bancarios, protegidos por controles técnicos y normas chilenas.'],
-  '04': ['hero-ofimatica.svg', 920, 512,
-    'Un documento autorizado pasa por un borrador asistido con IA y una revisión humana cuyo tiempo se mide.'],
-};
-
-function pilotHero({ week, eyebrow, title, lead, extra }) {
-  const [image, width, height, alt] = pilotArtwork[week];
+function editorialHero({ week, eyebrow, title, lead, extra, artwork }) {
+  const { file, width, height, alt } = artwork;
   return `<header class="lesson-hero-editorial">
   <div class="wrap lesson-hero-grid">
     <div class="lesson-hero-copy">
@@ -969,7 +845,7 @@ function pilotHero({ week, eyebrow, title, lead, extra }) {
       <p>${escapeHtml(lead)}</p>
       ${extra.replaceAll('\n', '\n      ')}
     </div>
-    <figure class="hero-art"><img src="assets/semana-${week}/${image}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-art"><img src="assets/semana-${week}/${escapeHtml(file)}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>`;
 }
@@ -985,14 +861,14 @@ const comfortBar = chapterCount => `    <div class="comfort-bar" role="region" a
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de ${chapterCount} secciones leídas</span>
     </div>`;
 
-function editorialFigure(week, file, alt, caption) {
+function editorialFigure(week, { file, alt, caption }) {
   return `<figure class="editorial-figure" role="region" tabindex="0" aria-label="${escapeHtml(alt)}">
   <img src="assets/semana-${week}/${file}.svg" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
   <figcaption>${escapeHtml(caption)}</figcaption>
 </figure>`;
 }
 
-function youtubeFacade(id, title, duration, description) {
+function youtubeFacade({ id, title, duration, description }) {
   const label = escapeHtml(title);
   return `<div class="yt-facade" data-yt-id="${id}" data-yt-title="${label}">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: ${label}">
@@ -1007,299 +883,47 @@ function youtubeFacade(id, title, duration, description) {
 </div>`;
 }
 
-const hierarchyFigure = editorialFigure('01', 'jerarquia-ia',
-  'Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM.',
-  'En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta.');
+function renderSupplements(components, context) {
+  return (components ?? []).map(component => {
+    switch (component.type) {
+      case 'figure':
+        return editorialFigure(context.week, component);
+      case 'lab':
+        return component.html;
+      case 'video':
+        context.videoIds.add('youtube:' + component.id);
+        if (component.inBibliography) context.bibliographyVideos.push(component);
+        return youtubeFacade(component);
+      case 'video-grid':
+        return `<div class="yt-grid">\n${renderSupplements(component.videos, context)}\n</div>`;
+      default:
+        throw new Error(`Suplemento no reconocido: ${component.type}`);
+    }
+  }).join('\n');
+}
 
-const weekOneExtras = new Map([
-  ['3.3', `<div class="yt-grid">
-${youtubeFacade('eiJUl90Qw38', 'Andrej Karpathy · Introducción a los LLM (español)', '59:47 · Español',
-    'Complementa secciones 2 y 3 · Ruta mínima esencial.')}
-${youtubeFacade('wjZofJX0v4M', '3Blue1Brown · Transformers (capítulo 5)', '27 min · Audio español',
-    'Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings.')}
-</div>`],
-  ['3.4', youtubeFacade('eMlx5fFNoYc', '3Blue1Brown · Atención en Transformers (capítulo 6)', '26 min · Audio español',
-    'Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto.')],
-  ['3.6', `<section class="interactive-lab" data-sim="temperature" aria-labelledby="sim-temp-title">
-  <span class="lab-kicker">Laboratorio interactivo · Predicción y temperatura</span>
-  <h4 id="sim-temp-title">Cómo cambia la elección del siguiente token</h4>
-  <p class="lab-prompt">Contexto bancario: <q>El cliente reportó un cargo desconocido y el ejecutivo…</q></p>
-  <div class="lab-controls">
-    <label for="temp-slider">Temperatura: <strong data-temp-value>0.3</strong></label>
-    <input id="temp-slider" type="range" min="0" max="1.2" step="0.1" value="0.3" data-temp-slider>
-    <button type="button" class="btn-primary" data-temp-sample>Muestrear siguiente token</button>
-  </div>
-  <ul class="prob-bars" data-prob-bars></ul>
-  <p class="lab-output" data-temp-output role="status" aria-live="polite"></p>
-</section>`],
-  ['3.7', editorialFigure('01', 'alucinacion-vs-evidencia',
-    'Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.',
-    'Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.')],
-  ['4.2', editorialFigure('01', 'cuatro-ecosistemas',
-    'Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot.',
-    'Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso.')],
-  ['5.3', `<section class="interactive-lab" data-sim="prompt-lab" aria-labelledby="sim-prompt-title">
-  <span class="lab-kicker">Laboratorio interactivo · Anatomía de un prompt</span>
-  <h4 id="sim-prompt-title">Activa las 7 piezas y observa cómo cambia la calidad</h4>
-  <div class="prompt-toggles" role="group" aria-label="Componentes del prompt">
-    <label class="toggle-chip"><input type="checkbox" data-piece="rol" checked><span>1. Rol</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="contexto" checked><span>2. Contexto</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="tarea" checked><span>3. Tarea</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="insumo"><span>4. Insumo delimitado</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="formato"><span>5. Formato</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="restricciones"><span>6. Restricciones</span></label>
-    <label class="toggle-chip"><input type="checkbox" data-piece="ejemplos"><span>7. Ejemplo</span></label>
-  </div>
-  <div class="prompt-score-row">
-    <span class="prompt-score-label" data-prompt-score>3 de 7 piezas activas</span>
-    <progress class="prompt-score-bar" max="7" value="3" data-prompt-meter aria-label="Nivel de completitud del prompt"></progress>
-    <button type="button" class="btn-secondary" data-prompt-copy>Copiar prompt armado</button>
-  </div>
-  <pre class="prompt-preview" data-prompt-preview></pre>
-  <p class="lab-feedback" data-prompt-feedback role="status" aria-live="polite"></p>
-</section>`],
-]);
-
-const weekTwoExtras = new Map([
-  ['3.2', editorialFigure('02', 'fuga-y-particion',
-    'Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información.',
-    'Fija la fecha en que harás la predicción y usa solo variables conocidas en ese momento.')],
-  ['4.1', youtubeFacade('EuBBz3bI-aA', 'StatQuest · Bias and Variance', '6 min · Inglés / subt. ES',
-    'Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste.')],
-  ['5.3', `<section class="interactive-lab" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
-  <span class="lab-kicker">Laboratorio interactivo · Clases desbalanceadas y umbral</span>
-  <h4 id="sim-ml-title">Cómo cambia la matriz de confusión al mover el umbral</h4>
-  <p class="lab-prompt">Cartera ficticia: <strong>1.000 transacciones</strong> con <strong>2% de fraude</strong> (20 fraudes reales, 980 legítimas).</p>
-  <div class="lab-controls">
-    <label for="ml-threshold-slider">Umbral de alerta: <strong data-ml-threshold-val>0.50</strong></label>
-    <input id="ml-threshold-slider" type="range" min="0.10" max="0.90" step="0.05" value="0.50" data-ml-threshold>
-  </div>
-  <div class="sim-matrix" data-ml-matrix></div>
-  <div class="sim-metrics" data-ml-metrics></div>
-  <p class="lab-feedback" data-ml-feedback role="status" aria-live="polite"></p>
-</section>`],
-  ['5.4', youtubeFacade('4jRBRDbJemM', 'StatQuest · ROC and AUC, Clearly Explained!', '16 min · Inglés / subt. ES',
-    'Sigue cómo se construye la curva ROC al variar el umbral de alerta.')],
-  ['6.2', youtubeFacade('aircAruvnKk', '3Blue1Brown · But what is a neural network?', '19 min · Audio/subt. ES',
-    'Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción.')],
-  ['7', `${editorialFigure('02', 'regla-ml-llm',
-    'Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica.',
-    'Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas.')}
-<section class="interactive-lab" data-sim="ml-chooser" aria-labelledby="sim-chooser-title">
-  <span class="lab-kicker">Laboratorio interactivo · Regla, ML clásico o LLM</span>
-  <h4 id="sim-chooser-title">Elige la técnica adecuada para 4 casos bancarios</h4>
-  <div class="scenario-list" data-scenario-list></div>
-  <p class="lab-feedback" data-scenario-summary role="status" aria-live="polite">Responde los 4 casos para ver tu diagnóstico.</p>
-</section>`],
-]);
-
-const weekThreeExtras = new Map([
-  ['6', editorialFigure('03', 'marco-regulatorio-chile',
-    'Mapa que reúne protección de datos, secreto y reserva bancaria, ciberseguridad y el proyecto de ley de IA.',
-    'Ubica qué norma aplica al dato y al proceso. Revisa el estado del proyecto de ley de IA al usarlo como referencia.')],
-  ['8', `<section class="interactive-lab" data-sim="data-classifier" aria-labelledby="sim-data-title">
-  <span class="lab-kicker">Laboratorio interactivo · Clasificación de datos en banca</span>
-  <h4 id="sim-data-title">¿Qué nivel tiene cada insumo y dónde puede usarse?</h4>
-  <div class="scenario-list" data-classifier-list></div>
-  <p class="lab-feedback" data-classifier-summary role="status" aria-live="polite">Evalúa los 5 insumos bancarios para comprobar tu criterio.</p>
-</section>`],
-  ['9', `<section class="interactive-lab" data-sim="control-checker" aria-labelledby="sim-control-title">
-  <span class="lab-kicker">Laboratorio interactivo · Instrucción frente a control técnico</span>
-  <h4 id="sim-control-title">Identifica qué medidas resisten una inyección de prompts</h4>
-  <div class="scenario-list" data-control-list></div>
-  <p class="lab-feedback" data-control-summary role="status" aria-live="polite">Clasifica las 5 medidas propuestas para el agente.</p>
-</section>`],
-  ['9.1', editorialFigure('03', 'instruccion-vs-control',
-    'Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo.',
-    'Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles.')],
-]);
-
-const weekFourVideos = [
-  {
-    id: 'F1ARVMTBAak',
-    title: 'Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot & Purview)',
-    description: 'Revisa cómo los controles de Microsoft Purview ayudan a detectar y limitar la sobreexposición.',
-  },
-  {
-    id: 'dPJ6Bxsky0s',
-    title: 'Stanford Digital Economy Lab · Ethan Mollick: "Navigating the Jagged Technological Frontier"',
-    description: 'Ethan Mollick explica por qué conviene medir el desempeño de la IA tarea por tarea.',
-  },
-];
-
-const weekFourExtras = new Map([
-  ['3.2', `${editorialFigure('04', 'niveles-copilot-oversharing',
-    'Tres niveles de Copilot y un archivo de SharePoint expuesto por permisos demasiado amplios.',
-    'La sobreexposición empieza en el permiso. Revisa quién puede acceder al contenido y aplica las etiquetas que correspondan.')}
-${youtubeFacade(weekFourVideos[0].id, weekFourVideos[0].title, 'Inglés · subt. ES', weekFourVideos[0].description)}`],
-  ['4', `${editorialFigure('04', 'frontera-irregular-flujo',
-    'Ejemplos de tareas de oficina a ambos lados de la frontera irregular y cálculo del ahorro neto.',
-    'Descuenta el tiempo de preparación con IA y el de corrección del tiempo que habría tomado la tarea sin IA.')}
-${youtubeFacade(weekFourVideos[1].id, weekFourVideos[1].title, 'Inglés · subt. ES', weekFourVideos[1].description)}
-<section class="interactive-lab" data-sim="roi-ofimatica" aria-labelledby="sim-roi-title">
-  <span class="lab-kicker">Laboratorio interactivo · Frontera irregular y medición real</span>
-  <h4 id="sim-roi-title">Calcula el ahorro neto real incluyendo la corrección</h4>
-  <p class="lab-prompt">Elige una tarea de oficina bancaria y ajusta los tiempos reales para comprobar si el ahorro sobrevive a la revisión humana.</p>
-  <div class="roi-presets" role="group" aria-label="Elegir tarea bancaria" data-roi-presets></div>
-  <div class="roi-sliders">
-    <div class="roi-slider-row">
-      <label for="roi-base">Tiempo sin IA: <strong data-roi-base-val>45 min</strong></label>
-      <input id="roi-base" type="range" min="10" max="120" step="5" value="45" data-roi-base>
-    </div>
-    <div class="roi-slider-row">
-      <label for="roi-ai">Preparación con IA: <strong data-roi-ai-val>10 min</strong></label>
-      <input id="roi-ai" type="range" min="2" max="90" step="1" value="10" data-roi-ai>
-    </div>
-    <div class="roi-slider-row">
-      <label for="roi-review">Revisión y corrección humana: <strong data-roi-review-val>12 min</strong></label>
-      <input id="roi-review" type="range" min="0" max="90" step="1" value="12" data-roi-review>
-    </div>
-  </div>
-  <div class="sim-metrics" data-roi-metrics></div>
-  <p class="lab-feedback" data-roi-feedback role="status" aria-live="polite"></p>
-</section>`],
-  ['5', `<section class="interactive-lab" data-sim="flow-builder" aria-labelledby="sim-flow-title">
-  <span class="lab-kicker">Laboratorio interactivo · Entregable de la semana</span>
-  <h4 id="sim-flow-title">Construye y valida una ficha de flujo documentado</h4>
-  <p class="lab-prompt">Completa los 7 campos de la tabla, revisa las alertas de gobierno (S3) y copia tu ficha lista en Markdown para el portafolio.</p>
-  <div class="flow-form" data-flow-form>
-    <div class="flow-grid">
-      <label class="flow-field"><span>1. Tarea y frecuencia</span><input type="text" data-flow-field="tarea" value="Resumen de minuta semanal de mesa de demanda (1 vez por semana)"></label>
-      <label class="flow-field"><span>2. Herramienta y licencia</span>
-        <select data-flow-field="herramienta">
-          <option value="copilot-basic" selected>Copilot Chat (Basic · cuenta corporativa)</option>
-          <option value="copilot-premium">Microsoft 365 Copilot (Premium · corporativa)</option>
-          <option value="copilot-free">Copilot gratuito (cuenta personal)</option>
-          <option value="gemini-personal">Gemini / ChatGPT (cuenta personal)</option>
-        </select>
-      </label>
-      <label class="flow-field"><span>3. Clasificación del dato (S3)</span>
-        <select data-flow-field="clase">
-          <option value="publica">Pública / Ficticia (práctica)</option>
-          <option value="interna" selected>Interna (minutas, procedimientos)</option>
-          <option value="confidencial">Confidencial (estrategia, metas inéditas)</option>
-          <option value="restringida">Restringida (clientes, secreto bancario)</option>
-        </select>
-      </label>
-      <label class="flow-field"><span>6. Medición (sin IA / con IA / corrección)</span><input type="text" data-flow-field="medicion" value="40 min sin IA → 8 min con IA + 12 min cotejo (ahorro neto: 20 min)"></label>
-    </div>
-    <label class="flow-field"><span>4. Prompt (objetivo, contexto, fuentes y expectativas)</span><textarea rows="3" data-flow-field="prompt">Resume los acuerdos de &lt;minuta&gt; en tabla con responsable y fecha. Usa solo el texto adjunto; si falta responsable o fecha, escribe «sin dato».</textarea></label>
-    <label class="flow-field"><span>5. Revisión humana contra el original</span><input type="text" data-flow-field="revision" value="Cotejar cada acuerdo, responsable y plazo con las notas originales antes de circular."></label>
-    <label class="flow-field"><span>7. Riesgos y control de detección</span><input type="text" data-flow-field="riesgos" value="Riesgo de omitir un acuerdo o asignar mal un responsable; se mitiga con revisión línea por línea y etiqueta de confidencialidad."></label>
-  </div>
-  <ul class="flow-alerts" data-flow-alerts aria-live="polite"></ul>
-  <div class="prompt-score-row">
-    <span class="prompt-score-label" data-flow-status>Ficha lista para exportar</span>
-    <button type="button" class="btn-primary" data-flow-copy>Copiar ficha en Markdown</button>
-  </div>
-  <pre class="prompt-preview" data-flow-preview></pre>
-</section>`],
-  ['6', `<section class="interactive-lab" data-sim="block1-exam" aria-labelledby="sim-exam-title">
-  <span class="lab-kicker">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>
-  <h4 id="sim-exam-title">Práctica a libro cerrado: 12 preguntas integradoras</h4>
-  <p class="lab-prompt">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>
-  <div class="exam-toolbar">
-    <span class="exam-counter" data-exam-counter role="status" aria-live="polite">Pregunta 1 de 12 · Semana 1</span>
-    <div class="exam-timer-group">
-      <span class="exam-timer" data-exam-timer aria-live="off">01:30</span>
-      <button type="button" class="btn-secondary" data-exam-timer-toggle>Iniciar 90 s</button>
-      <button type="button" class="btn-secondary" data-exam-timer-reset>Reiniciar</button>
-    </div>
-  </div>
-  <div class="exam-card" data-exam-card>
-    <span class="exam-week-tag" data-exam-week-tag>Semana 1 · Fundamentos I</span>
-    <p class="exam-question" data-exam-question></p>
-    <details class="exam-rubric" data-exam-rubric>
-      <summary>Ver criterios de nota 5 y nota 7 (rúbrica)</summary>
-      <div class="details-body" data-exam-rubric-body></div>
-    </details>
-    <div class="scenario-options exam-ratings" role="group" aria-label="Autoevaluar respuesta oral" data-exam-ratings>
-      <button type="button" class="option-btn" data-exam-rate="logrado" aria-pressed="false">✓ Logrado (≥ 5,5)</button>
-      <button type="button" class="option-btn" data-exam-rate="medias" aria-pressed="false">~ A medias (4,5–5,4)</button>
-      <button type="button" class="option-btn" data-exam-rate="repasar" aria-pressed="false">✕ Repasar (&lt; 4,5)</button>
-    </div>
-  </div>
-  <div class="exam-nav">
-    <button type="button" class="btn-secondary" data-exam-prev>Anterior</button>
-    <button type="button" class="btn-secondary" data-exam-next>Siguiente</button>
-    <button type="button" class="btn-primary" data-exam-copy>Copiar resumen de brechas</button>
-  </div>
-  <p class="lab-feedback" data-exam-summary role="status" aria-live="polite"></p>
-</section>`],
-]);
-
-const pilotExtras = {
-  '01': weekOneExtras, '02': weekTwoExtras, '03': weekThreeExtras, '04': weekFourExtras,
-};
-
-const pilotHints = {
-  '01': {
-    2: 'Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.',
-    3: 'Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.',
-    4: 'Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.',
-    5: 'Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.',
-  },
-  '02': {
-    2: 'Distingue si el resultado que quieres predecir es un monto o una categoría. Para el aumento de cupo, define primero cuál sería la clase positiva.',
-    3: 'Fija la fecha en que se hará la oferta. Revisa si alguna variable se registra después de que la persona contrata el crédito.',
-    4: 'Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.',
-    5: 'Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.',
-    6: 'Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.',
-    7: 'Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.',
-  },
-  '03': {
-    2: 'Recorre las cuatro preguntas de la tabla. Vincula cada respuesta con el uso de reclamos, el riesgo para las personas y la revisión del resumen.',
-    3: 'Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.',
-    4: 'Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.',
-    5: 'Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.',
-    6: 'Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.',
-    7: 'Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.',
-    8: 'Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.',
-    9: 'Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.',
-  },
-  '04': {
-    2: 'Distingue lo que Copilot Chat puede leer en el contexto abierto de lo que exigiría una búsqueda automática en el buzón. Piensa cómo reunir insumos autorizados para el resumen.',
-    3: 'Imagina un archivo de SharePoint compartido por error con toda la organización. Distingue respetar los permisos vigentes de comprobar que estén bien asignados.',
-    4: 'Separa el tiempo que las personas declaran haber ahorrado de una medición comparable. ¿Cómo medirías el tiempo total y la calidad para una misma tarea?',
-    5: 'Elige qué campos cotejarías con cada correo original antes de circular el resumen. Para cada error posible, identifica una forma de detectarlo.',
-  },
-};
-
-const pilotJumps = {
-  '02': [
-    ['visual-deriva', 'Sobreajuste y deriva'],
-    ['visual-matriz', 'Matriz de confusión'],
-    ['sim-ml-title', 'Simulador de umbral'],
-    ['sim-chooser-title', 'Selector de técnica'],
-  ],
-  '03': [
-    ['visual-clasificacion', 'Clasificación de datos'],
-    ['visual-triada', 'Tríada letal'],
-    ['sim-data-title', 'Clasificador de datos'],
-    ['sim-control-title', 'Instrucciones y controles'],
-  ],
-  '04': [
-    ['visual-permisos', 'Permisos en SharePoint'],
-    ['visual-flujo', 'Ficha de flujo documentado'],
-    ['sim-roi-title', 'Calculadora de ahorro neto'],
-    ['sim-flow-title', 'Constructor de fichas'],
-    ['sim-exam-title', 'Simulador de examen oral'],
-  ],
-};
-
-function visualJump(week, originals) {
-  if (week === '01') return originals.jump;
+function visualJump(jump) {
+  if (typeof jump === 'string') return jump;
   return `<nav aria-label="Esquemas y laboratorios de la semana">
   <ul class="viz-jump" role="list">
-${pilotJumps[week].map(([id, label]) => `    <li><a href="#${id}">${label}</a></li>`).join('\n')}
+${jump.map(([id, label]) => `    <li><a href="#${escapeHtml(id)}">${escapeHtml(label)}</a></li>`).join('\n')}
   </ul>
 </nav>`;
 }
 
-function pilotGlossary(week, table, cards) {
+function updateParagraph({ text, source }) {
+  return `${escapeHtml(text)} ${externalLink(source.url, source.label)}.`;
+}
+
+function updateBanner({ id, dateLabel, paragraphs }) {
+  return `<div class="update-banner" role="note" id="${escapeHtml(id)}">
+  <p><strong>${escapeHtml(dateLabel)}</strong></p>
+${paragraphs.map(paragraph => `  <p>${updateParagraph(paragraph)}</p>`).join('\n')}
+</div>`;
+}
+
+function glossaryHtml(week, table, cards) {
   const [first] = cards;
-  // Escape raw HTML tag openers while keeping the script text valid JSON.
-  const data = JSON.stringify(cards).replaceAll('<', '\\u003c');
   return `<div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (${cards.length})</button>
@@ -1316,7 +940,7 @@ ${table}
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>${data}</script>
+  <script type="application/json" data-flashcards-data>${scriptJson(cards)}</script>
 </div>`;
 }
 
@@ -1329,19 +953,18 @@ function chapterFooter(week, id) {
 </div>`;
 }
 
-function weekHtml(entry, entries, originals, items) {
-  const { week, number, title, weekTitle, subtitle, info, date, sections, extras } = entry;
-  const pilot = interactiveWeek(week);
+function weekHtml(entry, entries, items) {
+  const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
+  const { update, history } = edition ?? {};
   const file = `semana-${week}.html`;
-  const context = { week, title, tables: 0, glossary: null, videoIds: new Set() };
-  const visuals = visualsBySection(week, originals);
+  const context = { week, title, edition, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();
   let chapterCount = 0;
   const indexItem = (type, title, snippet, id = '') => items.push({
     type, week, weekTitle, title, snippet: compact(snippet), url: file + (id ? '#' + id : ''),
   });
   indexItem('week', title, `${subtitle} · ${entry.planContent}`);
-  const preliminary = !pilot;
+  const preliminary = !edition;
   let prelim = '';
   const content = sections.map(section => {
     let blocks = section.blocks;
@@ -1349,7 +972,7 @@ function weekHtml(entry, entries, originals, items) {
     const textTitle = id === 'fuentes' ? 'Bibliografía y ruta de lectura' : section.title;
     anchors.set(id, textTitle.replace(/^\d+\.\s*/, ''));
     const introduction = (week === '03' && id === 'capitulo-3')
-      ? lawNote
+      ? update.paragraphs[0].text
       : (blocks.find(block => block.kind === 'p' && !block.style)?.text ?? textTitle);
     indexItem('chapter', textTitle, introduction, id);
 
@@ -1372,17 +995,16 @@ function weekHtml(entry, entries, originals, items) {
 
     const chapterNumber = /^capitulo-(\d+)$/.exec(id)?.[1];
     context.title = section.title;
-    context.controlHint = pilotHints[week]?.[chapterNumber];
+    context.controlHint = edition?.controlHints?.[chapterNumber];
     const glossary = /^(?:\d+\.\s*)?Glosario/i.test(section.title);
-    const cards = pilot && glossary ? [] : null;
-    let terms = 0;
+    const cards = [];
     context.glossary = glossary ? cells => {
       const term = cellText(cells[0]);
       if (!term) throw new Error(`Semana ${week}: término de glosario sin texto`);
-      const anchor = `glosario-${++terms}-${slug(term)}`;
+      const anchor = `glosario-${cards.length + 1}-${slug(term)}`;
       const definition = cells.slice(1).map(cellText).join(' ');
       indexItem('glossary', term, definition, anchor);
-      cards?.push({ term: compact(term), definition: compact(definition) });
+      cards.push({ term: compact(term), definition: compact(definition) });
       return anchor;
     } : null;
 
@@ -1400,8 +1022,8 @@ ${bibliographyHtml(entry.bibliography, blocks, context)}
         const number = /^\d+(?:\.\d+)+/.exec(block.text)?.[0];
         const headingId = number ? `capitulo-${number.replaceAll('.', '-')}` : `tema-${slug(block.text)}`;
         const after = blocks[index + 1];
-        const subSnippet = (week === '03' && number === '3.1')
-          ? lawNote
+        const subSnippet = (history && number === history.subsection)
+          ? update.paragraphs[0].text
           : (after?.kind === 'p' ? after.text : section.title);
         indexItem('chapter', block.text, subSnippet, headingId);
         parts.push({ number, blocks: [{ ...block, id: headingId }] });
@@ -1411,72 +1033,53 @@ ${bibliographyHtml(entry.bibliography, blocks, context)}
     }
     const body = parts.map(part => {
       let html;
-      if (week === '03' && part.number === '3.1') {
-        const [heading, ...original] = part.blocks;
-        html = `${paragraphHtml(heading)}
-<p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
-<details class="source-notes"><summary>Antecedentes del apunte al 22-11-2026</summary>
-  <div class="details-body">${renderBlocks(original, context)}</div>
+      if (history && part.number === history.subsection) {
+        const contextParagraph = history.context ? `<p>${escapeHtml(history.context)}</p>\n` : '';
+        html = `${paragraphHtml(part.blocks[0])}
+${contextParagraph}<p>${updateParagraph(update.paragraphs[0])}</p>
+<details class="source-notes"><summary>${escapeHtml(history.summary)}</summary>
+  <div class="details-body"><p>${escapeHtml(history.text)}</p></div>
 </details>`;
       } else {
         html = renderBlocks(part.blocks, context);
       }
-      const supplement = pilotExtras[week]?.get(part.number) ?? '';
-      for (const [, id] of supplement.matchAll(/data-yt-id="([^"]+)"/g)) context.videoIds.add(`youtube:${id}`);
-      return [html, visuals.get(part.number), supplement].filter(Boolean).join('\n');
+      const visuals = (edition?.visuals?.[part.number] ?? []).map(visual);
+      const supplements = renderSupplements(edition?.supplements?.[part.number], context);
+      return [html, ...visuals, supplements].filter(Boolean).join('\n');
     });
-    if ((glossary || cards) && terms === 0) throw new Error(`Semana ${week}: glosario vacío`);
-    const intro = pilot && chapterNumber === '1' ? visualJump(week, originals)
-      : week === '01' && chapterNumber === '2' ? hierarchyFigure : '';
+    if (glossary && cards.length === 0) throw new Error(`Semana ${week}: glosario vacío`);
+    const intro = edition?.visualJump && chapterNumber === '1' ? visualJump(edition.visualJump)
+      : renderSupplements(edition?.chapterIntros?.[chapterNumber], context);
     const chapterBody = body.join('\n');
-    const footer = pilot && chapterNumber ? '\n' + chapterFooter(week, id) : '';
-    if (footer) chapterCount++;
+    chapterCount++;
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
 ${intro}
-${cards ? pilotGlossary(week, chapterBody, cards) : chapterBody}${footer}
+${glossary ? glossaryHtml(week, chapterBody, cards) : chapterBody}
+${chapterFooter(week, id)}
 </section>`;
   });
 
   const status = preliminary ? 'Versión preliminar' : 'Apunte completo';
-  let update = '';
-  if (week === '03') {
-    indexItem('chapter', 'Ley N° 21.855 y nueva vigencia de la Ley 21.719', lawNote, 'actualizacion-ley-21855');
-    update = `<div class="update-banner" role="note" id="actualizacion-ley-21855">
-  <p><strong>Verificación oficial del 03-12-2026</strong></p>
-  <p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
-</div>`;
-  }
-  if (week === '04') {
-    const blockNote = 'El Bloque 1 incorpora la Ley N° 21.855, que posterga la vigencia de la Ley 21.719 al 15-10-2027.';
-    indexItem('chapter', 'Verificación de Copilot, Work IQ y Ley N° 21.855', `${workIqNote} ${blockNote}`, 'actualizacion-w04');
-    update = `<div class="update-banner" role="note" id="actualizacion-w04">
-  <p><strong>Verificación del ${weekFourDate}</strong></p>
-  <p>${escapeHtml(workIqNote)} ${externalLink(workIqUrl, 'Documentación de Microsoft Learn')}.</p>
-  <p>${escapeHtml(blockNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
-</div>`;
-  }
+  if (update) indexItem('chapter', update.title, update.paragraphs.map(({ text }) => text).join(' '), update.id);
   const badges = `<div class="hero-badges">
   <span class="week-badge ${preliminary ? 'badge-prelim' : 'badge-complete'}">${status}</span>
   <span class="hero-badge">${escapeHtml(info.LECTURA ?? 'sin dato')} de lectura</span>
   <span class="hero-badge">${escapeHtml(date)}</span>
 </div>`;
-  const pageHero = (pilot ? pilotHero : hero)({ week, eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges });
+  const artwork = edition?.heroArt;
+  const pageHero = (artwork ? editorialHero : hero)({ week, eyebrow: `Semana ${number} · ${weekTitle}`, title, lead: subtitle, extra: badges, artwork });
   const prev = entries[number - 2];
   const next = entries[number];
   const neighbors = [prev, next].filter(Boolean).map(neighbor =>
     `<a href="semana-${neighbor.week}.html"><small>Semana ${neighbor.number}</small>${escapeHtml(neighbor.title)}</a>`);
-  for (const extra of extras) {
-    const id = /\bid="([^"]+)"/.exec(extra)?.[1];
-    const label = /<h2>([^<]+)<\/h2>/.exec(extra)?.[1];
-    if (id && label) anchors.set(id, id === 'caso' ? 'Caso ficticio' : unescapeXml(label));
-  }
+  for (const { id, title } of extras) if (id) anchors.set(id, title);
   anchors.set('ciclo', 'Seguimiento semanal');
   const metaDetails = [entry.wordTitle, info.BLOQUE, info.USO].filter(Boolean).join(' · ');
 
-  return pageHtml({ page: 'semana', week, title, description: subtitle, content: `
+  return pageHtml({ page: 'semana', week, title, description: subtitle, edition, content: `
 ${pageHero}
-${prelim || update ? `<div class="wrap">${prelim}${update}</div>` : ''}
+${prelim || update ? `<div class="wrap">${prelim}${update ? updateBanner(update) : ''}</div>` : ''}
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -1485,9 +1088,10 @@ ${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(labe
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
-${pilot ? comfortBar(chapterCount) + '\n' : ''}    <p class="study-meta">${escapeHtml(metaDetails)}</p>
+${comfortBar(chapterCount)}
+    <p class="study-meta">${escapeHtml(metaDetails)}</p>
 ${content.join('\n')}
-${extras.join('\n')}
+${extras.map(({ html }) => html).join('\n')}
 ${cycleHtml(entry)}
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       ${neighbors.join('\n      ')}
@@ -1522,6 +1126,7 @@ function indexHtml(entries) {
     ['estrategia', 'Prototipado y estrategia', 17, 18],
     ['proyecto', 'Proyecto final', 19, 20],
   ];
+  const weeksMeta = entries.map(({ week, number: num, title, weekTitle: block }) => ({ week, num, title, block }));
   const title = 'IA aplicada a banca';
   const lead = 'Tu escritorio de estudio: apuntes interactivos, práctica guiada y seguimiento real semana a semana.';
   const desk = `<header class="desk-hero">
@@ -1531,10 +1136,10 @@ function indexHtml(entries) {
       <h1>${title}</h1>
       <p>${lead}</p>
       <div class="active-week-card">
-        <h2>Semana 1 en curso · ${escapeHtml(entries[0].weekTitle)}</h2>
+        <h2 data-desk-week-kicker>Semana 1 en curso · ${escapeHtml(entries[0].weekTitle)}</h2>
         <p id="desk-next-step" data-next-step>Siguiente paso: 1. ${escapeHtml(cycleSteps[0][1])}</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="semana-01.html">Continuar Semana 1</a>
+          <a class="btn-primary" href="semana-01.html" data-desk-week-cta>Continuar Semana 1</a>
           <a class="btn-secondary" href="bitacora.html">Bitácora y brechas</a>
         </div>
       </div>
@@ -1553,6 +1158,7 @@ function indexHtml(entries) {
 </header>`;
   return pageHtml({ page: 'index', title: 'Cuaderno de estudio', description: lead, content: `
 ${desk}
+<script type="application/json" id="weeks-meta">${scriptJson(weeksMeta)}</script>
 <div class="wrap index-layout" id="malla">
   <aside class="sidebar">
     <h2>Malla curricular</h2>
@@ -1565,8 +1171,8 @@ ${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}
       <span class="eyebrow">Semanas ${first} a ${last}</span>
       <h2>${label}</h2>
       <ul class="week-list">
-${entries.slice(first - 1, last).map(({ week, number, title, date }) => {
-    const tag = interactiveWeek(week) ? '<span class="pilot-tag">Edición interactiva</span>'
+${entries.slice(first - 1, last).map(({ week, number, title, date, edition }) => {
+    const tag = edition ? '<span class="pilot-tag">Edición interactiva</span>'
       : '<span class="draft-tag">Borrador</span>';
     return `        <li data-week-card="${week}" data-study-state="idle">
           <a href="semana-${week}.html" class="week-card-link">
@@ -1662,7 +1268,7 @@ const progressControls = `<div class="progress-actions">
   </form>
 </dialog>`;
 
-function bitacoraHtml(markdown, entry) {
+function bitacoraHtml(markdown, entry, lawEdition) {
   const sections = logSections(markdown);
   const status = sections.get('Estado actual');
   const gapLine = status.find(line => line.startsWith('- Brechas que arrastro:'));
@@ -1744,11 +1350,12 @@ ${conditions.map(({ label, checked }, index) =>
     <section class="study-chapter" id="registro-semanal">
       <h2>Registro semanal</h2>
       <div class="update-banner" role="note">
-        <h3>03-12-2026 · Verificación de la Ley N° 21.855</h3>
-        <p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
+        <h3>${escapeHtml(lawEdition.verifiedDate)} · Verificación de la Ley N° 21.855</h3>
+        <p>${updateParagraph(lawEdition.update.paragraphs[0])}</p>
       </div>
 ${log.map(({ heading, lines }) => `      <h3>${escapeHtml(heading)}</h3>
-      ${markdownBullets(lines)}`).join('\n')}
+      ${markdownBullets(lines.map(line => line.replace('Ley 21.719 entra en vigencia el 1-12-2026:',
+        'Fecha de vigencia original de la Ley 21.719 al 13-11-2026 (1-12-2026):')))}`).join('\n')}
     </section>
   </article>
 </div>` });
@@ -1759,15 +1366,37 @@ function build() {
   if (args.length && (args.length !== 2 || args[0] !== '--source' || !args[1].trim())) {
     throw new Error('Uso: node scripts/build-cuaderno.mjs [--source "<carpeta del programa>"]');
   }
-  const course = join(resolve(args[1] ?? defaultSource), '04 Apuntes del Curso');
+  // The checked-in snapshot is enough to build. --source explicitly imports fresh notes.
+  const course = args.length ? join(resolve(args[1]), '04 Apuntes del Curso') : null;
+  const base = readJson(join(dataDirectory, 'base-sections.json'));
+  const editionsDirectory = join(dataDirectory, 'weeks');
+  const editions = new Map(readdirSync(editionsDirectory).flatMap(file => {
+    const week = /^semana-(\d{2})\.json$/.exec(file)?.[1];
+    return week ? [[week, readJson(join(editionsDirectory, file))]] : [];
+  }));
   const program = syllabus(read(join(root, 'programa.md')));
   const log = read(join(root, 'bitacora.md'));
-  const entries = program.map(entry => readWeek(course, entry));
-  const originals = sourceVisuals(read(join(course, 'semana-01.html')));
+  const updatedBase = course ? {} : null;
+  const entries = program.map(([weekNumber, weekTitle, planContent, deliverable]) => {
+    const number = Number(weekNumber);
+    const week = weekId(number);
+    const snapshot = base[week];
+    if (!snapshot) throw new Error(`Semana ${week}: faltan los datos base`);
+    const edition = editions.get(week);
+    const study = course ? { ...snapshot, ...importWeek(course, week) } : snapshot;
+    if (updatedBase) updatedBase[week] = study;
+    return {
+      ...study, week, number, weekTitle, planContent, deliverable, edition,
+      subtitle: study.subtitle ?? planContent, date: edition?.verifiedDate ?? study.date,
+    };
+  });
+  if (updatedBase) {
+    writeFileSync(join(dataDirectory, 'base-sections.json'), JSON.stringify(updatedBase, null, 2) + '\n', 'utf8');
+  }
   const items = [];
-  const files = entries.map(entry => [`semana-${entry.week}.html`, weekHtml(entry, entries, originals, items)]);
-  files.push(['index.html', indexHtml(entries)], ['bitacora.html', bitacoraHtml(log, entries[0])]);
-  files.push(['busqueda.json', JSON.stringify({ generatedAt: '2026-12-04', items }, null, 2) + '\n']);
+  const files = entries.map(entry => [`semana-${entry.week}.html`, weekHtml(entry, entries, items)]);
+  files.push(['index.html', indexHtml(entries)], ['bitacora.html', bitacoraHtml(log, entries[0], editions.get('03'))]);
+  files.push(['busqueda.json', JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), items }, null, 2) + '\n']);
   mkdirSync(output, { recursive: true });
   for (const [name, content] of files) writeFileSync(join(output, name), content, 'utf8');
   console.log(`Generados 20 apuntes, la malla, la bitácora y ${items.length} resultados de búsqueda.`);

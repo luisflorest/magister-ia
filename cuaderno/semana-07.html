@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -92,6 +92,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Agentes III · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -104,6 +114,12 @@
 <li>Comparar dos herramientas en una misma tarea con criterios verificables.</li>
 </ul></div>
 <p>Retoma la diferencia entre CLAUDE.md, AGENTS.md y skill (semana 6) y la evaluación (semana 9). La regla de la malla es estricta: estas herramientas se usan solo en el computador personal, nunca en el del banco ni con cuentas reales.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Qué es un agente de programación</h2>
@@ -114,12 +130,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Por qué un agente de programación es más fácil de evaluar que un agente que redacta un informe?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Las tres herramientas</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-1">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Claude Code (Anthropic)&#39;;--label-3:&#39;Codex (OpenAI)&#39;;--label-4:&#39;Antigravity (Google)&#39;;">
+  <table style="--label-2:&#39;Claude Code (Anthropic)&#39;;--label-3:&#39;Codex (OpenAI)&#39;;--label-4:&#39;Antigravity (Google)&#39;;">
     <caption id="tbl-w07-1">Tabla 1. Posicionamiento general al 22-11-2026</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Claude Code (Anthropic)</th><th scope="col">Codex (OpenAI)</th><th scope="col">Antigravity (Google)</th></tr></thead>
     <tbody>
@@ -137,6 +159,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para el entregable, ¿qué archivo de instrucciones usarías para que Claude Code y Codex reciban exactamente las mismas reglas?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Permisos y aislamiento</h2>
@@ -154,6 +182,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Vas a pedirle a un agente que ordene tu carpeta de descargas personal. ¿Qué modo de permisos usarías y qué harías antes de empezar?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Cómo trabajar bien con un agente de programación</h2>
@@ -170,12 +204,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Pides un script que calcule la edad de clientes ficticios a partir de su fecha de nacimiento. ¿Qué verificación le darías al agente?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Qué dice la evidencia</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-2">
-  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Resultado&#39;;--label-3:&#39;Cómo leerlo&#39;;">
+  <table style="--label-2:&#39;Resultado&#39;;--label-3:&#39;Cómo leerlo&#39;;">
     <caption id="tbl-w07-2">Tabla 2. Qué dice la evidencia</caption>
     <thead><tr><th scope="col">Estudio</th><th scope="col">Resultado</th><th scope="col">Cómo leerlo</th></tr></thead>
     <tbody>
@@ -191,13 +231,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un proveedor dice que su agente &quot;resuelve 75% de SWE-bench Verified&quot;. ¿Qué te dice y qué no te dice para una iniciativa del banco?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Comparar dos herramientas</h2>
 
 <p>Para el entregable, elige una tarea pequeña con datos ficticios y resuélvela en dos herramientas con las mismas instrucciones (un mismo AGENTS.md y el mismo prompt).</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-3">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Cómo se mide&#39;;">
+  <table style="--label-2:&#39;Cómo se mide&#39;;">
     <caption id="tbl-w07-3">Tabla 2. Criterios de comparación</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Cómo se mide</th></tr></thead>
     <tbody>
@@ -214,6 +260,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Propón una tarea para el entregable que sea útil para tu trabajo, que se pueda verificar en menos de cinco minutos y que use solo datos ficticios.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Uso responsable desde esta semana</h2>
@@ -224,12 +276,22 @@
 <li>No aceptes instalar paquetes que no reconozcas; revisa el comando antes de aprobar.</li>
 <li>Ningún cambio se da por bueno sin ejecutar la verificación.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w07-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -245,6 +307,25 @@
       <tr id="glosario-10-ensayo-aleatorizado"><th scope="row">Ensayo aleatorizado</th><td>Estudio que asigna al azar quién usa la herramienta, para medir su efecto</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w07-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Agente de programación</span>
+    <span class="flashcard-back">Agente que lee, modifica y ejecuta código en un proyecto</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Agente de programación","definition":"Agente que lee, modifica y ejecuta código en un proyecto"},{"term":"Terminal (CLI)","definition":"Interfaz de línea de comandos donde el agente ejecuta instrucciones"},{"term":"Sandbox","definition":"Entorno aislado que limita archivos y red a los que accede el agente"},{"term":"Modo de permisos","definition":"Configuración de qué acciones requieren aprobación"},{"term":"Git","definition":"Sistema que registra cada cambio y permite revisarlo o deshacerlo"},{"term":"AGENTS.md","definition":"Formato abierto de instrucciones para agentes de programación"},{"term":"Verificación","definition":"Prueba que confirma que el resultado cumple lo pedido"},{"term":"Benchmark","definition":"Conjunto estándar de tareas para comparar modelos"},{"term":"SWE-bench Verified","definition":"500 problemas reales de GitHub revisados por personas"},{"term":"Ensayo aleatorizado","definition":"Estudio que asigna al azar quién usa la herramienta, para medir su efecto"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w07-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -450,6 +531,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -470,6 +552,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

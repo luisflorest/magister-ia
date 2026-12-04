@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Agentes I · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,6 +112,12 @@
 <li>Comparar agentes comerciales en una misma tarea con criterios explícitos.</li>
 </ul></div>
 <p>Prepara la base para las brechas de las semanas 6 a 9: activación de skills, CLAUDE.md frente a skill, y evaluación. Retoma la inyección de prompts de la semana 3, ahora con agentes que actúan.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Qué es un agente</h2>
@@ -113,7 +129,7 @@
 </ul>
 <p>La distinción importa en un comité. Un flujo es predecible, barato y fácil de auditar; un agente es flexible, pero más caro, más lento y más difícil de controlar. Anthropic recomienda usar la solución más simple que funcione y agregar autonomía solo cuando mejore los resultados de forma medible.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-1">
-  <table style="--label-1:&#39;Patrón&#39;;--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Ejemplo en el banco&#39;;">
+  <table style="--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Ejemplo en el banco&#39;;">
     <caption id="tbl-w05-1">Tabla 1. Patrones, de menos a más autonomía (Anthropic)</caption>
     <thead><tr><th scope="col">Patrón</th><th scope="col">Cómo funciona</th><th scope="col">Ejemplo en el banco</th></tr></thead>
     <tbody>
@@ -130,6 +146,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para clasificar los reclamos que llegan a un buzón en cinco categorías fijas, ¿usarías un flujo o un agente? ¿Por qué?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Cómo funciona por dentro</h2>
@@ -144,7 +166,7 @@
 <p>Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API, enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en <strong>qué herramientas se le dan y con qué permisos</strong>, no en lo que se le pide en el prompt.</p>
 <h3 id="capitulo-3-4">3.4 Memoria</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-2">
-  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
     <caption id="tbl-w05-2">Tabla 2. Cómo funciona por dentro</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
@@ -159,13 +181,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Si un agente de investigación cita una norma derogada en el paso 2 de un plan de 8 pasos, ¿qué pasa con el resultado final y cómo lo detectarías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. MCP: el conector estándar</h2>
 
 <p>El <strong>Model Context Protocol (MCP)</strong> es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de asistente y sistema, cada sistema expone un servidor MCP y cualquier asistente compatible se conecta.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-3">
-  <table style="--label-1:&#39;Pieza&#39;;--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
     <caption id="tbl-w05-3">Tabla 3. MCP: el conector estándar</caption>
     <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
@@ -188,13 +216,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Encuentras en internet un servidor MCP gratuito que &quot;conecta Claude con tu Outlook&quot;. ¿Qué revisarías antes de instalarlo en tu computador personal, y por qué nunca en el del banco?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Agentes comerciales comparados</h2>
 
 <p>Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 22-11-2026; las funciones y planes cambian seguido.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-4">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;ChatGPT (modo agente)&#39;;--label-3:&#39;Genspark (Super Agent)&#39;;--label-4:&#39;Perplexity (Deep Research y Comet)&#39;;">
+  <table style="--label-2:&#39;ChatGPT (modo agente)&#39;;--label-3:&#39;Genspark (Super Agent)&#39;;--label-4:&#39;Perplexity (Deep Research y Comet)&#39;;">
     <caption id="tbl-w05-4">Tabla 4. Agentes comerciales comparados</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">ChatGPT (modo agente)</th><th scope="col">Genspark (Super Agent)</th><th scope="col">Perplexity (Deep Research y Comet)</th></tr></thead>
     <tbody>
@@ -210,7 +244,7 @@
 <h3 id="capitulo-5-1">5.1 Cómo comparar agentes con criterio</h3>
 <p>Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-5">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Qué se observa&#39;;">
+  <table style="--label-2:&#39;Qué se observa&#39;;">
     <caption id="tbl-w05-5">Tabla 5. Agentes comerciales comparados</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Qué se observa</th></tr></thead>
     <tbody>
@@ -227,6 +261,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Define una tarea para comparar los tres agentes que sea útil para tu trabajo y que se pueda hacer solo con información pública.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -237,12 +277,22 @@
 <li>Desactiva los conectores que no uses; menos herramientas, menos superficie de ataque.</li>
 <li>No dejes que un agente envíe, pague ni borre sin tu confirmación.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-6">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-6" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w05-6">Tabla 6. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -259,6 +309,25 @@
       <tr id="glosario-11-navegador-agentico"><th scope="row">Navegador agéntico</th><td>Navegador en que un asistente puede leer y actuar en las páginas</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w05-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Agente</span>
+    <span class="flashcard-back">Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Agente","definition":"Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea"},{"term":"Flujo de trabajo con LLM","definition":"Pasos definidos por código, en que el modelo cumple un rol acotado"},{"term":"ReAct","definition":"Ciclo que alterna razonamiento y acción, observando el resultado de cada paso"},{"term":"Herramienta","definition":"Función externa que el modelo puede pedir que se ejecute"},{"term":"Ventana de contexto","definition":"Cantidad de texto que el modelo considera a la vez"},{"term":"Memoria de largo plazo","definition":"Información guardada fuera del modelo y recuperada en otras sesiones"},{"term":"MCP","definition":"Estándar abierto para conectar aplicaciones de IA con sistemas externos"},{"term":"Servidor MCP","definition":"Programa que expone herramientas, recursos y prompts de un sistema"},{"term":"Orquestador","definition":"Modelo que divide una tarea y la delega en otros"},{"term":"Investigación profunda","definition":"Modo en que el agente lee muchas fuentes y redacta un informe citado"},{"term":"Navegador agéntico","definition":"Navegador en que un asistente puede leer y actuar en las páginas"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -479,6 +548,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -499,6 +569,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

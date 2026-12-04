@@ -1,0 +1,187 @@
+{
+  "heroArt": {
+    "file": "hero-ofimatica.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un documento autorizado pasa por un borrador asistido con IA y una revisión humana cuyo tiempo se mide."
+  },
+  "labScripts": [
+    "labs/bloque-1.js"
+  ],
+  "visualJump": [
+    [
+      "visual-permisos",
+      "Permisos en SharePoint"
+    ],
+    [
+      "visual-flujo",
+      "Ficha de flujo documentado"
+    ],
+    [
+      "sim-roi-title",
+      "Calculadora de ahorro neto"
+    ],
+    [
+      "sim-flow-title",
+      "Constructor de fichas"
+    ],
+    [
+      "sim-exam-title",
+      "Simulador de examen oral"
+    ]
+  ],
+  "visuals": {
+    "5": [
+      {
+        "id": "visual-flujo",
+        "title": "Anatomía de un flujo documentado de 7 campos",
+        "caption": "Usa la ficha para que otra persona pueda repetir el flujo y comprobar su ahorro neto.",
+        "cards": [
+          [
+            "Tarea y frecuencia",
+            "Describe qué se hace, cada cuánto y quién usa el resultado."
+          ],
+          [
+            "Herramienta y licencia",
+            "Registra el asistente autorizado, la licencia y la cuenta."
+          ],
+          [
+            "Entrada y clasificación",
+            "Identifica el insumo y su clase de dato según la Semana 3."
+          ],
+          [
+            "Prompt",
+            "Deja el texto completo con objetivo, contexto, fuentes y expectativas."
+          ],
+          [
+            "Revisión",
+            "Define quién coteja el borrador y qué verifica contra el original."
+          ],
+          [
+            "Medición",
+            "Anota el tiempo sin IA, el tiempo con IA y la corrección. Registra los errores."
+          ],
+          [
+            "Riesgos",
+            "Documenta qué puede fallar y qué control detecta el error antes de usar el resultado."
+          ]
+        ],
+        "lanes": false,
+        "heading": "h3"
+      }
+    ],
+    "3.2": [
+      {
+        "id": "visual-permisos",
+        "title": "Capas de permisos y sobreexposición en SharePoint",
+        "caption": "Antes de activar Copilot con datos de trabajo, revisa los grupos, los enlaces compartidos y las etiquetas de los documentos.",
+        "cards": [
+          [
+            "Identidad corporativa",
+            "La cuenta de Microsoft Entra identifica a la persona y sus grupos."
+          ],
+          [
+            "Permisos de SharePoint",
+            "Los permisos del sitio, de la biblioteca y del archivo determinan qué contenido puede consultar."
+          ],
+          [
+            "Confidencialidad",
+            "Las etiquetas de Microsoft Purview pueden imponer restricciones de acceso y uso."
+          ],
+          [
+            "Sobreexposición",
+            "Un permiso demasiado amplio puede hacer que Copilot recupere un archivo accesible que no se quería compartir."
+          ]
+        ],
+        "lanes": false,
+        "heading": "h4"
+      }
+    ]
+  },
+  "supplements": {
+    "4": [
+      {
+        "type": "figure",
+        "file": "frontera-irregular-flujo",
+        "alt": "Ejemplos de tareas de oficina a ambos lados de la frontera irregular y cálculo del ahorro neto.",
+        "caption": "Descuenta el tiempo de preparación con IA y el de corrección del tiempo que habría tomado la tarea sin IA."
+      },
+      {
+        "type": "video",
+        "id": "dPJ6Bxsky0s",
+        "title": "Stanford Digital Economy Lab · Ethan Mollick: \"Navigating the Jagged Technological Frontier\"",
+        "duration": "Inglés · subt. ES",
+        "description": "Ethan Mollick explica por qué conviene medir el desempeño de la IA tarea por tarea.",
+        "inBibliography": true
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"roi-ofimatica\" aria-labelledby=\"sim-roi-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Frontera irregular y medición real</span>\n  <h3 id=\"sim-roi-title\">Calcula el ahorro neto real incluyendo la corrección</h3>\n  <p class=\"lab-prompt\">Elige una tarea de oficina bancaria y ajusta los tiempos reales para comprobar si el ahorro sobrevive a la revisión humana.</p>\n  <div class=\"roi-presets\" role=\"group\" aria-label=\"Elegir tarea bancaria\" data-roi-presets></div>\n  <div class=\"roi-sliders\">\n    <div class=\"roi-slider-row\">\n      <label for=\"roi-base\">Tiempo sin IA: <strong data-roi-base-val>45 min</strong></label>\n      <input id=\"roi-base\" type=\"range\" min=\"10\" max=\"120\" step=\"5\" value=\"45\" data-roi-base>\n    </div>\n    <div class=\"roi-slider-row\">\n      <label for=\"roi-ai\">Preparación con IA: <strong data-roi-ai-val>10 min</strong></label>\n      <input id=\"roi-ai\" type=\"range\" min=\"2\" max=\"90\" step=\"1\" value=\"10\" data-roi-ai>\n    </div>\n    <div class=\"roi-slider-row\">\n      <label for=\"roi-review\">Revisión y corrección humana: <strong data-roi-review-val>12 min</strong></label>\n      <input id=\"roi-review\" type=\"range\" min=\"0\" max=\"90\" step=\"1\" value=\"12\" data-roi-review>\n    </div>\n  </div>\n  <div class=\"sim-metrics\" data-roi-metrics></div>\n  <p class=\"lab-feedback\" data-roi-feedback role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
+    ],
+    "5": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"flow-builder\" aria-labelledby=\"sim-flow-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Entregable de la semana</span>\n  <h4 id=\"sim-flow-title\">Construye y valida una ficha de flujo documentado</h4>\n  <p class=\"lab-prompt\">Completa los 7 campos de la tabla, revisa las alertas de gobierno (S3) y copia tu ficha lista en Markdown para el portafolio.</p>\n  <div class=\"flow-form\" data-flow-form>\n    <div class=\"flow-grid\">\n      <label class=\"flow-field\"><span>1. Tarea y frecuencia</span><input type=\"text\" data-flow-field=\"tarea\" value=\"Resumen de minuta semanal de mesa de demanda (1 vez por semana)\"></label>\n      <label class=\"flow-field\"><span>2. Herramienta y licencia</span>\n        <select data-flow-field=\"herramienta\">\n          <option value=\"copilot-basic\" selected>Copilot Chat (Basic · cuenta corporativa)</option>\n          <option value=\"copilot-premium\">Microsoft 365 Copilot (Premium · corporativa)</option>\n          <option value=\"copilot-free\">Copilot gratuito (cuenta personal)</option>\n          <option value=\"gemini-personal\">Gemini / ChatGPT (cuenta personal)</option>\n        </select>\n      </label>\n      <label class=\"flow-field\"><span>3. Clasificación del dato (S3)</span>\n        <select data-flow-field=\"clase\">\n          <option value=\"publica\">Pública / Ficticia (práctica)</option>\n          <option value=\"interna\" selected>Interna (minutas, procedimientos)</option>\n          <option value=\"confidencial\">Confidencial (estrategia, metas inéditas)</option>\n          <option value=\"restringida\">Restringida (clientes, secreto bancario)</option>\n        </select>\n      </label>\n      <label class=\"flow-field\"><span>6. Medición (sin IA / con IA / corrección)</span><input type=\"text\" data-flow-field=\"medicion\" value=\"40 min sin IA → 8 min con IA + 12 min cotejo (ahorro neto: 20 min)\"></label>\n    </div>\n    <label class=\"flow-field\"><span>4. Prompt (objetivo, contexto, fuentes y expectativas)</span><textarea rows=\"3\" data-flow-field=\"prompt\">Resume los acuerdos de &lt;minuta&gt; en tabla con responsable y fecha. Usa solo el texto adjunto; si falta responsable o fecha, escribe «sin dato».</textarea></label>\n    <label class=\"flow-field\"><span>5. Revisión humana contra el original</span><input type=\"text\" data-flow-field=\"revision\" value=\"Cotejar cada acuerdo, responsable y plazo con las notas originales antes de circular.\"></label>\n    <label class=\"flow-field\"><span>7. Riesgos y control de detección</span><input type=\"text\" data-flow-field=\"riesgos\" value=\"Riesgo de omitir un acuerdo o asignar mal un responsable; se mitiga con revisión línea por línea y etiqueta de confidencialidad.\"></label>\n  </div>\n  <ul class=\"flow-alerts\" data-flow-alerts aria-live=\"polite\"></ul>\n  <div class=\"prompt-score-row\">\n    <span class=\"prompt-score-label\" data-flow-status>Ficha lista para exportar</span>\n    <button type=\"button\" class=\"btn-primary\" data-flow-copy>Copiar ficha en Markdown</button>\n  </div>\n  <pre class=\"prompt-preview\" data-flow-preview></pre>\n</section>"
+      }
+    ],
+    "6": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"block1-exam\" aria-labelledby=\"sim-exam-title\">\n  <span class=\"lab-kicker\">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>\n  <h3 id=\"sim-exam-title\">Práctica a libro cerrado: 12 preguntas integradoras</h3>\n  <p class=\"lab-prompt\">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>\n  <div class=\"exam-toolbar\">\n    <span class=\"exam-counter\" data-exam-counter role=\"status\" aria-live=\"polite\">Pregunta 1 de 12 · Semana 1</span>\n    <div class=\"exam-timer-group\">\n      <span class=\"exam-timer\" data-exam-timer aria-live=\"off\">01:30</span>\n      <button type=\"button\" class=\"btn-secondary\" data-exam-timer-toggle>Iniciar 90 s</button>\n      <button type=\"button\" class=\"btn-secondary\" data-exam-timer-reset>Reiniciar</button>\n    </div>\n  </div>\n  <div class=\"exam-card\" data-exam-card>\n    <span class=\"exam-week-tag\" data-exam-week-tag>Semana 1 · Fundamentos I</span>\n    <p class=\"exam-question\" data-exam-question></p>\n    <details class=\"exam-rubric\" data-exam-rubric>\n      <summary>Ver criterios de nota 5 y nota 7 (rúbrica)</summary>\n      <div class=\"details-body\" data-exam-rubric-body></div>\n    </details>\n    <div class=\"scenario-options exam-ratings\" role=\"group\" aria-label=\"Autoevaluar respuesta oral\" data-exam-ratings>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"logrado\" aria-pressed=\"false\">✓ Logrado (≥ 5,5)</button>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"medias\" aria-pressed=\"false\">~ A medias (4,5–5,4)</button>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"repasar\" aria-pressed=\"false\">✕ Repasar (&lt; 4,5)</button>\n    </div>\n  </div>\n  <div class=\"exam-nav\">\n    <button type=\"button\" class=\"btn-secondary\" data-exam-prev>Anterior</button>\n    <button type=\"button\" class=\"btn-secondary\" data-exam-next>Siguiente</button>\n    <button type=\"button\" class=\"btn-primary\" data-exam-copy>Copiar resumen de brechas</button>\n  </div>\n  <p class=\"lab-feedback\" data-exam-summary role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
+    ],
+    "3.2": [
+      {
+        "type": "figure",
+        "file": "niveles-copilot-oversharing",
+        "alt": "Tres niveles de Copilot y un archivo de SharePoint expuesto por permisos demasiado amplios.",
+        "caption": "La sobreexposición empieza en el permiso. Revisa quién puede acceder al contenido y aplica las etiquetas que correspondan."
+      },
+      {
+        "type": "video",
+        "id": "F1ARVMTBAak",
+        "title": "Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot & Purview)",
+        "duration": "Inglés · subt. ES",
+        "description": "Revisa cómo los controles de Microsoft Purview ayudan a detectar y limitar la sobreexposición.",
+        "inBibliography": true
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Distingue lo que Copilot Chat puede leer en el contexto abierto de lo que exigiría una búsqueda automática en el buzón. Piensa cómo reunir insumos autorizados para el resumen.",
+    "3": "Imagina un archivo de SharePoint compartido por error con toda la organización. Distingue respetar los permisos vigentes de comprobar que estén bien asignados.",
+    "4": "Separa el tiempo que las personas declaran haber ahorrado de una medición comparable. ¿Cómo medirías el tiempo total y la calidad para una misma tarea?",
+    "5": "Elige qué campos cotejarías con cada correo original antes de circular el resumen. Para cada error posible, identifica una forma de detectarlo."
+  },
+  "verifiedDate": "04-12-2026",
+  "update": {
+    "id": "actualizacion-w04",
+    "title": "Verificación de Copilot, Work IQ y Ley N° 21.855",
+    "dateLabel": "Verificación del 04-12-2026",
+    "paragraphs": [
+      {
+        "text": "Work IQ está incluido en Microsoft 365 Copilot (Premium). El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq-api-overview",
+          "label": "Documentación de Microsoft Learn"
+        }
+      },
+      {
+        "text": "El Bloque 1 incorpora la Ley N° 21.855, que posterga la vigencia de la Ley 21.719 al 15-10-2027.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Texto oficial en LeyChile"
+        }
+      }
+    ]
+  },
+  "bibliographySourceSuffix": "Videos oficiales y Work IQ verificados el 04-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet (base 22-11-2026; videos de Microsoft Mechanics y Stanford Digital Economy Lab más licenciamiento Work IQ verificados el 04-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.",
+  "tutorReplacements": [
+    [
+      "Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.",
+      "Usa la edición verificada el 04-12-2026. Revisa si Microsoft 365 Copilot cambió desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial."
+    ]
+  ]
+}

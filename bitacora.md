@@ -78,7 +78,7 @@ Se actualiza al cierre de cada semana con el bloque que entrega el tutor. Vive e
 - Errores del tutor: ninguno informado.
 - Fuentes verificadas (13-11-2026):
   - Ley 21.719 entra en vigencia el 1-12-2026: https://wikiguias.digital.gob.cl/datos-personales/guia-practica-implementacion-nueva-ley-datos-personales
-  - Proyecto del Ejecutivo para postergarla al 1-12-2027: https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md
+  - Proyecto del Ejecutivo para postergarla al 1-12-2027: https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-presenta-proyecto-postergar-entrada-vigor-nueva-ley-proteccion-datos
   - Estado del proyecto a octubre 2026 (primer trámite, sin votación): https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/
 - Pendiente de verificar: artículo de secreto bancario en la Ley General de Bancos y estado actual del proyecto de postergación en senado.cl (semana 3, verificado el 22-11-2026); función "IQ" de Copilot (semana 4); tamaño recomendado de SKILL.md (semana 6); nombres CLAUDE.md y AGENTS.md (semana 7); plazo de aprobaciones en Power Automate (semana 13); ajuste de conocimiento general en Copilot Studio (semana 15). Todos verificados el 22-11-2026 (ver entrada de semanas 4 a 20).
 - Próximo paso: clase de semana 1 (cómo funciona un LLM y calibración). Entregable: mapa de brechas, que arma Luis a partir de esta lista.

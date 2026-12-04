@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Prototipado y marketing · Cierre (semanas 17 y 18) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,13 +112,19 @@
 <li>Evaluar una campaña con IA dejando explícitos los supuestos, los límites y los requisitos de la Ley 21.719.</li>
 </ul></div>
 <p>Retoma la semana 2 (aprendizaje no supervisado y sesgo), la 3 (elaboración de perfiles y evaluación de impacto) y la 7 (agentes de programación y verificación).</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Prototipar con Lovable o Replit</h2>
 
 <p>Lovable y Replit son plataformas donde describes una aplicación en lenguaje natural y un agente la construye: interfaz, base de datos, autenticación y publicación. Son agentes de programación (semana 7) empaquetados para personas que no programan.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-1">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Lovable&#39;;--label-3:&#39;Replit&#39;;">
+  <table style="--label-2:&#39;Lovable&#39;;--label-3:&#39;Replit&#39;;">
     <caption id="tbl-w17-1">Tabla 1. Posicionamiento al 22-11-2026</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Lovable</th><th scope="col">Replit</th></tr></thead>
     <tbody>
@@ -127,13 +143,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Tu prototipo de simulador de beneficios tiene un formulario que guarda nombre y correo. ¿Qué revisarías antes de compartir el enlace con tu jefatura?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Segmentación con IA</h2>
 
 <p>Hay dos formas muy distintas de &quot;segmentar con IA&quot;, y confundirlas es un error frecuente:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-2">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Segmentación con datos&#39;;--label-3:&#39;Segmentos generados por un LLM&#39;;">
+  <table style="--label-2:&#39;Segmentación con datos&#39;;--label-3:&#39;Segmentos generados por un LLM&#39;;">
     <caption id="tbl-w17-2">Tabla 2. Segmentación con IA</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Segmentación con datos</th><th scope="col">Segmentos generados por un LLM</th></tr></thead>
     <tbody>
@@ -149,13 +171,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un LLM te entrega cinco &quot;segmentos de pensionados&quot; muy convincentes. ¿Qué puedes concluir de ellos y qué no?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Clientes sintéticos: promesa y límites</h2>
 
 <p>Simular clientes con un LLM permite explorar reacciones a una oferta en minutos. La investigación muestra que funciona en parte:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-3">
-  <table style="--label-1:&#39;Estudio&#39;;--label-2:&#39;Qué encontró&#39;;">
+  <table style="--label-2:&#39;Qué encontró&#39;;">
     <caption id="tbl-w17-3">Tabla 3. Clientes sintéticos: promesa y límites</caption>
     <thead><tr><th scope="col">Estudio</th><th scope="col">Qué encontró</th></tr></thead>
     <tbody>
@@ -171,6 +199,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>El caso chileno muestra mejor alineamiento entre 45 y 59 años. ¿Qué implica para un estudio sintético sobre personas mayores de 75?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Evaluar una campaña con IA, con método</h2>
@@ -187,6 +221,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>En una campaña de abono de sueldo, ¿qué paso del método se salta con más frecuencia y qué riesgo trae saltárselo?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -197,12 +237,22 @@
 <li>Los resultados de clientes sintéticos se presentan como hipótesis, con sus límites escritos.</li>
 <li>Ningún perfilamiento con datos reales sin pasar por las áreas de datos, legal y cumplimiento.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w17-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w17-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -218,6 +268,25 @@
       <tr id="glosario-10-elaboracion-de-perfiles"><th scope="row">Elaboración de perfiles</th><td>Tratamiento automatizado para evaluar o predecir aspectos de una persona</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w17-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Prototipo</span>
+    <span class="flashcard-back">Versión mínima para aprender y mostrar una idea, no para producción</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Prototipo","definition":"Versión mínima para aprender y mostrar una idea, no para producción"},{"term":"Lovable / Replit","definition":"Plataformas donde un agente construye aplicaciones a partir de descripciones"},{"term":"Reglas de acceso por registro (RLS)","definition":"Reglas de la base de datos que limitan quién ve cada fila"},{"term":"Clustering","definition":"Agrupamiento no supervisado de ejemplos por similitud"},{"term":"Segmentación","definition":"División de clientes en grupos con necesidades o conductas parecidas"},{"term":"Cliente sintético","definition":"Persona simulada por un LLM para explorar reacciones"},{"term":"Fidelidad algorítmica","definition":"Capacidad de un modelo de reproducir respuestas de subgrupos reales"},{"term":"Silicon sample","definition":"Muestra de respuestas generadas por un modelo en vez de personas"},{"term":"Prueba A/B","definition":"Experimento que compara dos versiones con clientes reales asignados al azar"},{"term":"Elaboración de perfiles","definition":"Tratamiento automatizado para evaluar o predecir aspectos de una persona"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w17-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -383,7 +452,7 @@
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719 sobre protección de datos personales. Diario Oficial, 13-12-2024. Español.</a><p>Artículos 8 bis y 15 ter, aplicados a campañas con perfiles. Complementa la sección 5.</p></li>
-  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 en Ley Chile. Español.</a><p>Versión navegable; revisar si ya se publicó la ley que posterga su vigencia. Complementa la sección 5.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 en Ley Chile. Español.</a><p>Versión navegable actualizada por la Ley N° 21.855, que fija la vigencia al 15-10-2027. Complementa la sección 5.</p></li>
       </ul>
     </div>
   </details>
@@ -430,6 +499,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -450,6 +520,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

@@ -1,0 +1,118 @@
+{
+  "heroArt": {
+    "file": "hero-llm.jpg",
+    "width": 1376,
+    "height": 768,
+    "alt": "Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token"
+  },
+  "labScripts": [
+    "labs/bloque-1.js"
+  ],
+  "visualJump": "<nav aria-label=\"Esquemas de la semana\">\n            <ul class=\"viz-jump\" role=\"list\">\n              <li><a href=\"#visual-generacion\">Generación de texto</a></li>\n              <li><a href=\"#visual-entrenamiento\">Entrenamiento e inferencia</a></li>\n              <li><a href=\"#visual-atencion\">Atención</a></li>\n              <li><a href=\"#visual-embeddings\">Embeddings</a></li>\n              <li><a href=\"#visual-contexto\">Ventana de contexto</a></li>\n              <li><a href=\"#visual-prompt\">Prompt anotado</a></li>\n            </ul>\n          </nav>",
+  "visuals": {
+    "3.1": [
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-generacion\" aria-labelledby=\"visual-generacion-title\">\n            <div class=\"viz-kicker\">Generación de texto</div>\n            <h4 id=\"visual-generacion-title\">Cómo crece una respuesta, token a token</h4>\n            <p>Ejemplo ficticio. El contexto pide completar una ficha sin deducir los campos vacíos. La respuesta empieza por «Estado:».</p>\n            <ol class=\"viz-steps\" role=\"list\">\n              <li>\n                <details open>\n                  <summary>1. El modelo calcula opciones para continuar</summary>\n                  <p>«sin», «en» y «pendiente» son ejemplos de continuaciones posibles. La instrucción y la ficha influyen en los puntajes.</p>\n                  <div class=\"viz-token-line\"><strong>Candidatos</strong><span>sin</span><span>en</span><span>pendiente</span></div>\n                </details>\n              </li>\n              <li>\n                <details>\n                  <summary>2. Se elige una continuación y se agrega</summary>\n                  <p>En este recorrido, la primera continuación es «sin». El modelo vuelve a calcular las opciones a partir del texto actualizado.</p>\n                  <div class=\"viz-token-line\"><span>Estado:</span><span class=\"viz-new\">sin</span></div>\n                </details>\n              </li>\n              <li>\n                <details>\n                  <summary>3. El texto actualizado condiciona el siguiente paso</summary>\n                  <p>Después de «sin», «dato» completa la respuesta del ejemplo. Cada fragmento elegido cambia lo que el modelo considera a continuación.</p>\n                  <div class=\"viz-token-line\"><span>Estado:</span><span>sin</span><span class=\"viz-new\">dato</span></div>\n                </details>\n              </li>\n            </ol>\n            <figcaption>Los fragmentos se simplificaron para mostrar la secuencia. La división real depende del tokenizador. <a href=\"https://www.youtube.com/watch?v=wjZofJX0v4M\">3Blue1Brown · Capítulo 5</a></figcaption>\n          </figure>"
+      }
+    ],
+    "3.3": [
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-entrenamiento\" aria-labelledby=\"visual-entrenamiento-title\">\n            <div class=\"viz-kicker\">Entrenamiento e inferencia</div>\n            <h4 id=\"visual-entrenamiento-title\">Dónde cambian los parámetros</h4>\n            <div class=\"viz-lanes\">\n              <div class=\"viz-lane\"><strong>Entrenamiento</strong><span>Datos y objetivos de aprendizaje → cálculo del error o señal de aprendizaje → actualización de parámetros.</span></div>\n              <div class=\"viz-lane\"><strong>Inferencia</strong><span>Prompt y contexto → cálculo con los parámetros entrenados → respuesta. En una consulta normal, los parámetros quedan fijos.</span></div>\n            </div>\n            <figcaption>Una instrucción nueva cambia la entrada de la inferencia y, por eso, puede cambiar la respuesta. <a href=\"https://www.youtube.com/watch?v=eiJUl90Qw38\">Karpathy · Introducción a los LLM</a></figcaption>\n          </figure>"
+      }
+    ],
+    "3.4": [
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-atencion\" aria-labelledby=\"visual-atencion-title\">\n            <div class=\"viz-kicker\">Atención</div>\n            <h4 id=\"visual-atencion-title\">La frase cambia qué palabras importan</h4>\n            <div class=\"viz-grid\">\n              <div class=\"viz-card\"><strong>Se bloqueó un medio de pago</strong><span>El cliente pidió la <mark>tarjeta</mark> y después <mark>la</mark> bloqueó.</span></div>\n              <div class=\"viz-card\"><strong>Se bloqueó una cuenta</strong><span>El cliente abrió la <mark>cuenta</mark> y después <mark>la</mark> bloqueó.</span></div>\n            </div>\n            <figcaption>El mismo «la» aparece en ambos contextos. El resaltado ilustra una relación relevante para interpretar cada frase. Un Transformer combina muchas relaciones en distintas capas y cabezas. <a href=\"https://www.youtube.com/watch?v=eMlx5fFNoYc\">3Blue1Brown · Capítulo 6</a></figcaption>\n          </figure>"
+      },
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-embeddings\" aria-labelledby=\"visual-embeddings-title\">\n            <div class=\"viz-kicker\">Embeddings</div>\n            <h4 id=\"visual-embeddings-title\">Frases diferentes pueden quedar cerca</h4>\n            <div class=\"viz-grid viz-embedding-map\">\n              <div class=\"viz-card\"><strong>Cierre de cuenta</strong><span class=\"viz-point\">«Quiero cerrar mi cuenta»</span><span class=\"viz-point\">«¿Cómo doy de baja mi cuenta?»</span></div>\n              <div class=\"viz-card\"><strong>Consulta de saldo</strong><span class=\"viz-point\">«¿Cuánto dinero tengo disponible?»</span><span class=\"viz-point\">«¿Dónde reviso mi saldo?»</span></div>\n            </div>\n            <figcaption>Un modelo de embeddings orientado a búsqueda semántica puede representar frases de intención similar como vectores cercanos. Los grupos son conceptuales. La calidad de la búsqueda se comprueba con consultas reales de prueba.</figcaption>\n          </figure>"
+      }
+    ],
+    "3.5": [
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-contexto\" aria-labelledby=\"visual-contexto-title\">\n            <div class=\"viz-kicker\">Ventana de contexto</div>\n            <h4 id=\"visual-contexto-title\">Qué puede usar el modelo en esta consulta</h4>\n            <div class=\"viz-context\">\n              <strong>Entró en la consulta</strong>\n              <div class=\"viz-grid\">\n                <div class=\"viz-card\"><strong>Instrucción</strong><span>Marca los faltantes como «sin dato».</span></div>\n                <div class=\"viz-card\"><strong>Tarea</strong><span>Resume la ficha de mejora.</span></div>\n                <div class=\"viz-card\"><strong>Fragmento</strong><span>Objetivo registrado. Plazo vacío.</span></div>\n              </div>\n            </div>\n            <div class=\"viz-outside\"><strong>Quedó fuera</strong><br>Un acuerdo en un chat anterior que el asistente no recuperó.</div>\n            <figcaption>Si el asistente recupera el acuerdo y lo incluye en otra consulta, pasa a formar parte de su contexto. Por eso importa revisar qué insumos se incorporaron antes de confiar en la salida.</figcaption>\n          </figure>"
+      }
+    ],
+    "5.1": [
+      {
+        "html": "<figure class=\"week-visual\" id=\"visual-prompt\" aria-labelledby=\"visual-prompt-title\">\n            <div class=\"viz-kicker\">Prompting avanzado</div>\n            <h4 id=\"visual-prompt-title\">Un prompt anotado, de la ficha a la decisión</h4>\n            <dl class=\"viz-prompt\">\n              <div><dt>Rol y contexto</dt><dd>Apoya a la persona que presenta al comité un piloto ficticio de bienvenida digital.</dd></div>\n              <div><dt>Tarea e insumo</dt><dd>Compara las alternativas descritas en la ficha adjunta. Usa la ficha como fuente.</dd></div>\n              <div><dt>Formato</dt><dd>Entrega una tabla con ventajas, riesgos y esfuerzo para cada alternativa.</dd></div>\n              <div><dt>Faltantes</dt><dd>Escribe «sin dato» donde la ficha no aporte información suficiente.</dd></div>\n              <div><dt>Verificación</dt><dd>Indica qué parte de la ficha respalda cada afirmación importante.</dd></div>\n            </dl>\n            <figcaption>La referencia al insumo facilita la revisión. La persona que presenta al comité coteja las afirmaciones con la ficha. <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\">Anthropic · Guía de prompting</a></figcaption>\n          </figure>"
+      }
+    ]
+  },
+  "chapterIntros": {
+    "2": [
+      {
+        "type": "figure",
+        "file": "jerarquia-ia",
+        "alt": "Mapa de la inteligencia artificial, del aprendizaje automático y profundo a la IA generativa y los LLM.",
+        "caption": "En banca, un modelo predictivo puede estimar el riesgo de fuga y un modelo generativo puede redactar el borrador de una respuesta."
+      }
+    ]
+  },
+  "supplements": {
+    "3.3": [
+      {
+        "type": "video-grid",
+        "videos": [
+          {
+            "type": "video",
+            "id": "eiJUl90Qw38",
+            "title": "Andrej Karpathy · Introducción a los LLM (español)",
+            "duration": "59:47 · Español",
+            "description": "Complementa secciones 2 y 3 · Ruta mínima esencial."
+          },
+          {
+            "type": "video",
+            "id": "wjZofJX0v4M",
+            "title": "3Blue1Brown · Transformers (capítulo 5)",
+            "duration": "27 min · Audio español",
+            "description": "Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings."
+          }
+        ]
+      }
+    ],
+    "3.4": [
+      {
+        "type": "video",
+        "id": "eMlx5fFNoYc",
+        "title": "3Blue1Brown · Atención en Transformers (capítulo 6)",
+        "duration": "26 min · Audio español",
+        "description": "Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto."
+      }
+    ],
+    "3.6": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"temperature\" aria-labelledby=\"sim-temp-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Predicción y temperatura</span>\n  <h4 id=\"sim-temp-title\">Cómo cambia la elección del siguiente token</h4>\n  <p class=\"lab-prompt\">Contexto bancario: <q>El cliente reportó un cargo desconocido y el ejecutivo…</q></p>\n  <div class=\"lab-controls\">\n    <label for=\"temp-slider\">Temperatura: <strong data-temp-value>0.3</strong></label>\n    <input id=\"temp-slider\" type=\"range\" min=\"0\" max=\"1.2\" step=\"0.1\" value=\"0.3\" data-temp-slider>\n    <button type=\"button\" class=\"btn-primary\" data-temp-sample>Muestrear siguiente token</button>\n  </div>\n  <ul class=\"prob-bars\" data-prob-bars></ul>\n  <p class=\"lab-output\" data-temp-output role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
+    ],
+    "3.7": [
+      {
+        "type": "figure",
+        "file": "alucinacion-vs-evidencia",
+        "alt": "Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.",
+        "caption": "Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "figure",
+        "file": "cuatro-ecosistemas",
+        "alt": "Cuadrante de fortalezas y entornos de uso de ChatGPT, Claude, Gemini y Microsoft Copilot.",
+        "caption": "Para elegir un asistente, revisa la política de datos, la integración con el entorno de trabajo, la tarea y los límites de uso."
+      }
+    ],
+    "5.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"prompt-lab\" aria-labelledby=\"sim-prompt-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Anatomía de un prompt</span>\n  <h4 id=\"sim-prompt-title\">Activa las 7 piezas y observa cómo cambia la calidad</h4>\n  <div class=\"prompt-toggles\" role=\"group\" aria-label=\"Componentes del prompt\">\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"rol\" checked><span>1. Rol</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"contexto\" checked><span>2. Contexto</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"tarea\" checked><span>3. Tarea</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"insumo\"><span>4. Insumo delimitado</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"formato\"><span>5. Formato</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"restricciones\"><span>6. Restricciones</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"ejemplos\"><span>7. Ejemplo</span></label>\n  </div>\n  <div class=\"prompt-score-row\">\n    <span class=\"prompt-score-label\" data-prompt-score>3 de 7 piezas activas</span>\n    <progress class=\"prompt-score-bar\" max=\"7\" value=\"3\" data-prompt-meter aria-label=\"Nivel de completitud del prompt\"></progress>\n    <button type=\"button\" class=\"btn-secondary\" data-prompt-copy>Copiar prompt armado</button>\n  </div>\n  <pre class=\"prompt-preview\" data-prompt-preview></pre>\n  <p class=\"lab-feedback\" data-prompt-feedback role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.",
+    "3": "Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.",
+    "4": "Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.",
+    "5": "Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente."
+  }
+}

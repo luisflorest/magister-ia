@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html" aria-current="page">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -64,10 +64,10 @@
       <h1>IA aplicada a banca</h1>
       <p>Tu escritorio de estudio: apuntes interactivos, práctica guiada y seguimiento real semana a semana.</p>
       <div class="active-week-card">
-        <h2>Semana 1 en curso · Fundamentos I</h2>
+        <h2 data-desk-week-kicker>Semana 1 en curso · Fundamentos I</h2>
         <p id="desk-next-step" data-next-step>Siguiente paso: 1. Lectura del apunte y ruta mínima (1 h)</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="semana-01.html">Continuar Semana 1</a>
+          <a class="btn-primary" href="semana-01.html" data-desk-week-cta>Continuar Semana 1</a>
           <a class="btn-secondary" href="bitacora.html">Bitácora y brechas</a>
         </div>
       </div>
@@ -84,6 +84,7 @@
     </section>
   </div>
 </header>
+<script type="application/json" id="weeks-meta">[{"week":"01","num":1,"title":"Cómo funciona un LLM","block":"Fundamentos I"},{"week":"02","num":2,"title":"Machine learning y datos para gestores","block":"Fundamentos II"},{"week":"03","num":3,"title":"Datos, regulación chilena y control de acceso","block":"Gobierno y seguridad"},{"week":"04","num":4,"title":"Microsoft 365 Copilot y Google Workspace","block":"Ofimática con IA"},{"week":"05","num":5,"title":"Herramientas, MCP, memoria y planificación","block":"Agentes I"},{"week":"06","num":6,"title":"Claude, carpetas, conectores y skills","block":"Agentes II"},{"week":"07","num":7,"title":"Codex, Antigravity y Claude Code","block":"Agentes III"},{"week":"08","num":8,"title":"OpenClaw, autonomía y permisos","block":"Agentes IV"},{"week":"09","num":9,"title":"Casos de prueba, métricas y regresión","block":"Evaluación de IA"},{"week":"10","num":10,"title":"APIs, webhooks, JSON y Make","block":"Automatización I"},{"week":"11","num":11,"title":"n8n I · Flujos y manejo de errores","block":"Automatización II"},{"week":"12","num":12,"title":"n8n II con IA y Botpress","block":"Automatización III"},{"week":"13","num":13,"title":"Power Automate I con Microsoft 365","block":"Automatización IV"},{"week":"14","num":14,"title":"API de Claude con Python y RAG","block":"Empresa I"},{"week":"15","num":15,"title":"Copilot Studio · Agentes, conocimiento y temas","block":"Empresa II"},{"week":"16","num":16,"title":"Acciones para agentes y gobierno de flujos","block":"Empresa III"},{"week":"17","num":17,"title":"Lovable o Replit y análisis de campañas","block":"Prototipado y marketing"},{"week":"18","num":18,"title":"Caso de negocio, costos y adopción","block":"Estrategia"},{"week":"19","num":19,"title":"Construcción, pruebas y ficha pre-FUID","block":"Proyecto final I"},{"week":"20","num":20,"title":"Defensa, evidencia y portafolio","block":"Proyecto final II"}]</script>
 <div class="wrap index-layout" id="malla">
   <aside class="sidebar">
     <h2>Malla curricular</h2>
@@ -141,7 +142,7 @@
             <span class="week-info">
               <strong class="week-title">Datos, regulación chilena y control de acceso</strong>
               <span class="week-meta-row">
-                <span class="week-date">Apunte 22-11-2026</span>
+                <span class="week-date">Apunte 03-12-2026</span>
                 <span class="pilot-tag">Edición interactiva</span>
               </span>
             </span>
@@ -478,6 +479,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -498,6 +500,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

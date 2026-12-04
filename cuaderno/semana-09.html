@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -92,6 +92,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Evaluación de IA · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -104,6 +114,12 @@
 <li>Distinguir evaluaciones de capacidad y de regresión, y las métricas pass@k y pass^k.</li>
 </ul></div>
 <p>Cubre la brecha &quot;evaluación y regresión&quot; de tu diagnóstico y conecta con la semana 2: precisión, sensibilidad y clases desbalanceadas vuelven a aparecer al calibrar un evaluador automático.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Por qué evaluar</h2>
@@ -111,7 +127,7 @@
 <p>Un sistema de IA generativa no da siempre la misma respuesta, y un cambio pequeño en el prompt, el modelo o los documentos puede mejorar un caso y empeorar otros diez. Sin evaluaciones, cada cambio es una apuesta y cada demo exitosa es una anécdota.</p>
 <p>Hamel Husain propone en un artículo muy citado tres niveles de evaluación, desde pruebas automáticas baratas hasta pruebas con usuarios reales, y una regla: mirar los datos sin descanso. Y la percepción engaña, como viste con METR en la semana 7: los desarrolladores creían ir 20% más rápido y en realidad iban más lento.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-1">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Qué es&#39;;">
+  <table style="--label-2:&#39;Qué es&#39;;">
     <caption id="tbl-w09-1">Tabla 1. Vocabulario básico (Anthropic, enero de 2026)</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Qué es</th></tr></thead>
     <tbody>
@@ -127,6 +143,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Cambias el prompt de tu skill revisor de fichas y la ficha de prueba que usabas sale mejor. ¿Por qué eso no basta para aceptar el cambio?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Criterios de éxito</h2>
@@ -134,7 +156,7 @@
 <p>La documentación de Claude pide que los criterios sean <strong>específicos, medibles, alcanzables y relevantes</strong>. &quot;Que responda bien&quot; no es un criterio; &quot;que clasifique correctamente el tipo de reclamo en al menos 90 de 100 casos etiquetados&quot; sí lo es.</p>
 <p>Casi toda aplicación necesita varios criterios a la vez:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-2">
-  <table style="--label-1:&#39;Dimensión&#39;;--label-2:&#39;Ejemplo para un asistente que responde consultas sobre CuentaRUT&#39;;">
+  <table style="--label-2:&#39;Ejemplo para un asistente que responde consultas sobre CuentaRUT&#39;;">
     <caption id="tbl-w09-2">Tabla 2. Criterios de éxito</caption>
     <thead><tr><th scope="col">Dimensión</th><th scope="col">Ejemplo para un asistente que responde consultas sobre CuentaRUT</th></tr></thead>
     <tbody>
@@ -151,13 +173,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe dos criterios de éxito medibles para un agente que resume minutas de comités.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Diseñar casos de prueba</h2>
 
 <p>Anthropic recomienda partir con <strong>20 a 50 tareas sacadas de fallas reales</strong>, cada una sin ambigüedad y con una solución de referencia. Para un set pequeño, como el de 10 casos del programa, conviene cubrir cuatro tipos:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-3">
-  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Para qué&#39;;--label-3:&#39;Ejemplo (agente de minutas)&#39;;">
+  <table style="--label-2:&#39;Para qué&#39;;--label-3:&#39;Ejemplo (agente de minutas)&#39;;">
     <caption id="tbl-w09-3">Tabla 3. Diseñar casos de prueba</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Para qué</th><th scope="col">Ejemplo (agente de minutas)</th></tr></thead>
     <tbody>
@@ -173,6 +201,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para tu skill de Word corporativo, escribe un caso límite y uno adversarial.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Quién evalúa</h2>
@@ -180,7 +214,7 @@
 
 <h3 id="capitulo-5-1">5.1 Tres tipos de evaluador</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-4">
-  <table style="--label-1:&#39;Evaluador&#39;;--label-2:&#39;Ventajas&#39;;--label-3:&#39;Limitaciones&#39;;--label-4:&#39;Úsalo para&#39;;">
+  <table style="--label-2:&#39;Ventajas&#39;;--label-3:&#39;Limitaciones&#39;;--label-4:&#39;Úsalo para&#39;;">
     <caption id="tbl-w09-4">Tabla 4. Quién evalúa</caption>
     <thead><tr><th scope="col">Evaluador</th><th scope="col">Ventajas</th><th scope="col">Limitaciones</th><th scope="col">Úsalo para</th></tr></thead>
     <tbody>
@@ -201,6 +235,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Con el ejemplo del recuadro, ¿cuál es la precisión del juez? ¿Lo usarías solo, o con revisión humana de una muestra?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Métricas para agentes y pruebas de regresión</h2>
@@ -215,7 +255,7 @@
 <p>Ejemplo: si un agente acierta 90% de las veces, la probabilidad de acertar en 5 intentos seguidos es 0,9 elevado a 5, cerca de 59%. Un 90% que parece alto se convierte en una falla de cada dos o tres clientes que hacen cinco consultas.</p>
 <h3 id="capitulo-6-2">6.2 Capacidad y regresión</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-5">
-  <table style="--label-1:&#39;Criterio&#39;;--label-2:&#39;Evaluación de capacidad&#39;;--label-3:&#39;Evaluación de regresión&#39;;">
+  <table style="--label-2:&#39;Evaluación de capacidad&#39;;--label-3:&#39;Evaluación de regresión&#39;;">
     <caption id="tbl-w09-5">Tabla 5. Métricas para agentes y pruebas de regresión</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Evaluación de capacidad</th><th scope="col">Evaluación de regresión</th></tr></thead>
     <tbody>
@@ -233,6 +273,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Cambias el modelo de tu agente de minutas por uno más barato. Describe la prueba de regresión que harías antes de aprobar el cambio.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Preparación del examen del bloque 2</h2>
@@ -245,6 +291,12 @@
 <li>Semana 8: agentes autónomos, cadena de suministro y riesgos de OWASP para agentes.</li>
 <li>Semana 9: criterios de éxito, tipos de caso, evaluadores, pass@k y pass^k, regresión.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Uso responsable desde esta semana</h2>
@@ -255,12 +307,22 @@
 <li>Ningún cambio de prompt, modelo o documentos se aprueba sin correr la regresión.</li>
 <li>Un juez automático no reemplaza la revisión humana en decisiones sobre personas.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-6">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w09-6" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w09-6">Tabla 6. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -277,6 +339,25 @@
       <tr id="glosario-11-transcripcion"><th scope="row">Transcripción</th><td>Registro completo de lo que hizo el sistema en un intento</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w09-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Evaluación (eval)</span>
+    <span class="flashcard-back">Prueba sistemática de un sistema de IA con casos y criterios</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Evaluación (eval)","definition":"Prueba sistemática de un sistema de IA con casos y criterios"},{"term":"Criterio de éxito","definition":"Condición específica y medible que define un buen resultado"},{"term":"Caso adversarial","definition":"Caso diseñado para manipular o romper el sistema"},{"term":"Evaluador (grader)","definition":"Código, modelo o persona que decide si un caso pasó"},{"term":"LLM como juez","definition":"Usar un modelo para calificar las respuestas de otro"},{"term":"Rúbrica","definition":"Pauta explícita de calificación"},{"term":"Calibración del juez","definition":"Comparar al juez con etiquetas humanas para medir su fiabilidad"},{"term":"pass@k","definition":"Probabilidad de al menos un acierto en k intentos"},{"term":"pass^k","definition":"Probabilidad de acertar en los k intentos"},{"term":"Prueba de regresión","definition":"Volver a correr casos que ya pasaban después de un cambio"},{"term":"Transcripción","definition":"Registro completo de lo que hizo el sistema en un intento"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w09-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -496,6 +577,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -516,6 +598,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

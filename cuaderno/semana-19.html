@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -91,6 +91,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Proyecto final I · Proyecto final (semanas 19 y 20) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -103,13 +113,19 @@
 <li>Redactar el análisis de riesgos y datos personales y el borrador de la ficha pre-FUID.</li>
 </ul></div>
 <p>Cubre la brecha &quot;acotar alcance del proyecto final&quot; de tu diagnóstico, e integra la evaluación (semana 9) y el checklist de uso responsable (semana 3).</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Recordatorio del proyecto</h2>
 
 <p>Según la malla, el proyecto es una solución de IA para un dolor real de la Gerencia, implementable dentro del ecosistema corporativo y presentada como ficha pre-FUID. Las tres opciones eran el agente de demanda en Copilot Studio, el flujo de minutas automatizado con Power Automate y el asistente de propuesta de valor con RAG sobre normativa pública.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-1">
-  <table style="--label-1:&#39;Entregable&#39;;--label-2:&#39;Semana&#39;;--label-3:&#39;Referencia&#39;;">
+  <table style="--label-2:&#39;Semana&#39;;--label-3:&#39;Referencia&#39;;">
     <caption id="tbl-w19-1">Tabla 1. Entregables del proyecto</caption>
     <thead><tr><th scope="col">Entregable</th><th scope="col">Semana</th><th scope="col">Referencia</th></tr></thead>
     <tbody>
@@ -122,13 +138,19 @@
   </table>
 </div>
 <p>Regla de la malla: nunca se usan datos reales de clientes en herramientas personales, y lo que toque datos del banco se prueba solo en el entorno corporativo y con autorización.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Acotar el alcance</h2>
 
 <p>El riesgo más común de un proyecto final es querer resolver todo el problema. Con unas 5 horas de construcción, el alcance debe caber en <strong>una conversación o un flujo principal</strong>, con su camino feliz y sus casos difíciles.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-2">
-  <table style="--label-1:&#39;Opción&#39;;--label-2:&#39;Demasiado amplio&#39;;--label-3:&#39;Acotado&#39;;">
+  <table style="--label-2:&#39;Demasiado amplio&#39;;--label-3:&#39;Acotado&#39;;">
     <caption id="tbl-w19-2">Tabla 2. Ejemplos de alcance</caption>
     <thead><tr><th scope="col">Opción</th><th scope="col">Demasiado amplio</th><th scope="col">Acotado</th></tr></thead>
     <tbody>
@@ -143,6 +165,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe la oración de alcance de tu proyecto. ¿Qué dejaste fuera a propósito?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Construir</h2>
@@ -155,13 +183,19 @@
 <li><strong>Evidencia.</strong> Capturas, registros de ejecución y versión de las instrucciones o del flujo.</li>
 </ol>
 <p>La guía de buenas prácticas de Claude Code lo resume bien para cualquier herramienta: define antes cómo vas a saber que está listo. Sin una verificación previa, el prototipo &quot;funciona&quot; porque lo dices tú.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Probar con 10 casos</h2>
 
 <p>El set de 10 casos aplica la semana 9. Una distribución sugerida:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-3">
-  <table style="--label-1:&#39;Tipo&#39;;--label-2:&#39;Cantidad&#39;;--label-3:&#39;Ejemplo (agente de demanda)&#39;;">
+  <table style="--label-2:&#39;Cantidad&#39;;--label-3:&#39;Ejemplo (agente de demanda)&#39;;">
     <caption id="tbl-w19-3">Tabla 3. Probar con 10 casos</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Cantidad</th><th scope="col">Ejemplo (agente de demanda)</th></tr></thead>
     <tbody>
@@ -177,6 +211,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Cuál de tus casos adversariales te preocupa más que falle, y qué control fuera del modelo lo cubre?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Riesgos, datos personales y ficha pre-FUID</h2>
@@ -194,6 +234,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué observación crees que haría primero un comité a tu ficha, y qué evidencia de esta semana la responde?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Uso responsable desde esta semana</h2>
@@ -204,12 +250,22 @@
 <li>Las fallas se registran tal como ocurrieron.</li>
 <li>El prototipo no se comparte fuera del programa sin revisión de seguridad.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (8)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w19-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w19-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -223,6 +279,25 @@
       <tr id="glosario-8-ficha-pre-fuid"><th scope="row">Ficha pre-FUID</th><td>Formulario de la división para presentar una iniciativa a priorización</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w19-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Alcance</span>
+    <span class="flashcard-back">Lo que el prototipo hace y lo que deja fuera a propósito</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 8</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Alcance","definition":"Lo que el prototipo hace y lo que deja fuera a propósito"},{"term":"Camino feliz","definition":"El caso normal de punta a punta, sin errores"},{"term":"Prototipo","definition":"Versión mínima para demostrar y aprender, no para producción"},{"term":"Evidencia","definition":"Registros, capturas y resultados que muestran que algo funciona"},{"term":"Set de casos de prueba","definition":"Conjunto de casos con entrada, resultado esperado y criterio"},{"term":"Regresión","definition":"Volver a correr los casos después de un cambio"},{"term":"Matriz de autonomía","definition":"Qué acciones puede hacer la solución sola y cuáles requieren persona"},{"term":"Ficha pre-FUID","definition":"Formulario de la división para presentar una iniciativa a priorización"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w19-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -428,6 +503,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -448,6 +524,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

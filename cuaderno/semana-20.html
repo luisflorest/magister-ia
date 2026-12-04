@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -90,6 +90,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Proyecto final II · Proyecto final (semanas 19 y 20) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -102,12 +112,18 @@
 <li>Cerrar el portafolio y la bitácora, y definir los próximos pasos después del programa.</li>
 </ul></div>
 <p>Esta semana no cubre brechas nuevas: repasa todas las de la bitácora y deja registrado cuáles quedaron logradas y cuáles siguen abiertas.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. La presentación de 5 láminas</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-1">
-  <table style="--label-1:&#39;Lámina&#39;;--label-2:&#39;Contenido&#39;;--label-3:&#39;Título de ejemplo (conclusión, no rótulo)&#39;;">
+  <table style="--label-2:&#39;Contenido&#39;;--label-3:&#39;Título de ejemplo (conclusión, no rótulo)&#39;;">
     <caption id="tbl-w20-1">Tabla 1. Estructura sugerida</caption>
     <thead><tr><th scope="col">Lámina</th><th scope="col">Contenido</th><th scope="col">Título de ejemplo (conclusión, no rótulo)</th></tr></thead>
     <tbody>
@@ -124,12 +140,18 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe el título-conclusión de tu lámina 3 con tus resultados reales.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Preguntas probables del comité</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-2">
-  <table style="--label-1:&#39;Pregunta&#39;;--label-2:&#39;Dónde está tu respuesta&#39;;">
+  <table style="--label-2:&#39;Dónde está tu respuesta&#39;;">
     <caption id="tbl-w20-2">Tabla 2. Preguntas probables del comité</caption>
     <thead><tr><th scope="col">Pregunta</th><th scope="col">Dónde está tu respuesta</th></tr></thead>
     <tbody>
@@ -144,12 +166,18 @@
   </table>
 </div>
 <p>Si no sabes algo, dilo y propón cómo lo averiguarías. En la rúbrica del programa, &quot;predecir cuándo falla y proponer una alternativa&quot; es el nivel más alto de dominio conceptual.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Repaso para el examen final</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-3">
-  <table style="--label-1:&#39;Bloque&#39;;--label-2:&#39;Lo esencial&#39;;">
+  <table style="--label-2:&#39;Lo esencial&#39;;">
     <caption id="tbl-w20-3">Tabla 3. Repaso para el examen final</caption>
     <thead><tr><th scope="col">Bloque</th><th scope="col">Lo esencial</th></tr></thead>
     <tbody>
@@ -163,6 +191,12 @@
 </div>
 <div class="study-note"><p><strong>LA IDEA QUE ATRAVIESA TODO EL PROGRAMA</strong></p><p>Un prompt no es un control. Un control actúa fuera del modelo y se puede verificar: permisos, aislamiento, aprobaciones, validaciones, citas, evaluaciones y monitoreo. Si puedes explicar esto con tres ejemplos de tu proyecto, el examen va bien encaminado.</p></div>
 <p>Formato: parte oral a libro cerrado por voz y parte escrita, con el evaluador externo en un chat separado y sin contexto. El examen final suma la defensa del proyecto ante una persona del banco.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Portafolio y cierre</h2>
@@ -177,6 +211,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Si tuvieras que elegir una sola cosa del programa para llevar a tu equipo el próximo mes, ¿cuál sería y cómo medirías su impacto?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde esta semana</h2>
@@ -187,12 +227,22 @@
 <li>El portafolio no contiene credenciales, datos de clientes ni documentos internos.</li>
 <li>Lo que se proponga escalar pasa por los canales formales de demanda y aprobación.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (8)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w20-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -206,6 +256,25 @@
       <tr id="glosario-8-defensa"><th scope="row">Defensa</th><td>Presentación y respuesta a preguntas sobre el proyecto</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w20-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Título-conclusión</span>
+    <span class="flashcard-back">Título de lámina que dice la idea principal, no el tema</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 8</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Título-conclusión","definition":"Título de lámina que dice la idea principal, no el tema"},{"term":"Demostración","definition":"Uso en vivo del prototipo frente a la audiencia"},{"term":"Plan B","definition":"Capturas o video por si la demostración falla"},{"term":"Rúbrica","definition":"Pauta con la que el evaluador califica"},{"term":"Portafolio","definition":"Conjunto de entregables y evidencias del programa"},{"term":"Piloto","definition":"Prueba acotada con usuarios reales antes de escalar"},{"term":"Brecha","definition":"Tema del diagnóstico que no estaba logrado al inicio"},{"term":"Defensa","definition":"Presentación y respuesta a preguntas sobre el proyecto"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -410,6 +479,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -430,6 +500,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

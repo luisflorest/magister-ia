@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -91,6 +91,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Automatización III · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -103,12 +113,18 @@
 <li>Construir un chatbot simple en Botpress con una base de conocimiento pública.</li>
 </ul></div>
 <p>Cubre la brecha &quot;etapas de RAG&quot; de tu diagnóstico, en su versión sin código; la semana 14 la profundiza con Python. Retoma la semana 5 (flujo frente a agente) y la 9 (evaluación).</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Tres formas de usar IA en un flujo</h2>
 
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w12-1">
-  <table style="--label-1:&#39;Forma&#39;;--label-2:&#39;Qué hace&#39;;--label-3:&#39;Ejemplo&#39;;--label-4:&#39;Cuándo conviene&#39;;">
+  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Ejemplo&#39;;--label-4:&#39;Cuándo conviene&#39;;">
     <caption id="tbl-w12-1">Tabla 1. Tres formas de usar IA en un flujo</caption>
     <thead><tr><th scope="col">Forma</th><th scope="col">Qué hace</th><th scope="col">Ejemplo</th><th scope="col">Cuándo conviene</th></tr></thead>
     <tbody>
@@ -123,6 +139,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para el entregable (resumir minutas ficticias), ¿usarías un paso con LLM o un agente? ¿En qué caso cambiarías de opinión?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Agentes en n8n</h2>
@@ -143,13 +165,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué herramientas le darías y cuáles no a un agente que responde preguntas sobre los acuerdos de comités?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Las etapas de RAG</h2>
 
 <p>RAG (generación aumentada por recuperación) fue propuesta por Lewis y otros en 2020: combinar la memoria del modelo con un índice de documentos que se consulta en el momento. La documentación de n8n la organiza en estos pasos:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w12-2">
-  <table style="--label-1:&#39;Etapa&#39;;--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Qué puede fallar&#39;;">
+  <table style="--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Qué puede fallar&#39;;">
     <caption id="tbl-w12-2">Tabla 1. RAG paso a paso</caption>
     <thead><tr><th scope="col">Etapa</th><th scope="col">Qué ocurre</th><th scope="col">Qué puede fallar</th></tr></thead>
     <tbody>
@@ -167,6 +195,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un asistente RAG sobre el reglamento de un producto responde con una condición que fue modificada el año pasado. ¿En qué etapa buscarías el problema?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Evaluar un flujo con IA</h2>
@@ -181,6 +215,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Escribe el criterio de éxito de tu agente de minutas en una línea medible.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Chatbots con Botpress</h2>
@@ -188,7 +228,7 @@
 <p>Botpress es una plataforma para construir agentes conversacionales. Su editor visual, Botpress Studio, permite armar el agente sin código; también ofrece un chat para incrustar en un sitio web, integraciones con canales y una mesa de ayuda para que una persona tome la conversación.</p>
 <p>Su pieza central para este curso son las <strong>bases de conocimiento</strong>: colecciones de información (sitios web, documentos, tablas, texto) que el agente consulta para responder. Es RAG empaquetado: Botpress hace por ti las etapas de dividir, vectorizar y guardar. Con nodos autónomos, el agente decide cuándo buscar; se pueden tener varias bases y orientar cuál consultar con instrucciones.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w12-3">
-  <table style="--label-1:&#39;Plan&#39;;--label-2:&#39;Precio (anual)&#39;;--label-3:&#39;Incluye&#39;;">
+  <table style="--label-2:&#39;Precio (anual)&#39;;--label-3:&#39;Incluye&#39;;">
     <caption id="tbl-w12-3">Tabla 2. Planes al 22-11-2026</caption>
     <thead><tr><th scope="col">Plan</th><th scope="col">Precio (anual)</th><th scope="col">Incluye</th></tr></thead>
     <tbody>
@@ -204,6 +244,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué le falta a ese chatbot para que un banco pudiera ponerlo frente a clientes? Piensa en la semana 3 y la 9.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Uso responsable desde esta semana</h2>
@@ -214,12 +260,22 @@
 <li>El agente de minutas no tiene herramientas para enviar correos ni modificar archivos.</li>
 <li>Todo resumen generado se coteja con el original antes de usarlo.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w12-4">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w12-4" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w12-4">Tabla 4. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -236,6 +292,25 @@
       <tr id="glosario-11-nodo-autonomo-botpress"><th scope="row">Nodo autónomo (Botpress)</th><td>Nodo en que el agente decide qué hacer, incluido buscar</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w12-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Cadena (chain)</span>
+    <span class="flashcard-back">Paso fijo en que un modelo transforma texto</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Cadena (chain)","definition":"Paso fijo en que un modelo transforma texto"},{"term":"AI Agent (n8n)","definition":"Nodo que combina un modelo, herramientas y memoria"},{"term":"Subnodo","definition":"Pieza conectada a un nodo raíz: modelo, herramienta o memoria"},{"term":"Simple Memory","definition":"Memoria de n8n que guarda los últimos mensajes de una sesión"},{"term":"RAG","definition":"Responder con fragmentos recuperados de documentos propios"},{"term":"Chunking","definition":"Dividir documentos en fragmentos"},{"term":"Embedding","definition":"Vector numérico que representa el significado de un texto"},{"term":"Base vectorial","definition":"Almacén de embeddings que permite buscar por similitud"},{"term":"Metadatos","definition":"Datos sobre un fragmento, como fuente, fecha o versión"},{"term":"Base de conocimiento (Botpress)","definition":"Colección de información que el agente consulta"},{"term":"Nodo autónomo (Botpress)","definition":"Nodo en que el agente decide qué hacer, incluido buscar"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w12-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -441,6 +516,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -461,6 +537,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>

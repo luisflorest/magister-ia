@@ -30,7 +30,7 @@
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html">Malla</a></li>
-          <li><a href="semana-01.html">Semana actual</a></li>
+          <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
@@ -91,6 +91,16 @@
     </nav>
   </aside>
   <article class="reading" aria-label="Material de estudio">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+      <div class="comfort-group" role="group" aria-label="Tamaño de letra">
+        <span class="comfort-label">Texto</span>
+        <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="md" aria-pressed="true" aria-label="Texto estándar">A</button>
+        <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
+      </div>
+      <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+    </div>
     <p class="study-meta">Apunte de estudio: Empresa III · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
@@ -103,6 +113,12 @@
 <li>Explicar qué es un modelo local, cuándo tendría sentido y qué no resuelve.</li>
 </ul></div>
 <p>Integra las semanas 8 (límites de agentes), 13 (Power Automate) y 15 (Copilot Studio).</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. De responder a actuar</h2>
@@ -111,7 +127,7 @@
 <p>En Copilot Studio, una acción se implementa como un <strong>flujo de agente</strong>: un flujo de Power Automate que el agente llama como herramienta, le pasa datos y recibe una respuesta.</p>
 <h3 id="capitulo-2-1">2.1 Requisitos del flujo</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-1">
-  <table style="--label-1:&#39;Requisito&#39;;--label-2:&#39;Por qué&#39;;">
+  <table style="--label-2:&#39;Por qué&#39;;">
     <caption id="tbl-w16-1">Tabla 1. Para que un flujo funcione como herramienta del agente</caption>
     <thead><tr><th scope="col">Requisito</th><th scope="col">Por qué</th></tr></thead>
     <tbody>
@@ -128,13 +144,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un flujo que consulta tres listas de SharePoint y genera un PDF tarda unos dos minutos. ¿Qué pasa si lo conectas como acción del agente y cómo lo rediseñarías?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Qué puede hacer solo el agente</h2>
 
 <p>La guía de OpenAI (semana 5) y los riesgos de OWASP para agentes (semana 8) coinciden: las acciones de alto impacto, irreversibles o sensibles requieren intervención humana. Una forma práctica de decidir:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-2">
-  <table style="--label-1:&#39;Tipo de acción&#39;;--label-2:&#39;Ejemplo en un agente de demanda&#39;;--label-3:&#39;Diseño&#39;;">
+  <table style="--label-2:&#39;Ejemplo en un agente de demanda&#39;;--label-3:&#39;Diseño&#39;;">
     <caption id="tbl-w16-2">Tabla 2. Matriz de autonomía</caption>
     <thead><tr><th scope="col">Tipo de acción</th><th scope="col">Ejemplo en un agente de demanda</th><th scope="col">Diseño</th></tr></thead>
     <tbody>
@@ -151,13 +173,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Clasifica en la matriz: enviar un resumen semanal a la mesa de demanda, adjuntar un documento a una ficha y marcar una ficha como devuelta.</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Gobierno de flujos y agentes</h2>
 
 <p>Un flujo que funciona en tu cuenta no es todavía una solución de la organización. Microsoft ofrece varias piezas para que lo sea:</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-3">
-  <table style="--label-1:&#39;Pieza&#39;;--label-2:&#39;Qué resuelve&#39;;">
+  <table style="--label-2:&#39;Qué resuelve&#39;;">
     <caption id="tbl-w16-3">Tabla 3. Gobierno de flujos y agentes</caption>
     <thead><tr><th scope="col">Pieza</th><th scope="col">Qué resuelve</th></tr></thead>
     <tbody>
@@ -175,13 +203,19 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Tu flujo de minutas lo usa toda la subgerencia, está en tu entorno personal y conectado con tu cuenta. ¿Qué riesgos ves y cómo los resolverías con las piezas de la tabla?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Modelos locales, en concepto</h2>
 
 <p>Un <strong>modelo local</strong> se ejecuta en un computador o servidor propio en vez de en la nube del proveedor. Herramientas como <strong>Ollama</strong> permiten descargar modelos abiertos y usarlos con una API compatible con las de OpenAI y Anthropic.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-4">
-  <table style="--label-1:&#39;A favor&#39;;--label-2:&#39;En contra&#39;;">
+  <table style="--label-2:&#39;En contra&#39;;">
     <caption id="tbl-w16-4">Tabla 4. Modelos locales, en concepto</caption>
     <thead><tr><th scope="col">A favor</th><th scope="col">En contra</th></tr></thead>
     <tbody>
@@ -196,6 +230,12 @@
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un colega propone &quot;usar un modelo local para analizar reclamos con datos de clientes, porque así no salen del banco&quot;. ¿Qué le preguntarías antes de opinar?</p></div>
 </details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Preparación del examen del bloque 4</h2>
@@ -206,6 +246,12 @@
 <li>Semana 15: piezas de Copilot Studio, fuentes de conocimiento, respuestas sin fuente, temas y orquestación.</li>
 <li>Semana 16: flujos como acciones del agente, matriz de autonomía, soluciones y entornos, modelos locales.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Uso responsable desde esta semana</h2>
@@ -216,12 +262,22 @@
 <li>Todo flujo y agente compartido vive en un entorno de la organización, con dueño y aviso de errores.</li>
 <li>Los modelos locales quedan en concepto; no se instalan en el equipo del banco.</li>
 </ul>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Glosario</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-5">
-  <table style="--label-1:&#39;Término&#39;;--label-2:&#39;Definición breve&#39;;">
+<div class="view-switch" role="group" aria-label="Vista del glosario">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-5" data-glossary-table>
+  <table style="--label-2:&#39;Definición breve&#39;;">
     <caption id="tbl-w16-5">Tabla 5. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
@@ -237,6 +293,25 @@
       <tr id="glosario-10-ollama"><th scope="row">Ollama</th><td>Herramienta para descargar y ejecutar modelos abiertos localmente</td></tr>
     </tbody>
   </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w16-" hidden>
+  <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
+    <span class="flashcard-front">Flujo de agente</span>
+    <span class="flashcard-back">Flujo de Power Automate que un agente de Copilot Studio llama como herramienta</span>
+  </button>
+  <div class="flashcard-controls">
+    <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
+    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
+    <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
+  </div>
+  <script type="application/json" data-flashcards-data>[{"term":"Flujo de agente","definition":"Flujo de Power Automate que un agente de Copilot Studio llama como herramienta"},{"term":"Respuesta sincrónica","definition":"El flujo devuelve el resultado en la misma conversación"},{"term":"Herramienta a nivel de agente","definition":"Acción que el orquestador decide cuándo usar"},{"term":"Herramienta a nivel de tema","definition":"Acción que solo se ejecuta en un paso de un tema"},{"term":"Matriz de autonomía","definition":"Clasificación de acciones según si el agente puede ejecutarlas solo"},{"term":"Solución (Power Platform)","definition":"Paquete de componentes para moverlos entre entornos"},{"term":"Solución administrada","definition":"Versión no editable que se despliega en prueba o producción"},{"term":"Entorno administrado","definition":"Entorno con controles premium de uso compartido, calidad e informes"},{"term":"Modelo local","definition":"Modelo que se ejecuta en un equipo propio"},{"term":"Ollama","definition":"Herramienta para descargar y ejecutar modelos abiertos localmente"}]</script>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
 </div>
 </section>
 <section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
@@ -443,6 +518,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
 <dialog id="buscar-dialog" class="search-dialog" closedby="any" aria-labelledby="buscar-title">
   <div class="search-dialog-head">
     <h1 id="buscar-title">Buscar en el cuaderno</h1>
@@ -463,6 +539,5 @@
     <ul id="buscar-results" class="search-results"></ul>
   </div>
 </dialog>
-  </footer>
 </body>
 </html>
