@@ -2342,6 +2342,915 @@
   }
 
   /* ------------------------------------------------------------------------
+     14g. Semana 4 Lab 1 — ROI & Irregular Frontier Calculator
+     ------------------------------------------------------------------------ */
+  function initRoiOfimaticaSim() {
+    const labs = Array.from(document.querySelectorAll('[data-sim="roi-ofimatica"]'));
+    if (!labs.length) return;
+
+    const PRESETS = [
+      {
+        label: "Minuta de mesa",
+        base: 45,
+        ai: 8,
+        review: 12,
+        frontier: "inside",
+        note: "Dentro de la frontera: exige cotejar acuerdos, responsables y fechas.",
+      },
+      {
+        label: "Hilo de correos",
+        base: 30,
+        ai: 5,
+        review: 8,
+        frontier: "inside",
+        note: "Dentro de la frontera: buen ahorro si verificas cifras y pendientes.",
+      },
+      {
+        label: "Revisión pre-FUID con checklist",
+        base: 50,
+        ai: 10,
+        review: 15,
+        frontier: "inside",
+        note: "Dentro de la frontera: rinde bien cuando el checklist es tuyo y explícito.",
+      },
+      {
+        label: "Borrador PPT comité",
+        base: 90,
+        ai: 20,
+        review: 55,
+        frontier: "edge",
+        note: "En el borde (piloto DBT UK 2025): suele verse rápido, pero corregir calidad y narrativa consume gran parte del ahorro.",
+      },
+      {
+        label: "Análisis y cálculos en Excel",
+        base: 60,
+        ai: 25,
+        review: 45,
+        frontier: "outside",
+        note: "Fuera de la frontera (piloto DBT UK 2025): alto riesgo de errores de rango o denominador; calcula con fórmulas.",
+      },
+    ];
+
+    const METRIC_DEFS = [
+      { key: "totalAi", label: "Total con IA + cotejo", warnText: "" },
+      { key: "netMin", label: "Ahorro neto (min)", warnText: "" },
+      { key: "netPct", label: "Ahorro neto (%)", warnText: "⚠ Sin ahorro neto" },
+      { key: "reviewShare", label: "Peso de la corrección (%)", warnText: "⚠ Sin revisión" },
+    ];
+
+    const formatSigned = (num, unit) => {
+      if (num > 0) return `+${num}${unit}`;
+      if (num < 0) return `−${Math.abs(num)}${unit}`;
+      return `0${unit}`;
+    };
+
+    const setSliderProgress = (slider, value) => {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const safeMin = Number.isFinite(min) ? min : 0;
+      const safeMax = Number.isFinite(max) ? max : 100;
+      const ratio = safeMax > safeMin ? ((value - safeMin) / (safeMax - safeMin)) * 100 : 0;
+      slider.style.setProperty("--progress", `${Math.min(100, Math.max(0, ratio)).toFixed(1)}%`);
+    };
+
+    for (const lab of labs) {
+      const presetsEl = lab.querySelector("[data-roi-presets]");
+      const baseSlider = lab.querySelector("[data-roi-base]");
+      const aiSlider = lab.querySelector("[data-roi-ai]");
+      const reviewSlider = lab.querySelector("[data-roi-review]");
+      const baseValEl = lab.querySelector("[data-roi-base-val]");
+      const aiValEl = lab.querySelector("[data-roi-ai-val]");
+      const reviewValEl = lab.querySelector("[data-roi-review-val]");
+      const metricsEl = lab.querySelector("[data-roi-metrics]");
+      const feedbackEl = lab.querySelector("[data-roi-feedback]");
+
+      if (
+        !(baseSlider instanceof HTMLInputElement) ||
+        !(aiSlider instanceof HTMLInputElement) ||
+        !(reviewSlider instanceof HTMLInputElement) ||
+        !metricsEl
+      ) {
+        continue;
+      }
+
+      let activePresetIdx = 0;
+      const presetButtons = [];
+
+      if (presetsEl) {
+        presetsEl.textContent = "";
+        const frag = document.createDocumentFragment();
+        PRESETS.forEach((preset, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.roiPreset = String(idx);
+          btn.setAttribute("aria-pressed", String(idx === activePresetIdx));
+          btn.textContent = preset.label;
+          frag.appendChild(btn);
+          presetButtons.push(btn);
+        });
+        presetsEl.appendChild(frag);
+      }
+
+      // Build 4 stable metric cards once
+      metricsEl.textContent = "";
+      const cards = {};
+      for (const def of METRIC_DEFS) {
+        const card = document.createElement("div");
+        card.className = "sim-metric";
+        card.dataset.metric = def.key;
+
+        const label = document.createElement("span");
+        label.className = "sim-metric-label";
+        label.textContent = def.label;
+
+        const value = document.createElement("strong");
+        value.className = "sim-metric-value";
+        value.textContent = "0";
+
+        const sub = document.createElement("span");
+        sub.className = "sim-metric-sub";
+        sub.textContent = "";
+
+        card.appendChild(label);
+        card.appendChild(value);
+        card.appendChild(sub);
+
+        let warnBadge = null;
+        if (def.warnText) {
+          warnBadge = document.createElement("span");
+          warnBadge.className = "sim-metric-warn";
+          warnBadge.textContent = def.warnText;
+          warnBadge.hidden = true;
+          card.appendChild(warnBadge);
+        }
+
+        metricsEl.appendChild(card);
+        cards[def.key] = { card, value, sub, warnBadge };
+      }
+
+      const syncPresetButtons = () => {
+        presetButtons.forEach((btn, idx) => {
+          btn.setAttribute("aria-pressed", String(idx === activePresetIdx));
+        });
+      };
+
+      const render = () => {
+        const base = Math.max(1, Number(baseSlider.value) || 45);
+        const ai = Math.max(0, Number(aiSlider.value) || 0);
+        const review = Math.max(0, Number(reviewSlider.value) || 0);
+
+        if (baseValEl) baseValEl.textContent = `${base} min`;
+        if (aiValEl) aiValEl.textContent = `${ai} min`;
+        if (reviewValEl) reviewValEl.textContent = `${review} min`;
+
+        setSliderProgress(baseSlider, base);
+        setSliderProgress(aiSlider, ai);
+        setSliderProgress(reviewSlider, review);
+
+        const totalAi = ai + review;
+        const netMin = base - totalAi;
+        const netPct = Math.round((netMin / base) * 100);
+        const reviewShare = totalAi > 0 ? Math.round((review / totalAi) * 100) : 0;
+
+        cards.totalAi.value.textContent = `${totalAi} min`;
+        cards.totalAi.sub.textContent = `${ai} min IA + ${review} min cotejo`;
+
+        cards.netMin.value.textContent = formatSigned(netMin, " min");
+        cards.netMin.sub.textContent = `frente a ${base} min sin IA`;
+        cards.netMin.card.classList.toggle("is-caution", netMin <= 0);
+
+        cards.netPct.value.textContent = formatSigned(netPct, "%");
+        cards.netPct.sub.textContent = netMin > 0 ? "ahorro real neto" : "sin ganancia neta";
+        cards.netPct.card.classList.toggle("is-caution", netMin <= 0);
+        if (cards.netPct.warnBadge) cards.netPct.warnBadge.hidden = netMin > 0;
+
+        cards.reviewShare.value.textContent = `${reviewShare}%`;
+        cards.reviewShare.sub.textContent =
+          review === 0 ? "sin cotejo humano" : "del tiempo total con IA";
+        cards.reviewShare.card.classList.toggle("is-caution", review === 0);
+        if (cards.reviewShare.warnBadge) cards.reviewShare.warnBadge.hidden = review > 0;
+
+        if (feedbackEl) {
+          const presetNote = activePresetIdx >= 0 ? PRESETS[activePresetIdx].note : "";
+          if (review === 0) {
+            feedbackEl.textContent =
+              netMin <= 0
+                ? `⚠ Sin revisión humana (0 min) y sin ahorro neto (${totalAi} min con IA frente a ${base} min sin IA): no te saltes el cotejo ni uses IA cuando solo prepararla ya cuesta más que resolver la tarea directo.`
+                : `⚠ Sin revisión humana (0 min): omitir el cotejo contra el original oculta errores de cifra, norma o atribución y vuelve ilusorio el ahorro aparente de ${netMin} min (${netPct}%). Agrega tiempo real de verificación.`;
+          } else if (netMin <= 0) {
+            const diffText =
+              netMin === 0
+                ? "tardas exactamente lo mismo"
+                : `gastas ${Math.abs(netMin)} min extra`;
+            const guidance =
+              presetNote ||
+              "Fuera de la frontera irregular, conviene resolver la tarea de forma tradicional o con fórmulas.";
+            feedbackEl.textContent = `⚠ La revisión y corrección (${review} min; ${reviewShare}% del tiempo asistido) absorbió la ganancia: ${diffText} (${totalAi} min con IA vs. ${base} min sin IA). ${guidance}`;
+          } else {
+            const guidance =
+              presetNote ||
+              (reviewShare >= 60
+                ? "Cerca del borde de la frontera: más del 60% del tiempo asistido se va en corregir; afina el prompt o tu checklist."
+                : "Dentro de la frontera irregular: mantén este tiempo de cotejo humano para resguardar calidad.");
+            feedbackEl.textContent = `Ahorro neto real de ${netMin} min (${netPct}%) considerando ${review} min de revisión humana (${reviewShare}% del tiempo asistido). ${guidance}`;
+          }
+        }
+      };
+
+      const applyPreset = (idx) => {
+        const preset = PRESETS[idx];
+        if (!preset) return;
+        activePresetIdx = idx;
+        baseSlider.value = String(preset.base);
+        aiSlider.value = String(preset.ai);
+        reviewSlider.value = String(preset.review);
+        syncPresetButtons();
+        render();
+      };
+
+      const handleManualSlider = () => {
+        const base = Number(baseSlider.value);
+        const ai = Number(aiSlider.value);
+        const review = Number(reviewSlider.value);
+        activePresetIdx = PRESETS.findIndex(
+          (p) => p.base === base && p.ai === ai && p.review === review
+        );
+        syncPresetButtons();
+        render();
+      };
+
+      presetButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => applyPreset(idx));
+      });
+
+      baseSlider.addEventListener("input", handleManualSlider);
+      aiSlider.addEventListener("input", handleManualSlider);
+      reviewSlider.addEventListener("input", handleManualSlider);
+
+      applyPreset(0);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     14h. Semana 4 Lab 2 — Documented Flow Builder & Governance Validator
+     ------------------------------------------------------------------------ */
+  function initFlowBuilderSim() {
+    const labs = Array.from(document.querySelectorAll('[data-sim="flow-builder"]'));
+    if (!labs.length) return;
+
+    const cleanCell = (value) => {
+      const normalized = String(value || "")
+        .replace(/\r?\n+/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\|/g, "\\|")
+        .replace(/</g, "\\<")
+        .trim();
+      return normalized || "Sin completar";
+    };
+
+    const getSelectLabel = (el) => {
+      if (el instanceof HTMLSelectElement && el.selectedOptions.length > 0) {
+        return el.selectedOptions[0].textContent.trim();
+      }
+      return el?.value || "";
+    };
+
+    for (const lab of labs) {
+      const fields = {
+        tarea: lab.querySelector('[data-flow-field="tarea"]'),
+        herramienta: lab.querySelector('[data-flow-field="herramienta"]'),
+        clase: lab.querySelector('[data-flow-field="clase"]'),
+        prompt: lab.querySelector('[data-flow-field="prompt"]'),
+        revision: lab.querySelector('[data-flow-field="revision"]'),
+        medicion: lab.querySelector('[data-flow-field="medicion"]'),
+        riesgos: lab.querySelector('[data-flow-field="riesgos"]'),
+      };
+      const alertsEl = lab.querySelector("[data-flow-alerts]");
+      const statusEl = lab.querySelector("[data-flow-status]");
+      const previewEl = lab.querySelector("[data-flow-preview]");
+      const copyBtn = lab.querySelector("[data-flow-copy]");
+
+      if (!alertsEl || !previewEl) continue;
+
+      let currentMarkdown = "";
+      let lastAlertsKey = "";
+      let copyResetTimer = null;
+      const defaultCopyLabel = copyBtn ? copyBtn.textContent.trim() : "Copiar ficha en Markdown";
+
+      const render = () => {
+        const tarea = fields.tarea?.value || "";
+        const herramienta = fields.herramienta?.value || "";
+        const clase = fields.clase?.value || "";
+        const prompt = fields.prompt?.value || "";
+        const revision = fields.revision?.value || "";
+        const medicion = fields.medicion?.value || "";
+        const riesgos = fields.riesgos?.value || "";
+
+        const dangers = [];
+        const warnings = [];
+
+        if (
+          (herramienta === "copilot-free" || herramienta === "gemini-personal") &&
+          clase !== "publica"
+        ) {
+          dangers.push(
+            "Bloqueo de gobierno (S3): nunca ingreses datos internos, confidenciales o restringidos en una cuenta personal. Usa Copilot corporativo o datos ficticios."
+          );
+        }
+
+        if (clase === "restringida") {
+          dangers.push(
+            "Alerta Art. 154 LGB / Ley 21.719: los datos restringidos (clientes o secreto bancario) exigen autorización formal y controles técnicos antes de cualquier uso con IA."
+          );
+        }
+
+        if (tarea.trim().length < 5) {
+          warnings.push(
+            "Falta definir la tarea y frecuencia para que otra persona sepa cuándo repetir el flujo."
+          );
+        }
+
+        if (
+          revision.trim().length < 15 ||
+          /que la ia revise|pedirle a la ia|copilot revise/i.test(revision)
+        ) {
+          warnings.push(
+            "Ojo (S3): «pedirle a la IA que revise» no es un control suficiente. Define qué cotejará una persona contra el original."
+          );
+        }
+
+        if (prompt.trim().length < 25) {
+          warnings.push(
+            "Prompt muy breve: incluye los 4 elementos de Microsoft (objetivo, contexto, fuentes y expectativas)."
+          );
+        }
+
+        if (!/correcci[oó]n|cotejo|revisi[oó]n/i.test(medicion)) {
+          warnings.push(
+            "Medición incompleta (S4): registra también el tiempo de corrección, no solo la generación."
+          );
+        }
+
+        if (riesgos.trim().length < 15) {
+          warnings.push(
+            "Falta completar la sección de riesgos y cómo se detecta un error antes de circular el resultado."
+          );
+        }
+
+        const nextAlertsKey = JSON.stringify({ dangers, warnings });
+        if (nextAlertsKey !== lastAlertsKey) {
+          lastAlertsKey = nextAlertsKey;
+          // Render alerts using safe DOM nodes only when alerts actually change
+          alertsEl.textContent = "";
+          const fragment = document.createDocumentFragment();
+
+          const appendAlert = (cls, icon, text) => {
+            const li = document.createElement("li");
+            li.className = cls;
+
+            const iconSpan = document.createElement("span");
+            iconSpan.className = "flow-alert-icon";
+            iconSpan.setAttribute("aria-hidden", "true");
+            iconSpan.textContent = icon;
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = text;
+
+            li.appendChild(iconSpan);
+            li.appendChild(textSpan);
+            fragment.appendChild(li);
+          };
+
+          for (const msg of dangers) {
+            appendAlert("flow-alert-danger", "⛔", msg);
+          }
+          for (const msg of warnings) {
+            appendAlert("flow-alert-warn", "⚠", msg);
+          }
+          if (dangers.length === 0 && warnings.length === 0) {
+            appendAlert(
+              "flow-alert-ok",
+              "✓",
+              "Ficha consistente con los criterios de Bloque 1 (gobierno, medición y revisión humana)."
+            );
+          }
+          alertsEl.appendChild(fragment);
+        }
+
+        if (statusEl) {
+          if (dangers.length > 0) {
+            statusEl.dataset.status = "danger";
+            statusEl.textContent =
+              dangers.length === 1
+                ? "Corrige 1 alerta crítica"
+                : `Corrige ${dangers.length} alertas críticas`;
+          } else if (warnings.length > 0) {
+            statusEl.dataset.status = "warn";
+            statusEl.textContent =
+              warnings.length === 1
+                ? "Revisa 1 advertencia"
+                : `Revisa ${warnings.length} advertencias`;
+          } else {
+            statusEl.dataset.status = "ok";
+            statusEl.textContent = "Ficha validada · lista para copiar";
+          }
+        }
+
+        const estadoTexto =
+          dangers.length > 0
+            ? `Con ${dangers.length} alerta(s) crítica(s) por corregir antes de usar`
+            : warnings.length > 0
+              ? `Con ${warnings.length} advertencia(s) por afinar`
+              : "Validada según criterios de Bloque 1 (gobierno, medición y revisión humana)";
+
+        currentMarkdown = [
+          "### Ficha de flujo documentado (Semana 4)",
+          "",
+          "| Campo | Detalle |",
+          "| --- | --- |",
+          `| 1. Tarea y frecuencia | ${cleanCell(tarea)} |`,
+          `| 2. Herramienta y licencia | ${cleanCell(getSelectLabel(fields.herramienta))} |`,
+          `| 3. Clasificación del dato (S3) | ${cleanCell(getSelectLabel(fields.clase))} |`,
+          `| 4. Prompt (objetivo, contexto, fuentes y expectativas) | ${cleanCell(prompt)} |`,
+          `| 5. Revisión humana contra el original | ${cleanCell(revision)} |`,
+          `| 6. Medición (sin IA / con IA / corrección) | ${cleanCell(medicion)} |`,
+          `| 7. Riesgos y control de detección | ${cleanCell(riesgos)} |`,
+          "",
+          `> **Estado de validación:** ${estadoTexto}.`,
+        ].join("\n");
+
+        previewEl.textContent = currentMarkdown;
+      };
+
+      for (const el of Object.values(fields)) {
+        if (!el) continue;
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await copyTextWithFallback(currentMarkdown);
+            copyBtn.textContent = "Ficha copiada";
+            copyBtn.classList.add("is-copied");
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtn.textContent = defaultCopyLabel;
+              copyBtn.classList.remove("is-copied");
+            }, 2200);
+          } catch {
+            if (statusEl) {
+              statusEl.dataset.status = "warn";
+              statusEl.textContent =
+                "No se pudo copiar automáticamente; selecciona la ficha en el recuadro.";
+            }
+          }
+        });
+      }
+
+      render();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     14i. Semana 4 Lab 3 — Block 1 Oral Exam Simulator (12 Questions, S1–S4)
+     ------------------------------------------------------------------------ */
+  function initBlock1ExamSim(store) {
+    const labs = Array.from(document.querySelectorAll('[data-sim="block1-exam"]'));
+    if (!labs.length) return;
+
+    const INITIAL_SECONDS = 90;
+    const RATINGS = ["logrado", "medias", "repasar"];
+    const rateKey = (qId, rate) => `exam-${qId}-${rate}`;
+
+    const QUESTIONS = [
+      {
+        id: "b1-q1",
+        weekNum: 1,
+        week: "Semana 1 · Fundamentos de LLM",
+        question:
+          "¿Cómo predice texto un LLM paso a paso y por qué puede inventar con tono seguro una cifra de una circular CMF?",
+        nota5:
+          "Explica que un LLM predice el siguiente token más probable según el contexto, sin consultar una base normativa verificada, y que por eso puede alucinar cifras.",
+        nota7:
+          "Distingue tokens, probabilidad condicional y ventana de contexto; conecta la fluidez con el objetivo de entrenamiento (predecir continuaciones plausibles, no verificar verdad) y propone acotar con el texto CMF adjunto más cotejo humano.",
+      },
+      {
+        id: "b1-q2",
+        weekNum: 1,
+        week: "Semana 1 · Modelo vs. asistente",
+        question:
+          "¿Cuál es la diferencia entre modelo y asistente, y qué cuatro criterios usas para elegir herramienta en el banco?",
+        nota5:
+          "Diferencia el motor subyacente (modelo) de la aplicación que lo envuelve (asistente) y nombra criterios como privacidad, tarea o licencia.",
+        nota7:
+          "Explica que el asistente suma interfaz, permisos, conectores, memoria y condiciones de uso de datos sobre el modelo; evalúa en orden los 4 criterios de Semana 1: Datos (política del banco), Integración (dónde vive la información), Tarea (fortalezas específicas) y Costo y límites (plan y cuotas).",
+      },
+      {
+        id: "b1-q3",
+        weekNum: 1,
+        week: "Semana 1 · Prompting auditable",
+        question:
+          "¿Cómo transformarías el pedido vago «resume esta ficha» en un prompt auditable de 7 piezas?",
+        nota5:
+          "Incorpora al menos rol, contexto, tarea específica, formato de salida y el insumo concreto para reducir ambigüedad.",
+        nota7:
+          "Estructura las 7 piezas completas (rol, contexto, tarea, insumo delimitado con etiquetas, formato verificable, restricciones explícitas como «si falta un dato escribe No informado» y ejemplo/few-shot) dejando una plantilla repetible.",
+      },
+      {
+        id: "b1-q4",
+        weekNum: 2,
+        week: "Semana 2 · Sobreajuste y deriva",
+        question:
+          "¿Cuál es la diferencia entre sobreajuste (overfitting) y deriva (drift)? Ilústralo con fraude o fuga en BancoEstado.",
+        nota5:
+          "Define sobreajuste como memorizar el entrenamiento y fallar en datos nuevos, y deriva como la pérdida de desempeño cuando cambia el comportamiento real en el tiempo.",
+        nota7:
+          "Contrasta causa y momento: sobreajuste aparece al entrenar (mala generalización en validación/prueba); deriva ocurre en producción (p. ej., nuevas modalidades de fraude digital o cambios en tasas/productos que alteran la fuga) y exige monitoreo continuo y reentrenamiento.",
+      },
+      {
+        id: "b1-q5",
+        weekNum: 2,
+        week: "Semana 2 · Métricas y umbral",
+        question:
+          "Si el fraude representa el 2% de las transacciones, ¿por qué un 98% de exactitud engaña y cómo afecta el umbral a la precisión y la sensibilidad?",
+        nota5:
+          "Explica que predecir siempre «legítima» da 98% de exactitud sin detectar ningún fraude, y que bajar el umbral atrapa más fraudes pero genera más falsas alarmas.",
+        nota7:
+          "Conecta clases desbalanceadas con la matriz de confusión (VP, FN, FP, VN): bajar el umbral sube la sensibilidad (recall) y cae la precisión por falsas alarmas; subirlo protege al cliente de bloqueos innecesarios pero deja pasar fraudes; elegir umbral depende del costo de negocio.",
+      },
+      {
+        id: "b1-q6",
+        weekNum: 2,
+        week: "Semana 2 · Criterio de técnica",
+        question:
+          "Ante un problema bancario nuevo, ¿cómo decides si corresponde usar una regla fija, ML predictivo o un LLM generativo?",
+        nota5:
+          "Asigna regla fija a políticas exactas/cálculos, ML clásico a predicción sobre datos históricos tabulares y LLM a texto o lenguaje natural.",
+        nota7:
+          "Aplica criterio de negocio, determinismo y costo de error: regla fija cuando la lógica es explícita y exacta (topes, cuotas); ML supervisado cuando hay patrones históricos y se requiere score calibrado (fuga, riesgo); LLM para síntesis/redacción sobre texto no estructurado, con control humano.",
+      },
+      {
+        id: "b1-q7",
+        weekNum: 3,
+        week: "Semana 3 · Marco legal bancario",
+        question:
+          "¿Qué distingue al secreto bancario de la reserva bancaria (Art. 154 LGB) y cuál es el estado vigente de la Ley 21.719 / Ley 21.855?",
+        nota5:
+          "Señala que el Art. 154 LGB protege operaciones bancarias de clientes con mayor rigor para depósitos/captaciones (secreto) que para otras operaciones (reserva), y que la Ley 21.719 entra en vigencia el 15-10-2027.",
+        nota7:
+          "Precisa que el secreto bancario cubre depósitos y captaciones (solo se levanta por ley o autorización expresa), la reserva cubre las demás operaciones (exige interés legítimo y sin daño), y que la Ley N° 21.855 fijó la vigencia de la Ley N° 21.719 al 15-10-2027 (manteniendo hoy vigente la Ley 19.628 y el Art. 154 LGB).",
+      },
+      {
+        id: "b1-q8",
+        weekNum: 3,
+        week: "Semana 3 · Clasificación de datos",
+        question:
+          "¿Cómo clasificas los 4 niveles de datos en banca y por qué borrar el nombre del cliente no anonimiza un reclamo?",
+        nota5:
+          "Nombra los 4 niveles (pública, interna, confidencial, restringida) y advierte que otros datos del texto permiten identificar a la persona.",
+        nota7:
+          "Vincula cada nivel con su entorno autorizado (solo pública/ficticia en IA personal; interna y confidencial en entorno corporativo acotado; restringida requiere autorización y controles) y explica reidentificación por cuasi-identificadores (sucursal, fecha, monto, diagnóstico sensible).",
+      },
+      {
+        id: "b1-q9",
+        weekNum: 3,
+        week: "Semana 3 · Seguridad en agentes",
+        question:
+          "¿Qué es la tríada letal en agentes de IA y por qué «instruirle al modelo que no filtre datos» no es un control de seguridad?",
+        nota5:
+          "Nombra los tres factores (datos privados, contenido externo no confiable y capacidad de actuar/exfiltrar) y explica que una inyección puede burlar el prompt.",
+        nota7:
+          "Explica que en la tríada letal una inyección indirecta comparte ventana de contexto con el system prompt y puede desobedecerlo; por eso los controles reales van fuera del modelo: mínimo privilegio, sin envío externo automático, DLP y aprobación humana explícita.",
+      },
+      {
+        id: "b1-q10",
+        weekNum: 4,
+        week: "Semana 4 · Copilot y permisos",
+        question:
+          "¿Qué ve Copilot Chat (Basic) frente a Microsoft 365 Copilot (Premium + Work IQ) y cómo opera el riesgo de sobreexposición en SharePoint?",
+        nota5:
+          "Distingue que Basic trabaja con la web, lo que adjuntas manualmente y el contenido abierto en Outlook o Teams, mientras Premium accede a tu correo, Teams y SharePoint según tus permisos, pudiendo sacar a la luz archivos mal compartidos.",
+        nota7:
+          "Detalla que Premium + Work IQ hereda exactamente los permisos existentes en Microsoft 365 (si un archivo quedó abierto a «toda la empresa» en SharePoint, Copilot lo vuelve descubrible al instante); además distingue lo incluido en licencia Premium del cobro por Copilot Credits para agentes/API.",
+      },
+      {
+        id: "b1-q11",
+        weekNum: 4,
+        week: "Semana 4 · Frontera irregular y ROI",
+        question:
+          "¿Qué es la frontera irregular (BCG / piloto DBT UK 2025) y por qué medir sin el tiempo de corrección distorsiona el ROI?",
+        nota5:
+          "Explica que la IA rinde muy bien en algunas tareas y falla de forma poco intuitiva en otras similares, y que corregir errores puede comerse el tiempo ahorrado.",
+        nota7:
+          "Cita el contraste empírico (redacción/síntesis dentro de la frontera vs. borradores PPT en el borde y cálculos/Excel fuera de la frontera) y demuestra que el ahorro neto real es «tiempo sin IA − (preparación con IA + revisión y corrección humana)»; omitir corrección infla el ROI y esconde riesgo operativo.",
+      },
+      {
+        id: "b1-q12",
+        weekNum: 4,
+        week: "Semana 4 · Flujo documentado",
+        question:
+          "¿Qué 7 campos debe tener una ficha de flujo documentado para que otra persona de tu equipo pueda repetirlo y auditarlo?",
+        nota5:
+          "Menciona tarea, herramienta, clasificación de datos, prompt, revisión humana, medición de tiempo y riesgos.",
+        nota7:
+          "Enumera los 7 campos operativos con propósito de auditoría: (1) tarea y frecuencia, (2) herramienta y licencia, (3) clasificación del dato (S3), (4) prompt con los 4 elementos, (5) revisión humana contra el original, (6) medición completa (sin IA / con IA / corrección) y (7) riesgos y control de detección.",
+      },
+    ];
+
+    const formatTime = (sec) => {
+      const clamped = Math.max(0, sec);
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    };
+
+    const getRating = (state, qId) => {
+      for (const r of RATINGS) {
+        if (state.checks[rateKey(qId, r)] === true) return r;
+      }
+      return null;
+    };
+
+    for (const lab of labs) {
+      const counterEl = lab.querySelector("[data-exam-counter]");
+      const timerEl = lab.querySelector("[data-exam-timer]");
+      const timerToggleBtn = lab.querySelector("[data-exam-timer-toggle]");
+      const timerResetBtn = lab.querySelector("[data-exam-timer-reset]");
+      const cardEl = lab.querySelector("[data-exam-card]");
+      const weekTagEl = lab.querySelector("[data-exam-week-tag]");
+      const questionEl = lab.querySelector("[data-exam-question]");
+      const rubricEl = lab.querySelector("[data-exam-rubric]");
+      const rubricBodyEl = lab.querySelector("[data-exam-rubric-body]");
+      const ratingButtons = Array.from(lab.querySelectorAll("[data-exam-rate]"));
+      const prevBtn = lab.querySelector("[data-exam-prev]");
+      const nextBtn = lab.querySelector("[data-exam-next]");
+      const copyBtn = lab.querySelector("[data-exam-copy]");
+      const summaryEl = lab.querySelector("[data-exam-summary]");
+
+      if (!questionEl || !rubricBodyEl) continue;
+
+      let currentIndex = 0;
+      let remaining = INITIAL_SECONDS;
+      let timerId = null;
+      let copyResetTimer = null;
+      const defaultCopyLabel = copyBtn ? copyBtn.textContent.trim() : "Copiar resumen de brechas";
+
+      const stopTimer = () => {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const renderTimer = () => {
+        if (timerEl) {
+          timerEl.textContent = formatTime(remaining);
+          if (remaining === 0) {
+            timerEl.dataset.timerState = "done";
+          } else if (remaining <= 15) {
+            timerEl.dataset.timerState = "warn";
+          } else if (timerId !== null) {
+            timerEl.dataset.timerState = "running";
+          } else {
+            timerEl.dataset.timerState = "idle";
+          }
+        }
+        if (timerToggleBtn) {
+          if (timerId !== null) {
+            timerToggleBtn.textContent = "Pausar";
+          } else if (remaining === 0) {
+            timerToggleBtn.textContent = "Reiniciar 90 s";
+          } else if (remaining < INITIAL_SECONDS) {
+            timerToggleBtn.textContent = "Reanudar";
+          } else {
+            timerToggleBtn.textContent = "Iniciar 90 s";
+          }
+        }
+      };
+
+      const resetTimer = () => {
+        stopTimer();
+        remaining = INITIAL_SECONDS;
+        renderTimer();
+      };
+
+      const startTimer = () => {
+        if (remaining <= 0) remaining = INITIAL_SECONDS;
+        stopTimer();
+        timerId = window.setInterval(() => {
+          remaining = Math.max(0, remaining - 1);
+          if (remaining === 0) {
+            stopTimer();
+            if (summaryEl) {
+              summaryEl.textContent = "Tiempo cumplido (90 s). Abre la rúbrica y evalúa tu respuesta oral.";
+            }
+          }
+          renderTimer();
+        }, 1000);
+        renderTimer();
+      };
+
+      const renderRubric = (q) => {
+        rubricBodyEl.textContent = "";
+
+        const p5 = document.createElement("p");
+        const s5 = document.createElement("strong");
+        s5.textContent = "Nota 5: ";
+        p5.appendChild(s5);
+        p5.appendChild(document.createTextNode(q.nota5));
+
+        const p7 = document.createElement("p");
+        const s7 = document.createElement("strong");
+        s7.textContent = "Nota 7: ";
+        p7.appendChild(s7);
+        p7.appendChild(document.createTextNode(q.nota7));
+
+        rubricBodyEl.appendChild(p5);
+        rubricBodyEl.appendChild(p7);
+      };
+
+      const renderState = (state = store.getState()) => {
+        const q = QUESTIONS[currentIndex];
+        const rating = getRating(state, q.id);
+
+        if (counterEl) {
+          counterEl.textContent = `Pregunta ${currentIndex + 1} de ${QUESTIONS.length} · Semana ${q.weekNum}`;
+        }
+        if (weekTagEl) {
+          weekTagEl.textContent = q.week;
+        }
+        questionEl.textContent = q.question;
+        renderRubric(q);
+
+        if (cardEl) {
+          if (rating) {
+            cardEl.dataset.rating = rating;
+          } else {
+            delete cardEl.dataset.rating;
+          }
+        }
+
+        for (const btn of ratingButtons) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.examRate === rating));
+        }
+
+        let logrado = 0;
+        let medias = 0;
+        let repasar = 0;
+        for (const item of QUESTIONS) {
+          const r = getRating(state, item.id);
+          if (r === "logrado") logrado += 1;
+          else if (r === "medias") medias += 1;
+          else if (r === "repasar") repasar += 1;
+        }
+        const evaluated = logrado + medias + repasar;
+
+        if (summaryEl) {
+          const nextSummary = `Evaluadas: ${evaluated}/${QUESTIONS.length} · Logrado: ${logrado} · A medias: ${medias} · Repasar: ${repasar}`;
+          if (summaryEl.textContent !== nextSummary) {
+            summaryEl.textContent = nextSummary;
+          }
+        }
+      };
+
+      const goToQuestion = (nextIdx) => {
+        currentIndex = (nextIdx + QUESTIONS.length) % QUESTIONS.length;
+        resetTimer();
+        if (rubricEl instanceof HTMLDetailsElement) {
+          rubricEl.open = false;
+        }
+        renderState(store.getState());
+      };
+
+      const buildGapsMarkdown = (state) => {
+        const repasarList = [];
+        const mediasList = [];
+        let logrado = 0;
+
+        for (const item of QUESTIONS) {
+          const r = getRating(state, item.id);
+          if (r === "repasar") repasarList.push(item);
+          else if (r === "medias") mediasList.push(item);
+          else if (r === "logrado") logrado += 1;
+        }
+
+        const evaluated = logrado + mediasList.length + repasarList.length;
+        const lines = [
+          "## Resumen de brechas · Examen oral Bloque 1 (S1–S4)",
+          "",
+          `Evaluadas: ${evaluated}/${QUESTIONS.length} · Logrado: ${logrado} · A medias: ${mediasList.length} · Repasar: ${repasarList.length}`,
+        ];
+
+        if (repasarList.length > 0) {
+          lines.push("", "### Repasar (< 4,5)");
+          for (const item of repasarList) {
+            lines.push(`- **${item.week}:** ${item.question}`);
+            lines.push(`  - *Foco nota 7:* ${item.nota7}`);
+          }
+        }
+
+        if (mediasList.length > 0) {
+          lines.push("", "### A medias (4,5–5,4)");
+          for (const item of mediasList) {
+            lines.push(`- **${item.week}:** ${item.question}`);
+            lines.push(`  - *Qué reforzar para nota 7:* ${item.nota7}`);
+          }
+        }
+
+        if (repasarList.length === 0 && mediasList.length === 0) {
+          lines.push(
+            "",
+            logrado === QUESTIONS.length
+              ? "Sin brechas pendientes: las 12 preguntas del Bloque 1 quedaron en **Logrado (≥ 5,5)**."
+              : "Aún no hay temas marcados en «Repasar» o «A medias». Completa tu autoevaluación oral para detectar brechas."
+          );
+        } else {
+          lines.push(
+            "",
+            "---",
+            "Prompt sugerido para el tutor: *Hazme repreguntas orales aplicadas a BancoEstado sobre los temas marcados en «Repasar» y «A medias», una a la vez, con exigencia de nota 7.*"
+          );
+        }
+
+        return lines.join("\n");
+      };
+
+      if (timerToggleBtn) {
+        timerToggleBtn.addEventListener("click", () => {
+          if (timerId !== null) {
+            stopTimer();
+            renderTimer();
+          } else {
+            startTimer();
+          }
+        });
+      }
+
+      if (timerResetBtn) {
+        timerResetBtn.addEventListener("click", resetTimer);
+      }
+
+      for (const btn of ratingButtons) {
+        btn.addEventListener("click", () => {
+          const chosen = btn.dataset.examRate;
+          if (!chosen || !RATINGS.includes(chosen)) return;
+          const q = QUESTIONS[currentIndex];
+          const state = store.getState();
+          const current = getRating(state, q.id);
+
+          for (const other of RATINGS) {
+            if (other !== chosen && state.checks[rateKey(q.id, other)] === true) {
+              store.setCheck(rateKey(q.id, other), false);
+            }
+          }
+          store.setCheck(rateKey(q.id, chosen), current !== chosen);
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => goToQuestion(currentIndex - 1));
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => goToQuestion(currentIndex + 1));
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const text = buildGapsMarkdown(store.getState());
+          try {
+            await copyTextWithFallback(text);
+            copyBtn.textContent = "Resumen copiado";
+            copyBtn.classList.add("is-copied");
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtn.textContent = defaultCopyLabel;
+              copyBtn.classList.remove("is-copied");
+            }, 2200);
+          } catch {
+            if (summaryEl) {
+              summaryEl.textContent =
+                "No se pudo copiar automáticamente el resumen de brechas.";
+            }
+          }
+        });
+      }
+
+      window.addEventListener("pagehide", () => {
+        stopTimer();
+        renderTimer();
+      });
+      store.subscribe(renderState);
+      renderTimer();
+      renderState(store.getState());
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      15. Copy Tutor Prompt Button
      ------------------------------------------------------------------------ */
   function initCopyPromptButtons() {
@@ -2445,6 +3354,9 @@
   initMLChooserSim();
   initDataClassifierSim();
   initControlCheckerSim();
+  initRoiOfimaticaSim();
+  initFlowBuilderSim();
+  initBlock1ExamSim(progressStore);
   initCopyPromptButtons();
   initSidebarActiveTracking();
 })();

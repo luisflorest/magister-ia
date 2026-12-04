@@ -114,6 +114,15 @@
   --banner-prelim-ink-light: #3b240b;
   --banner-prelim-ink-dark: #f4e4c8;
 
+  --danger-bg-light: #fdf0ef;
+  --danger-bg-dark: #35181b;
+  --danger-border-light: #b42318;
+  --danger-border-dark: #f28b82;
+  --danger-ink-light: #7a1b14;
+  --danger-ink-dark: #ffd6d3;
+  --danger-contrast-light: #ffffff;
+  --danger-contrast-dark: #1d090a;
+
   --code-bg-light: #f3ede2;
   --code-bg-dark: #151a22;
 
@@ -188,6 +197,10 @@
   --banner-prelim-bg: var(--banner-prelim-bg-light);
   --banner-prelim-border: var(--banner-prelim-border-light);
   --banner-prelim-ink: var(--banner-prelim-ink-light);
+  --danger-bg: var(--danger-bg-light);
+  --danger-border: var(--danger-border-light);
+  --danger-ink: var(--danger-ink-light);
+  --danger-contrast: var(--danger-contrast-light);
   --code-bg: var(--code-bg-light);
   --mark-bg: var(--mark-bg-light);
   --mark-ink: var(--mark-ink-light);
@@ -244,6 +257,10 @@
     --banner-prelim-bg: var(--banner-prelim-bg-dark);
     --banner-prelim-border: var(--banner-prelim-border-dark);
     --banner-prelim-ink: var(--banner-prelim-ink-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --danger-border: var(--danger-border-dark);
+    --danger-ink: var(--danger-ink-dark);
+    --danger-contrast: var(--danger-contrast-dark);
     --code-bg: var(--code-bg-dark);
     --mark-bg: var(--mark-bg-dark);
     --mark-ink: var(--mark-ink-dark);
@@ -301,6 +318,10 @@
     --banner-prelim-bg: light-dark(var(--banner-prelim-bg-light), var(--banner-prelim-bg-dark));
     --banner-prelim-border: light-dark(var(--banner-prelim-border-light), var(--banner-prelim-border-dark));
     --banner-prelim-ink: light-dark(var(--banner-prelim-ink-light), var(--banner-prelim-ink-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --danger-border: light-dark(var(--danger-border-light), var(--danger-border-dark));
+    --danger-ink: light-dark(var(--danger-ink-light), var(--danger-ink-dark));
+    --danger-contrast: light-dark(var(--danger-contrast-light), var(--danger-contrast-dark));
     --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
     --mark-bg: light-dark(var(--mark-bg-light), var(--mark-bg-dark));
     --mark-ink: light-dark(var(--mark-ink-light), var(--mark-ink-dark));
@@ -479,7 +500,7 @@ a:hover {
   text-decoration-thickness: 0.14em;
 }
 
-:is(a, button, input, summary, [tabindex="0"]):focus-visible {
+:is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
@@ -937,7 +958,9 @@ a:hover {
 }
 
 .copy-prompt-btn.is-copied,
-[data-prompt-copy].is-copied {
+[data-prompt-copy].is-copied,
+[data-flow-copy].is-copied,
+[data-exam-copy].is-copied {
   background: var(--badge-complete-bg);
   color: var(--badge-complete-ink);
   border-color: var(--accent);
@@ -2995,6 +3018,380 @@ li[data-study-state="done"] > .week-card-link {
   border: 1px solid var(--warm);
 }
 
+/* Semana 4 Interactive Labs (ROI Frontier, Flow Builder & Block 1 Oral Exam) */
+
+/* Lab 1: ROI / Irregular Frontier Calculator */
+.roi-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-block: 0 1rem;
+}
+
+.roi-presets .option-btn {
+  border-radius: 1e5px;
+  padding: 0.44rem 0.85rem;
+  min-block-size: 2.5rem;
+}
+
+.roi-sliders {
+  display: grid;
+  gap: 0.72rem;
+  margin-block: 0 1rem;
+}
+
+.roi-slider-row {
+  display: grid;
+  gap: 0.36rem;
+  min-inline-size: 0;
+  padding: 0.68rem 0.85rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.roi-slider-row label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.roi-slider-row label strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.roi-slider-row input[type="range"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Lab 2: Documented Flow Builder */
+.flow-form {
+  display: grid;
+  gap: 0.82rem;
+  margin-block: 0 1rem;
+}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.85rem;
+}
+
+.flow-field {
+  display: grid;
+  gap: 0.34rem;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.flow-field > span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.flow-field input,
+.flow-field select,
+.flow-field textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.56rem 0.78rem;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.flow-field textarea {
+  min-block-size: 5.5rem;
+  resize: vertical;
+}
+
+.flow-field :is(input, select, textarea):hover {
+  border-color: var(--accent);
+}
+
+.flow-field :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.flow-alerts {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 0 0.95rem !important;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.flow-alerts li {
+  margin: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  min-inline-size: 0;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-inline-start-width: 4px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-inline-size: none !important;
+  overflow-wrap: break-word;
+}
+
+.flow-alert-icon {
+  flex-shrink: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.flow-alert-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  border-inline-start-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.flow-alert-warn {
+  background: var(--banner-prelim-bg);
+  border-color: var(--banner-prelim-border);
+  border-inline-start-color: var(--banner-prelim-border);
+  color: var(--banner-prelim-ink);
+}
+
+.flow-alert-ok {
+  background: var(--badge-complete-bg);
+  border-color: var(--accent);
+  border-inline-start-color: var(--accent);
+  color: var(--badge-complete-ink);
+}
+
+[data-flow-status][data-status="danger"] {
+  color: var(--danger-ink);
+}
+
+[data-flow-status][data-status="warn"] {
+  color: var(--warm);
+}
+
+[data-flow-status][data-status="ok"] {
+  color: var(--badge-complete-ink);
+}
+
+/* Lab 3: Block 1 Oral Exam Simulator */
+.exam-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-block: 0 0.9rem;
+}
+
+.exam-counter {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-timer-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 4.4rem;
+  padding: 0.38rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: 1e5px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.exam-timer[data-timer-state="running"] {
+  background: var(--bg-teal-tint);
+  border-color: var(--accent);
+  color: var(--badge-complete-ink);
+}
+
+.exam-timer[data-timer-state="warn"] {
+  background: var(--banner-prelim-bg);
+  border-color: var(--banner-prelim-border);
+  color: var(--banner-prelim-ink);
+}
+
+.exam-timer[data-timer-state="done"] {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.exam-timer-group .btn-secondary {
+  padding: 0.42rem 0.76rem;
+  font-size: 0.84rem;
+  min-block-size: 2.35rem;
+}
+
+.exam-card {
+  display: grid;
+  gap: 0.88rem;
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  margin-block: 0 0.95rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-block-start: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px var(--shadow-color);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.exam-card[data-rating="logrado"] {
+  border-block-start-color: var(--accent);
+}
+
+.exam-card[data-rating="medias"] {
+  border-block-start-color: var(--warm);
+}
+
+.exam-card[data-rating="repasar"] {
+  border-block-start-color: var(--danger-border);
+}
+
+.exam-week-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 0.18rem 0.62rem;
+  border-radius: 1e5px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bg-teal-tint);
+  color: var(--badge-complete-ink);
+  border: 1px solid var(--border-subtle);
+}
+
+.exam-question {
+  margin: 0 !important;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.4vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--ink-primary);
+  max-inline-size: none !important;
+  text-wrap: pretty;
+}
+
+.exam-rubric {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.exam-rubric > summary {
+  padding: 0.65rem 0.88rem;
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.exam-rubric > .details-body {
+  padding: 0.72rem 0.95rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-primary);
+}
+
+.exam-rubric > .details-body p {
+  margin: 0 !important;
+  max-inline-size: none !important;
+}
+
+.exam-rubric > .details-body p + p {
+  margin-block-start: 0.58rem !important;
+  padding-block-start: 0.58rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+
+.exam-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exam-ratings .option-btn {
+  flex: 1 1 9.5rem;
+  justify-content: center;
+  text-align: center;
+  min-block-size: 2.6rem;
+}
+
+.exam-ratings .option-btn[data-exam-rate="logrado"][aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.exam-ratings .option-btn[data-exam-rate="medias"][aria-pressed="true"] {
+  background: var(--warm);
+  color: var(--warm-contrast);
+  border-color: var(--warm);
+}
+
+.exam-ratings .option-btn[data-exam-rate="repasar"][aria-pressed="true"] {
+  background: var(--danger-border);
+  color: var(--danger-contrast);
+  border-color: var(--danger-border);
+}
+
+.exam-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block: 0 0.9rem;
+}
+
+.exam-nav [data-exam-copy] {
+  margin-inline-start: auto;
+}
+
 /* Glossary Switcher & Flashcard Deck */
 .view-switch {
   display: inline-flex;
@@ -4167,6 +4564,15 @@ dialog::backdrop {
     margin-inline-start: 0;
     flex-basis: 100%;
   }
+
+  .flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exam-nav [data-exam-copy] {
+    margin-inline-start: 0;
+    flex: 1 1 100%;
+  }
 }
 
 @media (max-width: 620px) {
@@ -4293,6 +4699,30 @@ dialog::backdrop {
     padding: 0.44rem 0.68rem;
     font-size: 0.82rem;
   }
+
+  .roi-slider-row {
+    padding: 0.6rem 0.72rem;
+  }
+
+  .exam-toolbar {
+    align-items: flex-start;
+  }
+
+  .exam-card {
+    padding: 0.92rem 0.9rem;
+  }
+
+  .exam-ratings .option-btn {
+    flex: 1 1 100%;
+  }
+
+  .exam-nav button {
+    flex: 1 1 calc(50% - 0.3rem);
+  }
+
+  .exam-nav [data-exam-copy] {
+    flex: 1 1 100%;
+  }
 }
 
 /* ==========================================================================
@@ -4327,7 +4757,12 @@ dialog::backdrop {
   .sim-cell,
   .sim-metric,
   .scenario-card,
-  .option-btn {
+  .option-btn,
+  .flow-field input,
+  .flow-field select,
+  .flow-field textarea,
+  .exam-timer,
+  .exam-card {
     transition: none !important;
   }
 }
@@ -4359,8 +4794,29 @@ dialog::backdrop {
   .option-btn,
   .scenario-result,
   .scenario-verdict,
+  .roi-slider-row,
+  .flow-field input,
+  .flow-field select,
+  .flow-field textarea,
+  .flow-alerts li,
+  .exam-timer,
+  .exam-card,
+  .exam-week-tag,
+  .exam-rubric,
   dialog {
     border: 1px solid CanvasText;
+  }
+
+  .flow-alerts li {
+    border-inline-start-width: 4px;
+  }
+
+  .exam-timer[data-timer-state="warn"],
+  .exam-timer[data-timer-state="done"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
   }
 
   .sim-metric-warn {
@@ -4437,6 +4893,10 @@ dialog::backdrop {
   .progress-actions,
   .copy-prompt-btn,
   [data-prompt-copy],
+  [data-flow-copy],
+  [data-exam-copy],
+  .exam-timer-group,
+  .exam-nav,
   .hero-actions,
   .desk-actions,
   .viz-jump,
@@ -4489,6 +4949,11 @@ dialog::backdrop {
   .sim-matrix,
   .sim-metrics,
   .scenario-card,
+  .roi-slider-row,
+  .flow-form,
+  .flow-alerts li,
+  .exam-card,
+  .exam-rubric,
   .study-table tr {
     break-inside: avoid;
   }
@@ -4497,7 +4962,9 @@ dialog::backdrop {
   .bib-count,
   .sim-cell-code,
   .sim-metric-warn,
-  .scenario-verdict {
+  .scenario-verdict,
+  .exam-week-tag,
+  .exam-timer {
     background: transparent;
     color: #000000;
     border: 1px solid #666666;

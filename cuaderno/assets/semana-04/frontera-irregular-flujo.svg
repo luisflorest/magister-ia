@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="t-front d-front">
+  <title id="t-front">La frontera irregular en ofimática y cómo medir el ahorro neto real</title>
+  <desc id="d-front">Infografía editorial comparando tareas donde los asistentes de oficina rinden bien frente a tareas donde empeoran calidad o tiempo total al sumar correcciones, más la fórmula del tiempo neto real.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .ok { fill: #f4fbf9; stroke: #0d736f; stroke-width: 1.6; }
+      .warn { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .bar { fill: #142236; }
+      .title { font: 700 16.5px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 12.5px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .sub { font: 400 12.5px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="430" rx="14"/>
+  <text class="kicker" x="32" y="38">SECCIONES 4 Y 5 · EVIDENCIA EMPÍRICA Y MEDICIÓN</text>
+  <text class="h1" x="32" y="66">Donde rinde la IA en oficina y cómo evitar el espejismo del ahorro</text>
+
+  <!-- Left: Inside frontier -->
+  <rect class="ok" x="32" y="88" width="416" height="218" rx="12"/>
+  <rect x="52" y="106" width="218" height="22" rx="11" fill="#d8f0eb"/>
+  <text x="64" y="121" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#09524e">DENTRO DE LA FRONTERA · SÍ RINDE</text>
+  <text class="title" x="52" y="152">Síntesis, borradores y revisión guiada</text>
+  <text class="sub" x="52" y="178">• Resumir hilos largos de correos o minutas de mesas.</text>
+  <text class="sub" x="52" y="202">• Redactar correos desde tus puntos clave y tono.</text>
+  <text class="sub" x="52" y="226">• Cotejar una ficha pre-FUID contra tu checklist explícito.</text>
+  <text class="lbl" x="52" y="262" style="fill:#09524e">Evidencia BCG (2023): +12% tareas, 25% más rápido,</text>
+  <text class="sub" x="52" y="282" style="fill:#09524e">+40% calidad dentro de la frontera (con revisión humana).</text>
+
+  <!-- Right: Outside frontier -->
+  <rect class="warn" x="472" y="88" width="416" height="218" rx="12"/>
+  <rect x="492" y="106" width="234" height="22" rx="11" fill="#fae6d9"/>
+  <text x="504" y="121" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#8c3a12">FUERA DE LA FRONTERA · CUIDADO</text>
+  <text class="title" x="492" y="152">Cifras en Excel y láminas sin supervisión</text>
+  <text class="sub" x="492" y="178">• Análisis y cálculos en Excel: errores de rango o denominador.</text>
+  <text class="sub" x="492" y="202">• Presentaciones complejas: rápidas pero de menor calidad.</text>
+  <text class="sub" x="492" y="226">• Reglas críticas o datos sensibles sin validación externa.</text>
+  <text class="lbl" x="492" y="262" style="fill:#8c3a12">Piloto DBT Reino Unido (2025): Excel más lento y peor;</text>
+  <text class="sub" x="492" y="282" style="fill:#8c3a12">BCG: −19 pts de acierto fuera de la frontera.</text>
+
+  <!-- Bottom formula banner -->
+  <rect class="bar" x="32" y="324" width="856" height="82" rx="12"/>
+  <text x="56" y="352" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1" fill="#7de2d8">REGLA DE MEDICIÓN DEL FLUJO DOCUMENTADO</text>
+  <text x="56" y="382" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fffdf8">Ahorro neto real  =  Tiempo sin IA  −  (Tiempo con IA  +  Tiempo de corrección y cotejo)</text>
+</svg>

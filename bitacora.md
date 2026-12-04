@@ -4,7 +4,7 @@ Se actualiza al cierre de cada semana con el bloque que entrega el tutor. Vive e
 
 ## Estado actual
 
-- Semana en curso: 1 (diagnóstico hecho el 13-11; apunte de estudio entregado el 17-11; falta sesión de preguntas, práctica, entregable y quiz). Apuntes de las semanas 2 (19-11) y 3 (22-11) entregados por adelantado; apuntes de las semanas 4 a 20 generados el 22-11 como versión preliminar.
+- Semana en curso: 1 (diagnóstico hecho el 13-11; apunte de estudio entregado el 17-11; falta sesión de preguntas, práctica, entregable y quiz). Apuntes de las semanas 1 a 4 (Bloque 1 completo) en versión definitiva y Edición interactiva web (S4 verificada el 04-12-2026); apuntes de las semanas 5 a 20 en versión preliminar del 22-11.
 - Herramienta de la última sesión: Claude (22-11-2026)
 - Brechas que arrastro: mecanismo de LLM y calibración; sobreajuste vs. deriva y métricas con clases desbalanceadas; inyección de prompt; CLAUDE.md/AGENTS.md vs. skill; activación de skills por description; evaluación y regresión; API vs. webhook y JSON; n8n desde cero; etapas de RAG; temas en Copilot Studio; acotar alcance del proyecto final.
 - Patrón detectado: buen criterio de riesgo, permisos y gobierno; débil en fundamentos técnicos y vocabulario. Error recurrente: usar "instruirle a la IA" como control.

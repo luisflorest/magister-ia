@@ -21,7 +21,10 @@ const slug = value => fold(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 const compact = value => value.replace(/\s+/g, ' ').trim();
 const lawUrl = 'https://www.bcn.cl/leychile/navegar?idNorma=1230520';
 const lawNote = 'La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.';
-const interactiveWeek = week => ['01', '02', '03'].includes(week);
+const weekFourDate = '04-12-2026';
+const workIqUrl = 'https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq-api-overview';
+const workIqNote = 'Work IQ está incluido en Microsoft 365 Copilot (Premium). El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits.';
+const interactiveWeek = week => ['01', '02', '03', '04'].includes(week);
 
 function externalLink(url, label = url) {
   if (!/^https?:\/\//i.test(url)) return escapeHtml(label);
@@ -272,6 +275,10 @@ ${body.map(({ id: rowId, cells }) => `      <tr${rowId ? ` id="${rowId}"` : ''}>
 function renderWordTable(table, context, caption) {
   if (noteTable(table)) {
     const [first, ...rest] = table.rows[0].cells[0].blocks;
+    if (context.week === '04' && first?.text.startsWith('PENDIENTE DE LA BITÁCORA: LA FUNCIÓN')) {
+      return `<div class="study-note"><p><strong>Work IQ y Copilot Credits</strong></p>
+<p>Microsoft usa Work IQ junto con Microsoft Graph para incorporar contexto de trabajo. ${escapeHtml(workIqNote)} ${externalLink(workIqUrl, 'Documentación de Microsoft Learn')}.</p></div>`;
+    }
     const label = first?.kind === 'p' && !first.list && first.text === first.text.toLocaleUpperCase('es-CL');
     const note = label ? `<p><strong>${escapeHtml(first.text)}</strong></p>${renderBlocks(rest, context)}`
       : renderBlocks(table.rows[0].cells[0].blocks, context);
@@ -294,7 +301,8 @@ function renderWordTable(table, context, caption) {
   }));
   return responsiveTable({
     id: `tbl-w${context.week}-${number}`,
-    caption: caption ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
+    caption: (context.week === '04' ? caption?.replace(/^Tabla \d+\b/i, `Tabla ${number}`) : caption)
+      ?? `Tabla ${number}. ${context.title.replace(/^\d+\.\s*/, '')}`,
     header,
     body,
     glossaryTable: interactiveWeek(context.week) && Boolean(context.glossary),
@@ -500,6 +508,10 @@ function bibliographyHtml(bibliography, blocks, context) {
     return { title: label, entries: entries.map(entry =>
       /^(Tus Datos Protegidos|The Next Security)\b/.test(entry[0]) ? [...entry, historicalNote] : entry) };
   });
+  if (context.week === '04') {
+    categories.unshift({ title: 'Videos', entries: weekFourVideos.map(({ id, title, description }) =>
+      [title, description, `https://www.youtube.com/watch?v=${id}`]) });
+  }
   const titlesByUrl = new Map();
   const titles = [];
   for (const { entries } of categories) {
@@ -551,8 +563,11 @@ function bibliographyHtml(bibliography, blocks, context) {
   <h3>${escapeHtml(bibliography.routeTitle)}</h3>
   <ol>${route.join('\n')}</ol>
 </div>
-${bibliography.source ? `<p class="study-source">${escapeHtml(bibliography.source)}</p>` : ''}
-${renderBlocks(intro, context)}
+${bibliography.source ? `<p class="study-source">${escapeHtml(context.week === '04'
+    ? 'Fuente: Apunte_Semana04_OfimaticaConIA_20261122.docx · Enlaces verificados el 22-11-2026 · Videos oficiales y Work IQ verificados el 04-12-2026' : bibliography.source)}</p>` : ''}
+${context.week === '04'
+    ? '<p>Recursos verificados en internet (base 22-11-2026; videos de Microsoft Mechanics y Stanford Digital Economy Lab más licenciamiento Work IQ verificados el 04-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.</p>'
+    : renderBlocks(intro, context)}
 <div class="accordion bib-accordion" id="${accordionId}" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -709,7 +724,10 @@ ${cycleSteps.map(([id, label], index) => `    <li><label><input type="checkbox" 
 function quizHtml(blocks, context) {
   const questions = blocks.filter(block => block.list?.tag === 'ol');
   if (questions.length !== 10) throw new Error(`Semana ${context.week}: ${questions.length} preguntas de autoevaluación`);
-  const other = blocks.filter(block => !questions.includes(block));
+  const other = blocks.filter(block => !questions.includes(block)
+    && !(context.week === '04' && block.text?.startsWith('Respóndelas sin mirar el apunte')));
+  const tutorNote = context.week === '04'
+    ? ' Lleva a la sesión con el tutor las preguntas que no puedas explicar en dos o tres frases.' : '';
   return `<section class="study-chapter accordion" id="autoevaluacion" aria-labelledby="autoeval-heading">
   <div class="section-head-row">
     <h2 id="autoeval-heading">Autoevaluación</h2>
@@ -718,7 +736,7 @@ function quizHtml(blocks, context) {
       <span class="collapse">Cerrar todas</span>
     </button>
   </div>
-  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
+  <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.${tutorNote}</p>
 ${renderBlocks(other, context)}
 ${questions.map((question, index) => {
     const key = `w${context.week}-q${index + 1}`;
@@ -742,7 +760,11 @@ function tutorHtml(blocks, context) {
   const index = blocks.findIndex(block => block.kind === 'table' && noteTable(block)
     && /^PROMPT PARA LA SESI[OÓ]N/i.test(cellText(block.rows[0].cells[0])));
   if (index < 0) throw new Error(`Semana ${context.week}: falta el prompt del tutor`);
-  const prompt = blocks[index].rows[0].cells[0].blocks.slice(1).map(block => block.text).join('\n\n');
+  const sourcePrompt = blocks[index].rows[0].cells[0].blocks.slice(1).map(block => block.text).join('\n\n');
+  const prompt = context.week === '04' ? sourcePrompt.replace(
+    'Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.',
+    `Usa la edición verificada el ${weekFourDate}. Revisa si Microsoft 365 Copilot cambió desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial.`,
+  ) : sourcePrompt;
   if (!prompt) throw new Error(`Semana ${context.week}: prompt vacío`);
   const id = `prompt-w${context.week}`;
   return `<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
@@ -842,6 +864,33 @@ function visualsBySection(week, originals) {
       })],
     ]);
   }
+  if (week === '04') {
+    return new Map([
+      ['3.2', visual({
+        id: 'visual-permisos', title: 'Capas de permisos y sobreexposición en SharePoint',
+        cards: [
+          ['Identidad corporativa', 'La cuenta de Microsoft Entra identifica a la persona y sus grupos.'],
+          ['Permisos de SharePoint', 'Los permisos del sitio, de la biblioteca y del archivo determinan qué contenido puede consultar.'],
+          ['Confidencialidad', 'Las etiquetas de Microsoft Purview pueden imponer restricciones de acceso y uso.'],
+          ['Sobreexposición', 'Un permiso demasiado amplio puede hacer que Copilot recupere un archivo accesible que no se quería compartir.'],
+        ],
+        caption: 'Antes de activar Copilot con datos de trabajo, revisa los grupos, los enlaces compartidos y las etiquetas de los documentos.',
+      })],
+      ['5', visual({
+        id: 'visual-flujo', title: 'Anatomía de un flujo documentado de 7 campos', heading: 'h3',
+        cards: [
+          ['Tarea y frecuencia', 'Describe qué se hace, cada cuánto y quién usa el resultado.'],
+          ['Herramienta y licencia', 'Registra el asistente autorizado, la licencia y la cuenta.'],
+          ['Entrada y clasificación', 'Identifica el insumo y su clase de dato según la Semana 3.'],
+          ['Prompt', 'Deja el texto completo con objetivo, contexto, fuentes y expectativas.'],
+          ['Revisión', 'Define quién coteja el borrador y qué verifica contra el original.'],
+          ['Medición', 'Anota el tiempo sin IA, el tiempo con IA y la corrección. Registra los errores.'],
+          ['Riesgos', 'Documenta qué puede fallar y qué control detecta el error antes de usar el resultado.'],
+        ],
+        caption: 'Usa la ficha para que otra persona pueda repetir el flujo y comprobar su ahorro neto.',
+      })],
+    ]);
+  }
   return new Map();
 }
 
@@ -883,7 +932,7 @@ function readWeek(course, entry) {
   return {
     week, number, title, weekTitle: entry[1], planContent: entry[2], deliverable: entry[3],
     subtitle: front.find(block => block.style === 'Subtitle')?.text ?? entry[2],
-    wordTitle, info, date: info.FECHA?.match(/\d{1,2}-\d{2}-\d{4}/)?.[0] ?? 'sin dato',
+    wordTitle, info, date: week === '04' ? weekFourDate : info.FECHA?.match(/\d{1,2}-\d{2}-\d{4}/)?.[0] ?? 'sin dato',
     bibliography: readBibliography(read(join(folder, `Enlaces_Semana${week}.txt`))),
     sections: sectionsByHeading(blocks),
     extras: Array.from(legacy.matchAll(/<section class="(?:flow|case|takeaway)"[^>]*>[^]*?<\/section>/g),
@@ -906,6 +955,8 @@ const pilotArtwork = {
     'Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases.'],
   '03': ['hero-gobierno.svg', 920, 512,
     'Los cuatro pilares del marco NIST rodean los datos bancarios, protegidos por controles técnicos y normas chilenas.'],
+  '04': ['hero-ofimatica.svg', 920, 512,
+    'Un documento autorizado pasa por un borrador asistido con IA y una revisión humana cuyo tiempo se mide.'],
 };
 
 function pilotHero({ week, eyebrow, title, lead, extra }) {
@@ -1063,7 +1114,123 @@ const weekThreeExtras = new Map([
     'Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles.')],
 ]);
 
-const pilotExtras = { '01': weekOneExtras, '02': weekTwoExtras, '03': weekThreeExtras };
+const weekFourVideos = [
+  {
+    id: 'F1ARVMTBAak',
+    title: 'Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot & Purview)',
+    description: 'Revisa cómo los controles de Microsoft Purview ayudan a detectar y limitar la sobreexposición.',
+  },
+  {
+    id: 'dPJ6Bxsky0s',
+    title: 'Stanford Digital Economy Lab · Ethan Mollick: "Navigating the Jagged Technological Frontier"',
+    description: 'Ethan Mollick explica por qué conviene medir el desempeño de la IA tarea por tarea.',
+  },
+];
+
+const weekFourExtras = new Map([
+  ['3.2', `${editorialFigure('04', 'niveles-copilot-oversharing',
+    'Tres niveles de Copilot y un archivo de SharePoint expuesto por permisos demasiado amplios.',
+    'La sobreexposición empieza en el permiso. Revisa quién puede acceder al contenido y aplica las etiquetas que correspondan.')}
+${youtubeFacade(weekFourVideos[0].id, weekFourVideos[0].title, 'Inglés · subt. ES', weekFourVideos[0].description)}`],
+  ['4', `${editorialFigure('04', 'frontera-irregular-flujo',
+    'Ejemplos de tareas de oficina a ambos lados de la frontera irregular y cálculo del ahorro neto.',
+    'Descuenta el tiempo de preparación con IA y el de corrección del tiempo que habría tomado la tarea sin IA.')}
+${youtubeFacade(weekFourVideos[1].id, weekFourVideos[1].title, 'Inglés · subt. ES', weekFourVideos[1].description)}
+<section class="interactive-lab" data-sim="roi-ofimatica" aria-labelledby="sim-roi-title">
+  <span class="lab-kicker">Laboratorio interactivo · Frontera irregular y medición real</span>
+  <h4 id="sim-roi-title">Calcula el ahorro neto real incluyendo la corrección</h4>
+  <p class="lab-prompt">Elige una tarea de oficina bancaria y ajusta los tiempos reales para comprobar si el ahorro sobrevive a la revisión humana.</p>
+  <div class="roi-presets" role="group" aria-label="Elegir tarea bancaria" data-roi-presets></div>
+  <div class="roi-sliders">
+    <div class="roi-slider-row">
+      <label for="roi-base">Tiempo sin IA: <strong data-roi-base-val>45 min</strong></label>
+      <input id="roi-base" type="range" min="10" max="120" step="5" value="45" data-roi-base>
+    </div>
+    <div class="roi-slider-row">
+      <label for="roi-ai">Preparación con IA: <strong data-roi-ai-val>10 min</strong></label>
+      <input id="roi-ai" type="range" min="2" max="90" step="1" value="10" data-roi-ai>
+    </div>
+    <div class="roi-slider-row">
+      <label for="roi-review">Revisión y corrección humana: <strong data-roi-review-val>12 min</strong></label>
+      <input id="roi-review" type="range" min="0" max="90" step="1" value="12" data-roi-review>
+    </div>
+  </div>
+  <div class="sim-metrics" data-roi-metrics></div>
+  <p class="lab-feedback" data-roi-feedback role="status" aria-live="polite"></p>
+</section>`],
+  ['5', `<section class="interactive-lab" data-sim="flow-builder" aria-labelledby="sim-flow-title">
+  <span class="lab-kicker">Laboratorio interactivo · Entregable de la semana</span>
+  <h4 id="sim-flow-title">Construye y valida una ficha de flujo documentado</h4>
+  <p class="lab-prompt">Completa los 7 campos de la tabla, revisa las alertas de gobierno (S3) y copia tu ficha lista en Markdown para el portafolio.</p>
+  <div class="flow-form" data-flow-form>
+    <div class="flow-grid">
+      <label class="flow-field"><span>1. Tarea y frecuencia</span><input type="text" data-flow-field="tarea" value="Resumen de minuta semanal de mesa de demanda (1 vez por semana)"></label>
+      <label class="flow-field"><span>2. Herramienta y licencia</span>
+        <select data-flow-field="herramienta">
+          <option value="copilot-basic" selected>Copilot Chat (Basic · cuenta corporativa)</option>
+          <option value="copilot-premium">Microsoft 365 Copilot (Premium · corporativa)</option>
+          <option value="copilot-free">Copilot gratuito (cuenta personal)</option>
+          <option value="gemini-personal">Gemini / ChatGPT (cuenta personal)</option>
+        </select>
+      </label>
+      <label class="flow-field"><span>3. Clasificación del dato (S3)</span>
+        <select data-flow-field="clase">
+          <option value="publica">Pública / Ficticia (práctica)</option>
+          <option value="interna" selected>Interna (minutas, procedimientos)</option>
+          <option value="confidencial">Confidencial (estrategia, metas inéditas)</option>
+          <option value="restringida">Restringida (clientes, secreto bancario)</option>
+        </select>
+      </label>
+      <label class="flow-field"><span>6. Medición (sin IA / con IA / corrección)</span><input type="text" data-flow-field="medicion" value="40 min sin IA → 8 min con IA + 12 min cotejo (ahorro neto: 20 min)"></label>
+    </div>
+    <label class="flow-field"><span>4. Prompt (objetivo, contexto, fuentes y expectativas)</span><textarea rows="3" data-flow-field="prompt">Resume los acuerdos de &lt;minuta&gt; en tabla con responsable y fecha. Usa solo el texto adjunto; si falta responsable o fecha, escribe «sin dato».</textarea></label>
+    <label class="flow-field"><span>5. Revisión humana contra el original</span><input type="text" data-flow-field="revision" value="Cotejar cada acuerdo, responsable y plazo con las notas originales antes de circular."></label>
+    <label class="flow-field"><span>7. Riesgos y control de detección</span><input type="text" data-flow-field="riesgos" value="Riesgo de omitir un acuerdo o asignar mal un responsable; se mitiga con revisión línea por línea y etiqueta de confidencialidad."></label>
+  </div>
+  <ul class="flow-alerts" data-flow-alerts aria-live="polite"></ul>
+  <div class="prompt-score-row">
+    <span class="prompt-score-label" data-flow-status>Ficha lista para exportar</span>
+    <button type="button" class="btn-primary" data-flow-copy>Copiar ficha en Markdown</button>
+  </div>
+  <pre class="prompt-preview" data-flow-preview></pre>
+</section>`],
+  ['6', `<section class="interactive-lab" data-sim="block1-exam" aria-labelledby="sim-exam-title">
+  <span class="lab-kicker">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>
+  <h4 id="sim-exam-title">Práctica a libro cerrado: 12 preguntas integradoras</h4>
+  <p class="lab-prompt">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>
+  <div class="exam-toolbar">
+    <span class="exam-counter" data-exam-counter role="status" aria-live="polite">Pregunta 1 de 12 · Semana 1</span>
+    <div class="exam-timer-group">
+      <span class="exam-timer" data-exam-timer aria-live="off">01:30</span>
+      <button type="button" class="btn-secondary" data-exam-timer-toggle>Iniciar 90 s</button>
+      <button type="button" class="btn-secondary" data-exam-timer-reset>Reiniciar</button>
+    </div>
+  </div>
+  <div class="exam-card" data-exam-card>
+    <span class="exam-week-tag" data-exam-week-tag>Semana 1 · Fundamentos I</span>
+    <p class="exam-question" data-exam-question></p>
+    <details class="exam-rubric" data-exam-rubric>
+      <summary>Ver criterios de nota 5 y nota 7 (rúbrica)</summary>
+      <div class="details-body" data-exam-rubric-body></div>
+    </details>
+    <div class="scenario-options exam-ratings" role="group" aria-label="Autoevaluar respuesta oral" data-exam-ratings>
+      <button type="button" class="option-btn" data-exam-rate="logrado" aria-pressed="false">✓ Logrado (≥ 5,5)</button>
+      <button type="button" class="option-btn" data-exam-rate="medias" aria-pressed="false">~ A medias (4,5–5,4)</button>
+      <button type="button" class="option-btn" data-exam-rate="repasar" aria-pressed="false">✕ Repasar (&lt; 4,5)</button>
+    </div>
+  </div>
+  <div class="exam-nav">
+    <button type="button" class="btn-secondary" data-exam-prev>Anterior</button>
+    <button type="button" class="btn-secondary" data-exam-next>Siguiente</button>
+    <button type="button" class="btn-primary" data-exam-copy>Copiar resumen de brechas</button>
+  </div>
+  <p class="lab-feedback" data-exam-summary role="status" aria-live="polite"></p>
+</section>`],
+]);
+
+const pilotExtras = {
+  '01': weekOneExtras, '02': weekTwoExtras, '03': weekThreeExtras, '04': weekFourExtras,
+};
 
 const pilotHints = {
   '01': {
@@ -1090,6 +1257,12 @@ const pilotHints = {
     8: 'Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.',
     9: 'Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.',
   },
+  '04': {
+    2: 'Distingue lo que Copilot Chat puede leer en el contexto abierto de lo que exigiría una búsqueda automática en el buzón. Piensa cómo reunir insumos autorizados para el resumen.',
+    3: 'Imagina un archivo de SharePoint compartido por error con toda la organización. Distingue respetar los permisos vigentes de comprobar que estén bien asignados.',
+    4: 'Separa el tiempo que las personas declaran haber ahorrado de una medición comparable. ¿Cómo medirías el tiempo total y la calidad para una misma tarea?',
+    5: 'Elige qué campos cotejarías con cada correo original antes de circular el resumen. Para cada error posible, identifica una forma de detectarlo.',
+  },
 };
 
 const pilotJumps = {
@@ -1104,6 +1277,13 @@ const pilotJumps = {
     ['visual-triada', 'Tríada letal'],
     ['sim-data-title', 'Clasificador de datos'],
     ['sim-control-title', 'Instrucciones y controles'],
+  ],
+  '04': [
+    ['visual-permisos', 'Permisos en SharePoint'],
+    ['visual-flujo', 'Ficha de flujo documentado'],
+    ['sim-roi-title', 'Calculadora de ahorro neto'],
+    ['sim-flow-title', 'Constructor de fichas'],
+    ['sim-exam-title', 'Simulador de examen oral'],
   ],
 };
 
@@ -1161,7 +1341,7 @@ function weekHtml(entry, entries, originals, items) {
     type, week, weekTitle, title, snippet: compact(snippet), url: file + (id ? '#' + id : ''),
   });
   indexItem('week', title, `${subtitle} · ${entry.planContent}`);
-  const preliminary = number >= 4;
+  const preliminary = !pilot;
   let prelim = '';
   const content = sections.map(section => {
     let blocks = section.blocks;
@@ -1173,12 +1353,21 @@ function weekHtml(entry, entries, originals, items) {
       : (blocks.find(block => block.kind === 'p' && !block.style)?.text ?? textTitle);
     indexItem('chapter', textTitle, introduction, id);
 
-    if (preliminary && id === 'capitulo-1') {
+    if (number >= 4 && id === 'capitulo-1') {
       const prelimBlock = blocks.find(block => block.kind === 'table' && noteTable(block)
         && /^VERSI[OÓ]N PRELIMINAR/i.test(cellText(block.rows[0].cells[0])));
       if (!prelimBlock) throw new Error(`Semana ${week}: falta el aviso de versión preliminar`);
-      prelim = renderWordTable(prelimBlock, context).replace('class="study-note"', 'class="prelim-banner" role="note"');
+      if (preliminary) {
+        prelim = renderWordTable(prelimBlock, context).replace('class="study-note"', 'class="prelim-banner" role="note"');
+      }
       blocks = blocks.filter(block => block !== prelimBlock);
+    }
+    if (week === '04' && id === 'capitulo-6') {
+      blocks = blocks.map(block => {
+        if (!block.text?.startsWith('Semana 3: Ley 21.719,')) return block;
+        const text = block.text.replace('Ley 21.719', 'Ley 21.719 / Ley 21.855 (vigencia 15-10-2027)');
+        return { ...block, text, runs: [{ text }] };
+      });
     }
 
     const chapterNumber = /^capitulo-(\d+)$/.exec(id)?.[1];
@@ -1250,13 +1439,23 @@ ${cards ? pilotGlossary(week, chapterBody, cards) : chapterBody}${footer}
   });
 
   const status = preliminary ? 'Versión preliminar' : 'Apunte completo';
+  let update = '';
   if (week === '03') {
     indexItem('chapter', 'Ley N° 21.855 y nueva vigencia de la Ley 21.719', lawNote, 'actualizacion-ley-21855');
-  }
-  const update = week === '03' ? `<div class="update-banner" role="note" id="actualizacion-ley-21855">
+    update = `<div class="update-banner" role="note" id="actualizacion-ley-21855">
   <p><strong>Verificación oficial del 03-12-2026</strong></p>
   <p>${escapeHtml(lawNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
-</div>` : '';
+</div>`;
+  }
+  if (week === '04') {
+    const blockNote = 'El Bloque 1 incorpora la Ley N° 21.855, que posterga la vigencia de la Ley 21.719 al 15-10-2027.';
+    indexItem('chapter', 'Verificación de Copilot, Work IQ y Ley N° 21.855', `${workIqNote} ${blockNote}`, 'actualizacion-w04');
+    update = `<div class="update-banner" role="note" id="actualizacion-w04">
+  <p><strong>Verificación del ${weekFourDate}</strong></p>
+  <p>${escapeHtml(workIqNote)} ${externalLink(workIqUrl, 'Documentación de Microsoft Learn')}.</p>
+  <p>${escapeHtml(blockNote)} ${externalLink(lawUrl, 'Texto oficial en LeyChile')}.</p>
+</div>`;
+  }
   const badges = `<div class="hero-badges">
   <span class="week-badge ${preliminary ? 'badge-prelim' : 'badge-complete'}">${status}</span>
   <span class="hero-badge">${escapeHtml(info.LECTURA ?? 'sin dato')} de lectura</span>
@@ -1568,7 +1767,7 @@ function build() {
   const items = [];
   const files = entries.map(entry => [`semana-${entry.week}.html`, weekHtml(entry, entries, originals, items)]);
   files.push(['index.html', indexHtml(entries)], ['bitacora.html', bitacoraHtml(log, entries[0])]);
-  files.push(['busqueda.json', JSON.stringify({ generatedAt: '2026-12-03', items }, null, 2) + '\n']);
+  files.push(['busqueda.json', JSON.stringify({ generatedAt: '2026-12-04', items }, null, 2) + '\n']);
   mkdirSync(output, { recursive: true });
   for (const [name, content] of files) writeFileSync(join(output, name), content, 'utf8');
   console.log(`Generados 20 apuntes, la malla, la bitácora y ${items.length} resultados de búsqueda.`);

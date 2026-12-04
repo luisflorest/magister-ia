@@ -4,6 +4,7 @@ Cada cambio al diseño del curso, a las instrucciones de los tutores o a la memo
 
 | Fecha | Herramienta | Qué cambió | Archivos | ¿Copiado a Claude? | ¿Copiado a ChatGPT? |
 | --- | --- | --- | --- | --- | --- |
+| 04-12-2026 | Antigravity + Orchestra | Cierre completo Bloque 1 (S1–S4) en Edición interactiva: Semana 4 graduada a definitiva con verificación Work IQ / Copilot Credits, 3 SVGs, 2 videos oficiales y 3 laboratorios (Ahorro neto, Ficha de flujo Markdown, Simulador de examen oral Bloque 1) + bibliografía en acordeón sin duplicados | 03 Memoria/bitacora.md, registro-cambios.md, repo magister-ia (cuaderno/, scripts/) | Pendiente | Pendiente |
 | 03-12-2026 | Antigravity + Orchestra | Verificación oficial Ley 21.855 (postergación Ley 21.719 al 15-10-2027); sincronización completa v1.1 al repo GitHub; rediseño web con Modern Web Guidance y generación de las 20 semanas + bitácora y buscador global | 03 Memoria/bitacora.md, registro-cambios.md, repo magister-ia (cuaderno/, scripts/) | Pendiente | Pendiente |
 | 22-11-2026 | Claude | Apuntes preliminares de las semanas 4 a 20 y sus enlaces; bitácora actualizada | 04 Apuntes del Curso/Semana 04 a 20, Enlaces_Todas_las_semanas.txt, 03 Memoria/bitacora.md | Bitácora: sí | Bitácora: pendiente |
 | 22-11-2026 | Claude | Apunte de la semana 3 y sus enlaces; bitácora actualizada | 04 Apuntes del Curso/Semana 03 - Gobierno y seguridad, Enlaces_Todas_las_semanas.txt, 03 Memoria/bitacora.md | Bitácora: sí | Bitácora: pendiente |
