@@ -1732,10 +1732,10 @@
     const ttsBar = document.querySelector("[data-tts-bar]");
     if (!ttsBar) return;
 
-    const toggleBtn = ttsBar.querySelector("[data-tts-toggle]");
-    const labelEl = ttsBar.querySelector("[data-tts-label]");
-    const stopBtn = ttsBar.querySelector("[data-tts-stop]");
-    const rateBtn = ttsBar.querySelector("[data-tts-rate]");
+    const primaryToggleBtn = ttsBar.querySelector("[data-tts-toggle]");
+    const toggleButtons = Array.from(document.querySelectorAll("[data-tts-toggle]"));
+    const stopButtons = Array.from(document.querySelectorAll("[data-tts-stop]"));
+    const rateButtons = Array.from(document.querySelectorAll("[data-tts-rate]"));
     const statusBar = document.querySelector("[data-tts-status-bar]");
     const statusText = document.querySelector("[data-tts-status]");
     const announceEl = document.querySelector("[data-tts-announce]");
@@ -1749,7 +1749,7 @@
       window.speechSynthesis !== null &&
       typeof window.SpeechSynthesisUtterance === "function";
 
-    if (!supported || !article || !toggleBtn) {
+    if (!supported || !article || !primaryToggleBtn) {
       ttsBar.hidden = true;
       if (statusBar) statusBar.hidden = true;
       for (const btn of sectionButtons) btn.hidden = true;
@@ -1806,11 +1806,13 @@
     const formatRate = (rate) => `${String(rate).replace(".", ",")}×`;
 
     const syncRateButton = () => {
-      if (!rateBtn) return;
+      if (!rateButtons.length) return;
       const rate = RATES[rateIndex];
       const text = formatRate(rate);
-      rateBtn.textContent = text;
-      rateBtn.setAttribute("aria-label", `Velocidad de lectura: ${text}`);
+      for (const btn of rateButtons) {
+        btn.textContent = text;
+        btn.setAttribute("aria-label", `Velocidad de lectura: ${text}`);
+      }
     };
 
     const pickSpanishVoice = () => {
@@ -1990,18 +1992,23 @@
 
     const syncUI = (customMessage = null) => {
       const state = isPlaying ? "playing" : isPaused ? "paused" : "idle";
-      toggleBtn.dataset.ttsState = state;
-      if (labelEl) {
-        if (isPlaying) labelEl.textContent = "Pausar";
-        else if (isPaused) labelEl.textContent = "Continuar";
-        else labelEl.textContent = "Escuchar";
-      }
-      toggleBtn.setAttribute(
-        "aria-label",
-        isPlaying ? "Pausar lectura en voz alta" : isPaused ? "Continuar lectura en voz alta" : "Escuchar lectura en voz alta"
-      );
+      const labelText = isPlaying ? "Pausar" : isPaused ? "Continuar" : "Escuchar";
+      const ariaLabel = isPlaying
+        ? "Pausar lectura en voz alta"
+        : isPaused
+          ? "Continuar lectura en voz alta"
+          : "Escuchar lectura en voz alta";
 
-      if (stopBtn) stopBtn.hidden = !isPlaying && !isPaused;
+      for (const btn of toggleButtons) {
+        btn.dataset.ttsState = state;
+        const label = btn.querySelector("[data-tts-label]");
+        if (label) label.textContent = labelText;
+        btn.setAttribute("aria-label", ariaLabel);
+      }
+
+      for (const btn of stopButtons) {
+        btn.hidden = !isPlaying && !isPaused;
+      }
 
       const currentItem = queue[currentIndex] || null;
       const activeSectionId = isPlaying || isPaused ? (currentItem?.sectionId || activeScopeId) : null;
@@ -2162,27 +2169,33 @@
       }
     };
 
-    toggleBtn.addEventListener("click", () => {
-      if (isPlaying) {
-        pausePlayback();
-      } else if (isPaused && queue.length) {
-        announce("Reanudando lectura.");
-        speakFromCurrent();
-      } else {
-        startScope(null);
-      }
-    });
+    for (const btn of toggleButtons) {
+      btn.addEventListener("click", () => {
+        if (isPlaying) {
+          pausePlayback();
+        } else if (isPaused && queue.length) {
+          announce("Reanudando lectura.");
+          speakFromCurrent();
+        } else {
+          startScope(null);
+        }
+      });
+    }
 
-    if (stopBtn) {
-      stopBtn.addEventListener("click", () => {
-        toggleBtn.focus();
+    for (const btn of stopButtons) {
+      btn.addEventListener("click", () => {
+        try {
+          primaryToggleBtn.focus({ preventScroll: true });
+        } catch {
+          primaryToggleBtn.focus();
+        }
         stopPlayback(null);
         announce("Lectura detenida.");
       });
     }
 
-    if (rateBtn) {
-      rateBtn.addEventListener("click", () => {
+    for (const btn of rateButtons) {
+      btn.addEventListener("click", () => {
         rateIndex = (rateIndex + 1) % RATES.length;
         try {
           window.localStorage.setItem(RATE_STORAGE_KEY, String(RATES[rateIndex]));

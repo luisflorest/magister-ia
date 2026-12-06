@@ -1618,17 +1618,21 @@ html[data-focus-mode="true"] .lesson-layout > .lesson-column {
 }
 
 .tts-status-bar {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 0.5rem);
+  z-index: 45;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem 0.85rem;
+  gap: 0.45rem 0.75rem;
   margin-block: -0.95rem 1.45rem;
-  padding: 0.5rem 0.85rem;
-  background: var(--bg-teal-tint);
-  border: 1px solid var(--border-subtle);
-  border-inline-start: 3px solid var(--accent);
+  padding: 0.55rem 0.85rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 4px solid var(--accent);
   border-radius: var(--radius-md);
+  box-shadow: 0 8px 22px var(--shadow-color);
   font-size: 0.84rem;
   color: var(--ink-primary);
 }
@@ -1644,6 +1648,7 @@ html[data-focus-mode="true"] .lesson-layout > .lesson-column {
 
 .tts-nav-group {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem;
 }
@@ -1657,7 +1662,7 @@ html[data-focus-mode="true"] .lesson-layout > .lesson-column {
   background: var(--bg-teal-tint);
   border-radius: var(--radius-sm);
   box-shadow: -0.55rem 0 0 var(--bg-teal-tint), 0.35rem 0 0 var(--bg-teal-tint), inset 3px 0 0 var(--accent);
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 9.5rem;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 

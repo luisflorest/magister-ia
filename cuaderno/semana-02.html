@@ -117,9 +117,15 @@
     <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
       <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
       <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
-      <div class="tts-nav-group" role="group" aria-label="Saltar párrafos">
+      <div class="tts-nav-group" role="group" aria-label="Controles de lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn tts-step-btn" data-tts-toggle data-tts-state="idle" aria-label="Pausar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Pausar</span>
+        </button>
         <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
         <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+        <button type="button" class="comfort-btn tts-rate-btn tts-step-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+        <button type="button" class="comfort-btn tts-stop-btn tts-step-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
       </div>
     </div>
     <article class="reading" aria-label="Material de estudio" lang="es-CL">
