@@ -1734,6 +1734,53 @@ progress::-moz-progress-bar {
   margin-block-start: 1rem;
 }
 
+.sync-panel {
+  margin-block-start: 1.15rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+
+.sync-panel h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.sync-hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.sync-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#sync-key-input {
+  flex: 1 1 220px;
+  min-inline-size: 0;
+  padding: 0.48rem 0.78rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+#sync-key-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#sync-now-btn[hidden],
+#sync-disconnect-btn[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    Index Curriculum Blocks & Week Cards (6 Curated Block Accents)
    ========================================================================== */
@@ -4910,6 +4957,7 @@ dialog::backdrop {
   .flow-field input,
   .flow-field select,
   .flow-field textarea,
+  #sync-key-input,
   .flow-alerts li,
   .exam-timer,
   .exam-card,
@@ -5021,6 +5069,7 @@ dialog::backdrop {
   .neighbors,
   .reading-progress,
   .progress-actions,
+  .sync-panel,
   .copy-prompt-btn,
   [data-prompt-copy],
   [data-flow-copy],

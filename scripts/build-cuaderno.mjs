@@ -1319,6 +1319,18 @@ const progressControls = `<div class="progress-actions">
   <button id="reset-progress" class="btn-secondary" type="button" command="show-modal" commandfor="reset-progress-dialog">Reiniciar avance</button>
 </div>
 <p id="progress-status" class="progress-meta" role="status" aria-live="polite"></p>
+<div class="sync-panel" id="cloud-sync-panel">
+  <h3>Sincronización entre dispositivos (PC ↔ celular)</h3>
+  <p class="sync-hint">Ingresa tu clave personal en cada dispositivo para mantener tu avance sincronizado en la nube.</p>
+  <form id="cloud-sync-form" class="sync-form">
+    <label class="sr-only" for="sync-key-input">Clave personal de sincronización</label>
+    <input id="sync-key-input" type="password" autocomplete="current-password" placeholder="Clave personal de sincronización">
+    <button type="submit" id="sync-connect-btn" class="btn-primary">Conectar</button>
+    <button type="button" id="sync-now-btn" class="btn-secondary" hidden>Sincronizar ahora</button>
+    <button type="button" id="sync-disconnect-btn" class="btn-secondary" hidden>Desconectar</button>
+  </form>
+  <p id="sync-status" class="progress-meta" role="status" aria-live="polite">Solo local (este navegador).</p>
+</div>
 <dialog id="reset-progress-dialog" class="reset-dialog" closedby="any" aria-labelledby="reset-progress-title">
   <h2 id="reset-progress-title">Reiniciar el avance</h2>
   <p>Se borrará el avance guardado en este navegador, incluidas las listas de seguimiento, las secciones leídas, las flashcards dominadas y las autoevaluaciones.</p>

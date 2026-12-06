@@ -14,6 +14,8 @@
   const COLOR_SCHEME_KEY = "color-scheme";
   const PROGRESS_KEY = "magister-ia:progress:v1";
   const PREFS_KEY = "magister-ia:prefs:v1";
+  const SYNC_KEY_STORAGE = "magister-ia:sync-key:v1";
+  const SYNC_ENDPOINT = "/api/progress";
   const TOTAL_WEEKS = 20;
   const TOTAL_GAPS = 11;
   const VALID_FONT_SCALES = new Set(["sm", "md", "lg"]);
@@ -924,12 +926,19 @@
   }
 
   const progressListeners = new Set();
+  const localChangeListeners = new Set();
 
   function createProgressStore() {
     let state = loadProgress();
 
     const notify = () => {
       for (const fn of progressListeners) {
+        fn(state);
+      }
+    };
+
+    const notifyLocalChange = () => {
+      for (const fn of localChangeListeners) {
         fn(state);
       }
     };
@@ -954,6 +963,7 @@
       }
       saveProgress(state);
       notify();
+      notifyLocalChange();
     };
 
     const setWeekStep = (weekKey, step, checked) => {
@@ -969,22 +979,31 @@
       }
       saveProgress(state);
       notify();
+      notifyLocalChange();
     };
 
     const replaceState = (nextState, persist = true) => {
       state = sanitizeProgress(nextState);
       if (persist) saveProgress(state);
       notify();
+      if (persist) notifyLocalChange();
     };
 
-    const resetState = () => {
+    const applyRemoteState = (nextState) => {
+      state = sanitizeProgress(nextState);
       try {
-        localStorage.removeItem(PROGRESS_KEY);
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
       } catch {
         // Ignore storage errors
       }
-      state = createEmptyProgress();
       notify();
+    };
+
+    const resetState = () => {
+      state = createEmptyProgress();
+      saveProgress(state);
+      notify();
+      notifyLocalChange();
     };
 
     const reloadFromStorage = () => {
@@ -1011,10 +1030,14 @@
       setCheck,
       setWeekStep,
       replaceState,
+      applyRemoteState,
       resetState,
       notify,
       subscribe(fn) {
         progressListeners.add(fn);
+      },
+      onLocalChange(fn) {
+        localChangeListeners.add(fn);
       },
     };
   }
@@ -1355,6 +1378,241 @@
     }
 
     renderAll(store.getState());
+  }
+
+  /* ------------------------------------------------------------------------
+     9b. Cloud Sync (PC <-> Mobile via Vercel Blob + Personal Sync Key)
+     ------------------------------------------------------------------------ */
+  function initCloudSync(store) {
+    if (window.location.protocol === "file:") return;
+
+    const form = document.getElementById("cloud-sync-form");
+    const keyInput = document.getElementById("sync-key-input");
+    const connectBtn = document.getElementById("sync-connect-btn");
+    const syncNowBtn = document.getElementById("sync-now-btn");
+    const disconnectBtn = document.getElementById("sync-disconnect-btn");
+    const syncStatusEl = document.getElementById("sync-status");
+
+    const getSavedKey = () => {
+      try {
+        return (localStorage.getItem(SYNC_KEY_STORAGE) || "").trim();
+      } catch {
+        return "";
+      }
+    };
+
+    const setSavedKey = (value) => {
+      try {
+        if (value) localStorage.setItem(SYNC_KEY_STORAGE, value);
+        else localStorage.removeItem(SYNC_KEY_STORAGE);
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
+    const hasProgressData = (state) =>
+      Boolean(
+        state &&
+          (Object.keys(state.weeks || {}).length > 0 || Object.keys(state.checks || {}).length > 0)
+      );
+
+    const parseTs = (iso) => {
+      if (typeof iso !== "string") return 0;
+      const ts = Date.parse(iso);
+      return Number.isFinite(ts) ? ts : 0;
+    };
+
+    const setStatus = (msg) => {
+      if (syncStatusEl) syncStatusEl.textContent = msg;
+    };
+
+    const formatClock = () =>
+      new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+
+    const refreshPanelUI = (statusMessage = null) => {
+      const key = getSavedKey();
+      const connected = Boolean(key);
+      if (keyInput) {
+        keyInput.value = connected ? key : "";
+        keyInput.disabled = connected;
+      }
+      if (connectBtn) connectBtn.hidden = connected;
+      if (syncNowBtn) syncNowBtn.hidden = !connected;
+      if (disconnectBtn) disconnectBtn.hidden = !connected;
+
+      if (statusMessage !== null) {
+        setStatus(statusMessage);
+      } else if (!connected) {
+        setStatus("Solo local (este navegador).");
+      }
+    };
+
+    let pushTimer = null;
+    let isSyncing = false;
+    let lastPullAt = 0;
+
+    const pushToCloud = async (state, { keepalive = false } = {}) => {
+      const key = getSavedKey();
+      if (!key) return false;
+      const response = await fetch(SYNC_ENDPOINT, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${key}`,
+        },
+        body: JSON.stringify({ state }),
+        cache: "no-store",
+        keepalive,
+      });
+      if (response.status === 401) {
+        setSavedKey("");
+        refreshPanelUI("Clave de sincronización inválida.");
+        return false;
+      }
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      lastPullAt = Date.now();
+      setStatus(`Sincronizado · ${formatClock()}`);
+      return true;
+    };
+
+    const syncWithCloud = async ({ interactive = false, keyOverride = "" } = {}) => {
+      const key = (keyOverride || getSavedKey()).trim();
+      if (!key || isSyncing) return false;
+      isSyncing = true;
+      if (interactive) setStatus("Sincronizando…");
+
+      try {
+        const response = await fetch(SYNC_ENDPOINT, {
+          method: "GET",
+          headers: { authorization: `Bearer ${key}` },
+          cache: "no-store",
+        });
+
+        if (response.status === 401) {
+          setSavedKey("");
+          refreshPanelUI(
+            interactive
+              ? "Clave incorrecta. Revisa y vuelve a intentar."
+              : "Clave de sincronización inválida."
+          );
+          return false;
+        }
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        if (keyOverride) setSavedKey(key);
+        const payload = await response.json();
+        const remote = payload?.exists && payload?.state ? payload.state : null;
+        const local = store.getState();
+        const remoteTs = parseTs(remote?.updatedAt);
+        const localTs = parseTs(local?.updatedAt);
+        const localHasData = hasProgressData(local);
+        const remoteHasData = hasProgressData(remote);
+
+        if (
+          remote &&
+          ((!localHasData && remoteHasData) || remoteTs > localTs)
+        ) {
+          store.applyRemoteState(remote);
+          setStatus(`Sincronizado desde la nube · ${formatClock()}`);
+        } else if (
+          (localHasData || localTs > 0) &&
+          (!remote || localTs > remoteTs)
+        ) {
+          await pushToCloud(local);
+        } else {
+          setStatus(`Sincronizado · ${formatClock()}`);
+        }
+
+        lastPullAt = Date.now();
+        refreshPanelUI(null);
+        return true;
+      } catch {
+        setStatus("Sin conexión · guardado localmente.");
+        return false;
+      } finally {
+        isSyncing = false;
+      }
+    };
+
+    const schedulePush = () => {
+      if (!getSavedKey()) return;
+      if (pushTimer !== null) window.clearTimeout(pushTimer);
+      pushTimer = window.setTimeout(() => {
+        pushTimer = null;
+        pushToCloud(store.getState()).catch(() => {
+          setStatus("Sin conexión · pendiente de sincronizar.");
+        });
+      }, 600);
+    };
+
+    store.onLocalChange(() => {
+      schedulePush();
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (pushTimer !== null && getSavedKey()) {
+        window.clearTimeout(pushTimer);
+        pushTimer = null;
+        pushToCloud(store.getState(), { keepalive: true }).catch(() => {});
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (
+        document.visibilityState === "visible" &&
+        getSavedKey() &&
+        Date.now() - lastPullAt >= 15000
+      ) {
+        syncWithCloud({ interactive: false });
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === SYNC_KEY_STORAGE || event.key === null) {
+        refreshPanelUI(null);
+        if (getSavedKey()) syncWithCloud({ interactive: false });
+      }
+    });
+
+    if (form && keyInput) {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const candidate = keyInput.value.trim();
+        if (!candidate) {
+          setStatus("Ingresa tu clave personal para conectar.");
+          keyInput.focus();
+          return;
+        }
+        await syncWithCloud({ interactive: true, keyOverride: candidate });
+      });
+    }
+
+    if (syncNowBtn) {
+      syncNowBtn.addEventListener("click", () => {
+        syncWithCloud({ interactive: true });
+      });
+    }
+
+    if (disconnectBtn) {
+      disconnectBtn.addEventListener("click", () => {
+        if (pushTimer !== null) {
+          window.clearTimeout(pushTimer);
+          pushTimer = null;
+        }
+        setSavedKey("");
+        refreshPanelUI("Desconectado · solo local (este navegador).");
+        if (keyInput) keyInput.focus();
+      });
+    }
+
+    refreshPanelUI(getSavedKey() ? "Conectado · comprobando nube…" : "Solo local (este navegador).");
+    if (getSavedKey()) {
+      syncWithCloud({ interactive: false });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -2259,6 +2517,7 @@
   initAccordionSync();
   initGlobalSearch();
   initStudyProgress(progressStore);
+  initCloudSync(progressStore);
   initChapterReadTracking(progressStore);
   initYouTubeFacades();
   initGlossaryFlashcards(progressStore);
