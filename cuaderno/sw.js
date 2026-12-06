@@ -1,4 +1,12 @@
-const CACHE_NAME = "magister-ia-v1";
+/* ==========================================================================
+   Service Worker · Cuaderno Magíster IA
+   Estrategia de caché:
+   - HTML, CSS, JS y JSON mismo origen: Network-first con fallback a caché.
+   - /assets/* (SVG, imágenes, iconos): Stale-While-Revalidate (responde rápido
+     desde caché y actualiza en segundo plano).
+   - /api/* y otros orígenes: exclusión total (siempre red).
+   ========================================================================== */
+const CACHE_NAME = "magister-ia-v2";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -43,15 +51,24 @@ self.addEventListener("fetch", (event) => {
 
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        });
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkUpdate = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkUpdate);
+          return cached;
+        }
+        const fresh = await networkUpdate;
+        if (fresh) return fresh;
+        return new Response("Offline y sin copia en caché", { status: 503 });
       })
     );
     return;
