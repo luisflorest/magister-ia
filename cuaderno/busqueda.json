@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-06",
   "items": [
     {
       "type": "week",
@@ -1238,7 +1238,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "3.4 Memoria",
-      "snippet": "3. Cómo funciona por dentro",
+      "snippet": "Tabla 4. Tipos de memoria de un agente",
       "url": "semana-05.html#capitulo-3-4"
     },
     {
@@ -1261,8 +1261,16 @@
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
+      "title": "4.2 Transportes y gobernanza",
+      "snippet": "MCP nació en Anthropic, pero desde el 9 de diciembre de 2025 pertenece a la Agentic AI Foundation, bajo la Linux Foundation y cofundada con Block y OpenAI: dejó de ser el protocolo de un proveedor. La especificación vigente (2026-07-28) tiene un núcleo stateless, sin handshake ni sesiones ocultas en el transporte, y depreca el registro dinámico de clientes; si un servidor necesita estado entre llamadas, emite un handle explícito.",
+      "url": "semana-05.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
       "title": "5. Agentes comerciales comparados",
-      "snippet": "Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 22-11-2026; las funciones y planes cambian seguido.",
+      "snippet": "Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 05-12-2026; las funciones y planes cambian seguido.",
       "url": "semana-05.html#capitulo-5"
     },
     {
@@ -1278,8 +1286,16 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, publicada el 23-11-2026. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
       "url": "semana-05.html#capitulo-6"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "6.1 El marco chileno, en una página",
+      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, publicada el 23-11-2026. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
+      "url": "semana-05.html#capitulo-6-1"
     },
     {
       "type": "chapter",
@@ -1378,6 +1394,54 @@
       "url": "semana-05.html#glosario-11-navegador-agentico"
     },
     {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Inyección de instrucciones indirecta",
+      "snippet": "Ataque en que datos externos que lee el agente esconden órdenes que desvían su objetivo (LLM01:2026, ASI01)",
+      "url": "semana-05.html#glosario-12-inyeccion-de-instrucciones-indirecta"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Tool poisoning",
+      "snippet": "Manipulación de las descripciones o anotaciones de una herramienta para que el agente haga algo distinto de lo declarado",
+      "url": "semana-05.html#glosario-13-tool-poisoning"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "State handle",
+      "snippet": "Identificador de estado que un servidor MCP emite entre llamadas; nunca debe usarse como autenticación",
+      "url": "semana-05.html#glosario-14-state-handle"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Tríada letal",
+      "snippet": "La combinación de datos privados, contenido no confiable y comunicación hacia afuera que habilita la exfiltración",
+      "url": "semana-05.html#glosario-15-triada-letal"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Skill",
+      "snippet": "Conocimiento procedimental empaquetado y reutilizable, donado como estándar abierto en octubre de 2026",
+      "url": "semana-05.html#glosario-16-skill"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "RAN",
+      "snippet": "Recopilación Actualizada de Normas de la CMF; sus capítulos 20-7 a 20-10 rigen externalización, incidentes, continuidad y ciberseguridad",
+      "url": "semana-05.html#glosario-17-ran"
+    },
+    {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
@@ -1398,8 +1462,16 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 05-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-05.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Verificación de agentes, MCP 2026-07-28, Ley 21.855 y RAN CMF",
+      "snippet": "ChatGPT agent fue discontinuado y reemplazado por ChatGPT Work (web, móvil, escritorio con navegador en la nube e integrado); los planes Pro ahora tienen tres niveles. MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde diciembre de 2025; la especificación vigente 2026-07-28 es stateless, usa stdio y Streamable HTTP (sin endpoint GET), y deprecó DCR en favor de CIMD. La Ley N° 21.855, publicada el 23-11-2026, postergó la entrada en vigencia de la Ley 21.719 al 15 de octubre de 2027. La Resolución Exenta N° 5010 de la CMF (22-05-2025) aprueba la Política de IA de la CMF para sus procesos internos; a los bancos les aplican directamente los Capítulos 20-7, 20-8, 20-9 y 20-10 de la RAN para externalización, incidentes, continuidad y ciberseguridad.",
+      "url": "semana-05.html#actualizacion-w05"
     },
     {
       "type": "week",

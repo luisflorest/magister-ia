@@ -727,7 +727,7 @@ const cycleSteps = [
   ['preguntas', 'Sesión de preguntas y autoevaluación con tutor (45 min)'],
   ['practica', 'Práctica guiada en herramienta real (1,5 h)'],
   ['entregable', 'Entregable + evidencia + revisión de riesgos (1,25 h)'],
-  ['quiz', 'Quiz de 6 preguntas y cierre en bitácora (30 min)'],
+  ['quiz', 'Quiz de 10 preguntas y cierre en bitácora (30 min)'],
   ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
 ];
 
@@ -1019,7 +1019,7 @@ function chapterFooter(week, id, immersive = false) {
 function weekHtml(entry, entries, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
   const { update, history } = edition ?? {};
-  const immersive = number <= 4;
+  const immersive = number <= 5;
   const file = `semana-${week}.html`;
   const context = { week, title, edition, immersive, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();

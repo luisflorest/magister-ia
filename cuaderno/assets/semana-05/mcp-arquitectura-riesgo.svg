@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="t-mc d-mc">
+  <title id="t-mc">Arquitectura MCP: anfitrión, cliente, servidor y datos, con los puntos de riesgo y consentimiento</title>
+  <desc id="d-mc">Infografía editorial en dos zonas: a la izquierda la cadena anfitrión, cliente MCP, servidor MCP y datos reales, con marcas numeradas que señalan dónde aparece cada riesgo; a la derecha los cuatro puntos a revisar antes de instalar un servidor: consentimiento, permisos amplios, código local e inyección de prompts.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .blk { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .blk-t { fill: #fffdf8; stroke: #0d736f; stroke-width: 1.8; }
+      .blk-w { fill: #fffdf8; stroke: #9e481a; stroke-width: 1.8; }
+      .data { fill: #ebe4d6; stroke: #142236; stroke-width: 1.2; }
+      .bar { fill: #142236; }
+      .risk { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .ok { fill: #d8f0eb; stroke: #0d736f; stroke-width: 2; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .banner-m { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-w { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-w { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .sub-n { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #c7d3df; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="470" rx="16"/>
+
+  <text class="kicker" x="44" y="52">CAPÍTULO 4 · ARQUITECTURA MCP</text>
+  <text class="h1" x="44" y="82">Anfitrión, cliente y servidor: dónde está el riesgo</text>
+
+  <!-- Cadena -->
+  <rect class="blk" x="44" y="146" width="180" height="184" rx="12"/>
+  <circle cx="134" cy="146" r="13" fill="#0d736f"/>
+  <path d="M 128 146 l4 5 l8 -10" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="kicker" x="58" y="190">ANFITRIÓN</text>
+  <text class="lbl" x="58" y="216">Tu aplicación</text>
+  <text class="sub" x="58" y="240">Claude, el IDE o</text>
+  <text class="sub" x="58" y="262">la app del banco</text>
+  <rect x="58" y="282" width="88" height="38" rx="6" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.4"/>
+  <line x1="102" y1="320" x2="102" y2="326" stroke="#142236" stroke-width="1.6"/>
+  <line x1="86" y1="326" x2="118" y2="326" stroke="#142236" stroke-width="1.6"/>
+
+  <rect class="blk-t" x="248" y="146" width="180" height="184" rx="12"/>
+  <circle cx="338" cy="146" r="13" fill="#9e481a"/>
+  <text class="num" x="338" y="151" text-anchor="middle">1</text>
+  <text class="kicker" x="262" y="190">CLIENTE MCP</text>
+  <text class="lbl" x="262" y="216">Abre la conexión</text>
+  <text class="sub" x="262" y="240">Conecta la app con</text>
+  <text class="sub" x="262" y="262">los servidores</text>
+  <rect x="262" y="294" width="40" height="26" rx="6" fill="#fffdf8" stroke="#142236" stroke-width="1.4"/>
+  <rect x="322" y="294" width="40" height="26" rx="6" fill="#fffdf8" stroke="#142236" stroke-width="1.4"/>
+  <line x1="302" y1="307" x2="322" y2="307" stroke="#0d736f" stroke-width="2.2"/>
+
+  <rect class="blk-w" x="452" y="146" width="180" height="184" rx="12"/>
+  <circle cx="542" cy="146" r="13" fill="#9e481a"/>
+  <text class="num" x="542" y="151" text-anchor="middle">2</text>
+  <text class="kicker" x="466" y="190">SERVIDOR MCP</text>
+  <text class="lbl" x="466" y="216">Da herramientas</text>
+  <text class="sub" x="466" y="240">Herramientas y</text>
+  <text class="sub" x="466" y="262">recursos</text>
+  <rect x="466" y="282" width="88" height="38" rx="6" fill="#f6e4d5" stroke="#9e481a" stroke-width="1.4"/>
+  <line x1="478" y1="294" x2="542" y2="294" stroke="#9e481a" stroke-width="1.4"/>
+  <line x1="478" y1="304" x2="526" y2="304" stroke="#9e481a" stroke-width="1.4"/>
+
+  <line x1="228" y1="238" x2="244" y2="238" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="238,232 246,238 238,244" fill="#0d736f"/>
+  <line x1="432" y1="238" x2="448" y2="238" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="442,232 450,238 442,244" fill="#0d736f"/>
+
+  <!-- Datos -->
+  <rect class="data" x="452" y="352" width="180" height="108" rx="12"/>
+  <circle cx="618" cy="352" r="13" fill="#9e481a"/>
+  <text class="num" x="618" y="357" text-anchor="middle">3</text>
+  <text class="kicker" x="466" y="382">DATOS REALES</text>
+  <text class="sub" x="466" y="408">Correo, archivos,</text>
+  <text class="sub" x="466" y="430">ERP y sistemas</text>
+  <text class="sub" x="466" y="452">y del banco</text>
+  <line x1="542" y1="334" x2="542" y2="346" stroke="#9e481a" stroke-width="2"/>
+  <polygon points="536,346 542,352 548,346" fill="#9e481a"/>
+
+  <rect class="bar" x="44" y="352" width="384" height="108" rx="12"/>
+  <text class="kicker-m" x="64" y="382">REGLA PRÁCTICA</text>
+  <text class="sub-n" x="64" y="408">Mínimo privilegio, consentimiento por</text>
+  <text class="sub-n" x="64" y="430">servidor y revisión del alcance</text>
+  <text class="sub-n" x="64" y="452">antes de instalar.</text>
+
+  <!-- Puntos de riesgo -->
+  <text class="kicker" x="656" y="138" style="fill:#9e481a">DÓNDE ESTÁ EL RIESGO</text>
+  <rect class="ok" x="656" y="154" width="232" height="56" rx="10"/>
+  <text class="lbl-t" x="672" y="176">Consentimiento</text>
+  <text class="sub-t" x="672" y="196">Apruebas cada servidor</text>
+  <rect class="risk" x="656" y="218" width="232" height="56" rx="10"/>
+  <text class="lbl-w" x="672" y="240">1 · Permisos amplios</text>
+  <text class="sub-w" x="672" y="260">Pide acceso de más</text>
+  <rect class="risk" x="656" y="282" width="232" height="56" rx="10"/>
+  <text class="lbl-w" x="672" y="304">2 · Código local</text>
+  <text class="sub-w" x="672" y="324">Corre con tus permisos</text>
+  <rect class="risk" x="656" y="346" width="232" height="56" rx="10"/>
+  <text class="lbl-w" x="672" y="368">3 · Inyección de prompt</text>
+  <text class="sub-w" x="672" y="388">Un texto manipula</text>
+  <rect class="bar" x="656" y="414" width="232" height="46" rx="10"/>
+  <text class="banner-m" x="772" y="440" text-anchor="middle">No se ve en la interfaz</text>
+</svg>

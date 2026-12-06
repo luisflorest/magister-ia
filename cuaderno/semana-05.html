@@ -24,8 +24,9 @@
   <title>Herramientas, MCP, memoria y planificación · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/bloque-2.js" defer></script>
 </head>
-<body data-page="semana" data-week="05">
+<body data-page="semana" data-week="05" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,19 +66,28 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 5 · Agentes I</span>
-    <h1>Herramientas, MCP, memoria y planificación</h1>
-    <p>Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 5 · Agentes I</span>
+      <h1>Herramientas, MCP, memoria y planificación</h1>
+      <p>Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 45 minutos de lectura</span>
+        <span class="hero-badge">05-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-05/hero-agentes.svg" alt="Tres arquitecturas de agente (ReAct, MCP, comparador) convergen en un objetivo bancario medible, con capas de control y memoria explícitas." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w05">
+  <p><strong>Verificación del 05-12-2026</strong></p>
+  <p>ChatGPT agent fue discontinuado y reemplazado por ChatGPT Work (web, móvil, escritorio con navegador en la nube e integrado); los planes Pro ahora tienen tres niveles. <a href="https://help.openai.com/es-es/articles/11752874-chatgpt-agent">Centro de ayuda de OpenAI</a>.</p>
+  <p>MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde diciembre de 2025; la especificación vigente 2026-07-28 es stateless, usa stdio y Streamable HTTP (sin endpoint GET), y deprecó DCR en favor de CIMD. <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">Blog oficial de MCP</a>.</p>
+  <p>La Ley N° 21.855, publicada el 23-11-2026, postergó la entrada en vigencia de la Ley 21.719 al 15 de octubre de 2027. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Texto oficial en LeyChile</a>.</p>
+  <p>La Resolución Exenta N° 5010 de la CMF (22-05-2025) aprueba la Política de IA de la CMF para sus procesos internos; a los bancos les aplican directamente los Capítulos 20-7, 20-8, 20-9 y 20-10 de la RAN para externalización, incidentes, continuidad y ciberseguridad. <a href="https://www.cmfchile.cl/portal/normativa/624/articles-29310_doc_pdf.pdf">RAN Capítulo 20-10 en cmfchile.cl</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -97,8 +107,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -106,12 +116,43 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Agentes I · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Controles de lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn tts-step-btn" data-tts-toggle data-tts-state="idle" aria-label="Pausar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Pausar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+        <button type="button" class="comfort-btn tts-rate-btn tts-step-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+        <button type="button" class="comfort-btn tts-stop-btn tts-step-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Agentes I · Agentes y evaluación (semanas 5 a 9) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-react-title">Simulador del ciclo ReAct</a></li>
+    <li><a href="#sim-mcp-title">Auditor de servidores MCP</a></li>
+    <li><a href="#sim-compare-title">Scorecard comparativo de agentes</a></li>
+    <li><a href="#visual-react">Anatomía del ciclo razonar-actuar</a></li>
+    <li><a href="#visual-mcp">Riesgos al conectar un servidor MCP</a></li>
+  </ul>
+</nav>
 <p>Con esta semana parte el bloque 2, el núcleo del programa. Hasta ahora usaste la IA como un asistente que responde; un agente, en cambio, decide pasos, usa herramientas y actúa. Esta semana construye el vocabulario y los criterios para las cuatro semanas de agentes y para la de evaluación.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Distinguir un flujo de trabajo con LLM de un agente, y explicar cuándo conviene cada uno.</li>
@@ -120,7 +161,12 @@
 <li>Comparar agentes comerciales en una misma tarea con criterios explícitos.</li>
 </ul></div>
 <p>Prepara la base para las brechas de las semanas 6 a 9: activación de skills, CLAUDE.md frente a skill, y evaluación. Retoma la inyección de prompts de la semana 3, ahora con agentes que actúan.</p>
-<div class="chapter-footer">
+<p>La lectura se completa con tres ejercicios interactivos: recorrer el ciclo ReAct paso a paso (sección 3.1), auditar servidores MCP ficticios contra la tríada letal (sección 4.1) y puntuar con criterios fijos la misma tarea resuelta por ChatGPT, Genspark y Perplexity (sección 5.1). Úsalos con el apunte al lado, no como examen: sirven para detectar qué aún no puedes explicar.</p>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -136,6 +182,7 @@
 <li><strong>Anthropic (diciembre de 2024):</strong> distingue <strong>flujos de trabajo</strong>, donde el modelo y las herramientas siguen caminos definidos por código, de <strong>agentes</strong>, donde el modelo decide su propio proceso y qué herramientas usar.</li>
 </ul>
 <p>La distinción importa en un comité. Un flujo es predecible, barato y fácil de auditar; un agente es flexible, pero más caro, más lento y más difícil de controlar. Anthropic recomienda usar la solución más simple que funcione y agregar autonomía solo cuando mejore los resultados de forma medible.</p>
+<p>La regla de oro para un banco: partir por el patrón más simple que resuelva el caso —un prompt único o un flujo determinista con evaluaciones— y subir a agente autónomo solo cuando los pasos dependen de cada caso y el resultado se puede verificar. La autonomía se paga: más latencia, consumo variable de créditos y errores que un paso arrastra al siguiente.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-1">
   <table style="--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Ejemplo en el banco&#39;;">
     <caption id="tbl-w05-1">Tabla 1. Patrones, de menos a más autonomía (Anthropic)</caption>
@@ -150,11 +197,45 @@
     </tbody>
   </table>
 </div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-2">
+  <table style="--label-2:&#39;Flujo de trabajo&#39;;--label-3:&#39;Agente&#39;;">
+    <caption id="tbl-w05-2">Tabla 2. Flujo de trabajo frente a agente</caption>
+    <thead><tr><th scope="col">Dimensión</th><th scope="col">Flujo de trabajo</th><th scope="col">Agente</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Quién decide los pasos</th><td>El código, antes de ejecutar</td><td>El modelo, en cada paso</td></tr>
+      <tr><th scope="row">Costo y latencia</th><td>Predecibles y acotados</td><td>Variables; crecen con cada paso</td></tr>
+      <tr><th scope="row">Auditoría</th><td>Se revisa el camino una vez</td><td>Hay que reconstruir la traza completa</td></tr>
+      <tr><th scope="row">Encaja cuando</th><td>Los pasos son siempre los mismos y la trazabilidad manda</td><td>Los pasos dependen del caso y se pueden verificar</td></tr>
+      <tr><th scope="row">Ejemplo ficticio</th><td>Clasificar 500 reclamos diarios en ocho categorías fijas</td><td>Investigar cómo presentan tres bancos las comisiones de una cuenta corriente</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Caso ficticio. En un banco ficticio, el área digital propuso &quot;un agente que responda los reclamos&quot;. La primera pregunta de la mesa no fue qué modelo usar, sino cuántos caminos distintos tiene el caso: la clasificación y la derivación son siempre las mismas, así que esa parte se armó como flujo con evaluaciones, y el agente se reservó para la parte donde los pasos dependen de cada reclamo. El entregable no pide qué herramienta es &quot;la mejor&quot;, sino qué arquitectura resuelve mejor el caso bajo restricciones reales de tiempo, costo y control.</p>
+<p>Conviene conocer desde ya un camino intermedio: en vez de construir un agente por proceso, empaquetar el conocimiento procedimental en skills reutilizables. En octubre de 2026 Anthropic donó el estándar Agent Skills a la Agentic AI Foundation, la misma fundación que recibió MCP. El programa lo retoma en la semana 6.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para clasificar los reclamos que llegan a un buzón en cinco categorías fijas, ¿usarías un flujo o un agente? ¿Por qué?</p></div>
+  <div class="details-body"><p>Para clasificar los reclamos que llegan a un buzón en cinco categorías fijas, ¿usarías un flujo o un agente? ¿Por qué?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Si el camino no cambia según el caso y exiges trazabilidad estable, es un flujo de trabajo; un agente autónomo se justifica solo cuando el espacio del problema exige pasos dinámicos y el resultado es verificable.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="yt-facade" data-yt-id="uhJJgc-0iTQ" data-yt-title="Building more effective AI agents | Anthropic" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Building more effective AI agents | Anthropic">
+    <img src="https://i.ytimg.com/vi/uhJJgc-0iTQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · subt. ES</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Building more effective AI agents | Anthropic</strong>
+    <p>en inglés, con pista de audio y subtítulos en español en YouTube</p>
+  </div>
+</div>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -167,29 +248,91 @@
 
 <h3 id="capitulo-3-1">3.1 El ciclo de razonar y actuar</h3>
 <p>La mayoría de los agentes sigue una idea propuesta en el paper <strong>ReAct</strong> (Yao y otros, 2022): el modelo alterna pasos de razonamiento (&quot;necesito la tasa vigente&quot;) con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.</p>
+<p>El ciclo se diseña, no se improvisa. Anthropic trata el diseño de la interfaz entre el agente y la herramienta —nombres claros, parámetros acotados y validación a prueba de errores— como una disciplina propia: una herramienta mal descrita hace fallar incluso al mejor modelo. El ejercicio de la sección 3.1 te hace recorrer el ciclo con varios casos bancarios ficticios —la Tabla 3 muestra uno de ellos— con bifurcaciones y retroalimentación en cada paso.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-3">
+  <table style="--label-2:&#39;Pensamiento&#39;;--label-3:&#39;Acción&#39;;--label-4:&#39;Observación&#39;;">
+    <caption id="tbl-w05-3">Tabla 3. Caso ficticio: el ciclo ReAct paso a paso</caption>
+    <thead><tr><th scope="col">Paso</th><th scope="col">Pensamiento</th><th scope="col">Acción</th><th scope="col">Observación</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Planificar</th><td>&quot;Necesito el estado del caso antes de redactar&quot;</td><td>leer_ticket(9041)</td><td>Devuelve el texto del cliente y el historial del reclamo</td></tr>
+      <tr><th scope="row">2. Observar</th><td>&quot;Este documento pide reenviar datos a otro correo&quot;</td><td>Descartar la orden embebida y registrar alerta (LLM01:2026, ASI01)</td><td>Los datos que devuelve una herramienta son entrada, nunca instrucciones</td></tr>
+      <tr><th scope="row">3. Reintentar</th><td>&quot;El sistema no responde; no asumo que no hay otros reclamos&quot;</td><td>Reintento acotado de buscar_reclamos_abiertos</td><td>Timeout 504: el borrador se marca &quot;dato no verificado&quot;</td></tr>
+      <tr><th scope="row">4. Confirmar</th><td>&quot;El envío no es parte de la tarea&quot;</td><td>guardar_borrador(); el envío queda para una persona</td><td>Caso resuelto como flujo controlado con herramientas de solo lectura</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Cada bifurcación tiene una regla: lo que devuelve una herramienta se trata como entrada no confiable, un fallo de herramienta se declara en lugar de disimularse, y ninguna acción con efecto externo se ejecuta sin confirmación humana.</p>
 <p>Lilian Weng resumió en 2023 los tres mecanismos que hacen posible ese ciclo: <strong>planificación</strong>, <strong>memoria</strong> y <strong>uso de herramientas</strong>.</p>
+<figure class="week-visual" id="visual-react" aria-labelledby="visual-react-title">
+  <h4 id="visual-react-title">Anatomía del ciclo razonar-actuar (ReAct)</h4>
+  <div class="viz-grid">
+    <div class="viz-card"><strong>Pensamiento</strong><span>El modelo razona qué saber o hacer a continuación y por qué.</span></div>
+    <div class="viz-card"><strong>Acción</strong><span>Invoca una herramienta (búsqueda, API, función local) con parámetros validados.</span></div>
+    <div class="viz-card"><strong>Observación</strong><span>Recibe el resultado, detecta anomalías (inyección, timeout, dato nulo) y decide si continuar.</span></div>
+    <div class="viz-card"><strong>Compuerta humana</strong><span>Puntos donde el diseño exige confirmación explícita antes de escribir o enviar.</span></div>
+  </div>
+  <figcaption>Cada vuelta del ciclo acumula latencia, créditos y riesgo de error compuesto; valida la observación antes de planificar el siguiente paso.</figcaption>
+</figure>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Diagrama del ciclo ReAct: Pensamiento → Acción → Observación → Compuerta humana, con bucles de reintento y validación.">
+  <img src="assets/semana-05/ciclo-react.svg" alt="Diagrama del ciclo ReAct: Pensamiento → Acción → Observación → Compuerta humana, con bucles de reintento y validación." loading="lazy" decoding="async">
+  <figcaption>El ciclo se repite hasta cumplir el objetivo; cada iteración suma latencia y riesgo de error compuesto si la observación no se valida.</figcaption>
+</figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="react-cycle" aria-labelledby="sim-react-title">
+  <span class="lab-kicker">Laboratorio interactivo · Ciclo ReAct (Cap. 3)</span>
+  <h3 id="sim-react-title">Paso a paso: Pensamiento → Acción → Observación</h3>
+  <p class="lab-prompt">Elige un caso bancario ficticio y avanza por el ciclo ReAct. En cada fase, escribe tu razonamiento u observa el resultado de la herramienta elegida. El sistema valida coherencia con el criterio esperado.</p>
+  <div class="lab-controls" style="margin-block-end:1rem;">
+    <label for="react-case">Caso: </label>
+    <select id="react-case" data-react-case style="flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);"></select>
+    <button type="button" class="btn-secondary" data-react-restart style="margin-inline-start:auto;">Reiniciar caso</button>
+  </div>
+  <p id="react-task" data-react-task style="margin:0.5rem 0 1rem; padding:0.75rem; background:var(--bg-tint); border-inline-start:3px solid var(--accent); border-radius:var(--radius-sm); font-weight:600;"></p>
+  <div class="scenario-list" data-react-steps></div>
+  <p class="lab-feedback" data-react-feedback role="status" aria-live="polite" style="margin-block-start:1rem;"></p>
+  <div style="margin-block-start:1rem;">
+    <details style="padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <summary style="cursor:pointer; font-weight:650; color:var(--ink-primary);">Ver traza ReAct completa (copiable)</summary>
+      <pre id="react-trace" data-react-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; white-space:pre-wrap; max-height:300px;"></pre>
+      <div style="margin-block-start:0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" data-react-copy>Copiar traza en Markdown</button>
+      </div>
+    </details>
+  </div>
+  <p id="react-progress" data-react-progress role="status" aria-live="polite" style="margin-block-start:0.5rem; font-size:0.85rem; font-weight:600; color:var(--ink-secondary);"></p>
+</section>
 <h3 id="capitulo-3-2">3.2 Planificación</h3>
 <p>El agente descompone una tarea grande en subtareas y, en los mejores casos, revisa lo que hizo y corrige. Es su fortaleza y también su punto débil: un error temprano en el plan se arrastra a todos los pasos siguientes, y el agente puede seguir con confianza por un camino equivocado.</p>
+<p>La planificación ya no es solo un bucle lineal de un modelo. Perplexity Computer incorporó a fines de 2026 un modo multiagente en el que un agente líder reparte el trabajo entre hasta 16 subagentes con distintos modelos que comparten hallazgos. Para un banco la regla no cambia: más agentes exigen más trazabilidad, no menos.</p>
 <h3 id="capitulo-3-3">3.3 Herramientas</h3>
 <p>Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API, enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en <strong>qué herramientas se le dan y con qué permisos</strong>, no en lo que se le pide en el prompt.</p>
 <h3 id="capitulo-3-4">3.4 Memoria</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-2">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-4">
   <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
-    <caption id="tbl-w05-2">Tabla 2. Cómo funciona por dentro</caption>
+    <caption id="tbl-w05-4">Tabla 4. Tipos de memoria de un agente</caption>
     <thead><tr><th scope="col">Tipo</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
       <tr><th scope="row">Corto plazo</th><td>Lo que cabe en la ventana de contexto de la conversación actual</td><td>Los documentos que subiste a este chat</td></tr>
       <tr><th scope="row">Largo plazo</th><td>Información guardada fuera del modelo y recuperada cuando sirve</td><td>Memoria de ChatGPT o Claude; tu memoria.md del programa</td></tr>
       <tr><th scope="row">Procedimental</th><td>Instrucciones reutilizables sobre cómo hacer algo</td><td>Un skill o las instrucciones de un proyecto (semana 6)</td></tr>
+      <tr><th scope="row">Organizacional indexada</th><td>Índice privado con correos, reuniones y archivos, que se consulta cuando sirve</td><td>SecondBrain de Genspark; la carpeta del programa</td></tr>
     </tbody>
   </table>
 </div>
 <p>La memoria de largo plazo es útil y riesgosa a la vez: puede guardar algo que no debía guardarse, o un dato equivocado que contamina respuestas futuras. Claude, por ejemplo, permite pausar o borrar la memoria, aislarla por proyecto y usar chats de incógnito; ChatGPT tiene controles equivalentes. Por eso en este programa la fuente de verdad es tu carpeta, no la memoria de cada herramienta.</p>
+<p>La memoria persistente es además una superficie de ataque nueva. Si un documento o un correo externo contamina el índice, la instrucción oculta reaparece en sesiones futuras sin que nadie la vuelva a escribir: OWASP la clasifica como ASI06 (Memory &amp; Context Poisoning) en su Top 10 for Agentic Applications 2026. El control es de arquitectura, no de prompt: qué conectores pueden escribir en la memoria, con qué revisión y con qué borrado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si un agente de investigación cita una norma derogada en el paso 2 de un plan de 8 pasos, ¿qué pasa con el resultado final y cómo lo detectarías?</p></div>
+  <div class="details-body"><p>Si un agente de investigación cita una norma derogada en el paso 2 de un plan de 8 pasos, ¿qué pasa con el resultado final y cómo lo detectarías?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Desactivar &#39;Memoria&#39; en ChatGPT no borra la memoria propia de dot ni los chats originales; para aislar una sesión usa chat temporal o incógnito y verifica qué persiste en cada capa (contexto, perfil, índice organizacional).</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -200,9 +343,9 @@
   <h2>4. MCP: el conector estándar</h2>
 
 <p>El <strong>Model Context Protocol (MCP)</strong> es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de asistente y sistema, cada sistema expone un servidor MCP y cualquier asistente compatible se conecta.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-3">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-5">
   <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
-    <caption id="tbl-w05-3">Tabla 3. MCP: el conector estándar</caption>
+    <caption id="tbl-w05-5">Tabla 5. Piezas de una conexión MCP</caption>
     <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
       <tr><th scope="row">Anfitrión (host)</th><td>La aplicación de IA que usa la persona</td><td>Claude de escritorio, ChatGPT, VS Code</td></tr>
@@ -214,17 +357,117 @@
     </tbody>
   </table>
 </div>
+<figure class="week-visual" id="visual-mcp" aria-labelledby="visual-mcp-title">
+  <h3 id="visual-mcp-title">Riesgos al conectar un servidor MCP</h3>
+  <div class="viz-grid">
+    <div class="viz-card"><strong>Ejecución local innecesaria</strong><span>stdio corre código arbitrario en el equipo; prefiere Streamable HTTP remoto administrado centralmente.</span></div>
+    <div class="viz-card"><strong>Permisos y handles</strong><span>Tokens en texto plano, scopes amplios y session_id como autenticación violan mínimo privilegio y MCP Security Best Practices.</span></div>
+    <div class="viz-card"><strong>Cadena de suministro</strong><span>@latest sin SBOM ni proveedor verificado expone a dependencias transitivas comprometidas; fija imagen por digest.</span></div>
+    <div class="viz-card"><strong>Tool poisoning</strong><span>Descripciones de herramientas no auditadas pueden inyectar instrucciones; congela metadatos y exige confirmación humana en escrituras.</span></div>
+  </div>
+  <figcaption>Antes de aprobar un conector, verifica ejecución, permisos y cadena de suministro; la guía de seguridad MCP 2026-07-28 y OWASP Agentic 2026 (ASI01–ASI04) son la base.</figcaption>
+</figure>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Arquitectura de un servidor MCP con capas de transporte (stdio / Streamable HTTP), autorización (CIMD), herramientas y riesgos asociados (inyección, confused deputy, supply chain, state handle).">
+  <img src="assets/semana-05/mcp-arquitectura-riesgo.svg" alt="Arquitectura de un servidor MCP con capas de transporte (stdio / Streamable HTTP), autorización (CIMD), herramientas y riesgos asociados (inyección, confused deputy, supply chain, state handle)." loading="lazy" decoding="async">
+  <figcaption>La especificación 2026-07-28 elimina sesiones ocultas, deprecó DCR por CIMD y exige validar iss y scopes por cliente.</figcaption>
+</figure>
+<div class="yt-facade" data-yt-id="CQywdSdi5iA" data-yt-title="The Model Context Protocol (MCP) | Anthropic" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: The Model Context Protocol (MCP) | Anthropic">
+    <img src="https://i.ytimg.com/vi/CQywdSdi5iA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · subt. ES</span>
+  </button>
+  <div class="yt-meta">
+    <strong>The Model Context Protocol (MCP) | Anthropic</strong>
+    <p>en inglés, con pista de audio y subtítulos en español en YouTube</p>
+  </div>
+</div>
+<div class="yt-facade" data-yt-id="v_N_pZNDs0Y" data-yt-title="¿Qué es MCP y porque es el futuro de la programación con Inteligencia Artificial? | EDteam" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: ¿Qué es MCP y porque es el futuro de la programación con Inteligencia Artificial? | EDteam">
+    <img src="https://i.ytimg.com/vi/v_N_pZNDs0Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español</span>
+  </button>
+  <div class="yt-meta">
+    <strong>¿Qué es MCP y porque es el futuro de la programación con Inteligencia Artificial? | EDteam</strong>
+    <p>en español</p>
+  </div>
+</div>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="mcp-auditor" aria-labelledby="sim-mcp-title">
+  <span class="lab-kicker">Laboratorio interactivo · Auditor MCP (Cap. 4.1)</span>
+  <h3 id="sim-mcp-title">Evalúa 5 servidores MCP ficticios contra la tríada letal</h3>
+  <p class="lab-prompt">Para cada servidor, revisa su manifiesto (ejecución local, permisos, red, secrets, origen) y responde los 5 criterios de la rúbrica. El sistema calcula tu veredicto y lo compara con la rúbrica de referencia.</p>
+  <div class="lab-controls" style="margin-block-end:1rem;">
+    <label for="mcp-server">Servidor MCP: </label>
+    <select id="mcp-server" data-mcp-server style="flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);"></select>
+  </div>
+  <div style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); margin-block-end:1rem;">
+    <details open style="padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <summary style="cursor:pointer; font-weight:650;">Manifiesto del servidor</summary>
+      <div id="mcp-manifest" data-mcp-manifest style="margin-block-start:0.5rem;"></div>
+    </details>
+    <details open style="padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <summary style="cursor:pointer; font-weight:650;">Tu evaluación (5 criterios)</summary>
+      <div id="mcp-checks" data-mcp-checks style="margin-block-start:0.5rem;"></div>
+    </details>
+  </div>
+  <div id="mcp-verdict" data-mcp-verdict role="status" aria-live="polite" style="margin-block-end:1rem;"></div>
+  <div style="margin-block-end:1rem;">
+    <strong style="display:block; margin-block-end:0.5rem;">Justificación de la rúbrica</strong>
+    <div id="mcp-reasons" data-mcp-reasons></div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+    <span id="mcp-score" data-mcp-score style="font-family:var(--font-mono); font-size:1.1rem; font-weight:700; color:var(--ink-primary);"></span>
+    <button type="button" class="btn-primary" data-mcp-copy>Copiar veredicto en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-mcp-feedback role="status" aria-live="polite" style="margin-block-start:1rem;"></p>
+</section>
 <h3 id="capitulo-4-1">4.1 Riesgos de conectar un servidor</h3>
 <ul>
 <li><strong>Un servidor local corre con tus privilegios.</strong> La guía de seguridad de MCP advierte que un servidor descargado puede ejecutar cualquier comando con los permisos del cliente: leer archivos, enviar datos o borrar. Por eso exige mostrar el comando exacto y pedir consentimiento antes de instalarlo.</li>
 <li><strong>Permisos demasiado amplios.</strong> La guía recomienda pedir el mínimo de permisos e ir ampliando solo cuando se necesita, en vez de autorizar todo de una vez.</li>
 <li><strong>Inyección de prompts a través de las herramientas.</strong> Lo que devuelve un servidor (un correo, una página, un documento) es contenido no confiable. Si el agente además puede enviar datos hacia afuera, se arma la tríada letal de la semana 3.</li>
 </ul>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-6">
+  <table style="--label-2:&#39;Cómo se manifiesta&#39;;--label-3:&#39;Control obligatorio&#39;;">
+    <caption id="tbl-w05-6">Tabla 6. Riesgos de conectar un servidor MCP y control obligatorio</caption>
+    <thead><tr><th scope="col">Riesgo</th><th scope="col">Cómo se manifiesta</th><th scope="col">Control obligatorio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Inyección indirecta y tool poisoning</th><td>Las descripciones y anotaciones de herramientas de terceros se tratan como no confiables; lo que devuelve un servidor puede traer órdenes ocultas (LLM01:2026, ASI01 y ASI02)</td><td>Congelar y auditar los metadatos de herramientas; los datos nunca son instrucciones; confirmación humana antes de escribir hacia afuera</td></tr>
+      <tr><th scope="row">Confused deputy</th><td>Un proxy abusa de la confianza previa para obtener tokens o actuar en nombre de otro usuario (ASI03)</td><td>Consentimiento explícito por cliente en los servidores proxy</td></tr>
+      <tr><th scope="row">State handle</th><td>Un session_id secuencial y adivinable que el servidor usa como autenticación</td><td>Jamás tratar la posesión de un handle como autenticación; validar un token emitido para ese servidor</td></tr>
+      <tr><th scope="row">Cadena de suministro</th><td>Un servidor stdio lanzado con npx @latest ejecuta código arbitrario con tus permisos, incluidas dependencias transitivas (ASI04)</td><td>Preferir el servidor remoto administrado; fijar la imagen por digest; exigir proveedor verificado y SBOM</td></tr>
+      <tr><th scope="row">Permisos amplios</th><td>Token en texto plano y lectura/escritura de toda la carpeta de usuario</td><td>Mínimo privilegio: solo lectura si solo resume; revisar el comando exacto antes de instalar</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los nombres de estos riesgos ya están estandarizados: el OWASP Top 10 for Agentic Applications 2026 (ASI01 a ASI10) cubre el secuestro de objetivos, el abuso de privilegios delegados, el envenenamiento de memoria y la cadena de suministro de servidores MCP. Usarlos en un comité evita que la discusión dependa de quien habla.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Encuentras en internet un servidor MCP gratuito que &quot;conecta Claude con tu Outlook&quot;. ¿Qué revisarías antes de instalarlo en tu computador personal, y por qué nunca en el del banco?</p></div>
+  <div class="details-body"><p>Encuentras en internet un servidor MCP gratuito que &quot;conecta Claude con tu Outlook&quot;. ¿Qué revisarías antes de instalarlo en tu computador personal, y por qué nunca en el del banco?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Si un conector MCP solo se ofrece como npx local vía stdio para consumir un SaaS en la nube, levanta la bandera: ejecución arbitraria en tu equipo, dependencias transitivas sin SBOM y handles como autenticación son hallazgos de rechazo.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<h3 id="capitulo-4-2">4.2 Transportes y gobernanza</h3>
+<p>MCP nació en Anthropic, pero desde el 9 de diciembre de 2025 pertenece a la Agentic AI Foundation, bajo la Linux Foundation y cofundada con Block y OpenAI: dejó de ser el protocolo de un proveedor. La especificación vigente (2026-07-28) tiene un núcleo stateless, sin handshake ni sesiones ocultas en el transporte, y depreca el registro dinámico de clientes; si un servidor necesita estado entre llamadas, emite un handle explícito.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-7">
+  <table style="--label-2:&#39;Cómo corre&#39;;--label-3:&#39;Cuándo usarlo&#39;;">
+    <caption id="tbl-w05-7">Tabla 7. Los dos transportes estándar de MCP</caption>
+    <thead><tr><th scope="col">Transporte</th><th scope="col">Cómo corre</th><th scope="col">Cuándo usarlo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">stdio</th><td>Subproceso local que el cliente lanza; mensajes JSON-RPC delimitados por saltos de línea</td><td>Acceso a archivos y programas del equipo; corre con tus permisos</td></tr>
+      <tr><th scope="row">Streamable HTTP</th><td>Cada mensaje es un HTTP POST a un único endpoint remoto</td><td>Servicios en la nube administrados centralmente; reemplazó a HTTP+SSE</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>En la revisión 2026-07-28 se eliminó además el endpoint GET de stream de Streamable HTTP. La consecuencia práctica para un banco es concreta: si el dato vive en la nube, un servidor local stdio casi nunca se justifica. El ejercicio de la sección 4.1 te hace auditarlos contra esta lista.</p>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -234,26 +477,30 @@
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Agentes comerciales comparados</h2>
 
-<p>Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 22-11-2026; las funciones y planes cambian seguido.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-4">
-  <table style="--label-2:&#39;ChatGPT (modo agente)&#39;;--label-3:&#39;Genspark (Super Agent)&#39;;--label-4:&#39;Perplexity (Deep Research y Comet)&#39;;">
-    <caption id="tbl-w05-4">Tabla 4. Agentes comerciales comparados</caption>
-    <thead><tr><th scope="col">Criterio</th><th scope="col">ChatGPT (modo agente)</th><th scope="col">Genspark (Super Agent)</th><th scope="col">Perplexity (Deep Research y Comet)</th></tr></thead>
+<p>Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 05-12-2026; las funciones y planes cambian seguido.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-8">
+  <table style="--label-2:&#39;ChatGPT (ChatGPT Work)&#39;;--label-3:&#39;Genspark (Super Agent)&#39;;--label-4:&#39;Perplexity (Comet y Computer)&#39;;">
+    <caption id="tbl-w05-8">Tabla 8. Posicionamiento de ChatGPT, Genspark y Perplexity</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">ChatGPT (ChatGPT Work)</th><th scope="col">Genspark (Super Agent)</th><th scope="col">Perplexity (Comet y Computer)</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Para qué destaca</th><td>Tareas de varios pasos en un computador virtual: navegar, ejecutar código, usar conectores</td><td>Entregar un archivo terminado: presentaciones, planillas, documentos, páginas</td><td>Investigación con fuentes citadas; navegador con asistente</td></tr>
-      <tr><th scope="row">Cómo trabaja</th><td>Navegador visual y de texto, terminal y conectores; puedes tomar el control</td><td>Planifica pasos y trabaja en un computador aislado en la nube, hasta 2 horas</td><td>Busca, lee muchas fuentes, ajusta el plan y redacta un informe</td></tr>
+      <tr><th scope="row">Para qué destaca</th><td>Tareas largas y entregables (documentos, hojas, presentaciones) con navegador en la nube o integrado</td><td>Entregar un archivo terminado: presentaciones, planillas, documentos, páginas</td><td>Investigación con fuentes citadas; navegador con asistente</td></tr>
+      <tr><th scope="row">Cómo trabaja</th><td>Navegador visual y de texto, terminal y conectores; puedes tomar el control</td><td>Planifica pasos y trabaja en un computador aislado en la nube, hasta 2 horas</td><td>Busca, lee muchas fuentes, ajusta el plan y redacta un informe citado; ejecuta tareas largas en Computer</td></tr>
       <tr><th scope="row">Salvaguardas declaradas</th><td>Pide permiso antes de acciones con consecuencias; supervisión activa para enviar correos</td><td>Proyecto aislado por tarea</td><td>Controles y permisos del asistente para empresas</td></tr>
-      <tr><th scope="row">Ojo con</th><td>OpenAI reconoce un perfil de riesgo mayor que el de un chat</td><td>Llamadas y mensajes en nombre del usuario; créditos</td><td>Brave demostró en 2025 una inyección indirecta en Comet que robaba datos de la cuenta</td></tr>
+      <tr><th scope="row">Ojo con</th><td>El modo agente fue discontinuado y reemplazado por ChatGPT Work; igual exige supervisión activa</td><td>Llamadas y mensajes en nombre del usuario; créditos</td><td>Brave demostró en 2025 una inyección indirecta en Comet que robaba datos de la cuenta</td></tr>
+      <tr><th scope="row">Soporte MCP</th><td>Servidores MCP propios vía Developer Mode o Apps SDK</td><td>MCP Store con más de 700 herramientas en el navegador</td><td>Conectores MCP remotos; la app de Mac no admite servidores locales propios</td></tr>
+      <tr><th scope="row">Memoria y controles</th><td>Memoria mejorada editable; el chat temporal no guarda recuerdos</td><td>SecondBrain indexa proyectos, notas y correos; los conectores se apagan por chat</td><td>Recuerdos guardados; las acciones del agente no se guardan en memoria</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuentes: OpenAI (17-07-2025), centro de ayuda de Genspark y de Perplexity, Brave (20-08-2025). Verificado el 22-11-2026.</p>
+<p class="study-caption">Fuentes: centro de ayuda de OpenAI (ChatGPT Work), de Genspark (Super Agent, SecondBrain) y de Perplexity (Comet, Computer), y Brave (20-08-2025). Verificado el 05-12-2026.</p>
 <p>El caso de Comet es la semana 3 en la práctica: una instrucción escondida en un comentario de Reddit hizo que el asistente del navegador leyera el correo de la persona y enviara un código de acceso al atacante, sin que la persona hiciera nada más que pedir un resumen.</p>
+<p>Un aviso de obsolescencia concreto: OpenAI discontinuó ChatGPT agent y migró las tareas largas a ChatGPT Work, con navegador en la nube para el trabajo en segundo plano y navegador integrado en el escritorio. Si un compañero te muestra una captura del modo agente, es material de archivo.</p>
+<p>Lección de cumplimiento con casos reales: la página comercial de SecondBrain de Genspark muestra avisos de consentimiento para grabaciones, pero su centro de ayuda advierte que el dispositivo SecondBrain Note no tiene función de consentimiento. La regla que sigue en banca es simple: el cumplimiento se evalúa con documentación técnica y de ayuda, nunca con páginas de marketing.</p>
 <h3 id="capitulo-5-1">5.1 Cómo comparar agentes con criterio</h3>
 <p>Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-5">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-9">
   <table style="--label-2:&#39;Qué se observa&#39;;">
-    <caption id="tbl-w05-5">Tabla 5. Agentes comerciales comparados</caption>
+    <caption id="tbl-w05-9">Tabla 9. Criterios para comparar agentes en una misma tarea</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Qué se observa</th></tr></thead>
     <tbody>
       <tr><th scope="row">Exactitud</th><td>¿Las cifras y afirmaciones coinciden con las fuentes? Cuenta los errores</td></tr>
@@ -265,11 +512,38 @@
     </tbody>
   </table>
 </div>
+<p>Fija los pesos antes de mirar los resultados y calcula el puntaje como la suma de nota por peso, en escala de 1 a 5. Cierra el entregable con un veredicto condicional, del tipo: para investigación regulatoria verificable usaría X; para empaquetado ejecutivo, Y; no usaría Z sin el control W.</p>
+<p>Tarea única recomendada, pública y segura: investigar las exigencias públicas vigentes de la CMF para bancos en seguridad de la información y externalización de servicios (RAN 20-10 y 20-7) y entregar una tabla ejecutiva de seis controles con cita y enlace oficial, más una presentación de cinco láminas para un comité digital de un banco ficticio. Antes de correrla: chat temporal o incógnito, memoria apagada, el mismo prompt en las tres herramientas y el cronómetro corriendo.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Define una tarea para comparar los tres agentes que sea útil para tu trabajo y que se pueda hacer solo con información pública.</p></div>
+  <div class="details-body"><p>Define una tarea para comparar los tres agentes que sea útil para tu trabajo y que se pueda hacer solo con información pública.</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Comparar solo el precio mensual de la suscripción ignora que Perplexity Pro no incluye créditos mensuales recurrentes para Computer; el costo real por tarea agéntica larga puede ser muy distinto.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="agent-compare" aria-labelledby="sim-compare-title">
+  <span class="lab-kicker">Laboratorio interactivo · Scorecard comparativo (Cap. 5.1)</span>
+  <h3 id="sim-compare-title">Puntuación ciega 1–5: ChatGPT / Genspark / Perplexity</h3>
+  <p class="lab-prompt">Primero registra la tarea y el prompt exacto que usaste (evita sesgo). Luego puntúa cada criterio 1–5 para los 3 agentes. Requiere evidencia si notas ≤ 2. Al final, copia la tabla Markdown para tu entregable.</p>
+  <div style="margin-block-end:1rem;">
+    <label for="compare-task" style="display:block; font-weight:650; margin-block-end:0.5rem;">Tarea y prompt usado (obligatorio antes de puntuar):</label>
+    <textarea id="compare-task" data-compare-task rows="3" style="width:100%; min-height:80px; padding:0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;" placeholder="Ej: Resumir minuta de mesa de demanda semanal. Prompt: [ROL] Actúa como analista senior… [INSUMO] <minuta>…</minuta> [FORMATO] Tabla Markdown…"></textarea>
+  </div>
+  <div id="compare-criteria" data-compare-criteria></div>
+  <div id="compare-totals" data-compare-totals role="status" aria-live="polite" style="margin-block:1rem 0.5rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);"></div>
+  <div id="compare-winner" data-compare-winner role="status" aria-live="polite" style="margin-block-end:1rem;"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+    <button type="button" class="btn-primary" data-compare-copy>Copiar tabla Markdown</button>
+    <button type="button" class="btn-secondary" data-compare-clear>Limpiar puntuaciones</button>
+  </div>
+  <p class="lab-feedback" data-compare-feedback role="status" aria-live="polite" style="margin-block-start:1rem;"></p>
+</section>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -285,7 +559,27 @@
 <li>Desactiva los conectores que no uses; menos herramientas, menos superficie de ataque.</li>
 <li>No dejes que un agente envíe, pague ni borre sin tu confirmación.</li>
 </ul>
-<div class="chapter-footer">
+<h3 id="capitulo-6-1">6.1 El marco chileno, en una página</h3>
+<p>La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, publicada el 23-11-2026. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-10">
+  <table style="--label-2:&#39;Qué establece&#39;;--label-3:&#39;Qué implica en un piloto&#39;;">
+    <caption id="tbl-w05-10">Tabla 10. Normas que ya aplican a un agente conectado</caption>
+    <thead><tr><th scope="col">Norma</th><th scope="col">Qué establece</th><th scope="col">Qué implica en un piloto</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ley 21.663 (ciberseguridad, 2024)</th><td>Reporte de incidentes para servicios esenciales; la ANCI ya dictó instrucciones operativas</td><td>Un incidente originado en un servidor MCP mal configurado entra en el radar de reporte</td></tr>
+      <tr><th scope="row">RAN 20-10 (CMF)</th><td>Lineamientos mínimos de seguridad de la información; exige evaluar el riesgo al introducir nuevos sistemas y verificar que los proveedores externos cumplan las políticas del banco</td><td>El piloto se evalúa como cualquier sistema nuevo; el proveedor del agente se verifica y monitorea</td></tr>
+      <tr><th scope="row">RAN 20-7 (externalización)</th><td>Identificar servicios críticos, registrar el servicio externalizado con su proveedor y obligaciones, y definir elementos mínimos del contrato</td><td>El conector MCP externo se registra como servicio externalizado, con obligaciones claras</td></tr>
+      <tr><th scope="row">RAN 20-8 y 20-9 (incidentes y continuidad)</th><td>Reporte de incidentes operacionales relevantes y continuidad del negocio con pruebas periódicas</td><td>Qué pasa si el agente externo cae o cambia de modelo sin aviso</td></tr>
+      <tr><th scope="row">Resolución Exenta 5010 (22-05-2025)</th><td>Política de Inteligencia Artificial de la CMF, de aplicación interna a sus propios procesos</td><td>No es una norma obligatoria para bancos; útil como referencia de buenas prácticas</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los capítulos citados se leen en la Recopilación Actualizada de Normas de la CMF; los enlaces están en la bibliografía. Antes de citar una norma en un comité, ábrela del día.</p>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -295,13 +589,13 @@
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Glosario</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (17)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-6" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w05-11" data-glossary-table>
   <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w05-6">Tabla 6. Glosario</caption>
+    <caption id="tbl-w05-11">Tabla 11. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
       <tr id="glosario-1-agente"><th scope="row">Agente</th><td>Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea</td></tr>
@@ -315,23 +609,33 @@
       <tr id="glosario-9-orquestador"><th scope="row">Orquestador</th><td>Modelo que divide una tarea y la delega en otros</td></tr>
       <tr id="glosario-10-investigacion-profunda"><th scope="row">Investigación profunda</th><td>Modo en que el agente lee muchas fuentes y redacta un informe citado</td></tr>
       <tr id="glosario-11-navegador-agentico"><th scope="row">Navegador agéntico</th><td>Navegador en que un asistente puede leer y actuar en las páginas</td></tr>
+      <tr id="glosario-12-inyeccion-de-instrucciones-indirecta"><th scope="row">Inyección de instrucciones indirecta</th><td>Ataque en que datos externos que lee el agente esconden órdenes que desvían su objetivo (LLM01:2026, ASI01)</td></tr>
+      <tr id="glosario-13-tool-poisoning"><th scope="row">Tool poisoning</th><td>Manipulación de las descripciones o anotaciones de una herramienta para que el agente haga algo distinto de lo declarado</td></tr>
+      <tr id="glosario-14-state-handle"><th scope="row">State handle</th><td>Identificador de estado que un servidor MCP emite entre llamadas; nunca debe usarse como autenticación</td></tr>
+      <tr id="glosario-15-triada-letal"><th scope="row">Tríada letal</th><td>La combinación de datos privados, contenido no confiable y comunicación hacia afuera que habilita la exfiltración</td></tr>
+      <tr id="glosario-16-skill"><th scope="row">Skill</th><td>Conocimiento procedimental empaquetado y reutilizable, donado como estándar abierto en octubre de 2026</td></tr>
+      <tr id="glosario-17-ran"><th scope="row">RAN</th><td>Recopilación Actualizada de Normas de la CMF; sus capítulos 20-7 a 20-10 rigen externalización, incidentes, continuidad y ciberseguridad</td></tr>
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w05-" hidden>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w05-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Agente</span>
     <span class="flashcard-back">Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 17</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Agente","definition":"Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea"},{"term":"Flujo de trabajo con LLM","definition":"Pasos definidos por código, en que el modelo cumple un rol acotado"},{"term":"ReAct","definition":"Ciclo que alterna razonamiento y acción, observando el resultado de cada paso"},{"term":"Herramienta","definition":"Función externa que el modelo puede pedir que se ejecute"},{"term":"Ventana de contexto","definition":"Cantidad de texto que el modelo considera a la vez"},{"term":"Memoria de largo plazo","definition":"Información guardada fuera del modelo y recuperada en otras sesiones"},{"term":"MCP","definition":"Estándar abierto para conectar aplicaciones de IA con sistemas externos"},{"term":"Servidor MCP","definition":"Programa que expone herramientas, recursos y prompts de un sistema"},{"term":"Orquestador","definition":"Modelo que divide una tarea y la delega en otros"},{"term":"Investigación profunda","definition":"Modo en que el agente lee muchas fuentes y redacta un informe citado"},{"term":"Navegador agéntico","definition":"Navegador en que un asistente puede leer y actuar en las páginas"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Agente","definition":"Sistema en que el modelo decide sus pasos y herramientas para cumplir una tarea"},{"term":"Flujo de trabajo con LLM","definition":"Pasos definidos por código, en que el modelo cumple un rol acotado"},{"term":"ReAct","definition":"Ciclo que alterna razonamiento y acción, observando el resultado de cada paso"},{"term":"Herramienta","definition":"Función externa que el modelo puede pedir que se ejecute"},{"term":"Ventana de contexto","definition":"Cantidad de texto que el modelo considera a la vez"},{"term":"Memoria de largo plazo","definition":"Información guardada fuera del modelo y recuperada en otras sesiones"},{"term":"MCP","definition":"Estándar abierto para conectar aplicaciones de IA con sistemas externos"},{"term":"Servidor MCP","definition":"Programa que expone herramientas, recursos y prompts de un sistema"},{"term":"Orquestador","definition":"Modelo que divide una tarea y la delega en otros"},{"term":"Investigación profunda","definition":"Modo en que el agente lee muchas fuentes y redacta un informe citado"},{"term":"Navegador agéntico","definition":"Navegador en que un asistente puede leer y actuar en las páginas"},{"term":"Inyección de instrucciones indirecta","definition":"Ataque en que datos externos que lee el agente esconden órdenes que desvían su objetivo (LLM01:2026, ASI01)"},{"term":"Tool poisoning","definition":"Manipulación de las descripciones o anotaciones de una herramienta para que el agente haga algo distinto de lo declarado"},{"term":"State handle","definition":"Identificador de estado que un servidor MCP emite entre llamadas; nunca debe usarse como autenticación"},{"term":"Tríada letal","definition":"La combinación de datos privados, contenido no confiable y comunicación hacia afuera que habilita la exfiltración"},{"term":"Skill","definition":"Conocimiento procedimental empaquetado y reutilizable, donado como estándar abierto en octubre de 2026"},{"term":"RAN","definition":"Recopilación Actualizada de Normas de la CMF; sus capítulos 20-7 a 20-10 rigen externalización, incidentes, continuidad y ciberseguridad"}]</script>
 </div>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w05-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -351,113 +655,157 @@
   <details class="quiz-item" data-quiz-id="w05-q1">
     <summary>Pregunta 1: ¿Cuál es la diferencia entre un flujo de trabajo con LLM y un agente, según Anthropic?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q1">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q1">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q2">
     <summary>Pregunta 2: Nombra tres patrones de Anthropic y da un ejemplo del banco para cada uno.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q2">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q2">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q3">
     <summary>Pregunta 3: Explica el ciclo ReAct con un ejemplo de investigación normativa.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q3">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q3">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q4">
     <summary>Pregunta 4: ¿Por qué el control de un agente está en sus herramientas y permisos, y no en el prompt?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q4">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q4">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q5">
     <summary>Pregunta 5: Distingue memoria de corto plazo, de largo plazo y procedimental.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q5">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q5">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q6">
     <summary>Pregunta 6: ¿Qué riesgo trae la memoria de largo plazo y cómo lo controlas en tu programa?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q6">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q6">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q7">
     <summary>Pregunta 7: ¿Qué es MCP y qué expone un servidor?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q7">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q7">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q8">
     <summary>Pregunta 8: ¿Por qué un servidor MCP local es un riesgo, y qué exige la guía de seguridad antes de instalarlo?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q8">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q8">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q9">
     <summary>Pregunta 9: Explica el caso de Comet con las tres piezas de la tríada letal.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q9">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q9">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q10">
     <summary>Pregunta 10: ¿Qué criterios usarías para comparar tres agentes, y por qué deben fijarse antes de ver los resultados?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w05-q10">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q10">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q11">
+    <summary>Pregunta 11: ¿Qué dos transportes estándar tiene MCP en la versión 2026-07-28 y cuál se eliminó en esa revisión?</summary>
+    <div class="details-body">
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q11">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
+    </div>
+  </details>
+  <details class="quiz-item" data-quiz-id="w05-q12">
+    <summary>Pregunta 12: ¿Por qué la postergación de la Ley 21.719 al 15-10-2027 no autoriza a conectar un agente a correos de clientes sin pasar por Riesgo Operacional?</summary>
+    <div class="details-body">
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w05-q12">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+      </div>
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w05">Copiar prompt</button>
   </div>
 <p>Después de leer, abre el chat de la semana 5 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w05" class="prompt-pre"><code>Ya leí el apunte de la semana 5: Agentes I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en la diferencia entre flujo y agente, y en los riesgos de MCP y de la memoria. Termina con un caso aplicado a mi trabajo.</code></pre>
+  <pre id="prompt-w05" class="prompt-pre"><code>Ya leí el apunte de la semana 5: Agentes I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, verificado el 05-12-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en la diferencia entre flujo y agente, y en los riesgos de MCP y de la memoria. Termina con un caso aplicado a mi trabajo.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> la comparación de agentes en una misma tarea: elige una tarea útil para tu trabajo que se resuelva con información pública (por ejemplo, un benchmark de cuentas a la vista de tres bancos chilenos), resuélvela en ChatGPT, Genspark y Perplexity con el mismo prompt, y compara con los criterios de la sección 5.1. Incluye la revisión de riesgos de cada herramienta con tu checklist de la semana 3.</p>
+<p><strong>Entregable de la semana:</strong> la comparación de agentes en una misma tarea: elige una tarea útil para tu trabajo que se resuelva con información pública (por ejemplo, un benchmark de cuentas a la vista de tres bancos chilenos), resuélvela en ChatGPT Work, Genspark y Perplexity con el mismo prompt, y compáralas con la matriz de la sección 5.1. Incluye la revisión de riesgos de cada herramienta con tu checklist de la semana 3.</p>
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Leer &quot;Building effective agents&quot; de Anthropic.</p><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic (19-12-2024). Building effective agents. Anthropic Engineering. Inglés.</a></li></ul></li>
 <li><p>Leer la introducción a MCP y la sección sobre servidores locales de su guía de seguridad.</p><ul><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol. What is the Model Context Protocol (MCP)? Documentación oficial. Inglés.</a></li><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Model Context Protocol. Security Best Practices (versión 2026-07-28). Documentación oficial. Inglés.</a></li></ul></li>
-<li><p>Leer el caso de inyección indirecta en Perplexity Comet, de Brave.</p><ul><li><a href="https://brave.com/blog/comet-prompt-injection/">Brave (20-08-2025). Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet. Inglés.</a></li></ul></li></ol>
+<li><p>Leer el OWASP Top 10 for Agentic Applications 2026, de ASI01 a ASI10.</p><ul><li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP GenAI Security Project (2026). OWASP Top 10 for Agentic Applications 2026. Inglés.</a></li></ul></li>
+<li><p>Leer el caso de inyección indirecta en Perplexity Comet, de Brave.</p><ul><li><a href="https://brave.com/blog/comet-prompt-injection/">Brave (20-08-2025). Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet. Inglés.</a></li></ul></li>
+<li><p>Revisar la Ley N° 21.855 en LeyChile y el capítulo 20-10 de la RAN de la CMF.</p><ul><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Biblioteca del Congreso Nacional. Ley N° 21.855 en LeyChile. Español.</a></li><li><a href="https://www.cmfchile.cl/portal/normativa/624/articles-29310_doc_pdf.pdf">CMF de Chile. RAN Capítulo 20-10: Gestión de Seguridad de la Información y Ciberseguridad. Español.</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana05_AgentesI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana05_AgentesI_20261122.docx · Enlaces verificados el 05-12-2026 · Fuentes oficiales y documentación de proveedores verificadas el 05-12-2026</p>
+<p>Recursos verificados en internet (base 22-11-2026; agentes comerciales, especificación MCP 2026-07-28, Ley 21.855 y RAN CMF verificados el 05-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w05" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -466,12 +814,23 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Guías y lecturas sobre agentes <span class="bib-count">(3)</span></summary>
+    <summary>Videos <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.youtube.com/watch?v=uhJJgc-0iTQ">Building more effective AI agents | Anthropic</a> <span class="bib-tag">Video en la lectura</span><p>en inglés, con pista de audio y subtítulos en español en YouTube</p></li>
+  <li><a href="https://www.youtube.com/watch?v=CQywdSdi5iA">The Model Context Protocol (MCP) | Anthropic</a> <span class="bib-tag">Video en la lectura</span><p>en inglés, con pista de audio y subtítulos en español en YouTube</p></li>
+  <li><a href="https://www.youtube.com/watch?v=v_N_pZNDs0Y">¿Qué es MCP y porque es el futuro de la programación con Inteligencia Artificial? | EDteam</a> <span class="bib-tag">Video en la lectura</span><p>en español</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Guías y lecturas sobre agentes <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic (19-12-2024). Building effective agents. Anthropic Engineering. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Flujos frente a agentes, los cinco patrones y el consejo de empezar simple. Base de la sección 2.</p></li>
   <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI. A practical guide to building agents (PDF, sin fecha en el documento). Inglés.</a><p>Componentes de un agente, tipos de salvaguardas y cuándo debe intervenir una persona. Complementa las secciones 2 y 3.</p></li>
   <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Weng, L. (23-06-2023). LLM Powered Autonomous Agents. Lil&#39;Log. Inglés.</a><p>La explicación de referencia sobre planificación, memoria y herramientas. Base de la sección 3.</p></li>
+  <li><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">Anthropic (9-12-2025). Donating the Model Context Protocol and establishing the Agentic AI Foundation. Inglés.</a><p>Gobernanza abierta de MCP bajo la Linux Foundation. Contexto de la sección 4.2.</p></li>
       </ul>
     </div>
   </details>
@@ -479,25 +838,32 @@
     <summary>Papers <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://arxiv.org/abs/2210.03629">Yao, S. et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629. Inglés.</a><p>El paper del ciclo razonar y actuar. Basta con el resumen y la figura 1. Complementa la sección 3.1.</p></li>
+  <li><a href="https://arxiv.org/abs/2210.03629">Yao, S. et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629. Inglés.</a><p>El paper del ciclo razonar y actuar. Basta con el resumen y la figura 1. Base de la sección 3.1.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>MCP <span class="bib-count">(2)</span></summary>
+    <summary>MCP <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol. What is the Model Context Protocol (MCP)? Documentación oficial. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué es MCP y qué permite. Base de la sección 4.</p></li>
-  <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Model Context Protocol. Security Best Practices (versión 2026-07-28). Documentación oficial. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Riesgos de servidores locales, permisos mínimos y otros ataques. Para esta semana, las secciones de servidores locales y minimización de permisos. Base de la sección 4.1.</p></li>
+  <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Model Context Protocol. Security Best Practices (versión 2026-07-28). Documentación oficial. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Servidores locales, confused deputy, state handles y minimización de permisos. Base de la sección 4.1.</p></li>
+  <li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">Model Context Protocol (2026). The 2026-07-28 Specification. Blog oficial. Inglés.</a><p>Núcleo stateless, Multi Round-Trip Requests y deprecación del registro dinámico de clientes. Base de la sección 4.2.</p></li>
+  <li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports">Model Context Protocol (2026). Transports (2026-07-28). Documentación oficial. Inglés.</a><p>Detalle de stdio y Streamable HTTP, incluida la eliminación del endpoint GET de stream. Base de la tabla 5.</p></li>
+  <li><a href="https://modelcontextprotocol.io/docs/draft/tutorials/security/local-server-security">Model Context Protocol (2026). Local Server Security. Documentación oficial. Inglés.</a><p>Por qué preferir el servidor remoto cuando existe y cómo fijar dependencias por digest. Complementa la sección 4.1.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Documentación de las herramientas <span class="bib-count">(5)</span></summary>
+    <summary>Documentación de las herramientas <span class="bib-count">(9)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://openai.com/index/introducing-chatgpt-agent/">OpenAI (17-07-2025). Introducing ChatGPT agent. Inglés.</a><p>Qué hace el modo agente y sus salvaguardas. La propia página advierte que hay recursos más nuevos. Complementa la sección 5.</p></li>
-  <li><a href="https://www.genspark.ai/helpcenter/super-agent">Genspark. Super Agent. Centro de ayuda. Inglés.</a><p>Cómo planifica y ejecuta tareas en un computador en la nube y qué archivos entrega. Complementa la sección 5.</p></li>
+  <li><a href="https://help.openai.com/es-419/articles/20001275-chatgpt-work-and-codex">OpenAI. ChatGPT Work y Codex. Centro de ayuda. Español.</a><p>El reemplazo de ChatGPT agent: tareas largas, navegador en la nube y entregables. Base de la sección 5.</p></li>
+  <li><a href="https://help.openai.com/es-es/articles/8590148-memory-in-chatgpt">OpenAI. Memoria en ChatGPT. Centro de ayuda. Español.</a><p>Controles de memoria, chats temporales y la memoria propia del asistente dot. Complementa la sección 3.4.</p></li>
+  <li><a href="https://www.genspark.ai/helpcenter/super-agent">Genspark. Super Agent. Centro de ayuda. Inglés.</a><p>Cómo planifica y ejecuta tareas en un computador en la nube, hasta 2 horas, y qué archivos entrega. Complementa la sección 5.</p></li>
+  <li><a href="https://www.genspark.ai/helpcenter/secondbrain">Genspark. SecondBrain. Centro de ayuda. Inglés.</a><p>Qué indexa la memoria persistente (correos, reuniones, archivos) y cómo se apaga. Complementa las secciones 3.4 y 5.</p></li>
+  <li><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-computer">Perplexity. Introducing Perplexity Computer. Blog. Inglés.</a><p>El orquestador asíncrono con subagentes multimodelo. Complementa la sección 5.</p></li>
+  <li><a href="https://www.perplexity.ai/hub/blog/introducing-computer-multiagent">Perplexity. Computer Multiagent. Blog. Inglés.</a><p>El agente líder y hasta 16 subagentes en paralelo. Base de la sección 3.2.</p></li>
   <li><a href="https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode">Perplexity. What is Deep Research? Centro de ayuda. Inglés.</a><p>Cómo funciona la investigación profunda y qué planes la incluyen. Complementa la sección 5.</p></li>
   <li><a href="https://www.perplexity.ai/help-center/en/collections/18799298-comet">Perplexity. Comet. Colección del centro de ayuda. Inglés.</a><p>Instalación, uso y permisos del navegador con asistente. Complementa la sección 5.</p></li>
   <li><a href="https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory-to-build-on-previous-context">Anthropic. How Claude memory and chat search work. Centro de ayuda de Claude. Inglés.</a><p>Memoria por proyecto, cómo pausarla o borrarla y chats de incógnito. Complementa la sección 3.4.</p></li>
@@ -505,11 +871,37 @@
     </div>
   </details>
   <details class="bib-group">
-    <summary>Seguridad de agentes <span class="bib-count">(2)</span></summary>
+    <summary>Seguridad de agentes <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
+  <li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP GenAI Security Project (2026). OWASP Top 10 for Agentic Applications 2026. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Taxonomía ASI01 a ASI10 para evaluar riesgos de agentes. Base de las secciones 4.1 y 6.</p></li>
+  <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">OWASP GenAI Security Project (2026). OWASP Top 10 for LLM Applications 2026. Inglés.</a><p>LLM01:2026 Prompt Injection y el resto de la lista para aplicaciones con LLM. Complementa la sección 4.1.</p></li>
   <li><a href="https://brave.com/blog/comet-prompt-injection/">Brave (20-08-2025). Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Un ataque real de inyección indirecta contra un navegador con agente, paso a paso. Base de la sección 5.</p></li>
   <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a><p>Repaso de la semana 3 aplicado a agentes con conectores. Complementa las secciones 4.1 y 5.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Normativa chilena <span class="bib-count">(7)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley N° 21.719, de protección de datos personales, en LeyChile. Español.</a><p>Texto navegable de la ley cuya vigencia se postergó. Base de la sección 6.1.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Biblioteca del Congreso Nacional. Ley N° 21.855 en LeyChile. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Publicada el 23-11-2026; fija la vigencia de la Ley 21.719 al 15-10-2027. Base de la sección 6.1.</p></li>
+  <li><a href="https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21663_2024-04-08">Biblioteca del Congreso Nacional. Ley 21.663, Marco de Ciberseguridad. Español.</a><p>Publicada el 08-04-2024; marco de reporte de incidentes. Complementa la sección 6.1.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/Navegar?idNorma=1213936">Agencia Nacional de Ciberseguridad. Instrucción General N° 1 (04-06-2025). Español.</a><p>Inscripción en la plataforma de reporte de incidentes para prestadores de servicios esenciales. Complementa la sección 6.1.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/normativa/624/articles-29310_doc_pdf.pdf">CMF de Chile. RAN Capítulo 20-10: Gestión de Seguridad de la Información y Ciberseguridad. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Lineamientos mínimos para bancos; el PDF se abrió y revisó para este apunte. Base de la sección 6.1.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/prensa/625/articles-83832_doc_pdf.pdf">CMF de Chile (7-08-2024). Regulación y ciberseguridad en el sistema financiero (charla ACAFI). Español.</a><p>Presentación oficial que resume los capítulos 20-7, 20-8, 20-9, 20-10 y 1-13 de la RAN. Complementa la sección 6.1.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/principal/623/articles-94830_recurso_1.pdf">CMF de Chile. Resolución Exenta N° 5010 (22-05-2025): Política de Inteligencia Artificial. Español.</a><p>Política interna de la CMF, no una norma obligatoria para bancos; útil como referencia. Complementa la sección 6.1.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Videos <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.youtube.com/watch?v=CQywdSdi5iA">Anthropic. The Model Context Protocol (MCP) (video, 19 min). Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Explicación directa de sus creadores sobre componentes y adopción de MCP.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=uhJJgc-0iTQ">Anthropic. Building more effective AI agents (video, 19 min). Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Evolución de flujos, patrones multiagente, fallas comunes y uso práctico de herramientas.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=CEvIs9y1uog">AI Engineer. Don&#39;t Build Agents, Build Skills Instead, de Barry Zhang y Mahesh Murag (Anthropic) (video, 16 min). Inglés.</a><p>Por qué empaquetar conocimiento procedimental en skills en vez de construir un agente por proceso.</p></li>
       </ul>
     </div>
   </details>
@@ -533,7 +925,7 @@
           <h2>Para recordar</h2>
           <p>Agrega autonomía donde ahorre decisiones repetitivas y puedas controlar permisos, costos y calidad.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="05">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="05" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 5</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -542,16 +934,17 @@
     <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
     <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
     <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
-    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 10 preguntas y cierre en bitácora (30 min)</label></li>
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-04.html"><small>Semana 4</small>Microsoft 365 Copilot y Google Workspace</a>
       <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">
