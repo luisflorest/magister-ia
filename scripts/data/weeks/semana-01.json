@@ -17,7 +17,7 @@
     ],
     "3.3": [
       {
-        "html": "<figure class=\"week-visual\" id=\"visual-entrenamiento\" aria-labelledby=\"visual-entrenamiento-title\">\n            <div class=\"viz-kicker\">Entrenamiento e inferencia</div>\n            <h4 id=\"visual-entrenamiento-title\">Dónde cambian los parámetros</h4>\n            <div class=\"viz-lanes\">\n              <div class=\"viz-lane\"><strong>Entrenamiento</strong><span>Datos y objetivos de aprendizaje → cálculo del error o señal de aprendizaje → actualización de parámetros.</span></div>\n              <div class=\"viz-lane\"><strong>Inferencia</strong><span>Prompt y contexto → cálculo con los parámetros entrenados → respuesta. En una consulta normal, los parámetros quedan fijos.</span></div>\n            </div>\n            <figcaption>Una instrucción nueva cambia la entrada de la inferencia y, por eso, puede cambiar la respuesta. <a href=\"https://www.youtube.com/watch?v=eiJUl90Qw38\">Karpathy · Introducción a los LLM</a></figcaption>\n          </figure>"
+        "html": "<figure class=\"week-visual\" id=\"visual-entrenamiento\" aria-labelledby=\"visual-entrenamiento-title\">\n            <div class=\"viz-kicker\">Entrenamiento e inferencia</div>\n            <h4 id=\"visual-entrenamiento-title\">Dónde cambian los parámetros</h4>\n            <div class=\"viz-lanes\">\n              <div class=\"viz-lane\"><strong>Entrenamiento</strong><span>Datos y objetivos de aprendizaje → cálculo del error o señal de aprendizaje → actualización de parámetros.</span></div>\n              <div class=\"viz-lane\"><strong>Inferencia</strong><span>Prompt y contexto → cálculo con los parámetros entrenados → respuesta. En una consulta normal, los parámetros quedan fijos.</span></div>\n            </div>\n            <figcaption>Una instrucción nueva cambia la entrada de la inferencia y, por eso, puede cambiar la respuesta. <a href=\"https://www.youtube.com/watch?v=grRGzOxi9TQ\">Codificando Bits · Grandes Modelos de Lenguaje</a></figcaption>\n          </figure>"
       }
     ],
     "3.4": [
@@ -50,23 +50,34 @@
     ]
   },
   "supplements": {
+    "2": [
+      {
+        "type": "video",
+        "id": "Sz4qacFBHLk",
+        "title": "Dot CSV · ¿Qué es un LLM? Enormes Modelos del Lenguaje",
+        "duration": "15:25 · Español nativo",
+        "description": "Introducción visual en español sobre qué son los LLM y por qué escalar modelos cambia sus capacidades.",
+        "inBibliography": true
+      }
+    ],
     "3.3": [
       {
         "type": "video-grid",
         "videos": [
           {
             "type": "video",
-            "id": "eiJUl90Qw38",
-            "title": "Andrej Karpathy · Introducción a los LLM (español)",
-            "duration": "59:47 · Español",
-            "description": "Complementa secciones 2 y 3 · Ruta mínima esencial."
+            "id": "grRGzOxi9TQ",
+            "title": "Codificando Bits · Grandes Modelos de Lenguaje (LLM)",
+            "duration": "14:04 · Español nativo",
+            "description": "Explicación estructurada con láminas grandes en español: arquitectura, entrenamiento y capacidades · Ruta mínima.",
+            "inBibliography": true
           },
           {
             "type": "video",
             "id": "wjZofJX0v4M",
             "title": "3Blue1Brown · Transformers (capítulo 5)",
             "duration": "27 min · Audio español",
-            "description": "Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings."
+            "description": "Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings · Ruta mínima."
           }
         ]
       }
@@ -92,6 +103,14 @@
         "file": "alucinacion-vs-evidencia",
         "alt": "Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.",
         "caption": "Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original."
+      },
+      {
+        "type": "video",
+        "id": "ndT-3ACvnsQ",
+        "title": "Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro",
+        "duration": "23:31 · Español nativo",
+        "description": "Cubre ajuste humano (RLHF), alucinaciones, limitaciones y riesgos de los LLM en español · Ruta mínima.",
+        "inBibliography": true
       }
     ],
     "4.2": [
@@ -192,6 +211,26 @@
       "label": "§5.1 Estructura de un prompt",
       "criteria": [
         "Incluye los siete componentes: rol, contexto, tarea concreta, datos/insumos, formato de salida, restricciones/criterios de calidad y verificación (ej. indicar «sin dato» si falta información)."
+      ]
+    }
+  },
+  "bibliographySourceSuffix": "Videos en español verificados el 06-12-2026",
+  "routeOverrides": {
+    "0": {
+      "text": "Ver el bloque introductorio en español con gráficos legibles (~53 min en total): Codificando Bits (14 min) y Dot CSV (15 min + 23 min).",
+      "links": [
+        [
+          "https://www.youtube.com/watch?v=grRGzOxi9TQ",
+          "Codificando Bits · Grandes Modelos de Lenguaje (14:04, español)"
+        ],
+        [
+          "https://www.youtube.com/watch?v=Sz4qacFBHLk",
+          "Dot CSV · ¿Qué es un LLM? Enormes Modelos del Lenguaje (15:25, español)"
+        ],
+        [
+          "https://www.youtube.com/watch?v=ndT-3ACvnsQ",
+          "Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro (23:31, español)"
+        ]
       ]
     }
   }

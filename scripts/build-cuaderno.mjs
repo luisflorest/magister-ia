@@ -517,8 +517,14 @@ function bibliographyHtml(bibliography, blocks, context) {
       /^(Tus Datos Protegidos|The Next Security)\b/.test(entry[0]) ? [...entry, historicalNote] : entry) };
   });
   if (bibliographyVideos.length) {
-    categories.unshift({ title: 'Videos', entries: bibliographyVideos.map(({ id, title, description }) =>
-      [title, description, `https://www.youtube.com/watch?v=${id}`]) });
+    const extraVideoEntries = bibliographyVideos.map(({ id, title, description }) =>
+      [title, description, `https://www.youtube.com/watch?v=${id}`]);
+    const existingVideos = categories.find(({ title }) => fold(title) === 'videos');
+    if (existingVideos) {
+      existingVideos.entries = [...extraVideoEntries, ...existingVideos.entries];
+    } else {
+      categories.unshift({ title: 'Videos', entries: extraVideoEntries });
+    }
   }
   const titlesByUrl = new Map();
   const titles = [];
@@ -533,6 +539,12 @@ function bibliographyHtml(bibliography, blocks, context) {
   }
   const routeUrls = new Set();
   const route = bibliography.route.map((lines, index) => {
+    const override = edition?.routeOverrides?.[index];
+    if (override) {
+      for (const [url] of override.links) routeUrls.add(referenceUrl(url));
+      const links = override.links.map(([url, label]) => externalLink(url, label));
+      return `<li><p>${escapeHtml(override.text)}</p><ul>${links.map(link => `<li>${link}</li>`).join('')}</ul></li>`;
+    }
     const links = lines.map(line => {
       const match = /^(https?:\/\/\S+)(?:\s+(?:·\s+)?(.*))?$/.exec(line);
       if (!match) return linkify(line);
@@ -1019,7 +1031,7 @@ function chapterFooter(week, id, immersive = false) {
 function weekHtml(entry, entries, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
   const { update, history } = edition ?? {};
-  const immersive = number <= 5;
+  const immersive = number <= 4;
   const file = `semana-${week}.html`;
   const context = { week, title, edition, immersive, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();
