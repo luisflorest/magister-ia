@@ -1486,7 +1486,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Ya construyes skills (Oráculo, clientes sintéticos, Word y PPT corporativos, revisión de fichas). Esta semana no parte de cero: ordena lo que ya haces con el vocabulario correcto y lo somete a los criterios de diseño y seguridad que publica Anthropic. La bitácora la marca como semana parcial, con foco en activación y evaluación de skills.",
+      "snippet": "Este apunte ordena lo que ya construyes (skills para revisión de fichas, Word corporativo, clientes sintéticos) bajo el vocabulario y los criterios de diseño y seguridad de la documentación oficial de Anthropic. Está pensado para un gestor de banca que usa Claude Code, la app de escritorio y conectores. Lectura: unos 45 minutos, más los tres ejercicios interactivos.",
       "url": "semana-06.html#capitulo-1"
     },
     {
@@ -1494,95 +1494,223 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "2. El mapa de mecanismos",
-      "snippet": "Claude ofrece varias formas de darle contexto o capacidades. Confundirlas es el origen de muchos skills que no se activan o de instrucciones que se ignoran.",
+      "snippet": "Un banco ficticio, el Banco Unión, tiene siete maneras de decirle a Claude lo que debe hacer. Confundirlas provoca dos fallas conocidas: una skill no se activa porque su descripción no alcanza la tarea que tenías en mente, o una instrucción se ignora porque el modelo la leyó como contexto y no como obligación. Separar los mecanismos responde a una sola pregunta: quién decide que la regla se aplique, tú al escribirla o el programa al ejecutarla.",
       "url": "semana-06.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "3. Claude con carpetas, conectores y Claude Code",
-      "snippet": "La aplicación de escritorio permite que Claude trabaje con carpetas de tu computador y con conectores a otros servicios. Los conectores heredan tus permisos en el servicio conectado: Claude no puede ver lo que tú no puedes ver allí. En planes de empresa, la organización puede fijar por herramienta si se permite siempre, si requiere aprobación o si está bloqueada.",
+      "title": "2.1 Qué hace cada mecanismo",
+      "snippet": "Completan el mapa AGENTS.md, el estándar abierto que Claude Code lee cuando no hay CLAUDE.md desde la versión 2.1.277, y las reglas por carpeta en .claude/rules. Una regla se carga solo cuando su frontmatter paths coincide con el archivo en edición.",
+      "url": "semana-06.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "2.2 Cómo elegir",
+      "snippet": "Los criterios oficiales se ordenan por carga y por fuerza. Mantén CLAUDE.md bajo 200 líneas: un archivo más largo consume contexto y baja la adherencia, y cuando crece conviene mover el material de referencia a skills o a reglas con alcance de ruta. El listado de skills disponibles también cuesta contexto en cada turno, así que una skill sin usar sale caro.",
+      "url": "semana-06.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "3. Claude con carpetas, proyectos y conectores",
+      "snippet": "Todo lo que Claude ve de tu trabajo pasa por una superficie y por un permiso. Al 6 de diciembre de 2026 corre en cuatro superficies: la web, el escritorio, Claude Code y Cowork. La diferencia práctica no está en el nombre del producto, sino en si puede tocar archivos de tu equipo y con qué autorización.",
       "url": "semana-06.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "3.1 Claude en el escritorio",
-      "snippet": "La aplicación de escritorio permite que Claude trabaje con carpetas de tu computador y con conectores a otros servicios. Los conectores heredan tus permisos en el servicio conectado: Claude no puede ver lo que tú no puedes ver allí. En planes de empresa, la organización puede fijar por herramienta si se permite siempre, si requiere aprobación o si está bloqueada.",
+      "title": "3.1 Dónde corre Claude y qué archivos ve",
+      "snippet": "Tabla 4. Superficies de Claude, acceso a archivos locales y permiso",
       "url": "semana-06.html#capitulo-3-1"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "3.2 Claude Code",
-      "snippet": "Claude Code es la herramienta de programación agéntica de Anthropic: lee un proyecto, edita archivos, ejecuta comandos y se integra con git. Funciona en la terminal, en editores como VS Code, en la aplicación de escritorio y en el navegador. Para ti es útil aunque no seas desarrollador: sirve para mantener tu repositorio del programa, ordenar archivos o construir los notebooks de la semana 14. Lo compararás con otras herramientas en la semana 7.",
+      "title": "3.2 Proyectos, carpetas y conectores",
+      "snippet": "Proyecto: instrucciones y conocimiento que se repiten en cada conversación. Subes los archivos, hasta 30 MB por archivo, o los dejas en su base de conocimiento, y en los proyectos clásicos de Team y Enterprise el creador decide quién entra con Can view o Can edit.",
       "url": "semana-06.html#capitulo-3-2"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "4. Cómo se activa un skill",
-      "snippet": "Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts, plantillas y documentos de referencia. Se carga en tres niveles, lo que se llama divulgación progresiva:",
+      "title": "3.3 Qué datos puede ver y qué controla tu organización",
+      "snippet": "En un PDF de 100 páginas o menos Claude lee texto e imágenes; de 101 a 1000 páginas solo texto, y en documentos que no son PDF solo texto, sin imágenes incrustadas. Fuera de las carpetas conectadas no ve nada, salvo que habilites el uso de computadora en aplicaciones aprobadas, y esa ruta no queda cubierta por la confirmación previa al borrar archivos.",
+      "url": "semana-06.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "4. Claude Code y la memoria: CLAUDE.md y AGENTS.md",
+      "snippet": "Claude Code empieza cada sesión con la ventana de contexto vacía. Los archivos CLAUDE.md y la memoria automática trasladan conocimiento entre sesiones: en los primeros escribes instrucciones persistentes; en la segunda, Claude guarda aprendizajes de tus correcciones. Son contexto, no configuración forzada: para bloquear de verdad usa un hook o permisos (4.3).",
       "url": "semana-06.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "4.1 Cómo escribir la description",
-      "snippet": "Decir qué hace y cuándo usarlo: \"Revisa fichas pre-FUID de GDPyS. Úsalo cuando se comparta una ficha y se pida revisión, observaciones o validación\".",
+      "title": "4.1 CLAUDE.md y AGENTS.md",
+      "snippet": "Los CLAUDE.md son Markdown con instrucciones para un proyecto o toda la organización. Desde la versión 2.1.277, Claude Code también lee AGENTS.md directamente: si no hay ningún CLAUDE.md en tu directorio ni por encima, al iniciar ves no CLAUDE.md found; AGENTS.md loaded: /home/you/repo/AGENTS.md.",
       "url": "semana-06.html#capitulo-4-1"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "5. Diseñar y evaluar un skill",
-      "snippet": "La guía de buenas prácticas de Anthropic propone partir al revés de lo intuitivo: primero las evaluaciones, después las instrucciones.",
+      "title": "4.2 Qué escribir y qué no",
+      "snippet": "Escribe lo que reexplicarías cada semana: comandos de build y pruebas, convenciones de código y reglas del tipo haz siempre X. La recomendación oficial es menos de 200 líneas por archivo. Las importaciones @ruta ordenan, pero no ahorran contexto: se expanden y cargan junto al CLAUDE.md.",
+      "url": "semana-06.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "4.3 Hooks y permisos",
+      "snippet": "Los hooks son automatizaciones que Claude Code ejecuta de forma determinista en puntos de su ciclo de vida: comandos de shell, peticiones HTTP, llamadas a herramientas MCP, prompts de LLM o subagentes. Eventos reales: SessionStart, al empezar la sesión; UserPromptSubmit, al enviar un prompt antes de procesarlo; PreToolUse, antes de una llamada a herramienta, que puede bloquearla; y PostToolUse, tras una llamada exitosa.",
+      "url": "semana-06.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "4.4 Memoria automática y privacidad",
+      "snippet": "Con la memoria automática activa, Claude guarda cuatro tipos de notas que él mismo escribe: user (tu rol y preferencias de trabajo), feedback (las correcciones que le das), project (trabajo en curso y decisiones que no se deducen del código) y reference (dónde buscar información externa). Se guardan por repositorio en ~/.claude/projects/<proyecto>/memory/, con un índice MEMORY.md y un archivo por tema.",
+      "url": "semana-06.html#capitulo-4-4"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "5. Cómo se activa un skill",
+      "snippet": "Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts y material de referencia. Su virtud es la carga progresiva: Claude solo lee lo que necesita en cada momento, así que puedes instalar decenas de skills sin saturar la ventana de contexto.",
       "url": "semana-06.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "6. Auditar un skill",
-      "snippet": "Un skill puede contener instrucciones y código. Anthropic advierte que un skill malicioso puede llevar a Claude a usar herramientas o ejecutar código de formas que no corresponden a su propósito, incluido sacar datos. Por eso, instalar un skill es como instalar software.",
+      "title": "5.1 Anatomía y carga por niveles",
+      "snippet": "SKILL.md tiene dos partes. El frontmatter YAML entre líneas --- con dos campos obligatorios: name, de 64 caracteres como máximo, solo letras minúsculas, números y guiones, sin etiquetas XML y sin las palabras reservadas anthropic ni claude; description, que no puede estar vacía, con un máximo de 1.024 caracteres y sin etiquetas XML. El cuerpo es Markdown con las instrucciones paso a paso, y la recomendación oficial es mantenerlo bajo 500 líneas.",
+      "url": "semana-06.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "5.2 Cómo decide Claude usar un skill",
+      "snippet": "La decisión no se toma leyendo el cuerpo del skill, sino comparando tu solicitud con las descripciones de los skills disponibles, que Claude recibió en el system prompt al iniciar. Entre más de 100 skills posibles, la descripción es el criterio decisivo. Por eso se escribe en tercera persona y dice dos cosas: qué hace el skill y cuándo usarlo, con términos concretos. Extrae texto y tablas de PDFs y combina documentos; úsalo al trabajar con PDFs, formularios o extracción de documentos es una buena descripción. Ayuda con documentos es una mala: no acierta a dispararse cuando debe.",
+      "url": "semana-06.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "5.3 Dónde funcionan los skills",
+      "snippet": "Las skills se comportan distinto según la superficie. En claude.ai se suben como archivo ZIP desde la configuración y requieren tener habilitada la ejecución de código. En Claude Code son carpetas en disco (~/.claude/skills para uso personal, .claude/skills del proyecto o skills dentro de plugins) y se comparten por Git. En la API de Claude se suben con la Skills API, se referencian en container.skills junto a la herramienta de ejecución de código y su contenedor no tiene acceso a red. El Agent SDK las carga desde las rutas que indiques en la configuración de fuentes. La diferencia práctica para un banco está ahí: un skill en Claude Code puede alcanzar la red del equipo; el mismo skill en la API, no.",
+      "url": "semana-06.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "6. Diseñar y evaluar un skill",
+      "snippet": "Diseñar un skill es demostrar que, con el skill cargado, Claude resuelve mejor la tarea que sin él. La guía oficial llama a eso desarrollo guiado por evaluaciones.",
       "url": "semana-06.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "7. Certificados opcionales",
-      "snippet": "La malla pide verificar esta semana el catálogo de cursos de Anthropic. Al 22-11-2026, Claude Academy ofrece cursos gratuitos, entre ellos Claude Code 101, Claude Code in Action, Introduction to Model Context Protocol, Introduction to agent skills y la serie AI Fluency. Las páginas revisadas no indican si entregan certificado; confírmalo al inscribirte.",
+      "title": "6.1 Primero las evaluaciones",
+      "snippet": "Lo intuitivo es escribir un SKILL.md largo y probar al final. La recomendación oficial es la inversa: crear las evaluaciones antes de la documentación, para que el skill responda a fallos reales y no a supuestos.",
+      "url": "semana-06.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "6.2 Un ciclo de diseño",
+      "snippet": "Observa sin skill: corre tareas reales y registra cada fallo. Salida: brechas con ejemplos.",
+      "url": "semana-06.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "6.3 Un ejercicio de 30 minutos",
+      "snippet": "En el banco ficticio Banco Cordillera piden un skill de revisión de fichas de iniciativas. Prueba en media hora si se activa cuando debe con estas ocho solicitudes.",
+      "url": "semana-06.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "7. Auditar un skill",
+      "snippet": "La documentación oficial es explícita: instalar un skill se trata como instalar software, porque puede contener scripts que se ejecutan e instrucciones que el modelo sigue.",
       "url": "semana-06.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "8. Uso responsable desde esta semana",
-      "snippet": "8. Uso responsable desde esta semana",
+      "title": "7.1 Por qué instalar un skill es instalar software",
+      "snippet": "Cuatro riesgos documentados. Los scripts se ejecutan: una skill maliciosa puede hacer que Claude corra comandos o manipule archivos. Las instrucciones manipulan: el texto del skill, o el que trae de una URL externa, puede inyectar directivas para ignorar reglas u ocultar acciones. Las dependencias cambian: una URL o paquete confiable hoy puede modificarse mañana. Los datos se tocan: una skill con acceso a carpetas puede leer información sensible y transmitirla, incluso codificada en las respuestas de Claude.",
+      "url": "semana-06.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "7.2 La lista de auditoría",
+      "snippet": "Origen: ¿quién lo escribió y de dónde viene?",
+      "url": "semana-06.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "7.3 Qué hacer ante un hallazgo",
+      "snippet": "Frente a un hallazgo hay tres caminos. Bloquear: no se instala o se deshabilita hasta aclarar, por defecto si toca datos o red. Corregir: el autor ajusta y se reevalúa con la misma suite. Aceptar con control: riesgo menor, alcance acotado y autorización explícita.",
+      "url": "semana-06.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "8. Cursos oficiales de Claude Academy",
+      "snippet": "Claude Academy (https://academy.claude.com, versión en español: https://academy.claude.com/es) ofrece cursos gratuitos. Al 6-12-2026, la página oficial lista cursos con insignia y uno sin insignia. No se verificó el idioma de las lecciones. El catálogo público no lista exámenes de certificación: solo cursos.",
       "url": "semana-06.html#capitulo-8"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "9. Glosario",
-      "snippet": "9. Glosario",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "Reglas prácticas:",
       "url": "semana-06.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-06.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Skill",
-      "snippet": "Carpeta con SKILL.md y recursos que Claude carga cuando la tarea coincide",
+      "title": "skill",
+      "snippet": "Carpeta con SKILL.md y recursos opcionales que Claude carga cuando la tarea coincide con su description",
       "url": "semana-06.html#glosario-1-skill"
     },
     {
@@ -1590,23 +1718,23 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "SKILL.md",
-      "snippet": "Archivo con metadatos (name, description) e instrucciones del skill",
+      "snippet": "Archivo Markdown con frontmatter YAML (name, description, campos opcionales) y cuerpo con instrucciones del skill",
       "url": "semana-06.html#glosario-2-skill-md"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Description",
-      "snippet": "Texto que Claude lee para decidir si activa un skill",
-      "url": "semana-06.html#glosario-3-description"
+      "title": "frontmatter",
+      "snippet": "Bloque YAML entre delimitadores --- al inicio de SKILL.md que contiene metadatos de descubrimiento (name, description, campos opcionales)",
+      "url": "semana-06.html#glosario-3-frontmatter"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Divulgación progresiva",
-      "snippet": "Cargar metadatos siempre, instrucciones al activarse y recursos solo si se necesitan",
+      "title": "divulgación progresiva",
+      "snippet": "Arquitectura de carga en tres niveles: metadatos siempre, instrucciones al activarse, recursos solo si se necesitan",
       "url": "semana-06.html#glosario-4-divulgacion-progresiva"
     },
     {
@@ -1614,7 +1742,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "CLAUDE.md",
-      "snippet": "Instrucciones persistentes de un proyecto en Claude Code",
+      "snippet": "Archivo de instrucciones persistentes de un proyecto en Claude Code; se carga al inicio de cada sesión",
       "url": "semana-06.html#glosario-5-claude-md"
     },
     {
@@ -1622,63 +1750,87 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "AGENTS.md",
-      "snippet": "Archivo de instrucciones que usan otros agentes de programación; Claude Code puede leerlo",
+      "snippet": "Estándar abierto para instrucciones interoperables entre agentes; Claude Code lo lee si no hay CLAUDE.md (v2.1.277+)",
       "url": "semana-06.html#glosario-6-agents-md"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Auto memory",
-      "snippet": "Notas que Claude Code escribe por sí mismo entre sesiones",
-      "url": "semana-06.html#glosario-7-auto-memory"
+      "title": "hook",
+      "snippet": "Automatización en settings.json que ejecuta un comando, HTTP, MCP, prompt o subagente ante un evento del ciclo de vida",
+      "url": "semana-06.html#glosario-7-hook"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Hook",
-      "snippet": "Comando que se ejecuta siempre en un momento fijo; control determinístico",
-      "url": "semana-06.html#glosario-8-hook"
+      "title": "subagente",
+      "snippet": "Tarea especializada que corre en su propia ventana de contexto aislada y devuelve un resumen a la conversación principal",
+      "url": "semana-06.html#glosario-8-subagente"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Conector",
-      "snippet": "Integración que permite a Claude leer o actuar en otro servicio",
-      "url": "semana-06.html#glosario-9-conector"
+      "title": "servidor MCP",
+      "snippet": "Servidor que implementa el Model Context Protocol para exponer herramientas y datos externos a Claude",
+      "url": "semana-06.html#glosario-9-servidor-mcp"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Evaluación de activación",
-      "snippet": "Caso de prueba que verifica si un skill se activa o no cuando corresponde",
-      "url": "semana-06.html#glosario-10-evaluacion-de-activacion"
+      "title": "conector",
+      "snippet": "Integración empaquetada (oficial o personalizada vía MCP) que conecta Claude a un servicio externo gestionando autenticación y permisos",
+      "url": "semana-06.html#glosario-10-conector"
     },
     {
       "type": "glossary",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "Agent Skills",
-      "snippet": "Formato abierto de skills que adoptan varias herramientas",
-      "url": "semana-06.html#glosario-11-agent-skills"
+      "title": "disparador negativo",
+      "snippet": "Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (over-triggering)",
+      "url": "semana-06.html#glosario-11-disparador-negativo"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "allowed-tools",
+      "snippet": "Campo opcional del frontmatter (estándar Agent Skills) que lista herramientas preaprobadas para el skill",
+      "url": "semana-06.html#glosario-12-allowed-tools"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "evaluación",
+      "snippet": "Prueba que verifica el comportamiento de un skill: casos donde debe activarse, donde no debe, y calidad del resultado",
+      "url": "semana-06.html#glosario-13-evaluacion"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "auditoría de skill",
+      "snippet": "Revisión sistemática (10 puntos) de origen, metadatos, activación, instrucciones, scripts, red, credenciales, datos y versiones antes de aprobar un skill",
+      "url": "semana-06.html#glosario-14-auditoria-de-skill"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "10. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-06.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
-      "title": "11. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 6 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, y cierre con 3 brechas detectadas. Referencia la bitácora y el entregable de la semana: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 donde debe activarse, 4 donde no).",
       "url": "semana-06.html#tutor"
     },
     {
@@ -1686,8 +1838,16 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 06-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-06.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "Verificación de skills, memoria de Claude Code, normas y cursos",
+      "snippet": "Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos. La documentación oficial de skills fija el nombre en un máximo de 64 caracteres y la descripción en 1.024; los metadatos pesan unos 100 tokens por skill y el cuerpo de SKILL.md debe quedar bajo 5.000 tokens. La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. La NCG N° 538 de la CMF (autenticación reforzada de clientes) entró en plena vigencia el 1 de agosto de 2026. Claude Academy ofrece cursos gratuitos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización.",
+      "url": "semana-06.html#actualizacion-w06"
     },
     {
       "type": "week",

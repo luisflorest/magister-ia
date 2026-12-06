@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h6 d-h6">
+  <title id="t-h6">Un skill se carga cuando hace falta: banco ficticio, archivo SKILL.md y revisión humana</title>
+  <desc id="d-h6">Composición editorial en marfil, azul marino, verde petróleo y terracota: a la izquierda el banco ficticio que hace la petición, al centro el archivo SKILL.md con sus tres capas (descripción, instrucciones y archivos de apoyo) y a la derecha la persona que revisa la salida, con la regla de que el skill no entra en el contexto si la tarea no lo pide.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .card { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
+      .card-note { fill: #ebe4d6; stroke: #142236; stroke-width: 1.2; }
+      .doc { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
+      .fold { fill: #ebe4d6; stroke: #d5cfc2; stroke-width: 1.5; }
+      .row { fill: #fffdf8; stroke: #142236; stroke-width: 1.4; }
+      .row-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.4; }
+      .row-n { fill: #ebe4d6; stroke: #142236; stroke-width: 1.4; }
+      .bar { fill: #142236; }
+      .strip { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 26px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-n { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #c7d3df; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 6 · SKILLS</text>
+  <text class="h1" x="44" y="76">Un skill se carga cuando hace falta</text>
+  <text class="sub" x="44" y="104">Solo entra en el contexto lo que la petición necesita</text>
+  <rect x="686" y="28" width="190" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="781" y="52" text-anchor="middle">CARGA A DEMANDA</text>
+
+  <!-- Banco ficticio -->
+  <rect class="card" x="44" y="132" width="224" height="124" rx="12"/>
+  <text class="kicker" x="60" y="160">BANCO FICTICIO</text>
+  <text class="lbl" x="60" y="188">Banco Austral</text>
+  <text class="sub" x="60" y="212">Equipo de canales</text>
+  <text class="sub" x="60" y="236">digitales</text>
+  <polygon points="200,222 220,206 240,222" fill="#ebe4d6" stroke="#142236" stroke-width="1.2"/>
+  <rect x="204" y="222" width="32" height="22" rx="2" fill="#fffdf8" stroke="#142236" stroke-width="1.2"/>
+  <line x1="212" y1="227" x2="212" y2="244" stroke="#142236" stroke-width="1.2"/>
+  <line x1="220" y1="227" x2="220" y2="244" stroke="#142236" stroke-width="1.2"/>
+  <line x1="228" y1="227" x2="228" y2="244" stroke="#142236" stroke-width="1.2"/>
+  <line x1="202" y1="246" x2="238" y2="246" stroke="#142236" stroke-width="1.2"/>
+
+  <!-- La petición -->
+  <rect class="card-note" x="44" y="270" width="224" height="158" rx="12"/>
+  <text class="kicker" x="60" y="298">LA PETICIÓN</text>
+  <text class="lbl" x="60" y="324">Revisar los skills</text>
+  <text class="sub" x="60" y="348">del equipo de canales</text>
+  <text class="sub" x="60" y="370">digitales del banco</text>
+  <text class="sub" x="60" y="396">Con una tarea concreta.</text>
+
+  <!-- Archivo SKILL.md -->
+  <path class="doc" d="M 292 132 H 538 L 598 192 V 428 H 292 Z"/>
+  <path class="fold" d="M 538 132 H 598 V 192 Z"/>
+  <text class="kicker" x="310" y="166">SKILL.MD</text>
+  <text class="lbl" x="310" y="192">Se carga por capas</text>
+
+  <rect class="row-t" x="310" y="206" width="270" height="54" rx="8"/>
+  <text class="lbl-t" x="324" y="230">1 · Descripción</text>
+  <text class="sub-t" x="324" y="252">name y description</text>
+
+  <rect class="row" x="310" y="264" width="270" height="54" rx="8"/>
+  <text class="lbl" x="324" y="288">2 · Instrucciones</text>
+  <text class="sub" x="324" y="310">cuerpo del SKILL.md</text>
+
+  <rect class="row-n" x="310" y="322" width="270" height="54" rx="8"/>
+  <text class="lbl" x="324" y="346">3 · Archivos de apoyo</text>
+  <text class="sub" x="324" y="368">recursos y scripts</text>
+
+  <text class="sub" x="310" y="400">Mientras tanto, solo pesa</text>
+  <text class="sub" x="310" y="420">su descripción.</text>
+
+  <!-- Flechas -->
+  <line x1="272" y1="220" x2="288" y2="220" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="282,214 290,220 282,226" fill="#0d736f"/>
+  <line x1="602" y1="220" x2="618" y2="220" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="612,214 620,220 612,226" fill="#0d736f"/>
+
+  <!-- Persona que revisa -->
+  <rect class="card" x="622" y="132" width="254" height="170" rx="12"/>
+  <circle cx="656" cy="168" r="14" fill="#142236"/>
+  <path d="M 634 214 C 634 188, 678 188, 678 214 Z" fill="#142236"/>
+  <text class="kicker" x="702" y="172">PERSONA</text>
+  <text class="lbl" x="702" y="198">Revisa la salida</text>
+  <text class="sub" x="702" y="222">Confirma y da el</text>
+  <text class="sub" x="702" y="242">visto bueno</text>
+
+  <rect class="bar" x="622" y="316" width="254" height="112" rx="12"/>
+  <text class="kicker-m" x="640" y="344">REGLA</text>
+  <text class="sub-n" x="640" y="368">Si la tarea no lo pide,</text>
+  <text class="sub-n" x="640" y="388">el skill no entra en el</text>
+  <text class="sub-n" x="640" y="408">contexto.</text>
+
+  <rect class="strip" x="44" y="448" width="832" height="48" rx="10"/>
+  <text class="lbl-t" x="460" y="478" text-anchor="middle">El skill espera en su carpeta y entra cuando la petición lo activa.</text>
+</svg>

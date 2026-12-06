@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-nv d-nv">
+  <title id="t-nv">Niveles de carga de un skill: metadatos, instrucciones y recursos</title>
+  <desc id="d-nv">Escalera de tres niveles en marfil, verde petróleo y terracota: la solicitud entra por el nivel 1 de metadatos, siempre cargados con unos 100 tokens por skill; sube al nivel 2 de instrucciones, cuerpo de SKILL.md que se carga al activarse con menos de 5.000 tokens y bajo 500 líneas; y llega al nivel 3 de recursos y código, archivos y scripts que solo se cargan si hacen falta y cuyo código corre sin entrar en el contexto.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .step { fill: #ebe4d6; stroke: #142236; stroke-width: 1.4; }
+      .step-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .step-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-w { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #9e481a; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .pill { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #fffdf8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 6 · CARGA PROGRESIVA</text>
+  <text class="h1" x="44" y="76">Tres niveles, tres momentos</text>
+  <text class="sub" x="44" y="104">Cada nivel entra en el contexto en su momento</text>
+  <rect x="700" y="28" width="176" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="788" y="52" text-anchor="middle">A DEMANDA</text>
+
+  <!-- Solicitud -->
+  <text class="kicker-w" x="175" y="140" text-anchor="middle">Solicitud</text>
+  <line x1="175" y1="158" x2="175" y2="276" stroke="#9e481a" stroke-width="2.4"/>
+  <polygon points="169,270 175,282 181,270" fill="#9e481a"/>
+
+  <rect x="44" y="240" width="112" height="32" rx="16" fill="#142236"/>
+  <text class="pill" x="100" y="262" text-anchor="middle">SIEMPRE</text>
+  <rect x="329" y="210" width="150" height="32" rx="16" fill="#0d736f"/>
+  <text class="pill" x="404" y="232" text-anchor="middle">AL ACTIVARSE</text>
+  <rect x="614" y="180" width="170" height="32" rx="16" fill="#9e481a"/>
+  <text class="pill" x="699" y="202" text-anchor="middle">SI HACE FALTA</text>
+
+  <rect class="step" x="44" y="282" width="262" height="130" rx="12"/>
+  <text class="kicker" x="62" y="308">NIVEL 1</text>
+  <text class="lbl" x="62" y="334">Metadatos</text>
+  <text class="sub" x="62" y="358">name y description</text>
+  <text class="sub" x="62" y="378">Siempre cargados</text>
+  <text class="sub" x="62" y="398">unos 100 tokens por skill</text>
+
+  <rect class="step-t" x="329" y="252" width="262" height="160" rx="12"/>
+  <text class="kicker" x="347" y="280">NIVEL 2</text>
+  <text class="lbl-t" x="347" y="306">Instrucciones</text>
+  <text class="sub-t" x="347" y="330">Cuerpo del SKILL.md</text>
+  <text class="sub-t" x="347" y="350">Al activarse la skill</text>
+  <text class="sub-t" x="347" y="370">Menos de 5.000 tokens</text>
+  <text class="sub-t" x="347" y="390">Bajo 500 líneas</text>
+
+  <rect class="step-w" x="614" y="222" width="262" height="190" rx="12"/>
+  <text class="kicker-w" x="632" y="250">NIVEL 3</text>
+  <text class="lbl-r" x="632" y="276">Recursos y código</text>
+  <text class="sub-r" x="632" y="300">Archivos y scripts</text>
+  <text class="sub-r" x="632" y="320">Solo si hacen falta</text>
+  <text class="sub-r" x="632" y="340">Instrucciones, código y</text>
+  <text class="sub-r" x="632" y="360">recursos de consulta</text>
+  <text class="sub-r" x="632" y="380">El script corre y solo</text>
+  <text class="sub-r" x="632" y="400">entra su resultado</text>
+
+  <text class="sub" x="44" y="440">Lo que no se pide, no se carga.</text>
+</svg>

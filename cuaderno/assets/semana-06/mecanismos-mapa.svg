@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-mm d-mm">
+  <title id="t-mm">Mapa de mecanismos: CLAUDE.md, memoria, skills, hooks, subagentes y servidores MCP</title>
+  <desc id="d-mm">Infografía editorial en marfil con seis tarjetas numeradas en una grilla de tres por dos: CLAUDE.md con instrucciones del proyecto siempre presentes, memoria con aprendizajes guardados, skill que se carga cuando hace falta, hook que se ejecuta siempre, subagente con contexto aparte y servidor MCP o conector con acceso a sistemas. Cierra una banda oscura con la frase una instrucción pide; un hook obliga.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .band { font: 700 20px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 6 · MECANISMOS</text>
+  <text class="h1" x="44" y="76">Seis mecanismos, una sola conversación</text>
+  <text class="sub" x="44" y="104">Cada uno aporta algo distinto al contexto del modelo</text>
+  <rect x="700" y="28" width="176" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="788" y="52" text-anchor="middle">MECANISMOS</text>
+
+  <rect class="c-t" x="44" y="132" width="266" height="112" rx="10"/>
+  <circle cx="74" cy="170" r="16" fill="#0d736f"/>
+  <text class="num" x="74" y="176" text-anchor="middle">1</text>
+  <text class="lbl-t" x="98" y="176">CLAUDE.md</text>
+  <text class="sub-t" x="62" y="204">Instrucciones del proyecto:</text>
+  <text class="sub-t" x="62" y="224">siempre presentes</text>
+
+  <rect class="c-n" x="327" y="132" width="266" height="112" rx="10"/>
+  <circle cx="357" cy="170" r="16" fill="#142236"/>
+  <text class="num" x="357" y="176" text-anchor="middle">2</text>
+  <text class="lbl" x="381" y="176">Memoria</text>
+  <text class="sub" x="345" y="204">Aprendizajes guardados</text>
+  <text class="sub" x="345" y="224">de una sesión a otra</text>
+
+  <rect class="c-n" x="610" y="132" width="266" height="112" rx="10"/>
+  <circle cx="640" cy="170" r="16" fill="#142236"/>
+  <text class="num" x="640" y="176" text-anchor="middle">3</text>
+  <text class="lbl" x="664" y="176">Skill</text>
+  <text class="sub" x="628" y="204">Se carga cuando</text>
+  <text class="sub" x="628" y="224">hace falta</text>
+
+  <rect class="c-t" x="44" y="256" width="266" height="112" rx="10"/>
+  <circle cx="74" cy="294" r="16" fill="#0d736f"/>
+  <text class="num" x="74" y="300" text-anchor="middle">4</text>
+  <text class="lbl-t" x="98" y="300">Hook</text>
+  <text class="sub-t" x="62" y="328">Se ejecuta siempre,</text>
+  <text class="sub-t" x="62" y="348">en cada evento</text>
+
+  <rect class="c-w" x="327" y="256" width="266" height="112" rx="10"/>
+  <circle cx="357" cy="294" r="16" fill="#9e481a"/>
+  <text class="num" x="357" y="300" text-anchor="middle">5</text>
+  <text class="lbl-r" x="381" y="300">Subagente</text>
+  <text class="sub-r" x="345" y="328">Contexto aparte:</text>
+  <text class="sub-r" x="345" y="348">con su propia ventana</text>
+
+  <rect class="c-n" x="610" y="256" width="266" height="112" rx="10"/>
+  <circle cx="640" cy="294" r="16" fill="#142236"/>
+  <text class="num" x="640" y="300" text-anchor="middle">6</text>
+  <text class="lbl" x="664" y="300">Servidor MCP</text>
+  <text class="lbl" x="664" y="320">o conector</text>
+  <text class="sub" x="628" y="348">Acceso a sistemas</text>
+
+  <rect class="bar" x="44" y="388" width="832" height="56" rx="10"/>
+  <text class="band" x="460" y="424" text-anchor="middle">Una instrucción pide; un hook obliga.</text>
+</svg>

@@ -1,0 +1,187 @@
+{
+  "heroArt": {
+    "file": "hero-skills.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un banco ficticio, un archivo SKILL.md con tres capas (descripción, instrucciones y archivos de apoyo) y una persona que revisa antes de aprobar."
+  },
+  "labScripts": [
+    "labs/s6-activacion.js",
+    "labs/s6-decision.js",
+    "labs/s6-auditor.js"
+  ],
+  "visualJump": [
+    [
+      "sim-decision-title",
+      "Árbol de decisión de mecanismos"
+    ],
+    [
+      "sim-skill-title",
+      "Simulador de activación de skills"
+    ],
+    [
+      "sim-audit-title",
+      "Auditor de skills"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "figure",
+        "file": "mecanismos-mapa",
+        "alt": "Seis mecanismos para dar contexto y capacidades a Claude: CLAUDE.md, memoria, skill, hook, subagente y servidor MCP o conector, con la regla \"una instrucción pide; un hook obliga\".",
+        "caption": "Cada mecanismo resuelve un problema distinto: elegir mal es la causa más común de un skill que no se activa o de una instrucción que se ignora."
+      }
+    ],
+    "2.2": [
+      {
+        "headingId": "sim-decision-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"mechanism-picker\" aria-labelledby=\"sim-decision-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Árbol de decisión de mecanismos (Cap. 2.2)</span>\n  <h3 id=\"sim-decision-title\">Elige el mecanismo correcto para cada necesidad del banco ficticio</h3>\n  <p class=\"lab-prompt\">Lee cada caso y selecciona el mecanismo que corresponde. Recibirás retroalimentación inmediata con la regla y, si te equivocaste, por qué tu opción no encaja. Al final verás tu puntaje, la tabla resumen y la idea clave.</p>\n  <div class=\"lab-controls\" style=\"margin-block-end:1rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;\">\n    <label for=\"decision-case\" style=\"font-weight:600;\">Caso: </label>\n    <select id=\"decision-case\" data-decision-case style=\"flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);\"></select>\n    <button type=\"button\" class=\"btn-secondary\" data-decision-restart style=\"margin-inline-start:auto;\">Reiniciar todo</button>\n  </div>\n  <div style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-tint); border-inline-start:3px solid var(--accent); border-radius:var(--radius-sm);\">\n    <strong id=\"decision-case-title\" data-decision-case-title style=\"display:block; margin-block-end:0.25rem;\"></strong>\n    <p id=\"decision-prompt\" data-decision-prompt style=\"margin:0; font-weight:600;\"></p>\n  </div>\n  <fieldset id=\"decision-options\" data-decision-options style=\"border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; margin-block-end:1rem; min-width:0;\">\n    <legend style=\"font-weight:650; padding:0 0.5rem; color:var(--ink-primary);\">Mecanismos disponibles (elige uno)</legend>\n    <div data-decision-option-list></div>\n  </fieldset>\n  <p class=\"lab-feedback\" data-decision-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-end:1rem; min-height:1.5em;\"></p>\n  <div id=\"decision-result\" data-decision-result hidden style=\"margin-block-end:1rem;\"></div>\n  <div id=\"decision-summary\" data-decision-summary style=\"margin-block-end:1rem;\"></div>\n  <div id=\"decision-key-idea\" data-decision-key-idea style=\"margin-block-end:1rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-start:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-decision-copy>Copiar resultado en Markdown</button>\n  </div>\n</section>",
+        "type": "lab"
+      }
+    ],
+    "3.1": [
+      {
+        "type": "video",
+        "id": "GmyEPml1kT0",
+        "title": "Claude Code vs Proyectos vs Chat: cuál usar en cada caso | EdTrainer Tv",
+        "duration": "Español · tramos 00:35–04:22 y 06:30–07:55",
+        "description": "audio original en español (España) y diapositivas en español; mira solo esos tramos: la arquitectura antes de la herramienta, los modos de Claude y Cowork frente a Claude Code. El resto incluye maquetas con menús en inglés y publicidad de talleres",
+        "inBibliography": true
+      }
+    ],
+    "3.2": [
+      {
+        "type": "video",
+        "id": "Mq57Ox4ckLg",
+        "title": "Cómo usar Claude a fondo: guía para tu empresa | Pol Autoboost",
+        "duration": "Español · tramo 00:35–09:05",
+        "description": "audio en español (España), con la voz generada por IA a partir de la voz del autor; la interfaz de Claude se ve en español. Ojo con tres consejos que en un banco no aplican tal cual: dejar la lectura de correo y archivos en Permitir siempre, ampliar permisos por confianza y usar el modo incógnito con datos de clientes. Salta el cierre comercial (09:06–09:35)",
+        "inBibliography": true
+      }
+    ],
+    "4.1": [
+      {
+        "type": "video",
+        "id": "O0FGCxkHM-U",
+        "title": "The CLAUDE.md file | Claude",
+        "duration": "Inglés · audio ES (doblaje automático)",
+        "description": "en inglés con la pantalla en inglés; en YouTube, ajustes > Pista de audio > Español (doblaje automático)",
+        "inBibliography": true
+      }
+    ],
+    "4.3": [
+      {
+        "type": "video",
+        "id": "IkaPHiMDazM",
+        "title": "Hooks in Claude Code | Claude",
+        "duration": "Inglés · audio ES (doblaje automático)",
+        "description": "en inglés con la pantalla en inglés; en YouTube, ajustes > Pista de audio > Español (doblaje automático)",
+        "inBibliography": true
+      }
+    ],
+    "5.1": [
+      {
+        "type": "figure",
+        "file": "skill-niveles-carga",
+        "alt": "Tres niveles de carga de un skill: metadatos siempre cargados, cuerpo de SKILL.md al activarse y archivos y scripts de apoyo solo si hacen falta.",
+        "caption": "La divulgación progresiva permite instalar muchos skills sin llenar el contexto: solo la descripción está siempre presente."
+      }
+    ],
+    "5.2": [
+      {
+        "headingId": "sim-skill-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"skill-activation\" aria-labelledby=\"sim-skill-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Simulador de activación de skills (Cap. 5.2)</span>\n  <h3 id=\"sim-skill-title\">¿Qué solicitudes activan tu skill?</h3>\n  <p class=\"lab-prompt\">Edita la descripción y observa qué solicitudes la activan según la simulación. Una buena descripción dice qué hace, cuándo usarla y cuándo NO usarla.</p>\n\n  <div class=\"lab-controls\" style=\"margin-block-end:1rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;\">\n    <label for=\"skill-select\" style=\"font-weight:650;\">Skill: </label>\n    <select id=\"skill-select\" data-skill-select style=\"flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);\"></select>\n  </div>\n\n  <div style=\"margin-block-end:1rem;\">\n    <label for=\"skill-desc\" style=\"display:block; font-weight:650; margin-block-end:0.5rem;\">Descripción del skill <span id=\"char-count\" data-char-count style=\"font-weight:400; font-size:0.85rem; color:var(--ink-secondary);\">0 / 1024</span></label>\n    <textarea id=\"skill-desc\" data-skill-desc rows=\"4\" style=\"width:100%; min-height:100px; padding:0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); resize:vertical; min-width:0;\"></textarea>\n    <p id=\"char-warning\" data-char-warning style=\"margin:0.5rem 0 0; font-size:0.8rem; color:var(--danger); display:none;\"></p>\n    <p style=\"margin:0.5rem 0 0; font-size:0.85rem; color:var(--ink-secondary);\">Máx. 1024 caracteres. Describe qué hace, cuándo usarla y cuándo NO usarla.</p>\n  </div>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-secondary\" data-reset-desc>Restablecer descripción</button>\n    <button type=\"button\" class=\"btn-secondary\" data-good-desc>Ver una buena descripción</button>\n  </div>\n\n  <p style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-tint); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.85rem; color:var(--ink-secondary);\">\n    <strong>Simulación didáctica:</strong> Claude decide con un modelo de lenguaje, no con este conteo de palabras. Úsala para practicar cómo escribir descripciones concretas.\n  </p>\n\n  <details data-rules-details style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650; color:var(--ink-primary);\">Cómo decide esta simulación</summary>\n    <div style=\"margin-block-start:0.75rem; font-size:0.85rem; line-height:1.6;\">\n      <ol style=\"margin:0; padding-inline-start:1.25rem;\">\n        <li>Normaliza a minúsculas sin tildes, separa en palabras, quita palabras vacías (lista corta en español) y deja las de 4 o más letras.</li>\n        <li>Separa la descripción en \"parte positiva\" (antes de \"No la uses para\" o \"No lo uses para\") y \"parte de exclusión\" (después).</li>\n        <li>Palabras clave positivas = palabras de la parte positiva; de exclusión = palabras de la parte de exclusión que no estén en la positiva.</li>\n        <li>Una solicitud ACTIVA si comparte al menos 2 palabras clave positivas distintas con la descripción Y no comparte ninguna palabra clave de exclusión (se compara también el lexema: primeras 5 letras, para tolerar plurales y conjugaciones).</li>\n        <li>Resultado por solicitud: \"Activa\" o \"No activa\", y si coincide con \"debe activar\" se marca acierto.</li>\n      </ol>\n    </div>\n  </details>\n\n  <div style=\"overflow-x:auto; min-width:0; margin-block-end:1rem;\">\n    <table style=\"width:100%; border-collapse:collapse; font-size:0.85rem; min-width:600px;\">\n      <thead>\n        <tr style=\"background:var(--bg-tint); border-bottom:2px solid var(--border-strong);\">\n          <th style=\"padding:0.5rem; text-align:left; font-weight:650; width:3rem;\">#</th>\n          <th style=\"padding:0.5rem; text-align:left; font-weight:650;\">Solicitud</th>\n          <th style=\"padding:0.5rem; text-align:center; font-weight:650; width:7rem;\">Debe activar</th>\n          <th style=\"padding:0.5rem; text-align:center; font-weight:650; width:6rem;\">Resultado</th>\n          <th style=\"padding:0.5rem; text-align:center; font-weight:650; width:4rem;\">Acierto</th>\n          <th style=\"padding:0.5rem; text-align:left; font-weight:650;\">Palabras que activaron</th>\n        </tr>\n      </thead>\n      <tbody data-results-table style=\"border-bottom:1px solid var(--border-subtle);\"></tbody>\n    </table>\n  </div>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-block-end:1rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <strong>Puntaje: </strong><span id=\"skill-score\" data-score style=\"font-size:1.1rem; font-weight:600;\">—</span>\n    <span style=\"flex:1 1 20rem;\"></span>\n    <strong>Palabras que activaron: </strong><span id=\"activating-words\" data-activating-words style=\"font-family:var(--font-mono); font-size:0.8rem; color:var(--ink-secondary);\">—</span>\n  </div>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-copy-results>Copiar resultado en Markdown</button>\n  </div>\n\n  <p class=\"lab-feedback\" data-skill-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem; min-height:1.25rem;\"></p>\n</section>",
+        "type": "lab"
+      },
+      {
+        "type": "video",
+        "id": "Usxr0sOOydc",
+        "title": "Cómo crear skills en Claude desde cero | Federico Revello",
+        "duration": "Español · interfaz de Claude en inglés",
+        "description": "complementario: audio original en español (Uruguay) y diapositivas en español, pero la interfaz de Claude se ve en inglés; es el tutorial más preciso sobre skills de los que revisamos. Los videos de Anthropic de abajo van en inglés",
+        "inBibliography": true
+      },
+      {
+        "type": "video",
+        "id": "fOxC44g8vig",
+        "title": "Claude Agent Skills Explained | Anthropic",
+        "duration": "Inglés · audio ES (doblaje automático)",
+        "description": "en inglés con la pantalla en inglés; en YouTube, ajustes > Pista de audio > Español (doblaje automático)",
+        "inBibliography": true
+      }
+    ],
+    "6.1": [
+      {
+        "type": "video",
+        "id": "CEvIs9y1uog",
+        "title": "Don't Build Agents, Build Skills Instead | AI Engineer (Anthropic)",
+        "duration": "Inglés · audio ES (doblaje automático)",
+        "description": "en inglés con la pantalla en inglés; en YouTube, ajustes > Pista de audio > Español (doblaje automático)",
+        "inBibliography": true
+      }
+    ],
+    "7.2": [
+      {
+        "headingId": "sim-audit-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"skill-auditor\" aria-labelledby=\"sim-audit-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Auditor de Skills (Cap. 7.2)</span>\n  <h3 id=\"sim-audit-title\">Evalúa 3 skills ficticios contra la lista de auditoría de 10 preguntas</h3>\n  <p class=\"lab-prompt\">Selecciona un skill, revisa su manifiesto y responde Sí / No / No sé a cada pregunta. El sistema compara tus respuestas con las correctas, explica discrepancias y calcula el veredicto (Aprobar / Corregir / Bloquear) según las reglas mostradas en el desplegable.</p>\n  <div class=\"lab-controls\" style=\"margin-block-end:1rem;\">\n    <label for=\"audit-skill\">Skill a auditar: </label>\n    <select id=\"audit-skill\" data-audit-skill style=\"flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);\"></select>\n  </div>\n  <div style=\"display:grid; gap:1rem; grid-template-columns:1fr; margin-block-end:1rem;\">\n    <details open style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Manifiesto del skill</summary>\n      <div id=\"audit-manifest\" data-audit-manifest style=\"margin-block-start:0.5rem;\"></div>\n    </details>\n    <details open style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Lista de auditoría (10 preguntas)</summary>\n      <div id=\"audit-questions\" data-audit-questions style=\"margin-block-start:0.5rem;\"></div>\n    </details>\n  </div>\n  <div id=\"audit-verdict\" data-audit-verdict role=\"status\" aria-live=\"polite\" style=\"margin-block-end:1rem;\"></div>\n  <div style=\"margin-block-end:1rem;\">\n    <strong style=\"display:block; margin-block-end:0.5rem;\">Puntaje y veredicto esperado</strong>\n    <div id=\"audit-score\" data-audit-score style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono);\"></div>\n  </div>\n  <details id=\"audit-rules\" data-audit-rules style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650; color:var(--ink-primary);\">Reglas de veredicto (mostrar/ocultar)</summary>\n    <div style=\"margin-block-start:0.5rem; font-size:0.9rem; line-height:1.6;\">\n      <ul style=\"margin:0; padding-inline-start:1.25rem;\">\n        <li>Cualquier <strong>\"No\" en preguntas 3, 4 o 5 (críticas)</strong> ⇒ <strong>Bloquear</strong></li>\n        <li><strong>3 o más \"No\" en preguntas no críticas</strong> (1, 2, 6, 7, 8, 9, 10) ⇒ <strong>Corregir</strong></li>\n        <li>En otro caso ⇒ <strong>Aprobar</strong></li>\n      </ul>\n      <p style=\"margin:0.5rem 0 0; color:var(--ink-secondary); font-size:0.85rem;\">Preguntas críticas: 3 (scripts coherentes), 4 (URLs justificadas), 5 (sin fuga de datos). Cada \"No\" en ellas bloquea directamente. En las demás, se cuentan los \"No\" y con 3 o más se pide corrección.</p>\n    </div>\n  </details>\n  <p class=\"lab-feedback\" data-audit-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem;\"></p>\n  <div style=\"margin-block-start:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-audit-copy>Copiar resultado en Markdown</button>\n  </div>\n  <div style=\"margin-block-start:1rem;\">\n    <details style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n      <pre id=\"audit-trace\" data-audit-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; word-break:break-word;\"></pre>\n    </details>\n  </div>\n</section>",
+        "type": "lab"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Si la regla debe cumplirse siempre y sin excepción, no basta con escribirla en CLAUDE.md: un hook la ejecuta por programa; una instrucción solo le pide al modelo que la cumpla.",
+    "3": "Un conector da acceso a un sistema externo y un skill enseña un procedimiento: son cosas distintas. Antes de aprobar un conector revisa qué permisos pide y quién lo administra en tu organización.",
+    "4": "Si un repositorio solo tiene AGENTS.md, Claude Code lo lee desde la versión 2.1.277; si además hay CLAUDE.md, por defecto lee este último, salvo que configures el modo claude-md-and-agents-md.",
+    "5": "La descripción es lo único que Claude ve de un skill antes de activarlo (unos 100 tokens por skill): si es vaga, el skill no se activa aunque el cuerpo sea excelente. Incluye qué hace, cuándo usarlo y cuándo no.",
+    "6": "Empieza por los casos de prueba, no por las instrucciones: con 8 solicitudes (4 que deben activar y 4 que no) sabes si tu descripción funciona antes de escribir una línea más.",
+    "7": "Un skill es como instalar software: revisa origen, scripts, permisos y URLs externas. Un solo hallazgo en scripts, URLs o datos fuera de alcance basta para bloquearlo."
+  },
+  "verifiedDate": "06-12-2026",
+  "update": {
+    "id": "actualizacion-w06",
+    "title": "Verificación de skills, memoria de Claude Code, normas y cursos",
+    "dateLabel": "Verificación del 06-12-2026",
+    "paragraphs": [
+      {
+        "text": "Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos.",
+        "source": {
+          "url": "https://code.claude.com/docs/en/memory",
+          "label": "Documentación de memoria de Claude Code"
+        }
+      },
+      {
+        "text": "La documentación oficial de skills fija el nombre en un máximo de 64 caracteres y la descripción en 1.024; los metadatos pesan unos 100 tokens por skill y el cuerpo de SKILL.md debe quedar bajo 5.000 tokens.",
+        "source": {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+          "label": "Agent Skills: overview"
+        }
+      },
+      {
+        "text": "La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Texto oficial en LeyChile"
+        }
+      },
+      {
+        "text": "La NCG N° 538 de la CMF (autenticación reforzada de clientes) entró en plena vigencia el 1 de agosto de 2026.",
+        "source": {
+          "url": "https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html",
+          "label": "Comunicado de la CMF"
+        }
+      },
+      {
+        "text": "Claude Academy ofrece cursos gratuitos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización.",
+        "source": {
+          "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+          "label": "Curso en Claude Academy"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 06-12-2026: documentación oficial de skills y de memoria de Claude Code, cursos de Claude Academy y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026",
+  "tutorReplacements": []
+}
