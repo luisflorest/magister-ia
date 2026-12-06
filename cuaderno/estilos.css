@@ -1919,7 +1919,8 @@ progress::-moz-progress-bar {
 }
 
 .draft-tag,
-.pilot-tag {
+.pilot-tag,
+.week-read-chip {
   display: inline-flex;
   align-items: center;
   padding: 0.08rem 0.52rem;
@@ -1940,6 +1941,17 @@ progress::-moz-progress-bar {
   background: var(--state-active-bg);
   color: var(--warm);
   border: 1px solid var(--warm);
+}
+
+.week-read-chip {
+  background: var(--bg-teal-tint);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-read-chip[hidden] {
+  display: none;
 }
 
 .week-study-col {
@@ -5020,6 +5032,7 @@ dialog::backdrop {
 @media (forced-colors: active) {
   .site-header,
   .week-list,
+  .week-read-chip,
   .progress-panel,
   .active-week-card,
   .desk-progress-card,

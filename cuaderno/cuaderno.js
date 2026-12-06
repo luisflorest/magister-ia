@@ -841,6 +841,8 @@
     }
   }
 
+  const WEEK_CHAPTER_COUNTS = { "01": 7, "02": 9, "03": 11, "04": 8 };
+
   function countWeekSteps(state, weekKey) {
     const weekObj = state.weeks[weekKey];
     if (!weekObj) return 0;
@@ -849,6 +851,36 @@
       if (weekObj[step] === true) count += 1;
     }
     return count;
+  }
+
+  function countWeekChaptersRead(state, weekKey) {
+    const prefix = `w${weekKey}-capitulo-`;
+    let count = 0;
+    for (const [key, val] of Object.entries(state.checks || {})) {
+      if (val === true && key.startsWith(prefix)) count += 1;
+    }
+    return count;
+  }
+
+  function countWeekQuizDone(state, weekKey) {
+    const pattern = new RegExp(`^w${weekKey}-q\\d+$`);
+    let count = 0;
+    for (const [key, val] of Object.entries(state.checks || {})) {
+      if (val === true && pattern.test(key)) count += 1;
+    }
+    return count;
+  }
+
+  function hasWeekActivity(state, weekKey) {
+    if (countWeekSteps(state, weekKey) > 0) return true;
+    const prefixA = `w${weekKey}-`;
+    const prefixB = `fc-w${weekKey}-`;
+    for (const [key, val] of Object.entries(state.checks || {})) {
+      if (val === true && (key.startsWith(prefixA) || key.startsWith(prefixB))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   function countClosedGaps(state) {
@@ -1169,8 +1201,11 @@
         const weekKey = card.dataset.weekCard;
         if (!weekKey) continue;
         const count = countWeekSteps(state, weekKey);
+        const chaptersRead = countWeekChaptersRead(state, weekKey);
+        const quizDone = countWeekQuizDone(state, weekKey);
+        const activeActivity = hasWeekActivity(state, weekKey);
         const studyState =
-          count === STEPS_PER_WEEK ? "done" : count > 0 ? "active" : "idle";
+          count === STEPS_PER_WEEK ? "done" : count > 0 || activeActivity ? "active" : "idle";
         const isComplete = studyState === "done";
         const isStarted = studyState === "active";
 
@@ -1186,18 +1221,58 @@
         const pill = card.querySelector(`[data-week-progress="${weekKey}"]`);
         if (pill) {
           handledPills.add(pill);
-          pill.textContent = `${count}/${STEPS_PER_WEEK}`;
+          pill.textContent = `${count}/${STEPS_PER_WEEK} hitos`;
           pill.setAttribute(
             "aria-label",
-            `Progreso semana ${Number(weekKey)}: ${count} de ${STEPS_PER_WEEK} pasos`
+            `Progreso semana ${Number(weekKey)}: ${count} de ${STEPS_PER_WEEK} hitos del ciclo`
           );
           pill.classList.toggle("is-complete", isComplete);
           pill.classList.toggle("is-started", isStarted);
         }
 
+        const metaRow = card.querySelector(".week-meta-row");
+        if (metaRow) {
+          let readChip = metaRow.querySelector(`[data-week-read="${weekKey}"]`);
+          if (!readChip) {
+            readChip = document.createElement("span");
+            readChip.className = "week-read-chip";
+            readChip.dataset.weekRead = weekKey;
+            readChip.hidden = true;
+            metaRow.appendChild(readChip);
+          }
+          const parts = [];
+          if (chaptersRead > 0) {
+            const totalChapters = WEEK_CHAPTER_COUNTS[weekKey];
+            parts.push(
+              totalChapters
+                ? `${chaptersRead}/${totalChapters} lecturas`
+                : `${chaptersRead} ${chaptersRead === 1 ? "lectura" : "lecturas"}`
+            );
+          }
+          if (quizDone > 0) {
+            parts.push(`${quizDone}/10 autoeval.`);
+          }
+          if (parts.length > 0) {
+            readChip.textContent = parts.join(" · ");
+            readChip.hidden = false;
+          } else {
+            readChip.textContent = "";
+            readChip.hidden = true;
+          }
+        }
+
         const barFill = card.querySelector(`[data-week-bar="${weekKey}"]`);
         if (barFill) {
-          barFill.style.width = `${Math.round((count / STEPS_PER_WEEK) * 100)}%`;
+          let barPct = 0;
+          if (count > 0) {
+            barPct = Math.round((count / STEPS_PER_WEEK) * 100);
+          } else if (chaptersRead > 0) {
+            const totalChapters = WEEK_CHAPTER_COUNTS[weekKey] || 7;
+            barPct = Math.max(6, Math.round((Math.min(chaptersRead, totalChapters) / totalChapters) * 16));
+          } else if (activeActivity) {
+            barPct = 6;
+          }
+          barFill.style.width = `${barPct}%`;
         }
       }
 
