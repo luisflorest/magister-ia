@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Magíster IA autodidacta",
+  "short_name": "Magíster IA",
+  "description": "Cuaderno de estudio interactivo de inteligencia artificial aplicada a banca: 20 semanas, laboratorios, audio y bitácora sincronizada.",
+  "lang": "es-CL",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2ea",
+  "theme_color": "#142236",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
