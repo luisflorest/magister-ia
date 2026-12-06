@@ -136,5 +136,86 @@
     "5": "Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.",
     "6": "Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.",
     "7": "Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Dos momentos distintos",
+      "criteria": [
+        "Entrenamiento ajusta parámetros con grandes volúmenes de datos; inferencia usa los parámetros fijos para responder cada consulta.",
+        "Al operar un LLM a escala, el costo acumulado suele concentrarse en la inferencia repetida millones de veces."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Entrenamiento, validación y prueba",
+      "criteria": [
+        "Porque el comportamiento financiero cambia en el tiempo (estacionalidad, tasas, ciclos económicos).",
+        "Mezclar fechas al azar permite que el modelo vea el futuro durante el entrenamiento y sobreestime su desempeño real."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Fuga de información",
+      "criteria": [
+        "Incluir como variable un dato que solo se conoce después de ocurrido el fraude (ej. marca de bloqueo posterior de tarjeta o fecha de reclamo del cliente).",
+        "Produce métricas artificialmente altas en prueba que fallan en producción."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Deriva",
+      "criteria": [
+        "Es deriva (no sobreajuste), porque en prueba inicial rendía casi igual que en entrenamiento (92% vs 91%).",
+        "La caída ocurre meses después al cambiar los datos o el comportamiento en producción."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Deriva",
+      "criteria": [
+        "Deriva de datos: cambia la distribución de entradas (ej. llegan clientes más jóvenes o nuevos canales).",
+        "Deriva de concepto: cambia la relación entre entradas y resultado (ej. sube la tasa de interés y un mismo perfil ahora tiene mayor mora)."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Clases desbalanceadas",
+      "criteria": [
+        "Casi nada por sí sola: un modelo trivial que prediga «no fraude» siempre ya tendría 99,5% de exactitud sin detectar un solo fraude.",
+        "Hay que mirar precisión, sensibilidad (recall) y el costo de los falsos negativos."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Las métricas básicas",
+      "criteria": [
+        "Precisión = VP / (VP + FP) = 300 / (300 + 600) = 33,3%.",
+        "Sensibilidad (recall) = VP / (VP + FN) = 300 / (300 + 100) = 75%."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-5-5",
+      "label": "§5.5 Calibración",
+      "criteria": [
+        "Cuando las probabilidades que entrega coinciden con la frecuencia real observada (ej. de los casos con 20% estimado, ~20% realmente ocurren).",
+        "Importa en provisiones, fijación de precios/tasas y límites de crédito donde se usa la probabilidad numérica, no solo el ranking."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-8",
+      "label": "§8 Uso responsable",
+      "criteria": [
+        "Porque una instrucción en el prompt es solo una sugerencia probabilística que el modelo puede incumplir.",
+        "Un control real opera fuera del modelo (validación contra fuente, permisos, revisión humana)."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-7",
+      "label": "§7 Cuándo no usar IA generativa",
+      "criteria": [
+        "Mencionar dos tareas concretas (ej. cálculo exacto de cuotas/reglas determinísticas, scoring o pronóstico tabular) y su alternativa adecuada (reglas/SQL/Excel o ML clásico)."
+      ]
+    }
   }
 }

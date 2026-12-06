@@ -114,5 +114,85 @@
     "3": "Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.",
     "4": "Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.",
     "5": "Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-3-7",
+      "label": "§3.7 Alucinaciones",
+      "criteria": [
+        "El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.",
+        "El entrenamiento suele premiar dar una respuesta fluida antes que decir «no sé».",
+        "El tono seguro es estilo lingüístico, no una señal de certeza real."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-5",
+      "label": "§3.5 Ventana de contexto",
+      "criteria": [
+        "La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).",
+        "La memoria del asistente persiste datos breves entre conversaciones distintas, pero es limitada y debe revisarse."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-6",
+      "label": "§3.6 Temperatura y variabilidad",
+      "criteria": [
+        "La generación es probabilística: en cada token elige desde una distribución, no de forma rígida.",
+        "La temperatura regula cuánto se abre esa elección (baja = más estable; alta = más variada)."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-2",
+      "label": "§2 Dónde se ubica la IA generativa",
+      "criteria": [
+        "Casos de predicción numérica o clasificación sobre datos tabulares (ej. scoring de crédito, fuga de clientes, detección de fraude).",
+        "Cuando se necesita precisión cuantitativa repetible, auditabilidad y menor costo que un LLM."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Tokens",
+      "criteria": [
+        "Es un fragmento de texto (palabra, parte de palabra o signo); en español suele ser algo más de un token por palabra.",
+        "Las APIs cobran por tokens de entrada y salida, además de fijar los límites de contexto."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Modelo y asistente",
+      "criteria": [
+        "El modelo es el motor base entrenado que genera texto (ej. Claude, GPT, Gemini).",
+        "El asistente es el producto completo que lo envuelve: interfaz, instrucciones del sistema, herramientas, conectores y políticas de privacidad."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 Cómo elegir",
+      "criteria": [
+        "Los cuatro criterios del apunte: Datos (privacidad/entorno autorizado), Integración (herramientas corporativas), Tarea (tipo de trabajo) y Costo y límites."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Técnicas que más rinden",
+      "criteria": [
+        "Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Técnicas que más rinden",
+      "criteria": [
+        "Separan claramente tus instrucciones del texto/datos a procesar (ej. comillas triples o etiquetas XML).",
+        "Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Estructura de un prompt",
+      "criteria": [
+        "Incluye los siete componentes: rol, contexto, tarea concreta, datos/insumos, formato de salida, restricciones/criterios de calidad y verificación (ej. indicar «sin dato» si falta información)."
+      ]
+    }
   }
 }

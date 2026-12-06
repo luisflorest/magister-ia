@@ -183,5 +183,82 @@
       "Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.",
       "Usa la edición verificada el 04-12-2026. Revisa si Microsoft 365 Copilot cambió desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial."
     ]
-  ]
+  ],
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2",
+      "label": "§2 Los niveles de Copilot",
+      "criteria": [
+        "Copilot Chat (Basic) usa información web y los archivos que tú adjuntas manualmente en el chat.",
+        "No accede automáticamente a tu correo, Teams, SharePoint ni OneDrive (Microsoft Graph / Work IQ)."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2",
+      "label": "§2 Los niveles de Copilot",
+      "criteria": [
+        "La licencia Premium integra Copilot dentro de Word, Excel, PowerPoint, Outlook y Teams con acceso a tus datos laborales.",
+        "Work IQ es la capa de inteligencia organizacional (basada en Microsoft Graph) que conecta correos, reuniones, chats y documentos respetando tus permisos."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Protección de datos empresarial",
+      "criteria": [
+        "La protección empresarial (no usar prompts/respuestas para entrenar modelos públicos y controles del tenant) solo aplica al entrar con la cuenta corporativa (Entra ID), no con una cuenta personal."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 El asistente ve lo que tú ves",
+      "criteria": [
+        "Copilot respeta los permisos existentes en SharePoint: si una carpeta sensible quedó compartida con «Todos en la organización» por error, Copilot la puede encontrar y resumir en segundos.",
+        "El riesgo no es que Copilot rompa permisos, sino que amplifica permisos mal configurados."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4",
+      "label": "§4 Qué tareas rinden y cuáles no",
+      "criteria": [
+        "Mejoraron tareas de redacción de borradores, síntesis de reuniones/correos y búsqueda de información (~26 min/día promedio).",
+        "No mejoraron o empeoraron tareas de precisión numérica en Excel complejo, decisiones finales o análisis sin contexto donde corregir costó más que hacerlo directo."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-4",
+      "label": "§4 Qué tareas rinden y cuáles no",
+      "criteria": [
+        "Es la frontera irregular donde la IA resuelve sorprendentemente bien tareas complejas pero falla en otras aparentemente simples.",
+        "Para un gestor significa que no se puede asumir rendimiento uniforme: hay que probar tarea por tarea y definir dónde revisar siempre."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-4",
+      "label": "§4 Qué tareas rinden y cuáles no",
+      "criteria": [
+        "Porque el ahorro real es tiempo ahorrado menos tiempo de revisión/corrección; si corregir un borrador impreciso toma más que hacerlo manual, el ahorro neto es negativo."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-4",
+      "label": "§4 Qué tareas rinden y cuáles no",
+      "criteria": [
+        "Nombrar los cuatro elementos de Microsoft: Objetivo (qué quieres), Contexto (por qué/para quién), Fuentes (qué información usar) y Expectativas (tono, largo y formato), aplicados al correo de seguimiento."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Gemini en Google Workspace",
+      "criteria": [
+        "NotebookLM trabaja estrictamente anclado a las fuentes que tú subes y cita de qué pasaje sale cada afirmación, reduciendo alucinaciones frente a un chat abierto."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-5",
+      "label": "§5 Documentar un flujo",
+      "criteria": [
+        "Recorrer los 7 campos del flujo: objetivo, disparador/frecuencia, insumos y clasificación de datos, pasos con IA, verificación humana obligatoria, salida/destinatario y métrica de ahorro neto/calidad."
+      ]
+    }
+  }
 }

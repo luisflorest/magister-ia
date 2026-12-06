@@ -4018,6 +4018,96 @@ details:not([open])::details-content {
   background: var(--bg-teal-tint);
 }
 
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.quiz-actions .self-check {
+  flex: 1 1 250px;
+}
+
+.quiz-review-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.quiz-review-link:hover {
+  background: var(--bg-teal-tint);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.quiz-criteria {
+  margin-block-start: 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
+}
+
+.quiz-criteria > summary {
+  padding: 0.48rem 0.78rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.quiz-criteria > .details-body {
+  padding: 0.2rem 0.85rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.quiz-criteria ul {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.2rem;
+}
+
+.quiz-return-pill {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 70;
+  padding: 0.58rem 1rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 1e5px;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  cursor: pointer;
+}
+
+.quiz-return-pill[hidden] {
+  display: none;
+}
+
+.quiz-return-pill:hover {
+  filter: brightness(1.08);
+}
+
+.is-review-target {
+  background: var(--bg-teal-tint);
+  border-radius: var(--radius-sm);
+  box-shadow: -0.45rem 0 0 var(--bg-teal-tint), 0.45rem 0 0 var(--bg-teal-tint), inset 3px 0 0 var(--accent);
+  scroll-margin-top: 6rem;
+  transition: background-color 0.25s ease;
+}
+
 /* Expand / Collapse All toggle labels */
 [command="--toggle-all"][aria-expanded="true"] .expand,
 [command="--toggle-all"][aria-expanded="false"] .collapse {
@@ -4919,6 +5009,8 @@ dialog::backdrop {
   .flow-field input,
   .flow-field select,
   .flow-field textarea,
+  .quiz-review-link,
+  .is-review-target,
   .exam-timer,
   .exam-card {
     transition: none !important;
@@ -4959,6 +5051,9 @@ dialog::backdrop {
   .flow-field textarea,
   #sync-key-input,
   .flow-alerts li,
+  .quiz-review-link,
+  .quiz-criteria,
+  .quiz-return-pill,
   .exam-timer,
   .exam-card,
   .exam-week-tag,
@@ -5070,6 +5165,9 @@ dialog::backdrop {
   .reading-progress,
   .progress-actions,
   .sync-panel,
+  .quiz-review-link,
+  .quiz-criteria,
+  .quiz-return-pill,
   .copy-prompt-btn,
   [data-prompt-copy],
   [data-flow-copy],

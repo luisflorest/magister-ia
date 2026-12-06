@@ -737,7 +737,7 @@ ${cycleSteps.map(([id, label], index) => `    <li><label><input type="checkbox" 
 
 function quizHtml(blocks, context) {
   const questions = blocks.filter(block => block.list?.tag === 'ol');
-  if (questions.length !== 10) throw new Error(`Semana ${context.week}: ${questions.length} preguntas de autoevaluación`);
+  if (questions.length < 10) throw new Error(`Semana ${context.week}: ${questions.length} preguntas de autoevaluación`);
   const other = blocks.filter(block => !questions.includes(block)
     && !(context.week === '04' && block.text?.startsWith('Respóndelas sin mirar el apunte')));
   const tutorNote = context.week === '04'
@@ -754,18 +754,27 @@ function quizHtml(blocks, context) {
 ${renderBlocks(other, context)}
 ${questions.map((question, index) => {
     const key = `w${context.week}-q${index + 1}`;
-    const { quiz, update: banner, verifiedDate } = context.edition ?? {};
+    const { quiz, update: banner, verifiedDate, quizGuides } = context.edition ?? {};
     const revised = quiz?.[index + 1];
+    const guide = quizGuides?.[index + 1];
     const update = revised && banner
       ? `      <p>Considera la <a href="#${escapeHtml(banner.id)}">verificación del ${escapeHtml(verifiedDate)}</a> al responder.</p>\n`
+      : '';
+    const reviewLink = guide
+      ? `\n        <a class="quiz-review-link" href="#${escapeHtml(guide.anchor)}" data-quiz-review="${key}" data-quiz-num="${index + 1}">Ir a repasar (${escapeHtml(guide.label)})</a>`
+      : '';
+    const criteriaBlock = guide?.criteria?.length
+      ? `\n      <details class="quiz-criteria" data-tts-skip="true">\n        <summary>Ver criterios clave</summary>\n        <div class="details-body"><ul>${guide.criteria.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul></div>\n      </details>`
       : '';
     return `  <details class="quiz-item" data-quiz-id="${key}">
     <summary>Pregunta ${index + 1}: ${revised ? escapeHtml(revised) : renderRuns(question)}</summary>
     <div class="details-body">
-${update}      <label class="self-check">
-        <input type="checkbox" data-check-key="${key}">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+${update}      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="${key}">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>${reviewLink}
+      </div>${criteriaBlock}
     </div>
   </details>`;
   }).join('\n')}
@@ -1121,7 +1130,10 @@ ${chapterFooter(week, id, immersive)}
   const next = entries[number];
   const neighbors = [prev, next].filter(Boolean).map(neighbor =>
     `<a href="semana-${neighbor.week}.html"><small>Semana ${neighbor.number}</small>${escapeHtml(neighbor.title)}</a>`);
-  for (const { id, title } of extras) if (id) anchors.set(id, title);
+  const visibleExtras = number <= 4
+    ? extras.filter(({ id }) => id !== 'esquema' && id !== 'caso')
+    : extras;
+  for (const { id, title } of visibleExtras) if (id) anchors.set(id, title);
   anchors.set('ciclo', 'Seguimiento semanal');
   const metaDetails = [entry.wordTitle, info.BLOQUE, info.USO].filter(Boolean).join(' · ');
 
@@ -1134,7 +1146,7 @@ ${comfortBar(chapterCount, true)}
     <article class="reading" aria-label="Material de estudio" lang="es-CL">
       <p class="study-meta">${escapeHtml(metaDetails)}</p>
 ${content.join('\n')}
-${extras.map(({ html }) => html).join('\n')}
+${visibleExtras.map(({ html }) => html).join('\n')}
 ${cycleHtml(entry, true)}
     </article>
 ${neighborsNav}
@@ -1142,7 +1154,7 @@ ${neighborsNav}
 ${comfortBar(chapterCount, false)}
     <p class="study-meta">${escapeHtml(metaDetails)}</p>
 ${content.join('\n')}
-${extras.map(({ html }) => html).join('\n')}
+${visibleExtras.map(({ html }) => html).join('\n')}
 ${cycleHtml(entry, false)}
 ${neighborsNav}
   </article>`;

@@ -88,8 +88,6 @@
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
-      <a href="#esquema">Cómo se conecta</a>
-      <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
@@ -635,91 +633,161 @@
   <details class="quiz-item" data-quiz-id="w01-q1">
     <summary>Pregunta 1: ¿Por qué un LLM puede dar una cifra falsa con total seguridad?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q1">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q1">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-7" data-quiz-review="w01-q1" data-quiz-num="1">Ir a repasar (§3.7 Alucinaciones)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.</li><li>El entrenamiento suele premiar dar una respuesta fluida antes que decir «no sé».</li><li>El tono seguro es estilo lingüístico, no una señal de certeza real.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q2">
     <summary>Pregunta 2: ¿Qué diferencia hay entre la memoria de un asistente y la ventana de contexto?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q2">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q2">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-5" data-quiz-review="w01-q2" data-quiz-num="2">Ir a repasar (§3.5 Ventana de contexto)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).</li><li>La memoria del asistente persiste datos breves entre conversaciones distintas, pero es limitada y debe revisarse.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q3">
     <summary>Pregunta 3: ¿Por qué el mismo prompt entrega respuestas distintas?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q3">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q3">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-6" data-quiz-review="w01-q3" data-quiz-num="3">Ir a repasar (§3.6 Temperatura y variabilidad)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La generación es probabilística: en cada token elige desde una distribución, no de forma rígida.</li><li>La temperatura regula cuánto se abre esa elección (baja = más estable; alta = más variada).</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q4">
     <summary>Pregunta 4: Nombra dos situaciones en que conviene un modelo predictivo clásico y no un LLM.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q4">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q4">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-2" data-quiz-review="w01-q4" data-quiz-num="4">Ir a repasar (§2 Dónde se ubica la IA generativa)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Casos de predicción numérica o clasificación sobre datos tabulares (ej. scoring de crédito, fuga de clientes, detección de fraude).</li><li>Cuando se necesita precisión cuantitativa repetible, auditabilidad y menor costo que un LLM.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q5">
     <summary>Pregunta 5: ¿Qué es un token y por qué importa para el costo de una API?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q5">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q5">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w01-q5" data-quiz-num="5">Ir a repasar (§3.2 Tokens)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Es un fragmento de texto (palabra, parte de palabra o signo); en español suele ser algo más de un token por palabra.</li><li>Las APIs cobran por tokens de entrada y salida, además de fijar los límites de contexto.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q6">
     <summary>Pregunta 6: ¿Qué diferencia hay entre un modelo y un asistente?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q6">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q6">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w01-q6" data-quiz-num="6">Ir a repasar (§4.1 Modelo y asistente)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>El modelo es el motor base entrenado que genera texto (ej. Claude, GPT, Gemini).</li><li>El asistente es el producto completo que lo envuelve: interfaz, instrucciones del sistema, herramientas, conectores y políticas de privacidad.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q7">
     <summary>Pregunta 7: ¿Qué cuatro criterios usarías para elegir un asistente en el banco?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q7">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q7">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-4-3" data-quiz-review="w01-q7" data-quiz-num="7">Ir a repasar (§4.3 Cómo elegir)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Los cuatro criterios del apunte: Datos (privacidad/entorno autorizado), Integración (herramientas corporativas), Tarea (tipo de trabajo) y Costo y límites.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q8">
     <summary>Pregunta 8: ¿Cuándo usarías ejemplos (few-shot) en vez de describir el formato?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q8">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q8">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w01-q8" data-quiz-num="8">Ir a repasar (§5.2 Técnicas que más rinden)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q9">
     <summary>Pregunta 9: ¿Para qué sirven los delimitadores en un prompt?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q9">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q9">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w01-q9" data-quiz-num="9">Ir a repasar (§5.2 Técnicas que más rinden)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Separan claramente tus instrucciones del texto/datos a procesar (ej. comillas triples o etiquetas XML).</li><li>Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q10">
     <summary>Pregunta 10: Reescribe este prompt con los siete componentes: &quot;Hazme un resumen del informe&quot;.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w01-q10">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w01-q10">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w01-q10" data-quiz-num="10">Ir a repasar (§5.1 Estructura de un prompt)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Incluye los siete componentes: rol, contexto, tarea concreta, datos/insumos, formato de salida, restricciones/criterios de calidad y verificación (ej. indicar «sin dato» si falta información).</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -814,20 +882,7 @@
   </details>
 </div>
 </section>
-<section class="flow" id="esquema">
-          <h2>Cómo se conecta</h2>
-          <ol role="list">
-            <li>Texto de entrada</li>
-            <li>Tokens y contexto</li>
-            <li>Predicción de tokens</li>
-            <li>Respuesta revisada</li>
-          </ol>
-        </section>
-<section class="case" id="caso">
-          <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>En una ficha ficticia de mejora de la app, el plazo viene vacío. El asistente resume el problema, conserva el alcance descrito y devuelve el plazo como «sin dato». La persona a cargo valida cada afirmación contra la ficha antes de usar el resumen.</p>
-        </section>
+
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="01" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 1</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>

@@ -1902,9 +1902,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. Copy Tutor Prompt Button
+     13. Copy Tutor Prompt Button (+ Auto-fill Pending Quiz Questions)
      ------------------------------------------------------------------------ */
-  function initCopyPromptButtons() {
+  function initCopyPromptButtons(store) {
     for (const button of document.querySelectorAll(".copy-prompt-btn[data-copy-target]")) {
       const defaultLabel = button.textContent.trim();
       let resetTimer = null;
@@ -1916,13 +1916,48 @@
 
         const container = button.closest(".tutor-box") || button.parentElement;
         const liveStatus = container?.querySelector(".copy-status");
-        const text = source.textContent.trim();
+        let text = source.textContent.trim();
+        let statusMsg = "Prompt copiado al portapapeles.";
+
+        if (text.includes("[tus dudas]") && store) {
+          const quizInputs = Array.from(
+            document.querySelectorAll('.quiz-item input[type="checkbox"][data-check-key]')
+          );
+          if (quizInputs.length > 0) {
+            const checks = store.getState().checks || {};
+            const pendingNums = [];
+            let checkedCount = 0;
+            quizInputs.forEach((input, idx) => {
+              const key = input.dataset.checkKey;
+              if (key && checks[key] === true) {
+                checkedCount += 1;
+              } else {
+                pendingNums.push(idx + 1);
+              }
+            });
+
+            if (checkedCount > 0 && pendingNums.length > 0) {
+              const listStr = pendingNums.join(", ");
+              text = text.replace(
+                "[tus dudas]",
+                `repasar las preguntas ${listStr} de la autoevaluación`
+              );
+              statusMsg = `Prompt copiado (incluye preguntas pendientes: ${listStr}).`;
+            } else if (checkedCount === quizInputs.length) {
+              text = text.replace(
+                "[tus dudas]",
+                "ninguna pendiente en la autoevaluación; pasemos directo a profundizar y al caso aplicado"
+              );
+              statusMsg = "Prompt copiado (autoevaluación completa).";
+            }
+          }
+        }
 
         try {
           await copyTextWithFallback(text);
           button.textContent = "Copiado";
           button.classList.add("is-copied");
-          if (liveStatus) liveStatus.textContent = "Prompt copiado al portapapeles.";
+          if (liveStatus) liveStatus.textContent = statusMsg;
 
           clearTimeout(resetTimer);
           resetTimer = setTimeout(() => {
@@ -1937,6 +1972,86 @@
         }
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     13b. Quiz Review Links & Floating Return Pill
+     ------------------------------------------------------------------------ */
+  function initQuizReviewReturn() {
+    const reviewLinks = Array.from(document.querySelectorAll("[data-quiz-review]"));
+    if (!reviewLinks.length) return;
+
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "quiz-return-pill";
+    pill.hidden = true;
+    document.body.appendChild(pill);
+
+    let activeQuizId = "";
+    let flashTimer = null;
+    let flashedEl = null;
+
+    const clearFlash = () => {
+      if (flashTimer !== null) {
+        window.clearTimeout(flashTimer);
+        flashTimer = null;
+      }
+      if (flashedEl) {
+        flashedEl.classList.remove("is-review-target");
+        flashedEl = null;
+      }
+    };
+
+    for (const link of reviewLinks) {
+      link.addEventListener("click", () => {
+        const quizId = link.dataset.quizReview || "";
+        const quizNum = link.dataset.quizNum || "";
+        if (!quizId || !quizNum) return;
+
+        activeQuizId = quizId;
+        pill.textContent = `← Volver a Pregunta ${quizNum}`;
+        pill.setAttribute("aria-label", `Volver a la pregunta ${quizNum} de la autoevaluación`);
+        pill.hidden = false;
+
+        const href = link.getAttribute("href") || "";
+        const targetId = href.startsWith("#") ? href.slice(1) : "";
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) {
+          clearFlash();
+          flashedEl = targetEl;
+          targetEl.classList.add("is-review-target");
+          flashTimer = window.setTimeout(clearFlash, 2200);
+        }
+      });
+    }
+
+    pill.addEventListener("click", () => {
+      if (!activeQuizId) return;
+      const details = document.querySelector(`.quiz-item[data-quiz-id="${activeQuizId}"]`);
+      pill.hidden = true;
+      clearFlash();
+      if (!(details instanceof HTMLDetailsElement)) return;
+      details.open = true;
+      const reducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try {
+        details.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      } catch {
+        details.scrollIntoView();
+      }
+      const summary = details.querySelector("summary");
+      if (summary instanceof HTMLElement) {
+        try {
+          summary.focus({ preventScroll: true });
+        } catch {
+          summary.focus();
+        }
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2521,7 +2636,8 @@
   initChapterReadTracking(progressStore);
   initYouTubeFacades();
   initGlossaryFlashcards(progressStore);
-  initCopyPromptButtons();
+  initCopyPromptButtons(progressStore);
+  initQuizReviewReturn();
   initSidebarActiveTracking();
   initSpeechReader();
 })();

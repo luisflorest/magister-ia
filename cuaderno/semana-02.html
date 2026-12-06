@@ -90,8 +90,6 @@
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
-      <a href="#esquema">Cómo se conecta</a>
-      <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
@@ -611,91 +609,161 @@
   <details class="quiz-item" data-quiz-id="w02-q1">
     <summary>Pregunta 1: ¿Qué diferencia hay entre entrenamiento e inferencia, y en cuál de los dos se concentra el costo de operar un LLM?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q1">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q1">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w02-q1" data-quiz-num="1">Ir a repasar (§3.1 Dos momentos distintos)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Entrenamiento ajusta parámetros con grandes volúmenes de datos; inferencia usa los parámetros fijos para responder cada consulta.</li><li>Al operar un LLM a escala, el costo acumulado suele concentrarse en la inferencia repetida millones de veces.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q2">
     <summary>Pregunta 2: ¿Por qué en banca la separación entre entrenamiento y prueba debe respetar el orden del tiempo?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q2">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q2">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w02-q2" data-quiz-num="2">Ir a repasar (§3.2 Entrenamiento, validación y prueba)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Porque el comportamiento financiero cambia en el tiempo (estacionalidad, tasas, ciclos económicos).</li><li>Mezclar fechas al azar permite que el modelo vea el futuro durante el entrenamiento y sobreestime su desempeño real.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q3">
     <summary>Pregunta 3: Da un ejemplo de fuga de información en un modelo de fraude.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q3">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q3">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-3-3" data-quiz-review="w02-q3" data-quiz-num="3">Ir a repasar (§3.3 Fuga de información)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Incluir como variable un dato que solo se conoce después de ocurrido el fraude (ej. marca de bloqueo posterior de tarjeta o fecha de reclamo del cliente).</li><li>Produce métricas artificialmente altas en prueba que fallan en producción.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q4">
     <summary>Pregunta 4: Un modelo tiene 92% de exactitud en entrenamiento y 91% en prueba, pero seis meses después cae a 78%. ¿Sobreajuste o deriva? ¿Por qué?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q4">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q4">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w02-q4" data-quiz-num="4">Ir a repasar (§4.2 Deriva)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Es deriva (no sobreajuste), porque en prueba inicial rendía casi igual que en entrenamiento (92% vs 91%).</li><li>La caída ocurre meses después al cambiar los datos o el comportamiento en producción.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q5">
     <summary>Pregunta 5: Explica con un ejemplo la diferencia entre deriva de datos y deriva de concepto.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q5">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q5">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w02-q5" data-quiz-num="5">Ir a repasar (§4.2 Deriva)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Deriva de datos: cambia la distribución de entradas (ej. llegan clientes más jóvenes o nuevos canales).</li><li>Deriva de concepto: cambia la relación entre entradas y resultado (ej. sube la tasa de interés y un mismo perfil ahora tiene mayor mora).</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q6">
     <summary>Pregunta 6: Un modelo de fraude tiene 99,5% de exactitud en una base donde el 0,5% de las transacciones es fraude. ¿Qué te dice ese número?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q6">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q6">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-3" data-quiz-review="w02-q6" data-quiz-num="6">Ir a repasar (§5.3 Clases desbalanceadas)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Casi nada por sí sola: un modelo trivial que prediga «no fraude» siempre ya tendría 99,5% de exactitud sin detectar un solo fraude.</li><li>Hay que mirar precisión, sensibilidad (recall) y el costo de los falsos negativos.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q7">
     <summary>Pregunta 7: Con 300 verdaderos positivos, 100 falsos negativos y 600 falsos positivos, calcula la precisión y la sensibilidad.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q7">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q7">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w02-q7" data-quiz-num="7">Ir a repasar (§5.2 Las métricas básicas)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Precisión = VP / (VP + FP) = 300 / (300 + 600) = 33,3%.</li><li>Sensibilidad (recall) = VP / (VP + FN) = 300 / (300 + 100) = 75%.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q8">
     <summary>Pregunta 8: ¿Qué significa que un modelo esté calibrado y en qué decisión del banco importaría?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q8">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q8">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-5-5" data-quiz-review="w02-q8" data-quiz-num="8">Ir a repasar (§5.5 Calibración)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cuando las probabilidades que entrega coinciden con la frecuencia real observada (ej. de los casos con 20% estimado, ~20% realmente ocurren).</li><li>Importa en provisiones, fijación de precios/tasas y límites de crédito donde se usa la probabilidad numérica, no solo el ranking.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q9">
     <summary>Pregunta 9: ¿Por qué escribir &quot;no inventes datos&quot; en un prompt no es un control?</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q9">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q9">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-8" data-quiz-review="w02-q9" data-quiz-num="9">Ir a repasar (§8 Uso responsable)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Porque una instrucción en el prompt es solo una sugerencia probabilística que el modelo puede incumplir.</li><li>Un control real opera fuera del modelo (validación contra fuente, permisos, revisión humana).</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w02-q10">
     <summary>Pregunta 10: Nombra dos tareas de tu área donde no usarías IA generativa y explica qué usarías en su lugar.</summary>
     <div class="details-body">
-      <label class="self-check">
-        <input type="checkbox" data-check-key="w02-q10">
-        <span>La respondí con precisión sin mirar el apunte</span>
-      </label>
+      <div class="quiz-actions">
+        <label class="self-check">
+          <input type="checkbox" data-check-key="w02-q10">
+          <span>La respondí con precisión sin mirar el apunte</span>
+        </label>
+        <a class="quiz-review-link" href="#capitulo-7" data-quiz-review="w02-q10" data-quiz-num="10">Ir a repasar (§7 Cuándo no usar IA generativa)</a>
+      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Mencionar dos tareas concretas (ej. cálculo exacto de cuotas/reglas determinísticas, scoring o pronóstico tabular) y su alternativa adecuada (reglas/SQL/Excel o ML clásico).</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -788,20 +856,7 @@
   </details>
 </div>
 </section>
-<section class="flow" id="esquema">
-          <h2>Cómo se conecta</h2>
-          <ol role="list">
-            <li>Objetivo</li>
-            <li>Regla, modelo predictivo o LLM</li>
-            <li>Evaluación con datos separados</li>
-            <li>Decisión sobre uso</li>
-          </ol>
-        </section>
-<section class="case" id="caso">
-          <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>Para detectar campos obligatorios vacíos en fichas ficticias, basta una regla. Para estimar atrasos con ejemplos etiquetados, cabe evaluar un modelo predictivo. Para resumir el motivo de una solicitud, un LLM puede hacer un borrador revisable.</p>
-        </section>
+
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="02" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 2</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
