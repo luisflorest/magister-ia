@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h7 d-h7">
+  <title id="t-h7">Programar con un agente: tres herramientas, permisos y verificación</title>
+  <desc id="d-h7">Composición editorial en marfil, azul marino, verde petróleo y terracota: una persona sentada frente a un escritorio con tres pantallas que representan tres herramientas de programación con agente, sin marcas. Arriba a la derecha, un candado rotulado Permisos y un visto rotulado Verificación recuerdan que tú controlas qué hace el agente y revisas su resultado.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .ink { fill: #142236; }
+      .limb { stroke: #142236; stroke-linecap: round; fill: none; }
+      .chair { fill: #ebe4d6; stroke: #142236; stroke-width: 1.4; }
+      .screen { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .line-n { fill: #d5cfc2; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="52">SEMANA 7 · PROGRAMAR CON AGENTES</text>
+
+  <!-- Permisos y verificación -->
+  <circle cx="690" cy="112" r="36" fill="#142236"/>
+  <path d="M 679 110 V 101 A 11 11 0 0 1 701 101 V 110" fill="none" stroke="#7de2d8" stroke-width="4"/>
+  <rect x="672" y="108" width="36" height="26" rx="4" fill="#7de2d8"/>
+  <circle cx="690" cy="118" r="3.5" fill="#142236"/>
+  <rect x="688.5" y="119" width="3" height="8" fill="#142236"/>
+  <text class="lbl" x="690" y="172" text-anchor="middle">Permisos</text>
+
+  <circle cx="820" cy="112" r="36" fill="#0d736f"/>
+  <path d="M 803 113 L 815 125 L 838 100" fill="none" stroke="#fffdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="820" y="172" text-anchor="middle">Verificación</text>
+
+  <!-- Suelo -->
+  <line x1="44" y1="470" x2="876" y2="470" stroke="#d5cfc2" stroke-width="2"/>
+
+  <!-- Silla -->
+  <rect class="chair" x="92" y="268" width="16" height="110" rx="6"/>
+  <rect class="chair" x="92" y="362" width="112" height="14" rx="4"/>
+  <line x1="150" y1="376" x2="150" y2="462" stroke="#142236" stroke-width="4"/>
+  <line x1="116" y1="464" x2="184" y2="464" stroke="#142236" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Persona -->
+  <circle class="ink" cx="172" cy="232" r="24"/>
+  <line class="limb" x1="162" y1="268" x2="152" y2="352" stroke-width="34"/>
+  <line class="limb" x1="152" y1="358" x2="226" y2="362" stroke-width="24"/>
+  <line class="limb" x1="226" y1="364" x2="232" y2="452" stroke-width="20"/>
+  <line class="limb" x1="232" y1="458" x2="258" y2="458" stroke-width="10"/>
+  <line class="limb" x1="170" y1="288" x2="212" y2="330" stroke-width="16"/>
+  <line class="limb" x1="212" y1="332" x2="272" y2="354" stroke-width="14"/>
+
+  <!-- Escritorio y teclado -->
+  <rect class="ink" x="240" y="372" width="560" height="14" rx="3"/>
+  <rect class="ink" x="256" y="386" width="10" height="80"/>
+  <rect class="ink" x="774" y="386" width="10" height="80"/>
+  <rect x="262" y="360" width="80" height="12" rx="3" fill="#ebe4d6" stroke="#142236" stroke-width="1.4"/>
+
+  <text class="lbl" x="545" y="194" text-anchor="middle">Tres herramientas</text>
+
+  <!-- Pantalla 1 -->
+  <rect class="screen" x="300" y="208" width="150" height="118" rx="10"/>
+  <circle cx="316" cy="224" r="4" fill="#0d736f"/>
+  <circle cx="330" cy="224" r="4" fill="#d5cfc2"/>
+  <circle cx="344" cy="224" r="4" fill="#d5cfc2"/>
+  <rect x="316" y="240" width="90" height="8" rx="4" fill="#0d736f"/>
+  <rect class="line-n" x="316" y="256" width="112" height="8" rx="4"/>
+  <rect x="330" y="272" width="72" height="8" rx="4" fill="#d8f0eb"/>
+  <rect class="line-n" x="330" y="288" width="96" height="8" rx="4"/>
+  <rect x="316" y="304" width="60" height="8" rx="4" fill="#0d736f"/>
+  <rect class="ink" x="369" y="326" width="12" height="34"/>
+  <rect class="ink" x="347" y="360" width="56" height="12" rx="3"/>
+
+  <!-- Pantalla 2 -->
+  <rect class="screen" x="470" y="208" width="150" height="118" rx="10"/>
+  <circle cx="486" cy="224" r="4" fill="#142236"/>
+  <circle cx="500" cy="224" r="4" fill="#d5cfc2"/>
+  <circle cx="514" cy="224" r="4" fill="#d5cfc2"/>
+  <rect x="486" y="240" width="70" height="8" rx="4" fill="#142236"/>
+  <rect class="line-n" x="486" y="256" width="118" height="8" rx="4"/>
+  <rect x="500" y="272" width="88" height="8" rx="4" fill="#ebe4d6"/>
+  <rect class="line-n" x="500" y="288" width="64" height="8" rx="4"/>
+  <rect x="486" y="304" width="96" height="8" rx="4" fill="#142236"/>
+  <rect class="ink" x="539" y="326" width="12" height="34"/>
+  <rect class="ink" x="517" y="360" width="56" height="12" rx="3"/>
+
+  <!-- Pantalla 3 -->
+  <rect class="screen" x="640" y="208" width="150" height="118" rx="10"/>
+  <circle cx="656" cy="224" r="4" fill="#9e481a"/>
+  <circle cx="670" cy="224" r="4" fill="#d5cfc2"/>
+  <circle cx="684" cy="224" r="4" fill="#d5cfc2"/>
+  <rect x="656" y="240" width="104" height="8" rx="4" fill="#9e481a"/>
+  <rect class="line-n" x="656" y="256" width="80" height="8" rx="4"/>
+  <rect x="670" y="272" width="96" height="8" rx="4" fill="#f1d9c9"/>
+  <rect class="line-n" x="670" y="288" width="58" height="8" rx="4"/>
+  <rect x="656" y="304" width="78" height="8" rx="4" fill="#9e481a"/>
+  <rect class="ink" x="709" y="326" width="12" height="34"/>
+  <rect class="ink" x="687" y="360" width="56" height="12" rx="3"/>
+</svg>

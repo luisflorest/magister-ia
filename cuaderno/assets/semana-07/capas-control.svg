@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-cc d-cc">
+  <title id="t-cc">Capas de control de un agente: permisos, aislamiento y tu revisión</title>
+  <desc id="d-cc">Infografía editorial en marfil con tres franjas apiladas unidas por flechas. Capa 1, Permisos: qué pide confirmar el agente antes de actuar; tú ves el comando y lo aceptas o lo rechazas. Capa 2, Aislamiento o sandbox: qué puede tocar un comando aunque lo apruebes; el sistema limita carpetas y red. Tercera franja, Tu revisión, diff y pruebas: lees lo que cambió y corres las pruebas antes de aceptarlo. Cierra una banda oscura: ninguna capa reemplaza a las otras.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .band { font: 700 20px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 7 · CONTROL DEL AGENTE</text>
+  <text class="h1" x="44" y="76">Dos capas y tu revisión entre el agente y tu proyecto</text>
+  <text class="sub" x="44" y="104">Cada una frena un error distinto</text>
+  <rect x="736" y="28" width="140" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="806" y="52" text-anchor="middle">CAPAS</text>
+
+  <!-- Capa 1: permisos -->
+  <rect class="c-t" x="44" y="128" width="832" height="74" rx="10"/>
+  <circle cx="84" cy="165" r="22" fill="#0d736f"/>
+  <path d="M 76 164 V 157 A 8 8 0 0 1 92 157 V 164" fill="none" stroke="#fffdf8" stroke-width="3"/>
+  <rect x="72" y="162" width="24" height="17" rx="3" fill="#fffdf8"/>
+  <text class="lbl-t" x="124" y="158">1 · Permisos</text>
+  <text class="sub-t" x="124" y="182">Qué pide confirmar el agente antes de actuar</text>
+  <line x1="540" y1="142" x2="540" y2="188" stroke="#0d736f" stroke-width="1.2"/>
+  <text class="sub-t" x="560" y="158">Tú ves el comando y lo</text>
+  <text class="sub-t" x="560" y="182">aceptas o lo rechazas</text>
+
+  <!-- Capa 2: aislamiento -->
+  <rect class="c-n" x="44" y="212" width="832" height="74" rx="10"/>
+  <circle cx="84" cy="249" r="22" fill="#142236"/>
+  <rect x="73" y="240" width="22" height="18" rx="2" fill="none" stroke="#fffdf8" stroke-width="2.5" stroke-dasharray="4 2.5"/>
+  <circle cx="84" cy="249" r="3.5" fill="#7de2d8"/>
+  <text class="lbl" x="124" y="242">2 · Aislamiento o sandbox</text>
+  <text class="sub" x="124" y="266">Qué puede tocar un comando aunque lo apruebes</text>
+  <line x1="540" y1="226" x2="540" y2="272" stroke="#142236" stroke-width="1.2"/>
+  <text class="sub" x="560" y="242">El sistema limita carpetas</text>
+  <text class="sub" x="560" y="266">y red, no tu atención</text>
+
+  <!-- Franja 3: tu revisión -->
+  <rect class="c-w" x="44" y="296" width="832" height="74" rx="10"/>
+  <circle cx="84" cy="333" r="22" fill="#9e481a"/>
+  <path d="M 74 334 L 81 341 L 95 325" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-r" x="124" y="326">Tu revisión: diff y pruebas</text>
+  <text class="sub-r" x="124" y="350">Lo que cambió, leído y probado por ti</text>
+  <line x1="540" y1="310" x2="540" y2="356" stroke="#9e481a" stroke-width="1.2"/>
+  <text class="sub-r" x="560" y="326">Lees el diff y corres las</text>
+  <text class="sub-r" x="560" y="350">pruebas antes de aceptar</text>
+
+  <!-- Flechas entre capas -->
+  <line x1="84" y1="189" x2="84" y2="221" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="79,219 84,227 89,219" fill="#0d736f"/>
+  <line x1="84" y1="273" x2="84" y2="305" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="79,303 84,311 89,303" fill="#0d736f"/>
+
+  <rect class="bar" x="44" y="388" width="832" height="52" rx="10"/>
+  <text class="band" x="460" y="421" text-anchor="middle">Ninguna capa reemplaza a las otras.</text>
+</svg>

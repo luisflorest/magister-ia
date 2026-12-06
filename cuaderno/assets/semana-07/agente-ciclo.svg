@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-ac d-ac">
+  <title id="t-ac">El ciclo del agente: pedir, leer, actuar y observar</title>
+  <desc id="d-ac">Infografía editorial en marfil con cuatro tarjetas numeradas unidas por flechas en sentido horario: 1 Pedir, tú describes la tarea y el criterio de término; 2 Leer, el agente mira archivos y reglas del proyecto; 3 Actuar, propone o hace un cambio y ejecuta un comando; 4 Observar, revisa el resultado y repite o se detiene. Junto a Actuar, un recuadro terracota marca el control humano: aquí tú apruebas o bloqueas. Cierra una banda oscura: tú defines el objetivo y los límites; el agente elige los pasos.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 2.2; }
+      .bar { fill: #142236; }
+      .arrow { stroke: #0d736f; stroke-width: 2.4; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .band { font: 700 20px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 7 · EL CICLO DEL AGENTE</text>
+  <text class="h1" x="44" y="76">Pedir, leer, actuar, observar</text>
+  <text class="sub" x="44" y="104">El agente repite el ciclo hasta cumplir el criterio de término</text>
+  <rect x="756" y="28" width="120" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="816" y="52" text-anchor="middle">CICLO</text>
+
+  <!-- 1 Pedir -->
+  <rect class="c-t" x="44" y="132" width="290" height="100" rx="10"/>
+  <circle cx="74" cy="160" r="16" fill="#0d736f"/>
+  <text class="num" x="74" y="166" text-anchor="middle">1</text>
+  <text class="lbl-t" x="98" y="166">Pedir</text>
+  <text class="sub-t" x="62" y="194">Tú describes la tarea</text>
+  <text class="sub-t" x="62" y="216">y el criterio de término</text>
+
+  <!-- 2 Leer -->
+  <rect class="c-n" x="394" y="132" width="290" height="100" rx="10"/>
+  <circle cx="424" cy="160" r="16" fill="#142236"/>
+  <text class="num" x="424" y="166" text-anchor="middle">2</text>
+  <text class="lbl" x="448" y="166">Leer</text>
+  <text class="sub" x="412" y="194">El agente mira archivos</text>
+  <text class="sub" x="412" y="216">y reglas del proyecto</text>
+
+  <!-- 3 Actuar -->
+  <rect class="c-w" x="394" y="272" width="290" height="100" rx="10"/>
+  <circle cx="424" cy="300" r="16" fill="#9e481a"/>
+  <text class="num" x="424" y="306" text-anchor="middle">3</text>
+  <text class="lbl-r" x="448" y="306">Actuar</text>
+  <text class="sub-r" x="412" y="334">Propone o hace un cambio</text>
+  <text class="sub-r" x="412" y="356">y ejecuta un comando</text>
+
+  <!-- 4 Observar -->
+  <rect class="c-n" x="44" y="272" width="290" height="100" rx="10"/>
+  <circle cx="74" cy="300" r="16" fill="#142236"/>
+  <text class="num" x="74" y="306" text-anchor="middle">4</text>
+  <text class="lbl" x="98" y="306">Observar</text>
+  <text class="sub" x="62" y="334">Revisa el resultado</text>
+  <text class="sub" x="62" y="356">y repite o se detiene</text>
+
+  <!-- Flechas en sentido horario -->
+  <line class="arrow" x1="340" y1="182" x2="382" y2="182"/>
+  <polygon points="380,175 390,182 380,189" fill="#0d736f"/>
+  <line class="arrow" x1="539" y1="236" x2="539" y2="260"/>
+  <polygon points="532,258 539,268 546,258" fill="#0d736f"/>
+  <line class="arrow" x1="388" y1="322" x2="346" y2="322"/>
+  <polygon points="348,315 338,322 348,329" fill="#0d736f"/>
+  <line class="arrow" x1="189" y1="268" x2="189" y2="244"/>
+  <polygon points="182,246 189,236 196,246" fill="#0d736f"/>
+
+  <!-- Control humano -->
+  <line x1="688" y1="322" x2="708" y2="322" stroke="#9e481a" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <polygon points="706,316 714,322 706,328" fill="#9e481a"/>
+  <rect x="716" y="262" width="160" height="120" rx="10" fill="#9e481a"/>
+  <path d="M 740 280 L 752 286 V 296 C 752 303, 747 307, 740 310 C 733 307, 728 303, 728 296 V 286 Z" fill="#fffdf8"/>
+  <text x="762" y="302" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#fffdf8">Tú decides</text>
+  <text x="730" y="332" font-family="Segoe UI, system-ui, sans-serif" font-size="16" fill="#fffdf8">Aquí tú apruebas</text>
+  <text x="730" y="354" font-family="Segoe UI, system-ui, sans-serif" font-size="16" fill="#fffdf8">o bloqueas</text>
+
+  <rect class="bar" x="44" y="392" width="832" height="52" rx="10"/>
+  <text class="band" x="460" y="425" text-anchor="middle">Tú defines el objetivo y los límites; el agente elige los pasos.</text>
+</svg>

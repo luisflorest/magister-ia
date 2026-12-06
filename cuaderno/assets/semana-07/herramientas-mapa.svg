@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-hm d-hm">
+  <title id="t-hm">Mapa de tres herramientas: Claude Code, Codex y Antigravity</title>
+  <desc id="d-hm">Tabla editorial en marfil con tres columnas, Claude Code, Codex y Antigravity, y tres filas. Archivo de reglas que lee: Claude Code lee CLAUDE.md, o AGENTS.md si falta CLAUDE.md; Codex lee AGENTS.md y prima el más cercano; Antigravity lee AGENTS.md y GEMINI.md. Control de permisos, con modos propios en cada una: Claude Code tiene seis modos y en la terminal parte en auto; Codex aprueba con on-request, never o granular; Antigravity usa Default, Auto, Turbo y Request Review en la app. Aislamiento: en Claude Code el sandbox viene apagado por defecto y no existe en Windows nativo; en Codex el sandbox tiene tres modos y la red apagada por defecto; en Antigravity está activo en la app y apagado en la CLI, ver capítulo 4. Cierra una banda oscura: mismo concepto, nombres distintos.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .head { fill: #142236; }
+      .row { fill: #ebe4d6; stroke: #142236; stroke-width: 1.4; }
+      .cell { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
+      .cell-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.4; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .col { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .band { font: 700 20px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 7 · TRES HERRAMIENTAS</text>
+  <text class="h1" x="44" y="76">Las mismas piezas en tres herramientas</text>
+  <rect x="716" y="28" width="160" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="796" y="52" text-anchor="middle">COMPARACIÓN</text>
+
+  <!-- Encabezados de columna -->
+  <rect class="head" x="236" y="100" width="208" height="36" rx="8"/>
+  <text class="col" x="340" y="124" text-anchor="middle">Claude Code</text>
+  <rect class="head" x="452" y="100" width="208" height="36" rx="8"/>
+  <text class="col" x="556" y="124" text-anchor="middle">Codex</text>
+  <rect class="head" x="668" y="100" width="208" height="36" rx="8"/>
+  <text class="col" x="772" y="124" text-anchor="middle">Antigravity</text>
+
+  <!-- Fila 1: reglas -->
+  <rect class="row" x="44" y="144" width="184" height="74" rx="8"/>
+  <text class="lbl" x="58" y="176">Archivo de</text>
+  <text class="lbl" x="58" y="198">reglas que lee</text>
+  <rect class="cell-t" x="236" y="144" width="208" height="74" rx="8"/>
+  <text class="sub-t" x="250" y="176">CLAUDE.md, o bien</text>
+  <text class="sub-t" x="250" y="198">AGENTS.md si no hay</text>
+  <rect class="cell-t" x="452" y="144" width="208" height="74" rx="8"/>
+  <text class="sub-t" x="466" y="176">AGENTS.md</text>
+  <text class="sub-t" x="466" y="198">(prima el más cercano)</text>
+  <rect class="cell-t" x="668" y="144" width="208" height="74" rx="8"/>
+  <text class="sub-t" x="682" y="176">AGENTS.md</text>
+  <text class="sub-t" x="682" y="198">y GEMINI.md</text>
+
+  <!-- Fila 2: permisos -->
+  <rect class="row" x="44" y="226" width="184" height="74" rx="8"/>
+  <text class="lbl" x="58" y="258">Control de</text>
+  <text class="lbl" x="58" y="280">permisos</text>
+  <rect class="cell" x="236" y="226" width="208" height="74" rx="8"/>
+  <text class="sub" x="250" y="258">Seis modos; parte</text>
+  <text class="sub" x="250" y="280">en auto (terminal)</text>
+  <rect class="cell" x="452" y="226" width="208" height="74" rx="8"/>
+  <text class="sub" x="466" y="258">on-request, never</text>
+  <text class="sub" x="466" y="280">o granular</text>
+  <rect class="cell" x="668" y="226" width="208" height="74" rx="8"/>
+  <text class="sub" x="682" y="258">Default, Auto, Turbo</text>
+  <text class="sub" x="682" y="280">y Request Review (app)</text>
+
+  <!-- Fila 3: aislamiento -->
+  <rect class="row" x="44" y="308" width="184" height="74" rx="8"/>
+  <text class="lbl" x="58" y="351">Aislamiento</text>
+  <rect class="cell" x="236" y="308" width="208" height="74" rx="8"/>
+  <text class="sub" x="250" y="332">Sandbox apagado por</text>
+  <text class="sub" x="250" y="353">defecto; no existe en</text>
+  <text class="sub" x="250" y="374">Windows nativo</text>
+  <rect class="cell" x="452" y="308" width="208" height="74" rx="8"/>
+  <text class="sub" x="466" y="340">Sandbox de tres modos;</text>
+  <text class="sub" x="466" y="362">red apagada por defecto</text>
+  <rect class="cell" x="668" y="308" width="208" height="74" rx="8"/>
+  <text class="sub" x="682" y="332">Activo en la app;</text>
+  <text class="sub" x="682" y="353">apagado en la CLI</text>
+  <text class="lbl" x="682" y="374">Ver cap. 4</text>
+
+  <rect class="bar" x="44" y="394" width="832" height="52" rx="10"/>
+  <text class="band" x="460" y="427" text-anchor="middle">Mismo concepto, nombres distintos</text>
+</svg>

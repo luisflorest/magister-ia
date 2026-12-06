@@ -1862,7 +1862,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Los agentes de programación son hoy los agentes más maduros: leen archivos, ejecutan comandos y prueban lo que hacen. Para un gestor no programador son útiles por dos razones: permiten construir prototipos y automatizaciones pequeñas, y son el mejor laboratorio para entender permisos y verificación, que aplican a cualquier agente.",
+      "snippet": "Esta semana pasas de usar un agente de programación a compararlos. Un agente de programación es un programa que, a partir de una instrucción tuya, lee archivos de un proyecto, los modifica y ejecuta comandos. Aunque no programes, necesitas entender qué le estás autorizando cuando apruebas una acción. La lectura toma unos 45 minutos, más los tres ejercicios interactivos.",
       "url": "semana-07.html#capitulo-1"
     },
     {
@@ -1870,159 +1870,439 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "2. Qué es un agente de programación",
-      "snippet": "Un agente de programación trabaja sobre una carpeta de proyecto: lee archivos, propone o hace cambios, ejecuta comandos en una terminal, corre pruebas y, si se le permite, usa git para registrar y publicar los cambios. Es el ciclo de la semana 5 (razonar, actuar, observar) aplicado a código, con una ventaja: el código se puede verificar ejecutándolo.",
+      "snippet": "Aunque nunca escribas código, vas a ser quien autorice lo que hace un agente: leer un archivo, instalar algo, ejecutar un comando. Entender cómo trabaja te permite saber qué estás aprobando y cuándo conviene detenerlo. Un agente de programación es un programa que recibe un objetivo, actúa sobre un proyecto y revisa su propio resultado.",
       "url": "semana-07.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
+      "title": "2.1 El ciclo: pedir, leer, actuar, observar",
+      "snippet": "Todo parte de un pedido tuyo, escrito en lenguaje natural. Por ejemplo: \"agrega una función que calcule la cuota de un crédito ficticio y escribe sus pruebas\". Con eso, el agente entra en un bucle.",
+      "url": "semana-07.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "2.2 Qué lo distingue de un chat y de un autocompletado",
+      "snippet": "Tres tipos de herramienta de inteligencia artificial se confunden con facilidad. La diferencia clave es quién ejecuta las acciones, porque ahí está el riesgo.",
+      "url": "semana-07.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
       "title": "3. Las tres herramientas",
-      "snippet": "AGENTS.md merece una nota: es un formato abierto de instrucciones para agentes de programación (un \"README para agentes\"), administrado por la Agentic AI Foundation bajo la Linux Foundation y usado por Codex, Cursor, GitHub Copilot, Jules y otros. Si tu repositorio tiene AGENTS.md, Claude Code también lo lee. Así, un mismo archivo sirve para comparar herramientas en igualdad de condiciones.",
+      "snippet": "Esta semana comparas tres agentes de programación: Claude Code, Codex y Antigravity. Todos los datos de este capítulo se verificaron el 06-12-2026 en documentación oficial.",
       "url": "semana-07.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
+      "title": "3.1 Claude Code",
+      "snippet": "Claude Code es la herramienta de Anthropic que lee un proyecto, edita archivos y ejecuta comandos. Corre en la terminal, en VS Code, en JetBrains, en una aplicación de escritorio y en la web. El plan Free no lo incluye.",
+      "url": "semana-07.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "3.2 Codex",
+      "snippet": "Codex es el agente de OpenAI. Está en la app de ChatGPT para escritorio, móvil y web, en una CLI (programa de terminal) que corre en tu computador, en una extensión de IDE (el programa donde se escribe código) y en Codex Cloud, que trabaja en contenedores administrados por OpenAI y que la documentación marca como legado. La última CLI confirmada es la 0.174.0, del 04-12-2026.",
+      "url": "semana-07.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "3.3 Antigravity",
+      "snippet": "Antigravity es la plataforma de desarrollo agéntico de Google. Hoy tiene una app de escritorio, una CLI que se invoca agy, extensiones de IDE, un SDK (un kit para programar sobre la herramienta) y el IDE original. Hay una confusión frecuente: Antigravity 2.0, anunciado el 19-05-2026, es la app de escritorio independiente, sin IDE. No significa que la CLI y el SDK sean 2.0: la CLI tiene su propia numeración, 1.x, y la app va en la 2.38.0 (03-12-2026).",
+      "url": "semana-07.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "3.4 Comparación lado a lado",
+      "snippet": "Tabla 3. Claude Code, Codex y Antigravity en cinco aspectos",
+      "url": "semana-07.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
       "title": "4. Permisos y aislamiento",
-      "snippet": "Un agente de programación puede ejecutar comandos en tu computador. Por eso todas las herramientas ofrecen niveles de permiso y aislamiento:",
+      "snippet": "Un agente de programación puede leer archivos, editarlos y ejecutar comandos en tu computador. Para controlar ese poder existen dos capas distintas. Los permisos deciden qué acciones el agente debe consultarte antes de hacerlas. El aislamiento, o sandbox, es un límite que aplica el sistema operativo: restringe qué carpetas puede escribir y qué conexiones de red puede abrir un comando, aunque tú lo hayas aprobado.",
       "url": "semana-07.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "5. Cómo trabajar bien con un agente de programación",
-      "snippet": "La guía de buenas prácticas de Claude Code resume la clave en tres ideas: decirle a Claude lo que no puede ver, darle una verificación que pueda ejecutar y hacer cumplir con mecanismos las reglas que no admiten excepciones.",
+      "title": "4.1 Dos capas: permisos y aislamiento",
+      "snippet": "Un agente de programación puede leer archivos, editarlos y ejecutar comandos en tu computador. Para controlar ese poder existen dos capas distintas. Los permisos deciden qué acciones el agente debe consultarte antes de hacerlas. El aislamiento, o sandbox, es un límite que aplica el sistema operativo: restringe qué carpetas puede escribir y qué conexiones de red puede abrir un comando, aunque tú lo hayas aprobado.",
+      "url": "semana-07.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "4.2 Los modos de cada herramienta",
+      "snippet": "Cada herramienta nombra sus modos de manera distinta, pero todos responden a la misma pregunta: cuánta confirmación pides y cuánto aislamiento exiges.",
+      "url": "semana-07.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "4.3 Práctica: qué aprobarías",
+      "snippet": "En el laboratorio de este capítulo recibes 10 acciones que un agente propone sobre un repositorio ficticio. Tú las clasificas como permitir, preguntar o bloquear, según el riesgo que veas en cada una. Luego comparas tu resultado con una clasificación de referencia basada en la documentación, con dos perfiles didácticos: Cauteloso y Equilibrado.",
+      "url": "semana-07.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "5. Contexto y reglas del proyecto: AGENTS.md y CLAUDE.md",
+      "snippet": "AGENTS.md es un archivo de texto en formato Markdown que suele vivir en la raíz de un repositorio (puede haber otros en subcarpetas) (la carpeta que contiene el proyecto y su historial). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
       "url": "semana-07.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "6. Qué dice la evidencia",
-      "snippet": "La lección no es si la IA acelera o no, sino que la percepción de velocidad no es una medición. Es la misma conclusión de la semana 4 con Copilot: medir el tiempo total, incluida la corrección.",
+      "title": "5.1 Qué es AGENTS.md y quién lo lee",
+      "snippet": "AGENTS.md es un archivo de texto en formato Markdown que suele vivir en la raíz de un repositorio (puede haber otros en subcarpetas) (la carpeta que contiene el proyecto y su historial). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
+      "url": "semana-07.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "5.2 Qué incluir y qué no",
+      "snippet": "Un buen archivo de reglas es corto y específico. Incluye los comandos para construir y probar el proyecto, las convenciones de código y de nombres, la estructura de carpetas relevante y lo que el agente no debe tocar, por ejemplo la carpeta de datos de ejemplo o los archivos de configuración. Claude Code recomienda menos de 200 líneas por CLAUDE.md, y Codex corta la lectura de AGENTS.md sobre 32 KiB por defecto.",
+      "url": "semana-07.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "5.3 Lo que una regla escrita no garantiza",
+      "snippet": "Una instrucción en AGENTS.md o en CLAUDE.md pide; no obliga. Claude Code lo dice de CLAUDE.md y de su memoria, y vale igual para AGENTS.md: trata esos archivos como contexto, no como configuración obligatoria, y si el agente los sigue en un turno dado es decisión del modelo.",
+      "url": "semana-07.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "6. Trabajar bien con un agente",
+      "snippet": "Un agente rinde mejor cuando le pides una sola cosa que se pueda comprobar. \"Mejora la calculadora de cuotas\" es una orden difusa: nadie sabe cuándo terminó. \"Corrige el cálculo cuando el plazo es de 12 meses y confirma que las pruebas pasan\" tiene un punto de llegada claro.",
       "url": "semana-07.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "7. Comparar dos herramientas",
-      "snippet": "Para el entregable, elige una tarea pequeña con datos ficticios y resuélvela en dos herramientas con las mismas instrucciones (un mismo AGENTS.md y el mismo prompt).",
+      "title": "6.1 Tareas pequeñas y criterio de término",
+      "snippet": "Un agente rinde mejor cuando le pides una sola cosa que se pueda comprobar. \"Mejora la calculadora de cuotas\" es una orden difusa: nadie sabe cuándo terminó. \"Corrige el cálculo cuando el plazo es de 12 meses y confirma que las pruebas pasan\" tiene un punto de llegada claro.",
+      "url": "semana-07.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "6.2 Leer el cambio y correr las pruebas",
+      "snippet": "Un diff es la lista de líneas que se agregaron, borraron o modificaron respecto de la versión anterior. Un commit es una foto guardada de esos cambios, con un mensaje que explica qué se hizo. Una rama es una línea de trabajo paralela, donde se prueba un cambio sin tocar la versión principal. Una prueba automática es un programa corto que ejecuta el código con casos conocidos y avisa si un resultado no coincide.",
+      "url": "semana-07.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "6.3 Deshacer",
+      "snippet": "Antes de que el agente toque algo, guarda el estado con git, la herramienta de control de versiones que registra los commits y permite volver a una versión anterior. Es tu red de seguridad.",
+      "url": "semana-07.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "7. Qué dice la evidencia sobre productividad",
+      "snippet": "METR, una organización que evalúa sistemas de IA, publicó el 10 de julio de 2025 un experimento con 16 desarrolladores con experiencia. Resolvieron 246 tareas reales, de unas dos horas, en repositorios grandes de código abierto. Cada tarea se asignó al azar a \"IA permitida\" o \"IA no permitida\". Las herramientas de la época eran principalmente Cursor Pro con Claude 3.5 y 3.7 Sonnet.",
       "url": "semana-07.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "8. Uso responsable desde esta semana",
-      "snippet": "8. Uso responsable desde esta semana",
+      "title": "7.1 El estudio de METR de 2025",
+      "snippet": "METR, una organización que evalúa sistemas de IA, publicó el 10 de julio de 2025 un experimento con 16 desarrolladores con experiencia. Resolvieron 246 tareas reales, de unas dos horas, en repositorios grandes de código abierto. Cada tarea se asignó al azar a \"IA permitida\" o \"IA no permitida\". Las herramientas de la época eran principalmente Cursor Pro con Claude 3.5 y 3.7 Sonnet.",
+      "url": "semana-07.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "7.2 La actualización de 2026",
+      "snippet": "El 24 de febrero de 2026, METR informó que cambia el diseño del experimento. Los datos nuevos, recogidos desde agosto de 2025, dan una señal poco confiable. Hay un sesgo de selección: más desarrolladores se niegan a participar si deben trabajar sin IA, y entre 30% y 50% no presentaba tareas que no querían hacer sin ella. Además, el pago bajó de US$150 a US$50 la hora, y el tiempo medido es poco confiable cuando se usan varios agentes a la vez. METR describe ese sesgo como uno que probablemente subestima la aceleración.",
+      "url": "semana-07.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "7.3 Cómo leer estos números",
+      "snippet": "Un estudio no resume la IA. Tuvo pocos participantes, tareas de un tipo y herramientas de una época, y su propia página advierte que ya no refleja el presente.",
+      "url": "semana-07.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "8. La misma tarea en dos herramientas",
+      "snippet": "La tarea es una calculadora de cuota de crédito de consumo en sistema de cuota fija, con tasa mensual y pruebas automáticas. Una prueba automática es un programa que verifica que el cálculo da lo esperado. Es una tarea de práctica con datos ficticios, no asesoría financiera, y se hace solo en tu computador personal.",
       "url": "semana-07.html#capitulo-8"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "9. Glosario",
-      "snippet": "9. Glosario",
+      "title": "8.1 La tarea",
+      "snippet": "La tarea es una calculadora de cuota de crédito de consumo en sistema de cuota fija, con tasa mensual y pruebas automáticas. Una prueba automática es un programa que verifica que el cálculo da lo esperado. Es una tarea de práctica con datos ficticios, no asesoría financiera, y se hace solo en tu computador personal.",
+      "url": "semana-07.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "8.2 Cómo se hace en cada herramienta",
+      "snippet": "La primera herramienta es Claude Code. La segunda la eliges tú entre Codex y Antigravity. Sigue los mismos seis pasos en ambas:",
+      "url": "semana-07.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "8.3 La rúbrica de comparación",
+      "snippet": "Tabla 9. Rúbrica de comparación entre herramientas",
+      "url": "semana-07.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "8.4 Qué entregas",
+      "snippet": "Tabla 10. Piezas del entregable",
+      "url": "semana-07.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "Regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios. Nunca en el equipo del banco ni con cuentas reales. Vale para Claude Code, Codex y Antigravity por igual.",
       "url": "semana-07.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "9.1 Dónde usar estas herramientas",
+      "snippet": "Regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios. Nunca en el equipo del banco ni con cuentas reales. Vale para Claude Code, Codex y Antigravity por igual.",
+      "url": "semana-07.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "9.2 Datos y secretos",
+      "snippet": "Un agente lee los archivos de la carpeta donde trabaja y puede ejecutar comandos. Por eso, nunca pegues en él credenciales, claves ni datos de clientes. No dejes en la carpeta del proyecto archivos con secretos, como un archivo .env, que guarda claves de acceso.",
+      "url": "semana-07.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "9.3 Marco chileno, en términos generales",
+      "snippet": "Este apunte no entrega interpretación jurídica; solo señala qué normas existen, para que consultes a las áreas competentes.",
+      "url": "semana-07.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-07.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Agente de programación",
-      "snippet": "Agente que lee, modifica y ejecuta código en un proyecto",
+      "title": "agente de programación",
+      "snippet": "Programa que, a partir de una instrucción tuya, lee archivos de un proyecto, los modifica y ejecuta comandos, repitiendo el ciclo de pedir, leer, actuar y observar",
       "url": "semana-07.html#glosario-1-agente-de-programacion"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Terminal (CLI)",
-      "snippet": "Interfaz de línea de comandos donde el agente ejecuta instrucciones",
-      "url": "semana-07.html#glosario-2-terminal-cli"
+      "title": "repositorio",
+      "snippet": "Carpeta del proyecto junto con su historial de cambios",
+      "url": "semana-07.html#glosario-2-repositorio"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Sandbox",
-      "snippet": "Entorno aislado que limita archivos y red a los que accede el agente",
-      "url": "semana-07.html#glosario-3-sandbox"
+      "title": "diff",
+      "snippet": "Lista de líneas que se agregaron, borraron o modificaron respecto de la versión anterior",
+      "url": "semana-07.html#glosario-3-diff"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Modo de permisos",
-      "snippet": "Configuración de qué acciones requieren aprobación",
-      "url": "semana-07.html#glosario-4-modo-de-permisos"
+      "title": "commit",
+      "snippet": "Foto guardada de un conjunto de cambios, con un mensaje que explica qué se hizo",
+      "url": "semana-07.html#glosario-4-commit"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Git",
-      "snippet": "Sistema que registra cada cambio y permite revisarlo o deshacerlo",
-      "url": "semana-07.html#glosario-5-git"
+      "title": "rama",
+      "snippet": "Línea de trabajo paralela donde se prueba un cambio sin tocar la versión principal",
+      "url": "semana-07.html#glosario-5-rama"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "git",
+      "snippet": "Herramienta de control de versiones que registra los commits y permite volver a una versión anterior",
+      "url": "semana-07.html#glosario-6-git"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "sandbox",
+      "snippet": "Entorno aislado, aplicado por el sistema operativo, que limita qué carpetas puede escribir y qué conexiones de red puede abrir un comando aunque tú lo hayas aprobado",
+      "url": "semana-07.html#glosario-7-sandbox"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "permiso",
+      "snippet": "Regla que decide qué acciones del agente debe consultarte la herramienta antes de hacerlas",
+      "url": "semana-07.html#glosario-8-permiso"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "modo de permiso",
+      "snippet": "Configuración que fija cuánta confirmación pide la herramienta; Claude Code tiene seis: default (Manual), acceptEdits, plan, auto, dontAsk y bypassPermissions",
+      "url": "semana-07.html#glosario-9-modo-de-permiso"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "aprobación",
+      "snippet": "Respuesta que das cuando el agente pide permiso para una acción; en Codex, la política que decide cuándo se pide (on-request, never o granular)",
+      "url": "semana-07.html#glosario-10-aprobacion"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "regla deny",
+      "snippet": "Regla de permisos que prohíbe una acción; se evalúa antes que ask y allow, y en Claude Code vale en todos los modos",
+      "url": "semana-07.html#glosario-11-regla-deny"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "AGENTS.md",
-      "snippet": "Formato abierto de instrucciones para agentes de programación",
-      "url": "semana-07.html#glosario-6-agents-md"
+      "snippet": "Archivo Markdown en la raíz del repositorio con instrucciones para el agente; formato abierto que Codex y Antigravity leen directamente",
+      "url": "semana-07.html#glosario-12-agents-md"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Verificación",
-      "snippet": "Prueba que confirma que el resultado cumple lo pedido",
-      "url": "semana-07.html#glosario-7-verificacion"
+      "title": "CLAUDE.md",
+      "snippet": "Archivo de reglas de proyecto propio de Claude Code; si existe, Claude Code usa solo CLAUDE.md e ignora AGENTS.md, salvo que CLAUDE.md lo importe con @AGENTS.md o se cambie el ajuste Project instructions",
+      "url": "semana-07.html#glosario-13-claude-md"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Benchmark",
-      "snippet": "Conjunto estándar de tareas para comparar modelos",
-      "url": "semana-07.html#glosario-8-benchmark"
+      "title": "GEMINI.md",
+      "snippet": "Archivo de reglas que Antigravity lee, además de AGENTS.md y de los archivos en .agents/rules",
+      "url": "semana-07.html#glosario-14-gemini-md"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "SWE-bench Verified",
-      "snippet": "500 problemas reales de GitHub revisados por personas",
-      "url": "semana-07.html#glosario-9-swe-bench-verified"
+      "title": "criterio de término",
+      "snippet": "Frase que dice cuándo una tarea está hecha, por ejemplo \"las pruebas pasan y no cambió ningún otro archivo\"",
+      "url": "semana-07.html#glosario-15-criterio-de-termino"
     },
     {
       "type": "glossary",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "Ensayo aleatorizado",
-      "snippet": "Estudio que asigna al azar quién usa la herramienta, para medir su efecto",
-      "url": "semana-07.html#glosario-10-ensayo-aleatorizado"
+      "title": "prueba automática",
+      "snippet": "Programa corto que ejecuta el código con casos conocidos y avisa si un resultado no coincide",
+      "url": "semana-07.html#glosario-16-prueba-automatica"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "/rewind",
+      "snippet": "Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura cambios hechos por comandos de shell",
+      "url": "semana-07.html#glosario-17-rewind"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "intervalo de confianza",
+      "snippet": "Rango de valores que acompaña a una estimación de un estudio; si incluye el cero, no permite concluir una diferencia firme",
+      "url": "semana-07.html#glosario-18-intervalo-de-confianza"
+    },
+    {
+      "type": "glossary",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "rúbrica",
+      "snippet": "Tabla de criterios con peso y nota de 0 a 4 que permite comparar dos herramientas con un puntaje total sobre 100",
+      "url": "semana-07.html#glosario-19-rubrica"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "10. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-07.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "07",
       "weekTitle": "Agentes III",
-      "title": "11. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 7 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es la misma tarea resuelta en dos herramientas, con la comparación del capítulo 8.",
       "url": "semana-07.html#tutor"
     },
     {
@@ -2030,8 +2310,16 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 06-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-07.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "07",
+      "weekTitle": "Agentes III",
+      "title": "Verificación de herramientas, permisos y evidencia de productividad",
+      "snippet": "Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default. El sandbox de Claude Code viene apagado por defecto y no existe en Windows nativo, solo en macOS, Linux y WSL2. Codex retiró la política de aprobación untrusted; vigentes: on-request, never y granular. Su documentación migró a learn.chatgpt.com. Antigravity 2.0 (19-05-2026) es una app de escritorio independiente, sin IDE. La CLI agy tiene numeración 1.x propia. METR actualizó el 24-02-2026 su estudio de productividad: cambió el diseño por sesgo de selección y sus cifras nuevas tienen intervalos que incluyen cero. La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
+      "url": "semana-07.html#actualizacion-w07"
     },
     {
       "type": "week",

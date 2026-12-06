@@ -1,0 +1,262 @@
+{
+  "heroArt": {
+    "file": "hero-agentes-codigo.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Una persona frente a un escritorio con tres pantallas, una por herramienta de programación con agente, y a los lados un candado de permisos y un visto de verificación."
+  },
+  "labScripts": [
+    "labs/s7-permisos.js",
+    "labs/s7-agents.js",
+    "labs/s7-comparador.js"
+  ],
+  "visualJump": [
+    [
+      "sim-permisos-title",
+      "Simulador de permisos"
+    ],
+    [
+      "sim-agents-title",
+      "Constructor de AGENTS.md"
+    ],
+    [
+      "sim-comparador-title",
+      "Comparador de dos herramientas"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "figure",
+        "file": "agente-ciclo",
+        "alt": "Ciclo de un agente de programación en cuatro pasos: pedir, leer, actuar y observar, con el punto donde tú apruebas o bloqueas marcado en el paso Actuar.",
+        "caption": "El agente repite el ciclo hasta terminar; tu punto de control está en Actuar, antes de que se ejecute algo."
+      }
+    ],
+    "3.2": [
+      {
+        "type": "video",
+        "id": "_1yMovPTJGM",
+        "title": "Dame 26 Minutos y Te Enseñaré el 95% de Codex OpenAI | CenteIA Education",
+        "duration": "Español · tramos 02:07–04:33 y 23:07–24:41",
+        "description": "audio original en español (España) y app de ChatGPT con Codex mayormente en español; mira solo esos tramos: la interfaz y las opciones de aprobación, y los límites y la revisión humana. Ojo: la demo corre con Acceso completo, que en un banco no se usa, y el modal Trust this folder sale en inglés. El resto incluye promociones y datos de la cuenta del autor",
+        "inBibliography": true
+      }
+    ],
+    "3.3": [
+      {
+        "type": "video",
+        "id": "3al-Ec-nSzs",
+        "title": "Así se usa el nuevo Google Antigravity (tutorial completo) | Rodrigo Olivares - Crea con IA",
+        "duration": "Español · tramos 03:15–05:40 y 14:00–15:49",
+        "description": "audio original en español (Chile), pero la interfaz de Antigravity se ve en inglés; mira solo la descarga y los niveles de permiso (Request Review, Default, Auto y Turbo) y las reglas en GEMINI.md. Ojo: el autor parte con Turbo, que no conviene, y el resto trata de publicar un sitio web con servicios de terceros y promociones",
+        "inBibliography": true
+      }
+    ],
+    "3.4": [
+      {
+        "type": "figure",
+        "file": "herramientas-mapa",
+        "alt": "Claude Code, Codex y Antigravity comparados en archivo de reglas, control de permisos y aislamiento: mismo concepto, nombres distintos.",
+        "caption": "Las tres herramientas resuelven los mismos problemas con nombres y valores por defecto distintos."
+      }
+    ],
+    "4.1": [
+      {
+        "type": "figure",
+        "file": "capas-control",
+        "alt": "Tres franjas apiladas: permisos, aislamiento o sandbox y tu revisión del cambio y de las pruebas. Ninguna capa reemplaza a las otras.",
+        "caption": "Los permisos deciden qué se consulta; el aislamiento limita lo que un comando puede tocar; tu revisión cierra el circuito."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "video",
+        "id": "43ewhueQHAI",
+        "title": "Modos de permisos | Claude Code en acción (4/9) | Jordanys · Taskingweb",
+        "duration": "Español · 1:40",
+        "description": "audio en español con voz sintética y pantalla en español (animación sin interfaz real); recorre los seis modos de permisos y cómo elegir según la tarea. Los modos van traducidos: por defecto es default, aceptar ediciones es acceptEdits y omitir permisos es bypassPermissions",
+        "inBibliography": true
+      }
+    ],
+    "4.3": [
+      {
+        "headingId": "sim-permisos-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"permission-simulator\" aria-labelledby=\"sim-permisos-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Simulador de permisos (Cap. 4.3)</span>\n  <h3 id=\"sim-permisos-title\">Permitir, preguntar o bloquear: clasifica 10 acciones de un agente</h3>\n  <p class=\"lab-prompt\">Un agente propone 10 acciones sobre el repositorio ficticio de la calculadora de cuotas del Banco Andino. Para cada una elige Permitir, Preguntar o Bloquear. Luego compara con la referencia: tres reglas fijas (deny, ask, allow) más el criterio del perfil que elijas. Usa estas herramientas solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales.</p>\n  <p data-perm-notice role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con acciones ficticias. En Windows nativo Claude Code no tiene sandbox; las reglas de permisos sí aplican.</p>\n  <p style=\"margin:0 0 1rem; min-width:0; overflow-wrap:anywhere; font-size:0.9rem; color:var(--ink-secondary);\"><strong>Permitir</strong>: el agente actúa sin preguntar. <strong>Preguntar</strong>: te muestra la acción y espera tu respuesta. <strong>Bloquear</strong>: no puede hacerla (regla deny).</p>\n  <fieldset style=\"min-width:0; min-inline-size:0; margin:0 0 0.6rem; padding:0.6rem 0.85rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <legend style=\"padding:0 0.4rem; font-weight:650;\">Perfil de referencia</legend>\n    <div data-perm-profiles style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;\"></div>\n  </fieldset>\n  <p data-perm-profile-desc style=\"margin:0 0 1rem; min-width:0; overflow-wrap:anywhere; font-size:0.9rem;\"></p>\n  <details open style=\"margin-block-end:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650; color:var(--ink-primary);\">Las 3 reglas de referencia (orden deny, ask, allow; gana la primera que coincide)</summary>\n    <div data-perm-rules style=\"margin-block-start:0.6rem; min-width:0;\"></div>\n  </details>\n  <div data-perm-actions style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-perm-check>Comparar con la referencia</button>\n    <button type=\"button\" class=\"btn-secondary\" data-perm-reset>Reiniciar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-perm-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p data-perm-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <p class=\"lab-feedback\" data-perm-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-perm-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Simulador de permisos"
+      }
+    ],
+    "5.1": [
+      {
+        "type": "video",
+        "id": "3_l5Z4r2Rcg",
+        "title": "AL FIN Entiendes el \"AGENTS.md\" y la \"Divulgación Progresiva\" | Saitest",
+        "duration": "Español · 8:19",
+        "description": "audio en español y animación didáctica con textos en español; los comandos y los ajustes (como Project instructions) salen en inglés. Explica qué incluir en AGENTS.md, cómo se lee con CLAUDE.md y por qué escribir una regla no la hace obligatoria. Fíjate en los principios, no en los ejemplos de código",
+        "inBibliography": true
+      }
+    ],
+    "5.2": [
+      {
+        "headingId": "sim-agents-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"agents-md-builder\" aria-labelledby=\"sim-agents-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Constructor de AGENTS.md (Cap. 5.2)</span>\n  <h3 id=\"sim-agents-title\">Arma el AGENTS.md de una calculadora de cuota ficticia y revisa su puntuación</h3>\n  <p class=\"lab-prompt\">Completa las cinco secciones (una línea por ítem). El laboratorio genera el Markdown en vivo y lo puntúa sobre 10 con criterios visibles. Úsalo solo con datos ficticios y en tu computador personal, nunca con claves reales ni en el equipo del banco.</p>\n  <p style=\"margin:0 0 1rem; padding:0.75rem; background:var(--bg-tint); border-inline-start:3px solid var(--accent); border-radius:var(--radius-sm); overflow-wrap:anywhere;\"><strong>Aviso:</strong> Claude Code lee AGENTS.md solo si no hay CLAUDE.md; para usar ambos, agrega @AGENTS.md en CLAUDE.md.</p>\n  <div class=\"lab-controls\" style=\"margin-block-end:1rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; min-width:0;\">\n    <p style=\"flex:1 1 100%; margin:0; font-size:0.9rem;\">Lo que escribes se guarda en este navegador mientras escribes. No escribas secretos reales: usa solo datos ficticios.</p>\n    <label for=\"agents-preset\">Ejemplo de ayuda: </label>\n    <select id=\"agents-preset\" data-agents-preset style=\"flex:1 1 14rem; min-inline-size:0; max-inline-size:100%; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary);\"></select>\n    <button type=\"button\" class=\"btn-secondary\" data-agents-load>Cargar ejemplo (reemplaza lo escrito)</button>\n  </div>\n  <div style=\"display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); margin-block-end:1rem;\">\n    <div style=\"min-width:0;\">\n      <label for=\"agents-f-what\" style=\"display:block; font-weight:650;\">1. Qué es este proyecto</label>\n      <span id=\"agents-h-what\" style=\"display:block; font-size:0.85rem; color:var(--ink-secondary);\">Una o dos frases: qué hace y con qué tecnología.</span>\n      <textarea id=\"agents-f-what\" data-agents-field=\"what\" rows=\"3\" aria-describedby=\"agents-h-what\" style=\"box-sizing:border-box; width:100%; max-width:100%; margin-block-start:0.25rem; padding:0.5rem 0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n    </div>\n    <div style=\"min-width:0;\">\n      <label for=\"agents-f-commands\" style=\"display:block; font-weight:650;\">2. Comandos de build y prueba</label>\n      <span id=\"agents-h-commands\" style=\"display:block; font-size:0.85rem; color:var(--ink-secondary);\">Un comando por línea, con para qué sirve. Incluye cómo se corren las pruebas.</span>\n      <textarea id=\"agents-f-commands\" data-agents-field=\"commands\" rows=\"3\" aria-describedby=\"agents-h-commands\" style=\"box-sizing:border-box; width:100%; max-width:100%; margin-block-start:0.25rem; padding:0.5rem 0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n    </div>\n    <div style=\"min-width:0;\">\n      <label for=\"agents-f-conventions\" style=\"display:block; font-weight:650;\">3. Convenciones</label>\n      <span id=\"agents-h-conventions\" style=\"display:block; font-size:0.85rem; color:var(--ink-secondary);\">Reglas de código y nombres que se puedan comprobar. Evita frases como «con cuidado».</span>\n      <textarea id=\"agents-f-conventions\" data-agents-field=\"conventions\" rows=\"4\" aria-describedby=\"agents-h-conventions\" style=\"box-sizing:border-box; width:100%; max-width:100%; margin-block-start:0.25rem; padding:0.5rem 0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n    </div>\n    <div style=\"min-width:0;\">\n      <label for=\"agents-f-nontouch\" style=\"display:block; font-weight:650;\">4. Qué no tocar</label>\n      <span id=\"agents-h-nontouch\" style=\"display:block; font-size:0.85rem; color:var(--ink-secondary);\">Carpetas y archivos concretos que el agente no debe modificar.</span>\n      <textarea id=\"agents-f-nontouch\" data-agents-field=\"nontouch\" rows=\"3\" aria-describedby=\"agents-h-nontouch\" style=\"box-sizing:border-box; width:100%; max-width:100%; margin-block-start:0.25rem; padding:0.5rem 0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n    </div>\n    <div style=\"min-width:0;\">\n      <label for=\"agents-f-report\" style=\"display:block; font-weight:650;\">5. Cómo reportar el trabajo</label>\n      <span id=\"agents-h-report\" style=\"display:block; font-size:0.85rem; color:var(--ink-secondary);\">Qué entrega al terminar y cuándo se considera terminada la tarea.</span>\n      <textarea id=\"agents-f-report\" data-agents-field=\"report\" rows=\"3\" aria-describedby=\"agents-h-report\" style=\"box-sizing:border-box; width:100%; max-width:100%; margin-block-start:0.25rem; padding:0.5rem 0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n    </div>\n  </div>\n  <div style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); min-width:0;\">\n    <strong data-agents-score style=\"display:block; margin-block-end:0.5rem; font-size:1.05rem; overflow-wrap:anywhere;\"></strong>\n    <strong style=\"display:block; margin-block-end:0.25rem;\">Criterios (1 punto cada uno)</strong>\n    <ul data-agents-criteria style=\"margin:0 0 0.75rem; padding-inline-start:1.25rem; font-size:0.9rem; line-height:1.5;\"></ul>\n    <strong style=\"display:block; margin-block-end:0.25rem;\">Avisos</strong>\n    <ul data-agents-notes style=\"margin:0; padding-inline-start:1.25rem; font-size:0.9rem; line-height:1.5;\"></ul>\n  </div>\n  <p class=\"lab-feedback\" data-agents-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem; overflow-wrap:anywhere;\"></p>\n  <div style=\"display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); margin-block-end:1rem;\">\n    <div style=\"min-width:0;\">\n      <strong style=\"display:block; margin-block-end:0.25rem;\">AGENTS.md generado</strong>\n      <pre data-agents-out tabindex=\"0\" aria-label=\"AGENTS.md generado\" style=\"margin:0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n    </div>\n    <div style=\"min-width:0;\">\n      <strong style=\"display:block; margin-block-end:0.25rem;\">CLAUDE.md mínimo que importa AGENTS.md</strong>\n      <pre data-agents-claude tabindex=\"0\" aria-label=\"CLAUDE.md mínimo\" style=\"margin:0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n    </div>\n  </div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-agents-copy-agents>Copiar AGENTS.md</button>\n    <button type=\"button\" class=\"btn-primary\" data-agents-copy-claude>Copiar CLAUDE.md mínimo</button>\n    <button type=\"button\" class=\"btn-secondary\" data-agents-copy>Copiar resultado en Markdown</button>\n  </div>\n</section>",
+        "type": "lab",
+        "label": "Constructor de AGENTS.md"
+      }
+    ],
+    "8.3": [
+      {
+        "headingId": "sim-comparador-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"tool-comparator\" aria-labelledby=\"sim-comparador-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Comparador de dos herramientas (Cap. 8.3)</span>\n  <h3 id=\"sim-comparador-title\">Puntúa la misma tarea en dos herramientas con la rúbrica del capítulo</h3>\n  <p class=\"lab-prompt\">Nombra las dos herramientas que usaste, califica de 0 a 4 cada uno de los seis criterios para cada una y anota la evidencia. El total ponderado va de 0 a 100. Una herramienta supera a la otra solo si la diferencia es de 5 puntos o más; si no, el resultado es empate técnico. Todo lo que escribes se guarda en este navegador mientras escribes. Datos ficticios: practica solo en tu computador personal.</p>\n\n  <fieldset style=\"border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; margin:0 0 1rem; min-width:0;\">\n    <legend style=\"font-weight:650; padding:0 0.5rem; color:var(--ink-primary);\">1. Herramientas comparadas</legend>\n    <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap:0.75rem; min-width:0;\">\n      <div style=\"min-width:0;\">\n        <label for=\"comparador-tool-a\" style=\"display:block; font-weight:600; margin-block-end:0.3rem;\">Primera herramienta</label>\n        <input id=\"comparador-tool-a\" data-comparator-tool=\"0\" type=\"text\" autocomplete=\"off\" maxlength=\"60\" placeholder=\"Claude Code\" style=\"width:100%; box-sizing:border-box; padding:0.45rem 0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary);\">\n      </div>\n      <div style=\"min-width:0;\">\n        <label for=\"comparador-tool-b\" style=\"display:block; font-weight:600; margin-block-end:0.3rem;\">Segunda herramienta</label>\n        <input id=\"comparador-tool-b\" data-comparator-tool=\"1\" type=\"text\" autocomplete=\"off\" maxlength=\"60\" placeholder=\"Codex o Antigravity\" style=\"width:100%; box-sizing:border-box; padding:0.45rem 0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary);\">\n      </div>\n    </div>\n  </fieldset>\n\n  <h4 style=\"margin:0 0 0.5rem;\">2. Rúbrica: nota de 0 a 4 y evidencia por criterio</h4>\n  <p style=\"margin:0 0 0.75rem; color:var(--ink-secondary);\">Escala: 0 no cumple · 1 cumple poco, con errores graves · 2 cumple a medias · 3 cumple con fallas menores · 4 cumple por completo.</p>\n  <div data-comparator-criteria style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.75rem; margin-block-end:1rem; min-width:0;\"></div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">3. Esfuerzo registrado</h4>\n  <p style=\"margin:0 0 0.75rem; color:var(--ink-secondary);\">Anota el tiempo total y cuántas veces tuviste que intervenir. Úsalo como evidencia para el criterio «Esfuerzo humano».</p>\n  <div data-comparator-effort style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap:0.75rem; margin-block-end:1rem; min-width:0;\"></div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">4. Resultado</h4>\n  <div data-comparator-summary style=\"margin-block-end:0.75rem; min-width:0;\"></div>\n  <p data-comparator-verdict role=\"status\" aria-live=\"polite\" style=\"margin:0 0 1rem; padding:0.75rem 0.9rem; background:var(--bg-tint); border:1px solid var(--border-subtle); border-inline-start:3px solid var(--accent); border-radius:var(--radius-sm); font-weight:650; overflow-wrap:anywhere;\"></p>\n\n  <fieldset style=\"border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; margin:0 0 1rem; min-width:0;\">\n    <legend style=\"font-weight:650; padding:0 0.5rem; color:var(--ink-primary);\">5. Verificación de referencia: cuota esperada</legend>\n    <p style=\"margin:0 0 0.75rem;\">Escribe los mismos datos que le diste a tu programa y compara su salida con esta cuota. Fórmula del capítulo: cuota = capital × i / (1 − (1 + i)^−n), con los casos límite de tasa 0, plazo de 1 cuota, capital cero o negativo y plazo no entero.</p>\n    <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap:0.75rem; margin-block-end:0.75rem; min-width:0;\">\n      <div style=\"min-width:0;\">\n        <label for=\"comparador-capital\" style=\"display:block; font-weight:600; margin-block-end:0.3rem;\">Capital (pesos)</label>\n        <input id=\"comparador-capital\" data-comparator-calc=\"capital\" type=\"text\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"1.000.000\" style=\"width:100%; box-sizing:border-box; padding:0.45rem 0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary);\">\n      </div>\n      <div style=\"min-width:0;\">\n        <label for=\"comparador-rate\" style=\"display:block; font-weight:600; margin-block-end:0.3rem;\">Tasa mensual (%)</label>\n        <input id=\"comparador-rate\" data-comparator-calc=\"rate\" type=\"text\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"1,5\" style=\"width:100%; box-sizing:border-box; padding:0.45rem 0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary);\">\n      </div>\n      <div style=\"min-width:0;\">\n        <label for=\"comparador-n\" style=\"display:block; font-weight:600; margin-block-end:0.3rem;\">Número de cuotas</label>\n        <input id=\"comparador-n\" data-comparator-calc=\"n\" type=\"text\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"12\" style=\"width:100%; box-sizing:border-box; padding:0.45rem 0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary);\">\n      </div>\n    </div>\n    <p data-comparator-calc-result role=\"status\" aria-live=\"polite\" style=\"margin:0 0 0.75rem; padding:0.6rem 0.8rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); overflow-wrap:anywhere;\"></p>\n    <div data-comparator-cases style=\"min-width:0;\"></div>\n  </fieldset>\n\n  <div style=\"margin-block-end:1rem; min-width:0;\">\n    <label for=\"comparador-conclusion\" style=\"display:block; font-weight:650; margin-block-end:0.3rem;\">6. Conclusión en cinco líneas</label>\n    <p id=\"comparador-conclusion-hint\" style=\"margin:0 0 0.4rem; color:var(--ink-secondary);\">Para qué situación conviene cada herramienta, sin declarar ganadora general. <span data-comparator-lines></span></p>\n    <textarea id=\"comparador-conclusion\" data-comparator-conclusion rows=\"5\" aria-describedby=\"comparador-conclusion-hint\" style=\"width:100%; box-sizing:border-box; min-height:7rem; padding:0.6rem; font:inherit; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\"></textarea>\n  </div>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-comparator-copy>Copiar resultado en Markdown</button>\n    <button type=\"button\" class=\"btn-secondary\" data-comparator-reset>Borrar todo</button>\n  </div>\n  <p class=\"lab-feedback\" data-comparator-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem; min-height:1.5em;\"></p>\n</section>",
+        "type": "lab",
+        "label": "Comparador de dos herramientas"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Estás en el paso de ejecutar algo. Antes de aprobar, averigua qué hace el comando, sobre qué archivos actúa y si puede salir de tu carpeta; si no lo entiendes, niégalo y pregunta para qué sirve.",
+    "3": "Si existen ambos archivos, Claude Code usa solo CLAUDE.md y deja fuera AGENTS.md. Para que considere también el otro, haz que CLAUDE.md lo importe con @AGENTS.md o cambia en /config el ajuste Project instructions.",
+    "4": "El sandbox es un límite del sistema operativo que no depende de tu aprobación, así que frena al comando aunque lo hayas aceptado. Pero solo envuelve comandos de shell, no las herramientas de lectura y edición de archivos.",
+    "5": "Un archivo de reglas es contexto: seguirlo es decisión del modelo en cada turno. Lo que debe cumplirse siempre va en una regla deny de los permisos o en un hook, que aplica el programa y no el modelo.",
+    "6": "Los puntos de control de /rewind cubren solo lo que Claude editó con sus herramientas de archivos, no lo que cambió un comando de shell. Lo que te permite volver atrás es git, y debías guardar el estado antes de pedir la tarea.",
+    "7": "Lo que importa es la brecha entre percepción y medición: los desarrolladores creían haber ganado tiempo y los datos mostraron lo contrario. Por eso no basta fiarse de la sensación de rapidez y conviene medir tu propia tarea.",
+    "8": "Un empate se informa como empate, sin desempatar a ojo. En la conclusión describe para qué situación conviene cada herramienta, apoyándote en las notas por criterio, sin declarar ganadora general."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Qué lo distingue de un chat y de un autocompletado",
+      "criteria": [
+        "En un chat o un autocompletado la ejecución la haces tú, mientras que el agente actúa directamente en tu carpeta de trabajo dentro de los permisos que le des.",
+        "Como las acciones ocurren en tu computador, se agregan controles: permisos, aislamiento y reglas del proyecto."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Antigravity",
+      "criteria": [
+        "Antigravity 2.0 es la app de escritorio independiente, sin IDE, anunciada el 19-05-2026.",
+        "La CLI se llama agy y tiene su propia numeración 1.x, por lo que no es 2.0."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Dos capas: permisos y aislamiento",
+      "criteria": [
+        "Los permisos deciden qué acciones el agente debe consultarte y dependen de que leas bien lo que apruebas.",
+        "El sandbox es un límite del sistema operativo que restringe carpetas y red de un comando aunque lo hayas aprobado, pero su alcance es limitado y no reemplaza a los permisos."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Los modos de cada herramienta",
+      "criteria": [
+        "El modo que omite las confirmaciones solo se estudia y no se usa fuera de un entorno desechable, como un contenedor o una máquina virtual.",
+        "Nunca se usa con datos ni cuentas reales; lo que no admite excepciones va en reglas deny."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Qué es AGENTS.md y quién lo lee",
+      "criteria": [
+        "Claude Code lee AGENTS.md solo si no existe ningún CLAUDE.md; si existen ambos, usa solo CLAUDE.md.",
+        "Para considerar también AGENTS.md, CLAUDE.md puede importarlo con @AGENTS.md o se cambia en /config el ajuste Project instructions a claude-md-and-agents-md."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Lo que una regla escrita no garantiza",
+      "criteria": [
+        "AGENTS.md y CLAUDE.md son contexto y no configuración obligatoria: si el agente los sigue en un turno dado es decisión del modelo.",
+        "Lo que debe cumplirse sin excepción va en una regla deny de los permisos o en un mecanismo que ejecute la acción siempre, como un hook."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Leer el cambio y correr las pruebas",
+      "criteria": [
+        "Como gestor puedes exigir evidencia: qué archivos cambiaron, el comando de pruebas y su salida, y no solo la frase de que todo pasa.",
+        "Son señales para rechazar o revisar: decir listo sin pruebas, tocar archivos ajenos, borrar o desactivar una prueba o pedir aprobar un comando que no entiendes."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-3",
+      "label": "§6.3 Deshacer",
+      "criteria": [
+        "/rewind devuelve código, conversación o ambos a un punto anterior, pero solo cubre archivos que Claude editó con sus herramientas de archivos.",
+        "No restaura cambios hechos por comandos de shell ni reemplaza a git, por lo que hay que guardar el estado con git antes de pedir la tarea."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-3",
+      "label": "§7.3 Cómo leer estos números",
+      "criteria": [
+        "Un estudio no resume la IA y la percepción no es medición: los desarrolladores creían ir más rápido y los datos de 2025 mostraron 19% más tiempo.",
+        "Los intervalos de 2026 incluyen el cero, así que no permiten concluir nada firme, y conviene medir tu propia tarea."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 La rúbrica de comparación",
+      "criteria": [
+        "El puntaje total es la suma de nota sobre 4 por el peso de cada criterio, con un máximo de 100.",
+        "Si ambas herramientas obtienen el mismo puntaje se informa como empate, sin desempatar a ojo, y la conclusión no declara ganadora general."
+      ]
+    }
+  },
+  "verifiedDate": "06-12-2026",
+  "update": {
+    "id": "actualizacion-w07",
+    "title": "Verificación de herramientas, permisos y evidencia de productividad",
+    "dateLabel": "Verificación del 06-12-2026",
+    "paragraphs": [
+      {
+        "text": "Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default.",
+        "source": {
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "label": "Modos de permiso de Claude Code"
+        }
+      },
+      {
+        "text": "El sandbox de Claude Code viene apagado por defecto y no existe en Windows nativo, solo en macOS, Linux y WSL2.",
+        "source": {
+          "url": "https://code.claude.com/docs/en/sandboxing",
+          "label": "Sandboxing de Claude Code"
+        }
+      },
+      {
+        "text": "Codex retiró la política de aprobación untrusted; vigentes: on-request, never y granular. Su documentación migró a learn.chatgpt.com.",
+        "source": {
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+          "label": "Aprobaciones y seguridad de Codex"
+        }
+      },
+      {
+        "text": "Antigravity 2.0 (19-05-2026) es una app de escritorio independiente, sin IDE. La CLI agy tiene numeración 1.x propia.",
+        "source": {
+          "url": "https://antigravity.google/blog/introducing-google-antigravity-2/",
+          "label": "Blog de Google Antigravity"
+        }
+      },
+      {
+        "text": "METR actualizó el 24-02-2026 su estudio de productividad: cambió el diseño por sesgo de selección y sus cifras nuevas tienen intervalos que incluyen cero.",
+        "source": {
+          "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+          "label": "Actualización de METR"
+        }
+      },
+      {
+        "text": "La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Texto oficial en LeyChile"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 06-12-2026: documentación oficial de Claude Code, Codex y Antigravity, el estándar AGENTS.md, los estudios de METR y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026",
+  "tutorReplacements": []
+}
