@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-ce d-ce">
+  <title id="t-ce">Ciclo de seis pasos para evaluar un sistema de inteligencia artificial</title>
+  <desc id="d-ce">Diagrama de ciclo en marfil con seis pasos numerados unidos por flechas: 1 Criterio de éxito, 2 Casos de prueba, 3 Ejecutar el agente, 4 Calificar (código, persona o modelo), 5 Medir y 6 Decidir y ajustar. Una flecha de retorno en terracota vuelve desde el paso 6 hacia el paso 2 para iterar sobre el mismo conjunto de pruebas. Cierra una banda inferior en azul noche: Se repite cada vez que cambias el prompt, el modelo o las herramientas.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-m { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 2; }
+      .bar { fill: #142236; }
+      .arrow { stroke: #0d736f; stroke-width: 2.4; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .band { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="38">SEMANA 9 · CICLO DE EVALUACIÓN</text>
+  <text class="h1" x="44" y="68">Seis pasos para evaluar con rigor</text>
+  <rect x="748" y="20" width="128" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="812" y="43" text-anchor="middle">PROCESO</text>
+
+  <!-- Paso 1: Criterio de éxito -->
+  <rect class="c-t" x="44" y="88" width="256" height="106" rx="10"/>
+  <circle cx="72" cy="116" r="15" fill="#0d736f"/>
+  <text class="num" x="72" y="122" text-anchor="middle">1</text>
+  <text class="lbl-t" x="96" y="122">Criterio de éxito</text>
+  <text class="sub-t" x="60" y="152">Qué cuenta como una</text>
+  <text class="sub-t" x="60" y="174">buena respuesta</text>
+
+  <line class="arrow" x1="302" y1="141" x2="322" y2="141"/>
+  <polygon points="320,135 330,141 320,147" fill="#0d736f"/>
+
+  <!-- Paso 2: Casos de prueba -->
+  <rect class="c-n" x="332" y="88" width="256" height="106" rx="10"/>
+  <circle cx="360" cy="116" r="15" fill="#0d736f"/>
+  <text class="num" x="360" y="122" text-anchor="middle">2</text>
+  <text class="lbl" x="384" y="122">Casos de prueba</text>
+  <text class="sub" x="348" y="152">Casos normales, borde</text>
+  <text class="sub" x="348" y="174">y adversarios</text>
+
+  <line class="arrow" x1="590" y1="141" x2="610" y2="141"/>
+  <polygon points="608,135 618,141 608,147" fill="#0d736f"/>
+
+  <!-- Paso 3: Ejecutar el agente -->
+  <rect class="c-n" x="620" y="88" width="256" height="106" rx="10"/>
+  <circle cx="648" cy="116" r="15" fill="#142236"/>
+  <text class="num" x="648" y="122" text-anchor="middle">3</text>
+  <text class="lbl" x="672" y="122">Ejecutar el agente</text>
+  <text class="sub" x="636" y="152">Correr la versión sobre</text>
+  <text class="sub" x="636" y="174">todos los casos</text>
+
+  <!-- Flecha 3 -> 4 -->
+  <line class="arrow" x1="748" y1="196" x2="748" y2="242"/>
+  <polygon points="742,240 748,250 754,240" fill="#0d736f"/>
+
+  <!-- Flecha de retorno 6 -> 2 -->
+  <path d="M 172 250 V 223 H 460 V 204" fill="none" stroke="#9e481a" stroke-width="2.6" stroke-linejoin="round"/>
+  <polygon points="453,206 460,195 467,206" fill="#9e481a"/>
+  <rect x="234" y="209" width="164" height="28" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="1.5"/>
+  <text class="lbl-r" x="316" y="228" text-anchor="middle">Vuelve al paso 2</text>
+
+  <!-- Paso 4: Calificar -->
+  <rect class="c-m" x="620" y="252" width="256" height="110" rx="10"/>
+  <circle cx="648" cy="280" r="15" fill="#142236"/>
+  <text class="num" x="648" y="286" text-anchor="middle">4</text>
+  <text class="lbl" x="672" y="286">Calificar</text>
+  <text class="sub" x="636" y="315">(código, persona o modelo)</text>
+  <text class="sub" x="636" y="339">Evaluar cada salida</text>
+
+  <line class="arrow" x1="618" y1="307" x2="598" y2="307"/>
+  <polygon points="600,301 590,307 600,313" fill="#0d736f"/>
+
+  <!-- Paso 5: Medir -->
+  <rect class="c-n" x="332" y="252" width="256" height="110" rx="10"/>
+  <circle cx="360" cy="280" r="15" fill="#142236"/>
+  <text class="num" x="360" y="286" text-anchor="middle">5</text>
+  <text class="lbl" x="384" y="286">Medir</text>
+  <text class="sub" x="348" y="315">Resumir aciertos, fallos</text>
+  <text class="sub" x="348" y="339">y casos críticos</text>
+
+  <line class="arrow" x1="330" y1="307" x2="310" y2="307"/>
+  <polygon points="312,301 302,307 312,313" fill="#0d736f"/>
+
+  <!-- Paso 6: Decidir y ajustar -->
+  <rect class="c-w" x="44" y="252" width="256" height="110" rx="10"/>
+  <circle cx="72" cy="280" r="15" fill="#9e481a"/>
+  <text class="num" x="72" y="286" text-anchor="middle">6</text>
+  <text class="lbl-r" x="96" y="286">Decidir y ajustar</text>
+  <text class="sub-r" x="60" y="315">Publicar o ajustar y</text>
+  <text class="sub-r" x="60" y="339">repetir pruebas</text>
+
+  <!-- Banda inferior -->
+  <rect class="bar" x="44" y="378" width="832" height="46" rx="10"/>
+  <text class="band" x="460" y="407" text-anchor="middle">Se repite cada vez que cambias el prompt, el modelo o las herramientas</text>
+</svg>

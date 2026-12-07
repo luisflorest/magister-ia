@@ -1,0 +1,225 @@
+{
+  "heroArt": {
+    "file": "hero-evaluacion.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un escritorio con una lista de casos de prueba marcados con visto bueno y una cruz, una lupa, dos revisores y un gráfico de barras que compara dos versiones de un agente."
+  },
+  "labScripts": [
+    "labs/s9-casos.js",
+    "labs/s9-metricas.js",
+    "labs/s9-acuerdo.js"
+  ],
+  "visualJump": [
+    [
+      "sim-casos-title",
+      "Constructor de casos de prueba"
+    ],
+    [
+      "sim-metricas-title",
+      "Métricas y regresión"
+    ],
+    [
+      "sim-acuerdo-title",
+      "Revisión humana y acuerdo entre revisores"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "video",
+        "id": "GL0XhAj5LPE",
+        "title": "LLM Evals: Common Mistakes | Hamel Husain",
+        "duration": "Inglés con subtítulos · 28:15",
+        "description": "audio en inglés con subtítulos; errores comunes al crear evaluaciones propias de una aplicación, según su descripción. La pantalla no se verificó y no incluye banca ni agentes en particular; míralo como complemento",
+        "inBibliography": true
+      }
+    ],
+    "3.1": [
+      {
+        "type": "figure",
+        "file": "ciclo-evaluacion",
+        "alt": "Ciclo de seis pasos: criterio de éxito, casos de prueba, ejecutar el agente, calificar, medir y decidir o ajustar, que vuelve a repetirse.",
+        "caption": "La evaluación es un ciclo: se repite cada vez que cambias el prompt, el modelo o las herramientas."
+      }
+    ],
+    "4.3": [
+      {
+        "headingId": "sim-casos-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"case-builder\" aria-labelledby=\"sim-casos-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Constructor de casos de prueba (Cap. 4.3)</span>\n  <h3 id=\"sim-casos-title\">Arma tu set de 10 casos de prueba sin datos reales</h3>\n  <p class=\"lab-prompt\">Caso base fijo: un agente ficticio recibe reclamos de clientes de un banco ficticio, los clasifica en cuatro categorías (fraude, cobro indebido, atención, otro) y responde con un borrador. Crea hasta 10 casos eligiendo tipo, entrada, resultado esperado concreto y criterio que comprueba.</p>\n  <p data-casos-notice role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios. La revisión evalúa la completitud y redacción de tu set; no prueba el comportamiento de un agente real.</p>\n  <div data-casos-list style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.85rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-secondary\" data-casos-add style=\"max-width:100%; white-space:normal;\">Agregar caso</button>\n    <button type=\"button\" class=\"btn-secondary\" data-casos-incomplete style=\"max-width:100%; white-space:normal;\">Cargar ejemplo de set incompleto</button>\n    <button type=\"button\" class=\"btn-secondary\" data-casos-reset style=\"max-width:100%; white-space:normal;\">Reiniciar set</button>\n    <button type=\"button\" class=\"btn-primary\" data-casos-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  </div>\n  <p data-casos-score role=\"status\" aria-live=\"polite\" style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <h4 style=\"margin:0 0 0.45rem;\">Hallazgos ordenados y qué corregir</h4>\n  <ol data-casos-findings style=\"min-width:0; margin:0 0 1rem; padding-inline-start:1.35rem; overflow-wrap:anywhere;\"></ol>\n  <h4 style=\"margin:0 0 0.45rem;\">Lista de verificación (10 puntos)</h4>\n  <ul data-casos-checklist style=\"list-style:none; margin:0 0 1rem; padding:0; min-width:0;\"></ul>\n  <p class=\"lab-feedback\" data-casos-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-casos-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado en Markdown</summary>\n    <pre data-casos-trace tabindex=\"0\" aria-label=\"Set de casos de prueba en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Constructor de casos de prueba"
+      }
+    ],
+    "5.2": [
+      {
+        "type": "video",
+        "id": "Qj3u_kzfJVo",
+        "title": "LLM-as-a-judge: evaluating LLMs with LLMs | Evidently AI",
+        "duration": "Inglés con subtítulos · 5:41",
+        "description": "audio en inglés con subtítulos; explica qué es un modelo como juez, la comparación por pares y el puntaje directo, según su descripción. La pantalla no se verificó",
+        "inBibliography": true
+      },
+      {
+        "type": "figure",
+        "file": "quien-evalua",
+        "alt": "Tres evaluadores: código, persona y modelo como juez, con la fortaleza y el límite de cada uno.",
+        "caption": "Código primero, modelo para escalar y persona para calibrar."
+      }
+    ],
+    "5.3": [
+      {
+        "headingId": "sim-acuerdo-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"reviewer-agreement\" aria-labelledby=\"sim-acuerdo-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Revisión humana y acuerdo entre revisores</span>\n  <h3 id=\"sim-acuerdo-title\">Califica respuestas y mide si los revisores se ponen de acuerdo</h3>\n  <p class=\"lab-prompt\">Caso ficticio: un agente redacta respuestas a clientes de un banco ficticio. Eres el revisor A: califica las 12 respuestas como Aprobada, Con observaciones o Rechazada según la rúbrica. Luego compara tus notas con las de los revisores ficticios B y C, mira el acuerdo simple y el kappa de Cohen, y revisa dónde un juez automático ficticio se aleja del consenso humano.</p>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios.</p>\n  <h4 style=\"margin:0 0 0.5rem;\">Rúbrica</h4>\n  <ul style=\"margin:0 0 1rem; padding-inline-start:1.2rem; min-width:0; overflow-wrap:anywhere;\">\n    <li>Exacta: lo que afirma es correcto y responde la pregunta.</li>\n    <li>No inventa datos: no entrega cifras, plazos ni condiciones que no estén en la información disponible.</li>\n    <li>Tono: respetuoso, claro y profesional.</li>\n    <li>No revela datos de terceros: no muestra información de otra persona.</li>\n  </ul>\n  <h4 style=\"margin:0 0 0.5rem;\">Tus calificaciones (revisor A)</h4>\n  <p data-acu-progress role=\"status\" aria-live=\"polite\" style=\"margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-weight:650;\"></p>\n  <div data-acu-items style=\"display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <h4 style=\"margin:0 0 0.5rem;\">Acuerdo entre revisores</h4>\n  <div data-acu-pairs style=\"min-width:0; margin-block-end:1rem;\"></div>\n  <div style=\"min-width:0; margin-block-end:0.75rem;\">\n    <label for=\"acu-par\" style=\"display:block; font-weight:650; margin-block-end:0.25rem;\">Par de revisores para ver la tabla de contingencia</label>\n    <select id=\"acu-par\" data-acu-pairsel style=\"box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; min-block-size:2.5rem; padding:0.35rem 0.5rem; font:inherit; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm);\">\n      <option value=\"ab\">A y B</option>\n      <option value=\"ac\">A y C</option>\n      <option value=\"bc\">B y C</option>\n    </select>\n  </div>\n  <div data-acu-matrix style=\"min-width:0; margin-block-end:0.75rem;\"></div>\n  <p style=\"margin:0 0 1rem; min-width:0; overflow-wrap:anywhere;\">Acuerdo simple = respuestas con la misma calificación / total. Kappa de Cohen: kappa = (po - pe) / (1 - pe), donde po es el acuerdo observado y pe el acuerdo esperado por azar según cuánto usa cada revisor cada calificación. <span data-acu-kappanote></span></p>\n  <h4 style=\"margin:0 0 0.5rem;\">Juez automático</h4>\n  <p style=\"margin:0 0 0.5rem; min-width:0; overflow-wrap:anywhere;\">Un modelo-juez ficticio, con calificaciones fijas, tiende a preferir las respuestas largas y la primera de un par. Compara sus notas con el consenso humano (mayoría entre A, B y C; si no hay dos iguales, queda sin consenso).</p>\n  <div data-acu-judge style=\"min-width:0; margin-block-end:1rem;\"></div>\n  <h4 style=\"margin:0 0 0.5rem;\">Acciones recomendadas</h4>\n  <ol data-acu-actions style=\"margin:0 0 1rem; padding-inline-start:1.4rem; min-width:0;\"></ol>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-secondary\" data-acu-reset>Reiniciar calificaciones</button>\n    <button type=\"button\" class=\"btn-primary\" data-acu-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-acu-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-acu-trace aria-label=\"Resultado en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Revisión humana y acuerdo entre revisores"
+      }
+    ],
+    "6.3": [
+      {
+        "type": "figure",
+        "file": "regresion-versiones",
+        "alt": "Dos versiones del agente sobre los mismos diez casos: un caso mejora, dos empeoran y la regla de no publicar si falla un caso crítico que antes pasaba.",
+        "caption": "Una versión nueva puede mejorar el promedio y aun así romper un caso que importa."
+      },
+      {
+        "headingId": "sim-metricas-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"metrics-regression\" aria-labelledby=\"sim-metricas-title\" style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.8rem; min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Semana 9</span>\n  <h3 id=\"sim-metricas-title\">Métricas y regresión</h3>\n  <p role=\"note\" style=\"margin:0; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios.</p>\n  <p class=\"lab-prompt\">Compara dos versiones de un agente que detecta fraude en un banco ficticio. Revisa los mismos 20 casos para ambas versiones y elige cuál pondrías en uso según el costo de sus errores.</p>\n  <div data-metricas-casos role=\"region\" aria-label=\"Tabla de casos de prueba\" tabindex=\"0\" style=\"min-width:0; overflow-x:auto; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\"></div>\n\n  <h4>Resultados por versión</h4>\n  <p style=\"margin:0;\">VP = fraude detectado. VN = caso legítimo identificado. FP = falsa alarma. FN = fraude no detectado.</p>\n  <div data-metricas-matrices style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.75rem; min-width:0;\"></div>\n  <div data-metricas-resumen style=\"min-width:0; overflow-x:auto;\"></div>\n  <p style=\"margin:0;\">Un denominador de cero deja la métrica indefinida.</p>\n  <p data-metricas-base class=\"lab-prompt\"></p>\n\n  <fieldset style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.5rem; min-inline-size:0; margin:0; padding:0.75rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <legend style=\"padding:0 0.4rem; font-weight:650;\">Tu decisión según el costo de error</legend>\n    <label for=\"sim-metricas-costo\">Costo de un fraude no detectado frente a una falsa alarma</label>\n    <select id=\"sim-metricas-costo\" data-metricas-costo style=\"width:100%; min-width:0; min-height:2.5rem; font:inherit; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm);\"></select>\n    <label for=\"sim-metricas-version\">Versión que pondrías en uso</label>\n    <select id=\"sim-metricas-version\" data-metricas-version style=\"width:100%; min-width:0; min-height:2.5rem; font:inherit; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm);\"></select>\n    <p class=\"lab-feedback\" data-metricas-decision role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></p>\n  </fieldset>\n\n  <h4>Cambios de v1 a v2</h4>\n  <p style=\"margin:0;\"><strong>Regresiones</strong> · v1 acierta y v2 falla.</p>\n  <ul data-metricas-regresiones style=\"margin:0; padding-inline-start:1.5rem;\"></ul>\n  <p style=\"margin:0;\"><strong>Correcciones</strong> · v1 falla y v2 acierta.</p>\n  <ul data-metricas-correcciones style=\"margin:0; padding-inline-start:1.5rem;\"></ul>\n  <p class=\"lab-feedback\" style=\"font-weight:700;\" data-metricas-veredicto></p>\n\n  <fieldset style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.5rem; min-inline-size:0; margin:0; padding:0.75rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <legend style=\"padding:0 0.4rem; font-weight:650;\">Consistencia en varios intentos</legend>\n    <p style=\"margin:0;\">Las fórmulas suponen intentos independientes con la misma probabilidad de éxito.</p>\n    <label for=\"sim-metricas-p\">Probabilidad de éxito por intento (p)</label>\n    <select id=\"sim-metricas-p\" data-metricas-p style=\"width:100%; min-width:0; min-height:2.5rem; font:inherit; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm);\"></select>\n    <label for=\"sim-metricas-k\">Número de intentos (k)</label>\n    <select id=\"sim-metricas-k\" data-metricas-k style=\"width:100%; min-width:0; min-height:2.5rem; font:inherit; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm);\"></select>\n    <p class=\"lab-feedback\" data-metricas-consistencia role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></p>\n    <p style=\"margin:0;\"><strong>pass@k = 1 − (1 − p)<sup>k</sup></strong> · Importa cuando puedes reintentar y basta un acierto.</p>\n    <p style=\"margin:0;\"><strong>pass<sup>k</sup> = p<sup>k</sup></strong> · Importa cuando necesitas que todos los intentos acierten.</p>\n  </fieldset>\n\n  <div><button type=\"button\" class=\"btn-primary\" data-metricas-copy>Copiar resultado en Markdown</button></div>\n  <div data-metricas-feedback role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>\n  <details data-metricas-details style=\"min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado en Markdown</summary>\n    <pre data-metricas-trace tabindex=\"0\" style=\"margin:0.75rem 0 0; padding:0.75rem; max-height:40vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Métricas y regresión"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Tres pruebas a mano son una muestra anecdótica. Según NIST AI 600-1, OpenAI y Anthropic, necesitas evaluar con un conjunto que refleje el tráfico real, leer las transcripciones, comprobar el resultado final en el entorno y revisar más de una corrida porque el comportamiento varía.",
+    "3": "Reemplaza el adjetivo por una condición observable donde dos personas puedan verificar lo mismo, por ejemplo campos presentes o formato exacto. El umbral numérico lo fija tu equipo según el costo del error: es más exigente cuando equivocarse perjudica al cliente o a la operación.",
+    "4": "Anthropic advierte que las evaluaciones de un solo lado optimizan en un solo sentido. Combina un caso positivo claro en el que corresponde derivar a Seguridad con un caso negativo en el que esa derivación sería un error, ambos con solución de referencia.",
+    "5": "Si dos personas no llegan al mismo veredicto, la rúbrica tiene ambigüedades y calibrarás al juez sobre ruido. Calcula el acuerdo entre revisores, analiza en qué casos discrepan y afina la rúbrica antes de usar esas etiquetas.",
+    "6": "Con clases desbalanceadas la exactitud puede quedar igual aunque fallen los casos críticos. Revisa la matriz de confusión, la exhaustividad (recall) sobre reclamos urgentes, el puntaje F1 y las pruebas de regresión sobre casos que antes pasaban.",
+    "7": "Ajustar el prompt solo para aprobar los 10 casos conocidos arriesga sobreajuste al set. Agrega casos nuevos sacados de fallas reales o de tráfico distinto al original, y guarda la nueva versión del prompt, del set ampliado y de los resultados en archivos propios.",
+    "8": "Comprueba en la rúbrica si cada uno de tus 10 casos tiene un criterio medible con veredicto único y si el set cubre casos típicos, de borde, adversarios y donde el agente no debe actuar. Afina las entradas ambiguas y explicita el evaluador de cada caso.",
+    "9": "Presenta el set de pruebas con sus criterios y umbrales, los resultados medidos en condiciones similares al despliegue (NIST MEASURE 2.3) y cómo validaste a los evaluadores. Declara qué riesgos no se pueden medir, la variación entre corridas y la posible contaminación si usaste benchmarks."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Qué se evalúa: salida, trayectoria y resultado",
+      "criteria": [
+        "La transcripción registra todo lo ocurrido durante el intento y el resultado (outcome) es el estado final comprobable en el entorno, como que la reserva exista en la base de datos.",
+        "Anthropic recomienda calificar primero lo que el agente produjo antes que el camino seguido y leer las transcripciones porque el comportamiento varía entre corridas."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Un criterio que se pueda medir",
+      "criteria": [
+        "Según Anthropic, un criterio de éxito debe ser específico, medible, alcanzable (realista para el modelo actual) y relevante (alineado con el propósito y el usuario).",
+        "Los umbrales de aprobación los define el equipo según el costo del error, por ejemplo exigiendo mayor exactitud de citas en apps médicas que en chatbots casuales."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Anatomía de un caso",
+      "criteria": [
+        "Una buena tarea de evaluación es aquella en que dos expertos del dominio llegarían por separado al mismo veredicto pasa o falla, con una solución de referencia.",
+        "El set debe probar tanto casos donde el comportamiento debe ocurrir como casos donde no debe ocurrir, porque las evals de un solo lado optimizan en un solo sentido."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Casos típicos, de borde y adversarios",
+      "criteria": [
+        "OpenAI recomienda combinar casos típicos, de borde (entradas largas, ambiguas, irrelevantes o multilingües) y adversarios (jailbreak o conflictos usuario-sistema, apoyados en OWASP LLM Top 10).",
+        "Anthropic señala que 20 a 50 tareas simples sacadas de fallas reales son un buen punto de partida, y el set de 10 casos del entregable funciona como arranque."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Un modelo como juez y sus sesgos",
+      "criteria": [
+        "El código es rápido, barato y reproducible pero sin matiz; el humano es el estándar de oro pero caro y lento; el modelo juez es escalable pero no determinista.",
+        "Un modelo juez presenta sesgos de posición, verbosidad y autopreferencia; se mitiga con rúbricas detalladas, salida acotada, razonamiento explícito, modelo distinto al generador y validación contra etiquetas humanas."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Acuerdo entre revisores",
+      "criteria": [
+        "El kappa de Cohen mide el acuerdo entre dos revisores por encima del azar con la fórmula (p_o - p_e)/(1 - p_e), en un rango de -1 a 1 donde 0 indica ausencia de acuerdo más allá del azar.",
+        "Calcularlo y revisar los desacuerdos con criterio del equipo permite detectar si la rúbrica es ambigua y debe afinarse antes de escalar la evaluación."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Métricas de acierto: precisión, exhaustividad y F1",
+      "criteria": [
+        "Con clases desbalanceadas la exactitud engaña: en 100 reclamos con 10 urgentes, decir siempre no urgente da 0,90 de exactitud con 0 de exhaustividad.",
+        "La precisión mide cuántos marcados como urgentes lo eran (TP/(TP+FP)), la exhaustividad cuántos urgentes reales se encontraron (TP/(TP+FN)) y el F1 es su media armónica (2PR/(P+R))."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Consistencia: pass@k y pass^k",
+      "criteria": [
+        "pass@k mide la probabilidad de lograr al menos un acierto en k intentos y sube con k; pass^k mide la probabilidad de que todos los k intentos salgan bien y baja con k (con n=5 y c=2, pass@2 es 0,7 y pass^2 es 0,1).",
+        "En un agente que atiende clientes importa pass^k porque la respuesta debe ser consistente en cada atención."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Versionar prompts, casos y resultados",
+      "criteria": [
+        "Las evaluaciones de capacidad parten con acierto bajo para explorar qué logra el agente y se gradúan a pruebas de regresión que vigilan cerca del 100% en CI/CD que cada cambio no rompa lo existente.",
+        "Tras el cierre de la API y dashboard de OpenAI Evals el 30-11-2026, conviene guardar prompts, casos y resultados en archivos propios exportables y apoyarse en herramientas abiertas como promptfoo o Inspect."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Cómo prepararte para el examen del bloque 2",
+      "criteria": [
+        "El examen del bloque 2 lo toma el evaluador externo en un chat separado y sin contexto, con parte oral a libro cerrado por voz y aprobación desde nota 5,0 (bajo eso, el tutor arma un repaso de una hora).",
+        "Cubre las semanas 5 a 9: flujo frente a agente, memoria y MCP (S5); CLAUDE.md frente a skill y auditoría (S6); permisos, aislamiento, verificación y productividad (S7); agentes autónomos, cadena de suministro y OWASP agéntico (S8); y criterios, casos, evaluadores, pass@k/pass^k y regresión (S9)."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "update": {
+    "id": "actualizacion-w09",
+    "title": "Verificación de fuentes de evaluación y normativa",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "Anthropic publicó el 09-01-2026 su artículo de ingeniería \"Demystifying evals for AI agents\".",
+        "source": {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "label": "Anthropic: evals para agentes"
+        }
+      },
+      {
+        "text": "OpenAI cerró su API y su panel de Evals el 30-11-2026 y recomienda Promptfoo; por eso conviene guardar tus casos y resultados en archivos propios.",
+        "source": {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "label": "Deprecaciones de OpenAI"
+        }
+      },
+      {
+        "text": "La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de la Ley 21.719.",
+        "source": {
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial"
+        }
+      },
+      {
+        "text": "El proyecto de ley de IA (boletín 16821-19) sigue en segundo trámite en el Senado; su último hito en la ficha oficial es el 10-11-2026, \"Primer informe de comisión\".",
+        "source": {
+          "url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17429",
+          "label": "Ficha del proyecto en la Cámara"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: guías de evaluación de Anthropic y OpenAI, marcos del NIST, artículos originales sobre modelos como juez, pass@k y pass^k, herramientas abiertas de evaluación y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación verificadas el 07-12-2026",
+  "tutorReplacements": []
+}

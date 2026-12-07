@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-pr d-pr">
+  <title id="t-pr">Ciclo de petición y respuesta HTTP entre tu herramienta cliente y el servidor de un banco ficticio</title>
+  <desc id="d-pr">Diagrama editorial en marfil: a la izquierda aparece Tu herramienta (cliente) y a la derecha Sistema del banco ficticio (servidor). La flecha superior Petición va de izquierda a derecha y detalla método, dirección (URL), encabezados y cuerpo. La flecha inferior Respuesta vuelve de derecha a izquierda con los códigos de estado 200 correcto, 401 sin credenciales, 404 no existe, 429 muchas peticiones y 500 falla del servidor, junto a un cuerpo en JSON.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-nt { fill: #fffdf8; stroke: #0d736f; stroke-width: 1.6; }
+      .c-m { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .code-box { fill: #f7f3eb; stroke: #d5cfc2; stroke-width: 1.4; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .pill-txt { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .pill-mint { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+      .mono { font: 400 16px Consolas, "Courier New", monospace; fill: #142236; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="36">SEMANA 10 · PETICIÓN Y RESPUESTA HTTP</text>
+  <text class="h1" x="44" y="64">Conversación entre cliente y servidor</text>
+  <rect x="748" y="18" width="128" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="812" y="41" text-anchor="middle">API HTTP</text>
+
+  <!-- Extremo izquierdo: Tu herramienta (cliente) -->
+  <rect class="c-t" x="44" y="80" width="168" height="344" rx="12"/>
+  <rect x="92" y="108" width="72" height="46" rx="6" fill="#fffdf8" stroke="#0d736f" stroke-width="1.8"/>
+  <rect x="82" y="154" width="92" height="8" rx="4" fill="#0d736f"/>
+  <text class="lbl-t" x="128" y="196" text-anchor="middle">Tu herramienta</text>
+  <text class="lbl-t" x="128" y="220" text-anchor="middle">(cliente)</text>
+  <line x1="66" y1="242" x2="190" y2="242" stroke="#0d736f" stroke-width="1.2"/>
+  <text class="sub-t" x="128" y="272" text-anchor="middle">Arma la consulta</text>
+  <text class="sub-t" x="128" y="296" text-anchor="middle">e interpreta</text>
+  <text class="sub-t" x="128" y="320" text-anchor="middle">la respuesta</text>
+
+  <!-- Extremo derecho: Sistema del banco ficticio (servidor) -->
+  <rect class="c-m" x="708" y="80" width="168" height="344" rx="12"/>
+  <rect x="748" y="106" width="88" height="22" rx="4" fill="#142236"/>
+  <circle cx="760" cy="117" r="3.5" fill="#7de2d8"/>
+  <circle cx="772" cy="117" r="3.5" fill="#0d736f"/>
+  <rect x="748" y="134" width="88" height="22" rx="4" fill="#142236"/>
+  <circle cx="760" cy="145" r="3.5" fill="#7de2d8"/>
+  <circle cx="772" cy="145" r="3.5" fill="#d5cfc2"/>
+  <text class="lbl" x="792" y="192" text-anchor="middle">Sistema del</text>
+  <text class="lbl" x="792" y="214" text-anchor="middle">banco ficticio</text>
+  <text class="lbl" x="792" y="236" text-anchor="middle">(servidor)</text>
+  <line x1="730" y1="256" x2="854" y2="256" stroke="#142236" stroke-width="1.2"/>
+  <text class="sub" x="792" y="284" text-anchor="middle">Verifica permiso</text>
+  <text class="sub" x="792" y="308" text-anchor="middle">y devuelve</text>
+  <text class="sub" x="792" y="332" text-anchor="middle">estado y JSON</text>
+
+  <!-- Flecha superior: Petición (izquierda a derecha) -->
+  <line x1="216" y1="94" x2="696" y2="94" stroke="#0d736f" stroke-width="2.8"/>
+  <polygon points="692,87 704,94 692,101" fill="#0d736f"/>
+  <rect x="230" y="79" width="116" height="30" rx="15" fill="#0d736f"/>
+  <text class="pill-txt" x="288" y="100" text-anchor="middle">Petición</text>
+
+  <!-- Detalle de Petición -->
+  <rect class="c-nt" x="230" y="116" width="460" height="82" rx="10"/>
+  <line x1="454" y1="126" x2="454" y2="188" stroke="#9fd3cc" stroke-width="1.2"/>
+  <line x1="244" y1="157" x2="676" y2="157" stroke="#9fd3cc" stroke-width="1.2"/>
+  <text x="246" y="143"><tspan class="lbl-t">Método:</tspan> <tspan class="sub">GET, POST</tspan></text>
+  <text x="468" y="143"><tspan class="lbl-t">Dirección (URL):</tspan> <tspan class="sub">/cuentas</tspan></text>
+  <text x="246" y="183"><tspan class="lbl-t">Encabezados:</tspan> <tspan class="sub">credencial</tspan></text>
+  <text x="468" y="183"><tspan class="lbl-t">Cuerpo:</tspan> <tspan class="sub">datos { }</tspan></text>
+
+  <!-- Flecha inferior: Respuesta (derecha a izquierda) -->
+  <line x1="704" y1="218" x2="224" y2="218" stroke="#142236" stroke-width="2.8"/>
+  <polygon points="228,211 216,218 228,225" fill="#142236"/>
+  <rect x="564" y="203" width="126" height="30" rx="15" fill="#142236"/>
+  <text class="pill-mint" x="627" y="224" text-anchor="middle">Respuesta</text>
+
+  <!-- Detalle de Respuesta -->
+  <rect class="c-n" x="230" y="240" width="460" height="184" rx="10"/>
+  <line x1="504" y1="252" x2="504" y2="412" stroke="#d5cfc2" stroke-width="1.2"/>
+  <line x1="246" y1="276" x2="490" y2="276" stroke="#d5cfc2" stroke-width="1.2"/>
+  <line x1="518" y1="276" x2="676" y2="276" stroke="#d5cfc2" stroke-width="1.2"/>
+
+  <text class="lbl" x="246" y="266">Código de estado</text>
+  <text x="246" y="300"><tspan class="lbl-t">200</tspan> <tspan class="sub-t">correcto</tspan></text>
+  <text x="246" y="326"><tspan class="lbl-r">401</tspan> <tspan class="sub">sin credenciales</tspan></text>
+  <text x="246" y="352"><tspan class="lbl-r">404</tspan> <tspan class="sub">no existe</tspan></text>
+  <text x="246" y="378"><tspan class="lbl-r">429</tspan> <tspan class="sub">muchas peticiones</tspan></text>
+  <text x="246" y="404"><tspan class="lbl-r">500</tspan> <tspan class="sub-r">falla del servidor</tspan></text>
+
+  <text class="lbl" x="518" y="266">Cuerpo en JSON</text>
+  <rect class="code-box" x="518" y="288" width="158" height="122" rx="8"/>
+  <text class="mono" x="530" y="314">{</text>
+  <text class="mono" x="530" y="340">  "ok": true,</text>
+  <text class="mono" x="530" y="366">  "saldo": 0</text>
+  <text class="mono" x="530" y="392">}</text>
+</svg>

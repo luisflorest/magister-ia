@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h9 d-h9">
+  <title id="t-h9">Evaluación de inteligencia artificial: casos de prueba, revisión humana y con modelo, y comparación de versiones</title>
+  <desc id="d-h9">Portada editorial en marfil, azul noche, verde azulado y terracota: sobre un escritorio hay una lista de casos de prueba con tres marcas de visto bueno y una cruz inspeccionada con una lupa. Dos figuras revisan los resultados a ambos lados: una persona sentada a la izquierda y un modelo representado como red de nodos a la derecha. En un panel lateral derecho, un gráfico de barras compara las versiones v1 y v2.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .ink { fill: #142236; }
+      .limb { stroke: #142236; stroke-linecap: round; fill: none; }
+      .chair { fill: #ebe4d6; stroke: #142236; stroke-width: 1.5; }
+      .card { fill: #fffdf8; stroke: #142236; stroke-width: 1.8; }
+      .panel { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .row-fail { fill: #fff4ec; stroke: #9e481a; stroke-width: 1.6; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="42">SEMANA 9 · EVALUACIÓN DE IA</text>
+  <text class="h1" x="44" y="74">Probar, medir y comparar versiones</text>
+  <rect x="716" y="24" width="160" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="796" y="48" text-anchor="middle">EVALUACIÓN</text>
+
+  <!-- Suelo -->
+  <line x1="44" y1="472" x2="876" y2="472" stroke="#d5cfc2" stroke-width="2"/>
+
+  <!-- Silla -->
+  <rect class="chair" x="68" y="274" width="16" height="108" rx="6"/>
+  <rect class="chair" x="68" y="368" width="108" height="14" rx="4"/>
+  <line x1="124" y1="382" x2="124" y2="466" stroke="#142236" stroke-width="4"/>
+  <line x1="92" y1="468" x2="156" y2="468" stroke="#142236" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Figura 1: Persona que revisa -->
+  <text class="lbl" x="146" y="200" text-anchor="middle">Persona</text>
+  <circle class="ink" cx="146" cy="238" r="23"/>
+  <line class="limb" x1="138" y1="274" x2="128" y2="356" stroke-width="32"/>
+  <line class="limb" x1="128" y1="362" x2="198" y2="366" stroke-width="22"/>
+  <line class="limb" x1="198" y1="368" x2="204" y2="456" stroke-width="18"/>
+  <line class="limb" x1="204" y1="462" x2="228" y2="462" stroke-width="10"/>
+  <line class="limb" x1="146" y1="292" x2="188" y2="332" stroke-width="15"/>
+  <line class="limb" x1="188" y1="334" x2="246" y2="348" stroke-width="13"/>
+
+  <!-- Flecha revisión Persona -> Casos -->
+  <line x1="192" y1="246" x2="242" y2="246" stroke="#0d736f" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="240,240 250,246 240,252" fill="#0d736f"/>
+
+  <!-- Escritorio -->
+  <rect class="ink" x="216" y="376" width="468" height="14" rx="3"/>
+  <rect class="ink" x="234" y="390" width="10" height="80"/>
+  <rect class="ink" x="656" y="390" width="10" height="80"/>
+
+  <!-- Lista de casos de prueba -->
+  <rect class="card" x="256" y="122" width="220" height="254" rx="12"/>
+  <text class="lbl" x="366" y="154" text-anchor="middle">Casos de prueba</text>
+  <line x1="276" y1="168" x2="456" y2="168" stroke="#d5cfc2" stroke-width="1.5"/>
+
+  <!-- Caso 1: Visto bueno -->
+  <circle cx="294" cy="198" r="13" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.8"/>
+  <path d="M 288 198 L 292.5 202.5 L 300.5 193.5" fill="none" stroke="#0d736f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="318" y="190" width="118" height="7" rx="3.5" fill="#142236"/>
+  <rect x="318" y="202" width="76" height="6" rx="3" fill="#7abdb8"/>
+
+  <!-- Caso 2: Visto bueno -->
+  <circle cx="294" cy="242" r="13" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.8"/>
+  <path d="M 288 242 L 292.5 246.5 L 300.5 237.5" fill="none" stroke="#0d736f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="318" y="234" width="102" height="7" rx="3.5" fill="#142236"/>
+  <rect x="318" y="246" width="88" height="6" rx="3" fill="#7abdb8"/>
+
+  <!-- Caso 3: Cruz (fallo) -->
+  <rect class="row-fail" x="272" y="270" width="188" height="38" rx="8"/>
+  <circle cx="294" cy="289" r="13" fill="#9e481a"/>
+  <path d="M 289 284 L 299 294 M 299 284 L 289 294" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="318" y="281" width="108" height="7" rx="3.5" fill="#8c3a12"/>
+  <rect x="318" y="293" width="68" height="6" rx="3" fill="#e2bfb0"/>
+
+  <!-- Caso 4: Visto bueno -->
+  <circle cx="294" cy="336" r="13" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.8"/>
+  <path d="M 288 336 L 292.5 340.5 L 300.5 331.5" fill="none" stroke="#0d736f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="318" y="328" width="96" height="7" rx="3.5" fill="#142236"/>
+  <rect x="318" y="340" width="82" height="6" rx="3" fill="#7abdb8"/>
+
+  <!-- Lupa sobre el caso fallido -->
+  <circle cx="464" cy="292" r="30" fill="#fffdf8" fill-opacity="0.92" stroke="#142236" stroke-width="5"/>
+  <circle cx="464" cy="292" r="23" fill="none" stroke="#0d736f" stroke-width="1.8"/>
+  <line x1="449" y1="288" x2="479" y2="288" stroke="#9e481a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="449" y1="298" x2="471" y2="298" stroke="#e2bfb0" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="486" y1="314" x2="516" y2="346" stroke="#142236" stroke-width="9" stroke-linecap="round"/>
+  <line x1="490" y1="318" x2="514" y2="344" stroke="#9e481a" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Figura 2: Modelo que revisa -->
+  <text class="lbl" x="600" y="212" text-anchor="middle">Modelo</text>
+  <line x1="528" y1="246" x2="488" y2="246" stroke="#142236" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="490,240 480,246 490,252" fill="#142236"/>
+  <rect class="card" x="534" y="228" width="132" height="116" rx="12"/>
+  <line x1="564" y1="258" x2="600" y2="270" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="564" y1="258" x2="600" y2="302" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="564" y1="286" x2="600" y2="270" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="564" y1="286" x2="600" y2="302" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="564" y1="314" x2="600" y2="270" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="564" y1="314" x2="600" y2="302" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="600" y1="270" x2="636" y2="286" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="600" y1="302" x2="636" y2="286" stroke="#d5cfc2" stroke-width="1.8"/>
+  <circle cx="564" cy="258" r="6" fill="#0d736f"/>
+  <circle cx="564" cy="286" r="6" fill="#0d736f"/>
+  <circle cx="564" cy="314" r="6" fill="#0d736f"/>
+  <circle cx="600" cy="270" r="6.5" fill="#142236"/>
+  <circle cx="600" cy="302" r="6.5" fill="#142236"/>
+  <circle cx="636" cy="286" r="7.5" fill="#9e481a"/>
+  <rect class="ink" x="592" y="344" width="16" height="20"/>
+  <rect class="ink" x="568" y="364" width="64" height="12" rx="3"/>
+
+  <!-- Panel lateral: gráfico de barras comparando dos versiones -->
+  <rect class="panel" x="704" y="108" width="172" height="282" rx="14"/>
+  <rect class="card" x="720" y="126" width="140" height="204" rx="10"/>
+  <text class="lbl" x="790" y="156" text-anchor="middle">Versiones</text>
+  <line x1="738" y1="200" x2="842" y2="200" stroke="#ebe4d6" stroke-width="1.4"/>
+  <line x1="738" y1="244" x2="842" y2="244" stroke="#ebe4d6" stroke-width="1.4"/>
+  <rect x="748" y="224" width="32" height="64" rx="4" fill="#d5cfc2" stroke="#142236" stroke-width="1.6"/>
+  <rect x="800" y="182" width="32" height="106" rx="4" fill="#0d736f" stroke="#142236" stroke-width="1.6"/>
+  <line x1="736" y1="288" x2="844" y2="288" stroke="#142236" stroke-width="2"/>
+  <text class="lbl" x="764" y="314" text-anchor="middle">v1</text>
+  <text class="lbl-t" x="816" y="314" text-anchor="middle">v2</text>
+  <text class="lbl" x="790" y="364" text-anchor="middle">Comparación</text>
+</svg>

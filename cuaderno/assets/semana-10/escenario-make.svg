@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-em d-em">
+  <title id="t-em">Escenario de automatización en Make: disparador, lectura, filtro, router con dos ramas y manejo de errores</title>
+  <desc id="d-em">Diagrama horizontal en marfil: Disparador (webhook) conecta con Leer datos, sigue a Filtro y llega a Router, que se divide en dos ramas: Escribir en una hoja arriba y Enviar aviso abajo. Debajo del flujo principal aparece una línea punteada hacia Manejo de errores y una etiqueta que indica que cada módulo que se ejecuta cuenta como una operación. Cierra la banda inferior: Datos ficticios y cuenta de prueba.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-m { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .note { font: 600 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .band { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="38">SEMANA 10 · ESCENARIO EN MAKE</text>
+  <text class="h1" x="44" y="68">Del disparador a dos ramas, con filtro y errores</text>
+  <rect x="732" y="20" width="144" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="804" y="43" text-anchor="middle">ESCENARIO</text>
+
+  <!-- Módulo 1: Disparador (webhook) -->
+  <rect class="c-t" x="44" y="146" width="136" height="88" rx="12"/>
+  <text class="lbl-t" x="112" y="184" text-anchor="middle">Disparador</text>
+  <text class="sub-t" x="112" y="210" text-anchor="middle">(webhook)</text>
+
+  <line x1="184" y1="190" x2="202" y2="190" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="200,184 208,190 200,196" fill="#0d736f"/>
+
+  <!-- Módulo 2: Leer datos -->
+  <rect class="c-n" x="212" y="146" width="124" height="88" rx="12"/>
+  <text class="lbl" x="274" y="184" text-anchor="middle">Leer datos</text>
+  <text class="sub" x="274" y="210" text-anchor="middle">Consulta</text>
+
+  <line x1="340" y1="190" x2="358" y2="190" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="356,184 364,190 356,196" fill="#0d736f"/>
+
+  <!-- Paso 3: Filtro -->
+  <rect class="c-m" x="368" y="146" width="106" height="88" rx="12"/>
+  <text class="lbl" x="421" y="184" text-anchor="middle">Filtro</text>
+  <text class="sub" x="421" y="210" text-anchor="middle">Condición</text>
+
+  <line x1="478" y1="190" x2="496" y2="190" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="494,184 502,190 494,196" fill="#0d736f"/>
+
+  <!-- Módulo 4: Router -->
+  <rect class="c-t" x="506" y="146" width="106" height="88" rx="12"/>
+  <text class="lbl-t" x="559" y="184" text-anchor="middle">Router</text>
+  <text class="sub-t" x="559" y="210" text-anchor="middle">2 ramas</text>
+
+  <!-- Ramas desde Router -->
+  <path d="M 612 174 H 634 V 130 H 652" fill="none" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="650,124 660,130 650,136" fill="#0d736f"/>
+
+  <path d="M 612 206 H 634 V 250 H 652" fill="none" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="650,244 660,250 650,256" fill="#0d736f"/>
+
+  <!-- Rama 1: Escribir en una hoja -->
+  <rect class="c-n" x="662" y="100" width="214" height="60" rx="10"/>
+  <text class="lbl" x="769" y="136" text-anchor="middle">Escribir en una hoja</text>
+
+  <!-- Rama 2: Enviar aviso -->
+  <rect class="c-t" x="662" y="220" width="214" height="60" rx="10"/>
+  <text class="lbl-t" x="769" y="256" text-anchor="middle">Enviar aviso</text>
+
+  <!-- Línea punteada Manejo de errores -->
+  <path d="M 112 238 V 336 H 154" fill="none" stroke="#9e481a" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <polygon points="152,330 162,336 152,342" fill="#9e481a"/>
+  <line x1="274" y1="238" x2="274" y2="302" stroke="#9e481a" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="268,300 274,309 280,300" fill="#9e481a"/>
+
+  <rect class="c-w" x="166" y="310" width="196" height="52" rx="10"/>
+  <text class="lbl-r" x="264" y="342" text-anchor="middle">Manejo de errores</text>
+
+  <!-- Etiqueta de operaciones -->
+  <rect class="c-m" x="376" y="310" width="500" height="52" rx="10"/>
+  <text class="note" x="626" y="342" text-anchor="middle">Cada módulo que se ejecuta cuenta como una operación</text>
+
+  <!-- Banda inferior -->
+  <rect class="bar" x="44" y="380" width="832" height="44" rx="10"/>
+  <text class="band" x="460" y="408" text-anchor="middle">Datos ficticios y cuenta de prueba</text>
+</svg>

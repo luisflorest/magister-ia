@@ -1,0 +1,238 @@
+{
+  "heroArt": {
+    "file": "hero-automatizacion.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Una cadena de engranajes y cajas conectadas por flechas: un aviso que entra, datos con llaves que se transforman y un mensaje que sale, con un reloj y un candado."
+  },
+  "labScripts": [
+    "labs/s10-http.js",
+    "labs/s10-json.js",
+    "labs/s10-escenario.js"
+  ],
+  "visualJump": [
+    [
+      "sim-http-title",
+      "Lector de peticiones y respuestas HTTP"
+    ],
+    [
+      "sim-json-title",
+      "Explorador de JSON"
+    ],
+    [
+      "sim-escenario-title",
+      "Revisor de escenarios de automatización"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "video",
+        "id": "mawPztD3zl0",
+        "title": "QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo",
+        "duration": "Español · 2:59",
+        "description": "audio en español sobre qué es una API y para qué sirve, según su descripción. No cubre métodos ni códigos de estado. La pantalla no se verificó. Ojo: es de 2019",
+        "inBibliography": true
+      },
+      {
+        "type": "figure",
+        "file": "peticion-respuesta",
+        "alt": "Una herramienta cliente envía una petición con método, dirección, encabezados y cuerpo a un sistema ficticio, que devuelve una respuesta con código de estado y cuerpo en JSON.",
+        "caption": "Toda conversación entre sistemas es una petición y una respuesta."
+      }
+    ],
+    "2.2": [
+      {
+        "headingId": "sim-http-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"http-explainer\" aria-labelledby=\"sim-http-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Lector de peticiones y respuestas HTTP (Cap. 2.2)</span>\n  <h3 id=\"sim-http-title\">Interpreta peticiones, códigos de estado y qué hacer después</h3>\n  <p class=\"lab-prompt\">Revisa los ocho escenarios ficticios (en algunos hay dos intentos seguidos) del Banco Austral Ficticio (API de prueba <code>api.ejemplo.test</code>). Para cada uno, interpreta qué hizo la petición, qué significa el código de respuesta y qué corresponde hacer a continuación. Además, uno de los escenarios expone una clave de API en la URL como mala práctica: encuéntrala y márcala.</p>\n  <p data-http-notice role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n  <div data-http-scenarios style=\"display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <p data-http-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-http-check style=\"max-width:100%; white-space:normal;\">Revisar respuestas</button>\n    <button type=\"button\" class=\"btn-secondary\" data-http-reset style=\"max-width:100%; white-space:normal;\">Reiniciar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-http-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-http-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-http-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo en Markdown</summary>\n    <pre data-http-trace tabindex=\"0\" aria-label=\"Resultado del laboratorio en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Lector de peticiones y respuestas HTTP"
+      }
+    ],
+    "3.1": [
+      {
+        "type": "video",
+        "id": "qS-ag-QLcKI",
+        "title": "¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori",
+        "duration": "Español · 8:00",
+        "description": "audio en español; compara preguntar cada tanto con recibir un aviso y muestra una URL de webhook en Make (desde 02:40), según sus capítulos. La pantalla no se verificó. Ojo: la interfaz es de 2025 y puede diferir",
+        "inBibliography": true
+      }
+    ],
+    "4.1": [
+      {
+        "type": "video",
+        "id": "YYfediyCwAU",
+        "title": "Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti",
+        "duration": "Español · 10:02",
+        "description": "audio en español sobre la estructura de JSON. La pantalla no se verificó. Ojo: es de 2022",
+        "inBibliography": true
+      }
+    ],
+    "4.2": [
+      {
+        "headingId": "sim-json-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"json-explorer\" aria-labelledby=\"sim-json-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Explorador de JSON</span>\n  <h3 id=\"sim-json-title\">Lee un JSON, navega su árbol y encuentra la ruta de cada dato</h3>\n  <p class=\"lab-prompt\">Caso ficticio: el pedido de una clienta de un banco ficticio. Edita el JSON, mira si es válido, recorre el árbol y escribe rutas como cliente.contacto.correo o productos[0].nombre. Al final, completa el mini-desafío de mapeo: la ruta de cuatro campos de destino. Usa estas herramientas solo en tu computador personal, con datos ficticios.</p>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n\n  <div style=\"min-width:0; margin-block-end:1rem;\">\n    <label for=\"json-input\" style=\"display:block; font-weight:650;\">JSON del pedido (editable)</label>\n    <textarea id=\"json-input\" data-json-input rows=\"14\" spellcheck=\"false\" maxlength=\"6000\" aria-describedby=\"json-validity\" style=\"display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem; resize:vertical; overflow-wrap:anywhere;\"></textarea>\n    <p id=\"json-validity\" data-json-validity style=\"margin:0.5rem 0 0; padding:0.6rem 0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-weight:650; color:var(--ink-primary);\"></p>\n    <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-start:0.6rem;\">\n      <button type=\"button\" class=\"btn-secondary\" data-json-example=\"coma\">Cargar ejemplo con error: coma final</button>\n      <button type=\"button\" class=\"btn-secondary\" data-json-example=\"comillas\">Cargar ejemplo con error: comillas simples</button>\n      <button type=\"button\" class=\"btn-secondary\" data-json-example=\"llave\">Cargar ejemplo con error: falta una llave</button>\n      <button type=\"button\" class=\"btn-secondary\" data-json-example=\"valido\">Restaurar el pedido válido</button>\n    </div>\n  </div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Árbol del JSON</h4>\n  <p style=\"margin:0 0 0.5rem; overflow-wrap:anywhere;\">Cada línea indica la clave, su tipo (string, number, boolean, null, objeto o lista) y su valor. Pulsa una línea para usar su ruta.</p>\n  <ul data-json-tree style=\"list-style:none; margin:0 0 1rem; padding:0.5rem; min-width:0; max-height:22rem; overflow:auto; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\"></ul>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Buscar por ruta</h4>\n  <div style=\"min-width:0; margin-block-end:1rem;\">\n    <label for=\"json-path\" style=\"display:block; font-weight:650;\">Ruta</label>\n    <p id=\"json-path-hint\" style=\"margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;\">Claves separadas por punto e índices de lista entre corchetes, desde 0. Ejemplo: productos[0].nombre</p>\n    <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;\">\n      <input type=\"text\" id=\"json-path\" data-json-path maxlength=\"200\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"json-path-hint json-path-result\" style=\"flex:1 1 14rem; box-sizing:border-box; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;\">\n      <button type=\"button\" class=\"btn-primary\" data-json-path-btn>Buscar</button>\n    </div>\n    <p id=\"json-path-result\" data-json-path-result style=\"margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);\"></p>\n  </div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Mini-desafío de mapeo</h4>\n  <p style=\"margin:0 0 0.5rem; overflow-wrap:anywhere;\">Escribe la ruta que entrega el dato que necesita cada campo de destino. Las rutas se validan contra el pedido de ejemplo original, aunque hayas editado el JSON de arriba.</p>\n  <div data-json-map style=\"display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;\"></div>\n  <p data-json-map-score style=\"margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;\"></p>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-json-map-check>Revisar mapeo</button>\n    <button type=\"button\" class=\"btn-primary\" data-json-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-json-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-json-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-json-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Explorador de JSON"
+      }
+    ],
+    "5.1": [
+      {
+        "type": "video",
+        "id": "MAVKj-5kf1Q",
+        "title": "Make tutorial en español: tu primera automatización con IA | IA PARA PYMES",
+        "duration": "Español · 11:35",
+        "description": "audio en español sobre un primer escenario en Make (disparador, conexión, filtro, historial y programación), según su descripción. La pantalla no se verificó y usa Google Forms, Sheets y Gmail: en tu entregable usa solo datos ficticios y cuentas propias de prueba",
+        "inBibliography": true
+      },
+      {
+        "type": "figure",
+        "file": "escenario-make",
+        "alt": "Un escenario de Make: disparador por webhook, lectura de datos, filtro y un router con dos ramas, con una línea de manejo de errores debajo.",
+        "caption": "Cada módulo que se ejecuta cuenta para el consumo del plan."
+      }
+    ],
+    "7.2": [
+      {
+        "type": "figure",
+        "file": "riesgos-automatizacion",
+        "alt": "Seis riesgos de una automatización, cada uno con su control: webhook sin protección, credenciales con demasiado permiso, datos de más, errores sin aviso, duplicados y consumo sin tope.",
+        "caption": "Cada riesgo se cubre con un control concreto."
+      }
+    ],
+    "8.3": [
+      {
+        "headingId": "sim-escenario-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"scenario-review\" aria-labelledby=\"sim-escenario-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Semana 10</span>\n  <h3 id=\"sim-escenario-title\">Revisor de escenarios de automatización</h3>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n  <p class=\"lab-prompt\">Describe un escenario de Make para un banco ficticio. La pauta asigna un punto por criterio y actualiza los hallazgos al cambiar el plan. Si declaras datos reales o una cuenta del banco, el resultado será «No usar», independiente del puntaje.</p>\n  <p>Realiza el ejercicio en tu computador personal y usa una conexión de prueba con permisos mínimos. Los campos identifican tipos de datos, así que puedes revisar un caso problemático sin ingresar valores reales.</p>\n  <div data-escenario-form role=\"group\" aria-label=\"Plan del escenario\" style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\">\n    <div data-escenario-ajustes style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0;\"></div>\n    <fieldset style=\"min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <legend>Módulos intermedios en orden de ejecución</legend>\n      <div data-escenario-modulos style=\"display:grid; gap:0.5rem; grid-template-columns:minmax(0,1fr); min-width:0;\"></div>\n    </fieldset>\n    <fieldset style=\"min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <legend>Campos que pasan por el escenario</legend>\n      <div data-escenario-campos></div>\n    </fieldset>\n    <fieldset style=\"min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <legend>Controles declarados</legend>\n      <div data-escenario-controles></div>\n    </fieldset>\n  </div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;\">\n    <button type=\"button\" class=\"btn-secondary\" data-escenario-ejemplo style=\"max-width:100%; white-space:normal;\">Cargar escenario de ejemplo con problemas</button>\n    <button type=\"button\" class=\"btn-primary\" data-escenario-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  </div>\n  <h4>Resultado de la revisión</h4>\n  <p class=\"lab-feedback\" data-escenario-feedback role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></p>\n  <ol data-escenario-hallazgos hidden></ol>\n  <details data-escenario-detalle style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary>Ver plan y resultado en Markdown</summary>\n    <pre data-escenario-trace tabindex=\"0\" aria-label=\"Plan y resultado en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Revisor de escenarios de automatización"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Un 403 indica que el servidor reconoció tus credenciales pero no te dio permiso sobre ese recurso, a diferencia de un 401 por credenciales ausentes o inválidas. Volver a iniciar sesión no otorga permisos nuevos; revisa qué rol o alcance tiene asignada la clave.",
+    "3": "Según Make Academy, la URL de un webhook personalizado es la única barrera de entrada: quien la tenga podría enviar eventos falsos al escenario. Antes de pensar en datos reales, protege esa dirección como un secreto, verifica el origen cuando el emisor firme con HMAC y usa datos ficticios en el curso.",
+    "4": "Recuerda que en un arreglo los elementos siguen un orden y el primero corresponde a la primera posición; si vas a mapear ese campo en Make, ejecuta primero Run this module only en el módulo de origen para ver la ruta exacta y el bundle devuelto.",
+    "5": "En la línea hacia la rama de escritura puedes filtrar por la existencia del identificador (operador de existe/no existe) para detener los bundles sin ID, y en la pestaña History revisas qué módulos ejecutaron operaciones para confirmar que solo corrió la rama del aviso.",
+    "6": "Como POST no es idempotente y un webhook puede entregar el mismo evento más de una vez, reintentar sin verificar puede duplicar el registro; revisa primero en History si el primer envío llegó a ejecutarse o registra los ID de evento procesados antes de escribir.",
+    "7": "Make Academy advierte mantener secreta la URL del webhook porque cualquiera que la conozca puede enviar datos, y Make igual guarda esos datos entrantes en la cola (3 días de registro, 30 en Enterprise; revisar cifras) y en el historial según el plan. Rotar o reemplazar esa URL de prueba y revisar qué quedó registrado en cola e historial es el primer paso.",
+    "8": "La pestaña History muestra estado, duración, operaciones, créditos y el detalle por bundle de cada módulo ejecutado. Sin embargo, para revertir acciones en módulos transaccionales ante un fallo habría servido Rollback, porque Skip y Resume siguen adelante y Commit conserva lo ya ejecutado.",
+    "9": "Piensa en las preguntas de comité del capítulo 9: qué datos salen hacia el tercero (encargado de tratamiento según art. 15 bis de la Ley 21.719), dónde quedan retenidos en cola e historial y qué dice el apunte sobre la externalización bancaria (Capítulo 20-7 de la RAN y su propuesta de modificación en consulta), recordando que el documento en consulta plantea que externalizar cede control pero no responsabilidad."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Métodos y códigos de estado",
+      "criteria": [
+        "Distingue 401 (faltan credenciales válidas o son inválidas) de 403 (el servidor sabe quién eres pero no tienes permiso, por lo que reautenticarse no cambia nada).",
+        "Identifica GET, HEAD, OPTIONS, TRACE, PUT y DELETE como idempotentes en RFC 9110, mientras POST no lo es y PATCH (RFC 5789) no garantiza idempotencia."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-3",
+      "label": "§2.3 Autenticación y claves",
+      "criteria": [
+        "Explica que OAuth 2.0 entrega acceso limitado con un token sin exponer usuario ni contraseña, y que el token Bearer viaja en Authorization: Bearer sobre TLS.",
+        "Justifica no poner claves ni tokens en la URL porque quedan registrados en los logs del servidor, y recuerda que las claves de API autentican al cliente, no a usuarios finales."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Preguntar cada tanto o recibir un aviso",
+      "criteria": [
+        "El disparador de sondeo pregunta según horario y genera ejecuciones de revisión sin bundles que igual consumen créditos.",
+        "El webhook es un disparador instantáneo por empuje: el servicio avisa al llegar datos y solo consume créditos cuando entra un evento."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Verificar quién llama",
+      "criteria": [
+        "Cita a Make Academy: la URL del webhook debe mantenerse secreta y compartirse solo con socios de confianza porque es la única barrera.",
+        "Explica la verificación con firma HMAC SHA-256 sobre el cuerpo crudo en tiempo constante (como GitHub, Stripe o Slack) y la ventana de tiempo de 5 minutos contra repeticiones."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Objetos, listas y valores",
+      "criteria": [
+        "Nombra los cuatro tipos primitivos (cadena, número, booleano, null) y los dos estructurados (objeto y arreglo) definidos en RFC 8259.",
+        "Identifica errores prohibidos en JSON: comillas simples, comas finales, comentarios, undefined y NaN, además del uso de UTF-8 y nombres únicos."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Escenario, módulos y operaciones",
+      "criteria": [
+        "Diferencia módulo (paso del escenario: disparador, búsqueda, acción o universal), operación (una ejecución de módulo) y bundle (contenedor de datos relacionados).",
+        "Explica que los créditos reemplazaron a las operaciones como unidad de facturación en Make y que por defecto una operación equivale a un crédito."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Mapeo, filtros y routers",
+      "criteria": [
+        "Describe el mapeo (llevar campos de origen al destino tras probar con Run this module only) y los filtros (detienen bundles que no cumplen condiciones).",
+        "Explica que el router evalúa sus ramas secuencialmente y no en paralelo, y que el iterador separa un arreglo en bundles mientras el agregador los reúne."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Manejo de errores",
+      "criteria": [
+        "Enumera los cinco directivos vigentes en la ayuda de Make: Skip, Retry, Resume, Commit y Rollback (indicando que Ignore y Break aparecen en textos antiguos).",
+        "Señala que Retry exige activar Store incomplete executions y que sin manejo de errores ni ejecuciones incompletas Make aplica Rollback."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 Qué datos pasan por un tercero",
+      "criteria": [
+        "Explica que los datos enviados a un webhook siempre se guardan en la cola de Make aun con la opción de datos confidenciales y los bundles quedan en el historial según el plan.",
+        "Relaciona esta exposición con la regla de usar solo datos ficticios en el computador personal y con riesgos OWASP como API1 BOLA."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Pruebas y revisión de riesgos",
+      "criteria": [
+        "Comprueba higiene básica: computador personal, datos ficticios, URL de webhook secreta, sin credenciales en URLs y límites del plan revisados en la página oficial.",
+        "Verifica diseño y resiliencia: filtros y router en orden, mapeo probado, directivos de error adecuados y control de duplicados ante reintentos."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "update": {
+    "id": "actualizacion-w10",
+    "title": "Verificación de fuentes de APIs, webhooks, JSON, Make y normativa",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "PATCH no es idempotente por definición; GET, PUT y DELETE sí lo son.",
+        "source": {
+          "url": "https://www.rfc-editor.org/rfc/rfc5789",
+          "label": "RFC 5789 (PATCH)"
+        }
+      },
+      {
+        "text": "La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de la Ley 21.719.",
+        "source": {
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial"
+        }
+      },
+      {
+        "text": "Los límites y la facturación de Make cambian: revisa la página oficial del plan el día que lo uses.",
+        "source": {
+          "url": "https://help.make.com/",
+          "label": "Centro de ayuda de Make"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: ayuda oficial de Make, estándares HTTP y JSON, buenas prácticas de seguridad de OWASP y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación verificadas el 07-12-2026",
+  "tutorReplacements": []
+}

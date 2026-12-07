@@ -24,8 +24,11 @@
   <title>APIs, webhooks, JSON y Make · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/s10-http.js" defer></script>
+  <script src="labs/s10-json.js" defer></script>
+  <script src="labs/s10-escenario.js" defer></script>
 </head>
-<body data-page="semana" data-week="10">
+<body data-page="semana" data-week="10" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,19 +68,27 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 10 · Automatización I</span>
-    <h1>APIs, webhooks, JSON y Make</h1>
-    <p>APIs, webhooks y JSON para gestores, y primer flujo de punta a punta en Make</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 10 · Automatización I</span>
+      <h1>APIs, webhooks, JSON y Make</h1>
+      <p>APIs, webhooks y JSON para gestores, y primer flujo de punta a punta en Make</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 45 minutos de lectura</span>
+        <span class="hero-badge">07-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-10/hero-automatizacion.svg" alt="Una cadena de engranajes y cajas conectadas por flechas: un aviso que entra, datos con llaves que se transforman y un mensaje que sale, con un reloj y un candado." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w10">
+  <p><strong>Verificación del 07-12-2026</strong></p>
+  <p>PATCH no es idempotente por definición; GET, PUT y DELETE sí lo son. <a href="https://www.rfc-editor.org/rfc/rfc5789">RFC 5789 (PATCH)</a>.</p>
+  <p>La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de la Ley 21.719. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial</a>.</p>
+  <p>Los límites y la facturación de Make cambian: revisa la página oficial del plan el día que lo uses. <a href="https://help.make.com/">Centro de ayuda de Make</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -87,8 +98,11 @@
       <a href="#capitulo-3">Webhooks: que el sistema avise</a>
       <a href="#capitulo-4">JSON: el formato de los datos</a>
       <a href="#capitulo-5">Make: el primer escenario</a>
-      <a href="#capitulo-6">Uso responsable desde esta semana</a>
-      <a href="#capitulo-7">Glosario</a>
+      <a href="#capitulo-6">Errores, reintentos y límites</a>
+      <a href="#capitulo-7">Seguridad y datos en una automatización</a>
+      <a href="#capitulo-8">El entregable: flujo de punta a punta en Make</a>
+      <a href="#capitulo-9">Gobierno para un gestor</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -97,8 +111,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -106,21 +120,68 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Automatización I · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Controles de lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn tts-step-btn" data-tts-toggle data-tts-state="idle" aria-label="Pausar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Pausar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+        <button type="button" class="comfort-btn tts-rate-btn tts-step-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+        <button type="button" class="comfort-btn tts-stop-btn tts-step-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Automatización I · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
-<p>Con esta semana parte el bloque de automatización. Antes de usar n8n o Power Automate hay que entender el lenguaje que hablan todas estas herramientas: APIs, webhooks y JSON. Es la brecha técnica más clara de tu diagnóstico y también la que más te servirá en conversaciones con los equipos de canales y desarrollo.</p>
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-http-title">Lector de peticiones y respuestas HTTP</a></li>
+    <li><a href="#sim-json-title">Explorador de JSON</a></li>
+    <li><a href="#sim-escenario-title">Revisor de escenarios de automatización</a></li>
+  </ul>
+</nav>
+<p>Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs y webhooks), cómo se escriben los datos que intercambian (JSON) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Explicar qué es una API, cómo es una petición y una respuesta, y qué significan los códigos de estado más comunes.</li>
-<li>Distinguir un webhook de una consulta periódica a una API, y decidir cuál conviene.</li>
-<li>Leer y escribir un JSON simple con objetos, listas y valores anidados.</li>
-<li>Construir en Make un escenario de punta a punta con disparador, transformación y acción.</li>
+<li>Explicar qué es una API, un webhook y un JSON.</li>
+<li>Armar en Make un flujo que reciba un aviso, lea datos, filtre y escriba o avise.</li>
+<li>Revisar errores, duplicados y riesgos de seguridad y de datos.</li>
 </ul></div>
-<p>Cubre la brecha &quot;API frente a webhook y JSON&quot; de tu diagnóstico.</p>
-<div class="chapter-footer">
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Trabaja solo en tu computador personal, con datos ficticios y una cuenta de prueba. Nunca en el equipo del banco ni con datos de clientes.</li>
+<li>Los casos son ficticios. El apunte no enseña a conectar cuentas del banco.</li>
+</ul></div>
+<p>Los ejercicios interactivos son tres: el Lector de peticiones y respuestas HTTP (sección 2.2), el Explorador de JSON (sección 4.2) y el Revisor de escenarios de automatización (sección 8.3).</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w10-1">Tabla 1. Resultado de la semana y cómo comprobarlo</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Explicar una petición HTTP y leer un JSON</th><td>Lector HTTP y Explorador de JSON: respuestas correctas, con la explicación a la vista</td></tr>
+      <tr><th scope="row">Armar un flujo en Make con datos ficticios</th><td>Entregable: el flujo recibe un aviso, filtra y escribe o avisa</td></tr>
+      <tr><th scope="row">Revisar los riesgos de un flujo</th><td>Revisor: hallazgos ordenados por gravedad, con su corrección</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -130,31 +191,79 @@
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. APIs: cómo conversan los sistemas</h2>
 
-<p>Una <strong>API</strong> (interfaz de programación de aplicaciones) es un conjunto de reglas para que dos programas se comuniquen e intercambien datos. Cuando la app del banco muestra el saldo de una CuentaRUT, por detrás hay una API que la app consulta. Casi todas las APIs modernas usan el estilo <strong>REST</strong> sobre HTTP, el mismo protocolo de la web.</p>
+
 <h3 id="capitulo-2-1">2.1 Petición y respuesta</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-1">
-  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
-    <caption id="tbl-w10-1">Tabla 1. APIs: cómo conversan los sistemas</caption>
-    <thead><tr><th scope="col">Parte</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
+<p>Una API es la forma acordada en que un programa le pide algo a otro. Casi todas funcionan sobre HTTP, el protocolo de la web. En HTTP el cliente (quien pide, como tu navegador o Make) siempre inicia la conversación y el servidor (quien tiene los datos) responde.</p>
+<p>Una petición lleva un método (qué quieres hacer), una ruta (a qué recurso), la versión, encabezados y, a veces, un cuerpo. Los encabezados son líneas de información: Authorization lleva credenciales y Content-Type indica el tipo del cuerpo, como application/json. La respuesta trae un código de estado (un número que resume el resultado), encabezados y, a veces, un cuerpo. OpenAPI es la forma estándar de describir una API HTTP, y ahí ves qué rutas ofrece.</p>
+<p>Caso ficticio: el Banco Andino (ficticio) tiene una API de pruebas en api.ejemplo.test. Para consultar a la clienta ficticia Camila Rojas, el cliente envía GET /clientes/1001 con su credencial en Authorization. El servidor responde 200 y un cuerpo en JSON, un formato de datos que verás en el capítulo 4.</p>
+<div class="yt-facade" data-yt-id="mawPztD3zl0" data-yt-title="QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo">
+    <img src="https://i.ytimg.com/vi/mawPztD3zl0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español · 2:59</span>
+  </button>
+  <div class="yt-meta">
+    <strong>QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo</strong>
+    <p>audio en español sobre qué es una API y para qué sirve, según su descripción. No cubre métodos ni códigos de estado. La pantalla no se verificó. Ojo: es de 2019</p>
+  </div>
+</div>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Una herramienta cliente envía una petición con método, dirección, encabezados y cuerpo a un sistema ficticio, que devuelve una respuesta con código de estado y cuerpo en JSON.">
+  <img src="assets/semana-10/peticion-respuesta.svg" alt="Una herramienta cliente envía una petición con método, dirección, encabezados y cuerpo a un sistema ficticio, que devuelve una respuesta con código de estado y cuerpo en JSON." loading="lazy" decoding="async">
+  <figcaption>Toda conversación entre sistemas es una petición y una respuesta.</figcaption>
+</figure>
+<h3 id="capitulo-2-2">2.2 Métodos y códigos de estado</h3>
+<p>El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110, que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-2">
+  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Si lo repites&#39;;">
+    <caption id="tbl-w10-2">Tabla 2. Métodos HTTP y qué pasa al repetirlos</caption>
+    <thead><tr><th scope="col">Método</th><th scope="col">Qué hace</th><th scope="col">Si lo repites</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Endpoint</th><td>La dirección (URL) del recurso</td><td><a href="https://api.ejemplo.cl/v1/sucursales">https://api.ejemplo.cl/v1/sucursales</a></td></tr>
-      <tr><th scope="row">Método</th><td>Qué se quiere hacer</td><td>GET para leer, POST para crear, PUT o PATCH para modificar, DELETE para borrar</td></tr>
-      <tr><th scope="row">Encabezados</th><td>Información adicional, como credenciales</td><td>Authorization: Bearer [clave]</td></tr>
-      <tr><th scope="row">Cuerpo</th><td>Los datos que se envían (en POST o PUT)</td><td>Un JSON con los datos de un formulario</td></tr>
-      <tr><th scope="row">Código de estado</th><td>Cómo le fue a la petición</td><td>200 bien; 201 creado; 400 petición mal hecha; 401 sin autenticar; 403 sin permiso; 404 no existe; 429 demasiadas peticiones; 500 error del servidor</td></tr>
+      <tr><th scope="row">GET</th><td>Pide datos</td><td>Mismo efecto</td></tr>
+      <tr><th scope="row">POST</th><td>Envía datos nuevos</td><td>Puede duplicar</td></tr>
+      <tr><th scope="row">PUT</th><td>Reemplaza</td><td>Mismo efecto</td></tr>
+      <tr><th scope="row">PATCH</th><td>Modifica en parte</td><td>No garantizado</td></tr>
+      <tr><th scope="row">DELETE</th><td>Elimina</td><td>Mismo efecto</td></tr>
     </tbody>
   </table>
 </div>
-<p>Regla para leer códigos: los que empiezan con 2 son éxito, con 4 son error de quien pide y con 5 son error de quien responde. Cuando un flujo falla, el código de estado es la primera pista.</p>
-<h3 id="capitulo-2-2">2.2 Autenticación y claves</h3>
-<p>Casi todas las APIs exigen identificarse, normalmente con una <strong>clave de API</strong> o un <strong>token</strong>. Una clave es como una contraseña: quien la tiene actúa en tu nombre. Nunca se pega en un chat, un documento compartido ni en el código que se publica.</p>
-<h3 id="capitulo-2-3">2.3 Las APIs en la banca chilena</h3>
-<p>El ejemplo más cercano es el <strong>Sistema de Finanzas Abiertas</strong> de la Ley Fintec (Ley 21.521), regulado por la NCG 514 de la CMF. Su idea es que, con consentimiento del cliente, las instituciones intercambien información e inicien pagos mediante APIs estandarizadas. El 1-06-2026 la CMF modificó la norma, incorporó un anexo técnico con las especificaciones de las APIs y fijó una implementación gradual, con fases que entran en vigor desde julio de 2027.</p>
+<p>El código de estado se lee por su primera cifra: 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor. Útiles: 200, 201, 204, 400, 404, 500, 502 y 503.</p>
+<p>401 y 403 se confunden. 401 significa que faltan credenciales válidas o son inválidas. 403 significa que el servidor sabe quién eres y no te deja pasar; autenticarte de nuevo no cambia nada. El 429 indica demasiadas peticiones, y el encabezado Retry-After puede decir cuánto esperar, por ejemplo Retry-After: 120.</p>
+<p>Caso ficticio: la consulta por Camila devuelve 404 si el número no existe, 401 si la clave de prueba venció y 403 si esa clave no permite ver clientes.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="http-explainer" aria-labelledby="sim-http-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Lector de peticiones y respuestas HTTP (Cap. 2.2)</span>
+  <h3 id="sim-http-title">Interpreta peticiones, códigos de estado y qué hacer después</h3>
+  <p class="lab-prompt">Revisa los ocho escenarios ficticios (en algunos hay dos intentos seguidos) del Banco Austral Ficticio (API de prueba <code>api.ejemplo.test</code>). Para cada uno, interpreta qué hizo la petición, qué significa el código de respuesta y qué corresponde hacer a continuación. Además, uno de los escenarios expone una clave de API en la URL como mala práctica: encuéntrala y márcala.</p>
+  <p data-http-notice role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <div data-http-scenarios style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+  <p data-http-score style="margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);"></p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-http-check style="max-width:100%; white-space:normal;">Revisar respuestas</button>
+    <button type="button" class="btn-secondary" data-http-reset style="max-width:100%; white-space:normal;">Reiniciar respuestas</button>
+    <button type="button" class="btn-primary" data-http-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-http-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-http-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo en Markdown</summary>
+    <pre data-http-trace tabindex="0" aria-label="Resultado del laboratorio en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<h3 id="capitulo-2-3">2.3 Autenticación y claves</h3>
+<p>Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP, una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens van fuera de la URL.</p>
+<p>Un token Bearer funciona como una llave: quien lo posee puede usarlo. Se envía como Authorization: Bearer seguido del token, siempre sobre TLS, el cifrado de la conexión. Debería durar una hora o menos y no ponerse en la URL, porque queda en registros.</p>
+<p>OAuth 2.0 permite que una aplicación obtenga acceso limitado a un servicio con un token, sin conocer tu usuario ni tu contraseña. El esquema Basic solo codifica en Base64, que es reversible: sin HTTPS no protege nada.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un flujo que consulta una API devuelve 401. Otro devuelve 429. ¿Qué significa cada uno y qué revisarías?</p></div>
+  <div class="details-body"><p>una clave de prueba recibe un 403 al pedir los datos de Camila Rojas. ¿Qué te dice ese código y por qué volver a iniciar sesión no lo arreglaría?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Un 403 indica que el servidor reconoció tus credenciales pero no te dio permiso sobre ese recurso, a diferencia de un 401 por credenciales ausentes o inválidas. Volver a iniciar sesión no otorga permisos nuevos; revisa qué rol o alcance tiene asignada la clave.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -164,28 +273,53 @@
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Webhooks: que el sistema avise</h2>
 
-<p>Hay dos formas de enterarse de que algo pasó en otro sistema:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-2">
-  <table style="--label-2:&#39;Consulta periódica (polling)&#39;;--label-3:&#39;Webhook&#39;;">
-    <caption id="tbl-w10-2">Tabla 2. Webhooks: que el sistema avise</caption>
-    <thead><tr><th scope="col">Criterio</th><th scope="col">Consulta periódica (polling)</th><th scope="col">Webhook</th></tr></thead>
+
+<h3 id="capitulo-3-1">3.1 Preguntar cada tanto o recibir un aviso</h3>
+<p>Hay dos maneras de enterarte de que algo cambió en otro sistema. Una es preguntar cada cierto tiempo, lo que se llama sondeo o polling. La otra es un webhook: una dirección web tuya que el otro sistema llama cuando tiene un dato nuevo.</p>
+<p>En Make, un disparador de sondeo pregunta al servicio según el horario que definas; si no hay datos nuevos, esa ejecución no trae bundles, los paquetes de datos. Un disparador instantáneo usa un webhook. Según Make Academy, un escenario programado gasta créditos en cada ejecución aunque no haya datos; el de webhook, solo cuando llega un evento.</p>
+<p>Caso ficticio: el Banco Andino (ficticio) quiere registrar cada solicitud de la clienta ficticia Camila Rojas. Preguntar cada cinco minutos sirve, pero casi todas las revisiones vuelven vacías. Con un webhook, el flujo corre solo cuando hay una solicitud.</p>
+<div class="yt-facade" data-yt-id="qS-ag-QLcKI" data-yt-title="¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: ¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori">
+    <img src="https://i.ytimg.com/vi/qS-ag-QLcKI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español · 8:00</span>
+  </button>
+  <div class="yt-meta">
+    <strong>¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori</strong>
+    <p>audio en español; compara preguntar cada tanto con recibir un aviso y muestra una URL de webhook en Make (desde 02:40), según sus capítulos. La pantalla no se verificó. Ojo: la interfaz es de 2025 y puede diferir</p>
+  </div>
+</div>
+<h3 id="capitulo-3-2">3.2 Anatomía de un webhook</h3>
+<p>Un webhook es una petición HTTP, como las del capítulo 2, que el emisor envía a tu dirección con un cuerpo, normalmente JSON, que describe el evento. Tu lado debe responder con un 2xx para confirmar recepción.</p>
+<p>Si el escenario no tiene un módulo Webhook response, Make responde 200 con el texto Accepted apenas encola el aviso. Responde 400 si la cola está llena y 429 si llegan demasiadas solicitudes. Cada webhook tiene su propia cola, y uno sin escenario conectado por un tiempo se desactiva con un 410 Gone. Las cifras cambian: revísalas en la ayuda de Make el día que lo uses.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-3">
+  <table style="--label-2:&#39;Plazo para responder&#39;;--label-3:&#39;Reintentos&#39;;--label-4:&#39;Firma&#39;;">
+    <caption id="tbl-w10-3">Tabla 3. Cómo lo tratan tres servicios (documentación al 07-12-2026)</caption>
+    <thead><tr><th scope="col">Servicio</th><th scope="col">Plazo para responder</th><th scope="col">Reintentos</th><th scope="col">Firma</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Cómo funciona</th><td>Tu flujo pregunta cada cierto tiempo: &quot;¿hay algo nuevo?&quot;</td><td>El otro sistema te avisa enviando una petición a una URL tuya cuando ocurre el evento</td></tr>
-      <tr><th scope="row">Analogía</th><td>Revisar el buzón cada hora</td><td>Que el cartero toque el timbre</td></tr>
-      <tr><th scope="row">Velocidad</th><td>Con retraso, según la frecuencia</td><td>Casi en tiempo real</td></tr>
-      <tr><th scope="row">Costo</th><td>Consume peticiones aunque no haya nada nuevo; puede agotar los límites de la API</td><td>Solo hay tráfico cuando pasa algo</td></tr>
-      <tr><th scope="row">Cuándo conviene</th><td>Cuando necesitas el dato de vez en cuando, o el sistema no ofrece webhooks</td><td>Cuando necesitas reaccionar rápido o vigilas muchos recursos</td></tr>
+      <tr><th scope="row">GitHub</th><td>2XX en 10 segundos</td><td>No reentrega sola</td><td>X-Hub-Signature-256</td></tr>
+      <tr><th scope="row">Stripe</th><td>2xx rápido, antes de la lógica pesada</td><td>Hasta 3 días (modo real)</td><td>Stripe-Signature</td></tr>
+      <tr><th scope="row">Slack</th><td>2xx en 3 segundos</td><td>3 veces: casi de inmediato, 1 y 5 min</td><td>Signing Secret</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: documentación de GitHub sobre webhooks y centro de ayuda de Make. Verificado el 22-11-2026.</p>
-<p>En Make, los disparadores que funcionan con webhook aparecen marcados como <strong>instantáneos</strong>; los demás consultan periódicamente. Un <strong>webhook personalizado</strong> te da una URL que acepta cualquier dato, útil para conectar un formulario o recibir datos de otra herramienta.</p>
-<div class="study-note"><p><strong>RIESGO DE LOS WEBHOOKS</strong></p><p>La URL de un webhook es una puerta de entrada: cualquiera que la conozca puede enviarle datos y disparar tu flujo. Trátala como un secreto, valida lo que llega y no la publiques.</p></div>
+<h3 id="capitulo-3-3">3.3 Verificar quién llama</h3>
+<p>La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.</p>
+<p>GitHub pide comparar la firma en tiempo constante, nunca con una igualdad común, y guardar el secreto fuera del código. Stripe tolera por defecto 5 minutos de diferencia en el sello de tiempo para frenar repeticiones; Slack pide rechazar los avisos cuyo sello difiera en más de 5 minutos. Sin verificar, un atacante podría enviar eventos falsos.</p>
+<p>Para Make, Make Academy recomienda mantener en secreto la URL del webhook y compartirla solo con socios y servicios de confianza. Esa URL es la única barrera. Además, lo que llega se guarda siempre en la cola de Make, incluso con la opción de datos confidenciales. Por eso el entregable usa solo datos ficticios.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Quieres que un flujo reaccione cada vez que alguien responde un formulario de inscripción a un taller. ¿Webhook o consulta periódica? ¿Por qué?</p></div>
+  <div class="details-body"><p>si la dirección del webhook del Banco Andino (ficticio) apareciera en un chat, ¿qué podría hacer un tercero y qué cuidado tomarías antes de usar datos reales?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Según Make Academy, la URL de un webhook personalizado es la única barrera de entrada: quien la tenga podría enviar eventos falsos al escenario. Antes de pensar en datos reales, protege esa dirección como un secreto, verifica el origen cuando el emisor firme con HMAC y usa datos ficticios en el curso.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -195,20 +329,104 @@
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. JSON: el formato de los datos</h2>
 
-<p><strong>JSON</strong> es un formato de texto liviano para representar datos estructurados. Es lo que viaja en el cuerpo de la mayoría de las peticiones y respuestas de una API. Tiene solo tres piezas:</p>
-<ul>
-<li><strong>Objeto:</strong> pares nombre y valor entre llaves { }.</li>
-<li><strong>Lista (arreglo):</strong> valores ordenados entre corchetes [ ].</li>
-<li><strong>Valor:</strong> texto entre comillas, número, true, false, null, otro objeto u otra lista.</li>
-</ul>
-<p>Ejemplo ficticio de la respuesta de una API de sucursales:</p>
-<div class="study-note"><p><strong>JSON DE EJEMPLO</strong></p><p>{ &quot;region&quot;: &quot;Metropolitana&quot;, &quot;total&quot;: 2, &quot;sucursales&quot;: [ { &quot;nombre&quot;: &quot;Sucursal Ejemplo Centro&quot;, &quot;atiende_sabado&quot;: false, &quot;servicios&quot;: [&quot;caja&quot;, &quot;plataforma&quot;] }, { &quot;nombre&quot;: &quot;Sucursal Ejemplo Oriente&quot;, &quot;atiende_sabado&quot;: true, &quot;servicios&quot;: [&quot;caja&quot;] } ] }</p></div>
-<p>Para leerlo: el objeto principal tiene tres campos; &quot;sucursales&quot; es una lista de dos objetos; cada uno tiene una lista de servicios. En una herramienta de automatización, la ruta al nombre de la primera sucursal se escribe de forma parecida a sucursales[1].nombre (la notación exacta cambia según la herramienta).</p>
+
+<h3 id="capitulo-4-1">4.1 Objetos, listas y valores</h3>
+<p>JSON es un formato de texto para intercambiar datos entre sistemas. Un objeto reúne pares de nombre y valor entre llaves. Cada nombre identifica un campo, por lo que el orden de los campos dentro de un objeto da lo mismo. Un arreglo, o lista, reúne valores entre corchetes y conserva el orden en que aparecen.</p>
+<p>Un valor también puede ser una cadena de texto, un número, un booleano o null. El booleano expresa verdadero o falso con true o false. Null representa un valor nulo explícito. Puedes anidar un objeto dentro de otro o guardar varios objetos en una lista.</p>
+<p>Imagina que el Banco Andino, ficticio, recibe un aviso de prueba sobre la clienta ficticia Camila Rojas. El aviso trae un objeto cliente con su nombre y una lista productos, donde cada producto ocupa una posición. Ese mensaje podría ser {&quot;cliente&quot;:{&quot;nombre&quot;:&quot;Camila Rojas&quot;,&quot;productos&quot;:[{&quot;nombre&quot;:&quot;Cuenta de prueba&quot;}]},&quot;requiereRevision&quot;:true,&quot;observacion&quot;:null}.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-4">
+  <table style="--label-2:&#39;Ejemplo ficticio&#39;;--label-3:&#39;Cómo leerlo&#39;;">
+    <caption id="tbl-w10-4">Tabla 4. Cómo leer los tipos de datos de un aviso JSON</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Ejemplo ficticio</th><th scope="col">Cómo leerlo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Objeto</th><td>{&quot;nombre&quot;:&quot;Camila Rojas&quot;}</td><td>Conjunto de campos</td></tr>
+      <tr><th scope="row">Arreglo</th><td>[&quot;Cuenta de prueba&quot;,&quot;Tarjeta de prueba&quot;]</td><td>Lista en orden</td></tr>
+      <tr><th scope="row">Cadena</th><td>&quot;Camila Rojas&quot;</td><td>Texto entre comillas dobles</td></tr>
+      <tr><th scope="row">Número</th><td>2</td><td>Valor numérico</td></tr>
+      <tr><th scope="row">Booleano</th><td>true</td><td>Verdadero</td></tr>
+      <tr><th scope="row">Null</th><td>null</td><td>Valor nulo explícito</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="yt-facade" data-yt-id="YYfediyCwAU" data-yt-title="Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti">
+    <img src="https://i.ytimg.com/vi/YYfediyCwAU/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español · 10:02</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti</strong>
+    <p>audio en español sobre la estructura de JSON. La pantalla no se verificó. Ojo: es de 2022</p>
+  </div>
+</div>
+<h3 id="capitulo-4-2">4.2 Rutas y mapeo</h3>
+<p>Una ruta describe cómo llegar a un dato dentro de una estructura. Si usas puntos para separar niveles, cliente.nombre te lleva al campo nombre dentro de cliente. En la notación del ejemplo, cliente.productos[0].nombre apunta al nombre del primer producto, porque la numeración de esa lista empieza en cero; otras herramientas pueden numerar distinto, así que revisa cómo lo hace la que uses. En cambio, cliente.productos apunta a la lista completa.</p>
+<p>En Make, el mapeo indica qué dato de un módulo de origen, es decir, un paso del flujo, se usa en cada campo del módulo de destino. Para escribir el nombre de Camila en una fila de prueba, seleccionas el campo nombre dentro de cliente como origen. Puedes ejecutar solo el módulo de origen con Run this module only y revisar su bundle de salida, el contenedor con los datos que devolvió. El módulo siguiente recibe los datos que le asignaste en su bundle de entrada.</p>
+<p>Si necesitas procesar los productos uno por uno, un iterador convierte cada elemento de la lista en un bundle separado. Si después necesitas reunir varios bundles en uno, puedes usar un agregador de arreglo. Elige según necesites una fila por producto o un solo registro con todos.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="json-explorer" aria-labelledby="sim-json-title" style="min-width:0;">
+  <span class="lab-kicker">Laboratorio interactivo · Explorador de JSON</span>
+  <h3 id="sim-json-title">Lee un JSON, navega su árbol y encuentra la ruta de cada dato</h3>
+  <p class="lab-prompt">Caso ficticio: el pedido de una clienta de un banco ficticio. Edita el JSON, mira si es válido, recorre el árbol y escribe rutas como cliente.contacto.correo o productos[0].nombre. Al final, completa el mini-desafío de mapeo: la ruta de cuatro campos de destino. Usa estas herramientas solo en tu computador personal, con datos ficticios.</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="json-input" style="display:block; font-weight:650;">JSON del pedido (editable)</label>
+    <textarea id="json-input" data-json-input rows="14" spellcheck="false" maxlength="6000" aria-describedby="json-validity" style="display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem; resize:vertical; overflow-wrap:anywhere;"></textarea>
+    <p id="json-validity" data-json-validity style="margin:0.5rem 0 0; padding:0.6rem 0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-weight:650; color:var(--ink-primary);"></p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-start:0.6rem;">
+      <button type="button" class="btn-secondary" data-json-example="coma">Cargar ejemplo con error: coma final</button>
+      <button type="button" class="btn-secondary" data-json-example="comillas">Cargar ejemplo con error: comillas simples</button>
+      <button type="button" class="btn-secondary" data-json-example="llave">Cargar ejemplo con error: falta una llave</button>
+      <button type="button" class="btn-secondary" data-json-example="valido">Restaurar el pedido válido</button>
+    </div>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Árbol del JSON</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Cada línea indica la clave, su tipo (string, number, boolean, null, objeto o lista) y su valor. Pulsa una línea para usar su ruta.</p>
+  <ul data-json-tree style="list-style:none; margin:0 0 1rem; padding:0.5rem; min-width:0; max-height:22rem; overflow:auto; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);"></ul>
+
+  <h4 style="margin:0 0 0.5rem;">Buscar por ruta</h4>
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="json-path" style="display:block; font-weight:650;">Ruta</label>
+    <p id="json-path-hint" style="margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;">Claves separadas por punto e índices de lista entre corchetes, desde 0. Ejemplo: productos[0].nombre</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;">
+      <input type="text" id="json-path" data-json-path maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="json-path-hint json-path-result" style="flex:1 1 14rem; box-sizing:border-box; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;">
+      <button type="button" class="btn-primary" data-json-path-btn>Buscar</button>
+    </div>
+    <p id="json-path-result" data-json-path-result style="margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);"></p>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Mini-desafío de mapeo</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Escribe la ruta que entrega el dato que necesita cada campo de destino. Las rutas se validan contra el pedido de ejemplo original, aunque hayas editado el JSON de arriba.</p>
+  <div data-json-map style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;"></div>
+  <p data-json-map-score style="margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;"></p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-json-map-check>Revisar mapeo</button>
+    <button type="button" class="btn-primary" data-json-copy>Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-json-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-json-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo (copiable)</summary>
+    <pre data-json-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<h3 id="capitulo-4-3">4.3 Errores comunes</h3>
+<p>Las cadenas y los nombres de campo usan comillas dobles. Separa los elementos con comas, pero después del último no pongas coma: cierra directamente con la llave o el corchete. JSON no admite comillas simples ni comentarios, y tampoco los valores undefined y NaN. Para intercambiar datos entre sistemas se usa UTF-8, la codificación que permite representar caracteres como la ñ y las tildes.</p>
+<p>Si un dato aparece vacío en el destino, primero revisa el texto recibido y luego la ruta. Un JSON válido puede traer un campo escrito distinto al esperado o con valor null. Usa nombres únicos dentro de cada objeto para que el dato se pueda interpretar sin ambigüedad.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>En el JSON de ejemplo, ¿cómo saber cuántas sucursales atienden el sábado? ¿Qué tipo de valor es &quot;atiende_sabado&quot;?</p></div>
+  <div class="details-body"><p>si necesitas guardar el nombre del primer producto de Camila, ¿qué ruta usarías y qué revisarías en la salida del módulo de origen?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Recuerda que en un arreglo los elementos siguen un orden y el primero corresponde a la primera posición; si vas a mapear ese campo en Make, ejecuta primero Run this module only en el módulo de origen para ver la ruta exacta y el bundle devuelto.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -219,36 +437,68 @@
   <h2>5. Make: el primer escenario</h2>
 
 
-<h3 id="capitulo-5-1">5.1 Conceptos</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-3">
-  <table style="--label-2:&#39;Qué es&#39;;">
-    <caption id="tbl-w10-3">Tabla 3. Make: el primer escenario</caption>
-    <thead><tr><th scope="col">Concepto</th><th scope="col">Qué es</th></tr></thead>
+<h3 id="capitulo-5-1">5.1 Escenario, módulos y operaciones</h3>
+<p>En Make, un escenario es el flujo que defines para recibir y procesar datos. Un módulo es un paso del flujo. En un caso ficticio del Banco Andino, un módulo recibe el aviso de una solicitud de prueba de Camila Rojas y otro escribe el resultado en un registro de prueba. Arma el ejercicio en tu computador personal, con una cuenta de prueba y datos ficticios.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-5">
+  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Uso ficticio&#39;;">
+    <caption id="tbl-w10-5">Tabla 5. Tipos de módulos y su papel en el escenario</caption>
+    <thead><tr><th scope="col">Tipo</th><th scope="col">Qué hace</th><th scope="col">Uso ficticio</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Escenario</th><td>El flujo completo, con sus módulos conectados</td></tr>
-      <tr><th scope="row">Módulo</th><td>Un paso: disparador, búsqueda, acción o transformación en una aplicación</td></tr>
-      <tr><th scope="row">Conexión</th><td>La autorización guardada para usar una cuenta (por ejemplo, tu Gmail personal)</td></tr>
-      <tr><th scope="row">Bundle</th><td>El paquete de datos que un módulo recibe o produce</td></tr>
-      <tr><th scope="row">Mapeo</th><td>Indicar qué dato de un módulo va a qué campo del siguiente</td></tr>
-      <tr><th scope="row">Operación y crédito</th><td>Cada actividad del escenario es una operación; los créditos son lo que se paga por ellas</td></tr>
+      <tr><th scope="row">Disparador</th><td>Inicia el flujo al detectar o recibir un evento</td><td>Recibir el aviso de solicitud</td></tr>
+      <tr><th scope="row">Búsqueda</th><td>Encuentra datos que cumplen un criterio</td><td>Buscar una solicitud por su identificador</td></tr>
+      <tr><th scope="row">Acción</th><td>Ejecuta una tarea en el destino</td><td>Escribir el resultado de prueba</td></tr>
+      <tr><th scope="row">Universal</th><td>Hace una petición a una API, la interfaz de otro sistema</td><td>Consultar un servicio de prueba sin módulo específico</td></tr>
     </tbody>
   </table>
 </div>
-<p>Al 22-11-2026, el plan gratuito de Make incluye 1.000 créditos al mes; los planes pagados son Core, Pro, Teams y Enterprise. Revisa los límites vigentes antes de diseñar un flujo que corra muchas veces.</p>
-<h3 id="capitulo-5-2">5.2 Anatomía de un flujo de punta a punta</h3>
-<ol>
-<li><strong>Disparador:</strong> qué inicia el flujo (un webhook, un formulario, una hora fija).</li>
-<li><strong>Transformación:</strong> limpiar, filtrar o enriquecer los datos; aquí puede entrar un modelo de IA.</li>
-<li><strong>Decisión:</strong> filtros o rutas según una condición.</li>
-<li><strong>Acción:</strong> qué se hace al final (escribir en una planilla, enviar un aviso).</li>
-<li><strong>Manejo de errores:</strong> qué pasa si un paso falla (se profundiza en la semana 11).</li>
-</ol>
-<p>Ejemplo para el entregable, con datos ficticios: un formulario de inscripción a un taller de IA dispara un webhook; Make limpia el nombre y el área, filtra los inscritos de áreas no habilitadas, agrega una fila en una planilla de Google y te envía un resumen diario a tu correo personal.</p>
+<p>Una operación es una ejecución de un módulo, ya sea para revisar si hay datos nuevos o para procesarlos. Los créditos son la unidad de facturación de Make. Por defecto, una operación equivale a un crédito, y el número de operaciones sigue sirviendo para medir la actividad. En la pestaña History, el historial de ejecuciones, puedes revisar el estado, la duración, las operaciones, los créditos y el detalle de los datos procesados.</p>
+<p>Make procesa de a uno los bundles, los contenedores de datos que pasan entre módulos. Si el primer módulo no entrega ninguno, el escenario termina ahí. El aviso que entrega alimenta el paso siguiente.</p>
+<div class="yt-facade" data-yt-id="MAVKj-5kf1Q" data-yt-title="Make tutorial en español: tu primera automatización con IA | IA PARA PYMES" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Make tutorial en español: tu primera automatización con IA | IA PARA PYMES">
+    <img src="https://i.ytimg.com/vi/MAVKj-5kf1Q/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español · 11:35</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Make tutorial en español: tu primera automatización con IA | IA PARA PYMES</strong>
+    <p>audio en español sobre un primer escenario en Make (disparador, conexión, filtro, historial y programación), según su descripción. La pantalla no se verificó y usa Google Forms, Sheets y Gmail: en tu entregable usa solo datos ficticios y cuentas propias de prueba</p>
+  </div>
+</div>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Un escenario de Make: disparador por webhook, lectura de datos, filtro y un router con dos ramas, con una línea de manejo de errores debajo.">
+  <img src="assets/semana-10/escenario-make.svg" alt="Un escenario de Make: disparador por webhook, lectura de datos, filtro y un router con dos ramas, con una línea de manejo de errores debajo." loading="lazy" decoding="async">
+  <figcaption>Cada módulo que se ejecuta cuenta para el consumo del plan.</figcaption>
+</figure>
+<h3 id="capitulo-5-2">5.2 Disparadores y programación</h3>
+<p>El disparador determina cómo se inicia el flujo. Un webhook es un aviso que un sistema envía a una dirección cuando ocurre un evento. Un disparador de sondeo consulta si hay novedades según un horario.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-6">
+  <table style="--label-2:&#39;Cuándo corre&#39;;--label-3:&#39;Cuándo usarla en el caso ficticio&#39;;">
+    <caption id="tbl-w10-6">Tabla 6. Formas de iniciar una ejecución de prueba</caption>
+    <thead><tr><th scope="col">Modalidad</th><th scope="col">Cuándo corre</th><th scope="col">Cuándo usarla en el caso ficticio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Inmediata</th><td>Al llegar el aviso, con un disparador compatible</td><td>Si quieres procesar cada solicitud al recibirla</td></tr>
+      <tr><th scope="row">Programada</th><td>Según un horario definido</td><td>Si quieres revisar novedades en momentos acordados</td></tr>
+      <tr><th scope="row">Bajo demanda</th><td>Cuando inicias el escenario a mano</td><td>Si quieres observar una ejecución de prueba</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La programación admite intervalos, una ejecución única o días hábiles, entre otras opciones. El intervalo mínimo depende del plan. Si eliges sondeo, una revisión sin novedades puede terminar sin bundles, así que revisa el historial para distinguirla de una ejecución que sí procesó un aviso.</p>
+<h3 id="capitulo-5-3">5.3 Mapeo, filtros y routers</h3>
+<p>El mapeo asigna datos de un módulo de origen a los campos que necesita el destino. Para el registro de prueba, mapea el identificador de la solicitud al campo de identificador y la decisión al de resultado. Un filtro es una condición que se aplica entre dos módulos. Si el aviso carece de identificador, un filtro que exija ese dato puede detenerlo en la ruta de escritura.</p>
+<p>Un router divide el flujo en ramas que Make evalúa en orden. Puedes definir una rama que escriba las solicitudes completas y otra que avise cuando falte el identificador. Define condiciones distintas para que cada aviso tome la ruta prevista. Una ruta de reserva, llamada fallback, recibe los avisos que no calzan en ninguna de las otras ramas.</p>
+<p>Prueba primero un aviso completo y luego uno sin identificador. En el historial, comprueba qué módulos recibieron datos y qué resultado quedó en el destino de prueba.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>En ese ejemplo, ¿qué módulo es el disparador, dónde está la decisión y qué pasa si la planilla no está disponible?</p></div>
+  <div class="details-body"><p>si llega una solicitud sin identificador, ¿qué condición pondrías en la rama de escritura y cómo comprobarías que solo corrió la rama de aviso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>En la línea hacia la rama de escritura puedes filtrar por la existencia del identificador (operador de existe/no existe) para detener los bundles sin ID, y en la pestaña History revisas qué módulos ejecutaron operaciones para confirmar que solo corrió la rama del aviso.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -256,15 +506,45 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Uso responsable desde esta semana</h2>
+  <h2>6. Errores, reintentos y límites</h2>
 
-<ul>
-<li>Make se usa con cuentas personales y datos ficticios; no se conectan cuentas ni datos del banco.</li>
-<li>Las claves de API y las URLs de webhook son secretos: no se comparten ni se pegan en chats.</li>
-<li>Cada conexión se autoriza con los permisos mínimos y se revoca cuando no se usa.</li>
-<li>Antes de activar un flujo, estima cuántos créditos consumirá.</li>
-</ul>
-<div class="chapter-footer">
+
+<h3 id="capitulo-6-1">6.1 Manejo de errores</h3>
+<p>Un manejador de errores define qué hace Make si falla un módulo. En el caso ficticio del Banco Andino, si falta un campo necesario en el aviso de Camila Rojas, repetir el envío con los mismos datos dejaría el campo vacío. Si el destino está temporalmente ocupado, evalúa un reintento, es decir, volver a intentar la acción.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-7">
+  <table style="--label-2:&#39;Efecto&#39;;--label-3:&#39;Estado&#39;;">
+    <caption id="tbl-w10-7">Tabla 7. Qué hace cada directivo de error en Make</caption>
+    <thead><tr><th scope="col">Directivo</th><th scope="col">Efecto</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Skip</th><td>Omite el bundle fallido y sigue con los restantes</td><td>Success</td></tr>
+      <tr><th scope="row">Retry</th><td>Guarda el fallo para reintentar y deja que el flujo siga</td><td>Warning</td></tr>
+      <tr><th scope="row">Resume</th><td>Sustituye la salida del paso fallido y sigue</td><td>Success</td></tr>
+      <tr><th scope="row">Commit</th><td>Detiene el flujo y conserva lo procesado</td><td>Warning</td></tr>
+      <tr><th scope="row">Rollback</th><td>Detiene el flujo y revierte lo que admiten los módulos transaccionales</td><td>Error</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Un bundle es el contenedor de datos de un paso. Un módulo transaccional admite revertir sus cambios cuando corresponde. Si el escenario carece de un manejador y está desactivado el guardado de ejecuciones incompletas, Make aplica Rollback. Si los errores se repiten, el escenario puede desactivarse.</p>
+<p>La opción Store incomplete executions guarda el estado del fallo para revisarlo o resolverlo a mano. Viene desactivada y debe estar activa para usar Retry. Si falla el primer módulo, Make solo guarda esa ejecución incompleta cuando ese módulo tiene un manejador Retry. En textos antiguos puedes encontrar Ignore y Break, que parecen corresponder a Skip y Retry, respectivamente.</p>
+<h3 id="capitulo-6-2">6.2 Límites del plan y de las APIs</h3>
+<p>Revisa los créditos del plan de Make y la capacidad de la cola de avisos pendientes. Revisa también el límite de peticiones de la API, la interfaz con la que consultas al otro sistema. Las condiciones de los planes pueden cambiar, así que revisa la página oficial el día que uses Make.</p>
+<p>Si la API devuelve 429, recibió demasiadas peticiones. La respuesta puede traer Retry-After, un encabezado que indica cuántos segundos esperar o a partir de qué fecha y hora volver a intentar. Si lo recibes durante la prueba, usa esa espera antes de consultar otra vez. El webhook de Make, que recibe los avisos, también tiene sus propios límites de tasa y de cola.</p>
+<h3 id="capitulo-6-3">6.3 Duplicados e idempotencia</h3>
+<p>Un mismo aviso puede llegar más de una vez. Stripe, por ejemplo, advierte que puede entregar eventos repetidos y fuera de orden. Para el registro ficticio, guarda el identificador del evento procesado y búscalo antes de volver a escribir. Si ya está registrado como procesado, omite la escritura repetida.</p>
+<p>La idempotencia significa que enviar varias veces la misma petición tiene el mismo efecto previsto que enviarla una sola vez. GET, PUT y DELETE tienen esa propiedad. Con POST puedes crear dos registros si el primer intento alcanzó a escribir antes de que fallara la respuesta. Antes de reintentarlo, comprueba si el registro quedó guardado.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>si el destino da error después de recibir un POST y luego llega el mismo aviso, ¿qué comprobarías antes de volver a escribir?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Como POST no es idempotente y un webhook puede entregar el mismo evento más de una vez, reintentar sin verificar puede duplicar el registro; revisa primero en History si el primer envío llegó a ejecutarse o registra los ID de evento procesados antes de escribir.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -272,47 +552,248 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Glosario</h2>
+  <h2>7. Seguridad y datos en una automatización</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
-  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (12)</button>
-</div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-4" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w10-4">Tabla 4. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+
+<h3 id="capitulo-7-1">7.1 Conexiones y credenciales</h3>
+<p>Una automatización actúa en tu nombre sin que estés mirando, así que las llaves que usa importan tanto como el flujo. En Make, una conexión vincula la herramienta con una aplicación externa; si queda mal protegida, quien la use actúa con los permisos de esa cuenta.</p>
+<p>El principio central es el mínimo privilegio: cada usuario o proceso recibe solo el acceso necesario para su tarea, según el NIST.</p>
+<p>OWASP recomienda centralizar los secretos (claves, tokens, contraseñas), rotarlos, no escribirlos en el código, no registrarlos y preferir credenciales de vida corta. Las claves y los tokens nunca van en la URL, porque quedan en los registros del servidor, y todo viaja por HTTPS. La URL de un webhook de Make también es un secreto: Make Academy pide mantenerla en reserva y compartirla solo con socios y servicios de confianza.</p>
+<p class="study-caption">Caso ficticio: en Banco Andino, una analista pega en un chat de equipo la URL del webhook de su escenario de prueba. Desde ese momento, cualquiera que lea el chat puede enviar datos a su flujo. Corresponde tratar la URL como una contraseña: reemplazarla y compartirla solo con quien la necesite.</p>
+<h3 id="capitulo-7-2">7.2 Qué datos pasan por un tercero</h3>
+<p>Cuando usas Make, tus datos viajan por una empresa externa. Los datos que llegan a un webhook se guardan siempre en la cola de Make, incluso con la opción de datos confidenciales. Según la ayuda de Make, los registros duran 3 días (30 en el plan Enterprise); revisa esa cifra el día que lo uses.</p>
+<p>Además, el historial del escenario guarda los bundles procesados, durante un tiempo que depende del plan. Un dato que pasó una sola vez puede quedar visible en dos lugares. Por eso el entregable usa solo datos ficticios, en tu computador personal y con una cuenta de prueba, nunca el equipo del banco ni datos de clientes.</p>
+<p>Antes de construir, pregúntate qué campos necesita el flujo de verdad: si basta el estado de una solicitud, no envíes el nombre de la clienta.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Seis riesgos de una automatización, cada uno con su control: webhook sin protección, credenciales con demasiado permiso, datos de más, errores sin aviso, duplicados y consumo sin tope.">
+  <img src="assets/semana-10/riesgos-automatizacion.svg" alt="Seis riesgos de una automatización, cada uno con su control: webhook sin protección, credenciales con demasiado permiso, datos de más, errores sin aviso, duplicados y consumo sin tope." loading="lazy" decoding="async">
+  <figcaption>Cada riesgo se cubre con un control concreto.</figcaption>
+</figure>
+<h3 id="capitulo-7-3">7.3 Riesgos de una automatización sin supervisión</h3>
+<p>El listado de riesgos de APIs de OWASP (2023) incluye dos que sirven aquí. BOLA, o autorización rota a nivel de objeto, ocurre cuando alguien cambia el identificador de un objeto en la petición y accede a datos ajenos. El consumo irrestricto de recursos ocurre cuando no hay límites de tasa, tamaño o gasto, y suben los costos.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-8">
+  <table style="--label-2:&#39;Cómo aparece&#39;;--label-3:&#39;Control&#39;;">
+    <caption id="tbl-w10-8">Tabla 8. Riesgos de un flujo sin supervisión y su control</caption>
+    <thead><tr><th scope="col">Riesgo</th><th scope="col">Cómo aparece</th><th scope="col">Control</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-api"><th scope="row">API</th><td>Reglas para que dos programas se comuniquen e intercambien datos</td></tr>
-      <tr id="glosario-2-rest"><th scope="row">REST</th><td>Estilo de API que usa URLs y métodos HTTP</td></tr>
-      <tr id="glosario-3-endpoint"><th scope="row">Endpoint</th><td>Dirección de un recurso en una API</td></tr>
-      <tr id="glosario-4-metodo-http"><th scope="row">Método HTTP</th><td>Acción solicitada: GET, POST, PUT, PATCH, DELETE</td></tr>
-      <tr id="glosario-5-codigo-de-estado"><th scope="row">Código de estado</th><td>Número que indica el resultado de una petición</td></tr>
-      <tr id="glosario-6-clave-de-api-o-token"><th scope="row">Clave de API o token</th><td>Credencial que identifica a quien hace la petición</td></tr>
-      <tr id="glosario-7-webhook"><th scope="row">Webhook</th><td>Aviso automático que un sistema envía a una URL cuando ocurre un evento</td></tr>
-      <tr id="glosario-8-polling"><th scope="row">Polling</th><td>Consultar periódicamente si hay datos nuevos</td></tr>
-      <tr id="glosario-9-json"><th scope="row">JSON</th><td>Formato de texto para datos estructurados con objetos, listas y valores</td></tr>
-      <tr id="glosario-10-escenario-make"><th scope="row">Escenario (Make)</th><td>Flujo de automatización compuesto por módulos</td></tr>
-      <tr id="glosario-11-mapeo"><th scope="row">Mapeo</th><td>Asignar datos de un paso a los campos del siguiente</td></tr>
-      <tr id="glosario-12-finanzas-abiertas"><th scope="row">Finanzas Abiertas</th><td>Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento</td></tr>
+      <tr><th scope="row">Clave expuesta</th><td>URL o token pegado en un chat</td><td>Reemplazar, compartir lo mínimo</td></tr>
+      <tr><th scope="row">BOLA</th><td>El flujo consulta cualquier ID recibido</td><td>Validar permiso por dato</td></tr>
+      <tr><th scope="row">Consumo excesivo</th><td>Avisos repetidos gastan créditos</td><td>Límites y alertas de gasto</td></tr>
+      <tr><th scope="row">Fallos repetidos</th><td>El escenario puede desactivarse</td><td>Revisar historial y ejecuciones incompletas</td></tr>
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w10-" hidden>
+<p>Revisa con regularidad el historial y las ejecuciones incompletas, que guardan el estado del fallo para resolverlo a mano.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>si compartes por error la URL del webhook de un flujo de prueba, ¿qué harías con ella y qué revisarías en la cola y el historial?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Make Academy advierte mantener secreta la URL del webhook porque cualquiera que la conozca puede enviar datos, y Make igual guarda esos datos entrantes en la cola (3 días de registro, 30 en Enterprise; revisar cifras) y en el historial según el plan. Rotar o reemplazar esa URL de prueba y revisar qué quedó registrado en cola e historial es el primer paso.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. El entregable: flujo de punta a punta en Make</h2>
+
+
+<h3 id="capitulo-8-1">8.1 El caso ficticio</h3>
+<p>El entregable es un flujo de punta a punta en Make: recibe un aviso, lee datos JSON, filtra y escribe o avisa. Lo construyes en tu computador personal, con datos inventados y una cuenta de prueba, nunca en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.</p>
+<p>El caso: Banco Andino, un banco ficticio, recibe avisos de solicitudes de aumento de línea. Cada aviso llega a un webhook con el nombre de la clienta (la ficticia Camila Rojas), el monto pedido y el estado. Tu flujo deja pasar solo las solicitudes pendientes sobre un umbral que defines, y escribe una fila de prueba o avisa a tu propia cuenta. Un aviso de ejemplo: {&quot;cliente&quot;: &quot;Camila Rojas&quot;, &quot;monto&quot;: 1500000, &quot;estado&quot;: &quot;pendiente&quot;}.</p>
+<h3 id="capitulo-8-2">8.2 Diseño del flujo</h3>
+<p>Un escenario procesa los bundles de a uno, módulo tras módulo; si el primer módulo no trae bundles, termina. Con un webhook como disparador, corre solo cuando llega un aviso.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-9">
+  <table style="--label-2:&#39;Pieza de Make&#39;;--label-3:&#39;Qué hace en el caso&#39;;">
+    <caption id="tbl-w10-9">Tabla 9. Diseño del flujo del entregable</caption>
+    <thead><tr><th scope="col">Paso</th><th scope="col">Pieza de Make</th><th scope="col">Qué hace en el caso</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Webhook personalizado</td><td>Recibe el aviso</td></tr>
+      <tr><th scope="row">2</th><td>Mapeo de campos</td><td>Toma cliente, monto y estado</td></tr>
+      <tr><th scope="row">3</th><td>Filtro</td><td>Deja pasar pendientes sobre el umbral</td></tr>
+      <tr><th scope="row">4</th><td>Router</td><td>Separa la ruta principal de la de reserva</td></tr>
+      <tr><th scope="row">5</th><td>Acción final</td><td>Escribe una fila de prueba o avisa</td></tr>
+      <tr><th scope="row">6</th><td>Manejo de errores</td><td>Define qué pasa si el paso 5 falla</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>El filtro es una condición en la línea entre dos módulos: el bundle que no la cumple se detiene allí. El router evalúa sus ramas en orden, una tras otra, y la ruta de reserva recibe lo que no calza. Si el aviso trajera una lista, un iterador la separaría en un bundle por elemento.</p>
+<p>Para los errores, elige un directivo por adelantado: Skip y Resume no detienen el escenario, Retry reintenta, Commit detiene conservando lo hecho y Rollback detiene y revierte. Sin manejo de errores y con las ejecuciones incompletas desactivadas, Make aplica Rollback. Activa &quot;Store incomplete executions&quot; para resolver fallos a mano.</p>
+<h3 id="capitulo-8-3">8.3 Pruebas y revisión de riesgos</h3>
+<p>Prueba con tres avisos inventados: uno que cumple el filtro, uno con estado distinto y uno bajo el umbral. Tras cada prueba, abre el historial y confirma qué bundles pasaron, cuántos créditos gastó la ejecución y por qué se detuvo cada caso. Si algo falla, &quot;Run this module only&quot; muestra qué devolvió el origen. Practica con un ejemplo propio que cambie un campo del aviso.</p>
+<p>Antes de entregar, revisa: la URL del webhook no está compartida; los datos son ficticios; la conexión tiene solo los permisos necesarios; no hay secretos escritos dentro del flujo; y el gasto de créditos es el esperado.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="scenario-review" aria-labelledby="sim-escenario-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Semana 10</span>
+  <h3 id="sim-escenario-title">Revisor de escenarios de automatización</h3>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <p class="lab-prompt">Describe un escenario de Make para un banco ficticio. La pauta asigna un punto por criterio y actualiza los hallazgos al cambiar el plan. Si declaras datos reales o una cuenta del banco, el resultado será «No usar», independiente del puntaje.</p>
+  <p>Realiza el ejercicio en tu computador personal y usa una conexión de prueba con permisos mínimos. Los campos identifican tipos de datos, así que puedes revisar un caso problemático sin ingresar valores reales.</p>
+  <div data-escenario-form role="group" aria-label="Plan del escenario" style="display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;">
+    <div data-escenario-ajustes style="display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0;"></div>
+    <fieldset style="min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <legend>Módulos intermedios en orden de ejecución</legend>
+      <div data-escenario-modulos style="display:grid; gap:0.5rem; grid-template-columns:minmax(0,1fr); min-width:0;"></div>
+    </fieldset>
+    <fieldset style="min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <legend>Campos que pasan por el escenario</legend>
+      <div data-escenario-campos></div>
+    </fieldset>
+    <fieldset style="min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+      <legend>Controles declarados</legend>
+      <div data-escenario-controles></div>
+    </fieldset>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;">
+    <button type="button" class="btn-secondary" data-escenario-ejemplo style="max-width:100%; white-space:normal;">Cargar escenario de ejemplo con problemas</button>
+    <button type="button" class="btn-primary" data-escenario-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <h4>Resultado de la revisión</h4>
+  <p class="lab-feedback" data-escenario-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+  <ol data-escenario-hallazgos hidden></ol>
+  <details data-escenario-detalle style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary>Ver plan y resultado en Markdown</summary>
+    <pre data-escenario-trace tabindex="0" aria-label="Plan y resultado en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<h3 id="capitulo-8-4">8.4 Rúbrica</h3>
+<p>Entregas el flujo, la evidencia de las tres pruebas y la revisión de riesgos, evaluados en escala de 1 a 7.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-10">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Qué se espera&#39;;">
+    <caption id="tbl-w10-10">Tabla 10. Rúbrica del entregable de la semana 10</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué se espera</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Comprensión técnica</th><td>30 %</td><td>Explica aviso, JSON, filtro y router</td></tr>
+      <tr><th scope="row">Funcionamiento</th><td>30 %</td><td>Corre de punta a punta con datos ficticios</td></tr>
+      <tr><th scope="row">Pruebas y errores</th><td>20 %</td><td>Tres pruebas y un directivo de error elegido</td></tr>
+      <tr><th scope="row">Seguridad y datos</th><td>20 %</td><td>Cuenta de prueba, URL secreta, sin datos reales</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>si tu filtro deja pasar un aviso que no debía y un módulo ya escribió la fila, ¿qué revisarías en el historial y qué directivo habrías elegido?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>La pestaña History muestra estado, duración, operaciones, créditos y el detalle por bundle de cada módulo ejecutado. Sin embargo, para revertir acciones en módulos transaccionales ante un fallo habría servido Rollback, porque Skip y Resume siguen adelante y Commit conserva lo ya ejecutado.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Gobierno para un gestor</h2>
+
+
+<h3 id="capitulo-9-1">9.1 La pregunta del comité: dónde viven los datos</h3>
+<p>Cuando propongas automatizar algo, el comité preguntará primero dónde viven los datos. Con Make, los datos viajan por un tercero y quedan en la cola del webhook y en el historial, durante un tiempo que depende del plan. Tres preguntas ordenan la conversación: qué datos entran, dónde se guardan y por cuánto tiempo.</p>
+<p>El Informe Normativo de la CMF de abril de 2026, un documento de consulta y no una norma vigente, plantea que al externalizar se cede cierto control al proveedor, pero no la responsabilidad de la entidad.</p>
+<h3 id="capitulo-9-2">9.2 Marco normativo chileno en términos generales</h3>
+<p>Resumen general, sin interpretación jurídica; ante dudas, consulta a cumplimiento.</p>
+<p>La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó el 13-12-2024, y la Ley 21.855 (Diario Oficial, 23-11-2026) fijó el 15 de octubre de 2027 como fecha de vigencia.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-11">
+  <table style="--label-2:&#39;En términos generales&#39;;--label-3:&#39;Relación con tu flujo&#39;;">
+    <caption id="tbl-w10-11">Tabla 11. Ideas generales de la Ley 21.719 y tu flujo</caption>
+    <thead><tr><th scope="col">Idea</th><th scope="col">En términos generales</th><th scope="col">Relación con tu flujo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Encargado (art. 15 bis)</th><td>Trata datos por cuenta del responsable, según contrato</td><td>El proveedor puede ser encargado</td></tr>
+      <tr><th scope="row">Seguridad y reporte (arts. 14 quinquies y sexies)</th><td>Medidas de seguridad y reporte de vulneraciones a la Agencia</td><td>Importa qué datos entran</td></tr>
+      <tr><th scope="row">Transferencia internacional (art. 27)</th><td>Lícita, entre otros casos, con nivel adecuado o cláusulas contractuales</td><td>Pregunta dónde procesa el proveedor</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Distingue el encargo, en que el proveedor trata datos por cuenta del banco, de la cesión, que es la transferencia de un responsable a otro. Si el encargado usa los datos para otro fin o los cede sin autorización expresa, responde como responsable.</p>
+<p>Para bancos, la externalización se regula en el Capítulo 20-7 de la RAN de la CMF. El 07-04-2026 la CMF puso en consulta una modificación; es una propuesta, revisa si fue aprobada.</p>
+<h3 id="capitulo-9-3">9.3 Uso responsable desde esta semana</h3>
+<p>La regla del curso es simple: practicas solo en tu computador personal, con datos ficticios y cuentas de prueba. Cuatro hábitos: URL del webhook secreta, ningún dato real, mínimo privilegio en cada conexión y secretos fuera del flujo.</p>
+<p>Si más adelante quieres llevar una automatización al trabajo, presenta tu diseño, tus pruebas y las respuestas a las tres preguntas a quienes gobiernan tecnología, seguridad y cumplimiento: ellos deciden.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>si un colega propone automatizar avisos con datos de clientes en una herramienta externa, ¿qué tres preguntas le harías antes de aceptar la idea?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Piensa en las preguntas de comité del capítulo 9: qué datos salen hacia el tercero (encargado de tratamiento según art. 15 bis de la Ley 21.719), dónde quedan retenidos en cola e historial y qué dice el apunte sobre la externalización bancaria (Capítulo 20-7 de la RAN y su propuesta de modificación en consulta), recordando que el documento en consulta plantea que externalizar cede control pero no responsabilidad.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
+
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (19)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-12" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w10-12">Tabla 12. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-api"><th scope="row">API</th><td>Interfaz que permite a un cliente enviar peticiones HTTP a un servidor para obtener respuestas y datos de forma estandarizada</td></tr>
+      <tr id="glosario-2-openapi"><th scope="row">OpenAPI</th><td>Especificación estándar e independiente del lenguaje para describir una API HTTP</td></tr>
+      <tr id="glosario-3-endpoint"><th scope="row">endpoint</th><td>Dirección o ruta específica de un servidor donde una API recibe peticiones sobre un recurso o acción</td></tr>
+      <tr id="glosario-4-bundle"><th scope="row">bundle</th><td>Contenedor de datos relacionados en Make; cada módulo recibe un bundle de entrada y entrega un bundle de salida</td></tr>
+      <tr id="glosario-5-idempotencia"><th scope="row">idempotencia</th><td>Propiedad de una petición HTTP por la cual repetirla varias veces deja el mismo efecto previsto que enviarla una sola vez; GET, PUT y DELETE lo son en RFC 9110, POST no lo es y PATCH no la garantiza</td></tr>
+      <tr id="glosario-6-token-bearer"><th scope="row">token Bearer</th><td>Credencial que da acceso a un recurso a quien la posee; se envía en el encabezado Authorization: Bearer, siempre con TLS y nunca en la URL</td></tr>
+      <tr id="glosario-7-oauth-2-0"><th scope="row">OAuth 2.0</th><td>Marco que permite a una aplicación acceder de forma limitada a un servicio mediante un token, sin conocer el usuario ni la contraseña del propietario</td></tr>
+      <tr id="glosario-8-webhook"><th scope="row">webhook</th><td>Mecanismo por el cual un servicio avisa enviando una petición HTTP apenas llegan datos nuevos, en lugar de que otro sistema pregunte cada cierto tiempo</td></tr>
+      <tr id="glosario-9-hmac"><th scope="row">HMAC</th><td>Firma criptográfica calculada con un secreto compartido y el cuerpo crudo del mensaje, usada en webhooks como los de GitHub, Stripe y Slack para verificar quién llama</td></tr>
+      <tr id="glosario-10-bola"><th scope="row">BOLA</th><td>Falla de autorización a nivel de objeto (API1 en OWASP API Security Top 10 2023) en la que alguien cambia el identificador de un objeto para acceder a datos ajenos si el servidor no valida permisos en cada función</td></tr>
+      <tr id="glosario-11-escenario"><th scope="row">escenario</th><td>Flujo automatizado en Make formado por módulos conectados que procesa los bundles de a uno, módulo tras módulo</td></tr>
+      <tr id="glosario-12-modulo"><th scope="row">módulo</th><td>Pieza individual dentro de un escenario de Make; puede ser disparador, búsqueda, acción o módulo universal para llamadas de API a medida</td></tr>
+      <tr id="glosario-13-disparador"><th scope="row">disparador</th><td>Primer módulo de un escenario de Make que inicia el flujo al detectar datos nuevos, ya sea por sondeo programado o de forma instantánea con un webhook</td></tr>
+      <tr id="glosario-14-router"><th scope="row">router</th><td>Control de flujo en Make que divide el escenario en ramas evaluadas de manera secuencial, una tras otra y no en paralelo, con opción de ruta de reserva</td></tr>
+      <tr id="glosario-15-filtro"><th scope="row">filtro</th><td>Condición colocada entre dos módulos de Make que detiene cualquier bundle que no cumpla los criterios definidos</td></tr>
+      <tr id="glosario-16-iterador"><th scope="row">iterador</th><td>Módulo de control de flujo en Make que transforma un arreglo JSON en un bundle separado por cada elemento</td></tr>
+      <tr id="glosario-17-agregador-de-arreglo"><th scope="row">agregador de arreglo</th><td>Módulo de control de flujo en Make que reúne varios bundles procesados en un único bundle</td></tr>
+      <tr id="glosario-18-ejecucion-incompleta"><th scope="row">ejecución incompleta</th><td>Registro del estado de un fallo en Make (opción Store incomplete executions, apagada por defecto) para reintentar o resolver a mano; no se guarda si falla el primer módulo, salvo que este tenga un manejador Retry</td></tr>
+      <tr id="glosario-19-credito"><th scope="row">crédito</th><td>Unidad de facturación vigente en Make que reemplazó a las operaciones; por defecto una operación consume un crédito, mientras filtros, routers y directivos de error no consumen</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w10-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">API</span>
-    <span class="flashcard-back">Reglas para que dos programas se comuniquen e intercambien datos</span>
+    <span class="flashcard-back">Interfaz que permite a un cliente enviar peticiones HTTP a un servidor para obtener respuestas y datos de forma estandarizada</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 12</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 19</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"API","definition":"Reglas para que dos programas se comuniquen e intercambien datos"},{"term":"REST","definition":"Estilo de API que usa URLs y métodos HTTP"},{"term":"Endpoint","definition":"Dirección de un recurso en una API"},{"term":"Método HTTP","definition":"Acción solicitada: GET, POST, PUT, PATCH, DELETE"},{"term":"Código de estado","definition":"Número que indica el resultado de una petición"},{"term":"Clave de API o token","definition":"Credencial que identifica a quien hace la petición"},{"term":"Webhook","definition":"Aviso automático que un sistema envía a una URL cuando ocurre un evento"},{"term":"Polling","definition":"Consultar periódicamente si hay datos nuevos"},{"term":"JSON","definition":"Formato de texto para datos estructurados con objetos, listas y valores"},{"term":"Escenario (Make)","definition":"Flujo de automatización compuesto por módulos"},{"term":"Mapeo","definition":"Asignar datos de un paso a los campos del siguiente"},{"term":"Finanzas Abiertas","definition":"Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"API","definition":"Interfaz que permite a un cliente enviar peticiones HTTP a un servidor para obtener respuestas y datos de forma estandarizada"},{"term":"OpenAPI","definition":"Especificación estándar e independiente del lenguaje para describir una API HTTP"},{"term":"endpoint","definition":"Dirección o ruta específica de un servidor donde una API recibe peticiones sobre un recurso o acción"},{"term":"bundle","definition":"Contenedor de datos relacionados en Make; cada módulo recibe un bundle de entrada y entrega un bundle de salida"},{"term":"idempotencia","definition":"Propiedad de una petición HTTP por la cual repetirla varias veces deja el mismo efecto previsto que enviarla una sola vez; GET, PUT y DELETE lo son en RFC 9110, POST no lo es y PATCH no la garantiza"},{"term":"token Bearer","definition":"Credencial que da acceso a un recurso a quien la posee; se envía en el encabezado Authorization: Bearer, siempre con TLS y nunca en la URL"},{"term":"OAuth 2.0","definition":"Marco que permite a una aplicación acceder de forma limitada a un servicio mediante un token, sin conocer el usuario ni la contraseña del propietario"},{"term":"webhook","definition":"Mecanismo por el cual un servicio avisa enviando una petición HTTP apenas llegan datos nuevos, en lugar de que otro sistema pregunte cada cierto tiempo"},{"term":"HMAC","definition":"Firma criptográfica calculada con un secreto compartido y el cuerpo crudo del mensaje, usada en webhooks como los de GitHub, Stripe y Slack para verificar quién llama"},{"term":"BOLA","definition":"Falla de autorización a nivel de objeto (API1 en OWASP API Security Top 10 2023) en la que alguien cambia el identificador de un objeto para acceder a datos ajenos si el servidor no valida permisos en cada función"},{"term":"escenario","definition":"Flujo automatizado en Make formado por módulos conectados que procesa los bundles de a uno, módulo tras módulo"},{"term":"módulo","definition":"Pieza individual dentro de un escenario de Make; puede ser disparador, búsqueda, acción o módulo universal para llamadas de API a medida"},{"term":"disparador","definition":"Primer módulo de un escenario de Make que inicia el flujo al detectar datos nuevos, ya sea por sondeo programado o de forma instantánea con un webhook"},{"term":"router","definition":"Control de flujo en Make que divide el escenario en ramas evaluadas de manera secuencial, una tras otra y no en paralelo, con opción de ruta de reserva"},{"term":"filtro","definition":"Condición colocada entre dos módulos de Make que detiene cualquier bundle que no cumpla los criterios definidos"},{"term":"iterador","definition":"Módulo de control de flujo en Make que transforma un arreglo JSON en un bundle separado por cada elemento"},{"term":"agregador de arreglo","definition":"Módulo de control de flujo en Make que reúne varios bundles procesados en un único bundle"},{"term":"ejecución incompleta","definition":"Registro del estado de un fallo en Make (opción Store incomplete executions, apagada por defecto) para reintentar o resolver a mano; no se guarda si falla el primer módulo, salvo que este tenga un manejador Retry"},{"term":"crédito","definition":"Unidad de facturación vigente en Make que reemplazó a las operaciones; por defecto una operación consume un crédito, mientras filtros, routers y directivos de error no consumen"}]</script>
 </div>
-<div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w10-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -327,137 +808,189 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
   <details class="quiz-item" data-quiz-id="w10-q1">
-    <summary>Pregunta 1: ¿Qué es una API y qué partes tiene una petición?</summary>
+    <summary>Pregunta 1: ¿Qué diferencia una respuesta 401 de una 403 en una API HTTP, y qué métodos HTTP garantiza idempotentes RFC 9110 frente a POST y PATCH?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w10-q1" data-quiz-num="1">Ir a repasar (§2.2 Métodos y códigos de estado)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Distingue 401 (faltan credenciales válidas o son inválidas) de 403 (el servidor sabe quién eres pero no tienes permiso, por lo que reautenticarse no cambia nada).</li><li>Identifica GET, HEAD, OPTIONS, TRACE, PUT y DELETE como idempotentes en RFC 9110, mientras POST no lo es y PATCH (RFC 5789) no garantiza idempotencia.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q2">
-    <summary>Pregunta 2: ¿Qué significan los códigos 200, 401, 404 y 500?</summary>
+    <summary>Pregunta 2: ¿Para qué sirven OAuth 2.0 y un token Bearer, y por qué OWASP y la RFC 6750 desaconsejan enviar claves de API o tokens dentro de la URL?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-3" data-quiz-review="w10-q2" data-quiz-num="2">Ir a repasar (§2.3 Autenticación y claves)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Explica que OAuth 2.0 entrega acceso limitado con un token sin exponer usuario ni contraseña, y que el token Bearer viaja en Authorization: Bearer sobre TLS.</li><li>Justifica no poner claves ni tokens en la URL porque quedan registrados en los logs del servidor, y recuerda que las claves de API autentican al cliente, no a usuarios finales.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q3">
-    <summary>Pregunta 3: ¿Por qué una clave de API debe tratarse como una contraseña?</summary>
+    <summary>Pregunta 3: ¿En qué se diferencia un disparador de sondeo de un webhook en Make respecto al gasto de créditos cuando no hay eventos nuevos?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w10-q3" data-quiz-num="3">Ir a repasar (§3.1 Preguntar cada tanto o recibir un aviso)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>El disparador de sondeo pregunta según horario y genera ejecuciones de revisión sin bundles que igual consumen créditos.</li><li>El webhook es un disparador instantáneo por empuje: el servicio avisa al llegar datos y solo consume créditos cuando entra un evento.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q4">
-    <summary>Pregunta 4: Explica la diferencia entre webhook y consulta periódica con una analogía.</summary>
+    <summary>Pregunta 4: ¿Por qué Make Academy advierte mantener secreta la URL de un webhook personalizado y cómo verifican quién llama servicios como GitHub, Stripe o Slack?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-3" data-quiz-review="w10-q4" data-quiz-num="4">Ir a repasar (§3.3 Verificar quién llama)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cita a Make Academy: la URL del webhook debe mantenerse secreta y compartirse solo con socios de confianza porque es la única barrera.</li><li>Explica la verificación con firma HMAC SHA-256 sobre el cuerpo crudo en tiempo constante (como GitHub, Stripe o Slack) y la ventana de tiempo de 5 minutos contra repeticiones.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q5">
-    <summary>Pregunta 5: ¿Cuándo conviene la consulta periódica en vez de un webhook?</summary>
+    <summary>Pregunta 5: Según RFC 8259 y MDN, ¿cuáles son los cuatro tipos primitivos y los dos estructurados de JSON, y qué errores de sintaxis debes evitar al armar un cuerpo JSON?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w10-q5" data-quiz-num="5">Ir a repasar (§4.1 Objetos, listas y valores)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nombra los cuatro tipos primitivos (cadena, número, booleano, null) y los dos estructurados (objeto y arreglo) definidos en RFC 8259.</li><li>Identifica errores prohibidos en JSON: comillas simples, comas finales, comentarios, undefined y NaN, además del uso de UTF-8 y nombres únicos.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q6">
-    <summary>Pregunta 6: ¿Qué riesgo tiene la URL de un webhook y cómo se mitiga?</summary>
+    <summary>Pregunta 6: En Make, ¿qué distingue a un módulo, una operación, un bundle y un crédito?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w10-q6" data-quiz-num="6">Ir a repasar (§5.1 Escenario, módulos y operaciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Diferencia módulo (paso del escenario: disparador, búsqueda, acción o universal), operación (una ejecución de módulo) y bundle (contenedor de datos relacionados).</li><li>Explica que los créditos reemplazaron a las operaciones como unidad de facturación en Make y que por defecto una operación equivale a un crédito.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q7">
-    <summary>Pregunta 7: Escribe en voz alta un JSON con un cliente ficticio que tenga nombre, edad y una lista de productos.</summary>
+    <summary>Pregunta 7: ¿Cómo funcionan el mapeo, los filtros, el orden secuencial del router y el par iterador-agregador dentro de un escenario de Make?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-3" data-quiz-review="w10-q7" data-quiz-num="7">Ir a repasar (§5.3 Mapeo, filtros y routers)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Describe el mapeo (llevar campos de origen al destino tras probar con Run this module only) y los filtros (detienen bundles que no cumplen condiciones).</li><li>Explica que el router evalúa sus ramas secuencialmente y no en paralelo, y que el iterador separa un arreglo en bundles mientras el agregador los reúne.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q8">
-    <summary>Pregunta 8: ¿Qué es un bundle y qué es el mapeo en Make?</summary>
+    <summary>Pregunta 8: ¿Cuáles son los cinco directivos de manejo de errores vigentes en la ayuda de Make, qué exige Retry para operar y qué ocurre por defecto si no configuras ninguno?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w10-q8" data-quiz-num="8">Ir a repasar (§6.1 Manejo de errores)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Enumera los cinco directivos vigentes en la ayuda de Make: Skip, Retry, Resume, Commit y Rollback (indicando que Ignore y Break aparecen en textos antiguos).</li><li>Señala que Retry exige activar Store incomplete executions y que sin manejo de errores ni ejecuciones incompletas Make aplica Rollback.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q9">
-    <summary>Pregunta 9: Describe las partes de un flujo de punta a punta.</summary>
+    <summary>Pregunta 9: Si Make ofrece una opción de datos confidenciales, ¿por qué los datos enviados a un webhook igual pasan por su cola e historial y por qué este curso exige usar solo datos ficticios?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w10-q9" data-quiz-num="9">Ir a repasar (§7.2 Qué datos pasan por un tercero)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Explica que los datos enviados a un webhook siempre se guardan en la cola de Make aun con la opción de datos confidenciales y los bundles quedan en el historial según el plan.</li><li>Relaciona esta exposición con la regla de usar solo datos ficticios en el computador personal y con riesgos OWASP como API1 BOLA.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q10">
-    <summary>Pregunta 10: ¿Qué es el Sistema de Finanzas Abiertas y por qué depende de APIs?</summary>
+    <summary>Pregunta 10: Antes de entregar tu flujo de punta a punta en Make con datos ficticios en tu computador personal, ¿qué verificaciones de diseño, manejo de errores y seguridad debes comprobar?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w10-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-8-3" data-quiz-review="w10-q10" data-quiz-num="10">Ir a repasar (§8.3 Pruebas y revisión de riesgos)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Comprueba higiene básica: computador personal, datos ficticios, URL de webhook secreta, sin credenciales en URLs y límites del plan revisados en la página oficial.</li><li>Verifica diseño y resiliencia: filtros y router en orden, mapeo probado, directivos de error adecuados y control de duplicados ante reintentos.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w10">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 10 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w10" class="prompt-pre"><code>Ya leí el apunte de la semana 10: Automatización I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en API frente a webhook y en leer JSON, que son brechas de mi diagnóstico. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.</p>
+  <pre id="prompt-w10" class="prompt-pre"><code>Eres mi tutor de la semana 10 (Automatización I: APIs, webhooks, JSON y Make). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión verificada el 07-12-2026) y dime qué cambió en Make, sus límites del plan gratuito o la normativa citada. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la diferencia entre códigos 401 y 403 e idempotencia, y en qué datos quedan en la cola e historial de un webhook en Make, que son brechas frecuentes de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios y cuentas de prueba, nunca con cuentas reales ni en el equipo del banco. El entregable es: un flujo de punta a punta en Make en mi computador personal con datos ficticios (recibe un aviso por webhook, lee datos JSON, filtra, escribe o avisa), con manejo de errores, URL secreta y revisión de riesgos, evaluado con la rúbrica del capítulo 8.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> un flujo de punta a punta en Make, con cuentas personales y datos ficticios: un disparador (idealmente un webhook), al menos una transformación o filtro y una acción final. Entrega la captura del escenario, un ejemplo del JSON que recibe, el registro de una ejecución exitosa y una fallida, y su revisión de riesgos.</p>
+
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Leer la guía de Postman &quot;What is an API?&quot; y, en español, la página de MDN sobre los fundamentos de HTTP.</p><ul><li><a href="https://www.postman.com/what-is-an-api/">Postman. What is an API? A beginner&#39;s guide to APIs. Inglés.</a></li><li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Overview">MDN Web Docs. Página de introducción a HTTP (petición, respuesta, métodos y códigos). Español.</a></li></ul></li>
-<li><p>Leer, en español, la página de GitHub sobre webhooks (webhook frente a sondeo).</p><ul><li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a></li></ul></li>
-<li><p>Leer en el centro de ayuda de Make las páginas de webhooks y de mapeo.</p><ul><li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a></li><li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>MDN Web Docs. An overview of HTTP y HTTP response status codes. Documentación de MDN. Inglés. y Modelo cliente-servidor, estructura de petición y respuesta, y clases de códigos 2xx, 3xx, 4xx y 5xx. Base del capítulo 2.</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status</a></li></ul></li>
+<li><p>IETF. RFC 9110: HTTP Semantics (sección Idempotent Methods, 06-2022). Inglés. Definición oficial de métodos seguros e idempotentes (GET, PUT, DELETE). Base de los capítulos 2 y 6.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods">https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods</a></li></ul></li>
+<li><p>IETF y json.org. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format (12-2017) e Introducing JSON. Inglés. y Cuatro tipos primitivos, objetos, arreglos, comillas dobles y UTF-8. Base del capítulo 4.</p><ul><li><a href="https://www.rfc-editor.org/rfc/rfc8259.html">https://www.rfc-editor.org/rfc/rfc8259.html</a></li><li><a href="https://www.json.org/json-en.html">https://www.json.org/json-en.html</a></li></ul></li>
+<li><p>Make. Ayuda oficial de Make: tipos de módulos, flujo de ejecución y manejo de errores. Inglés. y Cómo operan disparadores, bundles, créditos y directivos de error. Base de los capítulos 3, 5 y 6.</p><ul><li><a href="https://help.make.com/types-of-modules">https://help.make.com/types-of-modules</a></li><li><a href="https://help.make.com/scenario-execution-flow">https://help.make.com/scenario-execution-flow</a></li><li><a href="https://help.make.com/Overview-of-error-handling">https://help.make.com/Overview-of-error-handling</a></li></ul></li>
+<li><p>OWASP. OWASP API Security Top 10 2023. Inglés. Los diez riesgos principales de seguridad en APIs (API1 a API10). Base del capítulo 7.</p><ul><li><a href="https://api-security.owasp.org/editions/2023/en/0x11-t10">https://api-security.owasp.org/editions/2023/en/0x11-t10</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana10_AutomatizacionI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Varios recursos de esta semana están en español; se indica en cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana10_AutomatizacionI_20261207.docx · Enlaces verificados el 07-12-2026 · Fuentes oficiales y documentación verificadas el 07-12-2026</p>
+<p>Recursos verificados en internet el 07-12-2026: ayuda oficial de Make, estándares HTTP y JSON, buenas prácticas de seguridad de OWASP y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w10" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -466,14 +999,46 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>APIs, HTTP y JSON <span class="bib-count">(5)</span></summary>
+    <summary>Videos <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.postman.com/what-is-an-api/">Postman. What is an API? A beginner&#39;s guide to APIs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué es una API, tipos y ciclo de petición y respuesta. Base de la sección 2.</p></li>
-  <li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Overview">MDN Web Docs. Página de introducción a HTTP (petición, respuesta, métodos y códigos). Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Peticiones, respuestas, métodos y códigos de estado. Base de la sección 2.1.</p></li>
-  <li><a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/JSON">MDN Web Docs. Trabajar con JSON. Español.</a><p>Qué es JSON y cómo se lee, con ejemplos. Base de la sección 4.</p></li>
-  <li><a href="https://www.json.org/json-es.html">JSON.org. Introducción a JSON. Español.</a><p>La definición oficial y breve del formato. Complementa la sección 4.</p></li>
-  <li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué es un webhook y cuándo conviene frente al sondeo de la API. Base de la sección 3.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=mawPztD3zl0">QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre qué es una API y para qué sirve, según su descripción. No cubre métodos ni códigos de estado. La pantalla no se verificó. Ojo: es de 2019</p></li>
+  <li><a href="https://www.youtube.com/watch?v=qS-ag-QLcKI">¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori</a> <span class="bib-tag">Video en la lectura</span><p>audio en español; compara preguntar cada tanto con recibir un aviso y muestra una URL de webhook en Make (desde 02:40), según sus capítulos. La pantalla no se verificó. Ojo: la interfaz es de 2025 y puede diferir</p></li>
+  <li><a href="https://www.youtube.com/watch?v=YYfediyCwAU">Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre la estructura de JSON. La pantalla no se verificó. Ojo: es de 2022</p></li>
+  <li><a href="https://www.youtube.com/watch?v=MAVKj-5kf1Q">Make tutorial en español: tu primera automatización con IA | IA PARA PYMES</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre un primer escenario en Make (disparador, conexión, filtro, historial y programación), según su descripción. La pantalla no se verificó y usa Google Forms, Sheets y Gmail: en tu entregable usa solo datos ficticios y cuentas propias de prueba</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Http y apis <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods">MDN Web Docs. HTTP request methods. Documentación de MDN. Inglés.</a><p>Diferencia entre GET, POST, PUT, PATCH y DELETE.</p></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers">MDN Web Docs. HTTP headers y HTTP authentication. Documentación de MDN. Inglés.</a><p>y Encabezados Authorization, Content-Type, esquema Bearer y riesgos de Basic sin HTTPS.</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication</a></p></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401">MDN Web Docs. Códigos 401 Unauthorized, 403 Forbidden, 429 Too Many Requests y encabezado Retry-After. Documentación de MDN. Inglés.</a><p>y Cómo distinguir fallos de credenciales, permisos y limitación de tasa.</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403</a></p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429</a></p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After</a></p></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc5789.html">IETF. RFC 5789: PATCH Method for HTTP (03-2010). Inglés.</a><p>Explica por qué PATCH no es seguro ni idempotente por definición.</p></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc6749.html">IETF. RFC 6749 (The OAuth 2.0 Authorization Framework, 10-2012) y RFC 6750 (Bearer Token Usage, 10-2012). Inglés.</a><p>y Roles de OAuth 2.0, envío de tokens Bearer con TLS y recomendación de no ponerlos en la URL.</p><p><a href="https://www.rfc-editor.org/rfc/rfc6750.html">https://www.rfc-editor.org/rfc/rfc6750.html</a></p></li>
+  <li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Initiative. OpenAPI Specification. Inglés.</a><p>Estándar independiente del lenguaje para describir APIs HTTP.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Webhooks <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://help.make.com/webhooks">Make. Webhooks. Ayuda oficial de Make. Inglés.</a><p>Respuesta 200 Accepted, límites de cola y tasa (revisar cifras vigentes), retención de registros y almacenamiento en cola.</p></li>
+  <li><a href="https://academy-content.make.com/courses/make-intermediate-webhooks/01-what-are-webhooks">Make Academy. What are webhooks (21-05-2026). Inglés.</a><p>Diferencia en gasto de créditos frente al sondeo y advertencia de mantener secreta la URL del webhook.</p></li>
+  <li><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub Docs. Best practices for using webhooks, Validating webhook deliveries y Handling failed webhook deliveries. Inglés.</a><p>y Respuesta 2XX en 10 segundos, firma HMAC SHA-256 en X-Hub-Signature-256 y comparación en tiempo constante.</p><p><a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries</a></p><p><a href="https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries">https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries</a></p></li>
+  <li><a href="https://docs.stripe.com/webhooks">Stripe Docs. Receive Stripe events in your webhook endpoint. Inglés.</a><p>Respuesta rápida 2xx, firma Stripe-Signature con tolerancia de 5 minutos, reintentos y manejo de duplicados fuera de orden.</p></li>
+  <li><a href="https://docs.slack.dev/apis/events-api/">Slack Docs. Events API y Verifying requests from Slack. Inglés.</a><p>y Respuesta en 3 segundos, reintentos y verificación HMAC SHA-256 con ventana de 5 minutos.</p><p><a href="https://docs.slack.dev/authentication/verifying-requests-from-slack">https://docs.slack.dev/authentication/verifying-requests-from-slack</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Json <span class="bib-count">(1)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON">MDN Web Docs. Working with JSON. Documentación de MDN. Inglés.</a><p>Reglas prácticas de sintaxis y errores comunes prohibidos como comas finales, comillas simples, comentarios, undefined y NaN.</p></li>
       </ul>
     </div>
   </details>
@@ -481,20 +1046,59 @@
     <summary>Make <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://help.make.com/key-concepts">Make. Key concepts. Centro de ayuda. Inglés.</a><p>Índice de conceptos: escenarios, conexiones, módulos y datos. Complementa la sección 5.1.</p></li>
-  <li><a href="https://help.make.com/webhooks">Make. Webhooks. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Disparadores instantáneos, consulta periódica y webhooks personalizados. Complementa las secciones 3 y 5.</p></li>
-  <li><a href="https://help.make.com/mapping">Make. Mapping. Centro de ayuda. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cómo pasar datos entre módulos y qué es un bundle. Complementa la sección 5.1.</p></li>
-  <li><a href="https://help.make.com/credits-and-operations">Make. Credits and operations. Centro de ayuda. Inglés.</a><p>Diferencia entre operaciones y créditos. Complementa la sección 5.1.</p></li>
-  <li><a href="https://www.make.com/en/pricing">Make. Pricing. Inglés.</a><p>Planes vigentes y créditos del plan gratuito. Complementa la sección 5.1.</p></li>
+  <li><a href="https://help.make.com/operations">Make. Operations, Credits y How features use credits. Ayuda oficial de Make. Inglés.</a><p>y Definición de operación, bundle y transición de operaciones a créditos como unidad de facturación.</p><p><a href="https://help.make.com/credits">https://help.make.com/credits</a></p><p><a href="https://help.make.com/how-features-use-credits">https://help.make.com/how-features-use-credits</a></p></li>
+  <li><a href="https://help.make.com/schedule-a-scenario">Make. Schedule a scenario, Mapping, Filtering, Router y Flow control. Ayuda oficial de Make. Inglés.</a><p>y Programación, mapeo, filtros, evaluación secuencial de ramas en router, iterador y agregador de arreglo.</p><p><a href="https://help.make.com/mapping">https://help.make.com/mapping</a></p><p><a href="https://help.make.com/filtering">https://help.make.com/filtering</a></p><p><a href="https://help.make.com/router">https://help.make.com/router</a></p><p><a href="https://help.make.com/flow-control">https://help.make.com/flow-control</a></p></li>
+  <li><a href="https://help.make.com/connections">Make. Connections y Scenario history. Ayuda oficial de Make. Inglés.</a><p>y Conexiones OAuth 2.0 reutilizables y detalle de ejecuciones en History según el plan.</p><p><a href="https://help.make.com/scenario-history">https://help.make.com/scenario-history</a></p></li>
+  <li><a href="https://help.make.com/error-handlers">Make. Error handlers, Incomplete executions y Retry error handler. Ayuda oficial de Make. Inglés.</a><p>y Directivos Skip, Retry, Resume, Commit y Rollback, y configuración de ejecuciones incompletas.</p><p><a href="https://help.make.com/incomplete-executions">https://help.make.com/incomplete-executions</a></p><p><a href="https://help.make.com/retry-error-handler">https://help.make.com/retry-error-handler</a></p></li>
+  <li><a href="https://www.make.com/en/pricing">Make. Pricing, End of Integromat, Next-generation Make AI Agents (11-02-2026) y Make Grid Public Beta (24-06-2025). Inglés.</a><p>y Límites actuales de planes (revisar antes de usar), cierre de Integromat y funciones recientes en evolución.</p><p><a href="https://www.make.com/end-of-integromat">https://www.make.com/end-of-integromat</a></p><p><a href="https://www.make.com/blog/announcing-next-generation-make-ai-agents">https://www.make.com/blog/announcing-next-generation-make-ai-agents</a></p><p><a href="https://help.make.com/make-grid-public-beta-is-now-live">https://help.make.com/make-grid-public-beta-is-now-live</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Banca y seguridad <span class="bib-count">(2)</span></summary>
+    <summary>Seguridad de apis y credenciales <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.cmfchile.cl/portal/prensa/615/w3-article-110881.html">CMF (1-06-2026). CMF modifica la normativa que regula el Sistema de Finanzas Abiertas e incorpora anexo técnico. Español.</a><p>Las APIs en la regulación financiera chilena y su calendario. Base de la sección 2.3.</p></li>
-  <li><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">OWASP. API Security Top 10, edición 2023. Inglés.</a><p>Los diez riesgos de seguridad más comunes en APIs, como autorización rota o consumo sin límites. Complementa las secciones 2.2 y 3.</p></li>
+  <li><a href="https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization">OWASP. API1:2023 Broken Object Level Authorization, API2:2023 Broken Authentication y API4:2023 Unrestricted Resource Consumption. Inglés.</a><p>y Riesgos de acceso por ID predecible, uso indebido de claves de API y consumo sin límites.</p><p><a href="https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication">https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication</a></p><p><a href="https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption">https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption</a></p></li>
+  <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">OWASP. REST Security Cheat Sheet y Secrets Management Cheat Sheet. Inglés.</a><p>y Buenas prácticas de HTTPS, códigos de estado, rotación y resguardo de secretos fuera del código.</p><p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html</a></p></li>
+  <li><a href="https://csrc.nist.gov/glossary/term/least_privilege">NIST. Least Privilege (Glosario CSRC). Inglés.</a><p>Definición de mínimo privilegio para usuarios y procesos.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Normativa chilena <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 (publicada el 13-12-2024; vigencia 15-10-2027). Español.</a><p>Regula la protección y el tratamiento de datos personales, encargado de tratamiento (art. 15 bis), seguridad y reporte de vulneraciones (art. 14 quinquies y 14 sexies) y transferencia internacional (art. 27).</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Diario Oficial de la República de Chile. Ley 21.855 (23-11-2026). Español.</a><p>Fija el 15 de octubre de 2027 como fecha de entrada en vigencia de la Ley 21.719 y amplía el Consejo Directivo de la Agencia a cinco consejeros.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">CMF. Consulta pública sobre modificación al Capítulo 20-7 de la RAN (07-04-2026) e Informe Normativo (04-2026). Español.</a><p>y Propuesta de modificación del Capítulo 20-7, que regula la externalización en bancos (en consulta; revisar si fue aprobada), e informe de consulta que plantea que externalizar cede cierto control pero no la responsabilidad.</p><p><a href="https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1">https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1</a></p></li>
+  <li><a href="https://www.cmfchile.cl/portal/normativa/624/w4-article-106921.html">CMF. NCG 538 (17-06-2025) y NCG 510 (08-05-2024). Español.</a><p>y Aclaración de alcance: NCG 538 trata sobre seguridad y autenticación bajo la Ley 20.009 (no es norma de subcontratación) y NCG 510 rige riesgo operacional de entidades distintas de los bancos.</p><p><a href="https://www.cmfchile.cl/normativa/ncg_510_2024.pdf">https://www.cmfchile.cl/normativa/ncg_510_2024.pdf</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Referencias adicionales del Word <span class="bib-count">(20)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc6750.html">https://www.rfc-editor.org/rfc/rfc6750.html</a></li>
+  <li><a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries</a></li>
+  <li><a href="https://docs.slack.dev/authentication/verifying-requests-from-slack">https://docs.slack.dev/authentication/verifying-requests-from-slack</a></li>
+  <li><a href="https://help.make.com/credits">https://help.make.com/credits</a></li>
+  <li><a href="https://help.make.com/how-features-use-credits">https://help.make.com/how-features-use-credits</a></li>
+  <li><a href="https://help.make.com/mapping">https://help.make.com/mapping</a></li>
+  <li><a href="https://help.make.com/filtering">https://help.make.com/filtering</a></li>
+  <li><a href="https://help.make.com/router">https://help.make.com/router</a></li>
+  <li><a href="https://help.make.com/flow-control">https://help.make.com/flow-control</a></li>
+  <li><a href="https://help.make.com/scenario-history">https://help.make.com/scenario-history</a></li>
+  <li><a href="https://help.make.com/incomplete-executions">https://help.make.com/incomplete-executions</a></li>
+  <li><a href="https://help.make.com/retry-error-handler">https://help.make.com/retry-error-handler</a></li>
+  <li><a href="https://www.make.com/end-of-integromat">https://www.make.com/end-of-integromat</a></li>
+  <li><a href="https://www.make.com/blog/announcing-next-generation-make-ai-agents">https://www.make.com/blog/announcing-next-generation-make-ai-agents</a></li>
+  <li><a href="https://help.make.com/make-grid-public-beta-is-now-live">https://help.make.com/make-grid-public-beta-is-now-live</a></li>
+  <li><a href="https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication">https://api-security.owasp.org/editions/2023/en/0xa2-broken-authentication</a></li>
+  <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html</a></li>
+  <li><a href="https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1">https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1</a></li>
+  <li><a href="https://www.cmfchile.cl/normativa/ncg_510_2024.pdf">https://www.cmfchile.cl/normativa/ncg_510_2024.pdf</a></li>
       </ul>
     </div>
   </details>
@@ -518,7 +1122,7 @@
           <h2>Para recordar</h2>
           <p>El éxito se mide en el estado final esperado. Recibir una respuesta HTTP exitosa acredita únicamente lo que ese endpoint se compromete a confirmar.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="10">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="10" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 10</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -531,12 +1135,13 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-09.html"><small>Semana 9</small>Casos de prueba, métricas y regresión</a>
       <a href="semana-11.html"><small>Semana 11</small>n8n I · Flujos y manejo de errores</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

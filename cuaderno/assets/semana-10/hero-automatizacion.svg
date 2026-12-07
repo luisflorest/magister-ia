@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h10 d-h10">
+  <title id="t-h10">Automatización de flujos: aviso entrante, transformación de datos y envío con reloj y candado</title>
+  <desc id="d-h10">Portada editorial en marfil, azul noche, verde azulado y terracota: de izquierda a derecha, una cadena de tres cajas conectadas por flechas recibe un aviso que entra, transforma datos representados con llaves { } sobre tres engranajes acoplados y despacha un mensaje que sale. A la derecha, un panel con un reloj y un candado recuerda la programación y el control de seguridad.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .ink { fill: #142236; }
+      .card { fill: #fffdf8; stroke: #142236; stroke-width: 1.8; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; }
+      .c-m { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .panel { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .brace { font: 700 22px Consolas, "Courier New", monospace; fill: #142236; }
+      .brace-t { font: 700 22px Consolas, "Courier New", monospace; fill: #09524e; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 10 · AUTOMATIZACIÓN</text>
+  <text class="h1" x="44" y="76">Flujo conectado bajo control</text>
+
+  <!-- Línea base -->
+  <line x1="44" y1="476" x2="876" y2="476" stroke="#d5cfc2" stroke-width="2"/>
+
+  <!-- Riel y acoples hacia la cadena de engranajes -->
+  <line x1="146" y1="284" x2="146" y2="392" stroke="#d5cfc2" stroke-width="3"/>
+  <line x1="368" y1="296" x2="368" y2="344" stroke="#d5cfc2" stroke-width="3"/>
+  <line x1="590" y1="284" x2="590" y2="392" stroke="#d5cfc2" stroke-width="3"/>
+  <line x1="146" y1="392" x2="590" y2="392" stroke="#d5cfc2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="146" cy="392" r="6" fill="#0d736f"/>
+  <circle cx="590" cy="392" r="6" fill="#142236"/>
+
+  <!-- Flecha de entrada -->
+  <line x1="36" y1="204" x2="58" y2="204" stroke="#0d736f" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="55,197 66,204 55,211" fill="#0d736f"/>
+
+  <!-- Caja 1: Aviso que entra -->
+  <rect class="c-t" x="68" y="124" width="156" height="160" rx="14"/>
+  <path d="M 100 148 H 192 A 10 10 0 0 1 202 158 V 202 A 10 10 0 0 1 192 212 H 134 L 116 226 V 212 H 100 A 10 10 0 0 1 90 202 V 158 A 10 10 0 0 1 100 148 Z" fill="#fffdf8" stroke="#0d736f" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="118" cy="180" r="8" fill="#9e481a"/>
+  <circle cx="118" cy="180" r="14" fill="none" stroke="#9e481a" stroke-width="1.8"/>
+  <rect x="142" y="170" width="44" height="7" rx="3.5" fill="#0d736f"/>
+  <rect x="142" y="185" width="30" height="7" rx="3.5" fill="#7abdb8"/>
+  <text class="lbl-t" x="146" y="260" text-anchor="middle">Aviso</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="228" y1="204" x2="250" y2="204" stroke="#0d736f" stroke-width="2.8"/>
+  <polygon points="248,197 259,204 248,211" fill="#0d736f"/>
+
+  <!-- Caja 2: Datos { } que se transforman -->
+  <rect class="card" x="262" y="112" width="212" height="184" rx="14"/>
+  <rect class="c-m" x="280" y="138" width="72" height="88" rx="10"/>
+  <text class="brace" x="316" y="182" text-anchor="middle">{ }</text>
+  <rect x="296" y="198" width="40" height="6" rx="3" fill="#142236"/>
+  <rect x="296" y="209" width="26" height="6" rx="3" fill="#3b4e63"/>
+
+  <line x1="357" y1="182" x2="373" y2="182" stroke="#9e481a" stroke-width="2.6"/>
+  <polygon points="370,176 380,182 370,188" fill="#9e481a"/>
+
+  <rect class="c-t" x="384" y="138" width="72" height="88" rx="10"/>
+  <text class="brace-t" x="420" y="182" text-anchor="middle">{ }</text>
+  <rect x="400" y="198" width="40" height="6" rx="3" fill="#0d736f"/>
+  <rect x="400" y="209" width="32" height="6" rx="3" fill="#09524e"/>
+  <text class="lbl" x="368" y="268" text-anchor="middle">Datos { }</text>
+
+  <!-- Flecha 2 -> 3 -->
+  <line x1="478" y1="204" x2="500" y2="204" stroke="#142236" stroke-width="2.8"/>
+  <polygon points="498,197 509,204 498,211" fill="#142236"/>
+
+  <!-- Caja 3: Mensaje que sale -->
+  <rect class="card" x="512" y="124" width="156" height="160" rx="14"/>
+  <rect class="c-m" x="536" y="150" width="108" height="72" rx="9"/>
+  <path d="M 538 154 L 590 190 L 642 154" fill="none" stroke="#142236" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="590" cy="190" r="7" fill="#0d736f"/>
+  <text class="lbl" x="590" y="260" text-anchor="middle">Mensaje</text>
+
+  <!-- Flecha de salida -->
+  <line x1="672" y1="204" x2="702" y2="204" stroke="#0d736f" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="699,197 710,204 699,211" fill="#0d736f"/>
+
+  <!-- Cadena de tres engranajes acoplados -->
+  <g transform="translate(296, 392)">
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#0d736f"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#0d736f" transform="rotate(45)"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#0d736f" transform="rotate(90)"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#0d736f" transform="rotate(135)"/>
+    <circle r="27" fill="#0d736f"/>
+    <circle r="12" fill="#d8f0eb" stroke="#142236" stroke-width="1.6"/>
+    <circle r="4" fill="#142236"/>
+  </g>
+
+  <g transform="translate(368, 392)">
+    <g transform="rotate(22.5)">
+      <rect x="-7" y="-44" width="14" height="88" rx="3" fill="#142236"/>
+      <rect x="-7" y="-44" width="14" height="88" rx="3" fill="#142236" transform="rotate(45)"/>
+      <rect x="-7" y="-44" width="14" height="88" rx="3" fill="#142236" transform="rotate(90)"/>
+      <rect x="-7" y="-44" width="14" height="88" rx="3" fill="#142236" transform="rotate(135)"/>
+    </g>
+    <circle r="34" fill="#142236"/>
+    <circle r="15" fill="#ebe4d6" stroke="#142236" stroke-width="1.6"/>
+    <circle r="5" fill="#9e481a"/>
+  </g>
+
+  <g transform="translate(440, 392)">
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#9e481a"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#9e481a" transform="rotate(45)"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#9e481a" transform="rotate(90)"/>
+    <rect x="-6" y="-36" width="12" height="72" rx="3" fill="#9e481a" transform="rotate(135)"/>
+    <circle r="27" fill="#9e481a"/>
+    <circle r="12" fill="#fffaf6" stroke="#142236" stroke-width="1.6"/>
+    <circle r="4" fill="#142236"/>
+  </g>
+
+  <!-- Panel lateral: reloj y candado -->
+  <rect class="panel" x="728" y="84" width="148" height="372" rx="14"/>
+
+  <!-- Reloj -->
+  <rect x="794" y="112" width="16" height="6" rx="3" fill="#142236"/>
+  <line x1="802" y1="118" x2="802" y2="126" stroke="#142236" stroke-width="3"/>
+  <circle cx="802" cy="164" r="38" fill="#fffdf8" stroke="#142236" stroke-width="2.8"/>
+  <line x1="802" y1="131" x2="802" y2="137" stroke="#142236" stroke-width="2"/>
+  <line x1="835" y1="164" x2="829" y2="164" stroke="#142236" stroke-width="2"/>
+  <line x1="802" y1="197" x2="802" y2="191" stroke="#142236" stroke-width="2"/>
+  <line x1="769" y1="164" x2="775" y2="164" stroke="#142236" stroke-width="2"/>
+  <line x1="802" y1="164" x2="802" y2="143" stroke="#142236" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="802" y1="164" x2="820" y2="173" stroke="#9e481a" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="802" cy="164" r="4" fill="#0d736f"/>
+  <text class="lbl" x="802" y="230" text-anchor="middle">Tiempo</text>
+
+  <line x1="752" y1="256" x2="852" y2="256" stroke="#d5cfc2" stroke-width="1.6"/>
+
+  <!-- Candado -->
+  <circle cx="802" cy="328" r="38" fill="#142236"/>
+  <path d="M 790 326 V 315 A 12 12 0 0 1 814 315 V 326" fill="none" stroke="#7de2d8" stroke-width="4.2"/>
+  <rect x="782" y="324" width="40" height="28" rx="4" fill="#7de2d8"/>
+  <circle cx="802" cy="335" r="3.8" fill="#142236"/>
+  <rect x="800.3" y="336" width="3.4" height="9" fill="#142236"/>
+  <text class="lbl" x="802" y="396" text-anchor="middle">Límites</text>
+</svg>

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-rv d-rv">
+  <title id="t-rv">Comparación de regresión entre la versión 1 y la versión 2 sobre diez casos de prueba</title>
+  <desc id="d-rv">Dos columnas comparan la Versión 1 y la Versión 2 sobre una cuadrícula del mismo conjunto de diez casos numerados del 1 al 10. Las casillas en verde azulado con marca de visto bueno indican acierto y las casillas en terracota con cruz indican fallo. En la Versión 2 se resalta un caso que mejora (caso 4, pasa de fallo a acierto) y dos casos que empeoran como regresión (casos 7 y 10, pasan de acierto a fallo). Cierra la regla en una banda oscura: Si falla un caso crítico que antes pasaba, no se publica.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 2; }
+      .pass { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; }
+      .fail { fill: #f9e6dc; stroke: #9e481a; stroke-width: 1.8; }
+      .pass-hi { fill: #0d736f; stroke: #09524e; stroke-width: 2; }
+      .fail-hi { fill: #9e481a; stroke: #6b2d0d; stroke-width: 2; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .col-h { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .col-h-r { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .lbl-w { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .band { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="38">SEMANA 9 · REGRESIÓN ENTRE VERSIONES</text>
+  <text class="h1" x="44" y="68">Mismo set de 10 casos: qué mejora y qué empeora</text>
+  <rect x="728" y="20" width="148" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="802" y="43" text-anchor="middle">REGRESIÓN</text>
+
+  <!-- Columna izquierda: Versión 1 -->
+  <rect class="c-n" x="44" y="88" width="398" height="276" rx="12"/>
+  <text class="col-h" x="64" y="121">Versión 1</text>
+  <text class="sub" x="422" y="121" text-anchor="end">8 de 10 aciertan</text>
+  <line x1="62" y1="134" x2="424" y2="134" stroke="#d5cfc2" stroke-width="1.2"/>
+
+  <!-- Fila 1 v1 (casos 1 a 5: 4 falla) -->
+  <rect class="pass" x="63" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="95" y="172" text-anchor="middle">1</text>
+  <path d="M 87 193 L 93 199 L 104 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="pass" x="137" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="169" y="172" text-anchor="middle">2</text>
+  <path d="M 161 193 L 167 199 L 178 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="pass" x="211" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="243" y="172" text-anchor="middle">3</text>
+  <path d="M 235 193 L 241 199 L 252 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="281" y="146" width="72" height="70" rx="11" fill="none" stroke="#0d736f" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect class="fail" x="285" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-r" x="317" y="172" text-anchor="middle">4</text>
+  <path d="M 310 186 L 324 200 M 324 186 L 310 200" fill="none" stroke="#9e481a" stroke-width="3" stroke-linecap="round"/>
+
+  <rect class="pass" x="359" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="391" y="172" text-anchor="middle">5</text>
+  <path d="M 383 193 L 389 199 L 400 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fila 2 v1 (casos 6 a 10: 8 falla; 7 y 10 pasaban) -->
+  <rect class="pass" x="63" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="95" y="250" text-anchor="middle">6</text>
+  <path d="M 87 271 L 93 277 L 104 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="133" y="224" width="72" height="70" rx="11" fill="none" stroke="#9e481a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect class="pass" x="137" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="169" y="250" text-anchor="middle">7</text>
+  <path d="M 161 271 L 167 277 L 178 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="fail" x="211" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-r" x="243" y="250" text-anchor="middle">8</text>
+  <path d="M 236 264 L 250 278 M 250 264 L 236 278" fill="none" stroke="#9e481a" stroke-width="3" stroke-linecap="round"/>
+
+  <rect class="pass" x="285" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="317" y="250" text-anchor="middle">9</text>
+  <path d="M 309 271 L 315 277 L 326 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="355" y="224" width="72" height="70" rx="11" fill="none" stroke="#9e481a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect class="pass" x="359" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="391" y="250" text-anchor="middle">10</text>
+  <path d="M 383 271 L 389 277 L 400 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Leyenda v1 -->
+  <rect class="pass" x="64" y="318" width="22" height="22" rx="5"/>
+  <path d="M 69 329 L 73 333 L 81 324" fill="none" stroke="#0d736f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sub-t" x="94" y="335">Acierta</text>
+
+  <rect class="fail" x="174" y="318" width="22" height="22" rx="5"/>
+  <path d="M 180 324 L 190 334 M 190 324 L 180 334" fill="none" stroke="#9e481a" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="sub-r" x="204" y="335">Falla</text>
+
+  <text class="sub" x="422" y="335" text-anchor="end">Set fijo de casos</text>
+
+  <!-- Flecha entre versiones -->
+  <line x1="446" y1="226" x2="468" y2="226" stroke="#142236" stroke-width="2.6"/>
+  <polygon points="466,219 476,226 466,233" fill="#142236"/>
+
+  <!-- Columna derecha: Versión 2 -->
+  <rect class="c-w" x="478" y="88" width="398" height="276" rx="12"/>
+  <text class="col-h-r" x="498" y="121">Versión 2</text>
+  <text class="sub-r" x="856" y="121" text-anchor="end">7 de 10 aciertan</text>
+  <line x1="496" y1="134" x2="858" y2="134" stroke="#e2bfb0" stroke-width="1.2"/>
+
+  <!-- Fila 1 v2 (caso 4 mejora) -->
+  <rect class="pass" x="497" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="529" y="172" text-anchor="middle">1</text>
+  <path d="M 521 193 L 527 199 L 538 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="pass" x="571" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="603" y="172" text-anchor="middle">2</text>
+  <path d="M 595 193 L 601 199 L 612 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="pass" x="645" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="677" y="172" text-anchor="middle">3</text>
+  <path d="M 669 193 L 675 199 L 686 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="715" y="146" width="72" height="70" rx="11" fill="none" stroke="#0d736f" stroke-width="3"/>
+  <rect class="pass-hi" x="719" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-w" x="751" y="172" text-anchor="middle">4</text>
+  <path d="M 743 193 L 749 199 L 760 187" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="pass" x="793" y="150" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="825" y="172" text-anchor="middle">5</text>
+  <path d="M 817 193 L 823 199 L 834 187" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fila 2 v2 (casos 7 y 10 empeoran: regresión) -->
+  <rect class="pass" x="497" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="529" y="250" text-anchor="middle">6</text>
+  <path d="M 521 271 L 527 277 L 538 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="567" y="224" width="72" height="70" rx="11" fill="none" stroke="#9e481a" stroke-width="3"/>
+  <rect class="fail-hi" x="571" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-w" x="603" y="250" text-anchor="middle">7</text>
+  <path d="M 596 264 L 610 278 M 610 264 L 596 278" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round"/>
+
+  <rect class="fail" x="645" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-r" x="677" y="250" text-anchor="middle">8</text>
+  <path d="M 670 264 L 684 278 M 684 264 L 670 278" fill="none" stroke="#9e481a" stroke-width="3" stroke-linecap="round"/>
+
+  <rect class="pass" x="719" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-t" x="751" y="250" text-anchor="middle">9</text>
+  <path d="M 743 271 L 749 277 L 760 265" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="789" y="224" width="72" height="70" rx="11" fill="none" stroke="#9e481a" stroke-width="3"/>
+  <rect class="fail-hi" x="793" y="228" width="64" height="62" rx="8"/>
+  <text class="lbl-w" x="825" y="250" text-anchor="middle">10</text>
+  <path d="M 818 264 L 832 278 M 832 264 L 818 278" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Etiquetas de cambio v2 -->
+  <rect x="497" y="314" width="142" height="32" rx="8" fill="#0d736f"/>
+  <text class="lbl-w" x="568" y="336" text-anchor="middle">1 mejora (4)</text>
+
+  <rect x="649" y="314" width="208" height="32" rx="8" fill="#9e481a"/>
+  <text class="lbl-w" x="753" y="336" text-anchor="middle">Regresión: 2 empeoran</text>
+
+  <!-- Banda inferior -->
+  <rect class="bar" x="44" y="378" width="832" height="46" rx="10"/>
+  <text class="band" x="460" y="407" text-anchor="middle">Si falla un caso crítico que antes pasaba, no se publica</text>
+</svg>

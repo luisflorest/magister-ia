@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-ra d-ra">
+  <title id="t-ra">Seis riesgos frecuentes de automatización y el control que mitiga cada uno</title>
+  <desc id="d-ra">Tabla editorial en marfil con seis filas de riesgo a la izquierda hacia su control a la derecha: 1 Webhook sin protección hacia URL secreta y verificación de firma; 2 Credenciales con demasiado permiso hacia mínimo privilegio; 3 Datos de más en el flujo hacia pasar solo lo necesario; 4 Error que nadie ve hacia alerta y revisión del historial; 5 Duplicados hacia clave única; 6 Consumo sin tope hacia límite de operaciones y alerta.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="36">SEMANA 10 · RIESGOS Y CONTROLES</text>
+  <text class="h1" x="44" y="64">Seis riesgos de automatización y su control</text>
+  <rect x="724" y="18" width="152" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="800" y="41" text-anchor="middle">CONTROLES</text>
+
+  <!-- Fila 1 -->
+  <rect class="c-w" x="44" y="82" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="106" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="112" text-anchor="middle">1</text>
+  <text class="lbl-r" x="96" y="112">Webhook sin protección</text>
+  <line x1="442" y1="106" x2="466" y2="106" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,100 474,106 464,112" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="82" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="106" r="13" fill="#0d736f"/>
+  <path d="M 502 106 L 506.5 110.5 L 514.5 101.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="112">URL secreta y verificación de firma</text>
+
+  <!-- Fila 2 -->
+  <rect class="c-w" x="44" y="139" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="163" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="169" text-anchor="middle">2</text>
+  <text class="lbl-r" x="96" y="169">Credenciales con demasiado permiso</text>
+  <line x1="442" y1="163" x2="466" y2="163" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,157 474,163 464,169" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="139" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="163" r="13" fill="#0d736f"/>
+  <path d="M 502 163 L 506.5 167.5 L 514.5 158.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="169">Mínimo privilegio</text>
+
+  <!-- Fila 3 -->
+  <rect class="c-w" x="44" y="196" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="220" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="226" text-anchor="middle">3</text>
+  <text class="lbl-r" x="96" y="226">Datos de más en el flujo</text>
+  <line x1="442" y1="220" x2="466" y2="220" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,214 474,220 464,226" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="196" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="220" r="13" fill="#0d736f"/>
+  <path d="M 502 220 L 506.5 224.5 L 514.5 215.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="226">Pasar solo lo necesario</text>
+
+  <!-- Fila 4 -->
+  <rect class="c-w" x="44" y="253" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="277" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="283" text-anchor="middle">4</text>
+  <text class="lbl-r" x="96" y="283">Error que nadie ve</text>
+  <line x1="442" y1="277" x2="466" y2="277" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,271 474,277 464,283" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="253" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="277" r="13" fill="#0d736f"/>
+  <path d="M 502 277 L 506.5 281.5 L 514.5 272.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="283">Alerta y revisión del historial</text>
+
+  <!-- Fila 5 -->
+  <rect class="c-w" x="44" y="310" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="334" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="340" text-anchor="middle">5</text>
+  <text class="lbl-r" x="96" y="340">Duplicados</text>
+  <line x1="442" y1="334" x2="466" y2="334" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,328 474,334 464,340" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="310" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="334" r="13" fill="#0d736f"/>
+  <path d="M 502 334 L 506.5 338.5 L 514.5 329.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="340">Clave única</text>
+
+  <!-- Fila 6 -->
+  <rect class="c-w" x="44" y="367" width="392" height="48" rx="10"/>
+  <circle cx="72" cy="391" r="14" fill="#9e481a"/>
+  <text class="num" x="72" y="397" text-anchor="middle">6</text>
+  <text class="lbl-r" x="96" y="397">Consumo sin tope</text>
+  <line x1="442" y1="391" x2="466" y2="391" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="464,385 474,391 464,397" fill="#0d736f"/>
+  <rect class="c-t" x="480" y="367" width="396" height="48" rx="10"/>
+  <circle cx="508" cy="391" r="13" fill="#0d736f"/>
+  <path d="M 502 391 L 506.5 395.5 L 514.5 386.5" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="532" y="397">Límite de operaciones y alerta</text>
+</svg>

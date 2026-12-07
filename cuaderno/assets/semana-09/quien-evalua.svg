@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-qe d-qe">
+  <title id="t-qe">Quién evalúa en inteligencia artificial: código, persona y modelo como juez</title>
+  <desc id="d-qe">Infografía de tres columnas en marfil, verde azulado, azul noche y terracota que compara tres evaluadores: Código (rápido y exacto, pero limitado a lo verificable); Persona (aporta juicio y contexto, pero es lento, caro y necesita rúbrica); y Modelo como juez (permite escalar, pero presenta sesgos de posición, de extensión y de preferencia por su propio estilo, por lo que debe calibrarse con personas). Cierra una banda oscura: Combina: código primero, modelo para escalar, persona para calibrar.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.8; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .col-h { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .col-h-t { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .col-h-r { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .chip { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .band { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="440" rx="16"/>
+
+  <text class="kicker" x="44" y="38">SEMANA 9 · QUIÉN EVALÚA</text>
+  <text class="h1" x="44" y="68">Tres formas de calificar una salida</text>
+  <rect x="724" y="20" width="152" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="800" y="43" text-anchor="middle">EVALUADORES</text>
+
+  <!-- Columna 1: Código -->
+  <rect class="c-t" x="44" y="88" width="264" height="276" rx="12"/>
+  <circle cx="78" cy="120" r="16" fill="#0d736f"/>
+  <path d="M 74 115 L 69 120 L 74 125 M 82 115 L 87 120 L 82 125" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="col-h-t" x="104" y="126">Código</text>
+  <line x1="62" y1="148" x2="290" y2="148" stroke="#9fd3cc" stroke-width="1.4"/>
+
+  <text class="lbl-t" x="62" y="178">Ventaja</text>
+  <text class="sub-t" x="62" y="202">Rápido y exacto al medir</text>
+
+  <text class="lbl-t" x="62" y="238">Alcance</text>
+  <text class="sub-t" x="62" y="262">Solo lo verificable:</text>
+  <text class="sub-t" x="62" y="284">formato, campos, reglas</text>
+  <text class="sub-t" x="62" y="306">y respuestas exactas</text>
+
+  <rect x="62" y="324" width="228" height="28" rx="6" fill="#0d736f"/>
+  <text class="chip" x="176" y="344" text-anchor="middle">1.° Código primero</text>
+
+  <!-- Columna 2: Persona -->
+  <rect class="c-n" x="328" y="88" width="264" height="276" rx="12"/>
+  <circle cx="362" cy="120" r="16" fill="#142236"/>
+  <circle cx="362" cy="115" r="4.2" fill="#fffdf8"/>
+  <path d="M 354 127 C 354 122, 370 122, 370 127" fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="col-h" x="388" y="126">Persona</text>
+  <line x1="346" y1="148" x2="574" y2="148" stroke="#d5cfc2" stroke-width="1.4"/>
+
+  <text class="lbl" x="346" y="178">Ventaja</text>
+  <text class="sub" x="346" y="202">Aporta juicio y contexto</text>
+
+  <text class="lbl" x="346" y="238">Costo y condición</text>
+  <text class="sub" x="346" y="262">Lento y caro a escala;</text>
+  <text class="sub" x="346" y="284">necesita rúbrica clara</text>
+  <text class="sub" x="346" y="306">para evaluar parejo</text>
+
+  <rect x="346" y="324" width="228" height="28" rx="6" fill="#142236"/>
+  <text class="chip" x="460" y="344" text-anchor="middle">3.° Persona para calibrar</text>
+
+  <!-- Columna 3: Modelo como juez -->
+  <rect class="c-w" x="612" y="88" width="264" height="276" rx="12"/>
+  <circle cx="646" cy="120" r="16" fill="#9e481a"/>
+  <circle cx="640" cy="116" r="2.8" fill="#fffdf8"/>
+  <circle cx="640" cy="124" r="2.8" fill="#fffdf8"/>
+  <circle cx="652" cy="120" r="3.2" fill="#fffdf8"/>
+  <line x1="642.5" y1="116.5" x2="649.5" y2="119.5" stroke="#fffdf8" stroke-width="1.6"/>
+  <line x1="642.5" y1="123.5" x2="649.5" y2="120.5" stroke="#fffdf8" stroke-width="1.6"/>
+  <text class="col-h-r" x="672" y="126">Modelo como juez</text>
+  <line x1="630" y1="148" x2="858" y2="148" stroke="#e2bfb0" stroke-width="1.4"/>
+
+  <text class="lbl-r" x="630" y="174">Escala, pero con sesgos</text>
+  <circle cx="636" cy="193" r="3.2" fill="#9e481a"/>
+  <text class="sub-r" x="648" y="198">De posición</text>
+  <circle cx="636" cy="217" r="3.2" fill="#9e481a"/>
+  <text class="sub-r" x="648" y="222">De extensión</text>
+  <circle cx="636" cy="241" r="3.2" fill="#9e481a"/>
+  <text class="sub-r" x="648" y="246">De preferencia por su</text>
+  <text class="sub-r" x="648" y="268">propio estilo</text>
+
+  <text class="lbl-r" x="630" y="302">Calibrar con personas</text>
+
+  <rect x="630" y="324" width="228" height="28" rx="6" fill="#9e481a"/>
+  <text class="chip" x="744" y="344" text-anchor="middle">2.° Modelo para escalar</text>
+
+  <!-- Banda inferior -->
+  <rect class="bar" x="44" y="378" width="832" height="46" rx="10"/>
+  <text class="band" x="460" y="407" text-anchor="middle">Combina: código primero, modelo para escalar, persona para calibrar</text>
+</svg>

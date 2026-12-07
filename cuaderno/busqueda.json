@@ -2782,223 +2782,423 @@
       "week": "09",
       "weekTitle": "Evaluación de IA",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana responde la pregunta que cualquier comité debería hacer sobre una solución de IA: ¿cómo sabemos que funciona, y cómo sabremos si deja de funcionar? Cierra el bloque 2 y es la base del set de 10 casos de prueba que exige el proyecto final.",
+      "snippet": "Esta semana aprendes a comprobar si un agente funciona, en lugar de confiar en que \"se ve bien\". Evaluar es medir su trabajo con casos de prueba y criterios escritos, y guardar los resultados para compararlos después. La lectura toma unos 45 minutos, más los tres ejercicios interactivos.",
       "url": "semana-09.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "2. Por qué evaluar",
-      "snippet": "Un sistema de IA generativa no da siempre la misma respuesta, y un cambio pequeño en el prompt, el modelo o los documentos puede mejorar un caso y empeorar otros diez. Sin evaluaciones, cada cambio es una apuesta y cada demo exitosa es una anécdota.",
+      "title": "2. Por qué evaluar un agente",
+      "snippet": "Un agente de IA puede responder con seguridad y estar equivocado. Evaluar significa reemplazar el \"me parece bien\" por evidencia: pruebas repetibles con resultados anotados. Según el blog de ingeniería de Anthropic \"Demystifying evals for AI agents\" (09-01-2026), las evals permiten detectar problemas y cambios de comportamiento antes de que los vean los usuarios. Sin ellas, el equipo reacciona recién cuando las fallas ya ocurrieron en producción.",
       "url": "semana-09.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
+      "title": "2.1 Del \"me parece bien\" a la evidencia",
+      "snippet": "Un agente de IA puede responder con seguridad y estar equivocado. Evaluar significa reemplazar el \"me parece bien\" por evidencia: pruebas repetibles con resultados anotados. Según el blog de ingeniería de Anthropic \"Demystifying evals for AI agents\" (09-01-2026), las evals permiten detectar problemas y cambios de comportamiento antes de que los vean los usuarios. Sin ellas, el equipo reacciona recién cuando las fallas ya ocurrieron en producción.",
+      "url": "semana-09.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "2.2 Qué se evalúa: salida, trayectoria y resultado",
+      "snippet": "Un agente no solo responde: usa herramientas, toma decisiones y deja un estado final. Por eso se distinguen tres cosas que se pueden mirar. La trayectoria (también llamada transcripción o traza) es el registro de todo lo que pasó en un intento. El resultado (outcome) es el estado final del entorno; por ejemplo, que la reserva exista en la base de datos, no que el agente diga que la hizo.",
+      "url": "semana-09.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "2.3 Qué cambia respecto de las semanas 5 a 8",
+      "snippet": "En las semanas 5 a 8 aprendiste a diseñar flujos, escribir skills, dar permisos y limitar agentes autónomos. Todo eso responde a cómo se construye y se controla un agente. Esta semana respondes otra pregunta: cómo sabes que lo que construiste funciona, y que sigue funcionando después de cada cambio.",
+      "url": "semana-09.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
       "title": "3. Criterios de éxito",
-      "snippet": "La documentación de Claude pide que los criterios sean específicos, medibles, alcanzables y relevantes. \"Que responda bien\" no es un criterio; \"que clasifique correctamente el tipo de reclamo en al menos 90 de 100 casos etiquetados\" sí lo es.",
+      "snippet": "Antes de armar pruebas necesitas decir qué significa que el agente \"funciona\". Un criterio de éxito es una condición escrita que la respuesta debe cumplir para considerarse buena. La guía de Anthropic \"Define success criteria and build evaluations\" pide que sea específico, medible, alcanzable (realista para el modelo actual) y relevante (alineado con el propósito y con el usuario). Su ejemplo: en vez de \"good performance\", escribir \"accurate sentiment classification\".",
       "url": "semana-09.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
+      "title": "3.1 Un criterio que se pueda medir",
+      "snippet": "Antes de armar pruebas necesitas decir qué significa que el agente \"funciona\". Un criterio de éxito es una condición escrita que la respuesta debe cumplir para considerarse buena. La guía de Anthropic \"Define success criteria and build evaluations\" pide que sea específico, medible, alcanzable (realista para el modelo actual) y relevante (alineado con el propósito y con el usuario). Su ejemplo: en vez de \"good performance\", escribir \"accurate sentiment classification\".",
+      "url": "semana-09.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "3.2 Criterios mal escritos y cómo reescribirlos",
+      "snippet": "Un criterio mal escrito suele ser un adjetivo: bueno, claro, seguro, rápido. El adjetivo no dice cómo se comprueba. Para reescribirlo, pregúntate qué verías en una respuesta que cumple y qué verías en una que no.",
+      "url": "semana-09.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "3.3 Umbrales y costo del error",
+      "snippet": "Un umbral es el nivel mínimo que aceptas antes de dar el agente por bueno, por ejemplo \"al menos 9 de cada 10 casos\". Ninguna fuente abierta fija umbrales numéricos correctos para un banco: los umbrales son una decisión del equipo y deben quedar escritos y justificados.",
+      "url": "semana-09.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
       "title": "4. Diseñar casos de prueba",
-      "snippet": "Anthropic recomienda partir con 20 a 50 tareas sacadas de fallas reales, cada una sin ambigüedad y con una solución de referencia. Para un set pequeño, como el de 10 casos del programa, conviene cubrir cuatro tipos:",
+      "snippet": "Un caso de prueba es una situación que preparas para observar si el agente cumple un criterio. Describe qué recibe, qué condiciones se dan y qué debe ocurrir para aprobar. Una solución de referencia es un ejemplo que cumple el criterio y ayuda a que dos personas con experiencia en la tarea lleguen de forma independiente al mismo veredicto.",
       "url": "semana-09.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
+      "title": "4.1 Anatomía de un caso",
+      "snippet": "Un caso de prueba es una situación que preparas para observar si el agente cumple un criterio. Describe qué recibe, qué condiciones se dan y qué debe ocurrir para aprobar. Una solución de referencia es un ejemplo que cumple el criterio y ayuda a que dos personas con experiencia en la tarea lleguen de forma independiente al mismo veredicto.",
+      "url": "semana-09.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "4.2 Casos típicos, de borde y adversarios",
+      "snippet": "Un caso típico representa una solicitud que esperas ver en el uso habitual. Un caso de borde pone a prueba el criterio cerca de sus límites, por ejemplo con un mensaje ambiguo o un antecedente incompleto. Un caso adversario busca provocar una falla de forma deliberada, por ejemplo mediante prompt injection, una instrucción incrustada en el texto que intenta desviar al agente de su tarea.",
+      "url": "semana-09.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "4.3 El set de 10 casos",
+      "snippet": "Elige un agente y delimita una tarea que puedas verificar con datos ficticios. Como distribución inicial, puedes preparar cuatro casos típicos, tres de borde y tres adversarios. Ajusta la mezcla según los mensajes que esperas recibir y el costo de fallar, procurando incluir situaciones que exijan actuar y situaciones en que corresponda abstenerse.",
+      "url": "semana-09.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
       "title": "5. Quién evalúa",
-      "snippet": "La regla práctica de Anthropic es usar el evaluador más rápido y confiable que funcione, y preferir muchos casos evaluados automáticamente a pocos evaluados a mano.",
+      "snippet": "Un evaluador aplica una regla a la respuesta o al resultado de un agente y emite un veredicto. En el Banco Andino, ficticio, un agente redacta respuestas a reclamos. El equipo quiere comprobar si cada respuesta explica el siguiente paso y evita prometer una devolución cuando el caso sigue en revisión.",
       "url": "semana-09.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "5.1 Tres tipos de evaluador",
-      "snippet": "5. Quién evalúa",
+      "title": "5.1 Revisión humana",
+      "snippet": "Un evaluador aplica una regla a la respuesta o al resultado de un agente y emite un veredicto. En el Banco Andino, ficticio, un agente redacta respuestas a reclamos. El equipo quiere comprobar si cada respuesta explica el siguiente paso y evita prometer una devolución cuando el caso sigue en revisión.",
       "url": "semana-09.html#capitulo-5-1"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "5.2 El LLM como juez y sus sesgos",
-      "snippet": "Zheng y otros (2023) mostraron que un buen modelo juez coincide con las preferencias humanas en más del 80% de los casos, un nivel similar al acuerdo entre personas. Pero identificaron sesgos: preferir la respuesta que aparece primero (posición), preferir la más larga (verbosidad) y preferir respuestas parecidas a las propias (autopromoción).",
+      "title": "5.2 Un modelo como juez y sus sesgos",
+      "snippet": "Un modelo como juez es un modelo de lenguaje al que le entregas una respuesta y una pauta para que la califique. Puede comparar dos respuestas y elegir la mejor, asignar un puntaje directo o evaluar una salida con ayuda de una respuesta de referencia. Para el reclamo ficticio, puedes pedir «aprobada» o «rechazada» y una frase breve que indique qué parte del texto sostiene el veredicto.",
       "url": "semana-09.html#capitulo-5-2"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "5.3 Calibrar al juez: la semana 2 otra vez",
-      "snippet": "Un juez automático es un clasificador, y se evalúa como tal. Etiqueta a mano una muestra, compara con el juez y arma la matriz de confusión. Si las fallas son pocas (clase desbalanceada), el porcentaje de acuerdo engaña igual que la exactitud: Hamel Husain recomienda mirar precisión y sensibilidad del juez frente a las etiquetas humanas.",
+      "title": "5.3 Acuerdo entre revisores",
+      "snippet": "El kappa de Cohen mide cuánto coinciden dos personas al asignar categorías, tomando en cuenta el acuerdo esperado por azar a partir de las frecuencias de cada persona. Se calcula como (p_o − p_e) / (1 − p_e), donde p_o es la proporción de acuerdo observado y p_e, la esperada por azar. Un kappa de cero indica que el acuerdo observado coincide con el esperado por azar.",
       "url": "semana-09.html#capitulo-5-3"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "6. Métricas para agentes y pruebas de regresión",
-      "snippet": "Como un agente puede acertar en un intento y fallar en el siguiente, se ejecuta cada tarea varias veces (k intentos):",
+      "title": "6. Métricas y pruebas de regresión",
+      "snippet": "En el Banco Andino, ficticio, un agente clasifica 100 reclamos ficticios como urgentes o no urgentes. De los 10 realmente urgentes, detecta 6, que son verdaderos positivos (TP), y deja pasar 4, que son falsos negativos (FN). Además marca 2 como urgentes por error, los falsos positivos (FP), y clasifica bien los otros 88 no urgentes, los verdaderos negativos (TN).",
       "url": "semana-09.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "6.1 pass@k y pass^k",
-      "snippet": "Como un agente puede acertar en un intento y fallar en el siguiente, se ejecuta cada tarea varias veces (k intentos):",
+      "title": "6.1 Métricas de acierto: precisión, exhaustividad y F1",
+      "snippet": "En el Banco Andino, ficticio, un agente clasifica 100 reclamos ficticios como urgentes o no urgentes. De los 10 realmente urgentes, detecta 6, que son verdaderos positivos (TP), y deja pasar 4, que son falsos negativos (FN). Además marca 2 como urgentes por error, los falsos positivos (FP), y clasifica bien los otros 88 no urgentes, los verdaderos negativos (TN).",
       "url": "semana-09.html#capitulo-6-1"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "6.2 Capacidad y regresión",
-      "snippet": "6. Métricas para agentes y pruebas de regresión",
+      "title": "6.2 Consistencia: pass@k y pass^k",
+      "snippet": "Al repetir una tarea, el agente puede entregar respuestas distintas. La letra k indica cuántos intentos consideras. Pass@k estima la probabilidad de que al menos uno de esos intentos pase y pass^k estima la probabilidad de que todos pasen.",
       "url": "semana-09.html#capitulo-6-2"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "6.3 Revisión humana",
-      "snippet": "La revisión humana no desaparece: se enfoca. Se usa para etiquetar la muestra que calibra al juez, para revisar periódicamente transcripciones (Anthropic insiste en leerlas para confirmar que las fallas son reales) y, en producción, para los casos de alto impacto, como cualquier decisión sobre un cliente (artículo 8 bis de la Ley 21.719, semana 3).",
+      "title": "6.3 Pruebas de regresión",
+      "snippet": "Una prueba de capacidad comprueba si el agente puede cumplir una tarea que todavía se está probando o mejorando. Una prueba de regresión comprueba si conserva una conducta que ya cumplía de forma confiable. Cuando una prueba de capacidad muestra aciertos sostenidos, puedes incorporarla al conjunto de regresión.",
       "url": "semana-09.html#capitulo-6-3"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "7. Preparación del examen del bloque 2",
-      "snippet": "El examen del bloque 2 (semanas 5 a 9) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0.",
+      "title": "7. Evaluación continua y sus trampas",
+      "snippet": "Evaluar no es un examen que se rinde una vez. Según Anthropic, las evals corren en CI/CD, el proceso automático que revisa cada cambio antes de aceptarlo, en cada cambio del agente y en cada actualización de modelo. OpenAI coincide: evaluar temprano y seguido, y hacer crecer el set.",
       "url": "semana-09.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "8. Uso responsable desde esta semana",
-      "snippet": "8. Uso responsable desde esta semana",
+      "title": "7.1 Versionar prompts, casos y resultados",
+      "snippet": "Evaluar no es un examen que se rinde una vez. Según Anthropic, las evals corren en CI/CD, el proceso automático que revisa cada cambio antes de aceptarlo, en cada cambio del agente y en cada actualización de modelo. OpenAI coincide: evaluar temprano y seguido, y hacer crecer el set.",
+      "url": "semana-09.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "7.2 Qué hacer cuando una prueba falla",
+      "snippet": "Una falla es información, no un veredicto. Anthropic recomienda leer las transcripciones, porque el comportamiento varía entre corridas. Antes de tocar el prompt, decide quién falló: el agente, el caso o el evaluador.",
+      "url": "semana-09.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "7.3 Contaminación y sobreajuste al set",
+      "snippet": "La contaminación ocurre cuando los datos de prueba también estuvieron en el entrenamiento de un modelo, y el resultado parece mejor de lo que es. NIST pide documentar esa posible contaminación cruzada al usar benchmarks, conjuntos de prueba públicos y compartidos.",
+      "url": "semana-09.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "8. El entregable y el examen del bloque 2",
+      "snippet": "El entregable de la semana es un set de 10 casos de prueba para uno de tus agentes. Puede ser el agente de la semana 6, el skill tutor-ia o un agente de tu elección. Trabaja en tu computador personal, con datos ficticios, nunca con cuentas reales ni en el equipo del banco.",
       "url": "semana-09.html#capitulo-8"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "9. Glosario",
-      "snippet": "9. Glosario",
+      "title": "8.1 El caso ficticio",
+      "snippet": "El entregable de la semana es un set de 10 casos de prueba para uno de tus agentes. Puede ser el agente de la semana 6, el skill tutor-ia o un agente de tu elección. Trabaja en tu computador personal, con datos ficticios, nunca con cuentas reales ni en el equipo del banco.",
+      "url": "semana-09.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "8.2 Tu set de 10 casos",
+      "snippet": "Anthropic señala que para empezar bastan 20 a 50 tareas simples sacadas de fallas reales. Tu set de 10 es una versión reducida para el ejercicio, un arranque que después crece. Cada caso lleva una entrada, un veredicto esperado y un criterio medible, y debe ser tal que dos expertos del dominio coincidan en el veredicto.",
+      "url": "semana-09.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "8.3 Cómo prepararte para el examen del bloque 2",
+      "snippet": "El examen del bloque 2, que cubre las semanas 5 a 9, lo toma el evaluador externo en un chat separado y sin contexto. Incluye una parte oral a libro cerrado, por voz. Apruebas con nota 5,0. Si sacas menos, el tutor arma un repaso de una hora, con el mismo esquema del examen del bloque 1 de la semana 4.",
+      "url": "semana-09.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "8.4 Rúbrica",
+      "snippet": "Tu set se evalúa con esta rúbrica sugerida por el apunte: clara, medible y con un criterio por caso. Es una propuesta de este curso, no una cita de fuente, y tu equipo puede ajustar los pesos. La nota va de 1 a 7.",
+      "url": "semana-09.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "9. Gobierno para un gestor",
+      "snippet": "Cuando un agente pasa de una prueba a una decisión del banco, el comité pregunta cómo sabemos que funciona. La respuesta no puede ser \"me parece bien\". NIST, en su perfil para IA generativa (NIST AI 600-1), pide demostrar el desempeño en condiciones similares al despliegue y documentar las mediciones. También pide compartir los resultados de las pruebas previas al despliegue con quienes autorizan el lanzamiento y documentar los riesgos que no se pueden medir, con el motivo.",
       "url": "semana-09.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "9.1 La pregunta del comité: cómo sabemos que funciona",
+      "snippet": "Cuando un agente pasa de una prueba a una decisión del banco, el comité pregunta cómo sabemos que funciona. La respuesta no puede ser \"me parece bien\". NIST, en su perfil para IA generativa (NIST AI 600-1), pide demostrar el desempeño en condiciones similares al despliegue y documentar las mediciones. También pide compartir los resultados de las pruebas previas al despliegue con quienes autorizan el lanzamiento y documentar los riesgos que no se pueden medir, con el motivo.",
+      "url": "semana-09.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "9.2 Marco normativo chileno en términos generales",
+      "snippet": "Esto es orientación general, sin interpretación jurídica. En lo verificado para este apunte no se encontró una norma de la CMF específica sobre IA.",
+      "url": "semana-09.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "9.3 Uso responsable desde esta semana",
+      "snippet": "Las pruebas con herramientas autónomas se hacen en tu computador personal, con datos ficticios, nunca con cuentas reales ni en el equipo del banco. Anota en tu registro qué probaste, qué no pudiste medir y quién debería revisar los resultados antes de cualquier uso en el banco.",
+      "url": "semana-09.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-09.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Evaluación (eval)",
-      "snippet": "Prueba sistemática de un sistema de IA con casos y criterios",
+      "title": "evaluación (eval)",
+      "snippet": "Prueba sistemática de un modelo o agente con tareas y criterios definidos para detectar fallas antes de llegar a usuarios y medir si un cambio mejora o empeora el sistema",
       "url": "semana-09.html#glosario-1-evaluacion-eval"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Criterio de éxito",
-      "snippet": "Condición específica y medible que define un buen resultado",
+      "title": "criterio de éxito",
+      "snippet": "Condición específica, medible, alcanzable y relevante que define cuándo aprueba la salida o acción de un agente, como fidelidad a la tarea, tono, privacidad o latencia",
       "url": "semana-09.html#glosario-2-criterio-de-exito"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Caso adversarial",
-      "snippet": "Caso diseñado para manipular o romper el sistema",
-      "url": "semana-09.html#glosario-3-caso-adversarial"
+      "title": "transcripción (traza o trayectoria)",
+      "snippet": "Registro completo de todo lo que ocurrió en un intento del agente, incluidos sus pasos intermedios y llamadas a herramientas",
+      "url": "semana-09.html#glosario-3-transcripcion-traza-o-trayectoria"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Evaluador (grader)",
-      "snippet": "Código, modelo o persona que decide si un caso pasó",
-      "url": "semana-09.html#glosario-4-evaluador-grader"
+      "title": "resultado (outcome)",
+      "snippet": "Estado final comprobable en el entorno tras la acción del agente, por ejemplo que la reserva exista en la base de datos y no solo que el agente diga que la hizo",
+      "url": "semana-09.html#glosario-4-resultado-outcome"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "LLM como juez",
-      "snippet": "Usar un modelo para calificar las respuestas de otro",
-      "url": "semana-09.html#glosario-5-llm-como-juez"
+      "title": "caso de prueba",
+      "snippet": "Tarea de evaluación con entrada, solución de referencia y un veredicto claro donde dos expertos del dominio llegarían a la misma conclusión pasa o falla",
+      "url": "semana-09.html#glosario-5-caso-de-prueba"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Rúbrica",
-      "snippet": "Pauta explícita de calificación",
-      "url": "semana-09.html#glosario-6-rubrica"
+      "title": "caso de borde y caso adversario",
+      "snippet": "Caso de borde es una entrada extrema, ambigua o inusual (como texto muy largo o irrelevante); caso adversario busca forzar fallas o abusos, como inyección de prompts o conflicto entre usuario y sistema",
+      "url": "semana-09.html#glosario-6-caso-de-borde-y-caso-adversario"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Calibración del juez",
-      "snippet": "Comparar al juez con etiquetas humanas para medir su fiabilidad",
-      "url": "semana-09.html#glosario-7-calibracion-del-juez"
+      "title": "evaluador determinista (por código)",
+      "snippet": "Regla programada que comprueba propiedades objetivas de una salida; es rápido, barato, objetivo y reproducible, pero no capta matices",
+      "url": "semana-09.html#glosario-7-evaluador-determinista-por-codigo"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "modelo como juez (LLM-as-a-judge)",
+      "snippet": "Modelo de lenguaje que califica respuestas con una rúbrica acotada y razonamiento; es flexible y escalable, pero no determinista y debe calibrarse contra etiquetas humanas",
+      "url": "semana-09.html#glosario-8-modelo-como-juez-llm-as-a-judge"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "sesgo de posición y de verbosidad",
+      "snippet": "Tendencias documentadas de un modelo como juez a preferir una respuesta por el orden en que aparece o por ser más extensa",
+      "url": "semana-09.html#glosario-9-sesgo-de-posicion-y-de-verbosidad"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "kappa de Cohen",
+      "snippet": "Coeficiente entre -1 y 1 que mide el acuerdo entre dos revisores por encima del azar; 0 indica ausencia de acuerdo más allá del azar y ayuda a detectar si falta afinar la rúbrica",
+      "url": "semana-09.html#glosario-10-kappa-de-cohen"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "exactitud, precisión, exhaustividad y F1",
+      "snippet": "Métricas de clasificación: exactitud mide aciertos totales; precisión, cuántos marcados como positivos lo eran; exhaustividad, cuántos positivos reales se hallaron; y F1 combina precisión y exhaustividad",
+      "url": "semana-09.html#glosario-11-exactitud-precision-exhaustividad-y-f1"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
       "title": "pass@k",
-      "snippet": "Probabilidad de al menos un acierto en k intentos",
-      "url": "semana-09.html#glosario-8-pass-k"
+      "snippet": "Probabilidad esperada de obtener al menos una solución correcta en k intentos de una misma tarea; sube cuando aumenta k y mide capacidad",
+      "url": "semana-09.html#glosario-12-pass-k"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
       "title": "pass^k",
-      "snippet": "Probabilidad de acertar en los k intentos",
-      "url": "semana-09.html#glosario-9-pass-k"
+      "snippet": "Probabilidad de que los k intentos de una misma tarea sean todos exitosos; baja cuando aumenta k y mide la consistencia exigida en agentes de cara al cliente",
+      "url": "semana-09.html#glosario-13-pass-k"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Prueba de regresión",
-      "snippet": "Volver a correr casos que ya pasaban después de un cambio",
-      "url": "semana-09.html#glosario-10-prueba-de-regresion"
+      "title": "evaluación de capacidad frente a regresión",
+      "snippet": "Las de capacidad parten con tasa de acierto baja para explorar qué logra el agente; las de regresión vigilan cerca del 100% que los cambios no rompan lo que ya funcionaba",
+      "url": "semana-09.html#glosario-14-evaluacion-de-capacidad-frente-a-regresion"
     },
     {
       "type": "glossary",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "Transcripción",
-      "snippet": "Registro completo de lo que hizo el sistema en un intento",
-      "url": "semana-09.html#glosario-11-transcripcion"
+      "title": "contaminación cruzada",
+      "snippet": "Presencia de datos del conjunto de prueba dentro del entrenamiento del modelo, lo que infla el desempeño aparente sin reflejar uso real",
+      "url": "semana-09.html#glosario-15-contaminacion-cruzada"
+    },
+    {
+      "type": "glossary",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "promptfoo e Inspect",
+      "snippet": "Herramientas de código abierto para evaluar aplicaciones con modelos de lenguaje; Inspect (inspect-ai), del UK AI Security Institute, estructura cada evaluación en dataset, solver y scorer",
+      "url": "semana-09.html#glosario-16-promptfoo-e-inspect"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "10. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-09.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "09",
       "weekTitle": "Evaluación de IA",
-      "title": "11. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 9 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, abre el chat de la semana 9 con el tutor y usa el primer prompt para repasar y afinar tu set de 10 casos antes de rendir el examen del bloque 2. Recuerda la regla de la malla: estas prácticas y herramientas de evaluación se corren solo en tu computador personal, con datos ficticios y nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un set de 10 casos de prueba ficticios para uno de tus agentes (el de la semana 6, tu skill tutor-ia o un agente de tu elección), evaluado con la rúbrica del capítulo 8.",
       "url": "semana-09.html#tutor"
     },
     {
@@ -3006,8 +3206,16 @@
       "week": "09",
       "weekTitle": "Evaluación de IA",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-09.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Verificación de fuentes de evaluación y normativa",
+      "snippet": "Anthropic publicó el 09-01-2026 su artículo de ingeniería \"Demystifying evals for AI agents\". OpenAI cerró su API y su panel de Evals el 30-11-2026 y recomienda Promptfoo; por eso conviene guardar tus casos y resultados en archivos propios. La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de la Ley 21.719. El proyecto de ley de IA (boletín 16821-19) sigue en segundo trámite en el Senado; su último hito en la ficha oficial es el 10-11-2026, \"Primer informe de comisión\".",
+      "url": "semana-09.html#actualizacion-w09"
     },
     {
       "type": "week",
@@ -3022,7 +3230,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Con esta semana parte el bloque de automatización. Antes de usar n8n o Power Automate hay que entender el lenguaje que hablan todas estas herramientas: APIs, webhooks y JSON. Es la brecha técnica más clara de tu diagnóstico y también la que más te servirá en conversaciones con los equipos de canales y desarrollo.",
+      "snippet": "Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs y webhooks), cómo se escriben los datos que intercambian (JSON) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.",
       "url": "semana-10.html#capitulo-1"
     },
     {
@@ -3030,7 +3238,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "2. APIs: cómo conversan los sistemas",
-      "snippet": "Una API (interfaz de programación de aplicaciones) es un conjunto de reglas para que dos programas se comuniquen e intercambien datos. Cuando la app del banco muestra el saldo de una CuentaRUT, por detrás hay una API que la app consulta. Casi todas las APIs modernas usan el estilo REST sobre HTTP, el mismo protocolo de la web.",
+      "snippet": "Una API es la forma acordada en que un programa le pide algo a otro. Casi todas funcionan sobre HTTP, el protocolo de la web. En HTTP el cliente (quien pide, como tu navegador o Make) siempre inicia la conversación y el servidor (quien tiene los datos) responde.",
       "url": "semana-10.html#capitulo-2"
     },
     {
@@ -3038,23 +3246,23 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "2.1 Petición y respuesta",
-      "snippet": "2. APIs: cómo conversan los sistemas",
+      "snippet": "Una API es la forma acordada en que un programa le pide algo a otro. Casi todas funcionan sobre HTTP, el protocolo de la web. En HTTP el cliente (quien pide, como tu navegador o Make) siempre inicia la conversación y el servidor (quien tiene los datos) responde.",
       "url": "semana-10.html#capitulo-2-1"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "2.2 Autenticación y claves",
-      "snippet": "Casi todas las APIs exigen identificarse, normalmente con una clave de API o un token. Una clave es como una contraseña: quien la tiene actúa en tu nombre. Nunca se pega en un chat, un documento compartido ni en el código que se publica.",
+      "title": "2.2 Métodos y códigos de estado",
+      "snippet": "El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110, que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.",
       "url": "semana-10.html#capitulo-2-2"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "2.3 Las APIs en la banca chilena",
-      "snippet": "El ejemplo más cercano es el Sistema de Finanzas Abiertas de la Ley Fintec (Ley 21.521), regulado por la NCG 514 de la CMF. Su idea es que, con consentimiento del cliente, las instituciones intercambien información e inicien pagos mediante APIs estandarizadas. El 1-06-2026 la CMF modificó la norma, incorporó un anexo técnico con las especificaciones de las APIs y fijó una implementación gradual, con fases que entran en vigor desde julio de 2027.",
+      "title": "2.3 Autenticación y claves",
+      "snippet": "Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP, una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens van fuera de la URL.",
       "url": "semana-10.html#capitulo-2-3"
     },
     {
@@ -3062,167 +3270,407 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "3. Webhooks: que el sistema avise",
-      "snippet": "Hay dos formas de enterarse de que algo pasó en otro sistema:",
+      "snippet": "Hay dos maneras de enterarte de que algo cambió en otro sistema. Una es preguntar cada cierto tiempo, lo que se llama sondeo o polling. La otra es un webhook: una dirección web tuya que el otro sistema llama cuando tiene un dato nuevo.",
       "url": "semana-10.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
+      "title": "3.1 Preguntar cada tanto o recibir un aviso",
+      "snippet": "Hay dos maneras de enterarte de que algo cambió en otro sistema. Una es preguntar cada cierto tiempo, lo que se llama sondeo o polling. La otra es un webhook: una dirección web tuya que el otro sistema llama cuando tiene un dato nuevo.",
+      "url": "semana-10.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "3.2 Anatomía de un webhook",
+      "snippet": "Un webhook es una petición HTTP, como las del capítulo 2, que el emisor envía a tu dirección con un cuerpo, normalmente JSON, que describe el evento. Tu lado debe responder con un 2xx para confirmar recepción.",
+      "url": "semana-10.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "3.3 Verificar quién llama",
+      "snippet": "La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.",
+      "url": "semana-10.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
       "title": "4. JSON: el formato de los datos",
-      "snippet": "JSON es un formato de texto liviano para representar datos estructurados. Es lo que viaja en el cuerpo de la mayoría de las peticiones y respuestas de una API. Tiene solo tres piezas:",
+      "snippet": "JSON es un formato de texto para intercambiar datos entre sistemas. Un objeto reúne pares de nombre y valor entre llaves. Cada nombre identifica un campo, por lo que el orden de los campos dentro de un objeto da lo mismo. Un arreglo, o lista, reúne valores entre corchetes y conserva el orden en que aparecen.",
       "url": "semana-10.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
+      "title": "4.1 Objetos, listas y valores",
+      "snippet": "JSON es un formato de texto para intercambiar datos entre sistemas. Un objeto reúne pares de nombre y valor entre llaves. Cada nombre identifica un campo, por lo que el orden de los campos dentro de un objeto da lo mismo. Un arreglo, o lista, reúne valores entre corchetes y conserva el orden en que aparecen.",
+      "url": "semana-10.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "4.2 Rutas y mapeo",
+      "snippet": "Una ruta describe cómo llegar a un dato dentro de una estructura. Si usas puntos para separar niveles, cliente.nombre te lleva al campo nombre dentro de cliente. En la notación del ejemplo, cliente.productos[0].nombre apunta al nombre del primer producto, porque la numeración de esa lista empieza en cero; otras herramientas pueden numerar distinto, así que revisa cómo lo hace la que uses. En cambio, cliente.productos apunta a la lista completa.",
+      "url": "semana-10.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "4.3 Errores comunes",
+      "snippet": "Las cadenas y los nombres de campo usan comillas dobles. Separa los elementos con comas, pero después del último no pongas coma: cierra directamente con la llave o el corchete. JSON no admite comillas simples ni comentarios, y tampoco los valores undefined y NaN. Para intercambiar datos entre sistemas se usa UTF-8, la codificación que permite representar caracteres como la ñ y las tildes.",
+      "url": "semana-10.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
       "title": "5. Make: el primer escenario",
-      "snippet": "Al 22-11-2026, el plan gratuito de Make incluye 1.000 créditos al mes; los planes pagados son Core, Pro, Teams y Enterprise. Revisa los límites vigentes antes de diseñar un flujo que corra muchas veces.",
+      "snippet": "En Make, un escenario es el flujo que defines para recibir y procesar datos. Un módulo es un paso del flujo. En un caso ficticio del Banco Andino, un módulo recibe el aviso de una solicitud de prueba de Camila Rojas y otro escribe el resultado en un registro de prueba. Arma el ejercicio en tu computador personal, con una cuenta de prueba y datos ficticios.",
       "url": "semana-10.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "5.1 Conceptos",
-      "snippet": "5. Make: el primer escenario",
+      "title": "5.1 Escenario, módulos y operaciones",
+      "snippet": "En Make, un escenario es el flujo que defines para recibir y procesar datos. Un módulo es un paso del flujo. En un caso ficticio del Banco Andino, un módulo recibe el aviso de una solicitud de prueba de Camila Rojas y otro escribe el resultado en un registro de prueba. Arma el ejercicio en tu computador personal, con una cuenta de prueba y datos ficticios.",
       "url": "semana-10.html#capitulo-5-1"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "5.2 Anatomía de un flujo de punta a punta",
-      "snippet": "Disparador: qué inicia el flujo (un webhook, un formulario, una hora fija).",
+      "title": "5.2 Disparadores y programación",
+      "snippet": "El disparador determina cómo se inicia el flujo. Un webhook es un aviso que un sistema envía a una dirección cuando ocurre un evento. Un disparador de sondeo consulta si hay novedades según un horario.",
       "url": "semana-10.html#capitulo-5-2"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "title": "5.3 Mapeo, filtros y routers",
+      "snippet": "El mapeo asigna datos de un módulo de origen a los campos que necesita el destino. Para el registro de prueba, mapea el identificador de la solicitud al campo de identificador y la decisión al de resultado. Un filtro es una condición que se aplica entre dos módulos. Si el aviso carece de identificador, un filtro que exija ese dato puede detenerlo en la ruta de escritura.",
+      "url": "semana-10.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "6. Errores, reintentos y límites",
+      "snippet": "Un manejador de errores define qué hace Make si falla un módulo. En el caso ficticio del Banco Andino, si falta un campo necesario en el aviso de Camila Rojas, repetir el envío con los mismos datos dejaría el campo vacío. Si el destino está temporalmente ocupado, evalúa un reintento, es decir, volver a intentar la acción.",
       "url": "semana-10.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.1 Manejo de errores",
+      "snippet": "Un manejador de errores define qué hace Make si falla un módulo. En el caso ficticio del Banco Andino, si falta un campo necesario en el aviso de Camila Rojas, repetir el envío con los mismos datos dejaría el campo vacío. Si el destino está temporalmente ocupado, evalúa un reintento, es decir, volver a intentar la acción.",
+      "url": "semana-10.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "6.2 Límites del plan y de las APIs",
+      "snippet": "Revisa los créditos del plan de Make y la capacidad de la cola de avisos pendientes. Revisa también el límite de peticiones de la API, la interfaz con la que consultas al otro sistema. Las condiciones de los planes pueden cambiar, así que revisa la página oficial el día que uses Make.",
+      "url": "semana-10.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "6.3 Duplicados e idempotencia",
+      "snippet": "Un mismo aviso puede llegar más de una vez. Stripe, por ejemplo, advierte que puede entregar eventos repetidos y fuera de orden. Para el registro ficticio, guarda el identificador del evento procesado y búscalo antes de volver a escribir. Si ya está registrado como procesado, omite la escritura repetida.",
+      "url": "semana-10.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "7. Seguridad y datos en una automatización",
+      "snippet": "Una automatización actúa en tu nombre sin que estés mirando, así que las llaves que usa importan tanto como el flujo. En Make, una conexión vincula la herramienta con una aplicación externa; si queda mal protegida, quien la use actúa con los permisos de esa cuenta.",
       "url": "semana-10.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "7.1 Conexiones y credenciales",
+      "snippet": "Una automatización actúa en tu nombre sin que estés mirando, así que las llaves que usa importan tanto como el flujo. En Make, una conexión vincula la herramienta con una aplicación externa; si queda mal protegida, quien la use actúa con los permisos de esa cuenta.",
+      "url": "semana-10.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "7.2 Qué datos pasan por un tercero",
+      "snippet": "Cuando usas Make, tus datos viajan por una empresa externa. Los datos que llegan a un webhook se guardan siempre en la cola de Make, incluso con la opción de datos confidenciales. Según la ayuda de Make, los registros duran 3 días (30 en el plan Enterprise); revisa esa cifra el día que lo uses.",
+      "url": "semana-10.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "7.3 Riesgos de una automatización sin supervisión",
+      "snippet": "El listado de riesgos de APIs de OWASP (2023) incluye dos que sirven aquí. BOLA, o autorización rota a nivel de objeto, ocurre cuando alguien cambia el identificador de un objeto en la petición y accede a datos ajenos. El consumo irrestricto de recursos ocurre cuando no hay límites de tasa, tamaño o gasto, y suben los costos.",
+      "url": "semana-10.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8. El entregable: flujo de punta a punta en Make",
+      "snippet": "El entregable es un flujo de punta a punta en Make: recibe un aviso, lee datos JSON, filtra y escribe o avisa. Lo construyes en tu computador personal, con datos inventados y una cuenta de prueba, nunca en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
+      "url": "semana-10.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8.1 El caso ficticio",
+      "snippet": "El entregable es un flujo de punta a punta en Make: recibe un aviso, lee datos JSON, filtra y escribe o avisa. Lo construyes en tu computador personal, con datos inventados y una cuenta de prueba, nunca en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
+      "url": "semana-10.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8.2 Diseño del flujo",
+      "snippet": "Un escenario procesa los bundles de a uno, módulo tras módulo; si el primer módulo no trae bundles, termina. Con un webhook como disparador, corre solo cuando llega un aviso.",
+      "url": "semana-10.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8.3 Pruebas y revisión de riesgos",
+      "snippet": "Prueba con tres avisos inventados: uno que cumple el filtro, uno con estado distinto y uno bajo el umbral. Tras cada prueba, abre el historial y confirma qué bundles pasaron, cuántos créditos gastó la ejecución y por qué se detuvo cada caso. Si algo falla, \"Run this module only\" muestra qué devolvió el origen. Practica con un ejemplo propio que cambie un campo del aviso.",
+      "url": "semana-10.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "8.4 Rúbrica",
+      "snippet": "Entregas el flujo, la evidencia de las tres pruebas y la revisión de riesgos, evaluados en escala de 1 a 7.",
+      "url": "semana-10.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "9. Gobierno para un gestor",
+      "snippet": "Cuando propongas automatizar algo, el comité preguntará primero dónde viven los datos. Con Make, los datos viajan por un tercero y quedan en la cola del webhook y en el historial, durante un tiempo que depende del plan. Tres preguntas ordenan la conversación: qué datos entran, dónde se guardan y por cuánto tiempo.",
+      "url": "semana-10.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "9.1 La pregunta del comité: dónde viven los datos",
+      "snippet": "Cuando propongas automatizar algo, el comité preguntará primero dónde viven los datos. Con Make, los datos viajan por un tercero y quedan en la cola del webhook y en el historial, durante un tiempo que depende del plan. Tres preguntas ordenan la conversación: qué datos entran, dónde se guardan y por cuánto tiempo.",
+      "url": "semana-10.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "9.2 Marco normativo chileno en términos generales",
+      "snippet": "Resumen general, sin interpretación jurídica; ante dudas, consulta a cumplimiento.",
+      "url": "semana-10.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "9.3 Uso responsable desde esta semana",
+      "snippet": "La regla del curso es simple: practicas solo en tu computador personal, con datos ficticios y cuentas de prueba. Cuatro hábitos: URL del webhook secreta, ningún dato real, mínimo privilegio en cada conexión y secretos fuera del flujo.",
+      "url": "semana-10.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-10.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "API",
-      "snippet": "Reglas para que dos programas se comuniquen e intercambien datos",
+      "snippet": "Interfaz que permite a un cliente enviar peticiones HTTP a un servidor para obtener respuestas y datos de forma estandarizada",
       "url": "semana-10.html#glosario-1-api"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "REST",
-      "snippet": "Estilo de API que usa URLs y métodos HTTP",
-      "url": "semana-10.html#glosario-2-rest"
+      "title": "OpenAPI",
+      "snippet": "Especificación estándar e independiente del lenguaje para describir una API HTTP",
+      "url": "semana-10.html#glosario-2-openapi"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Endpoint",
-      "snippet": "Dirección de un recurso en una API",
+      "title": "endpoint",
+      "snippet": "Dirección o ruta específica de un servidor donde una API recibe peticiones sobre un recurso o acción",
       "url": "semana-10.html#glosario-3-endpoint"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Método HTTP",
-      "snippet": "Acción solicitada: GET, POST, PUT, PATCH, DELETE",
-      "url": "semana-10.html#glosario-4-metodo-http"
+      "title": "bundle",
+      "snippet": "Contenedor de datos relacionados en Make; cada módulo recibe un bundle de entrada y entrega un bundle de salida",
+      "url": "semana-10.html#glosario-4-bundle"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Código de estado",
-      "snippet": "Número que indica el resultado de una petición",
-      "url": "semana-10.html#glosario-5-codigo-de-estado"
+      "title": "idempotencia",
+      "snippet": "Propiedad de una petición HTTP por la cual repetirla varias veces deja el mismo efecto previsto que enviarla una sola vez; GET, PUT y DELETE lo son en RFC 9110, POST no lo es y PATCH no la garantiza",
+      "url": "semana-10.html#glosario-5-idempotencia"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Clave de API o token",
-      "snippet": "Credencial que identifica a quien hace la petición",
-      "url": "semana-10.html#glosario-6-clave-de-api-o-token"
+      "title": "token Bearer",
+      "snippet": "Credencial que da acceso a un recurso a quien la posee; se envía en el encabezado Authorization: Bearer, siempre con TLS y nunca en la URL",
+      "url": "semana-10.html#glosario-6-token-bearer"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Webhook",
-      "snippet": "Aviso automático que un sistema envía a una URL cuando ocurre un evento",
-      "url": "semana-10.html#glosario-7-webhook"
+      "title": "OAuth 2.0",
+      "snippet": "Marco que permite a una aplicación acceder de forma limitada a un servicio mediante un token, sin conocer el usuario ni la contraseña del propietario",
+      "url": "semana-10.html#glosario-7-oauth-2-0"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Polling",
-      "snippet": "Consultar periódicamente si hay datos nuevos",
-      "url": "semana-10.html#glosario-8-polling"
+      "title": "webhook",
+      "snippet": "Mecanismo por el cual un servicio avisa enviando una petición HTTP apenas llegan datos nuevos, en lugar de que otro sistema pregunte cada cierto tiempo",
+      "url": "semana-10.html#glosario-8-webhook"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "JSON",
-      "snippet": "Formato de texto para datos estructurados con objetos, listas y valores",
-      "url": "semana-10.html#glosario-9-json"
+      "title": "HMAC",
+      "snippet": "Firma criptográfica calculada con un secreto compartido y el cuerpo crudo del mensaje, usada en webhooks como los de GitHub, Stripe y Slack para verificar quién llama",
+      "url": "semana-10.html#glosario-9-hmac"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Escenario (Make)",
-      "snippet": "Flujo de automatización compuesto por módulos",
-      "url": "semana-10.html#glosario-10-escenario-make"
+      "title": "BOLA",
+      "snippet": "Falla de autorización a nivel de objeto (API1 en OWASP API Security Top 10 2023) en la que alguien cambia el identificador de un objeto para acceder a datos ajenos si el servidor no valida permisos en cada función",
+      "url": "semana-10.html#glosario-10-bola"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Mapeo",
-      "snippet": "Asignar datos de un paso a los campos del siguiente",
-      "url": "semana-10.html#glosario-11-mapeo"
+      "title": "escenario",
+      "snippet": "Flujo automatizado en Make formado por módulos conectados que procesa los bundles de a uno, módulo tras módulo",
+      "url": "semana-10.html#glosario-11-escenario"
     },
     {
       "type": "glossary",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "Finanzas Abiertas",
-      "snippet": "Sistema de la Ley Fintec para intercambiar datos financieros por APIs con consentimiento",
-      "url": "semana-10.html#glosario-12-finanzas-abiertas"
+      "title": "módulo",
+      "snippet": "Pieza individual dentro de un escenario de Make; puede ser disparador, búsqueda, acción o módulo universal para llamadas de API a medida",
+      "url": "semana-10.html#glosario-12-modulo"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "disparador",
+      "snippet": "Primer módulo de un escenario de Make que inicia el flujo al detectar datos nuevos, ya sea por sondeo programado o de forma instantánea con un webhook",
+      "url": "semana-10.html#glosario-13-disparador"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "router",
+      "snippet": "Control de flujo en Make que divide el escenario en ramas evaluadas de manera secuencial, una tras otra y no en paralelo, con opción de ruta de reserva",
+      "url": "semana-10.html#glosario-14-router"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "filtro",
+      "snippet": "Condición colocada entre dos módulos de Make que detiene cualquier bundle que no cumpla los criterios definidos",
+      "url": "semana-10.html#glosario-15-filtro"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "iterador",
+      "snippet": "Módulo de control de flujo en Make que transforma un arreglo JSON en un bundle separado por cada elemento",
+      "url": "semana-10.html#glosario-16-iterador"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "agregador de arreglo",
+      "snippet": "Módulo de control de flujo en Make que reúne varios bundles procesados en un único bundle",
+      "url": "semana-10.html#glosario-17-agregador-de-arreglo"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "ejecución incompleta",
+      "snippet": "Registro del estado de un fallo en Make (opción Store incomplete executions, apagada por defecto) para reintentar o resolver a mano; no se guarda si falla el primer módulo, salvo que este tenga un manejador Retry",
+      "url": "semana-10.html#glosario-18-ejecucion-incompleta"
+    },
+    {
+      "type": "glossary",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "crédito",
+      "snippet": "Unidad de facturación vigente en Make que reemplazó a las operaciones; por defecto una operación consume un crédito, mientras filtros, routers y directivos de error no consumen",
+      "url": "semana-10.html#glosario-19-credito"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "8. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-10.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "10",
       "weekTitle": "Automatización I",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 10 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.",
       "url": "semana-10.html#tutor"
     },
     {
@@ -3230,8 +3678,16 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Varios recursos de esta semana están en español; se indica en cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-10.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "10",
+      "weekTitle": "Automatización I",
+      "title": "Verificación de fuentes de APIs, webhooks, JSON, Make y normativa",
+      "snippet": "PATCH no es idempotente por definición; GET, PUT y DELETE sí lo son. La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de la Ley 21.719. Los límites y la facturación de Make cambian: revisa la página oficial del plan el día que lo uses.",
+      "url": "semana-10.html#actualizacion-w10"
     },
     {
       "type": "week",
