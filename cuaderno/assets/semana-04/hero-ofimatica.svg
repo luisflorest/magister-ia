@@ -8,9 +8,9 @@
       .card { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
       .soft-t { fill: #d8efeb; stroke: #0d736f; stroke-width: 1.4; }
       .soft-w { fill: #f6e4d5; stroke: #9e481a; stroke-width: 1.4; }
-      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.1em; fill: #0d736f; text-transform: uppercase; }
-      .lbl { font: 700 13px "Segoe UI", system-ui, sans-serif; fill: #142236; }
-      .sub { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.06em; fill: #0d736f; text-transform: uppercase; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .sub { font: 500 16px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
     </style>
   </defs>
   <rect class="bg" width="920" height="512" rx="16"/>
@@ -21,50 +21,50 @@
   <line class="grid" x1="60" y1="256" x2="860" y2="256"/>
 
   <!-- Left: M365 workspace + permissions -->
-  <rect class="card" x="68" y="122" width="212" height="268" rx="12"/>
-  <text class="kicker" x="88" y="152">ENTORNO M365</text>
-  <rect class="soft-t" x="88" y="170" width="172" height="52" rx="8"/>
-  <text class="lbl" x="102" y="193">Copilot Chat (Basic)</text>
-  <text class="sub" x="102" y="211">Web + archivo subido</text>
-  <rect x="88" y="234" width="172" height="62" rx="8" fill="#ebe4d6" stroke="#142236" stroke-width="1.3"/>
-  <text class="lbl" x="102" y="258">M365 Copilot Premium</text>
-  <text class="sub" x="102" y="276">Graph + Work IQ + Apps</text>
-  <rect class="soft-w" x="88" y="308" width="172" height="60" rx="8"/>
-  <text class="lbl" x="102" y="331" style="fill:#8c3a12">Purview y permisos</text>
-  <text class="sub" x="102" y="350" style="fill:#6b2d0d">Evita sobreexposición</text>
+  <rect class="card" x="24" y="122" width="268" height="268" rx="12"/>
+  <text class="kicker" x="40" y="152">ENTORNO M365</text>
+  <rect class="soft-t" x="40" y="168" width="236" height="62" rx="8"/>
+  <text class="lbl" x="54" y="194">Copilot Chat (Basic)</text>
+  <text class="sub" x="54" y="217">Web + archivo subido</text>
+  <rect x="40" y="240" width="236" height="62" rx="8" fill="#ebe4d6" stroke="#142236" stroke-width="1.3"/>
+  <text class="lbl" x="54" y="266">M365 Copilot Premium</text>
+  <text class="sub" x="54" y="289">Graph + Work IQ + Apps</text>
+  <rect class="soft-w" x="40" y="312" width="236" height="62" rx="8"/>
+  <text class="lbl" x="54" y="338" style="fill:#8c3a12">Purview y permisos</text>
+  <text class="sub" x="54" y="361" style="fill:#6b2d0d">Evita sobreexposición</text>
 
   <!-- Arrows -->
-  <path d="M 280 202 C 314 202, 314 192, 348 192" fill="none" stroke="#0d736f" stroke-width="2"/>
-  <path d="M 280 264 L 348 264" fill="none" stroke="#142236" stroke-width="1.8"/>
-  <path d="M 280 336 C 314 336, 314 332, 348 332" fill="none" stroke="#9e481a" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <path d="M 292 199 C 308 199, 314 190, 330 190" fill="none" stroke="#0d736f" stroke-width="2"/>
+  <path d="M 292 271 L 330 271" fill="none" stroke="#142236" stroke-width="1.8"/>
+  <path d="M 292 343 C 308 343, 314 336, 330 336" fill="none" stroke="#9e481a" stroke-width="1.8" stroke-dasharray="5 4"/>
 
   <!-- Center: Jagged Frontier wave -->
-  <rect class="card" x="348" y="114" width="260" height="284" rx="12"/>
-  <text class="kicker" x="368" y="144">FRONTERA IRREGULAR</text>
-  <!-- Jagged frontier curve -->
-  <path d="M 368 292 L 412 222 L 448 270 L 494 186 L 538 258 L 588 208" fill="none" stroke="#9e481a" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect class="card" x="330" y="88" width="310" height="336" rx="12"/>
+  <text class="kicker" x="350" y="120">FRONTERA IRREGULAR</text>
   <!-- Good tasks (teal dots above) -->
-  <circle cx="412" cy="192" r="7" fill="#0d736f"/>
-  <text class="sub" x="425" y="196" style="fill:#09524e" font-weight="700">Minutas y resúmenes</text>
-  <circle cx="494" cy="166" r="7" fill="#0d736f"/>
-  <text class="sub" x="507" y="170" style="fill:#09524e" font-weight="700">Checklist</text>
+  <circle cx="362" cy="151" r="7" fill="#0d736f"/>
+  <text class="sub" x="378" y="157" style="fill:#09524e" font-weight="700">Minutas y resúmenes</text>
+  <circle cx="362" cy="177" r="7" fill="#0d736f"/>
+  <text class="sub" x="378" y="183" style="fill:#09524e" font-weight="700">Checklist</text>
+  <!-- Jagged frontier curve -->
+  <path d="M 352 318 L 404 248 L 447 296 L 502 212 L 554 284 L 614 234" fill="none" stroke="#9e481a" stroke-width="2.6" stroke-linejoin="round"/>
   <!-- Risk tasks (terracotta dots below) -->
-  <circle cx="448" cy="306" r="7" fill="#9e481a"/>
-  <text class="sub" x="462" y="310" style="fill:#8c3a12" font-weight="700">Cálculos en Excel</text>
-  <circle cx="538" cy="336" r="7" fill="#9e481a"/>
-  <text class="sub" x="552" y="340" style="fill:#8c3a12" font-weight="700">PPT sin cotejo</text>
-  <text class="sub" x="368" y="376">Mide preparación + corrección</text>
+  <circle cx="362" cy="347" r="7" fill="#9e481a"/>
+  <text class="sub" x="378" y="353" style="fill:#8c3a12" font-weight="700">Cálculos en Excel</text>
+  <circle cx="362" cy="373" r="7" fill="#9e481a"/>
+  <text class="sub" x="378" y="379" style="fill:#8c3a12" font-weight="700">PPT sin cotejo</text>
+  <text class="sub" x="350" y="408">Mide preparación + corrección</text>
 
   <!-- Right: Documented Flow & Block 1 capstone -->
-  <path d="M 608 256 L 664 256" fill="none" stroke="#0d736f" stroke-width="2.2"/>
+  <path d="M 640 256 L 664 256" fill="none" stroke="#0d736f" stroke-width="2.2"/>
   <polygon points="664,250 676,256 664,262" fill="#0d736f"/>
-  <rect x="680" y="148" width="174" height="216" rx="12" fill="#142236" stroke="#0d736f" stroke-width="2.2"/>
-  <text x="700" y="182" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1" fill="#7de2d8">FLUJO MEDIBLE</text>
-  <rect x="700" y="200" width="134" height="10" rx="4" fill="#4fd1c5"/>
-  <rect x="700" y="220" width="110" height="10" rx="4" fill="#e6955c"/>
-  <rect x="700" y="240" width="122" height="10" rx="4" fill="#9fb5c8"/>
-  <line x1="700" y1="270" x2="834" y2="270" stroke="#31445c" stroke-width="1.2"/>
-  <text x="700" y="298" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fffdf8">Bloque 1</text>
-  <text x="700" y="320" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#c7d3df">3 flujos + examen oral</text>
-  <text x="700" y="340" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#7de2d8">Cotejo humano final</text>
+  <rect x="680" y="148" width="224" height="216" rx="12" fill="#142236" stroke="#0d736f" stroke-width="2.2"/>
+  <text x="700" y="180" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="1.1" fill="#7de2d8">FLUJO MEDIBLE</text>
+  <rect x="700" y="196" width="134" height="10" rx="4" fill="#4fd1c5"/>
+  <rect x="700" y="216" width="110" height="10" rx="4" fill="#e6955c"/>
+  <rect x="700" y="236" width="122" height="10" rx="4" fill="#9fb5c8"/>
+  <line x1="700" y1="262" x2="884" y2="262" stroke="#31445c" stroke-width="1.2"/>
+  <text x="700" y="292" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fffdf8">Bloque 1</text>
+  <text x="700" y="318" font-family="Segoe UI, sans-serif" font-size="16" fill="#c7d3df">3 flujos + examen oral</text>
+  <text x="700" y="342" font-family="Segoe UI, sans-serif" font-size="16" fill="#7de2d8">Cotejo humano final</text>
 </svg>

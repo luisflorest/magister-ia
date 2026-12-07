@@ -14,8 +14,8 @@
       .arc { fill: none; stroke: #142236; stroke-width: 1.6; }
       .arc-t { fill: none; stroke: #0d736f; stroke-width: 2.2; }
       .arc-w { fill: none; stroke: #9e481a; stroke-width: 2.2; stroke-dasharray: 6 5; }
-      .lbl { font: 700 12px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #142236; text-transform: uppercase; }
-      .sub { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.04em; fill: #142236; text-transform: uppercase; }
+      .sub { font: 500 16px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
     </style>
   </defs>
   <rect class="bg" width="920" height="512" rx="16"/>
@@ -26,48 +26,48 @@
   <line class="grid" x1="60" y1="256" x2="860" y2="256"/>
 
   <!-- Left: Historical dataset blocks (Train / Val / Test) -->
-  <rect class="card" x="72" y="138" width="196" height="236" rx="12"/>
-  <text class="lbl" x="92" y="168">DATOS HISTÓRICOS</text>
-  <rect class="soft-t" x="92" y="186" width="156" height="72" rx="7"/>
-  <text class="lbl" x="106" y="216">ENTRENAMIENTO</text>
-  <text class="sub" x="106" y="238">Ajusta patrones · 70%</text>
-  <rect x="92" y="268" width="156" height="40" rx="7" fill="#ebe4d6" stroke="#4a5b6f" stroke-width="1.3"/>
-  <text class="sub" x="106" y="292" fill="#142236" font-weight="700">Validación · 15%</text>
-  <rect class="soft-w" x="92" y="318" width="156" height="40" rx="7"/>
-  <text class="sub" x="106" y="342" fill="#7d3610" font-weight="700">Prueba final · 15%</text>
+  <rect class="card" x="32" y="130" width="240" height="252" rx="12"/>
+  <text class="lbl" x="48" y="160">DATOS HISTÓRICOS</text>
+  <rect class="soft-t" x="48" y="176" width="208" height="76" rx="7"/>
+  <text class="lbl" x="60" y="206">ENTRENAMIENTO</text>
+  <text class="sub" x="60" y="232">Ajusta patrones · 70%</text>
+  <rect x="48" y="262" width="208" height="44" rx="7" fill="#ebe4d6" stroke="#4a5b6f" stroke-width="1.3"/>
+  <text class="sub" x="60" y="290" fill="#142236" font-weight="700">Validación · 15%</text>
+  <rect class="soft-w" x="48" y="316" width="208" height="44" rx="7"/>
+  <text class="sub" x="60" y="344" fill="#7d3610" font-weight="700">Prueba final · 15%</text>
 
   <!-- Connector arcs -->
-  <path class="arc" d="M 268 222 C 304 222, 304 190, 344 190"/>
-  <path class="arc-t" d="M 268 288 C 304 288, 304 268, 344 268"/>
-  <path class="arc-w" d="M 268 338 C 304 338, 304 344, 344 344"/>
+  <path class="arc" d="M 272 214 C 296 214, 300 190, 326 190"/>
+  <path class="arc-t" d="M 272 284 C 296 284, 300 268, 326 268"/>
+  <path class="arc-w" d="M 272 338 C 296 338, 300 344, 326 344"/>
 
   <!-- Center: Calibration / ROC & Threshold curve -->
-  <rect class="card" x="344" y="112" width="268" height="288" rx="12"/>
-  <text class="lbl" x="366" y="142">UMBRAL Y CALIBRACIÓN</text>
+  <rect class="card" x="326" y="112" width="320" height="288" rx="12"/>
+  <text class="lbl" x="346" y="142">UMBRAL Y CALIBRACIÓN</text>
   <!-- Axes -->
-  <line x1="372" y1="354" x2="584" y2="354" stroke="#142236" stroke-width="1.5"/>
-  <line x1="372" y1="176" x2="372" y2="354" stroke="#142236" stroke-width="1.5"/>
+  <line x1="352" y1="354" x2="614" y2="354" stroke="#142236" stroke-width="1.5"/>
+  <line x1="352" y1="176" x2="352" y2="354" stroke="#142236" stroke-width="1.5"/>
   <!-- Diagonal perfect calibration -->
-  <line x1="372" y1="354" x2="574" y2="184" stroke="#8d9eab" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <line x1="352" y1="354" x2="604" y2="184" stroke="#8d9eab" stroke-width="1.4" stroke-dasharray="5 5"/>
   <!-- Model curve -->
-  <path class="arc-t" d="M 372 354 C 402 254, 456 202, 574 184"/>
+  <path class="arc-t" d="M 352 354 C 392 254, 460 202, 604 184"/>
   <!-- Threshold vertical rule -->
-  <line x1="468" y1="172" x2="468" y2="362" stroke="#9e481a" stroke-width="2"/>
-  <circle cx="468" cy="218" r="7" fill="#9e481a"/>
-  <circle cx="468" cy="218" r="13" fill="none" stroke="#9e481a" stroke-width="1.4"/>
-  <rect class="soft-w" x="480" y="232" width="112" height="44" rx="6"/>
-  <text class="sub" x="490" y="250" fill="#7d3610" font-weight="700">Umbral τ</text>
-  <text class="sub" x="490" y="267" fill="#7d3610">Precisión ↔ Recall</text>
-  <text class="sub" x="372" y="380">Probabilidad estimada vs. tasa real</text>
+  <line x1="450" y1="172" x2="450" y2="362" stroke="#9e481a" stroke-width="2"/>
+  <circle cx="450" cy="231" r="7" fill="#9e481a"/>
+  <circle cx="450" cy="231" r="13" fill="none" stroke="#9e481a" stroke-width="1.4"/>
+  <rect class="soft-w" x="462" y="286" width="172" height="58" rx="6"/>
+  <text class="sub" x="472" y="308" fill="#7d3610" font-weight="700">Umbral τ</text>
+  <text class="sub" x="472" y="332" fill="#7d3610">Precisión ↔ Recall</text>
+  <text class="sub" x="346" y="386">Probabilidad estimada vs. real</text>
 
   <!-- Right: Calibrated banking decision tile -->
-  <path class="arc-t" d="M 612 256 L 672 256"/>
-  <polygon points="672,250 684,256 672,262" fill="#0d736f"/>
-  <rect x="688" y="164" width="164" height="184" rx="12" fill="#142236" stroke="#9e481a" stroke-width="2.5"/>
-  <text x="708" y="200" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#7de2d8">DECISIÓN</text>
-  <rect x="708" y="220" width="124" height="12" rx="4" fill="#e6955c"/>
-  <rect x="708" y="244" width="96" height="10" rx="4" fill="#4fd1c5"/>
-  <rect x="708" y="266" width="76" height="10" rx="4" fill="#9fb5c8"/>
-  <text x="708" y="308" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#fffdf8">p = 0,78</text>
-  <text x="708" y="328" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#c7d3df">Priorizar retención</text>
+  <path class="arc-t" d="M 646 256 L 674 256"/>
+  <polygon points="674,250 686,256 674,262" fill="#0d736f"/>
+  <rect x="690" y="164" width="198" height="184" rx="12" fill="#142236" stroke="#9e481a" stroke-width="2.5"/>
+  <text x="708" y="198" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="#7de2d8">DECISIÓN</text>
+  <rect x="708" y="214" width="124" height="12" rx="4" fill="#e6955c"/>
+  <rect x="708" y="238" width="96" height="10" rx="4" fill="#4fd1c5"/>
+  <rect x="708" y="260" width="76" height="10" rx="4" fill="#9fb5c8"/>
+  <text x="708" y="304" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#fffdf8">p = 0,78</text>
+  <text x="708" y="328" font-family="Segoe UI, sans-serif" font-size="16" fill="#c7d3df">Priorizar retención</text>
 </svg>

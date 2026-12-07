@@ -773,7 +773,7 @@
     <caption id="tbl-w06-11">Tabla 11. Norma | Qué regula (vigentes al 6-12-2026, sin interpretación jurídica)</caption>
     <thead><tr><th scope="col">Norma</th><th scope="col">Qué regula</th></tr></thead>
     <tbody>
-      <tr><th scope="row">RAN 20-7 (en consulta)</th><td>Externalización de servicios; la CMF puso en consulta una modificación</td></tr>
+      <tr><th scope="row">RAN 20-7 (vigente; modificación en consulta)</th><td>Externalización de servicios; la CMF puso en consulta una modificación</td></tr>
       <tr><th scope="row">RAN 20-8</th><td>Información de incidentes operacionales a la CMF</td></tr>
       <tr><th scope="row">RAN 20-10</th><td>Seguridad de la información y ciberseguridad: estrategia, presupuesto, riesgos, respuesta y recuperación</td></tr>
       <tr><th scope="row">NCG 538 (plena vigencia 1-ago-2026)</th><td>Seguridad, monitoreo, trazabilidad, cifrado, ARC con dos factores para medios de pago</td></tr>
@@ -864,7 +864,12 @@
           <input type="checkbox" data-check-key="w06-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w06-q1" data-quiz-num="1">Ir a repasar (§2.2 Cómo elegir)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>CLAUDE.md es contexto que Claude conoce siempre (convenciones y comandos de build, por ejemplo usar BigDecimal para los montos en CLP); un skill es conocimiento o flujo reutilizable que se carga bajo demanda (por ejemplo una skill de auditoría de enrolamiento).</li><li>Los procedimientos de varios pasos o el material de referencia largo van en skills, y CLAUDE.md se mantiene bajo 200 líneas.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q2">
@@ -875,7 +880,12 @@
           <input type="checkbox" data-check-key="w06-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w06-q2" data-quiz-num="2">Ir a repasar (§4.1 CLAUDE.md y AGENTS.md)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Si hay AGENTS.md y no hay ningún CLAUDE.md en el directorio ni por encima, Claude Code carga el AGENTS.md al iniciar (desde la versión 2.1.277).</li><li>Si hay AGENTS.md y además CLAUDE.md, por defecto carga solo los archivos CLAUDE.md.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q3">
@@ -886,7 +896,12 @@
           <input type="checkbox" data-check-key="w06-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-3" data-quiz-review="w06-q3" data-quiz-num="3">Ir a repasar (§4.3 Hooks y permisos)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>CLAUDE.md, las reglas y los skills son contexto que el modelo decide cómo aplicar, así que no garantizan nada.</li><li>Un hook (por ejemplo PreToolUse) lo ejecuta el programa cuando ocurre el evento, siga Claude la instrucción o no, y puede bloquear la herramienta; también sirven los permisos.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q4">
@@ -897,7 +912,12 @@
           <input type="checkbox" data-check-key="w06-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w06-q4" data-quiz-num="4">Ir a repasar (§5.1 Anatomía y carga por niveles)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nivel 1: name y description se cargan siempre al iniciar, unos 100 tokens por skill; nivel 2: el cuerpo de SKILL.md se carga cuando la solicitud coincide con la descripción, menos de 5.000 tokens.</li><li>Nivel 3: recursos y scripts se cargan bajo demanda y no cuestan nada hasta leerlos, por lo que puedes instalar muchos skills sin saturar el contexto.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q5">
@@ -908,7 +928,12 @@
           <input type="checkbox" data-check-key="w06-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w06-q5" data-quiz-num="5">Ir a repasar (§5.2 Cómo decide Claude usar un skill)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Claude decide comparando tu solicitud con las descripciones de los skills, que recibe en el system prompt al iniciar; no lee el cuerpo para decidir.</li><li>Si la descripción es vaga, el skill no se activa aunque el cuerpo sea excelente.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q6">
@@ -919,7 +944,12 @@
           <input type="checkbox" data-check-key="w06-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w06-q6" data-quiz-num="6">Ir a repasar (§5.2 Cómo decide Claude usar un skill)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Una buena description está en tercera persona y dice qué hace el skill y cuándo usarlo, con términos concretos (archivos, tareas y situaciones), y si hace falta cuándo no usarlo.</li><li>Para minutas bancarias debería nombrar las reuniones y las minutas, y no ser genérica como Ayuda con documentos.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q7">
@@ -930,7 +960,12 @@
           <input type="checkbox" data-check-key="w06-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w06-q7" data-quiz-num="7">Ir a repasar (§5.1 Anatomía y carga por niveles)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La recomendación oficial es mantener el cuerpo de SKILL.md bajo 500 líneas.</li><li>La description tiene un máximo de 1.024 caracteres y el name de 64.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q8">
@@ -941,7 +976,12 @@
           <input type="checkbox" data-check-key="w06-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w06-q8" data-quiz-num="8">Ir a repasar (§6.1 Primero las evaluaciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Crear las evaluaciones antes de la documentación hace que el skill responda a fallos reales y no a supuestos.</li><li>El método es correr tareas sin el skill y anotar los fallos como línea base, construir al menos tres escenarios que midan esas brechas, redactar instrucciones mínimas y comparar con y sin skill.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q9">
@@ -952,18 +992,28 @@
           <input type="checkbox" data-check-key="w06-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w06-q9" data-quiz-num="9">Ir a repasar (§7.2 La lista de auditoría)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Menciona cuatro puntos de la lista, por ejemplo origen, permisos y allowed-tools, scripts, y URLs externas (también datos que toca, descripción engañosa, dependencias, alcance, prueba de activación y dueño responsable).</li><li>Cada punto es una pregunta de revisión, como si los scripts hacen lo que declara el SKILL.md probados en un sandbox.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w06-q10">
-    <summary>Pregunta 10: ¿Qué significa que un conector herede tus permisos, y qué riesgo no cubre?</summary>
+    <summary>Pregunta 10: ¿Qué es un conector y qué controles tienes sobre lo que puede hacer antes de aprobarlo?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w06-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w06-q10" data-quiz-num="10">Ir a repasar (§3.2 Proyectos, carpetas y conectores)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Un conector da acceso a un servicio externo, se autentica con OAuth o con encabezados y declara qué herramientas leen y cuáles escriben o borran, con Always allow, Needs approval o Blocked por herramienta.</li><li>El conector es el servidor MCP empaquetado con su autenticación y permisos; la skill no da acceso a nada, solo enseña el procedimiento. Antes de aprobar uno revisa qué permisos pide y quién lo administra.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -972,8 +1022,8 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w06">Copiar prompt</button>
   </div>
-<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, y cierre con 3 brechas detectadas. Referencia la bitácora y el entregable de la semana: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 donde debe activarse, 4 donde no).</p>
-  <pre id="prompt-w06" class="prompt-pre"><code>Eres mi tutor de la semana 6 (Agentes II). Ya leí el apunte y hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión preliminar verificada el 06-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la activación por description y en la diferencia entre CLAUDE.md y skill, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. El entregable es: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 de activación correcta, 4 de no activación). Lo registraré en la bitácora.</code></pre>
+<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El entregable de la semana es el skill tutor-ia y la auditoría de un skill propio, con datos ficticios. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, y cierre con 3 brechas detectadas. Referencia la bitácora y el entregable de la semana: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 donde debe activarse, 4 donde no).</p>
+  <pre id="prompt-w06" class="prompt-pre"><code>Eres mi tutor de la semana 6 (Agentes II). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (verificada el 06-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la activación por description y en la diferencia entre CLAUDE.md y skill, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. El entregable es: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 de activación correcta, 4 de no activación). Lo registraré en la bitácora.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
@@ -1094,7 +1144,7 @@
     <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
     <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
     <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
-    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 10 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>

@@ -739,7 +739,7 @@ const cycleSteps = [
   ['preguntas', 'Sesión de preguntas y autoevaluación con tutor (45 min)'],
   ['practica', 'Práctica guiada en herramienta real (1,5 h)'],
   ['entregable', 'Entregable + evidencia + revisión de riesgos (1,25 h)'],
-  ['quiz', 'Quiz de 10 preguntas y cierre en bitácora (30 min)'],
+  ['quiz', 'Quiz de 6 preguntas y cierre en bitácora (30 min)'],
   ['evaluador', 'Nota del evaluador externo (chat separado, mínimo 5,0)'],
 ];
 

@@ -1,71 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-cop d-cop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="t-cop d-cop">
   <title id="t-cop">Niveles de Copilot y riesgo de sobreexposición en SharePoint</title>
   <desc id="d-cop">Infografía en dos zonas: arriba comparación de Copilot gratuito, Copilot Chat Basic y Microsoft 365 Copilot Premium con Work IQ; abajo cómo la sobreexposición en SharePoint hace visible información mal compartida si no hay etiquetas Purview.</desc>
   <defs>
     <style>
       .bg { fill: #f7f3eb; }
-      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; text-transform: uppercase; }
       .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
       .card { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
       .card-b { fill: #f3faf8; stroke: #0d736f; stroke-width: 2; }
       .card-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
-      .title { font: 700 15.5px Georgia, "Times New Roman", serif; fill: #142236; }
-      .lbl { font: 700 12px "Segoe UI", system-ui, sans-serif; fill: #142236; }
-      .sub { font: 400 12px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
-      .tag-ok { font: 700 10.5px "Segoe UI", system-ui, sans-serif; fill: #09524e; letter-spacing: 0.06em; }
-      .tag-w { font: 700 10.5px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; letter-spacing: 0.06em; }
+      .title { font: 700 16px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .tag-ok { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; letter-spacing: 0.04em; }
+      .tag-w { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; letter-spacing: 0.04em; }
     </style>
   </defs>
-  <rect class="bg" width="920" height="440" rx="14"/>
+  <rect class="bg" width="920" height="500" rx="14"/>
   <text class="kicker" x="32" y="38">SECCIONES 2 Y 3 · LICENCIAS Y PERMISOS</text>
   <text class="h1" x="32" y="66">A qué datos llega cada Copilot y por qué importan los permisos</text>
 
   <!-- 3 tiers -->
-  <rect class="card-w" x="32" y="88" width="272" height="162" rx="12"/>
-  <rect x="48" y="104" width="160" height="20" rx="10" fill="#fae6d9"/>
-  <text class="tag-w" x="58" y="118">SIN RESGUARDO BANCO</text>
-  <text class="title" x="48" y="148">Copilot gratuito</text>
-  <text class="sub" x="48" y="170">Cuenta personal · solo web.</text>
-  <text class="sub" x="48" y="190">Sin protección empresarial.</text>
-  <text class="lbl" x="48" y="220" style="fill:#8c3a12">Nunca pegar datos del banco.</text>
+  <rect class="card-w" x="32" y="88" width="276" height="194" rx="12"/>
+  <rect x="48" y="104" width="226" height="28" rx="14" fill="#fae6d9"/>
+  <text class="tag-w" x="58" y="124">SIN RESGUARDO BANCO</text>
+  <text class="title" x="48" y="158">Copilot gratuito</text>
+  <text class="sub" x="48" y="184">Cuenta personal · solo web.</text>
+  <text class="sub" x="48" y="206">Sin protección empresarial.</text>
+  <text class="lbl" x="48" y="240" style="fill:#8c3a12">No pegar datos del banco.</text>
 
-  <rect class="card-b" x="324" y="88" width="272" height="162" rx="12"/>
-  <rect x="340" y="104" width="166" height="20" rx="10" fill="#d8f0eb"/>
-  <text class="tag-ok" x="350" y="118">TU LICENCIA ACTUAL</text>
-  <text class="title" x="340" y="148">Copilot Chat (Basic)</text>
-  <text class="sub" x="340" y="170">Cuenta Entra + protección EDP.</text>
-  <text class="sub" x="340" y="190">Web, archivo subido y correo abierto.</text>
-  <text class="lbl" x="340" y="220" style="fill:#09524e">No busca solo en SharePoint.</text>
+  <rect class="card-b" x="322" y="88" width="276" height="194" rx="12"/>
+  <rect x="338" y="104" width="196" height="28" rx="14" fill="#d8f0eb"/>
+  <text class="tag-ok" x="348" y="124">TU LICENCIA ACTUAL</text>
+  <text class="title" x="338" y="158">Copilot Chat (Basic)</text>
+  <text class="sub" x="338" y="184">Cuenta Entra + protección EDP.</text>
+  <text class="sub" x="338" y="206">Web, archivo subido y</text>
+  <text class="sub" x="338" y="228">correo abierto.</text>
+  <text class="lbl" x="338" y="262" style="fill:#09524e">No busca solo en SharePoint.</text>
 
-  <rect class="card" x="616" y="88" width="272" height="162" rx="12"/>
-  <rect x="632" y="104" width="194" height="20" rx="10" fill="#ebe4d6"/>
-  <text class="lbl" x="642" y="118" font-size="10.5">PREMIUM + WORK IQ</text>
-  <text class="title" x="632" y="148">Microsoft 365 Copilot</text>
-  <text class="sub" x="632" y="170">Integrado en Word, Excel, PPT, Teams.</text>
-  <text class="sub" x="632" y="190">Trae contexto vía Graph y Work IQ.</text>
-  <text class="sub" x="632" y="218">Agentes vía API: Copilot Credits.</text>
+  <rect class="card" x="612" y="88" width="276" height="194" rx="12"/>
+  <rect x="628" y="104" width="190" height="28" rx="14" fill="#ebe4d6"/>
+  <text class="lbl" x="638" y="124">PREMIUM + WORK IQ</text>
+  <text class="title" x="628" y="158">Microsoft 365 Copilot</text>
+  <text class="sub" x="628" y="184">Integrado en Word, Excel, PPT</text>
+  <text class="sub" x="628" y="206">y Teams. Contexto vía Graph</text>
+  <text class="sub" x="628" y="228">y Work IQ. Agentes vía API:</text>
+  <text class="sub" x="628" y="250">Copilot Credits.</text>
 
   <!-- Bottom: Oversharing mechanism -->
-  <rect class="card" x="32" y="268" width="856" height="146" rx="12"/>
-  <text class="kicker" x="52" y="294" style="fill:#9e481a">RIESGO DE SOBREEXPOSICIÓN (OVERSHARING)</text>
-  <rect x="52" y="310" width="236" height="82" rx="8" fill="#fae6d9" stroke="#9e481a" stroke-width="1.3"/>
-  <text class="lbl" x="66" y="334" style="fill:#8c3a12">1. Carpeta mal compartida</text>
-  <text class="sub" x="66" y="354" style="fill:#6b2d0d">En SharePoint con acceso a</text>
-  <text class="sub" x="66" y="372" style="fill:#6b2d0d">«Toda la organización» por error.</text>
+  <rect class="card" x="32" y="300" width="856" height="172" rx="12"/>
+  <text class="kicker" x="52" y="328" style="fill:#9e481a">RIESGO DE SOBREEXPOSICIÓN (OVERSHARING)</text>
+  <rect x="52" y="344" width="250" height="112" rx="8" fill="#fae6d9" stroke="#9e481a" stroke-width="1.3"/>
+  <text class="lbl" x="66" y="370" style="fill:#8c3a12">1. Carpeta mal compartida</text>
+  <text class="sub" x="66" y="394" style="fill:#6b2d0d">En SharePoint con acceso</text>
+  <text class="sub" x="66" y="416" style="fill:#6b2d0d">a «Toda la organización»</text>
+  <text class="sub" x="66" y="438" style="fill:#6b2d0d">por error.</text>
 
-  <path d="M 294 351 L 336 351" stroke="#9e481a" stroke-width="2"/>
-  <polygon points="336,345 348,351 336,357" fill="#9e481a"/>
+  <path d="M 304 400 L 316 400" stroke="#9e481a" stroke-width="2"/>
+  <polygon points="316,394 326,400 316,406" fill="#9e481a"/>
 
-  <rect x="354" y="310" width="236" height="82" rx="8" fill="#fffdf8" stroke="#142236" stroke-width="1.3"/>
-  <text class="lbl" x="368" y="334">2. Copilot obedece el permiso</text>
-  <text class="sub" x="368" y="354">«Solo ve lo que tú ves», así que</text>
-  <text class="sub" x="368" y="372">resume esa carpeta al instante.</text>
+  <rect x="328" y="344" width="280" height="112" rx="8" fill="#fffdf8" stroke="#142236" stroke-width="1.3"/>
+  <text class="lbl" x="342" y="370">2. Copilot obedece el permiso</text>
+  <text class="sub" x="342" y="394">«Solo ve lo que tú ves»:</text>
+  <text class="sub" x="342" y="416">resume esa carpeta</text>
+  <text class="sub" x="342" y="438">al instante.</text>
 
-  <path d="M 596 351 L 638 351" stroke="#0d736f" stroke-width="2"/>
-  <polygon points="638,345 650,351 638,357" fill="#0d736f"/>
+  <path d="M 610 400 L 622 400" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="622,394 632,400 622,406" fill="#0d736f"/>
 
-  <rect x="656" y="310" width="212" height="82" rx="8" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.4"/>
-  <text class="lbl" x="670" y="334" style="fill:#09524e">3. Control previo real</text>
-  <text class="sub" x="670" y="354" style="fill:#09524e">Auditar permisos SharePoint +</text>
-  <text class="sub" x="670" y="372" style="fill:#09524e">etiquetas Microsoft Purview.</text>
+  <rect x="634" y="344" width="234" height="112" rx="8" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.4"/>
+  <text class="lbl" x="648" y="370" style="fill:#09524e">3. Control previo real</text>
+  <text class="sub" x="648" y="394" style="fill:#09524e">Auditar permisos de</text>
+  <text class="sub" x="648" y="416" style="fill:#09524e">SharePoint + etiquetas</text>
+  <text class="sub" x="648" y="438" style="fill:#09524e">Microsoft Purview.</text>
 </svg>

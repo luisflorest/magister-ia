@@ -660,7 +660,12 @@
           <input type="checkbox" data-check-key="w05-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2" data-quiz-review="w05-q1" data-quiz-num="1">Ir a repasar (§2 Qué es un agente)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>En un flujo de trabajo el modelo y las herramientas siguen caminos definidos por código; en un agente el modelo decide su propio proceso y qué herramientas usar.</li><li>El flujo es predecible, barato y fácil de auditar; el agente es flexible, pero más caro, más lento y más difícil de controlar, por lo que Anthropic recomienda la solución más simple que funcione.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q2">
@@ -671,7 +676,12 @@
           <input type="checkbox" data-check-key="w05-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2" data-quiz-review="w05-q2" data-quiz-num="2">Ir a repasar (§2 Qué es un agente)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nombra tres patrones de la tabla, por ejemplo encadenamiento, enrutamiento y paralelización (también están orquestador y trabajadores, evaluador y optimizador, y agente autónomo).</li><li>Cada patrón lleva su ejemplo del banco: encadenamiento, resumir un reclamo, clasificarlo y redactar la respuesta; enrutamiento, separar consultas de CuentaRUT, crédito y seguros; paralelización, tres revisiones independientes de una ficha pre-FUID.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q3">
@@ -682,7 +692,12 @@
           <input type="checkbox" data-check-key="w05-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w05-q3" data-quiz-num="3">Ir a repasar (§3.1 El ciclo de razonar y actuar)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>El ciclo ReAct alterna razonamiento y acción: el modelo piensa qué necesita, usa una herramienta, observa el resultado y decide el siguiente paso, hasta terminar o llegar a un límite.</li><li>Con un ejemplo normativo (necesito la norma vigente, busco, observo lo que devuelve la fuente), recuerda que lo que devuelve una herramienta es entrada no confiable y que ninguna acción con efecto externo se ejecuta sin confirmación humana.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q4">
@@ -693,95 +708,108 @@
           <input type="checkbox" data-check-key="w05-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-3" data-quiz-review="w05-q4" data-quiz-num="4">Ir a repasar (§3.3 Herramientas)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>El modelo no ejecuta nada por sí mismo: genera una solicitud que el sistema ejecuta.</li><li>Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q5">
-    <summary>Pregunta 5: Distingue memoria de corto plazo, de largo plazo y procedimental.</summary>
+    <summary>Pregunta 5: ¿Qué riesgo trae la memoria de largo plazo y cómo lo controlas en tu programa?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-4" data-quiz-review="w05-q5" data-quiz-num="5">Ir a repasar (§3.4 Memoria)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La memoria de largo plazo puede guardar algo que no debía guardarse o un dato equivocado que contamina respuestas futuras, y además es una superficie de ataque: una instrucción oculta puede reaparecer en sesiones futuras (OWASP ASI06).</li><li>El control es de arquitectura, no de prompt: qué conectores pueden escribir en la memoria, con qué revisión y con qué borrado; en el programa, la fuente de verdad es tu carpeta, no la memoria de cada herramienta.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q6">
-    <summary>Pregunta 6: ¿Qué riesgo trae la memoria de largo plazo y cómo lo controlas en tu programa?</summary>
+    <summary>Pregunta 6: ¿Qué es MCP y qué expone un servidor?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4" data-quiz-review="w05-q6" data-quiz-num="6">Ir a repasar (§4 MCP: el conector estándar)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>MCP es un estándar abierto para conectar aplicaciones de IA con sistemas externos; su documentación lo compara con un puerto USB-C.</li><li>Un servidor MCP es el programa que expone las capacidades de un sistema: herramientas (acciones que el modelo puede pedir), recursos (datos como contexto) y prompts (plantillas de instrucciones).</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q7">
-    <summary>Pregunta 7: ¿Qué es MCP y qué expone un servidor?</summary>
+    <summary>Pregunta 7: ¿Por qué un servidor MCP local es un riesgo, y qué exige la guía de seguridad antes de instalarlo?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w05-q7" data-quiz-num="7">Ir a repasar (§4.1 Riesgos de conectar un servidor)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Un servidor local corre con tus privilegios: según la guía de seguridad de MCP puede ejecutar cualquier comando con los permisos del cliente, leer archivos, enviar datos o borrar.</li><li>Antes de instalarlo la guía exige mostrar el comando exacto y pedir consentimiento, además de pedir el mínimo de permisos y ampliarlos solo cuando se necesite.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q8">
-    <summary>Pregunta 8: ¿Por qué un servidor MCP local es un riesgo, y qué exige la guía de seguridad antes de instalarlo?</summary>
+    <summary>Pregunta 8: Explica el caso de Comet con las tres piezas de la tríada letal.</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5" data-quiz-review="w05-q8" data-quiz-num="8">Ir a repasar (§5 Agentes comerciales comparados)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>En Comet, una instrucción escondida en un comentario de Reddit (contenido no confiable) hizo que el asistente leyera el correo de la persona (datos privados).</li><li>Luego envió un código de acceso al atacante (comunicación hacia afuera), sin que la persona hiciera más que pedir un resumen: las tres piezas de la tríada letal juntas.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q9">
-    <summary>Pregunta 9: Explica el caso de Comet con las tres piezas de la tríada letal.</summary>
+    <summary>Pregunta 9: ¿Qué criterios usarías para comparar tres agentes, y por qué deben fijarse antes de ver los resultados?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w05-q9" data-quiz-num="9">Ir a repasar (§5.1 Cómo comparar agentes con criterio)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Los criterios son exactitud, trazabilidad, completitud, tiempo y esfuerzo, control, y datos y permisos, aplicados a la misma tarea con los mismos datos.</li><li>Se fijan antes de mirar los resultados, con sus pesos, para que el puntaje (nota de 1 a 5 por peso) no se ajuste a lo que ya viste.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w05-q10">
-    <summary>Pregunta 10: ¿Qué criterios usarías para comparar tres agentes, y por qué deben fijarse antes de ver los resultados?</summary>
+    <summary>Pregunta 10: ¿Por qué la postergación de la Ley 21.719 al 15-10-2027 no autoriza a conectar un agente a correos de clientes sin pasar por Riesgo Operacional?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w05-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w05-q10" data-quiz-num="10">Ir a repasar (§6.1 El marco chileno, en una página)</a>
       </div>
-    </div>
-  </details>
-  <details class="quiz-item" data-quiz-id="w05-q11">
-    <summary>Pregunta 11: ¿Qué dos transportes estándar tiene MCP en la versión 2026-07-28 y cuál se eliminó en esa revisión?</summary>
-    <div class="details-body">
-      <div class="quiz-actions">
-        <label class="self-check">
-          <input type="checkbox" data-check-key="w05-q11">
-          <span>La respondí con precisión sin mirar el apunte</span>
-        </label>
-      </div>
-    </div>
-  </details>
-  <details class="quiz-item" data-quiz-id="w05-q12">
-    <summary>Pregunta 12: ¿Por qué la postergación de la Ley 21.719 al 15-10-2027 no autoriza a conectar un agente a correos de clientes sin pasar por Riesgo Operacional?</summary>
-    <div class="details-body">
-      <div class="quiz-actions">
-        <label class="self-check">
-          <input type="checkbox" data-check-key="w05-q12">
-          <span>La respondí con precisión sin mirar el apunte</span>
-        </label>
-      </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La Ley 21.719 sigue promulgada y solo se postergó su entrada en vigencia al 15-10-2027 por la Ley 21.855; la prórroga no da carta blanca.</li><li>El deber de confidencialidad bancaria y las normas CMF y de ciberseguridad ya vigentes (Ley 21.663, RAN 20-10, 20-7, 20-8 y 20-9) aplican hoy a un piloto, que se evalúa como cualquier sistema nuevo.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -925,7 +953,7 @@
     <li><label><input type="checkbox" data-step="preguntas"> 2. Sesión de preguntas y autoevaluación con tutor (45 min)</label></li>
     <li><label><input type="checkbox" data-step="practica"> 3. Práctica guiada en herramienta real (1,5 h)</label></li>
     <li><label><input type="checkbox" data-step="entregable"> 4. Entregable + evidencia + revisión de riesgos (1,25 h)</label></li>
-    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 10 preguntas y cierre en bitácora (30 min)</label></li>
+    <li><label><input type="checkbox" data-step="quiz"> 5. Quiz de 6 preguntas y cierre en bitácora (30 min)</label></li>
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>

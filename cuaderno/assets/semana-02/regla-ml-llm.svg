@@ -1,70 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="t-dec d-dec">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-labelledby="t-dec d-dec">
   <title id="t-dec">Cuándo usar regla fija, aprendizaje automático clásico o IA generativa</title>
   <desc id="d-dec">Comparación en tres columnas para iniciativas bancarias: Regla de negocio determinista, ML predictivo clásico y LLM generativo, con criterio de elección, fortalezas y ejemplo.</desc>
   <defs>
     <style>
       .bg { fill: #f7f3eb; }
-      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; text-transform: uppercase; }
       .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
       .c1 { fill: #fffdf8; stroke: #4a5b6f; stroke-width: 1.5; }
       .c2 { fill: #f3faf8; stroke: #0d736f; stroke-width: 1.8; }
       .c3 { fill: #fffaf5; stroke: #9e481a; stroke-width: 1.8; }
       .title { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; }
-      .tag { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
-      .lbl { font: 700 12.5px "Segoe UI", system-ui, sans-serif; fill: #142236; }
-      .sub { font: 400 12.5px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .tag { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
       .box { fill: #f2ece0; }
     </style>
   </defs>
-  <rect class="bg" width="920" height="420" rx="14"/>
+  <rect class="bg" width="920" height="480" rx="14"/>
   <text class="kicker" x="32" y="38">SECCIÓN 7 · CUÁNDO NO USAR IA GENERATIVA</text>
   <text class="h1" x="32" y="66">Elegir la herramienta más simple que resuelve el problema</text>
 
   <!-- Col 1: Regla fija -->
-  <rect class="c1" x="32" y="88" width="272" height="304" rx="12"/>
-  <rect x="50" y="106" width="136" height="22" rx="11" fill="#e6ebf0"/>
-  <text class="tag" x="62" y="121" fill="#2d435a">1. REGLA FIJA</text>
-  <text class="title" x="50" y="154">Criterio explícito</text>
-  <text class="sub" x="50" y="178">La política ya está definida y</text>
-  <text class="sub" x="50" y="196">exige 100% de consistencia.</text>
-  <text class="lbl" x="50" y="228">Salida:</text>
-  <text class="sub" x="50" y="246">Sí / No exacto y auditable.</text>
-  <text class="lbl" x="50" y="276">Ejemplo en banca:</text>
-  <rect class="box" x="50" y="286" width="236" height="86" rx="8"/>
-  <text class="sub" x="62" y="308">Validar si una transferencia</text>
-  <text class="sub" x="62" y="326">supera el tope diario o si un</text>
-  <text class="sub" x="62" y="344">cliente cumple edad de</text>
-  <text class="sub" x="62" y="362">producto pensionado.</text>
+  <rect class="c1" x="32" y="88" width="276" height="364" rx="12"/>
+  <rect x="50" y="104" width="160" height="30" rx="15" fill="#e6ebf0"/>
+  <text class="tag" x="62" y="125" fill="#2d435a">1. REGLA FIJA</text>
+  <text class="title" x="50" y="162">Criterio explícito</text>
+  <text class="sub" x="50" y="188">La política ya está definida</text>
+  <text class="sub" x="50" y="210">y exige 100% consistencia.</text>
+  <text class="lbl" x="50" y="244">Salida:</text>
+  <text class="sub" x="50" y="266">Sí / No exacto y auditable.</text>
+  <text class="lbl" x="50" y="298">Ejemplo en banca:</text>
+  <rect class="box" x="44" y="308" width="252" height="132" rx="8"/>
+  <text class="sub" x="56" y="334">Validar el tope diario de</text>
+  <text class="sub" x="56" y="356">una transferencia o si un</text>
+  <text class="sub" x="56" y="378">cliente cumple la edad del</text>
+  <text class="sub" x="56" y="400">producto pensionado.</text>
 
   <!-- Col 2: ML Predictivo -->
-  <rect class="c2" x="324" y="88" width="272" height="304" rx="12"/>
-  <rect x="342" y="106" width="156" height="22" rx="11" fill="#d4efe9"/>
-  <text class="tag" x="354" y="121" fill="#09524e">2. ML PREDICTIVO</text>
-  <text class="title" x="342" y="154">Patrones en tablas</text>
-  <text class="sub" x="342" y="178">Hay miles de casos históricos</text>
-  <text class="sub" x="342" y="196">y necesitas score o ranking.</text>
-  <text class="lbl" x="342" y="228">Salida:</text>
-  <text class="sub" x="342" y="246">Probabilidad calibrada (0–1).</text>
-  <text class="lbl" x="342" y="276">Ejemplo en banca:</text>
-  <rect x="342" y="286" width="236" height="86" rx="8" fill="#dff1ee"/>
-  <text class="sub" x="354" y="308">Estimar riesgo de fuga,</text>
-  <text class="sub" x="354" y="326">fraude en tarjetas o mora</text>
-  <text class="sub" x="354" y="344">para priorizar gestión con</text>
-  <text class="sub" x="354" y="362">umbral y métricas claras.</text>
+  <rect class="c2" x="322" y="88" width="276" height="364" rx="12"/>
+  <rect x="340" y="104" width="196" height="30" rx="15" fill="#d4efe9"/>
+  <text class="tag" x="352" y="125" fill="#09524e">2. ML PREDICTIVO</text>
+  <text class="title" x="340" y="162">Patrones en tablas</text>
+  <text class="sub" x="340" y="188">Hay miles de casos históricos</text>
+  <text class="sub" x="340" y="210">y necesitas score o ranking.</text>
+  <text class="lbl" x="340" y="244">Salida:</text>
+  <text class="sub" x="340" y="266">Probabilidad calibrada (0–1).</text>
+  <text class="lbl" x="340" y="298">Ejemplo en banca:</text>
+  <rect x="334" y="308" width="252" height="132" rx="8" fill="#dff1ee"/>
+  <text class="sub" x="346" y="334">Estimar riesgo de fuga,</text>
+  <text class="sub" x="346" y="356">fraude en tarjetas o mora</text>
+  <text class="sub" x="346" y="378">para priorizar gestión con</text>
+  <text class="sub" x="346" y="400">umbral y métricas claras.</text>
 
   <!-- Col 3: LLM Generativo -->
-  <rect class="c3" x="616" y="88" width="272" height="304" rx="12"/>
-  <rect x="634" y="106" width="158" height="22" rx="11" fill="#fae6d9"/>
-  <text class="tag" x="646" y="121" fill="#8c3a12">3. IA GENERATIVA</text>
-  <text class="title" x="634" y="154">Texto y lenguaje</text>
-  <text class="sub" x="634" y="178">La entrada o la salida es texto</text>
-  <text class="sub" x="634" y="196">no estructurado y variable.</text>
-  <text class="lbl" x="634" y="228">Salida:</text>
-  <text class="sub" x="634" y="246">Resumen, borrador o extracción.</text>
-  <text class="lbl" x="634" y="276">Ejemplo en banca:</text>
-  <rect x="634" y="286" width="236" height="86" rx="8" fill="#f7e8dc"/>
-  <text class="sub" x="646" y="308">Redactar borrador de guion</text>
-  <text class="sub" x="646" y="326">de retención, resumir minutas</text>
-  <text class="sub" x="646" y="344">o comparar fichas pre-FUID</text>
-  <text class="sub" x="646" y="362">con revisión humana.</text>
+  <rect class="c3" x="612" y="88" width="276" height="364" rx="12"/>
+  <rect x="630" y="104" width="196" height="30" rx="15" fill="#fae6d9"/>
+  <text class="tag" x="642" y="125" fill="#8c3a12">3. IA GENERATIVA</text>
+  <text class="title" x="630" y="162">Texto y lenguaje</text>
+  <text class="sub" x="630" y="188">La entrada o salida es texto</text>
+  <text class="sub" x="630" y="210">no estructurado y variable.</text>
+  <text class="lbl" x="630" y="244">Salida:</text>
+  <text class="sub" x="630" y="266">Resumen, borrador, extracción</text>
+  <text class="lbl" x="630" y="298">Ejemplo en banca:</text>
+  <rect x="624" y="308" width="252" height="132" rx="8" fill="#f7e8dc"/>
+  <text class="sub" x="636" y="334">Redactar borrador de guion</text>
+  <text class="sub" x="636" y="356">de retención, resumir</text>
+  <text class="sub" x="636" y="378">minutas o comparar fichas</text>
+  <text class="sub" x="636" y="400">pre-FUID, siempre con</text>
+  <text class="sub" x="636" y="422">revisión humana.</text>
 </svg>

@@ -154,6 +154,88 @@
     "5": "Comparar solo el precio mensual de la suscripción ignora que Perplexity Pro no incluye créditos mensuales recurrentes para Computer; el costo real por tarea agéntica larga puede ser muy distinto.",
     "6": "La postergación de la Ley 21.719 al 15-10-2027 no exime de pasar por Riesgo Operacional: RAN 20-7 (externalización), 20-10 (ciberseguridad), 20-8 (incidentes) y 20-9 (continuidad) ya están vigentes y aplican a cualquier agente externo que procese información del banco."
   },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2",
+      "label": "§2 Qué es un agente",
+      "criteria": [
+        "En un flujo de trabajo el modelo y las herramientas siguen caminos definidos por código; en un agente el modelo decide su propio proceso y qué herramientas usar.",
+        "El flujo es predecible, barato y fácil de auditar; el agente es flexible, pero más caro, más lento y más difícil de controlar, por lo que Anthropic recomienda la solución más simple que funcione."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2",
+      "label": "§2 Qué es un agente",
+      "criteria": [
+        "Nombra tres patrones de la tabla, por ejemplo encadenamiento, enrutamiento y paralelización (también están orquestador y trabajadores, evaluador y optimizador, y agente autónomo).",
+        "Cada patrón lleva su ejemplo del banco: encadenamiento, resumir un reclamo, clasificarlo y redactar la respuesta; enrutamiento, separar consultas de CuentaRUT, crédito y seguros; paralelización, tres revisiones independientes de una ficha pre-FUID."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 El ciclo de razonar y actuar",
+      "criteria": [
+        "El ciclo ReAct alterna razonamiento y acción: el modelo piensa qué necesita, usa una herramienta, observa el resultado y decide el siguiente paso, hasta terminar o llegar a un límite.",
+        "Con un ejemplo normativo (necesito la norma vigente, busco, observo lo que devuelve la fuente), recuerda que lo que devuelve una herramienta es entrada no confiable y que ninguna acción con efecto externo se ejecuta sin confirmación humana."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Herramientas",
+      "criteria": [
+        "El modelo no ejecuta nada por sí mismo: genera una solicitud que el sistema ejecuta.",
+        "Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-3-4",
+      "label": "§3.4 Memoria",
+      "criteria": [
+        "La memoria de largo plazo puede guardar algo que no debía guardarse o un dato equivocado que contamina respuestas futuras, y además es una superficie de ataque: una instrucción oculta puede reaparecer en sesiones futuras (OWASP ASI06).",
+        "El control es de arquitectura, no de prompt: qué conectores pueden escribir en la memoria, con qué revisión y con qué borrado; en el programa, la fuente de verdad es tu carpeta, no la memoria de cada herramienta."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-4",
+      "label": "§4 MCP: el conector estándar",
+      "criteria": [
+        "MCP es un estándar abierto para conectar aplicaciones de IA con sistemas externos; su documentación lo compara con un puerto USB-C.",
+        "Un servidor MCP es el programa que expone las capacidades de un sistema: herramientas (acciones que el modelo puede pedir), recursos (datos como contexto) y prompts (plantillas de instrucciones)."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Riesgos de conectar un servidor",
+      "criteria": [
+        "Un servidor local corre con tus privilegios: según la guía de seguridad de MCP puede ejecutar cualquier comando con los permisos del cliente, leer archivos, enviar datos o borrar.",
+        "Antes de instalarlo la guía exige mostrar el comando exacto y pedir consentimiento, además de pedir el mínimo de permisos y ampliarlos solo cuando se necesite."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-5",
+      "label": "§5 Agentes comerciales comparados",
+      "criteria": [
+        "En Comet, una instrucción escondida en un comentario de Reddit (contenido no confiable) hizo que el asistente leyera el correo de la persona (datos privados).",
+        "Luego envió un código de acceso al atacante (comunicación hacia afuera), sin que la persona hiciera más que pedir un resumen: las tres piezas de la tríada letal juntas."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Cómo comparar agentes con criterio",
+      "criteria": [
+        "Los criterios son exactitud, trazabilidad, completitud, tiempo y esfuerzo, control, y datos y permisos, aplicados a la misma tarea con los mismos datos.",
+        "Se fijan antes de mirar los resultados, con sus pesos, para que el puntaje (nota de 1 a 5 por peso) no se ajuste a lo que ya viste."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 El marco chileno, en una página",
+      "criteria": [
+        "La Ley 21.719 sigue promulgada y solo se postergó su entrada en vigencia al 15-10-2027 por la Ley 21.855; la prórroga no da carta blanca.",
+        "El deber de confidencialidad bancaria y las normas CMF y de ciberseguridad ya vigentes (Ley 21.663, RAN 20-10, 20-7, 20-8 y 20-9) aplican hoy a un piloto, que se evalúa como cualquier sistema nuevo."
+      ]
+    }
+  },
   "verifiedDate": "05-12-2026",
   "update": {
     "id": "actualizacion-w05",

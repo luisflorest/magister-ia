@@ -1,62 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="t-reg d-reg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 548" role="img" aria-labelledby="t-reg d-reg">
   <title id="t-reg">Mapa regulatorio chileno para IA en banca al 03-12-2026</title>
   <desc id="d-reg">Cuatro bloques del marco regulatorio aplicable a banca en Chile: Ley 21.719 postergada por Ley 21.855 al 15-10-2027, Art. 154 Ley General de Bancos sobre secreto y reserva bancaria, Ley 21.663 y normas CMF, y Proyecto de Ley de IA en trámite.</desc>
   <defs>
     <style>
       .bg { fill: #f7f3eb; }
-      .kicker { font: 700 11px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.12em; fill: #0d736f; text-transform: uppercase; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; text-transform: uppercase; }
       .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
       .card { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
       .card-hi { fill: #f3faf8; stroke: #0d736f; stroke-width: 2; }
-      .title { font: 700 16.5px Georgia, "Times New Roman", serif; fill: #142236; }
+      .title { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; }
       .badge-ok { fill: #d8f0eb; }
       .badge-warn { fill: #fae6d9; }
-      .b-ok { font: 700 11px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
-      .b-warn { font: 700 11px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
-      .body { font: 400 12.5px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
-      .strong { font: 700 12.5px "Segoe UI", system-ui, sans-serif; fill: #142236; }
-      .foot { font: 600 12px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
+      .b-ok { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .b-warn { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .body { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .strong { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .foot { font: 600 16px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
     </style>
   </defs>
-  <rect class="bg" width="920" height="440" rx="14"/>
+  <rect class="bg" width="920" height="548" rx="14"/>
   <text class="kicker" x="32" y="38">SECCIONES 3 A 6 · MARCO REGULATORIO CHILENO</text>
   <text class="h1" x="32" y="66">Cuatro capas normativas que acotan cualquier iniciativa de IA</text>
 
   <!-- 1. Ley 21.719 + Ley 21.855 -->
-  <rect class="card-hi" x="32" y="88" width="416" height="146" rx="12"/>
-  <rect class="badge-ok" x="50" y="104" width="236" height="22" rx="11"/>
-  <text class="b-ok" x="62" y="119">VIGENCIA 15-10-2027 · LEY 21.855</text>
-  <text class="title" x="50" y="150">Ley 21.719 · Datos personales</text>
-  <text class="body" x="50" y="172">Principios de licitud, finalidad y minimización; datos</text>
-  <text class="body" x="50" y="190">sensibles, decisiones automatizadas (art. 8 bis), EIPD</text>
-  <text class="body" x="50" y="208">y Agencia con Consejo de 5 miembros (verif. 03-12-2026).</text>
+  <rect class="card-hi" x="32" y="88" width="416" height="182" rx="12"/>
+  <rect class="badge-ok" x="50" y="104" width="340" height="30" rx="15"/>
+  <text class="b-ok" x="62" y="125">VIGENCIA 15-10-2027 · LEY 21.855</text>
+  <text class="title" x="50" y="162">Ley 21.719 · Datos personales</text>
+  <text class="body" x="50" y="188">Principios de licitud, finalidad y</text>
+  <text class="body" x="50" y="210">minimización; datos sensibles; decisiones</text>
+  <text class="body" x="50" y="232">automatizadas (art. 8 bis), EIPD y</text>
+  <text class="body" x="50" y="254">Agencia con Consejo de 5 miembros.</text>
 
   <!-- 2. Art. 154 LGB -->
-  <rect class="card" x="472" y="88" width="416" height="146" rx="12"/>
-  <rect class="badge-ok" x="490" y="104" width="174" height="22" rx="11"/>
-  <text class="b-ok" x="502" y="119">VIGENTE HOY · DFL 3</text>
-  <text class="title" x="490" y="150">Art. 154 LGB · Secreto y reserva</text>
-  <text class="body" x="490" y="172"><tspan class="strong">Secreto bancario:</tspan> depósitos y captaciones (solo titular</text>
-  <text class="body" x="490" y="190">o autorización legal). <tspan class="strong">Reserva:</tspan> resto de operaciones.</text>
-  <text class="body" x="490" y="208">Impide subir datos reales a herramientas personales.</text>
+  <rect class="card" x="472" y="88" width="416" height="182" rx="12"/>
+  <rect class="badge-ok" x="490" y="104" width="240" height="30" rx="15"/>
+  <text class="b-ok" x="502" y="125">VIGENTE HOY · DFL 3</text>
+  <text class="title" x="490" y="162">Art. 154 LGB · Secreto y reserva</text>
+  <text class="body" x="490" y="188"><tspan class="strong">Secreto bancario:</tspan> depósitos y captaciones</text>
+  <text class="body" x="490" y="210">(solo titular o autorización legal).</text>
+  <text class="body" x="490" y="232"><tspan class="strong">Reserva:</tspan> resto de operaciones. Impide subir</text>
+  <text class="body" x="490" y="254">datos reales a herramientas personales.</text>
 
   <!-- 3. CMF + Ley 21.663 -->
-  <rect class="card" x="32" y="252" width="416" height="146" rx="12"/>
-  <rect class="badge-ok" x="50" y="268" width="222" height="22" rx="11"/>
-  <text class="b-ok" x="62" y="283">VIGENTE + CONSULTA RAN 20-7</text>
-  <text class="title" x="50" y="314">Ley 21.663 y normas CMF</text>
-  <text class="body" x="50" y="336">Banca = servicio esencial / OIV con reporte temprano</text>
-  <text class="body" x="50" y="354">de incidentes (3 horas). RAN 20-7 regula externalización</text>
-  <text class="body" x="50" y="372">tecnológica y gestión de riesgo operacional.</text>
+  <rect class="card" x="32" y="286" width="416" height="182" rx="12"/>
+  <rect class="badge-ok" x="50" y="302" width="310" height="30" rx="15"/>
+  <text class="b-ok" x="62" y="323">VIGENTE + CONSULTA RAN 20-7</text>
+  <text class="title" x="50" y="360">Ley 21.663 y normas CMF</text>
+  <text class="body" x="50" y="386">Banca = servicio esencial / OIV con reporte</text>
+  <text class="body" x="50" y="408">temprano de incidentes (3 horas). RAN 20-7</text>
+  <text class="body" x="50" y="430">regula externalización tecnológica y gestión</text>
+  <text class="body" x="50" y="452">de riesgo operacional.</text>
 
   <!-- 4. Proyecto Ley IA -->
-  <rect class="card" x="472" y="252" width="416" height="146" rx="12"/>
-  <rect class="badge-warn" x="490" y="268" width="186" height="22" rx="11"/>
-  <text class="b-warn" x="502" y="283">EN TRÁMITE · SENADO</text>
-  <text class="title" x="490" y="314">Proyecto de Ley de IA y AI Act</text>
-  <text class="body" x="490" y="336">Enfoque por niveles de riesgo (inaceptable, alto,</text>
-  <text class="body" x="490" y="354">limitado y sin riesgo evidente). Scoring crediticio</text>
-  <text class="body" x="490" y="372">son focos de alto escrutinio y trazabilidad.</text>
+  <rect class="card" x="472" y="286" width="416" height="182" rx="12"/>
+  <rect class="badge-warn" x="490" y="302" width="220" height="30" rx="15"/>
+  <text class="b-warn" x="502" y="323">EN TRÁMITE · SENADO</text>
+  <text class="title" x="490" y="360">Proyecto de Ley de IA y AI Act</text>
+  <text class="body" x="490" y="386">Enfoque por niveles de riesgo (inaceptable,</text>
+  <text class="body" x="490" y="408">alto, limitado y sin riesgo evidente).</text>
+  <text class="body" x="490" y="430">Scoring crediticio son focos de alto</text>
+  <text class="body" x="490" y="452">escrutinio y trazabilidad.</text>
 
-  <text class="foot" x="32" y="422">Estado verificado al 03-12-2026: aunque Ley 21.719 rige el 15-10-2027, el secreto bancario y la ciberseguridad obligan desde hoy.</text>
+  <text class="foot" x="32" y="500">Estado verificado al 03-12-2026: aunque Ley 21.719 rige el 15-10-2027,</text>
+  <text class="foot" x="32" y="524">el secreto bancario y la ciberseguridad obligan desde hoy.</text>
 </svg>

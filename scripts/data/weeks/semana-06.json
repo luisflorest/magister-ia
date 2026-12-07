@@ -138,6 +138,88 @@
     "6": "Empieza por los casos de prueba, no por las instrucciones: con 8 solicitudes (4 que deben activar y 4 que no) sabes si tu descripción funciona antes de escribir una línea más.",
     "7": "Un skill es como instalar software: revisa origen, scripts, permisos y URLs externas. Un solo hallazgo en scripts, URLs o datos fuera de alcance basta para bloquearlo."
   },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Cómo elegir",
+      "criteria": [
+        "CLAUDE.md es contexto que Claude conoce siempre (convenciones y comandos de build, por ejemplo usar BigDecimal para los montos en CLP); un skill es conocimiento o flujo reutilizable que se carga bajo demanda (por ejemplo una skill de auditoría de enrolamiento).",
+        "Los procedimientos de varios pasos o el material de referencia largo van en skills, y CLAUDE.md se mantiene bajo 200 líneas."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 CLAUDE.md y AGENTS.md",
+      "criteria": [
+        "Si hay AGENTS.md y no hay ningún CLAUDE.md en el directorio ni por encima, Claude Code carga el AGENTS.md al iniciar (desde la versión 2.1.277).",
+        "Si hay AGENTS.md y además CLAUDE.md, por defecto carga solo los archivos CLAUDE.md."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 Hooks y permisos",
+      "criteria": [
+        "CLAUDE.md, las reglas y los skills son contexto que el modelo decide cómo aplicar, así que no garantizan nada.",
+        "Un hook (por ejemplo PreToolUse) lo ejecuta el programa cuando ocurre el evento, siga Claude la instrucción o no, y puede bloquear la herramienta; también sirven los permisos."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Anatomía y carga por niveles",
+      "criteria": [
+        "Nivel 1: name y description se cargan siempre al iniciar, unos 100 tokens por skill; nivel 2: el cuerpo de SKILL.md se carga cuando la solicitud coincide con la descripción, menos de 5.000 tokens.",
+        "Nivel 3: recursos y scripts se cargan bajo demanda y no cuestan nada hasta leerlos, por lo que puedes instalar muchos skills sin saturar el contexto."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cómo decide Claude usar un skill",
+      "criteria": [
+        "Claude decide comparando tu solicitud con las descripciones de los skills, que recibe en el system prompt al iniciar; no lee el cuerpo para decidir.",
+        "Si la descripción es vaga, el skill no se activa aunque el cuerpo sea excelente."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cómo decide Claude usar un skill",
+      "criteria": [
+        "Una buena description está en tercera persona y dice qué hace el skill y cuándo usarlo, con términos concretos (archivos, tareas y situaciones), y si hace falta cuándo no usarlo.",
+        "Para minutas bancarias debería nombrar las reuniones y las minutas, y no ser genérica como Ayuda con documentos."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Anatomía y carga por niveles",
+      "criteria": [
+        "La recomendación oficial es mantener el cuerpo de SKILL.md bajo 500 líneas.",
+        "La description tiene un máximo de 1.024 caracteres y el name de 64."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Primero las evaluaciones",
+      "criteria": [
+        "Crear las evaluaciones antes de la documentación hace que el skill responda a fallos reales y no a supuestos.",
+        "El método es correr tareas sin el skill y anotar los fallos como línea base, construir al menos tres escenarios que midan esas brechas, redactar instrucciones mínimas y comparar con y sin skill."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 La lista de auditoría",
+      "criteria": [
+        "Menciona cuatro puntos de la lista, por ejemplo origen, permisos y allowed-tools, scripts, y URLs externas (también datos que toca, descripción engañosa, dependencias, alcance, prueba de activación y dueño responsable).",
+        "Cada punto es una pregunta de revisión, como si los scripts hacen lo que declara el SKILL.md probados en un sandbox."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Proyectos, carpetas y conectores",
+      "criteria": [
+        "Un conector da acceso a un servicio externo, se autentica con OAuth o con encabezados y declara qué herramientas leen y cuáles escriben o borran, con Always allow, Needs approval o Blocked por herramienta.",
+        "El conector es el servidor MCP empaquetado con su autenticación y permisos; la skill no da acceso a nada, solo enseña el procedimiento. Antes de aprobar uno revisa qué permisos pide y quién lo administra."
+      ]
+    }
+  },
   "verifiedDate": "06-12-2026",
   "update": {
     "id": "actualizacion-w06",
