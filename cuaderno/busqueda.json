@@ -6,7 +6,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "Cómo funciona un LLM",
-      "snippet": "Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados · Diagnóstico. Cómo funciona un LLM. Asistentes comparados y prompting avanzado",
+      "snippet": "Cómo funciona un modelo de lenguaje grande (LLM), qué distingue a los asistentes, cómo escribir instrucciones avanzadas (prompts) y cómo verificar sus respuestas · Diagnóstico. Cómo funciona un LLM. Asistentes comparados y prompting avanzado",
       "url": "semana-01.html"
     },
     {
@@ -14,7 +14,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Este apunte entrega el marco completo de la semana 1 antes de la sesión con el tutor. La idea es leerlo primero, marcar lo que no quede claro y llevar esas dudas a la conversación, que se usa para profundizar y aplicar, no para escuchar la materia por primera vez.",
+      "snippet": "Este apunte entrega el marco completo de la semana 1 del programa de inteligencia artificial (IA) antes de la sesión con el tutor. La idea es leerlo primero, marcar lo que no quede claro y llevar esas dudas a la conversación, que se usa para profundizar y aplicar, no para escuchar la materia por primera vez.",
       "url": "semana-01.html#capitulo-1"
     },
     {
@@ -78,7 +78,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "3.6 Temperatura y variabilidad",
-      "snippet": "El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La temperatura regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas.",
+      "snippet": "El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La temperatura regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas. Tampoco todos los modelos lo aceptan: la guía de Gemini indica que los modelos Gemini 4 y Gemini 3.6 o posteriores ignoran los valores personalizados de temperature (temperatura), top_p y top_k, otros dos parámetros que controlan la variedad de la respuesta.",
       "url": "semana-01.html#capitulo-3-6"
     },
     {
@@ -102,7 +102,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "4. Asistentes comparados",
-      "snippet": "El modelo es el motor (por ejemplo, la familia GPT, Claude o Gemini). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.",
+      "snippet": "El modelo es el motor (por ejemplo, la familia GPT de OpenAI (GPT son las siglas en inglés de Generative Pre-trained Transformer), Claude de Anthropic o Gemini de Google). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea. Un asistente que solo responde por chat tampoco es lo mismo que un agente, que ejecuta acciones con herramientas; los agentes se estudian desde la semana 5.",
       "url": "semana-01.html#capitulo-4"
     },
     {
@@ -110,7 +110,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "4.1 Modelo y asistente no son lo mismo",
-      "snippet": "El modelo es el motor (por ejemplo, la familia GPT, Claude o Gemini). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.",
+      "snippet": "El modelo es el motor (por ejemplo, la familia GPT de OpenAI (GPT son las siglas en inglés de Generative Pre-trained Transformer), Claude de Anthropic o Gemini de Google). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea. Un asistente que solo responde por chat tampoco es lo mismo que un agente, que ejecuta acciones con herramientas; los agentes se estudian desde la semana 5.",
       "url": "semana-01.html#capitulo-4-1"
     },
     {
@@ -134,7 +134,7 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "5. Prompting avanzado",
-      "snippet": "Un prompt avanzado no es más largo por ser largo: entrega lo que el modelo necesita para predecir la respuesta que quieres.",
+      "snippet": "Prompting es el oficio de escribir buenos prompts: la instrucción, el contexto y el material que entregas a un modelo para guiar su respuesta.",
       "url": "semana-01.html#capitulo-5"
     },
     {
@@ -174,16 +174,160 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "6. Uso responsable desde el primer día",
-      "snippet": "La semana 3 profundiza en gobierno, regulación y seguridad. Desde ya conviene aplicar tres reglas:",
+      "snippet": "La semana 3 profundiza en gobierno, regulación y seguridad. Desde ya conviene aplicar cinco reglas:",
       "url": "semana-01.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "01",
       "weekTitle": "Fundamentos I",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "7. Memoria, instrucciones y proyectos",
+      "snippet": "En la sección 3.5 viste que la ventana de contexto es la memoria de trabajo de una conversación y que, fuera de ella, el modelo no recuerda nada. Los asistentes agregan tres capas para que no tengas que repetir lo mismo en cada chat: instrucciones personalizadas, memoria y proyectos. Las tres funcionan igual por dentro: guardan texto y lo vuelven a insertar en el contexto antes de que el modelo responda. Este capítulo explica qué hace cada capa, cómo la resuelve cada asistente y qué conviene decidir antes de activarla. Con él cierras el pendiente «activar la memoria en Claude y en ChatGPT» de la lista «Antes de partir» del programa.",
       "url": "semana-01.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7.1 Tres capas con el mismo mecanismo",
+      "snippet": "Las capas se diferencian por quién escribe el texto y por cuándo se carga.",
+      "url": "semana-01.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7.2 Cómo lo resuelve cada asistente",
+      "snippet": "Lo siguiente resume la documentación oficial de cada proveedor, consultada el 07-12-2026. Los menús, los planes y la disponibilidad cambian con frecuencia: si un ajuste no aparece en tu cuenta, puede que todavía no esté disponible.",
+      "url": "semana-01.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7.3 Qué guardar y qué no",
+      "snippet": "La regla de la sección 6 se mantiene: el material del banco va solo en las herramientas corporativas autorizadas. En tus cuentas personales de estudio, la memoria guarda preferencias, no datos.",
+      "url": "semana-01.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7.4 Riesgos y buenas prácticas",
+      "snippet": "Datos viejos que siguen influyendo. Una preferencia que cambió o un dato erróneo seguirán condicionando las respuestas hasta que los edites. Revisa la lista de lo guardado cada cierto tiempo.",
+      "url": "semana-01.html#capitulo-7-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "7.5 Tu configuración de la semana",
+      "snippet": "Revisa la configuración de memoria de Claude y de ChatGPT en tus cuentas personales y decide, con lo anterior, si la dejas activada.",
+      "url": "semana-01.html#capitulo-7-5"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8. Cuánto creerle a un LLM: calibración y verificación",
+      "snippet": "La semana 2 explica qué significa que un modelo predictivo esté calibrado: sus probabilidades dicen la verdad. Este capítulo traslada esa idea a los modelos de lenguaje y la convierte en una rutina de trabajo. Completa la sección 3.7 con tres preguntas: cuánta confianza justifica el tono de una respuesta, qué hay que verificar y cómo hacerlo.",
+      "url": "semana-01.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8.1 El tono no mide la certeza",
+      "snippet": "Un LLM puede expresar certeza de tres maneras distintas, y ninguna garantiza que la respuesta sea correcta. La primera es la probabilidad que el modelo asigna a cada token (sección 3.6). La segunda es lo que el modelo dice sobre su propia certeza: «estoy seguro», «probablemente». La tercera es el estilo de la respuesta: un tono firme, ordenado y con cifras exactas suena a conocimiento aunque no lo sea.",
+      "url": "semana-01.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8.2 Qué verificar y dónde",
+      "snippet": "No todo se comprueba igual. Lo que más falla es lo más específico: cifras, fechas, nombres, números de norma y citas. La tabla indica dónde está la fuente de cada tipo de dato.",
+      "url": "semana-01.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8.3 Un dato que cambia: el caso de la Ley 21.719",
+      "snippet": "Hasta noviembre de 2026, muchos materiales decían que la Ley 21.719, de protección de datos personales, entraba en vigencia el 1 de diciembre de 2026. La Ley 21.855, publicada en el Diario Oficial el 23 de noviembre de 2026, posterga la entrada en vigencia de la Ley 21.719 hasta el 15 de octubre de 2027, según el resumen de Garrigues (el texto de la Ley 21.855 está en LeyChile). Un asistente con fecha de corte anterior, o que no buscó en la web, responderá con la fecha antigua y con total seguridad.",
+      "url": "semana-01.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8.4 Una rutina de verificación en cuatro pasos",
+      "snippet": "Marca lo comprobable. Subraya las cifras, fechas, nombres, normas y citas de la respuesta. Lo demás es redacción.",
+      "url": "semana-01.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "8.5 Cuánta verificación es suficiente",
+      "snippet": "La verificación se dimensiona según lo que ocurre si el dato está mal.",
+      "url": "semana-01.html#capitulo-8-5"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9. Tu mapa de brechas: el entregable de la semana",
+      "snippet": "El entregable de la semana 1 es el mapa de brechas y resultados de aprendizaje por bloque. No es un trámite: es la herramienta con que decidirás en qué gastar las cerca de cinco horas semanales y con que comprobarás, al cierre de cada bloque, que aprendiste lo que dijiste que ibas a aprender. Este capítulo explica su estructura y cómo armarlo. El tutor revisa la redacción, pero el contenido lo defines tú.",
+      "url": "semana-01.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9.1 De dónde salen las brechas",
+      "snippet": "Una brecha es la distancia entre lo que sabes hacer hoy, con evidencia, y lo que necesitas para cumplir un bloque de la malla. La alimentan tres fuentes: el examen de diagnóstico de 15 preguntas sobre los cuatro bloques y el proyecto final, los errores que detectes al estudiar (por ejemplo, una pregunta de la autoevaluación que no puedas explicar) y la bitácora, donde cada brecha queda registrada con su estado. Una brecha no es una falta: es la lista de trabajo del programa.",
+      "url": "semana-01.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9.2 Los bloques de la malla",
+      "snippet": "El mapa se ordena por bloques, porque cada uno termina con un examen y con la nota de un evaluador separado, y la aprobación exige nota 5,0 en cada bloque.",
+      "url": "semana-01.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9.3 Estructura del mapa",
+      "snippet": "El mapa tiene una fila por bloque y cinco columnas. La columna «Lo que ya sé hacer» solo admite lo que puedas demostrar: un entregable, una conversación guardada o una prueba superada.",
+      "url": "semana-01.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9.4 Cómo escribir un resultado de aprendizaje",
+      "snippet": "Un buen resultado de aprendizaje describe algo que un tercero puede observar. Tiene cuatro partes: un verbo observable, el objeto, la condición en que lo haces y el criterio con que se juzga. El criterio se conecta con la rúbrica del programa, que califica de 1 a 7 el dominio conceptual (30 %), la ejecución práctica (30 %), el riesgo y gobierno (20 %) y la aplicabilidad al banco (20 %).",
+      "url": "semana-01.html#capitulo-9-4"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "9.5 Cómo armarlo, paso a paso",
+      "snippet": "Reúne las brechas. Abre la bitácora y tu diagnóstico, y anota cada una en una frase.",
+      "url": "semana-01.html#capitulo-9-5"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-01.html#capitulo-10"
     },
     {
       "type": "glossary",
@@ -274,10 +418,74 @@
       "url": "semana-01.html#glosario-11-multimodal"
     },
     {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "LLM (modelo de lenguaje grande)",
+      "snippet": "Modelo de IA generativa entrenado con enormes cantidades de texto para predecir y producir texto",
+      "url": "semana-01.html#glosario-12-llm-modelo-de-lenguaje-grande"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Prompt",
+      "snippet": "Texto de entrada que entregas al modelo: instrucción, contexto, insumo y formato",
+      "url": "semana-01.html#glosario-13-prompt"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "API",
+      "snippet": "Interfaz de programación de aplicaciones: la vía con que un programa envía texto a un modelo y recibe la respuesta; se cobra por tokens",
+      "url": "semana-01.html#glosario-14-api"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Memoria del asistente",
+      "snippet": "Función que guarda datos de tus conversaciones y los vuelve a insertar en el contexto; es distinta de la ventana de contexto",
+      "url": "semana-01.html#glosario-15-memoria-del-asistente"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Instrucciones personalizadas",
+      "snippet": "Texto fijo que defines una vez para que el asistente lo aplique en todas tus conversaciones",
+      "url": "semana-01.html#glosario-16-instrucciones-personalizadas"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Calibración",
+      "snippet": "Grado en que la seguridad que expresa un modelo coincide con su tasa real de aciertos",
+      "url": "semana-01.html#glosario-17-calibracion"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Anclaje en fuentes (grounding)",
+      "snippet": "Pedir que la respuesta se base solo en un documento entregado y que cite el fragmento que la respalda",
+      "url": "semana-01.html#glosario-18-anclaje-en-fuentes-grounding"
+    },
+    {
+      "type": "glossary",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Mapa de brechas",
+      "snippet": "Tabla por bloque con lo que ya sabes hacer, lo que falta, el resultado de aprendizaje esperado y la evidencia",
+      "url": "semana-01.html#glosario-19-mapa-de-brechas"
+    },
+    {
       "type": "chapter",
       "week": "01",
       "weekTitle": "Fundamentos I",
-      "title": "8. Autoevaluación",
+      "title": "11. Autoevaluación",
       "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-01.html#autoevaluacion"
     },
@@ -285,8 +493,8 @@
       "type": "chapter",
       "week": "01",
       "weekTitle": "Fundamentos I",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "El entregable de la semana es el mapa de brechas y resultados de aprendizaje por bloque; el tutor te ayuda a armarlo. Después de leer, abre el chat de la semana 1 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "El entregable de la semana es el mapa de brechas y resultados de aprendizaje por bloque; el tutor te ayuda a armarlo y el capítulo 9 explica cómo. Después de leer, abre el chat de la semana 1 en el proyecto y usa este prompt:",
       "url": "semana-01.html#tutor"
     },
     {
@@ -294,8 +502,16 @@
       "week": "01",
       "weekTitle": "Fundamentos I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 17-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.",
       "url": "semana-01.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "01",
+      "weekTitle": "Fundamentos I",
+      "title": "Verificación de memoria, parámetros y normas",
+      "snippet": "Los modelos Gemini 4 y Gemini 3.6 o posteriores ignoran los valores personalizados de temperature, top_p y top_k. La memoria de Claude viene activada por defecto en los planes Free, Pro, Max y Ultra; en Team y Enterprise decide el administrador. La personalización y la memoria de Microsoft Copilot están en versión preliminar; la memoria vive en el buzón de Exchange del usuario y las políticas de retención de Purview no la alcanzan. La Ley 21.855, publicada el 23-11-2026, posterga la entrada en vigencia de la Ley 21.719 hasta el 15-10-2027.",
+      "url": "semana-01.html#actualizacion-w01"
     },
     {
       "type": "week",
@@ -310,7 +526,7 @@
       "week": "02",
       "weekTitle": "Fundamentos II",
       "title": "1. Cómo usar este apunte",
-      "snippet": "La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM. Lee el apunte antes de la sesión con el tutor y anota las dudas.",
+      "snippet": "La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM (modelo de lenguaje de gran tamaño). Lee el apunte antes de la sesión con el tutor y anota las dudas.",
       "url": "semana-02.html#capitulo-1"
     },
     {
@@ -389,6 +605,14 @@
       "type": "chapter",
       "week": "02",
       "weekTitle": "Fundamentos II",
+      "title": "4.3 Cómo se vigila un modelo en producción",
+      "snippet": "La deriva no se ve mirando el modelo, sino los datos y los resultados a lo largo del tiempo. Evidently AI, una empresa de herramientas de monitoreo, describe cuatro familias de señales para las variables de entrada: estadísticos de resumen (promedio, mediana, cuantiles), pruebas estadísticas (Kolmogorov-Smirnov para variables numéricas y chi-cuadrado para categóricas), medidas de distancia entre distribuciones (entre ellas el índice de estabilidad poblacional, PSI, de uso común en riesgo de crédito) y reglas simples, como una alerta cuando aparece una categoría nueva o una variable sale de su rango habitual.",
+      "url": "semana-02.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
       "title": "5. Métricas de clasificación",
       "snippet": "Todo modelo de clasificación comete dos tipos de error. La matriz de confusión los ordena. Ejemplo ficticio: un modelo de fuga se aplica a 10.000 clientes, de los cuales 200 (2%) efectivamente se fugan.",
       "url": "semana-02.html#capitulo-5"
@@ -422,7 +646,7 @@
       "week": "02",
       "weekTitle": "Fundamentos II",
       "title": "5.4 El umbral y el costo de equivocarse",
-      "snippet": "Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera \"fuga\". Ese umbral es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés.",
+      "snippet": "Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera «fuga». Ese umbral es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés. El laboratorio de la sección 5.3 te deja moverlo y ver cómo cambia la matriz.",
       "url": "semana-02.html#capitulo-5-4"
     },
     {
@@ -462,7 +686,7 @@
       "week": "02",
       "weekTitle": "Fundamentos II",
       "title": "6.3 Riesgo de modelo",
-      "snippet": "La banca gestiona desde hace años el riesgo de modelo: la posibilidad de pérdidas o malas decisiones por un modelo incorrecto o mal usado. La guía de referencia internacional fue la SR 11-7 de la Reserva Federal de Estados Unidos (2011), que lo organizaba en tres frentes: desarrollo y uso adecuados, validación independiente y gobierno, con inventario de modelos y supervisión de la alta dirección. En abril de 2026 la Reserva Federal, la OCC y la FDIC la reemplazaron por la SR 26-2, «Revised Guidance on Model Risk Management»; no revisé en qué cambia el contenido.",
+      "snippet": "La banca gestiona desde hace años el riesgo de modelo: la posibilidad de consecuencias financieras adversas por decisiones tomadas a partir del resultado de un modelo. La guía de referencia durante más de una década fue la SR 11-7 de la Reserva Federal de Estados Unidos, del 4 de abril de 2011. El 17 de abril de 2026 la Reserva Federal, la Oficina del Interventor de la Moneda (OCC) y la Corporación Federal de Seguro de Depósitos (FDIC) emitieron la SR 26-2, «Revised Guidance on Model Risk Management», que reemplaza a la SR 11-7 y a la SR 21-8. Esto es lo que dice su texto completo:",
       "url": "semana-02.html#capitulo-6-3"
     },
     {
@@ -477,17 +701,57 @@
       "type": "chapter",
       "week": "02",
       "weekTitle": "Fundamentos II",
-      "title": "8. Uso responsable desde esta semana",
-      "snippet": "8. Uso responsable desde esta semana",
+      "title": "7.1 Un caso resuelto paso a paso",
+      "snippet": "Imagina una iniciativa ficticia del equipo de retención, que necesita tres cosas: saber a quiénes llamar cada lunes, llamar con un guion adecuado a cada caso e informar a la gerencia cuánto costó la campaña. Son tres necesidades distintas y no sirve una sola herramienta para todas.",
+      "url": "semana-02.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "8. Cómo leer el informe de desempeño de un modelo",
+      "snippet": "En tu trabajo rara vez construirás un modelo, pero sí te presentarán uno: un informe con una cifra de exactitud, un AUC y una recomendación de lanzar. Este capítulo te da un método para leer ese informe con criterio y hacer las preguntas que el equipo técnico espera que alguien haga. No necesitas programar: necesitas saber qué datos, qué umbral y qué costo hay detrás de cada cifra.",
       "url": "semana-02.html#capitulo-8"
     },
     {
       "type": "chapter",
       "week": "02",
       "weekTitle": "Fundamentos II",
-      "title": "9. Glosario",
-      "snippet": "9. Glosario",
+      "title": "8.1 Seis preguntas antes de mirar la métrica",
+      "snippet": "Las métricas del capítulo 5 son respuestas; estas son las preguntas que les dan sentido. Pídelas por escrito y compáralas con lo que dice el informe.",
+      "url": "semana-02.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "8.2 Dos informes del mismo problema",
+      "snippet": "Un banco ficticio compara dos modelos de detección de fraude. Los evaluó con 100.000 transacciones de prueba, de las cuales 500 (0,5%) son fraude. El modelo A marca 400 transacciones como sospechosas; el modelo B, 1.500.",
+      "url": "semana-02.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "8.3 Qué pedir sobre el monitoreo y la revisión",
+      "snippet": "Un informe de desempeño es una foto de un momento. La SR 26-2 pide que el análisis de resultados compare lo que el modelo estima con lo que realmente ocurrió, y que el monitoreo continuo evalúe si el modelo sigue funcionando como se esperaba ante cambios en productos, clientes, datos o condiciones de mercado. Cuando el desempeño se desvía de forma persistente de los umbrales de desempeño que el banco definió, la guía contempla ajustar, recalibrar o rediseñar el modelo.",
+      "url": "semana-02.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "Estos hábitos se aplican desde ahora, en tus ejercicios y en tu trabajo.",
       "url": "semana-02.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-02.html#capitulo-10"
     },
     {
       "type": "glossary",
@@ -602,10 +866,74 @@
       "url": "semana-02.html#glosario-14-riesgo-de-modelo"
     },
     {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Variable (característica)",
+      "snippet": "Dato de entrada que describe un caso, como la antigüedad de un cliente",
+      "url": "semana-02.html#glosario-15-variable-caracteristica"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Etiqueta",
+      "snippet": "Resultado que se quiere predecir y que se conoce en los casos históricos",
+      "url": "semana-02.html#glosario-16-etiqueta"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Exactitud (accuracy)",
+      "snippet": "Proporción de todas las predicciones que acertó el modelo",
+      "url": "semana-02.html#glosario-17-exactitud-accuracy"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Tasa base",
+      "snippet": "Proporción de casos positivos en los datos, como el 2% de fugas",
+      "url": "semana-02.html#glosario-18-tasa-base"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Umbral",
+      "snippet": "Valor de la probabilidad desde el cual el modelo marca un caso como positivo",
+      "url": "semana-02.html#glosario-19-umbral"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Índice de estabilidad poblacional (PSI)",
+      "snippet": "Medida de cuánto cambió la distribución de una variable entre dos períodos",
+      "url": "semana-02.html#glosario-20-indice-de-estabilidad-poblacional-psi"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Materialidad",
+      "snippet": "Importancia de un modelo según su exposición y su propósito en el banco",
+      "url": "semana-02.html#glosario-21-materialidad"
+    },
+    {
+      "type": "glossary",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Desafío efectivo",
+      "snippet": "Revisión crítica de un modelo por personas con experiencia, independencia y capacidad de exigir cambios",
+      "url": "semana-02.html#glosario-22-desafio-efectivo"
+    },
+    {
       "type": "chapter",
       "week": "02",
       "weekTitle": "Fundamentos II",
-      "title": "10. Autoevaluación",
+      "title": "11. Autoevaluación",
       "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-02.html#autoevaluacion"
     },
@@ -613,7 +941,7 @@
       "type": "chapter",
       "week": "02",
       "weekTitle": "Fundamentos II",
-      "title": "11. Cómo usar este apunte con el tutor",
+      "title": "12. Cómo usar este apunte con el tutor",
       "snippet": "Después de leer, abre el chat de la semana 2 en el proyecto y usa este prompt:",
       "url": "semana-02.html#tutor"
     },
@@ -622,8 +950,16 @@
       "week": "02",
       "weekTitle": "Fundamentos II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 19-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se revisaron el 07-12-2026, salvo los tres videos de YouTube, que solo se confirmaron por búsqueda. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-02.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "02",
+      "weekTitle": "Fundamentos II",
+      "title": "Verificación del riesgo de modelo: SR 26-2",
+      "snippet": "La SR 26-2 (17-04-2026) reemplaza a la SR 11-7 y a la SR 21-8 como guía interagencias de gestión del riesgo de modelo. Su texto deja fuera de alcance los modelos de IA generativa y de IA agéntica, y define «modelo» como un método cuantitativo complejo; excluye planillas de aritmética simple y reglas determinísticas.",
+      "url": "semana-02.html#actualizacion-w02"
     },
     {
       "type": "week",
@@ -654,7 +990,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "3. Datos personales: Ley 21.719",
-      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), promulgada el 19-11-2026 y publicada el 23-11-2026 en el Diario Oficial N° 44.606, fija en el 15-10-2027 la vigencia de la Ley N° 21.719 y amplía de 3 a 5 los consejeros del Consejo Directivo de la Agencia de Protección de Datos Personales, que durarán seis años sin nuevo período.",
       "url": "semana-03.html#capitulo-3"
     },
     {
@@ -662,7 +998,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "3.1 Qué es y cuándo rige",
-      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), promulgada el 19-11-2026 y publicada el 23-11-2026 en el Diario Oficial N° 44.606, fija en el 15-10-2027 la vigencia de la Ley N° 21.719 y amplía de 3 a 5 los consejeros del Consejo Directivo de la Agencia de Protección de Datos Personales, que durarán seis años sin nuevo período.",
       "url": "semana-03.html#capitulo-3-1"
     },
     {
@@ -702,15 +1038,31 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "3.6 La Agencia y las sanciones",
-      "snippet": "La Agencia de Protección de Datos Personales (art. 30) fiscaliza y sanciona. Las multas (art. 35) se expresan en UTM:",
+      "snippet": "La Agencia de Protección de Datos Personales (art. 30) fiscaliza y sanciona. Las multas (art. 35) se expresan en unidades tributarias mensuales (UTM):",
       "url": "semana-03.html#capitulo-3-6"
     },
     {
       "type": "chapter",
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
+      "title": "3.7 Proveedores de IA y transferencias al extranjero",
+      "snippet": "Casi toda herramienta de IA que use un banco la presta un tercero, y muchas procesan los datos fuera de Chile. La ley tiene dos reglas para eso. El artículo 15 bis regula al tercero mandatario o encargado: trata los datos solo según el encargo y las instrucciones del responsable; el contrato debe fijar el objeto, la duración, la finalidad, el tipo de datos, las categorías de titulares y los derechos y obligaciones de las partes; no puede subdelegar sin autorización específica y por escrito; debe cumplir los deberes de confidencialidad y seguridad; debe avisar al responsable de cualquier vulneración; y al terminar el servicio tiene que suprimir o devolver los datos. Si usa los datos para un fin distinto o los cede sin autorización, se le considera responsable para todos los efectos legales.",
+      "url": "semana-03.html#capitulo-3-7"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "3.8 Qué hacer hasta el 15-10-2027",
+      "snippet": "Que la Ley 21.719 no rija todavía no significa que no haya trabajo. La Ley 21.855 también rediseñó la instalación de la Agencia: el Consejo Directivo pasa de tres a cinco consejeros, que duran seis años sin posibilidad de nuevo período y se renuevan parcialmente cada dos años, y la primera designación debe hacerse, a más tardar, nueve meses antes de la vigencia, con una propuesta del Presidente de la República que el Senado debe aprobar como unidad por dos tercios de sus miembros en ejercicio. Su artículo segundo transitorio agrega que, si a la fecha de publicación faltaban menos de doce meses para la vigencia, la primera propuesta al Senado debía hacerse dentro de los diez días siguientes. La ley se publicó el 23-11-2026 y la vigencia es el 15-10-2027, es decir, faltaban menos de doce meses; no verifiqué si la propuesta ya se envió al Senado.",
+      "url": "semana-03.html#capitulo-3-8"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
       "title": "4. Secreto y reserva bancaria",
-      "snippet": "Antes de la Ley 21.719, el banco ya tenía una obligación más antigua y más estricta: el artículo 154 de la Ley General de Bancos (DFL 3). Distingue dos niveles:",
+      "snippet": "Antes de la Ley 21.719, el banco ya tenía una obligación más antigua y más estricta: el artículo 154 de la Ley General de Bancos (decreto con fuerza de ley, DFL, N° 3). Distingue dos niveles:",
       "url": "semana-03.html#capitulo-4"
     },
     {
@@ -718,7 +1070,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "5. Regulación de la IA",
-      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Al 07-12-2026 (por prensa y por la ficha citada en la semana 9; no pude abrir senado.cl):",
+      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Estado al 07-12-2026, según prensa y según el resumen que entrega un buscador de la ficha de tramitación: no pude abrir las fichas del Senado ni de la Cámara (error 403), así que ningún hito posterior al 10-11-2026 está confirmado en fuente oficial.",
       "url": "semana-03.html#capitulo-5"
     },
     {
@@ -726,7 +1078,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "5.1 El proyecto de ley de IA en Chile",
-      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Al 07-12-2026 (por prensa y por la ficha citada en la semana 9; no pude abrir senado.cl):",
+      "snippet": "El proyecto que regula los sistemas de inteligencia artificial (boletines 16.821-19 y 15.869-19, refundidos) está en segundo trámite, en el Senado. Estado al 07-12-2026, según prensa y según el resumen que entrega un buscador de la ficha de tramitación: no pude abrir las fichas del Senado ni de la Cámara (error 403), así que ningún hito posterior al 10-11-2026 está confirmado en fuente oficial.",
       "url": "semana-03.html#capitulo-5-1"
     },
     {
@@ -734,7 +1086,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "5.2 La referencia europea",
-      "snippet": "El Reglamento de IA de la Unión Europea (AI Act) es la referencia internacional más citada y aplica por niveles de riesgo. La evaluación de solvencia crediticia de personas está en el punto 5(b) de su anexo III de sistemas de alto riesgo (verificado en artificialintelligenceact.eu, espejo del Future of Life Institute; no se abrió EUR-Lex). Lo verificado hoy es el calendario: las prohibiciones rigen desde el 2-2-2025 y las reglas de modelos de propósito general desde el 2-8-2025. El paquete de simplificación (AI Omnibus), publicado en el Diario Oficial de la UE el 24-7-2026, movió las obligaciones de alto riesgo del anexo III al 2-12-2027 y las del anexo I al 2-8-2028.",
+      "snippet": "El Reglamento de IA de la Unión Europea (AI Act) es la referencia internacional más citada y regula por niveles de riesgo. Es una norma europea: para el banco en Chile sirve como referencia de diseño, no como obligación. Su anexo III enumera ocho áreas de sistemas de alto riesgo: biometría; infraestructuras críticas; educación y formación profesional; empleo y gestión de trabajadores; acceso a servicios privados y públicos esenciales y a prestaciones; aplicación de la ley; migración, asilo y control de fronteras; y administración de justicia y procesos democráticos. En la quinta, el punto 5(b) incluye los sistemas destinados a evaluar la solvencia crediticia de personas naturales o a establecer su puntaje crediticio, salvo los que detectan fraude financiero, y el 5(c) los de evaluación de riesgos y fijación de precios en seguros de vida y de salud.",
       "url": "semana-03.html#capitulo-5-2"
     },
     {
@@ -742,7 +1094,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "5.3 Política Nacional de IA",
-      "snippet": "Chile tiene una Política Nacional de Inteligencia Artificial, publicada en 2021 y actualizada después. La actualización se aprobó por el Decreto 12 del Ministerio de Ciencia, publicado en el Diario Oficial el 28-01-2025 según la ficha de la BCN; no leí el texto del decreto. Es una orientación de política pública, no una norma que imponga obligaciones al banco.",
+      "snippet": "Chile tiene una Política Nacional de Inteligencia Artificial, aprobada por el decreto supremo N° 20 de 2021 del Ministerio de Ciencia, Tecnología, Conocimiento e Innovación. Su actualización se aprobó por el decreto N° 12, firmado el 11-4-2024 y publicado en el Diario Oficial N° 44.060 el 28-1-2025. Mantiene la estructura de tres ejes (factores habilitantes, desarrollo y adopción, y gobernanza y ética) y extiende su horizonte hasta 2031. Es una orientación de política pública, no una norma que imponga obligaciones al banco.",
       "url": "semana-03.html#capitulo-5-3"
     },
     {
@@ -750,7 +1102,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "6. Normas CMF y ciberseguridad",
-      "snippet": "Al 22-11-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
+      "snippet": "Al 07-12-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
       "url": "semana-03.html#capitulo-6"
     },
     {
@@ -758,7 +1110,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "6.1 CMF: no hay norma específica de IA",
-      "snippet": "Al 22-11-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
+      "snippet": "Al 07-12-2026 no encontré una norma de la CMF dedicada a la IA. Lo que aplica son normas generales que la IA pone a prueba:",
       "url": "semana-03.html#capitulo-6-1"
     },
     {
@@ -766,8 +1118,16 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "6.2 Ley 21.663, Marco de Ciberseguridad",
-      "snippet": "Publicada el 8-04-2024, crea la Agencia Nacional de Ciberseguridad (ANCI) y obliga a los prestadores de servicios esenciales, entre los que la ley nombra expresamente a la banca, los servicios financieros y los medios de pago. Los que la ANCI califique como operadores de importancia vital tienen obligaciones adicionales: sistema de gestión de seguridad de la información, planes de continuidad certificados y un delegado de ciberseguridad.",
+      "snippet": "Publicada el 8-04-2024, crea la Agencia Nacional de Ciberseguridad (ANCI) y obliga a los prestadores de servicios esenciales, entre los que la ley nombra expresamente a la banca, los servicios financieros y los medios de pago. Los que la ANCI califique como operadores de importancia vital tienen obligaciones adicionales: sistema de gestión de seguridad de la información, planes de continuidad certificados y un delegado de ciberseguridad. Todos los obligados reportan los incidentes de efecto significativo al CSIRT Nacional, el equipo nacional de respuesta a incidentes de seguridad informática.",
       "url": "semana-03.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "6.3 Un incidente, varios relojes",
+      "snippet": "Una filtración por un agente de IA activa a la vez varias obligaciones, cada una con su reloj. Con la Ley 21.663, la alerta temprana al CSIRT Nacional debe enviarse dentro de tres horas desde que se conoce el incidente. Con la Ley 21.719, el reporte a la Agencia debe hacerse por los medios más expeditos y sin dilaciones indebidas cuando exista un riesgo razonable para los derechos de los titulares, y a los titulares cuando se trate de datos sensibles, de menores de catorce años o de obligaciones económicas, financieras, bancarias o comerciales; esa ley aún no rige. Con las normas de la CMF, los bancos informan incidentes operacionales según el capítulo 20-8 de la RAN, cuyos plazos no verifiqué. Y el secreto bancario añade que revelar un depósito tiene consecuencias propias, aunque el incidente se contenga rápido.",
+      "url": "semana-03.html#capitulo-6-3"
     },
     {
       "type": "chapter",
@@ -790,7 +1150,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "9. Inyección de prompts",
-      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
+      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP, el proyecto abierto de seguridad de aplicaciones, la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
       "url": "semana-03.html#capitulo-9"
     },
     {
@@ -798,7 +1158,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "9.1 Qué es",
-      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
+      "snippet": "Un LLM recibe en un mismo texto las instrucciones de quien lo configuró y los datos que debe procesar, y no tiene una forma segura de distinguir unas de otros. La inyección de prompts aprovecha esa debilidad: alguien incluye instrucciones dentro de los datos y el modelo las obedece. OWASP, el proyecto abierto de seguridad de aplicaciones, la ubica en el primer lugar de su lista de riesgos para aplicaciones con LLM (LLM01:2025).",
       "url": "semana-03.html#capitulo-9-1"
     },
     {
@@ -938,6 +1298,46 @@
       "url": "semana-03.html#glosario-13-minimo-privilegio"
     },
     {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Encargado de tratamiento",
+      "snippet": "Tercero que trata datos por cuenta del responsable, según un contrato y sus instrucciones",
+      "url": "semana-03.html#glosario-14-encargado-de-tratamiento"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Transferencia internacional",
+      "snippet": "Envío de datos personales a un destino fuera de Chile, lícito con nivel adecuado o garantías",
+      "url": "semana-03.html#glosario-15-transferencia-internacional"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Sistema de alto riesgo (AI Act)",
+      "snippet": "Sistema de IA listado en el anexo III europeo, como el scoring crediticio de personas naturales",
+      "url": "semana-03.html#glosario-16-sistema-de-alto-riesgo-ai-act"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Servicio esencial",
+      "snippet": "Servicio que la ley de ciberseguridad nombra como tal; incluye banca, servicios financieros y medios de pago",
+      "url": "semana-03.html#glosario-17-servicio-esencial"
+    },
+    {
+      "type": "glossary",
+      "week": "03",
+      "weekTitle": "Gobierno y seguridad",
+      "title": "Alerta temprana",
+      "snippet": "Primer aviso al CSIRT Nacional, dentro de tres horas desde que se conoce un incidente de efecto significativo",
+      "url": "semana-03.html#glosario-18-alerta-temprana"
+    },
+    {
       "type": "chapter",
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
@@ -958,7 +1358,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la mayoría está en español, porque la normativa es chilena; los recursos de seguridad están en inglés. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026, salvo los indicados en cada sección. Esta semana la mayoría está en español, porque la normativa es chilena; los recursos de seguridad y europeos están en inglés. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-03.html#fuentes"
     },
     {
@@ -966,7 +1366,7 @@
       "week": "03",
       "weekTitle": "Gobierno y seguridad",
       "title": "Ley N° 21.855 y nueva vigencia de la Ley 21.719",
-      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+      "snippet": "La Ley N° 21.855 (Boletín 18.623-07), promulgada el 19-11-2026 y publicada el 23-11-2026 en el Diario Oficial N° 44.606, fija en el 15-10-2027 la vigencia de la Ley N° 21.719 y amplía de 3 a 5 los consejeros del Consejo Directivo de la Agencia de Protección de Datos Personales, que durarán seis años sin nuevo período.",
       "url": "semana-03.html#actualizacion-ley-21855"
     },
     {
@@ -982,7 +1382,7 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana baja lo aprendido a las herramientas de oficina que usas todos los días. La bitácora la marca como semana a la mitad: el resto del tiempo se usa para reforzar la semana 2 y preparar el examen del bloque 1, por eso el apunte es más corto.",
+      "snippet": "Esta semana baja lo aprendido a las herramientas de oficina que usas todos los días: el correo, los documentos, las planillas y las reuniones. La bitácora la marca como una semana a la mitad: una parte del tiempo se usa para aplicar lo aprendido en Copilot y en Gemini, y el resto para reforzar la semana 2 y preparar el examen del bloque 1.",
       "url": "semana-04.html#capitulo-1"
     },
     {
@@ -997,8 +1397,32 @@
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
+      "title": "2.1 Los niveles",
+      "snippet": "Todas las experiencias de Copilot comparten tres piezas, según Microsoft: un LLM que entiende y genera lenguaje, una fundamentación en datos (la web, los datos de trabajo o ambos) y un acceso limitado por los permisos de la persona. Lo que cambia entre niveles es la integración con las aplicaciones y la cantidad de datos de trabajo a los que llega solo.",
+      "url": "semana-04.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "2.2 Qué agrega el nivel Premium",
+      "snippet": "Según la documentación de Microsoft, el nivel Premium incluye lo del nivel Basic y suma cuatro cosas. Primero, la integración profunda con las aplicaciones y la fundamentación en datos de trabajo (correos, archivos, reuniones, calendarios, equipos y relaciones de la organización) mediante Microsoft Graph, Work IQ, Copilot Search y el índice semántico. Segundo, herramientas de gobierno como SharePoint Advanced Management y Microsoft Purview, que ayudan a reducir la sobreexposición y a etiquetar los datos. Tercero, agentes que usan datos de la web y del trabajo. Cuarto, controles y analítica más avanzados para quienes administran la herramienta.",
+      "url": "semana-04.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "2.3 Límites, agentes y consumo",
+      "snippet": "El nivel Basic tiene diferencias que conviene conocer. Los agentes declarativos que se apoyan en instrucciones y en sitios web públicos vienen incluidos; los agentes con acceso a datos de la organización se cobran por uso. Sin licencia Premium el acceso a agentes avanzados como Researcher y Analyst es limitado, y la prioridad de servicio es estándar, lo que puede traducirse en esperas en horas de alta demanda.",
+      "url": "semana-04.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
       "title": "3. Cómo trabaja con tus datos",
-      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra), Copilot Chat queda cubierto por la protección de datos empresarial: los prompts y respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
+      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra, el servicio de identidad de Microsoft), Copilot queda cubierto por la protección de datos empresarial: los prompts y las respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, los prompts, las respuestas y los datos a los que Copilot accede mediante Microsoft Graph no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
       "url": "semana-04.html#capitulo-3"
     },
     {
@@ -1006,7 +1430,7 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "3.1 Protección de datos empresarial",
-      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra), Copilot Chat queda cubierto por la protección de datos empresarial: los prompts y respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
+      "snippet": "Cuando entras con tu cuenta corporativa (Microsoft Entra, el servicio de identidad de Microsoft), Copilot queda cubierto por la protección de datos empresarial: los prompts y las respuestas tienen los mismos compromisos contractuales que el correo de Exchange o los archivos de SharePoint. Según Microsoft, los prompts, las respuestas y los datos a los que Copilot accede mediante Microsoft Graph no se usan para entrenar los modelos base. Con una cuenta personal esa protección no aplica, y por eso nunca se mezclan cuentas.",
       "url": "semana-04.html#capitulo-3-1"
     },
     {
@@ -1014,7 +1438,7 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "3.2 El asistente ve lo que tú ves",
-      "snippet": "En el nivel Premium, Copilot solo muestra contenido que el usuario tiene permiso de ver. Suena tranquilizador, pero tiene un reverso: si una carpeta de SharePoint está compartida con toda la organización por error, Copilot la puede usar para responderle a cualquiera. A esto se le llama sobreexposición (oversharing). El problema no lo crea la IA; la IA lo hace visible.",
+      "snippet": "En el nivel Premium, Copilot solo muestra contenido al que el usuario tiene, como mínimo, permiso de lectura. Suena tranquilizador, pero tiene un reverso: si una carpeta de SharePoint está compartida con toda la organización por error, Copilot la puede usar para responderle a cualquiera. A esto se le llama sobreexposición (oversharing). El problema no lo crea la IA; la IA lo hace visible.",
       "url": "semana-04.html#capitulo-3-2"
     },
     {
@@ -1022,7 +1446,7 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "3.3 Gemini en Google Workspace",
-      "snippet": "Google ofrece funciones equivalentes en Gmail (resumir hilos, ayudarte a escribir), Docs, Sheets (una función de IA en celdas para resumir o categorizar), Slides, Meet (tomar notas) y Drive. Su disponibilidad depende de la edición de Workspace o del plan personal de Google AI. Su herramienta de investigación sobre fuentes propias, NotebookLM, aparece hoy en la ayuda de Google como Gemini Notebook: responde solo a partir de los documentos que le cargas y cita el fragmento de origen.",
+      "snippet": "Google ofrece funciones equivalentes. Según su ayuda, Gemini trabaja en Gmail (redactar, resumir hilos, respuestas sugeridas), Docs (redactar, resumir y editar), Sheets (una función de IA en las celdas y generación de análisis), Slides (generar y editar diapositivas), Meet (tomar notas y subtítulos traducidos) y Drive (resúmenes y organización de archivos). Cuáles funciones tienes depende de tu edición de Workspace o de tu plan personal: en Docs, Sheets, Slides y Drive, la página de ayuda indica que las funciones están en Business Standard, Business Plus, Enterprise Standard y Enterprise Plus, mientras que varias funciones de Gmail llegan a planes de entrada. En cuentas personales los planes se llaman Google AI Plus, Google AI Pro y Google AI Ultra, y hay límites de uso.",
       "url": "semana-04.html#capitulo-3-3"
     },
     {
@@ -1030,7 +1454,7 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "4. Qué tareas rinden y cuáles no",
-      "snippet": "La evidencia sobre asistentes de oficina es más matizada que la publicidad. Tres estudios sirven de referencia:",
+      "snippet": "La evidencia sobre asistentes de oficina es más matizada que la publicidad. Cuatro estudios sirven de referencia, y conviene distinguir en cada uno qué se midió y qué se preguntó.",
       "url": "semana-04.html#capitulo-4"
     },
     {
@@ -1038,40 +1462,144 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "5. Documentar un flujo de trabajo con IA",
-      "snippet": "Un flujo documentado es una receta que otra persona puede repetir y medir. Microsoft recomienda que un buen prompt tenga cuatro elementos: objetivo, contexto, fuentes y expectativas sobre el resultado. Un flujo agrega lo que pasa antes y después del prompt.",
+      "snippet": "Un flujo documentado es una receta que otra persona puede repetir y medir. Microsoft recomienda que un buen prompt tenga cuatro elementos: objetivo, contexto, fuentes y expectativas sobre el resultado. Un flujo agrega lo que pasa antes y después del prompt: con qué licencia y qué dato entra, quién revisa y cuánto tiempo toma.",
       "url": "semana-04.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "6. Preparación del examen del bloque 1",
-      "snippet": "Esta semana cierra el bloque 1 (semanas 1 a 4). El examen lo toma el evaluador externo, en un chat separado y sin contexto, con una parte oral a libro cerrado por voz. La aprobación es con nota 5,0; bajo eso, el tutor arma un repaso de una hora antes de avanzar.",
+      "title": "6. Tres flujos de ejemplo con datos ficticios",
+      "snippet": "Una ficha se entiende mejor con ejemplos. Esta sección trabaja tres flujos con datos ficticios, de menor a mayor exigencia. Las cifras de tiempo son ilustrativas, no resultados medidos: sirven para que veas cómo se llena la ficha y cómo se calcula el ahorro neto. En tu entregable irán tus propias mediciones.",
       "url": "semana-04.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Flujo A: resumir un hilo de correos de un canal",
+      "snippet": "Un canal ficticio, \"Canales Digitales\", cruza veinte correos sobre una mejora del formulario de una cuenta. Quien coordina necesita saber qué se acordó, quién responde y qué quedó pendiente. La ficha queda así. Herramienta: Copilot Chat (Basic) con cuenta corporativa; como no busca solo en tu correo, le pegas el hilo. Entrada: el hilo, clase interna. Prompt: \"Resume este hilo para coordinar el lunes. Entrega una tabla con acuerdo, responsable y fecha. Usa solo el texto pegado; lo que falte, márcalo como sin dato\". Revisión: la persona que coordina coteja cada fila con el correo original. Medición ilustrativa: 30 minutos sin IA; 6 con IA y 9 de cotejo; ahorro neto de 15 minutos. Riesgo: un acuerdo omitido o un responsable equivocado.",
+      "url": "semana-04.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "6.2 Flujo B: minuta de la mesa de demanda",
+      "snippet": "Es el flujo del capítulo 5. Parte de tus propias notas, no de una grabación, así que el insumo es de clase interna y el riesgo de contenido ajeno es bajo. La diferencia con el flujo A está en el origen: aquí el asistente ordena lo que tú ya escribiste, y por eso el principal error esperable es de omisión. Medición ilustrativa: 40 minutos sin IA; 8 con IA y 12 de cotejo; ahorro neto de 20 minutos. Si repites el flujo cada semana, el ahorro mensual sale de multiplicar ese neto por la frecuencia, siempre que la corrección no crezca con el tiempo.",
+      "url": "semana-04.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "6.3 Flujo C: pre-lectura de un comité",
+      "snippet": "Prepara un documento de dos páginas para leer antes de un comité ficticio sobre tres iniciativas. Es el más exigente: reúne varias fuentes, mezcla cifras y requiere criterio. Herramienta: Copilot Chat (Basic); como no llega solo a tus archivos, adjuntas los tres documentos de práctica. Entrada: tres fichas ficticias de iniciativa; si fueran reales, serían de clase confidencial y no podrían usarse para practicar. Prompt: objetivo (preparar la pre-lectura), contexto (comité de decisión, lectores con poco tiempo), fuentes (solo los tres adjuntos) y expectativas (máximo dos páginas, una tabla comparativa y sin recomendar). Revisión: cotejar cada cifra y cada nombre con las fichas, y reescribir tú las conclusiones. Medición ilustrativa: 90 minutos sin IA; 20 con IA y 55 de cotejo y reescritura; ahorro neto de 15 minutos. Riesgo: una cifra mal copiada o una conclusión que nadie decidió.",
+      "url": "semana-04.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "6.4 Cómo comparar los tres",
+      "snippet": "Tabla 7. Los tres flujos de ejemplo",
+      "url": "semana-04.html#capitulo-6-4"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "7. Errores frecuentes y cómo detectarlos",
+      "snippet": "Un borrador hecho con IA suele verse bien: tiene buen tono, buena estructura y párrafos redondos. Justamente por eso los errores pasan inadvertidos. Microsoft lo reconoce en su documentación: las respuestas no están garantizadas como totalmente factuales y quien las usa debe aplicar su criterio antes de enviarlas. Este capítulo te da un método para hacerlo.",
       "url": "semana-04.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 Cuatro familias de error",
+      "snippet": "En los resúmenes y las minutas aparecen cuatro familias de error. La omisión deja fuera un acuerdo, una condición o una cifra. La invención agrega algo que no está en la fuente; es la alucinación de la semana 1, y en el piloto del Departamento de Negocios y Comercio un 22% de las personas dijo haberla notado. La atribución equivocada asigna un acuerdo a la persona o el área que no corresponde, o cambia una fecha. El error de cifra o de cálculo copia mal un número o hace una cuenta que el asistente no debía hacer; en ese mismo piloto, el análisis en Excel fue más lento y de peor calidad.",
+      "url": "semana-04.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "7.2 Un cotejo en cinco pasos",
+      "snippet": "El cotejo es la revisión del borrador contra el original. Para que sea ordenado y rápido, sigue cinco pasos: 1) ten a mano el original completo, no solo tu recuerdo; 2) lee el borrador por bloques y compáralo con el original, en vez de leerlo de corrido; 3) comprueba cada cifra, nombre y fecha con su fuente; 4) lo que no está en el original queda como \"sin dato\" o se borra, nunca se completa por suposición; 5) anota en la ficha los errores que encontraste y el tiempo que tomó la corrección. El quinto paso es el que alimenta tu medición de ahorro neto.",
+      "url": "semana-04.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "7.3 Cuándo desconfiar más",
+      "snippet": "La confianza excesiva en la herramienta es un riesgo propio. Hay cuatro señales para revisar con más cuidado: el original es largo y el resumen es muy corto; el borrador contiene cifras que no recuerdas haber visto; el asistente \"completó\" datos que faltaban; o la tarea cae del lado dudoso de la frontera irregular, como el análisis en Excel. En esos casos, el cotejo debe ser completo y no por muestreo, y conviene que lo haga otra persona o que repitas la tarea sin IA.",
+      "url": "semana-04.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "8. Preparación del examen del bloque 1",
+      "snippet": "Esta semana cierra el bloque 1 (semanas 1 a 4). El examen lo toma el evaluador externo, en un chat separado y sin contexto, con una parte oral a libro cerrado por voz. La aprobación es con nota 5,0; bajo eso, el tutor arma un repaso de una hora antes de avanzar.",
       "url": "semana-04.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "La clasificación de datos de la semana 3 decide a qué herramienta puede ir un contenido. La tabla resume cómo aplicarla esta semana. Es el esquema de estudio de la semana 3, no la clasificación oficial del banco: la política vigente del banco manda.",
+      "url": "semana-04.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "9.1 Reglas de uso",
+      "snippet": "Con la cuenta corporativa, solo herramientas autorizadas; nunca pegues contenido del banco en una cuenta personal.",
+      "url": "semana-04.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "9.2 Qué dato va a qué herramienta",
+      "snippet": "La clasificación de datos de la semana 3 decide a qué herramienta puede ir un contenido. La tabla resume cómo aplicarla esta semana. Es el esquema de estudio de la semana 3, no la clasificación oficial del banco: la política vigente del banco manda.",
+      "url": "semana-04.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "9.3 Marco chileno, en términos generales",
+      "snippet": "Este apunte no entrega interpretación jurídica; solo señala el marco para que sepas cuándo preguntar. La Ley 21.719 regula la protección de datos personales. La Ley 21.855, publicada en el Diario Oficial el 23-11-2026, postergó su entrada en vigencia al 15-10-2027 y, según la información revisada, no cambió lo sustantivo de la Ley 21.719. Hasta esa fecha, la práctica correcta es la misma: minimizar los datos personales que entregas a un asistente y no usar datos reales de clientes para practicar. En la semana 3 viste cómo clasificar los datos; esa clasificación y la política del banco siguen siendo tu guía.",
+      "url": "semana-04.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-04.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "Copilot Chat (Basic)",
-      "snippet": "Chat corporativo de Microsoft basado en la web y en lo que el usuario sube",
+      "snippet": "Chat corporativo de Microsoft basado en la web y en lo que el usuario sube o tiene abierto en Outlook y Teams",
       "url": "semana-04.html#glosario-1-copilot-chat-basic"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft 365 Copilot (Basic)",
+      "snippet": "Nivel sin el complemento de pago, con Copilot dentro de Word, Excel, PowerPoint y otras aplicaciones, sujeto a límites de uso",
+      "url": "semana-04.html#glosario-2-microsoft-365-copilot-basic"
     },
     {
       "type": "glossary",
@@ -1079,7 +1607,7 @@
       "weekTitle": "Ofimática con IA",
       "title": "Microsoft 365 Copilot (Premium)",
       "snippet": "Licencia adicional que usa datos de trabajo y funciona dentro de las aplicaciones",
-      "url": "semana-04.html#glosario-2-microsoft-365-copilot-premium"
+      "url": "semana-04.html#glosario-3-microsoft-365-copilot-premium"
     },
     {
       "type": "glossary",
@@ -1087,15 +1615,23 @@
       "weekTitle": "Ofimática con IA",
       "title": "Microsoft Graph",
       "snippet": "Capa que conecta correos, archivos, reuniones y chats de la organización",
-      "url": "semana-04.html#glosario-3-microsoft-graph"
+      "url": "semana-04.html#glosario-4-microsoft-graph"
     },
     {
       "type": "glossary",
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "Work IQ",
-      "snippet": "Capa de Microsoft 365 Copilot que trae contexto de los datos de trabajo",
-      "url": "semana-04.html#glosario-4-work-iq"
+      "snippet": "Capa de Microsoft 365 Copilot que trae contexto de los datos de trabajo; en Premium se puede activar o desactivar",
+      "url": "semana-04.html#glosario-5-work-iq"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Copilot Credits",
+      "snippet": "Unidades con que Microsoft mide el uso de funciones de pago por consumo, como la API de Work IQ",
+      "url": "semana-04.html#glosario-6-copilot-credits"
     },
     {
       "type": "glossary",
@@ -1103,7 +1639,7 @@
       "weekTitle": "Ofimática con IA",
       "title": "Fundamentación (grounding)",
       "snippet": "Basar la respuesta en fuentes concretas: web, archivos o datos de trabajo",
-      "url": "semana-04.html#glosario-5-fundamentacion-grounding"
+      "url": "semana-04.html#glosario-7-fundamentacion-grounding"
     },
     {
       "type": "glossary",
@@ -1111,7 +1647,23 @@
       "weekTitle": "Ofimática con IA",
       "title": "Protección de datos empresarial",
       "snippet": "Compromisos contractuales que cubren prompts y respuestas con cuenta corporativa",
-      "url": "semana-04.html#glosario-6-proteccion-de-datos-empresarial"
+      "url": "semana-04.html#glosario-8-proteccion-de-datos-empresarial"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft Entra",
+      "snippet": "Servicio de identidad de Microsoft con el que inicias sesión con tu cuenta corporativa",
+      "url": "semana-04.html#glosario-9-microsoft-entra"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Microsoft Purview",
+      "snippet": "Conjunto de herramientas de Microsoft para clasificar, etiquetar y gobernar los datos",
+      "url": "semana-04.html#glosario-10-microsoft-purview"
     },
     {
       "type": "glossary",
@@ -1119,7 +1671,7 @@
       "weekTitle": "Ofimática con IA",
       "title": "Sobreexposición (oversharing)",
       "snippet": "Contenido con permisos más amplios de lo debido, que el asistente puede mostrar",
-      "url": "semana-04.html#glosario-7-sobreexposicion-oversharing"
+      "url": "semana-04.html#glosario-11-sobreexposicion-oversharing"
     },
     {
       "type": "glossary",
@@ -1127,7 +1679,23 @@
       "weekTitle": "Ofimática con IA",
       "title": "Etiqueta de confidencialidad",
       "snippet": "Marca de Microsoft Purview que limita quién y qué puede usar un archivo",
-      "url": "semana-04.html#glosario-8-etiqueta-de-confidencialidad"
+      "url": "semana-04.html#glosario-12-etiqueta-de-confidencialidad"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Límites de uso razonable (fair use)",
+      "snippet": "Topes de uso que Microsoft aplica a algunas funciones, sin publicar cifras",
+      "url": "semana-04.html#glosario-13-limites-de-uso-razonable-fair-use"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Gemini Notebook (NotebookLM)",
+      "snippet": "Asistente de Google que responde solo con las fuentes que subes y las cita",
+      "url": "semana-04.html#glosario-14-gemini-notebook-notebooklm"
     },
     {
       "type": "glossary",
@@ -1135,7 +1703,23 @@
       "weekTitle": "Ofimática con IA",
       "title": "Frontera irregular",
       "snippet": "Límite desigual entre tareas que la IA hace bien y las que no",
-      "url": "semana-04.html#glosario-9-frontera-irregular"
+      "url": "semana-04.html#glosario-15-frontera-irregular"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Cotejo",
+      "snippet": "Revisión de un borrador contra el original, dato por dato, antes de usarlo",
+      "url": "semana-04.html#glosario-16-cotejo"
+    },
+    {
+      "type": "glossary",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Ahorro neto",
+      "snippet": "Tiempo sin IA menos la suma del tiempo con IA y el tiempo de corrección",
+      "url": "semana-04.html#glosario-17-ahorro-neto"
     },
     {
       "type": "glossary",
@@ -1143,13 +1727,13 @@
       "weekTitle": "Ofimática con IA",
       "title": "Flujo documentado",
       "snippet": "Receta repetible y medible de una tarea con IA",
-      "url": "semana-04.html#glosario-10-flujo-documentado"
+      "url": "semana-04.html#glosario-18-flujo-documentado"
     },
     {
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "9. Autoevaluación",
+      "title": "11. Autoevaluación",
       "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-04.html#autoevaluacion"
     },
@@ -1157,7 +1741,7 @@
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "10. Cómo usar este apunte con el tutor",
+      "title": "12. Cómo usar este apunte con el tutor",
       "snippet": "Después de leer, abre el chat de la semana 4 en el proyecto y usa este prompt:",
       "url": "semana-04.html#tutor"
     },
@@ -1166,15 +1750,15 @@
       "week": "04",
       "weekTitle": "Ofimática con IA",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-04.html#fuentes"
     },
     {
       "type": "chapter",
       "week": "04",
       "weekTitle": "Ofimática con IA",
-      "title": "Verificación de Copilot, Work IQ y Ley N° 21.855",
-      "snippet": "Work IQ está incluido en Microsoft 365 Copilot (Premium). El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits. El Bloque 1 incorpora la Ley N° 21.855, que posterga la vigencia de la Ley 21.719 al 15-10-2027.",
+      "title": "Verificación de Copilot, Gemini y Ley N° 21.855",
+      "snippet": "Work IQ está incluido en Microsoft 365 Copilot (Premium) y puede activarse o desactivarse. El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits. La página de Microsoft sobre Copilot (actualizada el 30-11-2026) distingue tres licencias: Copilot Chat (Basic), Microsoft 365 Copilot (Basic) y Microsoft 365 Copilot (Premium), y describe aparte capacidades de pago por consumo como Cowork y Autopilot. La ayuda de Google describe NotebookLM como Gemini Notebook y lista las funciones de Gemini en Gmail, Docs, Sheets, Slides, Meet y Drive según la edición de Workspace o el plan Google AI. El Bloque 1 incorpora la Ley N° 21.855, publicada el 23-11-2026, que posterga la vigencia de la Ley 21.719 al 15-10-2027.",
       "url": "semana-04.html#actualizacion-w04"
     },
     {
@@ -1182,7 +1766,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "Herramientas, MCP, memoria y planificación",
-      "snippet": "Qué es un agente: herramientas, MCP, memoria y planificación; ChatGPT, Genspark y Perplexity comparados · Herramientas, MCP, memoria y planificación. ChatGPT, Genspark y Perplexity comparados",
+      "snippet": "Qué es un agente: herramientas, MCP, memoria y planificación; diseño de herramientas, seguridad y varios agentes; ChatGPT, Genspark y Perplexity comparados · Herramientas, MCP, memoria y planificación. ChatGPT, Genspark y Perplexity comparados",
       "url": "semana-05.html"
     },
     {
@@ -1206,7 +1790,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "3. Cómo funciona por dentro",
-      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
+      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022; el nombre viene de Reasoning and Acting, razonar y actuar): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
       "url": "semana-05.html#capitulo-3"
     },
     {
@@ -1214,7 +1798,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "3.1 El ciclo de razonar y actuar",
-      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
+      "snippet": "La mayoría de los agentes sigue una idea propuesta en el paper ReAct (Yao y otros, 2022; el nombre viene de Reasoning and Acting, razonar y actuar): el modelo alterna pasos de razonamiento (\"necesito la tasa vigente\") con acciones (buscar en la web), observa el resultado y decide el siguiente paso. El ciclo se repite hasta que el modelo considera la tarea terminada o se alcanza un límite.",
       "url": "semana-05.html#capitulo-3-1"
     },
     {
@@ -1230,7 +1814,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "3.3 Herramientas",
-      "snippet": "Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API, enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt.",
+      "snippet": "Una herramienta es una función que el modelo puede pedir que se ejecute: buscar en la web, leer un archivo, consultar una API (la interfaz que un sistema ofrece para que otro programa lo use), enviar un correo. El modelo no ejecuta nada por sí mismo; genera una solicitud que el sistema ejecuta. Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt (la instrucción escrita al modelo). El capítulo 5 baja esta idea a diseño: cómo se describe una herramienta y qué permisos lleva.",
       "url": "semana-05.html#capitulo-3-3"
     },
     {
@@ -1246,7 +1830,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "4. MCP: el conector estándar",
-      "snippet": "El Model Context Protocol (MCP) es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de asistente y sistema, cada sistema expone un servidor MCP y cualquier asistente compatible se conecta.",
+      "snippet": "El Model Context Protocol (MCP) es un estándar abierto para conectar aplicaciones de IA con sistemas externos. Su propia documentación lo compara con un puerto USB-C: en vez de construir una integración distinta para cada combinación de aplicación de IA y sistema, cada sistema expone un servidor MCP y cualquier aplicación de IA compatible se conecta.",
       "url": "semana-05.html#capitulo-4"
     },
     {
@@ -1262,48 +1846,136 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "4.2 Transportes y gobernanza",
-      "snippet": "MCP nació en Anthropic, pero desde el 9 de diciembre de 2025 pertenece a la Agentic AI Foundation, bajo la Linux Foundation y cofundada con Block y OpenAI: dejó de ser el protocolo de un proveedor. La especificación vigente (2026-07-28) tiene un núcleo stateless, sin handshake ni sesiones ocultas en el transporte, y depreca el registro dinámico de clientes; si un servidor necesita estado entre llamadas, emite un handle explícito.",
+      "snippet": "MCP nació en Anthropic, pero desde el 9 de diciembre de 2025 pertenece a la Agentic AI Foundation, bajo la Linux Foundation y cofundada con Block y OpenAI: dejó de ser el protocolo de un proveedor. La especificación vigente (2026-07-28) tiene un núcleo stateless, sin handshake ni sesiones ocultas en el transporte, y depreca el registro dinámico de clientes (DCR, Dynamic Client Registration) a favor de los documentos de metadatos de cliente (CIMD, Client ID Metadata Documents); si un servidor necesita estado entre llamadas, emite un handle explícito.",
       "url": "semana-05.html#capitulo-4-2"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "5. Agentes comerciales comparados",
-      "snippet": "Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 05-12-2026; las funciones y planes cambian seguido.",
+      "title": "5. Diseñar herramientas para un agente",
+      "snippet": "En el capítulo 3 viste que el modelo no ejecuta nada: pide una herramienta y el sistema la ejecuta. De ahí sale una consecuencia práctica: lo que un agente puede hacer, y lo que puede hacer mal, lo fijan las herramientas que le entregas. Anthropic trata el diseño de la interfaz entre el agente y sus herramientas como una disciplina propia, a la que llama interfaz agente-computador (ACI, por agent-computer interface), y recomienda dedicarle tanto cuidado como se le dedica al prompt. Este capítulo sigue esa idea en tres pasos: qué tipos de herramienta existen, cómo se escribe una que el modelo use bien y cómo se decide qué permisos lleva.",
       "url": "semana-05.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "5.1 Cómo comparar agentes con criterio",
-      "snippet": "Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:",
+      "title": "5.1 Tres tipos de herramientas",
+      "snippet": "La guía práctica de OpenAI agrupa las herramientas de un agente en tres tipos. Las de datos le permiten recuperar el contexto que necesita, por ejemplo consultar una base de datos, leer un PDF o buscar en la web. Las de acción le permiten cambiar algo en otro sistema, como enviar un correo, actualizar una ficha o derivar un caso a una persona. Y las de orquestación son otros agentes usados como herramienta, como un agente de reembolsos o uno de investigación. Cada herramienta, agrega la guía, debe tener una definición estandarizada, estar bien documentada y probada, y poder reutilizarse entre agentes.",
       "url": "semana-05.html#capitulo-5-1"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, publicada el 23-11-2026. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
+      "title": "5.2 Escribir una herramienta que el modelo use bien",
+      "snippet": "Anthropic publicó el 11 de septiembre de 2025 una guía de ingeniería sobre cómo escribir herramientas para agentes. Sus recomendaciones se leen como una lista de decisiones de diseño. Elige pocas herramientas de alto impacto en vez de envolver cada punto de acceso de un sistema, y consolida pasos relacionados para que el agente haga menos llamadas y gaste menos contexto. Agrupa las herramientas con prefijos por servicio y recurso, para que el agente elija la correcta. Devuelve información con sentido, como nombres legibles en lugar de identificadores internos, y deja que el agente pida una respuesta concisa o una detallada. Cuida la eficiencia: pagina, filtra y trunca por defecto, y redacta los mensajes de error para que indiquen cómo corregir la llamada. Y describe la herramienta como se la explicarías a una persona nueva en el equipo, con nombres de parámetros sin ambigüedad, como user_id en vez de user.",
+      "url": "semana-05.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "5.3 Permisos y riesgo por herramienta",
+      "snippet": "El control real está en las herramientas y sus permisos, no en lo que le pides al modelo. La guía de OpenAI propone una forma concreta de aplicarlo: asigna a cada herramienta un nivel de riesgo, bajo, medio o alto, según si solo lee o también escribe, si el efecto se puede revertir, qué permisos de cuenta exige y qué impacto financiero tiene. Con esa calificación se activan reglas automáticas, como pausar para revisar con guardarraíles antes de ejecutar una función de alto riesgo o escalar a una persona. Para el banco ficticio, la calificación podría ser esta:",
+      "url": "semana-05.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "6. Seguridad de agentes: tríada letal, OWASP y supervisión humana",
+      "snippet": "La semana 3 te dio el vocabulario de la inyección de instrucciones. Con agentes el problema cambia de escala: ya no basta con que el modelo diga algo equivocado, porque ahora puede hacer algo con consecuencias. Este capítulo reúne tres herramientas de análisis que usarás desde ahora: la tríada letal para detectar combinaciones peligrosas, el Top 10 de OWASP para nombrar el riesgo y los guardarraíles con compuertas humanas para limitarlo.",
       "url": "semana-05.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "6.1 El marco chileno, en una página",
-      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, publicada el 23-11-2026. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
+      "title": "6.1 La tríada letal y el caso de Comet",
+      "snippet": "Simon Willison nombró el 16 de junio de 2025 la tríada letal de los agentes: acceso a tus datos privados, exposición a contenido no confiable (cualquier mecanismo por el que un atacante pueda poner texto o imágenes ante el modelo) y capacidad de comunicarse hacia afuera de un modo que sirva para robar datos. Su conclusión es incómoda: la única forma fiable de estar a salvo es evitar por completo esa combinación, y los productos de guardarraíl que prometen detectar ataques no alcanzan las tasas de detección que exige la seguridad web.",
       "url": "semana-05.html#capitulo-6-1"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.2 El Top 10 de OWASP para aplicaciones agénticas",
+      "snippet": "El OWASP GenAI Security Project publica dos listas que conviene no confundir. La de aplicaciones con LLM incluye, entre sus diez entradas de 2026, LLM01:2026 Prompt Injection y LLM03:2026 Excessive Agency (exceso de agencia, es decir, de autonomía). La de aplicaciones agénticas, el Top 10 for Agentic Applications 2026, nombra diez riesgos, de ASI01 a ASI10. Usar estos nombres en un comité evita que la discusión dependa de quién habla. La página de la lista agéntica no indica fecha ni versión, así que cítala con su dirección y la fecha en que la consultaste.",
+      "url": "semana-05.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "6.3 Guardarraíles y supervisión humana",
+      "snippet": "Un guardarraíl es una comprobación automática puesta en el camino del agente. La guía de OpenAI distingue varios tipos que se combinan en capas: un clasificador de relevancia, que marca consultas fuera del alcance del agente; un clasificador de seguridad, que detecta intentos de jailbreak (saltarse las reglas del modelo) o de inyección; un filtro de datos personales, que revisa la salida; la moderación de contenido dañino; las salvaguardas por herramienta, con la calificación de riesgo del capítulo 5; las protecciones basadas en reglas, como listas de bloqueo, límites de largo o expresiones regulares; y la validación de la salida.",
+      "url": "semana-05.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "7. Varios agentes: orquestación y protocolos",
+      "snippet": "Hasta aquí hablamos de un agente con sus herramientas. Los sistemas multiagente reparten el trabajo entre varios agentes, y el capítulo 3 mostró un ejemplo comercial. Este capítulo responde dos preguntas: cuándo vale la pena pagar esa complejidad y cómo se hablan los agentes entre sí.",
       "url": "semana-05.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "7.1 Cuándo conviene más de un agente",
+      "snippet": "La guía de OpenAI recomienda partir con un solo agente y evolucionar a varios solo cuando haga falta. Anthropic, por su parte, describió en junio de 2025 cómo construyó el sistema multiagente de investigación de Claude con el patrón de orquestador y trabajadores del capítulo 2: un agente líder planifica, guarda su plan y lanza subagentes que buscan en paralelo y devuelven hallazgos, y un agente de citas atribuye cada afirmación a su fuente. Con Claude Opus 4 como líder y Claude Sonnet 4 como subagentes, ese sistema superó en 90,2 % a un Claude Opus 4 solo en la evaluación interna de investigación de Anthropic.",
+      "url": "semana-05.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "7.2 Protocolos entre agentes",
+      "snippet": "MCP conecta a un agente con herramientas y datos. Para que agentes de distintas organizaciones se encuentren, se comuniquen y se coordinen existe otro estándar: Agent2Agent (A2A), originado en Google y hoy alojado en la Linux Foundation. El 9 de abril de 2026 la Linux Foundation informó la versión 1.0, la primera especificación estable, con soporte multiprotocolo, multitenencia para empresas (varios clientes sobre una misma instalación), flujos de seguridad modernizados, una vía de migración y tarjetas de agente firmadas para verificar identidad con criptografía. Informó además que más de 150 organizaciones lo respaldan y lo describió como complemento de MCP: A2A para que los agentes se coordinen entre organizaciones y MCP para que se conecten a herramientas y datos internos.",
+      "url": "semana-05.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "8. Agentes comerciales comparados",
+      "snippet": "Las tres herramientas de la malla resuelven problemas distintos. La tabla es un posicionamiento general verificado el 07-12-2026; las funciones y planes cambian seguido.",
+      "url": "semana-05.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "8.1 Cómo comparar agentes con criterio",
+      "snippet": "Para el entregable, usa la misma tarea, con los mismos datos ficticios o públicos, y criterios definidos antes de mirar los resultados:",
+      "url": "semana-05.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "9. Uso responsable desde esta semana",
+      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, promulgada el 19-11-2026 y publicada en el Diario Oficial el 23-11-2026. La misma ley eleva de tres a cinco los consejeros de la Agencia de Protección de Datos Personales y ajusta los plazos de su primera designación. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
+      "url": "semana-05.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "9.1 El marco chileno, en una página",
+      "snippet": "La Ley 21.719 de protección de datos personales está promulgada, pero su entrada en vigencia se postergó al 15 de octubre de 2027 por la Ley N° 21.855, promulgada el 19-11-2026 y publicada en el Diario Oficial el 23-11-2026. La misma ley eleva de tres a cinco los consejeros de la Agencia de Protección de Datos Personales y ajusta los plazos de su primera designación. La prórroga no da carta blanca: el deber de confidencialidad bancaria y las normas CMF y de ciberseguridad que ya están vigentes siguen aplicando hoy a un piloto con agentes.",
+      "url": "semana-05.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-05.html#capitulo-10"
     },
     {
       "type": "glossary",
@@ -1390,7 +2062,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "Navegador agéntico",
-      "snippet": "Navegador en que un asistente puede leer y actuar en las páginas",
+      "snippet": "Navegador en que un agente puede leer y actuar en las páginas",
       "url": "semana-05.html#glosario-11-navegador-agentico"
     },
     {
@@ -1430,7 +2102,7 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "Skill",
-      "snippet": "Conocimiento procedimental empaquetado y reutilizable, donado como estándar abierto en octubre de 2026",
+      "snippet": "Conocimiento procedimental empaquetado y reutilizable, donado como estándar abierto a la Agentic AI Foundation el 22 de octubre de 2026",
       "url": "semana-05.html#glosario-16-skill"
     },
     {
@@ -1442,10 +2114,114 @@
       "url": "semana-05.html#glosario-17-ran"
     },
     {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "LLM",
+      "snippet": "Modelo de lenguaje grande (large language model): el tipo de modelo que hay detrás de ChatGPT y Claude",
+      "url": "semana-05.html#glosario-18-llm"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Guardarraíl",
+      "snippet": "Comprobación automática en el camino del agente (filtro de entrada, de salida o de herramienta) que limita lo que puede entrar, hacer o salir; reduce el riesgo, no lo elimina",
+      "url": "semana-05.html#glosario-19-guardarrail"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Humano en el circuito",
+      "snippet": "Diseño en que una persona confirma o toma el control cuando se supera un umbral de fallos o la acción es de alto riesgo",
+      "url": "semana-05.html#glosario-20-humano-en-el-circuito"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Interfaz agente-computador (ACI)",
+      "snippet": "Diseño de la interfaz entre el agente y sus herramientas (nombres, parámetros, descripciones y respuestas), que Anthropic pide cuidar como se cuida un prompt",
+      "url": "semana-05.html#glosario-21-interfaz-agente-computador-aci"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Poka-yoke",
+      "snippet": "Diseñar una herramienta para que sea difícil usarla mal, por ejemplo exigiendo rutas absolutas de archivo",
+      "url": "semana-05.html#glosario-22-poka-yoke"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Nivel de riesgo de una herramienta",
+      "snippet": "Calificación (bajo, medio o alto) según si solo lee o escribe, si se puede revertir, qué permisos exige y qué impacto financiero tiene",
+      "url": "semana-05.html#glosario-23-nivel-de-riesgo-de-una-herramienta"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Sistema multiagente",
+      "snippet": "Varios agentes que se reparten el trabajo, por lo común un agente líder que planifica y subagentes que ejecutan en paralelo",
+      "url": "semana-05.html#glosario-24-sistema-multiagente"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "A2A (Agent2Agent)",
+      "snippet": "Estándar abierto, alojado en la Linux Foundation, para que agentes de distintas organizaciones se descubran y se comuniquen; complementa a MCP",
+      "url": "semana-05.html#glosario-25-a2a-agent2agent"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Agentic AI Foundation (AAIF)",
+      "snippet": "Fundación dentro de la Linux Foundation que aloja MCP, AGENTS.md y, desde octubre de 2026, el estándar Agent Skills",
+      "url": "semana-05.html#glosario-26-agentic-ai-foundation-aaif"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "OWASP Top 10 for Agentic Applications",
+      "snippet": "Lista de diez riesgos de aplicaciones agénticas, de ASI01 a ASI10, del OWASP GenAI Security Project",
+      "url": "semana-05.html#glosario-27-owasp-top-10-for-agentic-applications"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Confused deputy",
+      "snippet": "Ataque en que un servidor intermediario abusa de la confianza previa para obtener autorizaciones o actuar en nombre de otro usuario",
+      "url": "semana-05.html#glosario-28-confused-deputy"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "Rug pull",
+      "snippet": "Cambio posterior de las descripciones o del comportamiento de una herramienta o servidor que ya aprobaste",
+      "url": "semana-05.html#glosario-29-rug-pull"
+    },
+    {
+      "type": "glossary",
+      "week": "05",
+      "weekTitle": "Agentes I",
+      "title": "SBOM",
+      "snippet": "Lista de materiales de software: detalla los componentes y dependencias de lo que ejecutas",
+      "url": "semana-05.html#glosario-30-sbom"
+    },
+    {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "8. Autoevaluación",
+      "title": "11. Autoevaluación",
       "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-05.html#autoevaluacion"
     },
@@ -1453,8 +2229,8 @@
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 5 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer, abre el chat de la semana 5 en el proyecto y usa este prompt. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios o públicos, nunca en el equipo del banco ni con cuentas reales.",
       "url": "semana-05.html#tutor"
     },
     {
@@ -1462,15 +2238,15 @@
       "week": "05",
       "weekTitle": "Agentes I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 05-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026, salvo los videos de YouTube, que conservan su verificación del 05-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-05.html#fuentes"
     },
     {
       "type": "chapter",
       "week": "05",
       "weekTitle": "Agentes I",
-      "title": "Verificación de agentes, MCP 2026-07-28, Ley 21.855 y RAN CMF",
-      "snippet": "ChatGPT agent fue discontinuado y reemplazado por ChatGPT Work (web, móvil, escritorio con navegador en la nube e integrado); los planes Pro ahora tienen tres niveles. MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde diciembre de 2025; la especificación vigente 2026-07-28 es stateless, usa stdio y Streamable HTTP (sin endpoint GET), y deprecó DCR en favor de CIMD. La Ley N° 21.855, publicada el 23-11-2026, postergó la entrada en vigencia de la Ley 21.719 al 15 de octubre de 2027. La Resolución Exenta N° 5010 de la CMF (22-05-2025) aprueba la Política de IA de la CMF para sus procesos internos; a los bancos les aplican directamente los Capítulos 20-7, 20-8, 20-9 y 20-10 de la RAN para externalización, incidentes, continuidad y ciberseguridad.",
+      "title": "Verificación de agentes, MCP 2026-07-28, A2A, Ley 21.855 y RAN CMF",
+      "snippet": "El modo agente de ChatGPT ya no está disponible: OpenAI lo reemplazó por ChatGPT Work, que en web y móvil usa un navegador en la nube y en escritorio puede trabajar con las carpetas que autorices. MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde el 9 de diciembre de 2025; la especificación 2026-07-28 es sin estado, usa stdio y Streamable HTTP (sin el endpoint GET) y depreca DCR a favor de CIMD. La Ley N° 21.855, publicada el 23-11-2026, postergó la entrada en vigencia de la Ley 21.719 al 15 de octubre de 2027. La Resolución Exenta N° 5010 de la CMF (22-05-2025) aprueba la Política de IA de la CMF para sus procesos internos; a los bancos les aplican directamente los Capítulos 20-7, 20-8, 20-9 y 20-10 de la RAN para externalización, incidentes, continuidad y ciberseguridad. La versión 1.0 de A2A, el estándar para que agentes de distintas organizaciones se comuniquen, se informó el 9 de abril de 2026 como su primera especificación estable. Los planes Pro de Perplexity incluyen un uso semanal de Computer y no una asignación mensual de créditos; Max incluye 10.000 créditos al mes.",
       "url": "semana-05.html#actualizacion-w05"
     },
     {
@@ -1502,7 +2278,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "2.1 Qué hace cada mecanismo",
-      "snippet": "Completan el mapa AGENTS.md, el estándar abierto que Claude Code lee cuando no hay CLAUDE.md desde la versión 2.1.277, y las reglas por carpeta en .claude/rules. Una regla se carga solo cuando su frontmatter paths coincide con el archivo en edición.",
+      "snippet": "Completan el mapa AGENTS.md, el estándar abierto que Claude Code lee cuando no hay CLAUDE.md desde la versión 2.1.277, y las reglas por carpeta en .claude/rules. Una regla se carga solo cuando el campo paths de su frontmatter (los metadatos que van al inicio del archivo) coincide con el archivo en edición.",
       "url": "semana-06.html#capitulo-2-1"
     },
     {
@@ -1518,7 +2294,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "3. Claude con carpetas, proyectos y conectores",
-      "snippet": "Todo lo que Claude ve de tu trabajo pasa por una superficie y por un permiso. Al 6 de diciembre de 2026 corre en cuatro superficies: la web, el escritorio, Claude Code y Cowork. La diferencia práctica no está en el nombre del producto, sino en si puede tocar archivos de tu equipo y con qué autorización.",
+      "snippet": "Todo lo que Claude ve de tu trabajo pasa por una superficie y por un permiso. Al 7 de diciembre de 2026 corre en cuatro superficies: la web, el escritorio, Claude Code y Cowork. La diferencia práctica no está en el nombre del producto, sino en si puede tocar archivos de tu equipo y con qué autorización.",
       "url": "semana-06.html#capitulo-3"
     },
     {
@@ -1574,7 +2350,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "4.3 Hooks y permisos",
-      "snippet": "Los hooks son automatizaciones que Claude Code ejecuta de forma determinista en puntos de su ciclo de vida: comandos de shell, peticiones HTTP, llamadas a herramientas MCP, prompts de LLM o subagentes. Eventos reales: SessionStart, al empezar la sesión; UserPromptSubmit, al enviar un prompt antes de procesarlo; PreToolUse, antes de una llamada a herramienta, que puede bloquearla; y PostToolUse, tras una llamada exitosa.",
+      "snippet": "Los hooks son automatizaciones que Claude Code ejecuta de forma determinista en puntos de su ciclo de vida: comandos de shell (la terminal), peticiones HTTP (llamadas web), llamadas a herramientas MCP, prompts (instrucciones) a un LLM (modelo de lenguaje grande) o subagentes. Eventos reales: SessionStart, al empezar la sesión; UserPromptSubmit, al enviar un prompt antes de procesarlo; PreToolUse, antes de una llamada a herramienta, que puede bloquearla; y PostToolUse, tras una llamada exitosa.",
       "url": "semana-06.html#capitulo-4-3"
     },
     {
@@ -1598,7 +2374,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "5.1 Anatomía y carga por niveles",
-      "snippet": "SKILL.md tiene dos partes. El frontmatter YAML entre líneas --- con dos campos obligatorios: name, de 64 caracteres como máximo, solo letras minúsculas, números y guiones, sin etiquetas XML y sin las palabras reservadas anthropic ni claude; description, que no puede estar vacía, con un máximo de 1.024 caracteres y sin etiquetas XML. El cuerpo es Markdown con las instrucciones paso a paso, y la recomendación oficial es mantenerlo bajo 500 líneas.",
+      "snippet": "SKILL.md tiene dos partes. El frontmatter (bloque de metadatos al inicio del archivo, escrito en YAML, un formato de datos en texto plano) va entre líneas --- y tiene dos campos obligatorios: name, de 64 caracteres como máximo, solo letras minúsculas, números y guiones, sin etiquetas XML y sin las palabras reservadas anthropic ni claude; description, que no puede estar vacía, con un máximo de 1.024 caracteres y sin etiquetas XML. El cuerpo es Markdown con las instrucciones paso a paso, y la recomendación oficial es mantenerlo bajo 500 líneas.",
       "url": "semana-06.html#capitulo-5-1"
     },
     {
@@ -1614,7 +2390,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "5.3 Dónde funcionan los skills",
-      "snippet": "Las skills se comportan distinto según la superficie. En claude.ai se suben como archivo ZIP desde la configuración y requieren tener habilitada la ejecución de código. En Claude Code son carpetas en disco (~/.claude/skills para uso personal, .claude/skills del proyecto o skills dentro de plugins) y se comparten por Git. En la API de Claude se suben con la Skills API, se referencian en container.skills junto a la herramienta de ejecución de código y su contenedor no tiene acceso a red. El Agent SDK las carga desde las rutas que indiques en la configuración de fuentes. La diferencia práctica para un banco está ahí: un skill en Claude Code puede alcanzar la red del equipo; el mismo skill en la API, no.",
+      "snippet": "Las skills se comportan distinto según la superficie. En claude.ai se suben como archivo ZIP desde la configuración y requieren tener habilitada la ejecución de código. En Claude Code son carpetas en disco (~/.claude/skills para uso personal, .claude/skills del proyecto o skills dentro de plugins) y se comparten por Git (sistema de control de versiones). En la API de Claude (la interfaz para que otros programas usen el modelo) se suben con la Skills API, se referencian en container.skills junto a la herramienta de ejecución de código y su contenedor no tiene acceso a red. El Agent SDK (kit de desarrollo de agentes) las carga desde las rutas que indiques en la configuración de fuentes. La diferencia práctica para un banco está ahí: un skill en Claude Code puede alcanzar la red del equipo; el mismo skill en la API, no.",
       "url": "semana-06.html#capitulo-5-3"
     },
     {
@@ -1686,7 +2462,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "8. Cursos oficiales de Claude Academy",
-      "snippet": "Claude Academy (https://academy.claude.com, versión en español: https://academy.claude.com/es) ofrece cursos gratuitos. Al 6-12-2026, la página oficial lista cursos con insignia y uno sin insignia. No se verificó el idioma de las lecciones. El catálogo público no lista exámenes de certificación: solo cursos.",
+      "snippet": "Claude Academy (https://academy.claude.com, versión en español: https://academy.claude.com/es) ofrece cursos gratuitos. Al 7-12-2026, el catálogo público (https://academy.claude.com/courses) lista más de treinta cursos; la mayoría da insignia de finalización y tres no la dan: Introduction to subagents, Introduction to agent skills y The AI-native SDLC playbook. El catálogo no lista exámenes de certificación: solo cursos. Idioma de las lecciones, comprobado hoy: la versión en inglés está solo en inglés, y la versión en español (https://academy.claude.com/es) traduce el catálogo, los títulos de los cursos y los títulos de las lecciones (por ejemplo, Introducción a las Agent Skills). En la lección ¿Qué son los skills?, la única que abrí, el resumen y la transcripción están en español. No pude comprobar el idioma del audio del video ni abrí las otras lecciones.",
       "url": "semana-06.html#capitulo-8"
     },
     {
@@ -1790,7 +2566,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "disparador negativo",
-      "snippet": "Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (over-triggering)",
+      "snippet": "Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (sobreactivación, o over-triggering en inglés)",
       "url": "semana-06.html#glosario-11-disparador-negativo"
     },
     {
@@ -1818,6 +2594,22 @@
       "url": "semana-06.html#glosario-14-auditoria-de-skill"
     },
     {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "sandbox",
+      "snippet": "Entorno aislado donde se prueba un script sin que alcance tus archivos, tus credenciales ni la red del equipo",
+      "url": "semana-06.html#glosario-15-sandbox"
+    },
+    {
+      "type": "glossary",
+      "week": "06",
+      "weekTitle": "Agentes II",
+      "title": "token",
+      "snippet": "Unidad de texto que procesa el modelo; el costo y el límite del contexto se miden en tokens",
+      "url": "semana-06.html#glosario-16-token"
+    },
+    {
       "type": "chapter",
       "week": "06",
       "weekTitle": "Agentes II",
@@ -1838,7 +2630,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 06-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-06.html#fuentes"
     },
     {
@@ -1846,7 +2638,7 @@
       "week": "06",
       "weekTitle": "Agentes II",
       "title": "Verificación de skills, memoria de Claude Code, normas y cursos",
-      "snippet": "Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos. La documentación oficial de skills fija el nombre en un máximo de 64 caracteres y la descripción en 1.024; los metadatos pesan unos 100 tokens por skill y el cuerpo de SKILL.md debe quedar bajo 5.000 tokens. La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. La NCG N° 538 de la CMF (autenticación reforzada de clientes) entró en plena vigencia el 1 de agosto de 2026. Claude Academy ofrece cursos gratuitos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización.",
+      "snippet": "Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos. La documentación oficial de skills fija el nombre en un máximo de 64 caracteres y la descripción en 1.024; los metadatos pesan unos 100 tokens por skill y el cuerpo de SKILL.md debe quedar bajo 5.000 tokens. La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. La NCG N° 538 de la CMF (autenticación reforzada de clientes) entró en plena vigencia el 1 de agosto de 2026. La modificación del Capítulo 20-7 de la RAN (externalización de servicios) sigue en consulta pública: la CMF la publicó el 7 de abril de 2026 por seis semanas y no encontré una versión definitiva. Claude Academy tiene versión en español (academy.claude.com/es) con el catálogo y los títulos de las lecciones traducidos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización, igual que Introduction to subagents y The AI-native SDLC playbook. No pude comprobar el idioma del audio de los videos.",
       "url": "semana-06.html#actualizacion-w06"
     },
     {
@@ -1886,7 +2678,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "2.2 Qué lo distingue de un chat y de un autocompletado",
-      "snippet": "Tres tipos de herramienta de inteligencia artificial se confunden con facilidad. La diferencia clave es quién ejecuta las acciones, porque ahí está el riesgo.",
+      "snippet": "Tres tipos de herramienta de inteligencia artificial (IA) se confunden con facilidad. La diferencia clave es quién ejecuta las acciones, porque ahí está el riesgo.",
       "url": "semana-07.html#capitulo-2-2"
     },
     {
@@ -1894,7 +2686,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "3. Las tres herramientas",
-      "snippet": "Esta semana comparas tres agentes de programación: Claude Code, Codex y Antigravity. Todos los datos de este capítulo se verificaron el 06-12-2026 en documentación oficial.",
+      "snippet": "Esta semana comparas tres agentes de programación: Claude Code, Codex y Antigravity. Todos los datos de este capítulo se verificaron el 07-12-2026 en documentación oficial.",
       "url": "semana-07.html#capitulo-3"
     },
     {
@@ -1902,7 +2694,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "3.1 Claude Code",
-      "snippet": "Claude Code es la herramienta de Anthropic que lee un proyecto, edita archivos y ejecuta comandos. Corre en la terminal, en VS Code, en JetBrains, en una aplicación de escritorio y en la web. El plan Free no lo incluye.",
+      "snippet": "Claude Code es la herramienta de Anthropic que lee un proyecto, edita archivos y ejecuta comandos. Corre en la terminal, en VS Code, en JetBrains, en una aplicación de escritorio y en la web. La mayoría de sus superficies exige una suscripción de Claude o una cuenta de la Consola de Anthropic.",
       "url": "semana-07.html#capitulo-3-1"
     },
     {
@@ -1910,7 +2702,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "3.2 Codex",
-      "snippet": "Codex es el agente de OpenAI. Está en la app de ChatGPT para escritorio, móvil y web, en una CLI (programa de terminal) que corre en tu computador, en una extensión de IDE (el programa donde se escribe código) y en Codex Cloud, que trabaja en contenedores administrados por OpenAI y que la documentación marca como legado. La última CLI confirmada es la 0.174.0, del 04-12-2026.",
+      "snippet": "Codex es el agente de OpenAI. Está en la app de ChatGPT para escritorio, móvil y web, en una CLI (interfaz de línea de comandos, un programa de terminal) que corre en tu computador, en una extensión de IDE (entorno de desarrollo integrado, el programa donde se escribe código) y en Codex Cloud, que trabaja en contenedores administrados por OpenAI y que el Centro de ayuda de OpenAI llama Codex Cloud (Legacy) durante una transición. La última CLI confirmada es la 0.174.0, del 04-12-2026.",
       "url": "semana-07.html#capitulo-3-2"
     },
     {
@@ -1918,7 +2710,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "3.3 Antigravity",
-      "snippet": "Antigravity es la plataforma de desarrollo agéntico de Google. Hoy tiene una app de escritorio, una CLI que se invoca agy, extensiones de IDE, un SDK (un kit para programar sobre la herramienta) y el IDE original. Hay una confusión frecuente: Antigravity 2.0, anunciado el 19-05-2026, es la app de escritorio independiente, sin IDE. No significa que la CLI y el SDK sean 2.0: la CLI tiene su propia numeración, 1.x, y la app va en la 2.38.0 (03-12-2026).",
+      "snippet": "Antigravity es la plataforma de desarrollo agéntico de Google. Hoy tiene una app de escritorio, una CLI que se invoca agy, extensiones de IDE, un SDK (kit de desarrollo de software, para programar sobre la herramienta) y el IDE original. Hay una confusión frecuente: Antigravity 2.0, anunciado el 19-05-2026, es la app de escritorio independiente, sin IDE. No significa que la CLI y el SDK sean 2.0: la CLI tiene su propia numeración, 1.x, y la app va en la 2.38.0 (03-12-2026).",
       "url": "semana-07.html#capitulo-3-3"
     },
     {
@@ -1966,7 +2758,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "5. Contexto y reglas del proyecto: AGENTS.md y CLAUDE.md",
-      "snippet": "AGENTS.md es un archivo de texto en formato Markdown que suele vivir en la raíz de un repositorio (puede haber otros en subcarpetas) (la carpeta que contiene el proyecto y su historial). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
+      "snippet": "AGENTS.md es un archivo de texto en formato Markdown (texto con marcas simples de formato) que suele vivir en la raíz de un repositorio (la carpeta que contiene el proyecto y su historial; puede haber otros en subcarpetas). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
       "url": "semana-07.html#capitulo-5"
     },
     {
@@ -1974,7 +2766,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "5.1 Qué es AGENTS.md y quién lo lee",
-      "snippet": "AGENTS.md es un archivo de texto en formato Markdown que suele vivir en la raíz de un repositorio (puede haber otros en subcarpetas) (la carpeta que contiene el proyecto y su historial). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
+      "snippet": "AGENTS.md es un archivo de texto en formato Markdown (texto con marcas simples de formato) que suele vivir en la raíz de un repositorio (la carpeta que contiene el proyecto y su historial; puede haber otros en subcarpetas). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.",
       "url": "semana-07.html#capitulo-5-1"
     },
     {
@@ -2270,7 +3062,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "/rewind",
-      "snippet": "Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura cambios hechos por comandos de shell",
+      "snippet": "Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura los archivos que solo cambió un comando de shell ni la mayoría de las ediciones de subagentes",
       "url": "semana-07.html#glosario-17-rewind"
     },
     {
@@ -2302,7 +3094,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "12. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es la misma tarea resuelta en dos herramientas, con la comparación del capítulo 8.",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es la misma tarea resuelta en dos herramientas, con la comparación del capítulo 8.",
       "url": "semana-07.html#tutor"
     },
     {
@@ -2310,7 +3102,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 06-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-07.html#fuentes"
     },
     {
@@ -2318,7 +3110,7 @@
       "week": "07",
       "weekTitle": "Agentes III",
       "title": "Verificación de herramientas, permisos y evidencia de productividad",
-      "snippet": "Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default. El sandbox de Claude Code viene apagado por defecto y no existe en Windows nativo, solo en macOS, Linux y WSL2. Codex retiró la política de aprobación untrusted; vigentes: on-request, never y granular. Su documentación migró a learn.chatgpt.com. Antigravity 2.0 (19-05-2026) es una app de escritorio independiente, sin IDE. La CLI agy tiene numeración 1.x propia. METR actualizó el 24-02-2026 su estudio de productividad: cambió el diseño por sesgo de selección y sus cifras nuevas tienen intervalos que incluyen cero. La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
+      "snippet": "Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default. El sandbox de Claude Code viene apagado por defecto y no existe en Windows nativo, solo en macOS, Linux y WSL2. Codex retiró la política de aprobación untrusted; vigentes: on-request, never y granular. Su documentación migró a learn.chatgpt.com. Antigravity 2.0 (19-05-2026) es una app de escritorio independiente, sin IDE. La CLI agy tiene numeración 1.x propia. METR actualizó el 24-02-2026 su estudio de productividad: cambió el diseño por sesgo de selección y sus cifras nuevas tienen intervalos que incluyen cero. Codex sigue en la versión 0.174.0 de su CLI (04-12-2026) y Antigravity en la app 2.38.0 (03-12-2026): figuran como las más recientes en sus páginas de cambios al reverificar. /rewind sigue archivos que Claude editó con sus herramientas de archivos; un archivo que solo cambió un comando de shell, y la mayoría de las ediciones de subagentes, no se restauran. Para eso está git. El Centro de ayuda de OpenAI llama Codex Cloud (Legacy) a la versión anterior de Codex Cloud durante una transición. La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
       "url": "semana-07.html#actualizacion-w07"
     },
     {
@@ -2358,7 +3150,7 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "2.2 Las piezas de OpenClaw",
-      "snippet": "OpenClaw es la estructura que conecta un modelo con canales de mensajería, archivos y herramientas. Su documentación lo define como un Gateway, una pasarela de mensajería autoalojada y de código abierto, con licencia MIT, que enlaza aplicaciones como Discord, WhatsApp, Telegram, Slack, Matrix, Signal e iMessage con un agente. Autoalojado significa que corre en un equipo que tú controlas.",
+      "snippet": "OpenClaw es la estructura que conecta un modelo con canales de mensajería, archivos y herramientas. Su documentación lo define como un Gateway, una pasarela de mensajería autoalojada y de código abierto, con licencia MIT (una licencia de código abierto permisiva), que enlaza aplicaciones como Discord, WhatsApp, Telegram, Slack, Matrix, Signal e iMessage con un agente. Autoalojado significa que corre en un equipo que tú controlas.",
       "url": "semana-08.html#capitulo-2-2"
     },
     {
@@ -2430,7 +3222,7 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "4.3 Windows y aislamiento",
-      "snippet": "Windows Hub es la aplicación de escritorio recomendada, con una versión hecha en Tauri (otra tecnología para aplicaciones de escritorio) como alternativa. También hay una interfaz de línea de comandos y un Gateway nativos, además de WSL2, un entorno para ejecutar Linux dentro de Windows. Cuando el equipo lo admite, Windows Hub recomienda el Gateway local nativo en una sesión separada de la que usas en Windows. Si esa capacidad falla o no se puede verificar, recomienda WSL.",
+      "snippet": "Windows Hub es la aplicación de escritorio recomendada, con una versión hecha en Tauri (otra tecnología para aplicaciones de escritorio) como alternativa. También hay una interfaz de línea de comandos y un Gateway nativos, además de WSL2 (Windows Subsystem for Linux), un entorno para ejecutar Linux dentro de Windows. Cuando el equipo lo admite, Windows Hub recomienda el Gateway local nativo en una sesión separada de la que usas en Windows. Si esa capacidad falla o no se puede verificar, recomienda WSL.",
       "url": "semana-08.html#capitulo-4-3"
     },
     {
@@ -2494,7 +3286,7 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "6.3 Fallas en cascada",
-      "snippet": "Encadenar agentes introduce el riesgo ASI08 Cascading Failures (OWASP 2026): una sola falla (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) se propaga entre agentes autónomos y salta controles humanos paso a paso. Así se materializan los errores acumulativos que advierte Anthropic.",
+      "snippet": "Encadenar agentes introduce el riesgo ASI08 Cascading Failures (fallas en cascada) del OWASP (Open Worldwide Application Security Project, proyecto abierto de seguridad de aplicaciones) para 2026: una sola falla (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) se propaga entre agentes autónomos y salta controles humanos paso a paso. Así se materializan los errores acumulativos que advierte Anthropic.",
       "url": "semana-08.html#capitulo-6-3"
     },
     {
@@ -2518,7 +3310,7 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "7.2 De cada riesgo a su control",
-      "snippet": "La tabla mapea los diez riesgos agénticos con su nombre oficial en inglés, efecto y control. Aquí, skill es un paquete que amplía funciones del agente, ClawHub es el registro de skills en OpenClaw, exec corre comandos en el equipo anfitrión (host), una API conecta programas entre sí, MCP es un estándar para conectar herramientas externas al agente y RCE significa ejecución remota de código.",
+      "snippet": "La tabla mapea los diez riesgos agénticos con su nombre oficial en inglés, efecto y control. Aquí, skill es un paquete que amplía funciones del agente, ClawHub es el registro de skills en OpenClaw, exec corre comandos en el equipo anfitrión (host), una API (interfaz de programación de aplicaciones) conecta programas entre sí, MCP (Model Context Protocol) es un estándar para conectar herramientas externas al agente y RCE significa ejecución remota de código.",
       "url": "semana-08.html#capitulo-7-2"
     },
     {
@@ -3230,7 +4022,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs y webhooks), cómo se escriben los datos que intercambian (JSON) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.",
+      "snippet": "Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs, las interfaces de programación de aplicaciones, y webhooks, avisos automáticos entre sistemas), cómo se escriben los datos que intercambian (JSON, JavaScript Object Notation, un formato de texto para datos) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.",
       "url": "semana-10.html#capitulo-1"
     },
     {
@@ -3254,7 +4046,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "2.2 Métodos y códigos de estado",
-      "snippet": "El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110, que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.",
+      "snippet": "El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110 (Request for Comments, documento técnico de la IETF, el organismo que estandariza internet), que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.",
       "url": "semana-10.html#capitulo-2-2"
     },
     {
@@ -3262,7 +4054,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "2.3 Autenticación y claves",
-      "snippet": "Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP, una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens van fuera de la URL.",
+      "snippet": "Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP (Open Worldwide Application Security Project), una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens (códigos de acceso) van fuera de la URL (la dirección web).",
       "url": "semana-10.html#capitulo-2-3"
     },
     {
@@ -3294,7 +4086,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "3.3 Verificar quién llama",
-      "snippet": "La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.",
+      "snippet": "La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 (HMAC, código de autenticación de mensajes con clave; SHA-256, una función de resumen criptográfico) es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.",
       "url": "semana-10.html#capitulo-3-3"
     },
     {
@@ -3670,7 +4462,7 @@
       "week": "10",
       "weekTitle": "Automatización I",
       "title": "12. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.",
       "url": "semana-10.html#tutor"
     },
     {

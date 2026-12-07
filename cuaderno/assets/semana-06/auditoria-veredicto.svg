@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-av d-av">
+  <title id="t-av">Cómo se llega al veredicto de la auditoría de un skill: bloquear, corregir o aprobar</title>
+  <desc id="d-av">Tres filas de arriba abajo. Primera: bloquear si hay algún No en las preguntas críticas, que son scripts coherentes, URLs justificadas y datos sin fuga; un solo hallazgo basta. Segunda: corregir si hay tres o más No en las otras siete preguntas; el autor ajusta y se reevalúa. Tercera: aprobar si hay dos No o menos en las otras siete y ninguno en las críticas. Decide un revisor distinto del autor.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .row { fill: #ebe4d6; stroke: #142236; stroke-width: 1.4; }
+      .row-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .row-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .pill { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #fffdf8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">SEMANA 6 · AUDITORÍA DE SKILLS</text>
+  <text class="h1" x="44" y="76">Un veredicto con tres salidas</text>
+  <text class="sub" x="44" y="104">Se evalúa en este orden, con las 10 preguntas de la lista</text>
+
+  <!-- Bloquear -->
+  <rect class="row-w" x="44" y="124" width="832" height="82" rx="12"/>
+  <rect x="64" y="148" width="150" height="34" rx="17" fill="#9e481a"/>
+  <text class="pill" x="139" y="171" text-anchor="middle">BLOQUEAR</text>
+  <text class="lbl-r" x="240" y="154">Algún No en las tres preguntas críticas</text>
+  <text class="sub-r" x="240" y="176">Scripts coherentes, URLs justificadas, sin fuga de datos</text>
+  <text class="sub-r" x="240" y="196">Un solo hallazgo basta</text>
+
+  <text class="sub" x="64" y="231">si no</text>
+  <polygon points="139,212 133,222 145,222" fill="#142236"/>
+
+  <!-- Corregir -->
+  <rect class="row-t" x="44" y="240" width="832" height="82" rx="12"/>
+  <rect x="64" y="264" width="150" height="34" rx="17" fill="#0d736f"/>
+  <text class="pill" x="139" y="287" text-anchor="middle">CORREGIR</text>
+  <text class="lbl-t" x="240" y="270">Tres o más No en las otras siete preguntas</text>
+  <text class="sub-t" x="240" y="292">El autor ajusta el skill</text>
+  <text class="sub-t" x="240" y="312">Se reevalúa con la misma lista</text>
+
+  <text class="sub" x="64" y="347">si no</text>
+  <polygon points="139,328 133,338 145,338" fill="#142236"/>
+
+  <!-- Aprobar -->
+  <rect class="row" x="44" y="356" width="832" height="64" rx="12"/>
+  <rect x="64" y="371" width="150" height="34" rx="17" fill="#142236"/>
+  <text class="pill" x="139" y="394" text-anchor="middle">APROBAR</text>
+  <text class="lbl" x="240" y="384">Dos No o menos en las otras siete, ninguno en las críticas</text>
+  <text class="sub" x="240" y="406">Con dueño responsable distinto del autor</text>
+
+  <text class="sub" x="44" y="444">Decide un revisor independiente, nunca quien escribió el skill.</text>
+</svg>

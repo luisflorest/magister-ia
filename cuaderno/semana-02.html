@@ -74,14 +74,18 @@
       <p>Aprendizaje automático y datos para gestores: entrenamiento, sobreajuste, métricas, sesgo y cuándo no usar IA generativa</p>
       <div class="hero-badges">
         <span class="week-badge badge-complete">Apunte completo</span>
-        <span class="hero-badge">Unos 50 minutos de lectura</span>
-        <span class="hero-badge">19-11-2026</span>
+        <span class="hero-badge">Unos 60 minutos de lectura</span>
+        <span class="hero-badge">07-12-2026</span>
       </div>
     </div>
     <figure class="hero-art"><img src="assets/semana-02/hero-ml.svg" alt="Los datos históricos se separan para entrenar y validar un modelo. Un umbral divide las predicciones en dos clases." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w02">
+  <p><strong>Verificación del 07-12-2026</strong></p>
+  <p>La SR 26-2 (17-04-2026) reemplaza a la SR 11-7 y a la SR 21-8 como guía interagencias de gestión del riesgo de modelo. <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">Carta SR 26-2 de la Reserva Federal</a>.</p>
+  <p>Su texto deja fuera de alcance los modelos de IA generativa y de IA agéntica, y define «modelo» como un método cuantitativo complejo; excluye planillas de aritmética simple y reglas determinísticas. <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf">Texto completo de la SR 26-2</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -93,8 +97,9 @@
       <a href="#capitulo-5">Métricas de clasificación</a>
       <a href="#capitulo-6">Sesgo, explicabilidad y riesgo de modelo</a>
       <a href="#capitulo-7">Cuándo no usar IA generativa</a>
-      <a href="#capitulo-8">Uso responsable desde esta semana</a>
-      <a href="#capitulo-9">Glosario</a>
+      <a href="#capitulo-8">Cómo leer el informe de desempeño de un modelo</a>
+      <a href="#capitulo-9">Uso responsable desde esta semana</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -118,7 +123,7 @@
         <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
         <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
       </div>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 9 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
     <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
       <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
@@ -135,7 +140,7 @@
       </div>
     </div>
     <article class="reading" aria-label="Material de estudio" lang="es-CL">
-      <p class="study-meta">Apunte de estudio: Fundamentos II · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+      <p class="study-meta">Apunte de estudio: Fundamentos II · Fundamentos y gobierno (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
 <nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
@@ -146,7 +151,7 @@
     <li><a href="#sim-chooser-title">Selector de técnica</a></li>
   </ul>
 </nav>
-<p>La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM. Lee el apunte antes de la sesión con el tutor y anota las dudas.</p>
+<p>La semana 1 explicó cómo funciona un modelo de lenguaje. Esta semana da un paso atrás: el aprendizaje automático clásico, que es la base de los modelos que el banco usa hace años para riesgo, fuga o fraude, y el marco para evaluar cualquier modelo, incluido un LLM (modelo de lenguaje de gran tamaño). Lee el apunte antes de la sesión con el tutor y anota las dudas.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Distinguir entrenamiento de inferencia y explicar para qué sirve separar los datos en entrenamiento, validación y prueba.</li>
 <li>Diferenciar sobreajuste de deriva: cuándo aparece cada uno, cómo se detecta y qué se hace.</li>
@@ -155,6 +160,8 @@
 <li>Reconocer fuentes de sesgo y decidir, para un caso del banco, si conviene una regla, un modelo predictivo o IA generativa.</li>
 </ul></div>
 <p>Esta semana cubre tres brechas de tu diagnóstico: sobreajuste frente a deriva, métricas con clases desbalanceadas y calibración. También aborda el error recurrente de usar &quot;instruirle a la IA&quot; como si fuera un control.</p>
+<p>El apunte sigue el orden en que vive un modelo: qué significa aprender de datos (capítulo 2), cómo se entrena y se evalúa (3), qué le pasa con el tiempo (4), cómo se mide (5), qué riesgos tiene (6), cuándo conviene no usar IA generativa (7), cómo leer el informe de un modelo antes de aprobarlo (8) y qué hábitos adoptar desde ya (9).</p>
+<p>Todas las cifras de los ejemplos son ficticias, construidas para que puedas rehacer los cálculos con lápiz y papel. Es el ejercicio que más rinde: si puedes calcular sin mirar la matriz de confusión del capítulo 5 y la comparación de dos modelos del capítulo 8, entiendes lo que mide cada métrica. Las normas y las guías citadas se verificaron en su fuente el 07-12-2026 y llevan su enlace en la bibliografía.</p>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -181,7 +188,11 @@
     </tbody>
   </table>
 </div>
-<p>Dentro del aprendizaje supervisado hay dos tareas principales. En la <strong>clasificación</strong> el resultado es una categoría (se fuga o no, fraude o no). En la <strong>regresión</strong> es un número (saldo esperado, monto de consumo). Casi todos los modelos predictivos de un banco minorista son de clasificación, y por eso esta semana se concentra en sus métricas.</p>
+<p>Dentro del aprendizaje supervisado hay dos tareas principales. En la clasificación el resultado es una categoría (se fuga o no, fraude o no). En la regresión es un número (saldo esperado, monto de consumo). Muchos de los modelos predictivos de un banco minorista son de clasificación, y por eso esta semana se concentra en sus métricas.</p>
+<p>Antes de elegir el tipo de aprendizaje hay que armar el conjunto de ejemplos. Cada fila es un caso: un cliente, una transacción, una solicitud. Las columnas con lo que se sabe del caso son las variables (también llamadas características), y la columna con lo que se quiere predecir es la etiqueta. En un modelo de fuga, las variables pueden ser la antigüedad del cliente, el número de productos que tiene y las veces que entró a la app el último trimestre; la etiqueta indica si cerró la cuenta en los 90 días siguientes.</p>
+<p>Dos decisiones del equipo condicionan todo lo que viene después. La primera es cómo se define la etiqueta: «fuga» puede significar cerrar la cuenta, dejar de usarla por tres meses o bajar el saldo de cierto monto, y cada definición produce un modelo distinto. La segunda es el horizonte, es decir, con cuánta anticipación se predice. Un modelo que avisa de la fuga el día anterior no le sirve al equipo de retención, aunque acierte mucho.</p>
+<p>El modelo tampoco puede ser mejor que los datos con que aprendió. Si el historial tiene vacíos, errores de registro o decisiones pasadas desiguales, el modelo los aprende junto con los patrones útiles. Por eso la calidad de los datos pesa más que lo sofisticado del algoritmo, y por eso conviene partir con un modelo simple como referencia: si uno complejo no supera con claridad a uno simple, o a una regla, esa complejidad no se justifica. La guía <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a> de Google plantea algo parecido: el primer modelo no necesita ser sofisticado, y lo más trabajoso es la infraestructura que lo rodea (regla 4).</p>
+<p>En la práctica, el tipo de aprendizaje se elige por la pregunta de negocio. Si hay una etiqueta confiable y la decisión es predecir, se usa aprendizaje supervisado. Si lo que se busca es entender cómo se agrupan los clientes y no existe una respuesta correcta conocida, se usa aprendizaje no supervisado, y sus resultados se interpretan con criterio de negocio, porque no hay una etiqueta que diga si el grupo «está bien». Esta diferencia importa al evaluar: solo en el supervisado puedes medir aciertos y errores contra un resultado real.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Para estimar cuánto gastará un cliente con su tarjeta el próximo mes, ¿se trata de clasificación o de regresión? ¿Y para decidir a quién ofrecerle un aumento de cupo?</p>
@@ -225,6 +236,8 @@
   </table>
 </div>
 <p>Cuando los datos tienen orden temporal, como casi todo en banca, la separación debe respetar el tiempo: se entrena con meses anteriores y se prueba con meses posteriores. Así la prueba se parece a la realidad, en la que el modelo siempre predice el futuro.</p>
+<p>Un ejemplo con fechas: con datos de enero a diciembre, se entrena con enero a agosto, se ajusta la configuración con septiembre y octubre y se mide el resultado final con noviembre y diciembre. Si en cambio se mezclaran los meses al azar, el modelo entrenaría con datos de diciembre y se probaría con datos de febrero: vería el futuro, y el resultado en la prueba sería más optimista que lo que ocurrirá en producción.</p>
+<p>Hay un cuidado más: la prueba se usa una sola vez. Si miras el resultado en la prueba, cambias el modelo y vuelves a mirar, la prueba pasa a ser parte de la validación y deja de dar una medida honesta. Por eso en un informe serio la validación sirve para decidir y la prueba solo para confirmar.</p>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información.">
   <img src="assets/semana-02/fuga-y-particion.svg" alt="Los periodos de entrenamiento, validación y prueba se ordenan por fecha. Una variable posterior al evento produce fuga de información." loading="lazy" decoding="async">
   <figcaption>Fija la fecha en que harás la predicción y usa solo variables conocidas en ese momento.</figcaption>
@@ -232,6 +245,7 @@
 <h3 id="capitulo-3-3">3.3 Fuga de información</h3>
 <p>La <strong>fuga de información</strong> (data leakage) ocurre cuando el modelo usa, al entrenar, un dato que no estará disponible al momento de predecir. El resultado es un modelo que parece excelente en la prueba y falla en producción.</p>
 <div class="study-note"><p><strong>EJEMPLO</strong></p><p>Un modelo de fuga usa la variable &quot;cantidad de reclamos en el mes del cierre de la cuenta&quot;. En los datos históricos predice muy bien, pero al momento de decidir a quién retener ese dato aún no existe. La pregunta clave es: ¿esta variable se conoce antes del momento en que se toma la decisión?</p></div>
+<p>Hay fugas más sutiles que una variable obvia. Una es calcular promedios o rellenar valores vacíos usando todo el conjunto, incluida la prueba; otra, que los mismos clientes aparezcan en entrenamiento y en prueba con casos casi idénticos. Un resultado demasiado bueno para el problema es una señal para sospechar: ante una exactitud casi perfecta en una tarea difícil, parte por buscar una fuga antes de celebrar.</p>
 <h3 id="capitulo-3-4">3.4 El ciclo de vida de un modelo</h3>
 <ol>
 <li><strong>Definir el problema y la decisión.</strong> Qué se va a decidir con la predicción, quién la usa y qué cuesta equivocarse.</li>
@@ -241,6 +255,7 @@
 <li><strong>Desplegar.</strong> Integrar la predicción al proceso o canal.</li>
 <li><strong>Monitorear y reentrenar.</strong> Vigilar el desempeño y la deriva en el tiempo.</li>
 </ol>
+<p>Un riesgo propio de la operación es el desajuste entre entrenamiento y servicio (<a href="https://developers.google.com/machine-learning/guides/rules-of-ml">training-serving skew</a>): el dato se prepara de una forma al entrenar y de otra al usar el modelo en producción. La guía de Google lo define como una diferencia entre el desempeño durante el entrenamiento y durante el servicio, y recomienda registrar las variables que se usan al servir y reutilizar ese registro para entrenar (regla 29).</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>En un modelo de propensión a contratar un crédito de consumo, ¿qué variable podría producir fuga de información?</p>
@@ -298,14 +313,6 @@
     </tbody>
   </table>
 </div>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un modelo de fraude que funcionaba bien empieza a fallar tres meses después de un cambio en la app que habilitó un nuevo medio de pago. ¿Es sobreajuste o deriva? ¿De qué tipo?</p>
-    <details class="control-hint">
-      <summary>Ver pista / criterio clave</summary>
-      <div class="details-body"><p>Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.</p></div>
-    </details></div>
-</details>
 <figure class="week-visual" id="visual-deriva" aria-labelledby="visual-deriva-title">
   <h4 id="visual-deriva-title">Sobreajuste vs. deriva</h4>
   <div class="viz-lanes">
@@ -314,6 +321,30 @@
   </div>
   <figcaption>Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.</figcaption>
 </figure>
+<h3 id="capitulo-4-3">4.3 Cómo se vigila un modelo en producción</h3>
+<p>La deriva no se ve mirando el modelo, sino los datos y los resultados a lo largo del tiempo. <a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI</a>, una empresa de herramientas de monitoreo, describe cuatro familias de señales para las variables de entrada: estadísticos de resumen (promedio, mediana, cuantiles), pruebas estadísticas (Kolmogorov-Smirnov para variables numéricas y chi-cuadrado para categóricas), medidas de distancia entre distribuciones (entre ellas el índice de estabilidad poblacional, PSI, de uso común en riesgo de crédito) y reglas simples, como una alerta cuando aparece una categoría nueva o una variable sale de su rango habitual.</p>
+<p>Cada señal tiene su límite. Las pruebas estadísticas pueden marcar diferencias mínimas cuando hay muchísimos datos, y que una diferencia sea estadísticamente significativa no significa que importe para el negocio. Por eso un buen monitoreo combina la señal sobre las entradas con el seguimiento del desempeño real, que solo se puede calcular cuando llegan las etiquetas: la fuga de un cliente, por ejemplo, se confirma tres meses después de la predicción. Mientras dure ese desfase, las alertas sobre las entradas son el aviso más temprano que existe.</p>
+<p>Cuando salta una alerta, la secuencia prudente es descartar primero un error de datos (un campo que dejó de llegar o cambió de formato), después confirmar que el cambio es real y solo entonces decidir. Según la misma fuente, las salidas son reentrenar con datos recientes, intervenir en el proceso (ajustar el umbral, agregar reglas de negocio, pasar casos a revisión humana o detener el modelo en los segmentos afectados) o rediseñar el modelo, por ejemplo quitando variables que cambian demasiado. Reentrenar sin haber descartado un error de datos es una reacción poco prudente: el modelo nuevo aprendería el error.</p>
+<p>Tres situaciones típicas, con su primera respuesta:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-4">
+  <table style="--label-2:&#39;Qué se observa&#39;;--label-3:&#39;Primera respuesta&#39;;">
+    <caption id="tbl-w02-4">Tabla 4. Sobreajuste y deriva</caption>
+    <thead><tr><th scope="col">Qué ocurrió</th><th scope="col">Qué se observa</th><th scope="col">Primera respuesta</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Una campaña atrae muchos clientes jóvenes</th><td>Cambia la distribución de la edad (deriva de datos)</td><td>Revisar si el modelo conoce ese perfil y medir su desempeño por segmento</td></tr>
+      <tr><th scope="row">Un competidor lanza una cuenta sin costo</th><td>La fuga sube sin que cambien las características de los clientes (deriva de concepto)</td><td>Reentrenar con datos recientes y revisar la definición de la etiqueta</td></tr>
+      <tr><th scope="row">Un sistema deja de enviar un campo</th><td>Una variable llega de pronto con muchos vacíos</td><td>Corregir el origen del dato; no reentrenar todavía</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un modelo de fraude que funcionaba bien empieza a fallar tres meses después de un cambio en la app que habilitó un nuevo medio de pago. ¿Es sobreajuste o deriva? ¿De qué tipo?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.</p></div>
+    </details></div>
+</details>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -331,9 +362,9 @@
 
 <h3 id="capitulo-5-1">5.1 La matriz de confusión</h3>
 <p>Todo modelo de clasificación comete dos tipos de error. La matriz de confusión los ordena. Ejemplo ficticio: un modelo de fuga se aplica a 10.000 clientes, de los cuales 200 (2%) efectivamente se fugan.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-4">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-5">
   <table style="--label-2:&#39;Se fugó&#39;;--label-3:&#39;No se fugó&#39;;--label-4:&#39;Total&#39;;">
-    <caption id="tbl-w02-4">Tabla 3. Matriz de confusión del ejemplo</caption>
+    <caption id="tbl-w02-5">Tabla 3. Matriz de confusión del ejemplo</caption>
     <thead><tr><th scope="col">Criterio</th><th scope="col">Se fugó</th><th scope="col">No se fugó</th><th scope="col">Total</th></tr></thead>
     <tbody>
       <tr><th scope="row">El modelo dijo que se fuga</th><td>150 (verdaderos positivos)</td><td>450 (falsos positivos)</td><td>600</td></tr>
@@ -343,6 +374,7 @@
   </table>
 </div>
 <p class="study-caption">Datos ficticios, construidos para el ejercicio.</p>
+<p>Cada celda tiene nombre y una lectura de negocio. Los verdaderos positivos (VP) son las fugas que el modelo avisó; los falsos positivos (FP), las alarmas innecesarias; los falsos negativos (FN), las fugas que se escaparon sin aviso; y los verdaderos negativos (VN), los clientes que el modelo dejó tranquilos con razón. Las métricas de la sección siguiente salen de combinar estas cuatro cifras.</p>
 <figure class="week-visual" id="visual-matriz" aria-labelledby="visual-matriz-title">
   <h4 id="visual-matriz-title">Matriz de confusión en banca</h4>
   <div class="viz-grid">
@@ -354,9 +386,9 @@
   <figcaption>Ejemplo del apunte. Si el equipo llama a quienes reciben alerta, realiza 600 llamadas. De ellas, 450 son a personas que no se iban a ir.</figcaption>
 </figure>
 <h3 id="capitulo-5-2">5.2 Las métricas básicas</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-5">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-6">
   <table style="--label-2:&#39;Pregunta que responde&#39;;--label-3:&#39;Cálculo&#39;;--label-4:&#39;En el ejemplo&#39;;">
-    <caption id="tbl-w02-5">Tabla 5. Métricas de clasificación</caption>
+    <caption id="tbl-w02-6">Tabla 6. Métricas de clasificación</caption>
     <thead><tr><th scope="col">Métrica</th><th scope="col">Pregunta que responde</th><th scope="col">Cálculo</th><th scope="col">En el ejemplo</th></tr></thead>
     <tbody>
       <tr><th scope="row">Exactitud (accuracy)</th><td>¿Qué parte de todas las predicciones acertó?</td><td>(VP + VN) / total</td><td>95%</td></tr>
@@ -366,9 +398,11 @@
     </tbody>
   </table>
 </div>
+<p>Con el ejemplo: exactitud = (150 + 9.350) / 10.000 = 95%; precisión = 150 / (150 + 450) = 25%; sensibilidad = 150 / (150 + 50) = 75%; F1 = 2 × 0,25 × 0,75 / (0,25 + 0,75) = 37,5%. Fíjate en que la sensibilidad es alta y la precisión baja: de cada cuatro alertas, tres son falsas. Si la capacidad del equipo de retención es limitada, ese 25% decide cuánto rinde cada llamada.</p>
 <h3 id="capitulo-5-3">5.3 Por qué la exactitud engaña con clases desbalanceadas</h3>
 <p>Un modelo que dice siempre &quot;nadie se fuga&quot; acierta en los 9.800 clientes que no se fugan: tiene una exactitud de <strong>98%</strong>, mayor que la del modelo del ejemplo, y no detecta ni una sola fuga. Cuando la clase que interesa es escasa, como la fuga, el fraude o el incumplimiento, la exactitud premia ignorarla.</p>
-<p>Por eso, en estos casos se miran la precisión, la sensibilidad y el F1, junto con una métrica de negocio: por ejemplo, qué porcentaje de las fugas se concentra en el 10% de clientes con mayor puntaje.</p>
+<p>Por eso, en estos casos se miran la precisión, la sensibilidad y el F1, junto con una métrica de negocio: por ejemplo, qué porcentaje de las fugas se concentra en el 10% de clientes con mayor puntaje. El <a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">curso intensivo de Google</a> lo ilustra con un caso extremo: si solo 1% de los casos es positivo, un modelo que siempre responde «negativo» logra 99% de exactitud y ninguna sensibilidad.</p>
+<p>Cuando la clase escasa es muy escasa, además, entrenar se vuelve difícil. El mismo curso muestra que con 2 casos positivos entre 202 un lote de 20 ejemplos suele no contener ninguno. Dos técnicas de entrenamiento enfrentan el problema: el submuestreo (downsampling), que entrena con solo una fracción de los casos de la clase abundante, y la ponderación (upweighting), que compensa ese recorte contando más los errores sobre esos casos. En su ejemplo, submuestrear por un factor de 25 convierte una base 99/1 en una 80/20. Como estas técnicas alteran las proporciones que ve el modelo, después se revisa la calibración (sección 5.5).</p>
 <section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="threshold-ml" aria-labelledby="sim-ml-title">
   <span class="lab-kicker">Laboratorio interactivo · Clases desbalanceadas y umbral</span>
   <h4 id="sim-ml-title">Cómo cambia la matriz de confusión al mover el umbral</h4>
@@ -382,10 +416,10 @@
   <p class="lab-feedback" data-ml-feedback role="status" aria-live="polite"></p>
 </section>
 <h3 id="capitulo-5-4">5.4 El umbral y el costo de equivocarse</h3>
-<p>Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera &quot;fuga&quot;. Ese <strong>umbral</strong> es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-6">
+<p>Un modelo de clasificación suele entregar un puntaje o probabilidad, y alguien decide desde qué valor se considera «fuga». Ese umbral es una decisión de negocio, no técnica: bajarlo aumenta la sensibilidad y baja la precisión, y al revés. El laboratorio de la sección 5.3 te deja moverlo y ver cómo cambia la matriz.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-7">
   <table style="--label-2:&#39;Error más caro&#39;;--label-3:&#39;Conviene privilegiar&#39;;">
-    <caption id="tbl-w02-6">Tabla 6. Métricas de clasificación</caption>
+    <caption id="tbl-w02-7">Tabla 7. Métricas de clasificación</caption>
     <thead><tr><th scope="col">Caso</th><th scope="col">Error más caro</th><th scope="col">Conviene privilegiar</th></tr></thead>
     <tbody>
       <tr><th scope="row">Fraude en transacciones</th><td>No detectar un fraude (falso negativo)</td><td>Sensibilidad</td></tr>
@@ -394,7 +428,8 @@
     </tbody>
   </table>
 </div>
-<p>La curva <strong>ROC</strong> muestra el desempeño del modelo en todos los umbrales posibles, y el <strong>AUC</strong> (área bajo esa curva) resume en un número qué tan bien ordena el modelo los casos positivos por sobre los negativos. Un AUC de 0,5 equivale a azar; uno de 1, a un orden perfecto.</p>
+<p>La curva ROC (característica operativa del receptor) muestra el desempeño del modelo en todos los umbrales posibles, y el AUC (área bajo esa curva) resume en un número qué tan bien ordena el modelo los casos positivos por sobre los negativos. Un AUC de 0,5 equivale a azar; uno de 1, a un orden perfecto. Pero el AUC no dice qué pasa en el umbral que finalmente se usará: dos modelos con el mismo AUC pueden dar matrices de confusión muy distintas en ese punto.</p>
+<p>Una forma concreta de fijar el umbral es ponerle costo a cada error. Si revisar una alerta cuesta 2 unidades y un fraude que pasa sin detectar cuesta 100, conviene aceptar muchas falsas alarmas; si cada alerta exigiera 50 unidades de trabajo, la cuenta sería otra. En el capítulo 8 hay un ejemplo calculado.</p>
 <div class="yt-facade" data-yt-id="4jRBRDbJemM" data-yt-title="StatQuest · ROC and AUC, Clearly Explained!" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: StatQuest · ROC and AUC, Clearly Explained!">
     <img src="https://i.ytimg.com/vi/4jRBRDbJemM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
@@ -409,6 +444,8 @@
 <h3 id="capitulo-5-5">5.5 Calibración</h3>
 <p>Un modelo está <strong>calibrado</strong> cuando sus probabilidades significan lo que dicen: entre todos los clientes a los que asigna 80% de probabilidad de fuga, cerca del 80% efectivamente se fuga. Un modelo puede ordenar bien a los clientes (buen AUC) y aun así estar mal calibrado, por ejemplo, si a ese grupo le asigna 80% y en la realidad se fuga el 40%.</p>
 <p>La calibración importa cuando la probabilidad se usa como número y no solo para ordenar: para dimensionar la capacidad del centro de contacto, estimar pérdidas esperadas o comparar el valor esperado de dos campañas. Se revisa con un <strong>diagrama de fiabilidad</strong>, que compara la probabilidad predicha con la frecuencia real observada, y se corrige con técnicas de recalibración.</p>
+<p>Ordenar bien y estar bien calibrado son propiedades distintas, y por eso se miden por separado: el AUC mide lo primero y el diagrama de fiabilidad, lo segundo.</p>
+<p>La documentación de <a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn</a>, una biblioteca de Python para aprendizaje automático, describe dos técnicas de recalibración. La sigmoide (método de Platt) funciona mejor con pocos datos y conserva el orden de los casos, de modo que el AUC no cambia. La isotónica es más flexible, pero tiende a sobreajustar con pocos datos y rinde bien desde unas mil observaciones. En ambos casos el recalibrador debe ajustarse con datos independientes de los que entrenaron el modelo: si no, queda sesgado y empuja las probabilidades hacia 0 y 1.</p>
 <div class="study-note"><p><strong>CONEXIÓN CON LA SEMANA 1</strong></p><p>Los LLM tampoco están bien calibrados en lo que dicen: un modelo puede afirmar algo con total seguridad y estar equivocado. Por eso la seguridad del tono de una respuesta no es evidencia de que sea correcta, y las cifras se verifican siempre contra una fuente.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
@@ -435,9 +472,9 @@
 
 <h3 id="capitulo-6-1">6.1 De dónde viene el sesgo</h3>
 <p>En aprendizaje automático, el sesgo que preocupa no es un error de programación: es que el modelo reproduce o amplifica desigualdades presentes en los datos.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-7">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-8">
   <table style="--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Ejemplo&#39;;">
-    <caption id="tbl-w02-7">Tabla 7. Sesgo, explicabilidad y riesgo de modelo</caption>
+    <caption id="tbl-w02-8">Tabla 8. Sesgo, explicabilidad y riesgo de modelo</caption>
     <thead><tr><th scope="col">Fuente</th><th scope="col">Qué ocurre</th><th scope="col">Ejemplo</th></tr></thead>
     <tbody>
       <tr><th scope="row">Datos históricos</th><td>El modelo aprende decisiones pasadas que ya eran desiguales</td><td>Aprobaciones de crédito de años en que ciertos grupos tuvieron menos acceso</td></tr>
@@ -448,8 +485,11 @@
   </table>
 </div>
 <p>Un caso conocido: en 2018, Reuters informó que Amazon abandonó una herramienta de selección de personal que penalizaba currículos con la palabra &quot;women&#39;s&quot;. Se había entrenado con postulaciones de diez años, mayoritariamente de hombres. Quitar esa palabra no bastó, porque el modelo podía encontrar otras variables sustitutas.</p>
+<p>El caso deja dos lecciones. La primera es que el sesgo del modelo suele ser un reflejo del historial: si la contratación pasada favoreció a un grupo, un modelo entrenado para imitarla lo hace también. La segunda es que quitar la variable evidente no basta. Según el reportaje, Amazon ajustó la herramienta para que fuera neutral a ese término, pero no pudo garantizar que no encontraría otras formas de discriminar, y el equipo se disolvió a comienzos de 2017.</p>
+<p>En la práctica se revisa así: se miden por grupo la tasa de aprobación y las tasas de error, y se comparan. Un modelo puede tener buen desempeño global y fallar mucho más en un grupo pequeño. El libro gratuito <a href="https://fairmlbook.org/">Fairness and Machine Learning</a>, de Barocas, Hardt y Narayanan, presenta criterios formales de no discriminación y sus límites; elegir cuál aplicar es una decisión de gobierno y no solo técnica. Y la revisión se hace con datos autorizados, nunca con bases reales de clientes en herramientas sin aprobación.</p>
 <h3 id="capitulo-6-2">6.2 Explicabilidad</h3>
 <p>Explicar un modelo es poder decir por qué produjo una predicción. Los modelos simples, como una regresión logística, se explican con facilidad; los complejos, como las redes neuronales profundas o los LLM, mucho menos. En decisiones que afectan a personas, como el crédito, la explicabilidad es un requisito de gobierno y de trato justo, no un lujo técnico.</p>
+<p>Hay dos caminos. Uno es elegir desde el inicio un modelo interpretable, como una regresión logística o un árbol de decisión, cuando su desempeño es similar al de uno complejo. El otro es explicar a posteriori un modelo complejo con técnicas que estiman qué variables pesaron en cada predicción; el libro <a href="https://christophm.github.io/interpretable-ml-book/">Interpretable Machine Learning</a>, de Christoph Molnar, recorre ambos grupos de métodos. Las explicaciones a posteriori son aproximaciones y no la causa real de la decisión. El BIS (Banco de Pagos Internacionales) dedicó en 2025 un <a href="https://www.bis.org/publications/fsi-paper-24-managing-explanations-how-regulators-can-address-ai-explainability">informe a cómo los reguladores pueden abordar la explicabilidad</a>: señala que las técnicas de explicación pueden ser inexactas, inestables o engañosas, y que podría ser razonable aceptar cierta pérdida de explicabilidad a cambio de desempeño si los riesgos se evalúan y se manejan.</p>
 <div class="yt-facade" data-yt-id="aircAruvnKk" data-yt-title="3Blue1Brown · But what is a neural network?" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: 3Blue1Brown · But what is a neural network?">
     <img src="https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
@@ -462,9 +502,25 @@
   </div>
 </div>
 <h3 id="capitulo-6-3">6.3 Riesgo de modelo</h3>
-<p>La banca gestiona desde hace años el <strong>riesgo de modelo</strong>: la posibilidad de pérdidas o malas decisiones por un modelo incorrecto o mal usado. La guía de referencia internacional fue la SR 11-7 de la Reserva Federal de Estados Unidos (2011), que lo organizaba en tres frentes: desarrollo y uso adecuados, validación independiente y gobierno, con inventario de modelos y supervisión de la alta dirección. En abril de 2026 la Reserva Federal, la OCC y la FDIC la reemplazaron por la SR 26-2, «Revised Guidance on Model Risk Management»; no revisé en qué cambia el contenido.</p>
-<p>El Banco de Pagos Internacionales (BIS) concluye en 2024 que la IA intensifica sobre todo riesgos que ya existían, como el de modelo y el de privacidad de datos, y que la IA generativa agrega riesgos propios, como las alucinaciones. La regulación chilena se revisa en la semana 3.</p>
-<div class="study-note"><p><strong>UN PROMPT NO ES UN CONTROL</strong></p><p>Escribir en las instrucciones &quot;no uses datos sensibles&quot; o &quot;no inventes cifras&quot; ayuda, pero no es un control: el modelo puede no cumplirlo. Un control actúa fuera del modelo y se puede verificar: permisos de acceso a los datos, validación del resultado contra una fuente, revisión humana antes de usar la respuesta, registro y monitoreo.</p></div>
+<p>La banca gestiona desde hace años el riesgo de modelo: la posibilidad de consecuencias financieras adversas por decisiones tomadas a partir del resultado de un modelo. La guía de referencia durante más de una década fue la SR 11-7 de la Reserva Federal de Estados Unidos, del 4 de abril de 2011. El 17 de abril de 2026 la Reserva Federal, la Oficina del Interventor de la Moneda (OCC) y la Corporación Federal de Seguro de Depósitos (FDIC) emitieron la <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">SR 26-2, «Revised Guidance on Model Risk Management»</a>, que reemplaza a la SR 11-7 y a la SR 21-8. Esto es lo que dice su <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf">texto completo</a>:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-9">
+  <table style="--label-2:&#39;Qué significa para un gestor&#39;;">
+    <caption id="tbl-w02-9">Tabla 9. Sesgo, explicabilidad y riesgo de modelo</caption>
+    <thead><tr><th scope="col">Idea de la SR 26-2</th><th scope="col">Qué significa para un gestor</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Enfoque según riesgo. El riesgo de modelo depende del riesgo inherente (supuestos, complejidad, calidad de los datos), de la exposición (cuánto pesa el resultado en las decisiones) y del propósito. Exposición y propósito definen la materialidad.</th><td>No todos los modelos exigen el mismo rigor. Antes de pedir más o menos control, pregunta cuán importante es la decisión que apoya el modelo.</td></tr>
+      <tr><th scope="row">Definición de modelo. Un método cuantitativo complejo que aplica teorías estadísticas, económicas o financieras para convertir datos en estimaciones. Excluye la aritmética simple, como la de una planilla, y los procesos determinísticos basados en reglas.</th><td>Una regla de negocio o una planilla no es un «modelo» en este sentido. El capítulo 7 vuelve sobre esa distinción.</td></tr>
+      <tr><th scope="row">Validación. Evalúa la solidez conceptual, compara los resultados del modelo con lo que realmente ocurrió y vigila el desempeño de forma continua. Por lo general ocurre antes del primer uso.</th><td>Si un modelo se usa sin validar, corresponde conocer sus límites y seguirlo de cerca. Pregunta si fue validado y cuándo.</td></tr>
+      <tr><th scope="row">Desafío efectivo. Análisis crítico hecho por personas con experiencia, independencia suficiente y posición para lograr cambios.</th><td>Quien revisa un modelo tiene que poder frenarlo o exigir ajustes.</td></tr>
+      <tr><th scope="row">Gobierno. Roles y responsabilidades claros, un inventario de modelos y documentación.</th><td>Pregunta quién es el dueño del modelo y dónde está registrado.</td></tr>
+      <tr><th scope="row">Proveedores externos. Los principios siguen aplicando aunque el proveedor no entregue su código ni sus datos.</th><td>Un modelo comprado también se valida y se monitorea.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Dos precisiones sobre su alcance. La primera: la guía dice ser más relevante para bancos con más de USD 30.000 millones en activos, no fija estándares exigibles y su incumplimiento no genera por sí solo una crítica del supervisor, aunque sí puede haber acción por violaciones de ley o por prácticas inseguras. La segunda, que es la que más importa en este magíster: la SR 26-2 deja fuera de su alcance a los modelos de IA generativa y de IA agéntica, que describe como «novedosos y de rápida evolución». Sus principios se aplican a los modelos estadísticos y cuantitativos tradicionales y a la IA no generativa y no agéntica. Para las demás herramientas, la guía remite a las prácticas generales de riesgo y gobierno de cada banco. Según un análisis de <a href="https://kpmg.com/us/en/articles/2026/model-risk-management-revised-interagency-guidance-reg-alert.html">KPMG</a>, los reguladores además prevén una solicitud de información sobre modelos de IA, incluida la generativa y la agéntica.</p>
+<p>Para un gestor en Chile, la guía estadounidense no rige localmente (la regulación chilena se revisa en la semana 3), pero sirve como referencia internacional para ordenar el riesgo de modelo y aclara qué es un modelo y qué se gobierna por otra vía. El clasificador de fuga del capítulo 5 es un modelo en el sentido de la guía; un LLM que redacta un resumen queda fuera de ella y se gobierna con las prácticas generales de riesgo.</p>
+<p>El BIS (Banco de Pagos Internacionales) concluyó en diciembre de 2024 que la IA intensifica sobre todo riesgos que ya existían, como el de modelo y el de privacidad de datos, y que solo la IA generativa podría sumar riesgos propios, como las alucinaciones, es decir, respuestas que suenan correctas y son falsas. Así lo explica su <a href="https://www.bis.org/publications/fsi-insight-63-regulating-ai-financial-sector-recent-developments-and-main-challenges">informe FSI Insights 63</a>.</p>
+<div class="study-note"><p><strong>UN PROMPT NO ES UN CONTROL</strong></p><p>Un prompt es la instrucción escrita que le das al modelo. Escribir en él «no uses datos sensibles» o «no inventes cifras» ayuda, pero no es un control: el modelo puede no cumplirlo. Un control actúa fuera del modelo y se puede verificar: permisos de acceso a los datos, validación del resultado contra una fuente, revisión humana antes de usar la respuesta, registro y monitoreo.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>Un modelo de preaprobación de créditos no usa el sexo como variable, pero sí la comuna y el tipo de establecimiento educacional. ¿Qué riesgo de sesgo ves y cómo lo revisarías?</p>
@@ -488,29 +544,21 @@
   <h2>7. Cuándo no usar IA generativa</h2>
 
 <p>Esta es la pregunta más útil para un gestor de iniciativas. La IA generativa es muy buena con lenguaje y poco confiable para cálculos exactos o decisiones que deben ser reproducibles. Muchas veces la mejor solución no usa IA en absoluto: una guía de Google sobre aprendizaje automático parte con la regla &quot;no tengas miedo de lanzar un producto sin aprendizaje automático&quot;.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-8">
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-10">
   <table style="--label-2:&#39;Conviene&#39;;--label-3:&#39;Por qué&#39;;">
-    <caption id="tbl-w02-8">Tabla 4. Qué herramienta corresponde a cada necesidad</caption>
+    <caption id="tbl-w02-10">Tabla 4. Qué herramienta corresponde a cada necesidad</caption>
     <thead><tr><th scope="col">Si la necesidad es…</th><th scope="col">Conviene</th><th scope="col">Por qué</th></tr></thead>
     <tbody>
       <tr><th scope="row">Una decisión con criterio claro y estable (por ejemplo, edad mínima para un producto)</th><td>Regla de negocio</td><td>Exacta, auditable y barata; no hay nada que aprender</td></tr>
       <tr><th scope="row">Predecir un resultado a partir de datos estructurados históricos (fuga, fraude, riesgo)</th><td>Modelo predictivo</td><td>Medible con métricas claras, explicable y estable</td></tr>
       <tr><th scope="row">Calcular montos, tasas o indicadores</th><td>Cálculo tradicional (Excel, SQL, sistema)</td><td>Un LLM puede equivocarse en la aritmética</td></tr>
       <tr><th scope="row">Entender o producir texto: resumir, redactar, clasificar reclamos en lenguaje libre</th><td>IA generativa</td><td>Es su fortaleza; con revisión humana</td></tr>
-      <tr><th scope="row">Responder preguntas sobre documentos del banco</th><td>IA generativa con RAG (semana 14)</td><td>Combina búsqueda en fuentes con redacción</td></tr>
+      <tr><th scope="row">Responder preguntas sobre documentos del banco</th><td>IA generativa con RAG (generación aumentada por recuperación, semana 14)</td><td>Combina búsqueda en fuentes con redacción</td></tr>
       <tr><th scope="row">Una decisión sobre una persona que debe explicarse (crédito, cobranza)</th><td>Modelo predictivo o regla, con revisión humana</td><td>La IA generativa no es reproducible ni fácil de explicar</td></tr>
     </tbody>
   </table>
 </div>
 <p>Señales de que la IA generativa no es la respuesta: la tarea exige el mismo resultado cada vez; el error es caro y difícil de detectar; los datos son tablas, no texto; existe una regla clara; o hay que explicar la decisión a un cliente o a un regulador.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para priorizar a qué clientes llamar en una campaña de retención, y luego redactar el guion de la llamada, ¿qué herramienta usarías en cada paso?</p>
-    <details class="control-hint">
-      <summary>Ver pista / criterio clave</summary>
-      <div class="details-body"><p>Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.</p></div>
-    </details></div>
-</details>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica.">
   <img src="assets/semana-02/regla-ml-llm.svg" alt="Tres columnas comparan una regla fija, un modelo predictivo clásico y un modelo generativo con un ejemplo bancario por técnica." loading="lazy" decoding="async">
   <figcaption>Identifica el resultado que requiere la tarea. Aplicar una política, estimar una probabilidad y redactar texto requieren técnicas distintas.</figcaption>
@@ -521,6 +569,24 @@
   <div class="scenario-list" data-scenario-list></div>
   <p class="lab-feedback" data-scenario-summary role="status" aria-live="polite">Responde los 4 casos para ver tu diagnóstico.</p>
 </section>
+<h3 id="capitulo-7-1">7.1 Un caso resuelto paso a paso</h3>
+<p>Imagina una iniciativa ficticia del equipo de retención, que necesita tres cosas: saber a quiénes llamar cada lunes, llamar con un guion adecuado a cada caso e informar a la gerencia cuánto costó la campaña. Son tres necesidades distintas y no sirve una sola herramienta para todas.</p>
+<ol>
+<li><strong>Priorizar a quién llamar.</strong> Es predecir un resultado con datos de tabla: corresponde un modelo predictivo que entregue una probabilidad de fuga por cliente, evaluado con las métricas del capítulo 5 y vigilado en producción como se vio en la sección 4.3.</li>
+<li><strong>Redactar el guion.</strong> Es lenguaje: una tarea para IA generativa, con revisión humana del texto antes de usarlo y sin pegar datos reales de clientes en herramientas no autorizadas.</li>
+<li><strong>Calcular el costo de la campaña.</strong> Es aritmética: se resuelve con una planilla o con SQL (lenguaje de consulta de bases de datos), que da siempre el mismo resultado y se puede auditar.</li>
+</ol>
+<p>Fíjate en que la IA generativa interviene en un solo paso, y que incluso allí hay un control fuera del modelo: la persona que revisa el guion. Esa es la lógica de la semana: elegir la herramienta por el tipo de resultado que necesita la tarea y no por lo novedosa que sea.</p>
+<p>Hay un caso intermedio frecuente. La IA generativa puede ayudar a preparar el trabajo técnico, por ejemplo proponiendo el código de una consulta SQL o una fórmula, pero ese resultado se ejecuta y se verifica con datos de prueba antes de confiar en él. Ayudar a escribir el cálculo no es lo mismo que hacer el cálculo.</p>
+<p>Desde el riesgo de modelo, la distinción tiene consecuencias. Según la SR 26-2, una regla determinística o una planilla quedan fuera de la definición de «modelo»; el modelo predictivo del paso 1 entra de lleno, con validación y monitoreo; y el LLM del paso 2 queda fuera del alcance de esa guía y se gobierna con las prácticas generales de riesgo del banco. Que algo no sea un «modelo» para la guía no significa que no requiera controles.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Para priorizar a qué clientes llamar en una campaña de retención, y luego redactar el guion de la llamada, ¿qué herramienta usarías en cada paso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.</p></div>
+    </details></div>
+</details>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -533,13 +599,72 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
-  <h2>8. Uso responsable desde esta semana</h2>
+  <h2>8. Cómo leer el informe de desempeño de un modelo</h2>
 
-<ul>
-<li>Los ejercicios se hacen con datos ficticios o públicos, nunca con bases de clientes.</li>
-<li>Antes de aceptar una métrica, pregunta sobre qué datos se midió y con qué umbral.</li>
-<li>En toda propuesta de modelo, pregunta quién lo monitorea después de implementarlo.</li>
-</ul>
+<p>En tu trabajo rara vez construirás un modelo, pero sí te presentarán uno: un informe con una cifra de exactitud, un AUC y una recomendación de lanzar. Este capítulo te da un método para leer ese informe con criterio y hacer las preguntas que el equipo técnico espera que alguien haga. No necesitas programar: necesitas saber qué datos, qué umbral y qué costo hay detrás de cada cifra.</p>
+<h3 id="capitulo-8-1">8.1 Seis preguntas antes de mirar la métrica</h3>
+<p>Las métricas del capítulo 5 son respuestas; estas son las preguntas que les dan sentido. Pídelas por escrito y compáralas con lo que dice el informe.</p>
+<ol>
+<li><strong>La decisión.</strong> ¿Qué decisión apoya el modelo, quién la toma y cuánto cuesta cada tipo de error? Sin esto, ninguna métrica se puede interpretar.</li>
+<li><strong>Los datos y las fechas.</strong> ¿Con qué período se entrenó y con cuál se probó? La prueba debe ser posterior al entrenamiento (sección 3.2) y las variables deben conocerse al momento de decidir (sección 3.3).</li>
+<li><strong>La tasa base y la referencia.</strong> ¿Cuántos casos positivos hay y contra qué se compara el modelo: una regla actual, un modelo simple, el modelo que ya opera? Una exactitud de 99,5% no dice nada si «nunca hay fraude» también acierta 99,5% de las veces.</li>
+<li><strong>El umbral.</strong> ¿Con qué punto de corte se calcularon la precisión y la sensibilidad, y por qué ese? Un AUC alto no dice qué pasa en el umbral que se usará.</li>
+<li><strong>La calibración y los grupos.</strong> ¿Las probabilidades son confiables si se usan como número? ¿Cómo rinde el modelo por segmento, por ejemplo por tramo de edad, región o canal?</li>
+<li><strong>El monitoreo y el responsable.</strong> ¿Quién vigila la deriva, con qué señales y qué se hace si el desempeño cae? ¿Quién es el dueño del modelo en el inventario?</li>
+</ol>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Seis tarjetas numeradas con las preguntas para leer el informe de un modelo: decisión, datos y fechas, tasa base y referencia, umbral y costos, calibración y grupos, y monitoreo con responsable.">
+  <img src="assets/semana-02/informe-modelo.svg" alt="Seis tarjetas numeradas con las preguntas para leer el informe de un modelo: decisión, datos y fechas, tasa base y referencia, umbral y costos, calibración y grupos, y monitoreo con responsable." loading="lazy" decoding="async">
+  <figcaption>Haz estas seis preguntas antes de aceptar una cifra de desempeño: sin ellas, una métrica aislada no alcanza para decidir.</figcaption>
+</figure>
+<h3 id="capitulo-8-2">8.2 Dos informes del mismo problema</h3>
+<p>Un banco ficticio compara dos modelos de detección de fraude. Los evaluó con 100.000 transacciones de prueba, de las cuales 500 (0,5%) son fraude. El modelo A marca 400 transacciones como sospechosas; el modelo B, 1.500.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-11">
+  <table style="--label-2:&#39;Modelo A&#39;;--label-3:&#39;Modelo B&#39;;">
+    <caption id="tbl-w02-11">Tabla 11. Cómo leer el informe de desempeño de un modelo</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Modelo A</th><th scope="col">Modelo B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Alertas emitidas</th><td>400</td><td>1.500</td></tr>
+      <tr><th scope="row">Fraudes detectados (VP)</th><td>300</td><td>400</td></tr>
+      <tr><th scope="row">Falsas alarmas (FP)</th><td>100</td><td>1.100</td></tr>
+      <tr><th scope="row">Fraudes no detectados (FN)</th><td>200</td><td>100</td></tr>
+      <tr><th scope="row">Exactitud</th><td>99,7%</td><td>98,8%</td></tr>
+      <tr><th scope="row">Precisión</th><td>75,0%</td><td>26,7%</td></tr>
+      <tr><th scope="row">Sensibilidad</th><td>60,0%</td><td>80,0%</td></tr>
+      <tr><th scope="row">F1</th><td>66,7%</td><td>40,0%</td></tr>
+      <tr><th scope="row">Costo total (unidades ficticias)</th><td>20.800</td><td>13.000</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="study-caption">Datos ficticios. Supuesto de costo: revisar una alerta cuesta 2 unidades y un fraude no detectado cuesta 100. Costo total = alertas × 2 + fraudes no detectados × 100.</p>
+<p>Mira primero la exactitud: el modelo A parece mejor (99,7% contra 98,8%). Pero un modelo que nunca marca fraude acierta 99.500 de las 100.000 transacciones, es decir 99,5%, así que el B queda incluso por debajo de ese modelo inútil. Sin embargo, con los costos supuestos el B es el más barato: genera más falsas alarmas, pero deja pasar 100 fraudes en lugar de 200.</p>
+<p>El resultado depende de los supuestos. Si revisar una alerta costara 20 unidades en vez de 2, el costo del B sería 1.500 × 20 + 100 × 100 = 40.000 y el del A, 400 × 20 + 200 × 100 = 28.000: la ventaja se invierte. La lección no es que un modelo sea mejor que otro, sino que la respuesta depende del costo de cada error y de la capacidad del equipo para revisar alertas. Un informe que solo muestre exactitud, o solo F1, no permite decidir. Pide la matriz de confusión completa y los supuestos de costo, y haz tú la cuenta.</p>
+<h3 id="capitulo-8-3">8.3 Qué pedir sobre el monitoreo y la revisión</h3>
+<p>Un informe de desempeño es una foto de un momento. La <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf">SR 26-2</a> pide que el análisis de resultados compare lo que el modelo estima con lo que realmente ocurrió, y que el monitoreo continuo evalúe si el modelo sigue funcionando como se esperaba ante cambios en productos, clientes, datos o condiciones de mercado. Cuando el desempeño se desvía de forma persistente de los umbrales de desempeño que el banco definió, la guía contempla ajustar, recalibrar o rediseñar el modelo.</p>
+<p>Traducido a preguntas para el equipo: ¿qué rango de desempeño se considera aceptable?, ¿con qué frecuencia se revisa y quién recibe el reporte?, ¿qué pasa si el modelo se sale del rango: se pausa, se pasa a revisión manual, se reentrena?, ¿cuánto demora en conocerse el resultado real y qué señales hay mientras tanto? Si el informe no responde estas preguntas, falta gobierno aunque el AUC se vea bien.</p>
+<p>Esta tabla resume las señales de alerta más frecuentes en un informe y la pregunta que corresponde hacer:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-12">
+  <table style="--label-2:&#39;Qué preguntar&#39;;">
+    <caption id="tbl-w02-12">Tabla 12. Cómo leer el informe de desempeño de un modelo</caption>
+    <thead><tr><th scope="col">Señal de alerta</th><th scope="col">Qué preguntar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Solo muestra la exactitud</th><td>¿Cuál es la tasa base y qué pasa con la precisión y la sensibilidad?</td></tr>
+      <tr><th scope="row">Mezcló los datos al azar entre entrenamiento y prueba</th><td>¿Hay una prueba posterior en el tiempo?</td></tr>
+      <tr><th scope="row">No compara con una regla ni con un modelo simple</th><td>¿Cuánto mejora sobre lo que se hace hoy?</td></tr>
+      <tr><th scope="row">Muestra el AUC pero no el umbral</th><td>¿Qué umbral se usará y cuánto cuesta cada error en él?</td></tr>
+      <tr><th scope="row">Usa la probabilidad como monto (provisiones, tasas) sin revisar la calibración</th><td>¿Hay un diagrama de fiabilidad y se recalibró con datos independientes?</td></tr>
+      <tr><th scope="row">No hay resultados por grupo</th><td>¿Cómo se comporta en los grupos más pequeños?</td></tr>
+      <tr><th scope="row">No dice quién monitorea</th><td>¿Quién es el dueño y cuál es el plan si el desempeño cae?</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Te presentan un modelo de fuga con 97% de exactitud en una cartera donde se fuga el 3% de los clientes. ¿Qué tres datos pedirías antes de apoyar su lanzamiento?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Calcula primero cuánto lograría un modelo que dice siempre «no se fuga»: 97%, igual que el modelo del informe. Pide entonces la matriz de confusión con el umbral usado, la comparación con una referencia simple y el costo de cada tipo de error, y pregunta además por la fecha de la prueba y por quién monitorea.</p></div>
+    </details></div>
+</details>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -552,15 +677,39 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
-  <h2>9. Glosario</h2>
+  <h2>9. Uso responsable desde esta semana</h2>
+
+<p>Estos hábitos se aplican desde ahora, en tus ejercicios y en tu trabajo.</p>
+<ul>
+<li>Los ejercicios se hacen con datos ficticios o públicos, nunca con bases de clientes.</li>
+<li>Antes de aceptar una métrica, pregunta sobre qué datos se midió y con qué umbral.</li>
+<li>En toda propuesta de modelo, pregunta quién lo monitorea después de implementarlo.</li>
+<li>Un informe de desempeño sin matriz de confusión, sin fecha de prueba o sin umbral no es evidencia suficiente: pídelo completo antes de repetir sus cifras en un documento.</li>
+<li>No pegues datos reales de clientes en herramientas de IA para practicar el cálculo de métricas. Usa las tablas ficticias de este apunte o genera las tuyas.</li>
+<li>Una instrucción en un prompt no es un control. Cuando necesites una garantía, apóyate en permisos, validación contra la fuente y revisión humana.</li>
+<li>Si un resultado de IA se usará en una decisión sobre una persona, pregunta quién puede explicarlo y quién puede revisarlo.</li>
+</ul>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (14)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (22)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-9" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w02-13" data-glossary-table>
   <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w02-9">Tabla 9. Glosario</caption>
+    <caption id="tbl-w02-13">Tabla 13. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
       <tr id="glosario-1-aprendizaje-supervisado"><th scope="row">Aprendizaje supervisado</th><td>Aprender a partir de ejemplos donde se conoce el resultado</td></tr>
@@ -577,6 +726,14 @@
       <tr id="glosario-12-calibracion"><th scope="row">Calibración</th><td>Que las probabilidades del modelo coincidan con las frecuencias reales</td></tr>
       <tr id="glosario-13-variable-sustituta"><th scope="row">Variable sustituta</th><td>Variable que reemplaza indirectamente a otra, como una protegida</td></tr>
       <tr id="glosario-14-riesgo-de-modelo"><th scope="row">Riesgo de modelo</th><td>Pérdidas o malas decisiones por un modelo incorrecto o mal usado</td></tr>
+      <tr id="glosario-15-variable-caracteristica"><th scope="row">Variable (característica)</th><td>Dato de entrada que describe un caso, como la antigüedad de un cliente</td></tr>
+      <tr id="glosario-16-etiqueta"><th scope="row">Etiqueta</th><td>Resultado que se quiere predecir y que se conoce en los casos históricos</td></tr>
+      <tr id="glosario-17-exactitud-accuracy"><th scope="row">Exactitud (accuracy)</th><td>Proporción de todas las predicciones que acertó el modelo</td></tr>
+      <tr id="glosario-18-tasa-base"><th scope="row">Tasa base</th><td>Proporción de casos positivos en los datos, como el 2% de fugas</td></tr>
+      <tr id="glosario-19-umbral"><th scope="row">Umbral</th><td>Valor de la probabilidad desde el cual el modelo marca un caso como positivo</td></tr>
+      <tr id="glosario-20-indice-de-estabilidad-poblacional-psi"><th scope="row">Índice de estabilidad poblacional (PSI)</th><td>Medida de cuánto cambió la distribución de una variable entre dos períodos</td></tr>
+      <tr id="glosario-21-materialidad"><th scope="row">Materialidad</th><td>Importancia de un modelo según su exposición y su propósito en el banco</td></tr>
+      <tr id="glosario-22-desafio-efectivo"><th scope="row">Desafío efectivo</th><td>Revisión crítica de un modelo por personas con experiencia, independencia y capacidad de exigir cambios</td></tr>
     </tbody>
   </table>
 </div>
@@ -587,18 +744,18 @@
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 14</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 22</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Aprendizaje supervisado","definition":"Aprender a partir de ejemplos donde se conoce el resultado"},{"term":"Clasificación","definition":"Tarea cuyo resultado es una categoría"},{"term":"Inferencia","definition":"Aplicar un modelo ya entrenado a casos nuevos"},{"term":"Fuga de información","definition":"Usar al entrenar un dato que no estará disponible al predecir"},{"term":"Sobreajuste","definition":"El modelo memoriza los datos de entrenamiento y generaliza mal"},{"term":"Deriva de datos","definition":"Cambio en la distribución de las variables de entrada"},{"term":"Deriva de concepto","definition":"Cambio en la relación entre las variables y el resultado"},{"term":"Matriz de confusión","definition":"Tabla con aciertos y los dos tipos de error de un clasificador"},{"term":"Precisión","definition":"De los casos marcados como positivos, cuántos lo eran"},{"term":"Sensibilidad (recall)","definition":"De los positivos reales, cuántos detectó el modelo"},{"term":"AUC","definition":"Qué tan bien ordena el modelo los positivos por sobre los negativos"},{"term":"Calibración","definition":"Que las probabilidades del modelo coincidan con las frecuencias reales"},{"term":"Variable sustituta","definition":"Variable que reemplaza indirectamente a otra, como una protegida"},{"term":"Riesgo de modelo","definition":"Pérdidas o malas decisiones por un modelo incorrecto o mal usado"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Aprendizaje supervisado","definition":"Aprender a partir de ejemplos donde se conoce el resultado"},{"term":"Clasificación","definition":"Tarea cuyo resultado es una categoría"},{"term":"Inferencia","definition":"Aplicar un modelo ya entrenado a casos nuevos"},{"term":"Fuga de información","definition":"Usar al entrenar un dato que no estará disponible al predecir"},{"term":"Sobreajuste","definition":"El modelo memoriza los datos de entrenamiento y generaliza mal"},{"term":"Deriva de datos","definition":"Cambio en la distribución de las variables de entrada"},{"term":"Deriva de concepto","definition":"Cambio en la relación entre las variables y el resultado"},{"term":"Matriz de confusión","definition":"Tabla con aciertos y los dos tipos de error de un clasificador"},{"term":"Precisión","definition":"De los casos marcados como positivos, cuántos lo eran"},{"term":"Sensibilidad (recall)","definition":"De los positivos reales, cuántos detectó el modelo"},{"term":"AUC","definition":"Qué tan bien ordena el modelo los positivos por sobre los negativos"},{"term":"Calibración","definition":"Que las probabilidades del modelo coincidan con las frecuencias reales"},{"term":"Variable sustituta","definition":"Variable que reemplaza indirectamente a otra, como una protegida"},{"term":"Riesgo de modelo","definition":"Pérdidas o malas decisiones por un modelo incorrecto o mal usado"},{"term":"Variable (característica)","definition":"Dato de entrada que describe un caso, como la antigüedad de un cliente"},{"term":"Etiqueta","definition":"Resultado que se quiere predecir y que se conoce en los casos históricos"},{"term":"Exactitud (accuracy)","definition":"Proporción de todas las predicciones que acertó el modelo"},{"term":"Tasa base","definition":"Proporción de casos positivos en los datos, como el 2% de fugas"},{"term":"Umbral","definition":"Valor de la probabilidad desde el cual el modelo marca un caso como positivo"},{"term":"Índice de estabilidad poblacional (PSI)","definition":"Medida de cuánto cambió la distribución de una variable entre dos períodos"},{"term":"Materialidad","definition":"Importancia de un modelo según su exposición y su propósito en el banco"},{"term":"Desafío efectivo","definition":"Revisión crítica de un modelo por personas con experiencia, independencia y capacidad de exigir cambios"}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
-  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
     <span>Escuchar sección</span>
   </button>
-  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w02-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -750,7 +907,7 @@
           <input type="checkbox" data-check-key="w02-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
-        <a class="quiz-review-link" href="#capitulo-8" data-quiz-review="w02-q9" data-quiz-num="9">Ir a repasar (§8 Uso responsable)</a>
+        <a class="quiz-review-link" href="#capitulo-9" data-quiz-review="w02-q9" data-quiz-num="9">Ir a repasar (§9 Uso responsable)</a>
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
@@ -770,7 +927,7 @@
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>Mencionar dos tareas concretas (ej. cálculo exacto de cuotas/reglas determinísticas, scoring o pronóstico tabular) y su alternativa adecuada (reglas/SQL/Excel o ML clásico).</li></ul></div>
+        <div class="details-body"><ul><li>Mencionar dos tareas concretas (ej. cálculo exacto de cuotas o reglas determinísticas, puntaje de riesgo (scoring) o pronóstico con datos de tabla) y su alternativa adecuada (reglas, SQL o Excel, o aprendizaje automático clásico).</li></ul></div>
       </details>
     </div>
   </details>
@@ -790,10 +947,11 @@
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver el video de StatQuest sobre sesgo y varianza.</p><ul><li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a></li></ul></li>
 <li><p>Leer, en el curso de Google en español, las páginas de métricas de clasificación y de conjuntos de datos desbalanceados.</p><ul><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419">Google. Classification: Accuracy, recall, precision, and related metrics. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=es-419">Google. Datasets: Class-imbalanced datasets. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a></li></ul></li>
-<li><p>Leer la nota de Reuters sobre la herramienta de selección de personal de Amazon.</p><ul><li><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a></li></ul></li></ol>
+<li><p>Leer la nota de Reuters sobre la herramienta de selección de personal de Amazon.</p><ul><li><a href="https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a></li></ul></li>
+<li><p>Leer la carta SR 26-2 de la Reserva Federal, que reemplazó a la SR 11-7, y fijarte en su alcance.</p><ul><li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">Reserva Federal, OCC y FDIC (17-04-2026). SR 26-2: Revised Guidance on Model Risk Management. Reemplaza a la SR 11-7 (2011) y a la SR 21-8. Inglés.</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana02_FundamentosII_20261119.docx · Enlaces verificados el 19-11-2026</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 19-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana02_FundamentosII_20261119.docx · Enlaces y normas verificados el 07-12-2026 (videos de YouTube comprobados solo por búsqueda)</p>
+<p>Recursos revisados en internet el 07-12-2026, salvo los tres videos de YouTube, que no se pudieron abrir desde el equipo de verificación y solo se confirmaron por búsqueda. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w02" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -819,8 +977,8 @@
   <li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google. Classification: Accuracy, recall, precision, and related metrics. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Las métricas de la sección 5, con el ejemplo de por qué la exactitud engaña en datos desbalanceados.</p></li>
   <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">Google. Datasets: Class-imbalanced datasets. Machine Learning Crash Course. Inglés (versión en español desde el curso).</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Qué son las clases desbalanceadas y cómo se tratan al entrenar. Complementa la sección 5.3.</p></li>
   <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Zinkevich, M. Rules of Machine Learning: Best Practices for ML Engineering. Google for Developers. Inglés.</a><p>Reglas prácticas para decidir cuándo usar aprendizaje automático y cómo partir. La regla 1 respalda la sección 7.</p></li>
-  <li><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn. Probability calibration. Documentación de scikit-learn. Inglés.</a><p>Qué es un modelo calibrado, cómo leer un diagrama de fiabilidad y cómo recalibrar. Complementa la sección 5.5; útil para tu curso de Python.</p></li>
-  <li><a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI. What is data drift in ML, and how to detect and handle it. Inglés.</a><p>Diferencia entre deriva de datos y de concepto, con ejemplos de comercio. Complementa la sección 4.2.</p></li>
+  <li><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn. Probability calibration. Documentación de scikit-learn. Inglés.</a><p>Qué es un modelo calibrado, cómo leer un diagrama de fiabilidad y cómo recalibrar (sigmoide e isotónica). Complementa la sección 5.5; útil para tu curso de Python.</p></li>
+  <li><a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI. What is data drift in ML, and how to detect and handle it. Inglés.</a><p>Diferencia entre deriva de datos y de concepto, cómo se detecta (pruebas estadísticas, PSI, reglas) y qué hacer al detectarla. Complementa las secciones 4.2 y 4.3.</p></li>
       </ul>
     </div>
   </details>
@@ -840,17 +998,19 @@
       <ul class="bibliography">
   <li><a href="https://arxiv.org/abs/1706.04599">Guo, C., Pleiss, G., Sun, Y. y Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. arXiv:1706.04599.</a><p>Muestra que las redes neuronales modernas tienden a estar sobreconfiadas. Base de la sección 5.5; basta con el resumen y la introducción.</p></li>
   <li><a href="https://arxiv.org/abs/1908.09635">Mehrabi, N. et al. (2019). A Survey on Bias and Fairness in Machine Learning. arXiv:1908.09635.</a><p>Revisión de los tipos de sesgo y de las definiciones de equidad. Complementa la sección 6.1.</p></li>
-  <li><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems">Sculley, D. et al. (2015). Hidden Technical Debt in Machine Learning Systems. NeurIPS 2015.</a><p>Por qué mantener un modelo en producción cuesta más que construirlo. Complementa las secciones 3.1 y 3.4.</p></li>
+  <li><a href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html">Sculley, D. et al. (2015). Hidden Technical Debt in Machine Learning Systems. NeurIPS 2015.</a><p>Por qué mantener un modelo en producción cuesta más que construirlo. Complementa las secciones 3.1 y 3.4.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Regulación y riesgo de modelo en banca <span class="bib-count">(3)</span></summary>
+    <summary>Regulación y riesgo de modelo en banca <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">Reserva Federal, OCC y FDIC (2026). SR 26-2: Revised Guidance on Model Risk Management (reemplaza a la SR 11-7 de 2011). Inglés.</a><p>La guía de referencia sobre riesgo de modelo en bancos. Base de la sección 6.3.</p></li>
-  <li><a href="https://www.bis.org/fsi/publ/insights63.htm">Crisanto, J. C., Leuterio, C. B., Prenio, J. y Yong, J. (2024). Regulating AI in the financial sector: recent developments and main challenges. BIS, FSI Insights 63. Inglés.</a><p>Panorama de cómo los reguladores abordan la IA en bancos y seguros. Complementa la sección 6.3 y prepara la semana 3.</p></li>
-  <li><a href="https://www.bis.org/fsi/fsipapers24.htm">Perez-Cruz, F., Prenio, J., Restoy, F. y Yong, J. (2025). Managing explanations: how regulators can address AI explainability. BIS, FSI Occasional Papers 24. Inglés.</a><p>La explicabilidad de modelos complejos desde la mirada del supervisor. Complementa la sección 6.2.</p></li>
+  <li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">Reserva Federal, OCC y FDIC (17-04-2026). SR 26-2: Revised Guidance on Model Risk Management. Reemplaza a la SR 11-7 (2011) y a la SR 21-8. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. La carta de la Reserva Federal con la fecha y lo que reemplaza. Base de las secciones 6.3 y 8.3.</p></li>
+  <li><a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf">Reserva Federal, OCC y FDIC (2026). Revised Guidance on Model Risk Management (texto completo de la SR 26-2, anexo en PDF). Inglés.</a><p>Esencial. Define «modelo», la materialidad, la validación y el monitoreo, y deja fuera de su alcance la IA generativa y la agéntica (nota al pie 3). Sustenta las secciones 6.3, 7.1 y 8.3.</p></li>
+  <li><a href="https://kpmg.com/us/en/articles/2026/model-risk-management-revised-interagency-guidance-reg-alert.html">KPMG (2026). Model risk management: revised interagency guidance (reg alert). Inglés.</a><p>Análisis de un tercero que resume el alcance de la SR 26-2 y la solicitud de información sobre IA que prevén los reguladores. Complementa la sección 6.3.</p></li>
+  <li><a href="https://www.bis.org/publications/fsi-insight-63-regulating-ai-financial-sector-recent-developments-and-main-challenges">Crisanto, J. C., Leuterio, C. B., Prenio, J. y Yong, J. (2024). Regulating AI in the financial sector: recent developments and main challenges. BIS, FSI Insights 63. Inglés.</a><p>Panorama de cómo los reguladores abordan la IA en bancos y seguros. Complementa la sección 6.3 y prepara la semana 3.</p></li>
+  <li><a href="https://www.bis.org/publications/fsi-paper-24-managing-explanations-how-regulators-can-address-ai-explainability">Perez-Cruz, F., Prenio, J., Restoy, F. y Yong, J. (2025). Managing explanations: how regulators can address AI explainability. BIS, FSI Occasional Papers 24. Inglés.</a><p>La explicabilidad de modelos complejos desde la mirada del supervisor. Complementa la sección 6.2.</p></li>
       </ul>
     </div>
   </details>
@@ -858,7 +1018,7 @@
     <summary>Noticias <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. El caso de la sección 6.1, contado por la fuente original.</p></li>
+  <li><a href="https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Dastin, J. / Reuters (10-10-2018). Amazon scraps secret AI recruiting tool that showed bias against women. Republicado por Euronews. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. El caso de la sección 6.1, contado por la fuente original.</p></li>
       </ul>
     </div>
   </details>

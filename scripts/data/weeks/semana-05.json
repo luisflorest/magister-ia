@@ -139,11 +139,19 @@
         "type": "lab"
       }
     ],
-    "5.1": [
+    "8.1": [
       {
         "headingId": "sim-compare-title",
-        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"agent-compare\" aria-labelledby=\"sim-compare-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Scorecard comparativo (Cap. 5.1)</span>\n  <h3 id=\"sim-compare-title\">Puntuación ciega 1–5: ChatGPT / Genspark / Perplexity</h3>\n  <p class=\"lab-prompt\">Primero registra la tarea y el prompt exacto que usaste (evita sesgo). Luego puntúa cada criterio 1–5 para los 3 agentes. Requiere evidencia si notas ≤ 2. Al final, copia la tabla Markdown para tu entregable.</p>\n  <div style=\"margin-block-end:1rem;\">\n    <label for=\"compare-task\" style=\"display:block; font-weight:650; margin-block-end:0.5rem;\">Tarea y prompt usado (obligatorio antes de puntuar):</label>\n    <textarea id=\"compare-task\" data-compare-task rows=\"3\" style=\"width:100%; min-height:80px; padding:0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\" placeholder=\"Ej: Resumir minuta de mesa de demanda semanal. Prompt: [ROL] Actúa como analista senior… [INSUMO] <minuta>…</minuta> [FORMATO] Tabla Markdown…\"></textarea>\n  </div>\n  <div id=\"compare-criteria\" data-compare-criteria></div>\n  <div id=\"compare-totals\" data-compare-totals role=\"status\" aria-live=\"polite\" style=\"margin-block:1rem 0.5rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\"></div>\n  <div id=\"compare-winner\" data-compare-winner role=\"status\" aria-live=\"polite\" style=\"margin-block-end:1rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-compare-copy>Copiar tabla Markdown</button>\n    <button type=\"button\" class=\"btn-secondary\" data-compare-clear>Limpiar puntuaciones</button>\n  </div>\n  <p class=\"lab-feedback\" data-compare-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem;\"></p>\n</section>",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"agent-compare\" aria-labelledby=\"sim-compare-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Scorecard comparativo (Cap. 8.1)</span>\n  <h3 id=\"sim-compare-title\">Puntuación ciega 1–5: ChatGPT / Genspark / Perplexity</h3>\n  <p class=\"lab-prompt\">Primero registra la tarea y el prompt exacto que usaste (evita sesgo). Luego puntúa cada criterio 1–5 para los 3 agentes. Requiere evidencia si notas ≤ 2. Al final, copia la tabla Markdown para tu entregable.</p>\n  <div style=\"margin-block-end:1rem;\">\n    <label for=\"compare-task\" style=\"display:block; font-weight:650; margin-block-end:0.5rem;\">Tarea y prompt usado (obligatorio antes de puntuar):</label>\n    <textarea id=\"compare-task\" data-compare-task rows=\"3\" style=\"width:100%; min-height:80px; padding:0.6rem; font:inherit; font-family:var(--font-mono); font-size:0.85rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); resize:vertical;\" placeholder=\"Ej: Resumir minuta de mesa de demanda semanal. Prompt: [ROL] Actúa como analista senior… [INSUMO] <minuta>…</minuta> [FORMATO] Tabla Markdown…\"></textarea>\n  </div>\n  <div id=\"compare-criteria\" data-compare-criteria></div>\n  <div id=\"compare-totals\" data-compare-totals role=\"status\" aria-live=\"polite\" style=\"margin-block:1rem 0.5rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\"></div>\n  <div id=\"compare-winner\" data-compare-winner role=\"status\" aria-live=\"polite\" style=\"margin-block-end:1rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-compare-copy>Copiar tabla Markdown</button>\n    <button type=\"button\" class=\"btn-secondary\" data-compare-clear>Limpiar puntuaciones</button>\n  </div>\n  <p class=\"lab-feedback\" data-compare-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem;\"></p>\n</section>",
         "type": "lab"
+      }
+    ],
+    "6.3": [
+      {
+        "type": "figure",
+        "file": "guardarrailes-capas",
+        "alt": "Cuatro puntos de control en el camino de un agente: entrada con filtros de relevancia, seguridad y datos personales; herramienta con nivel de riesgo bajo, medio o alto; salida con validación; y una persona que decide cuando se supera el umbral de fallos o la acción es de alto riesgo.",
+        "caption": "Los filtros reducen el riesgo en cada paso, pero lo irreversible lo decide una persona que ve la acción exacta."
       }
     ]
   },
@@ -151,8 +159,11 @@
     "2": "Si el camino no cambia según el caso y exiges trazabilidad estable, es un flujo de trabajo; un agente autónomo se justifica solo cuando el espacio del problema exige pasos dinámicos y el resultado es verificable.",
     "3": "Desactivar 'Memoria' en ChatGPT no borra la memoria propia de dot ni los chats originales; para aislar una sesión usa chat temporal o incógnito y verifica qué persiste en cada capa (contexto, perfil, índice organizacional).",
     "4": "Si un conector MCP solo se ofrece como npx local vía stdio para consumir un SaaS en la nube, levanta la bandera: ejecución arbitraria en tu equipo, dependencias transitivas sin SBOM y handles como autenticación son hallazgos de rechazo.",
-    "5": "Comparar solo el precio mensual de la suscripción ignora que Perplexity Pro no incluye créditos mensuales recurrentes para Computer; el costo real por tarea agéntica larga puede ser muy distinto.",
-    "6": "La postergación de la Ley 21.719 al 15-10-2027 no exime de pasar por Riesgo Operacional: RAN 20-7 (externalización), 20-10 (ciberseguridad), 20-8 (incidentes) y 20-9 (continuidad) ya están vigentes y aplican a cualquier agente externo que procese información del banco."
+    "5": "Si una herramienta que escribe o envía no tiene nivel de riesgo ni confirmación, el diseño está incompleto aunque el prompt diga \"pregunta antes de actuar\": el prompt no es un control.",
+    "6": "Si tu agente reúne datos privados, contenido no confiable y comunicación hacia afuera, quita una de las tres piezas antes de agregar filtros: los filtros reducen el riesgo, no lo eliminan.",
+    "7": "Más agentes no es mejor por defecto: en el sistema de investigación de Anthropic un sistema multiagente consumió cerca de 15 veces los tokens de un chat, y no conviene si los agentes comparten contexto o dependen mucho unos de otros.",
+    "8": "Comparar solo el precio mensual ignora la unidad de cobro: Genspark cobra créditos por mensaje y Perplexity Pro incluye uso semanal de Computer, no créditos mensuales (Max incluye 10.000 al mes); el costo real de una tarea agéntica larga puede ser muy distinto.",
+    "9": "La postergación de la Ley 21.719 al 15-10-2027 no exime de pasar por Riesgo Operacional: RAN 20-7 (externalización), 20-10 (ciberseguridad), 20-8 (incidentes) y 20-9 (continuidad) ya están vigentes y aplican a cualquier agente externo que procese información del banco."
   },
   "quizGuides": {
     "1": {
@@ -180,11 +191,11 @@
       ]
     },
     "4": {
-      "anchor": "capitulo-3-3",
-      "label": "§3.3 Herramientas",
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Permisos y riesgo por herramienta",
       "criteria": [
         "El modelo no ejecuta nada por sí mismo: genera una solicitud que el sistema ejecuta.",
-        "Por eso el control real está en qué herramientas se le dan y con qué permisos, no en lo que se le pide en el prompt."
+        "Por eso el control real está en qué herramientas se le dan y con qué permisos: se califica cada herramienta como de riesgo bajo, medio o alto según si lee o escribe, si se puede revertir, qué permisos exige y qué impacto financiero tiene, y se pide confirmación humana en las de riesgo alto."
       ]
     },
     "5": {
@@ -212,15 +223,15 @@
       ]
     },
     "8": {
-      "anchor": "capitulo-5",
-      "label": "§5 Agentes comerciales comparados",
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 La tríada letal y el caso de Comet",
       "criteria": [
-        "En Comet, una instrucción escondida en un comentario de Reddit (contenido no confiable) hizo que el asistente leyera el correo de la persona (datos privados).",
-        "Luego envió un código de acceso al atacante (comunicación hacia afuera), sin que la persona hiciera más que pedir un resumen: las tres piezas de la tríada letal juntas."
+        "En Comet, una instrucción escondida en un comentario de Reddit (contenido no confiable) desvió al agente del navegador, que accedió a datos privados: la cuenta de Perplexity y el Gmail ya autenticado.",
+        "Luego respondió el comentario con el correo y un código de un solo uso (comunicación hacia afuera), sin que la persona hiciera más que pedir un resumen: las tres piezas de la tríada letal juntas."
       ]
     },
     "9": {
-      "anchor": "capitulo-5-1",
+      "anchor": "capitulo-8-1",
       "label": "§5.1 Cómo comparar agentes con criterio",
       "criteria": [
         "Los criterios son exactitud, trazabilidad, completitud, tiempo y esfuerzo, control, y datos y permisos, aplicados a la misma tarea con los mismos datos.",
@@ -228,7 +239,7 @@
       ]
     },
     "10": {
-      "anchor": "capitulo-6-1",
+      "anchor": "capitulo-9-1",
       "label": "§6.1 El marco chileno, en una página",
       "criteria": [
         "La Ley 21.719 sigue promulgada y solo se postergó su entrada en vigencia al 15-10-2027 por la Ley 21.855; la prórroga no da carta blanca.",
@@ -236,21 +247,21 @@
       ]
     }
   },
-  "verifiedDate": "05-12-2026",
+  "verifiedDate": "07-12-2026",
   "update": {
     "id": "actualizacion-w05",
-    "title": "Verificación de agentes, MCP 2026-07-28, Ley 21.855 y RAN CMF",
-    "dateLabel": "Verificación del 05-12-2026",
+    "title": "Verificación de agentes, MCP 2026-07-28, A2A, Ley 21.855 y RAN CMF",
+    "dateLabel": "Verificación del 07-12-2026",
     "paragraphs": [
       {
-        "text": "ChatGPT agent fue discontinuado y reemplazado por ChatGPT Work (web, móvil, escritorio con navegador en la nube e integrado); los planes Pro ahora tienen tres niveles.",
+        "text": "El modo agente de ChatGPT ya no está disponible: OpenAI lo reemplazó por ChatGPT Work, que en web y móvil usa un navegador en la nube y en escritorio puede trabajar con las carpetas que autorices.",
         "source": {
-          "url": "https://help.openai.com/es-es/articles/11752874-chatgpt-agent",
+          "url": "https://help.openai.com/es-419/articles/20001275-chatgpt-work-and-codex",
           "label": "Centro de ayuda de OpenAI"
         }
       },
       {
-        "text": "MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde diciembre de 2025; la especificación vigente 2026-07-28 es stateless, usa stdio y Streamable HTTP (sin endpoint GET), y deprecó DCR en favor de CIMD.",
+        "text": "MCP pertenece a la Agentic AI Foundation (Linux Foundation) desde el 9 de diciembre de 2025; la especificación 2026-07-28 es sin estado, usa stdio y Streamable HTTP (sin el endpoint GET) y depreca DCR a favor de CIMD.",
         "source": {
           "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
           "label": "Blog oficial de MCP"
@@ -259,8 +270,8 @@
       {
         "text": "La Ley N° 21.855, publicada el 23-11-2026, postergó la entrada en vigencia de la Ley 21.719 al 15 de octubre de 2027.",
         "source": {
-          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
-          "label": "Texto oficial en LeyChile"
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Diario Oficial, 23-11-2026"
         }
       },
       {
@@ -269,15 +280,24 @@
           "url": "https://www.cmfchile.cl/portal/normativa/624/articles-29310_doc_pdf.pdf",
           "label": "RAN Capítulo 20-10 en cmfchile.cl"
         }
+      },
+      {
+        "text": "La versión 1.0 de A2A, el estándar para que agentes de distintas organizaciones se comuniquen, se informó el 9 de abril de 2026 como su primera especificación estable.",
+        "source": {
+          "url": "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year",
+          "label": "Comunicado de la Linux Foundation"
+        }
+      },
+      {
+        "text": "Los planes Pro de Perplexity incluyen un uso semanal de Computer y no una asignación mensual de créditos; Max incluye 10.000 créditos al mes.",
+        "source": {
+          "url": "https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity",
+          "label": "Centro de ayuda de Perplexity"
+        }
       }
     ]
   },
-  "bibliographyIntro": "Recursos verificados en internet (base 22-11-2026; agentes comerciales, especificación MCP 2026-07-28, Ley 21.855 y RAN CMF verificados el 05-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.",
-  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 05-12-2026",
-  "tutorReplacements": [
-    [
-      "Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.",
-      "Usa la edición verificada el 05-12-2026. Revisa si ChatGPT Work, Genspark, Perplexity o la especificación MCP cambiaron desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial."
-    ]
-  ]
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: guías de Anthropic y OpenAI, especificación y guías de seguridad de MCP, centros de ayuda de ChatGPT, Genspark y Perplexity, OWASP y normas chilenas. Los videos de YouTube conservan su verificación del 05-12-2026, porque YouTube no se pudo abrir en la revisión de hoy. La ruta mínima basta para la semana; el resto queda comprimido para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 07-12-2026 (videos de YouTube: 05-12-2026)",
+  "tutorReplacements": []
 }

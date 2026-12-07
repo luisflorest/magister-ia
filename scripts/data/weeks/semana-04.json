@@ -125,7 +125,7 @@
         "html": "<section class=\"interactive-lab\" data-sim=\"flow-builder\" aria-labelledby=\"sim-flow-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Entregable de la semana</span>\n  <h4 id=\"sim-flow-title\">Construye y valida una ficha de flujo documentado</h4>\n  <p class=\"lab-prompt\">Completa los 7 campos de la tabla, revisa las alertas de gobierno (S3) y copia tu ficha lista en Markdown para el portafolio.</p>\n  <div class=\"flow-form\" data-flow-form>\n    <div class=\"flow-grid\">\n      <label class=\"flow-field\"><span>1. Tarea y frecuencia</span><input type=\"text\" data-flow-field=\"tarea\" value=\"Resumen de minuta semanal de mesa de demanda (1 vez por semana)\"></label>\n      <label class=\"flow-field\"><span>2. Herramienta y licencia</span>\n        <select data-flow-field=\"herramienta\">\n          <option value=\"copilot-basic\" selected>Copilot Chat (Basic · cuenta corporativa)</option>\n          <option value=\"copilot-premium\">Microsoft 365 Copilot (Premium · corporativa)</option>\n          <option value=\"copilot-free\">Copilot gratuito (cuenta personal)</option>\n          <option value=\"gemini-personal\">Gemini / ChatGPT (cuenta personal)</option>\n        </select>\n      </label>\n      <label class=\"flow-field\"><span>3. Clasificación del dato (S3)</span>\n        <select data-flow-field=\"clase\">\n          <option value=\"publica\">Pública / Ficticia (práctica)</option>\n          <option value=\"interna\" selected>Interna (minutas, procedimientos)</option>\n          <option value=\"confidencial\">Confidencial (estrategia, metas inéditas)</option>\n          <option value=\"restringida\">Restringida (clientes, secreto bancario)</option>\n        </select>\n      </label>\n      <label class=\"flow-field\"><span>6. Medición (sin IA / con IA / corrección)</span><input type=\"text\" data-flow-field=\"medicion\" value=\"40 min sin IA → 8 min con IA + 12 min cotejo (ahorro neto: 20 min)\"></label>\n    </div>\n    <label class=\"flow-field\"><span>4. Prompt (objetivo, contexto, fuentes y expectativas)</span><textarea rows=\"3\" data-flow-field=\"prompt\">Resume los acuerdos de &lt;minuta&gt; en tabla con responsable y fecha. Usa solo el texto adjunto; si falta responsable o fecha, escribe «sin dato».</textarea></label>\n    <label class=\"flow-field\"><span>5. Revisión humana contra el original</span><input type=\"text\" data-flow-field=\"revision\" value=\"Cotejar cada acuerdo, responsable y plazo con las notas originales antes de circular.\"></label>\n    <label class=\"flow-field\"><span>7. Riesgos y control de detección</span><input type=\"text\" data-flow-field=\"riesgos\" value=\"Riesgo de omitir un acuerdo o asignar mal un responsable; se mitiga con revisión línea por línea y etiqueta de confidencialidad.\"></label>\n  </div>\n  <ul class=\"flow-alerts\" data-flow-alerts aria-live=\"polite\"></ul>\n  <div class=\"prompt-score-row\">\n    <span class=\"prompt-score-label\" data-flow-status>Ficha lista para exportar</span>\n    <button type=\"button\" class=\"btn-primary\" data-flow-copy>Copiar ficha en Markdown</button>\n  </div>\n  <pre class=\"prompt-preview\" data-flow-preview></pre>\n</section>"
       }
     ],
-    "6": [
+    "8": [
       {
         "type": "lab",
         "html": "<section class=\"interactive-lab\" data-sim=\"block1-exam\" aria-labelledby=\"sim-exam-title\">\n  <span class=\"lab-kicker\">Simulador de cierre · Examen oral del Bloque 1 (S1 a S4)</span>\n  <h3 id=\"sim-exam-title\">Práctica a libro cerrado: 12 preguntas integradoras</h3>\n  <p class=\"lab-prompt\">Responde cada pregunta en voz alta en 60–90 segundos sin mirar los apuntes, luego abre la rúbrica (nota 5 y nota 7) y evalúa tu respuesta.</p>\n  <div class=\"exam-toolbar\">\n    <span class=\"exam-counter\" data-exam-counter role=\"status\" aria-live=\"polite\">Pregunta 1 de 12 · Semana 1</span>\n    <div class=\"exam-timer-group\">\n      <span class=\"exam-timer\" data-exam-timer aria-live=\"off\">01:30</span>\n      <button type=\"button\" class=\"btn-secondary\" data-exam-timer-toggle>Iniciar 90 s</button>\n      <button type=\"button\" class=\"btn-secondary\" data-exam-timer-reset>Reiniciar</button>\n    </div>\n  </div>\n  <div class=\"exam-card\" data-exam-card>\n    <span class=\"exam-week-tag\" data-exam-week-tag>Semana 1 · Fundamentos I</span>\n    <p class=\"exam-question\" data-exam-question></p>\n    <details class=\"exam-rubric\" data-exam-rubric>\n      <summary>Ver criterios de nota 5 y nota 7 (rúbrica)</summary>\n      <div class=\"details-body\" data-exam-rubric-body></div>\n    </details>\n    <div class=\"scenario-options exam-ratings\" role=\"group\" aria-label=\"Autoevaluar respuesta oral\" data-exam-ratings>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"logrado\" aria-pressed=\"false\">✓ Logrado (≥ 5,5)</button>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"medias\" aria-pressed=\"false\">~ A medias (4,5–5,4)</button>\n      <button type=\"button\" class=\"option-btn\" data-exam-rate=\"repasar\" aria-pressed=\"false\">✕ Repasar (&lt; 4,5)</button>\n    </div>\n  </div>\n  <div class=\"exam-nav\">\n    <button type=\"button\" class=\"btn-secondary\" data-exam-prev>Anterior</button>\n    <button type=\"button\" class=\"btn-secondary\" data-exam-next>Siguiente</button>\n    <button type=\"button\" class=\"btn-primary\" data-exam-copy>Copiar resumen de brechas</button>\n  </div>\n  <p class=\"lab-feedback\" data-exam-summary role=\"status\" aria-live=\"polite\"></p>\n</section>"
@@ -141,10 +141,18 @@
       {
         "type": "video",
         "id": "F1ARVMTBAak",
-        "title": "Microsoft Mechanics · Oversharing Control at Enterprise Scale (Microsoft 365 Copilot & Purview)",
+        "title": "Microsoft Mechanics · Oversharing Control at Enterprise Scale (Updates for Microsoft 365 Copilot in Microsoft Purview)",
         "duration": "Inglés · subt. ES",
         "description": "Revisa cómo los controles de Microsoft Purview ayudan a detectar y limitar la sobreexposición.",
         "inBibliography": true
+      }
+    ],
+    "7.2": [
+      {
+        "type": "figure",
+        "file": "cotejo-cinco-pasos",
+        "alt": "Cotejo en cinco pasos: tener el original, comparar por bloques, comprobar cifras, nombres y fechas, marcar lo que falta como sin dato y anotar errores y tiempo en la ficha.",
+        "caption": "El cotejo ordena la revisión y alimenta la medición: el quinto paso deja registrados los errores y el tiempo de corrección."
       }
     ]
   },
@@ -152,44 +160,55 @@
     "2": "Distingue lo que Copilot Chat puede leer en el contexto abierto de lo que exigiría una búsqueda automática en el buzón. Piensa cómo reunir insumos autorizados para el resumen.",
     "3": "Imagina un archivo de SharePoint compartido por error con toda la organización. Distingue respetar los permisos vigentes de comprobar que estén bien asignados.",
     "4": "Separa el tiempo que las personas declaran haber ahorrado de una medición comparable. ¿Cómo medirías el tiempo total y la calidad para una misma tarea?",
-    "5": "Elige qué campos cotejarías con cada correo original antes de circular el resumen. Para cada error posible, identifica una forma de detectarlo."
+    "5": "Elige qué campos cotejarías con cada correo original antes de circular el resumen. Para cada error posible, identifica una forma de detectarlo.",
+    "6": "Compara el ahorro neto de los tres flujos y mira cuánto de él se pierde en la corrección. Si la corrección es larga, prueba pedirle al asistente solo una parte (la tabla) y escribe tú lo que exige criterio.",
+    "7": "Primero no uses la frase: búscala en el original. Si no está, es una invención y se borra o se marca como sin dato. Luego revisa el resto del borrador con más cuidado y anota en la ficha el error y el tiempo de corrección."
   },
-  "verifiedDate": "04-12-2026",
+  "verifiedDate": "07-12-2026",
   "update": {
     "id": "actualizacion-w04",
-    "title": "Verificación de Copilot, Work IQ y Ley N° 21.855",
-    "dateLabel": "Verificación del 04-12-2026",
+    "title": "Verificación de Copilot, Gemini y Ley N° 21.855",
+    "dateLabel": "Verificación del 07-12-2026",
     "paragraphs": [
       {
-        "text": "Work IQ está incluido en Microsoft 365 Copilot (Premium). El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits.",
+        "text": "Work IQ está incluido en Microsoft 365 Copilot (Premium) y puede activarse o desactivarse. El uso de la API de Work IQ, también desde agentes personalizados que se conectan a ella, se cobra por consumo mediante Copilot Credits.",
         "source": {
-          "url": "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq-api-overview",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview",
           "label": "Documentación de Microsoft Learn"
         }
       },
       {
-        "text": "El Bloque 1 incorpora la Ley N° 21.855, que posterga la vigencia de la Ley 21.719 al 15-10-2027.",
+        "text": "La página de Microsoft sobre Copilot (actualizada el 30-11-2026) distingue tres licencias: Copilot Chat (Basic), Microsoft 365 Copilot (Basic) y Microsoft 365 Copilot (Premium), y describe aparte capacidades de pago por consumo como Cowork y Autopilot.",
         "source": {
-          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "url": "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview",
+          "label": "Microsoft Learn: What is Microsoft Copilot?"
+        }
+      },
+      {
+        "text": "La ayuda de Google describe NotebookLM como Gemini Notebook y lista las funciones de Gemini en Gmail, Docs, Sheets, Slides, Meet y Drive según la edición de Workspace o el plan Google AI.",
+        "source": {
+          "url": "https://support.google.com/docs/answer/13952129?hl=en",
+          "label": "Ayuda de Google Workspace con Gemini"
+        }
+      },
+      {
+        "text": "El Bloque 1 incorpora la Ley N° 21.855, publicada el 23-11-2026, que posterga la vigencia de la Ley 21.719 al 15-10-2027.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idLey=21855",
           "label": "Texto oficial en LeyChile"
         }
       }
     ]
   },
-  "bibliographySourceSuffix": "Videos oficiales y Work IQ verificados el 04-12-2026",
-  "bibliographyIntro": "Recursos verificados en internet (base 22-11-2026; videos de Microsoft Mechanics y Stanford Digital Economy Lab más licenciamiento Work IQ verificados el 04-12-2026). La ruta mínima basta para la semana; el resto queda comprimido para profundizar.",
-  "tutorReplacements": [
-    [
-      "Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió.",
-      "Usa la edición verificada el 04-12-2026. Revisa si Microsoft 365 Copilot cambió desde esa fecha y, si corresponde, dime qué cambió y cita la documentación oficial."
-    ]
-  ],
+  "bibliographySourceSuffix": "Documentación de Microsoft y Google, informes del Reino Unido, Work IQ y normativa verificados el 07-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación de Microsoft y de Google, informes del gobierno del Reino Unido, Work IQ y la Ley 21.855. SSRN y LeyChile no abren con lectura automática: las cifras de BCG se contrastaron con el resumen de Harvard Business School y la ley con el Diario Oficial y despachos jurídicos. De los dos videos solo se comprobó que siguen publicados; su contenido se revisó por última vez el 04-12-2026. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "tutorReplacements": [],
   "quizGuides": {
     "1": {
       "anchor": "capitulo-2",
       "label": "§2 Los niveles de Copilot",
       "criteria": [
-        "Copilot Chat (Basic) usa información web y los archivos que tú adjuntas manualmente en el chat.",
+        "Copilot Chat (Basic) usa información web y los archivos que tú adjuntas manualmente en el chat, o el correo o la reunión que tienes abierta en Outlook y Teams.",
         "No accede automáticamente a tu correo, Teams, SharePoint ni OneDrive (Microsoft Graph / Work IQ)."
       ]
     },
@@ -198,7 +217,7 @@
       "label": "§2 Los niveles de Copilot",
       "criteria": [
         "La licencia Premium integra Copilot dentro de Word, Excel, PowerPoint, Outlook y Teams con acceso a tus datos laborales.",
-        "Work IQ es la capa de inteligencia organizacional (basada en Microsoft Graph) que conecta correos, reuniones, chats y documentos respetando tus permisos."
+        "Work IQ es la capa de inteligencia organizacional (basada en Microsoft Graph) que conecta correos, reuniones, chats y documentos respetando tus permisos; en Premium se puede activar o desactivar."
       ]
     },
     "3": {
@@ -220,8 +239,8 @@
       "anchor": "capitulo-4",
       "label": "§4 Qué tareas rinden y cuáles no",
       "criteria": [
-        "Mejoraron tareas de redacción de borradores, síntesis de reuniones/correos y búsqueda de información (~26 min/día promedio).",
-        "No mejoraron o empeoraron tareas de precisión numérica en Excel complejo, decisiones finales o análisis sin contexto donde corregir costó más que hacerlo directo."
+        "En los informes del Reino Unido mejoraron la redacción de borradores, los resúmenes y las minutas, y la búsqueda de información (ahorro autoinformado de unos 26 min/día en el piloto de 20.000 funcionarios).",
+        "En el piloto del Departamento de Negocios y Comercio, el análisis en Excel salió más lento y de peor calidad, y las presentaciones, más rápidas pero de peor calidad."
       ]
     },
     "6": {
@@ -240,10 +259,10 @@
       ]
     },
     "8": {
-      "anchor": "capitulo-4",
-      "label": "§4 Qué tareas rinden y cuáles no",
+      "anchor": "capitulo-5",
+      "label": "§5 Documentar un flujo",
       "criteria": [
-        "Nombrar los cuatro elementos de Microsoft: Objetivo (qué quieres), Contexto (por qué/para quién), Fuentes (qué información usar) y Expectativas (tono, largo y formato), aplicados al correo de seguimiento."
+        "Nombrar los cuatro elementos de Microsoft: Objetivo (qué quieres), Contexto (para qué y para quién), Fuentes (qué información usar) y Expectativas (formato, largo y tono), aplicados al correo de seguimiento."
       ]
     },
     "9": {
@@ -254,10 +273,11 @@
       ]
     },
     "10": {
-      "anchor": "capitulo-5",
-      "label": "§5 Documentar un flujo",
+      "anchor": "capitulo-6",
+      "label": "§6 Tres flujos de ejemplo",
       "criteria": [
-        "Recorrer los 7 campos del flujo: objetivo, disparador/frecuencia, insumos y clasificación de datos, pasos con IA, verificación humana obligatoria, salida/destinatario y métrica de ahorro neto/calidad."
+        "Recorrer los 7 campos de la ficha: tarea y frecuencia, herramienta y licencia, entrada y clasificación del dato, prompt, revisión, medición (sin IA, con IA y corrección) y riesgos.",
+        "Para una pre-lectura de comité, cotejar cada cifra y cada nombre con las fuentes y reescribir tú las conclusiones; los insumos reales serían confidenciales y no se usan para practicar."
       ]
     }
   }

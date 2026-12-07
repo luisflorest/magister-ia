@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h1 d-h1">
+  <title id="t-h1">Un modelo de lenguaje predice el siguiente fragmento de texto</title>
+  <desc id="d-h1">Composición editorial en marfil, azul marino y verde petróleo. Arriba, una frase dividida en fragmentos: El, cliente, pidió, la, tarjeta, y, luego, la. Un arco rotulado Atención une el último «la» con «tarjeta». Abajo, cuatro candidatos para el siguiente fragmento con probabilidades de ejemplo: bloqueó 62 por ciento, cerró 18, activó 12 y perdió 8. A la derecha, un recuadro explica que se elige «bloqueó», se suma al texto y el ciclo se repite, y un segundo recuadro recuerda que tú verificas antes de usar la respuesta.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .chip { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .chip-n { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; }
+      .chip-q { fill: none; stroke: #9e481a; stroke-width: 1.8; stroke-dasharray: 6 5; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .tok { font: 600 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .h2 { font: 700 18px Georgia, "Times New Roman", serif; fill: #fffdf8; }
+      .on-dark { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #e8f4f2; }
+      .track { fill: #ebe4d6; }
+    </style>
+    <marker id="ah-h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9e481a"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="52">SEMANA 1 · CÓMO FUNCIONA UN LLM</text>
+
+  <!-- Atención -->
+  <path d="M 650 136 Q 535 66 420 136" fill="none" stroke="#0d736f" stroke-width="4" stroke-linecap="round"/>
+  <text class="lbl-t" x="535" y="92" text-anchor="middle">Atención</text>
+
+  <!-- Frase en fragmentos -->
+  <rect class="chip" x="44" y="144" width="52" height="40" rx="10"/>
+  <text class="tok" x="70" y="170" text-anchor="middle">El</text>
+  <rect class="chip" x="108" y="144" width="96" height="40" rx="10"/>
+  <text class="tok" x="156" y="170" text-anchor="middle">cliente</text>
+  <rect class="chip" x="216" y="144" width="80" height="40" rx="10"/>
+  <text class="tok" x="256" y="170" text-anchor="middle">pidió</text>
+  <rect class="chip" x="308" y="144" width="52" height="40" rx="10"/>
+  <text class="tok" x="334" y="170" text-anchor="middle">la</text>
+  <rect class="chip-n" x="372" y="144" width="96" height="40" rx="10"/>
+  <text class="tok" x="420" y="170" text-anchor="middle">tarjeta</text>
+  <rect class="chip" x="480" y="144" width="40" height="40" rx="10"/>
+  <text class="tok" x="500" y="170" text-anchor="middle">y</text>
+  <rect class="chip" x="532" y="144" width="80" height="40" rx="10"/>
+  <text class="tok" x="572" y="170" text-anchor="middle">luego</text>
+  <rect class="chip-n" x="624" y="144" width="52" height="40" rx="10"/>
+  <text class="tok" x="650" y="170" text-anchor="middle">la</text>
+  <rect class="chip-q" x="688" y="144" width="60" height="40" rx="10"/>
+  <text class="lbl" x="718" y="170" text-anchor="middle">?</text>
+
+  <!-- Candidatos -->
+  <text class="lbl" x="44" y="236">Siguientes fragmentos posibles</text>
+
+  <text class="tok" x="44" y="278">bloqueó</text>
+  <rect class="track" x="150" y="256" width="330" height="28" rx="6"/>
+  <rect x="150" y="256" width="260" height="28" rx="6" fill="#0d736f"/>
+  <text class="lbl-t" x="490" y="278">62 %</text>
+
+  <text class="tok" x="44" y="318">cerró</text>
+  <rect class="track" x="150" y="296" width="330" height="28" rx="6"/>
+  <rect x="150" y="296" width="76" height="28" rx="6" fill="#8d9eab"/>
+  <text class="sub" x="490" y="318">18 %</text>
+
+  <text class="tok" x="44" y="358">activó</text>
+  <rect class="track" x="150" y="336" width="330" height="28" rx="6"/>
+  <rect x="150" y="336" width="50" height="28" rx="6" fill="#8d9eab"/>
+  <text class="sub" x="490" y="358">12 %</text>
+
+  <text class="tok" x="44" y="398">perdió</text>
+  <rect class="track" x="150" y="376" width="330" height="28" rx="6"/>
+  <rect x="150" y="376" width="34" height="28" rx="6" fill="#8d9eab"/>
+  <text class="sub" x="490" y="398">8 %</text>
+
+  <!-- Elección -->
+  <line x1="718" y1="238" x2="718" y2="194" stroke="#9e481a" stroke-width="3" marker-end="url(#ah-h1)"/>
+  <rect x="560" y="246" width="316" height="106" rx="12" fill="#142236"/>
+  <text class="h2" x="580" y="278">Se elige «bloqueó»</text>
+  <text class="on-dark" x="580" y="306">y se suma al texto.</text>
+  <text class="on-dark" x="580" y="332">Luego el ciclo se repite.</text>
+
+  <rect x="560" y="364" width="316" height="44" rx="12" fill="#d8f0eb" stroke="#0d736f" stroke-width="1.6"/>
+  <circle cx="586" cy="386" r="12" fill="#0d736f"/>
+  <path d="M 580 386 L 585 391 L 593 381" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl-t" x="608" y="392">Tú verificas antes de usar</text>
+
+  <line x1="44" y1="436" x2="876" y2="436" stroke="#d5cfc2" stroke-width="2"/>
+  <text class="sub" x="44" y="472">Probabilidades de ejemplo, no medidas de un modelo real.</text>
+</svg>

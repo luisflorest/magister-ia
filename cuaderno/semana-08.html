@@ -90,7 +90,7 @@
   <p>El 01-02-2026, Koi informó que encontró 341 skills maliciosas entre las 2.857 que revisó. El 16-02-2026 actualizó el recuento a 824 maliciosas tras ampliar la revisión a más de 10.700 skills. <a href="https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/">Informe de Koi sobre ClawHavoc</a>.</p>
   <p>OWASP publicó su Top 10 de riesgos para aplicaciones agénticas el 09-12-2025. <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 para aplicaciones agénticas</a>.</p>
   <p>La NCG 538 de la CMF entró en vigor el 01-08-2025. Las exigencias de autenticación reforzada obligatoria rigen desde el 01-08-2026, con las excepciones de la NCG 568. <a href="https://www.cmfchile.cl/portal/normativa/624/w4-article-106921.html">NCG 538 de la CMF</a>.</p>
-  <p>La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de la Ley 21.719. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley 21.855 en LeyChile</a>.</p>
+  <p>La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de la Ley 21.719. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial del 23-11-2026</a>.</p>
 </div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
@@ -214,11 +214,11 @@
   </button>
   <div class="yt-meta">
     <strong>¿Qué es OPENCLAW? | Computer Hoy</strong>
-    <p>audio original en español; explica qué es OpenClaw en pocos minutos. La pantalla no se verificó. Ojo: es del 08-02-2026 y usa nombres antiguos (Clawdbot y Moltbot), y los comandos y la versión pueden haber cambiado</p>
+    <p>audio en español según su título y su descripción; explica qué es OpenClaw en pocos minutos. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: una presentadora con rótulos en español sobre los riesgos para la información privada. No se vio la interfaz de OpenClaw y el audio no se pudo escuchar. Ojo: es del 08-02-2026 y usa nombres antiguos (Clawdbot y Moltbot), y los comandos y la versión pueden haber cambiado</p>
   </div>
 </div>
 <h3 id="capitulo-2-2">2.2 Las piezas de OpenClaw</h3>
-<p>OpenClaw es la estructura que conecta un modelo con canales de mensajería, archivos y herramientas. Su documentación lo define como un Gateway, una pasarela de mensajería autoalojada y de código abierto, con licencia MIT, que enlaza aplicaciones como Discord, WhatsApp, Telegram, Slack, Matrix, Signal e iMessage con un agente. Autoalojado significa que corre en un equipo que tú controlas.</p>
+<p>OpenClaw es la estructura que conecta un modelo con canales de mensajería, archivos y herramientas. Su documentación lo define como un Gateway, una pasarela de mensajería autoalojada y de código abierto, con licencia MIT (una licencia de código abierto permisiva), que enlaza aplicaciones como Discord, WhatsApp, Telegram, Slack, Matrix, Signal e iMessage con un agente. Autoalojado significa que corre en un equipo que tú controlas.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w08-2">
   <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Qué implica para ti&#39;;">
     <caption id="tbl-w08-2">Tabla 2. Las piezas de OpenClaw</caption>
@@ -240,7 +240,7 @@
 </figure>
 <h3 id="capitulo-2-3">2.3 Qué cambia respecto de la semana 7</h3>
 <p>En la semana 7 revisaste los permisos de agentes de programación. Para el resumen diario, decide también quién podrá darle instrucciones por el canal de pruebas.</p>
-<p>Si lo dejas encendido, OpenClaw puede recibir instrucciones por chat y actuar sin que estés presente. Según su documentación, por defecto ejecuta comandos en el equipo sin pedir aprobación y con el sandbox apagado. El sandbox es el entorno aislado donde pueden ejecutarse las herramientas. Define esos límites antes de dejarlo trabajando.</p>
+<p>Si lo dejas encendido, OpenClaw puede recibir instrucciones por chat y actuar sin que estés presente. Según su documentación, por defecto ejecuta comandos en el equipo sin pedir aprobación y con el sandbox (el entorno aislado donde pueden ejecutarse las herramientas) apagado. Define esos límites antes de dejarlo trabajando.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿qué revisarías sobre el canal de pruebas y los permisos del agente antes de dejar que prepare el resumen sin supervisión?</p>
@@ -283,14 +283,14 @@
 <p>OpenClaw parte del supuesto de que quienes operan el Gateway confían entre sí. Revisa quién tiene acceso al canal de pruebas y qué instrucciones puede dar desde ahí.</p>
 <h3 id="capitulo-3-2">3.2 Un límite de confianza por Gateway</h3>
 <p>La guía de seguridad establece un límite de confianza por Gateway. Cada Gateway sirve a una persona o a un equipo cuyos miembros confían entre sí. Si hay niveles de confianza distintos, la guía indica separar Gateways y credenciales, idealmente con cuentas del sistema operativo o equipos distintos.</p>
-<p>Una inyección de prompts ocurre cuando el agente interpreta como instrucción un contenido que debía procesar. Según el archivo SECURITY.md, el proyecto normalmente excluye de los reportes de fallos las inyecciones que no traspasan un límite de seguridad. También suele excluir el uso intencional de funciones locales por alguien de confianza, los plugins maliciosos que esa persona instala y el uso de un mismo Gateway por personas que desconfían entre sí.</p>
+<p>Una inyección de prompts (instrucciones escritas para el modelo) ocurre cuando el agente interpreta como instrucción un contenido que debía procesar. Según el archivo SECURITY.md, el proyecto normalmente excluye de los reportes de fallos las inyecciones que no traspasan un límite de seguridad. También suele excluir el uso intencional de funciones locales por alguien de confianza, los plugins maliciosos que esa persona instala y el uso de un mismo Gateway por personas que desconfían entre sí.</p>
 <h3 id="capitulo-3-3">3.3 Auditar la configuración</h3>
 <p>OpenClaw trae un comando para revisar tu configuración: openclaw security audit. Este comando devuelve hallazgos identificados por un checkId, un código que nombra cada comprobación. Con --deep agrega sondeos del Gateway y análisis de código de plugins y skills. Revisa, entre otras cosas, uso multiusuario, exec sin sandbox, plugins permisivos, comandos peligrosos de nodos y intermediarios de red (proxies) expuestos.</p>
 <p>Existe la opción security.audit.suppressions para silenciar hallazgos. Úsala con cuidado: silenciar un aviso deja intacta la configuración que lo motivó.</p>
 <p>Caso ficticio: Tomás, analista del Banco Andino (ficticio), prepara en su computador personal un Gateway de prueba sin cuentas reales. Corre la auditoría y obtiene dos hallazgos: exec sin aislamiento y un canal de chat abierto a cualquier contacto. Antes de seguir, anota ambos en su lista de límites y decide no encender el agente hasta resolverlos.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si OpenClaw ejecuta comandos sin aprobación por defecto y SECURITY.md normalmente excluye de los reportes un plugin malicioso que decidiste instalar, ¿quién debe poner los límites y con qué comando revisas si quedaron bien?</p>
+  <div class="details-body"><p>Si OpenClaw ejecuta comandos sin aprobación por defecto y SECURITY.md normalmente excluye de los reportes un plugin malicioso que decidiste instalar, ¿quién debe poner los límites y con qué comando revisas si quedaron bien?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Según la documentación, los valores por defecto dejan exec sin aprobación y SECURITY.md normalmente no trata como fallo un plugin malicioso instalado por el operador. Por eso los límites los pones tú, y para comprobarlos corres openclaw security audit (con --deep para más análisis).</p></div>
@@ -375,16 +375,16 @@
   </button>
   <div class="yt-meta">
     <strong>OpenClaw es PELIGROSO si no hacés esto antes (6 pasos de seguridad) | Donweb Cloud</strong>
-    <p>audio original en español (rioplatense); mira solo los capítulos de riesgos, sandbox, políticas de herramientas, entorno controlado y auditoría (00:00–07:47). La pantalla no se verificó. Ojo: incluye promoción y cupón de hosting, es del 27-03-2026 y los comandos pueden haber cambiado</p>
+    <p>audio en español (rioplatense) según su título y descripción; mira solo los capítulos de riesgos, sandbox, políticas de herramientas, entorno controlado y auditoría (00:00–07:47). Pantalla comprobada el 07-12-2026 en tres fotogramas sueltos: solo se ve al presentador a cámara; no se pudo comprobar que muestre comandos ni pantallas de OpenClaw, así que tómalo como explicación hablada. Ojo: incluye promoción y cupón de hosting, es del 27-03-2026 y los comandos pueden haber cambiado</p>
   </div>
 </div>
 <h3 id="capitulo-4-3">4.3 Windows y aislamiento</h3>
-<p>Windows Hub es la aplicación de escritorio recomendada, con una versión hecha en Tauri (otra tecnología para aplicaciones de escritorio) como alternativa. También hay una interfaz de línea de comandos y un Gateway nativos, además de WSL2, un entorno para ejecutar Linux dentro de Windows. Cuando el equipo lo admite, Windows Hub recomienda el Gateway local nativo en una sesión separada de la que usas en Windows. Si esa capacidad falla o no se puede verificar, recomienda WSL.</p>
+<p>Windows Hub es la aplicación de escritorio recomendada, con una versión hecha en Tauri (otra tecnología para aplicaciones de escritorio) como alternativa. También hay una interfaz de línea de comandos y un Gateway nativos, además de WSL2 (Windows Subsystem for Linux), un entorno para ejecutar Linux dentro de Windows. Cuando el equipo lo admite, Windows Hub recomienda el Gateway local nativo en una sesión separada de la que usas en Windows. Si esa capacidad falla o no se puede verificar, recomienda WSL.</p>
 <p>Para las sesiones alojadas en nodos, OpenClaw admite el aislamiento por contenedores (compartimentos que separan un programa del resto del equipo) en Linux y macOS y excluye Windows nativo. Para aislar las herramientas, la guía de sandbox tiene su propia matriz de entornos de ejecución; revísala el día que configures el tuyo, porque cambia con frecuencia.</p>
 <p>Caso ficticio: Paula, ejecutiva del Banco Andino (ficticio), prueba OpenClaw en su notebook personal con Windows. Deja el Gateway en una sesión separada y exige aprobación para exec. Antes de autorizar el resumen diario con datos ficticios, comprueba dónde correrán los comandos.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si activas las aprobaciones de exec pero dejas el sandbox apagado, ¿qué riesgo reduces, cuál sigue abierto y cómo podrías limitar el alcance de un comando aprobado por error?</p>
+  <div class="details-body"><p>Si activas las aprobaciones de exec pero dejas el sandbox apagado, ¿qué riesgo reduces, cuál sigue abierto y cómo podrías limitar el alcance de un comando aprobado por error?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Las aprobaciones reducen la ejecución accidental, pero un comando aprobado por error puede abrir los archivos a los que tenga acceso. Con el sandbox apagado ese riesgo sigue abierto; para limitarlo, activa el sandbox y el aislamiento del equipo.</p></div>
@@ -407,18 +407,18 @@
 
 <h3 id="capitulo-5-1">5.1 ClawHub y qué verifica</h3>
 <p>Una skill es un paquete de instrucciones y archivos que amplía lo que el agente sabe hacer, por ejemplo resumir un tipo de documento o consultar un servicio. La cadena de suministro abarca a quienes crean y distribuyen la skill y los componentes que recibes al instalarla. En un agente con exec sin aprobación por defecto, una skill maliciosa puede inducir al agente a ejecutar un comando con los permisos de su cuenta.</p>
-<p>OpenClaw maneja las skills con el comando openclaw skills, que permite listar, ver información, comprobar, buscar, instalar y verificar. Puede instalar desde ClawHub, el registro público de skills, y también desde Git o carpetas locales. Si la política de instalación (security.installPolicy) emite una advertencia en una consola donde puedes responder, el programa muestra los hallazgos y te pide escribir el nombre de la skill para confirmar.</p>
+<p>OpenClaw maneja las skills con el comando openclaw skills, que permite listar, ver información, comprobar, buscar, instalar y verificar. Puede instalar desde ClawHub, el registro público de skills, y también desde Git (sistema de control de versiones) o carpetas locales. Si la política de instalación (security.installPolicy) emite una advertencia en una consola donde puedes responder, el programa muestra los hallazgos y te pide escribir el nombre de la skill para confirmar.</p>
 <p>ClawHub publica el estado de auditoría y el nivel de riesgo. Los hallazgos van desde informativos (Info) hasta críticos (Critical). La documentación advierte que una auditoría favorable por sí sola no garantiza que sea seguro instalar la skill.</p>
 <p>El comando openclaw skills verify consulta la información de verificación del registro. Para comprobar si un archivo local conserva su contenido original, puedes comparar su huella digital (hash) con una de referencia confiable. El comando no calcula esa huella de los archivos que hoy tienes en tu disco.</p>
-<div class="yt-facade" data-yt-id="VcZdigfaYdQ" data-yt-title="Skills de OpenClaw y ClawHub | Mente Sintética" data-nosnippet data-tts-skip="true">
-  <button type="button" class="yt-trigger" aria-label="Reproducir video: Skills de OpenClaw y ClawHub | Mente Sintética">
+<div class="yt-facade" data-yt-id="VcZdigfaYdQ" data-yt-title="Skills de OpenClaw: instalar, verificar y crear SKILL.md | Mente Sintética" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Skills de OpenClaw: instalar, verificar y crear SKILL.md | Mente Sintética">
     <img src="https://i.ytimg.com/vi/VcZdigfaYdQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
     <span class="yt-duration">Español · unos 17 min</span>
   </button>
   <div class="yt-meta">
-    <strong>Skills de OpenClaw y ClawHub | Mente Sintética</strong>
-    <p>audio en español sobre qué son las skills, cómo se organizan y cómo instalarlas y verificarlas. No trae capítulos y su pantalla no se verificó; míralo con la regla del apunte de revisar antes de instalar</p>
+    <strong>Skills de OpenClaw: instalar, verificar y crear SKILL.md | Mente Sintética</strong>
+    <p>texto y diapositivas en español sobre qué son las skills, cómo se organizan y cómo instalarlas y verificarlas. Pantalla comprobada el 07-12-2026: son diapositivas (36 láminas, con el rótulo &quot;Recreación basada en la documentación oficial&quot;) y no capturas de OpenClaw en uso; el audio no se pudo escuchar. El título del video cambió a &quot;Guía recreada&quot;. No trae capítulos; míralo con la regla del apunte de revisar antes de instalar</p>
   </div>
 </div>
 <h3 id="capitulo-5-2">5.2 Lo que encontraron Koi y Unit 42</h3>
@@ -434,7 +434,7 @@
       <tr><th scope="row">¿Quién la publica?</th><td>Ficha en ClawHub</td><td>Publicación sin historial o de identidad dudosa</td></tr>
       <tr><th scope="row">¿Qué dice la auditoría?</th><td>Estado, nivel de riesgo y hallazgos</td><td>Hallazgos altos o críticos, o auditoría pendiente</td></tr>
       <tr><th scope="row">¿Qué pide ejecutar?</th><td>Información de la skill</td><td>Descargas externas o comandos que no calzan con su propósito</td></tr>
-      <tr><th scope="row">¿Pide credenciales?</th><td>Instrucciones de la skill</td><td>Claves, tokens o acceso a cuentas</td></tr>
+      <tr><th scope="row">¿Pide credenciales?</th><td>Instrucciones de la skill</td><td>Claves, tokens (códigos de acceso) o acceso a cuentas</td></tr>
       <tr><th scope="row">¿La necesitas?</th><td>Tu lista de límites</td><td>Lo mismo se logra sin instalar nada</td></tr>
     </tbody>
   </table>
@@ -443,7 +443,7 @@
 <p>En el caso de Felipe, el resumen queda en un canal de prueba. Mantén las pruebas en tu computador personal y usa solo datos ficticios.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>una skill aparece en ClawHub con auditoría aprobada y openclaw skills verify no muestra problemas. ¿Por qué eso no basta para confiar en ella y qué revisarías antes de decidir?</p>
+  <div class="details-body"><p>Una skill aparece en ClawHub con auditoría aprobada y openclaw skills verify no muestra problemas. ¿Por qué eso no basta para confiar en ella y qué revisarías antes de decidir?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Que una auditoría sea favorable no garantiza que sea seguro instalar la skill, y openclaw skills verify no calcula el hash de tus archivos locales. Revisa quién la publica, qué pide ejecutar, si pide credenciales y si de verdad la necesitas.</p></div>
@@ -506,11 +506,11 @@
 </div>
 <p>Ningún diseño gana siempre. Conviene usar más de un agente en tareas valiosas con mucha paralelización, herramientas complejas o datos que superan una ventana de contexto, la memoria activa de una sesión. No conviene cuando todos comparten el mismo contexto o hay muchas dependencias entre pasos, como en la mayoría de las tareas de programación, porque hoy no coordinan bien en tiempo real.</p>
 <h3 id="capitulo-6-3">6.3 Fallas en cascada</h3>
-<p>Encadenar agentes introduce el riesgo ASI08 Cascading Failures (OWASP 2026): una sola falla (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) se propaga entre agentes autónomos y salta controles humanos paso a paso. Así se materializan los errores acumulativos que advierte Anthropic.</p>
+<p>Encadenar agentes introduce el riesgo ASI08 Cascading Failures (fallas en cascada) del OWASP (Open Worldwide Application Security Project, proyecto abierto de seguridad de aplicaciones) para 2026: una sola falla (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) se propaga entre agentes autónomos y salta controles humanos paso a paso. Así se materializan los errores acumulativos que advierte Anthropic.</p>
 <p>En un caso ficticio en Banco Andino, probado en computador personal con datos inventados, un agente reúne noticias, otro cruza cifras y un tercero redacta. Si el primero inventa un dato por alucinación, el segundo lo acepta y el tercero lo entrega como cierto.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>para revisar un contrato estándar con cinco cláusulas fijas y bajo presupuesto de tokens, ¿conviene un sistema multiagente o un workflow, y por qué?</p>
+  <div class="details-body"><p>Para revisar un contrato estándar con cinco cláusulas fijas y bajo presupuesto de tokens, ¿conviene un sistema multiagente o un workflow, y por qué?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un contrato estándar con cinco cláusulas fijas es una tarea de pasos estables y repetitivos. Compara el costo en tokens y la predictibilidad de un workflow con lo que aporta un sistema multiagente, que usa cerca de 15 veces los tokens de un chat.</p></div>
@@ -535,7 +535,7 @@
 <p>Un chat solo responde texto, pero un agente autónomo lee archivos, corre comandos y encadena acciones. Para ordenar estas amenazas, OWASP publicó el 09-12-2025 el marco OWASP Top 10 for Agentic Applications for 2026, revisado por pares. Complementa al OWASP GenAI LLM Top 10 2026 (03-08-2026), donde figuran LLM01:2026 Prompt Injection, engaño por instrucciones ocultas en texto, y LLM03:2026 Excessive Agency, atribuciones excesivas dadas al modelo.</p>
 <p>Piensa en un caso ficticio de Banco Andino: en tu computador personal pruebas un agente unido a un chat de prueba por un Gateway, la puerta de enlace entre mensajes y herramientas. Si el agente lee un documento manipulado, el riesgo alcanza archivos, comandos y credenciales.</p>
 <h3 id="capitulo-7-2">7.2 De cada riesgo a su control</h3>
-<p>La tabla mapea los diez riesgos agénticos con su nombre oficial en inglés, efecto y control. Aquí, skill es un paquete que amplía funciones del agente, ClawHub es el registro de skills en OpenClaw, exec corre comandos en el equipo anfitrión (host), una API conecta programas entre sí, MCP es un estándar para conectar herramientas externas al agente y RCE significa ejecución remota de código.</p>
+<p>La tabla mapea los diez riesgos agénticos con su nombre oficial en inglés, efecto y control. Aquí, skill es un paquete que amplía funciones del agente, ClawHub es el registro de skills en OpenClaw, exec corre comandos en el equipo anfitrión (host), una API (interfaz de programación de aplicaciones) conecta programas entre sí, MCP (Model Context Protocol) es un estándar para conectar herramientas externas al agente y RCE significa ejecución remota de código.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w08-8">
   <table style="--label-2:&#39;Qué ocurre&#39;;--label-3:&#39;Control aplicado&#39;;">
     <caption id="tbl-w08-8">Tabla 8. Los diez riesgos agénticos de OWASP y su control</caption>
@@ -563,7 +563,7 @@
 <p>El otro riesgo es ASI09 Human-Agent Trust Exploitation. Por su fluidez verbal o antropomorfismo, el agente proyecta certeza y lleva a aprobar acciones sin verificarlas. Como gestor, exige siempre la fuente original antes de autorizar.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si un agente guarda hoy un dato manipulado en sus notas y mañana lo usa con tono seguro para recomendarte una acción, ¿qué dos riesgos OWASP se combinan?</p>
+  <div class="details-body"><p>Si un agente guarda hoy un dato manipulado en sus notas y mañana lo usa con tono seguro para recomendarte una acción, ¿qué dos riesgos OWASP se combinan?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Se combinan un riesgo de memoria y uno de confianza: datos manipulados que persisten entre sesiones y un agente que proyecta certeza para que apruebes sin verificar. Ubica ASI06 y ASI09 en la tabla del capítulo.</p></div>
@@ -650,7 +650,7 @@
 </ul>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si el agente matinal publica un titular manipulado y corre comandos no previstos, ¿qué detienes primero y qué revocas antes de volver a encenderlo?</p>
+  <div class="details-body"><p>Si el agente matinal publica un titular manipulado y corre comandos no previstos, ¿qué detienes primero y qué revocas antes de volver a encenderlo?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Primero se corta la actividad: detén el Gateway, desconecta los nodos y desactiva la tarea programada. Antes de reiniciar, revoca la credencial de prueba, anota el incidente con su evidencia, limpia la memoria por posible contaminación y vuelve a auditar.</p></div>
@@ -673,7 +673,7 @@
 
 <h3 id="capitulo-9-1">9.1 La pregunta del comité</h3>
 <p>Cuando alguien propone un agente autónomo en un comité, no partas preguntando qué modelo usa. Parte por la pregunta de gobierno: qué es lo peor que puede hacer con los permisos que tiene y quién se entera si ocurre.</p>
-<p>Un agente conectado con un Gateway (la pieza que enlaza la mensajería con el agente de IA) y sin sandbox (un entorno aislado que limita lo que toca en el equipo) puede actuar por su cuenta. Sin aprobación previa, un error o texto engañoso puede exponer archivos o enviar mensajes externos.</p>
+<p>Un agente conectado con un Gateway (la pieza que enlaza la mensajería con el agente de inteligencia artificial, IA) y sin sandbox (un entorno aislado que limita lo que toca en el equipo) puede actuar por su cuenta. Sin aprobación previa, un error o texto engañoso puede exponer archivos o enviar mensajes externos.</p>
 <p>Ante cualquier propuesta de agente autónomo, pregunta cuatro cosas:</p>
 <ul>
 <li>Qué permisos y credenciales (llaves o claves de acceso) tiene desde el inicio.</li>
@@ -976,9 +976,9 @@
     <summary>Videos <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.youtube.com/watch?v=T2lbVITR_gs">¿Qué es OPENCLAW? | Computer Hoy</a> <span class="bib-tag">Video en la lectura</span><p>audio original en español; explica qué es OpenClaw en pocos minutos. La pantalla no se verificó. Ojo: es del 08-02-2026 y usa nombres antiguos (Clawdbot y Moltbot), y los comandos y la versión pueden haber cambiado</p></li>
-  <li><a href="https://www.youtube.com/watch?v=iplaD_gBy_w">OpenClaw es PELIGROSO si no hacés esto antes (6 pasos de seguridad) | Donweb Cloud</a> <span class="bib-tag">Video en la lectura</span><p>audio original en español (rioplatense); mira solo los capítulos de riesgos, sandbox, políticas de herramientas, entorno controlado y auditoría (00:00–07:47). La pantalla no se verificó. Ojo: incluye promoción y cupón de hosting, es del 27-03-2026 y los comandos pueden haber cambiado</p></li>
-  <li><a href="https://www.youtube.com/watch?v=VcZdigfaYdQ">Skills de OpenClaw y ClawHub | Mente Sintética</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre qué son las skills, cómo se organizan y cómo instalarlas y verificarlas. No trae capítulos y su pantalla no se verificó; míralo con la regla del apunte de revisar antes de instalar</p></li>
+  <li><a href="https://www.youtube.com/watch?v=T2lbVITR_gs">¿Qué es OPENCLAW? | Computer Hoy</a> <span class="bib-tag">Video en la lectura</span><p>audio en español según su título y su descripción; explica qué es OpenClaw en pocos minutos. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: una presentadora con rótulos en español sobre los riesgos para la información privada. No se vio la interfaz de OpenClaw y el audio no se pudo escuchar. Ojo: es del 08-02-2026 y usa nombres antiguos (Clawdbot y Moltbot), y los comandos y la versión pueden haber cambiado</p></li>
+  <li><a href="https://www.youtube.com/watch?v=iplaD_gBy_w">OpenClaw es PELIGROSO si no hacés esto antes (6 pasos de seguridad) | Donweb Cloud</a> <span class="bib-tag">Video en la lectura</span><p>audio en español (rioplatense) según su título y descripción; mira solo los capítulos de riesgos, sandbox, políticas de herramientas, entorno controlado y auditoría (00:00–07:47). Pantalla comprobada el 07-12-2026 en tres fotogramas sueltos: solo se ve al presentador a cámara; no se pudo comprobar que muestre comandos ni pantallas de OpenClaw, así que tómalo como explicación hablada. Ojo: incluye promoción y cupón de hosting, es del 27-03-2026 y los comandos pueden haber cambiado</p></li>
+  <li><a href="https://www.youtube.com/watch?v=VcZdigfaYdQ">Skills de OpenClaw: instalar, verificar y crear SKILL.md | Mente Sintética</a> <span class="bib-tag">Video en la lectura</span><p>texto y diapositivas en español sobre qué son las skills, cómo se organizan y cómo instalarlas y verificarlas. Pantalla comprobada el 07-12-2026: son diapositivas (36 láminas, con el rótulo &quot;Recreación basada en la documentación oficial&quot;) y no capturas de OpenClaw en uso; el audio no se pudo escuchar. El título del video cambió a &quot;Guía recreada&quot;. No trae capítulos; míralo con la regla del apunte de revisar antes de instalar</p></li>
       </ul>
     </div>
   </details>
@@ -1027,7 +1027,7 @@
     <summary>Normativa chilena <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Biblioteca del Congreso Nacional. Ley 21.855 (23-11-2026) y entrada en vigencia de la Ley 21.719. Español.</a><p>Fija la fecha de vigencia de la ley de protección de datos personales.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Diario Oficial de la República de Chile (23-11-2026). Ley 21.855, que modifica la Ley 21.719. Español.</a><p>Fija la fecha de vigencia de la ley de protección de datos personales.</p></li>
       </ul>
     </div>
   </details>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-gr d-gr">
+  <title id="t-gr">Guardarraíles en cada paso del agente y una persona para lo grave</title>
+  <desc id="d-gr">Infografía editorial en marfil. Arriba, tres cajas unidas por flechas: 1 Entrada, con filtro de relevancia, filtro de seguridad y datos personales; 2 Herramienta, con riesgo bajo, medio o alto, solo lectura o escritura y si se puede deshacer; 3 Salida, con validar el resultado, sin datos personales y coherente con la tarea. Una flecha baja a una banda inferior, 4 Persona, con dos disparadores: umbral de fallos superado, cuando se agotan los reintentos, y acción de alto riesgo, como pagar, borrar o enviar. Al pie: los filtros reducen el riesgo, no lo eliminan.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .band { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-w { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-w { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="44">CAPÍTULO 6 · SUPERVISIÓN DEL AGENTE</text>
+  <text class="h1" x="44" y="78">Un filtro en cada paso y una persona para lo grave</text>
+
+  <!-- 1 Entrada -->
+  <rect class="c-n" x="44" y="104" width="250" height="136" rx="12"/>
+  <text class="lbl" x="62" y="134">1 · Entrada</text>
+  <text class="sub" x="62" y="164">Filtro de relevancia</text>
+  <text class="sub" x="62" y="190">Filtro de seguridad</text>
+  <text class="sub" x="62" y="216">Datos personales</text>
+
+  <!-- 2 Herramienta -->
+  <rect class="c-w" x="335" y="104" width="250" height="136" rx="12"/>
+  <text class="lbl-w" x="353" y="134">2 · Herramienta</text>
+  <text class="sub-w" x="353" y="164">Riesgo bajo, medio o alto</text>
+  <text class="sub-w" x="353" y="190">¿Solo lee o escribe?</text>
+  <text class="sub-w" x="353" y="216">¿Se puede deshacer?</text>
+
+  <!-- 3 Salida -->
+  <rect class="c-t" x="626" y="104" width="250" height="136" rx="12"/>
+  <text class="lbl-t" x="644" y="134">3 · Salida</text>
+  <text class="sub-t" x="644" y="164">Validar el resultado</text>
+  <text class="sub-t" x="644" y="190">Sin datos personales</text>
+  <text class="sub-t" x="644" y="216">Coherente con la tarea</text>
+
+  <!-- flechas -->
+  <line x1="298" y1="172" x2="331" y2="172" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="325,166 333,172 325,178" fill="#0d736f"/>
+  <line x1="589" y1="172" x2="622" y2="172" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="616,166 624,172 616,178" fill="#0d736f"/>
+  <line x1="460" y1="244" x2="460" y2="282" stroke="#9e481a" stroke-width="2"/>
+  <polygon points="454,276 460,286 466,276" fill="#9e481a"/>
+
+  <!-- 4 Persona -->
+  <rect class="band" x="44" y="290" width="832" height="112" rx="12"/>
+  <text class="lbl-t" x="64" y="318">4 · Persona</text>
+  <rect class="c-n" x="64" y="330" width="392" height="58" rx="8"/>
+  <text class="lbl" x="80" y="354">Umbral de fallos superado</text>
+  <text class="sub" x="80" y="376">Reintentos agotados: escala a una persona</text>
+  <rect class="c-w" x="468" y="330" width="392" height="58" rx="8"/>
+  <text class="lbl-w" x="484" y="354">Acción de alto riesgo</text>
+  <text class="sub-w" x="484" y="376">Pagar, borrar, enviar: decide una persona</text>
+
+  <text class="sub" x="44" y="436">Los filtros reducen el riesgo; no lo eliminan.</text>
+</svg>

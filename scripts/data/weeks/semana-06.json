@@ -128,6 +128,14 @@
         "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"skill-auditor\" aria-labelledby=\"sim-audit-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Auditor de Skills (Cap. 7.2)</span>\n  <h3 id=\"sim-audit-title\">Evalúa 3 skills ficticios contra la lista de auditoría de 10 preguntas</h3>\n  <p class=\"lab-prompt\">Selecciona un skill, revisa su manifiesto y responde Sí / No / No sé a cada pregunta. El sistema compara tus respuestas con las correctas, explica discrepancias y calcula el veredicto (Aprobar / Corregir / Bloquear) según las reglas mostradas en el desplegable.</p>\n  <div class=\"lab-controls\" style=\"margin-block-end:1rem;\">\n    <label for=\"audit-skill\">Skill a auditar: </label>\n    <select id=\"audit-skill\" data-audit-skill style=\"flex:1 1 14rem; min-inline-size:12rem; padding:0.4rem 0.6rem; font:inherit; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--bg-surface);\"></select>\n  </div>\n  <div style=\"display:grid; gap:1rem; grid-template-columns:1fr; margin-block-end:1rem;\">\n    <details open style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Manifiesto del skill</summary>\n      <div id=\"audit-manifest\" data-audit-manifest style=\"margin-block-start:0.5rem;\"></div>\n    </details>\n    <details open style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Lista de auditoría (10 preguntas)</summary>\n      <div id=\"audit-questions\" data-audit-questions style=\"margin-block-start:0.5rem;\"></div>\n    </details>\n  </div>\n  <div id=\"audit-verdict\" data-audit-verdict role=\"status\" aria-live=\"polite\" style=\"margin-block-end:1rem;\"></div>\n  <div style=\"margin-block-end:1rem;\">\n    <strong style=\"display:block; margin-block-end:0.5rem;\">Puntaje y veredicto esperado</strong>\n    <div id=\"audit-score\" data-audit-score style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono);\"></div>\n  </div>\n  <details id=\"audit-rules\" data-audit-rules style=\"margin-block-end:1rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650; color:var(--ink-primary);\">Reglas de veredicto (mostrar/ocultar)</summary>\n    <div style=\"margin-block-start:0.5rem; font-size:0.9rem; line-height:1.6;\">\n      <ul style=\"margin:0; padding-inline-start:1.25rem;\">\n        <li>Cualquier <strong>\"No\" en preguntas 3, 4 o 5 (críticas)</strong> ⇒ <strong>Bloquear</strong></li>\n        <li><strong>3 o más \"No\" en preguntas no críticas</strong> (1, 2, 6, 7, 8, 9, 10) ⇒ <strong>Corregir</strong></li>\n        <li>En otro caso ⇒ <strong>Aprobar</strong></li>\n      </ul>\n      <p style=\"margin:0.5rem 0 0; color:var(--ink-secondary); font-size:0.85rem;\">Preguntas críticas: 3 (scripts coherentes), 4 (URLs justificadas), 5 (sin fuga de datos). Cada \"No\" en ellas bloquea directamente. En las demás, se cuentan los \"No\" y con 3 o más se pide corrección.</p>\n    </div>\n  </details>\n  <p class=\"lab-feedback\" data-audit-feedback role=\"status\" aria-live=\"polite\" style=\"margin-block-start:1rem;\"></p>\n  <div style=\"margin-block-start:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-audit-copy>Copiar resultado en Markdown</button>\n  </div>\n  <div style=\"margin-block-start:1rem;\">\n    <details style=\"padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n      <pre id=\"audit-trace\" data-audit-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; word-break:break-word;\"></pre>\n    </details>\n  </div>\n</section>",
         "type": "lab"
       }
+    ],
+    "7.3": [
+      {
+        "type": "figure",
+        "file": "auditoria-veredicto",
+        "alt": "Veredicto de la auditoría de un skill: bloquear si hay algún No en las tres preguntas críticas (scripts, URLs, datos); corregir si hay tres o más No en las otras siete; aprobar en los demás casos, con un revisor distinto del autor.",
+        "caption": "El veredicto sale de un orden fijo: primero las tres preguntas críticas, luego el conteo de No en las otras siete. Nunca decide quien escribió el skill."
+      }
     ]
   },
   "controlHints": {
@@ -220,11 +228,11 @@
       ]
     }
   },
-  "verifiedDate": "06-12-2026",
+  "verifiedDate": "07-12-2026",
   "update": {
     "id": "actualizacion-w06",
     "title": "Verificación de skills, memoria de Claude Code, normas y cursos",
-    "dateLabel": "Verificación del 06-12-2026",
+    "dateLabel": "Verificación del 07-12-2026",
     "paragraphs": [
       {
         "text": "Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos.",
@@ -243,8 +251,8 @@
       {
         "text": "La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
         "source": {
-          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
-          "label": "Texto oficial en LeyChile"
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial del 23-11-2026"
         }
       },
       {
@@ -255,15 +263,22 @@
         }
       },
       {
-        "text": "Claude Academy ofrece cursos gratuitos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización.",
+        "text": "La modificación del Capítulo 20-7 de la RAN (externalización de servicios) sigue en consulta pública: la CMF la publicó el 7 de abril de 2026 por seis semanas y no encontré una versión definitiva.",
         "source": {
-          "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
-          "label": "Curso en Claude Academy"
+          "url": "https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html",
+          "label": "Comunicado de la CMF"
+        }
+      },
+      {
+        "text": "Claude Academy tiene versión en español (academy.claude.com/es) con el catálogo y los títulos de las lecciones traducidos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización, igual que Introduction to subagents y The AI-native SDLC playbook. No pude comprobar el idioma del audio de los videos.",
+        "source": {
+          "url": "https://academy.claude.com/es/courses/introduction-to-agent-skills",
+          "label": "Curso en Claude Academy (español)"
         }
       }
     ]
   },
-  "bibliographyIntro": "Recursos verificados en internet el 06-12-2026: documentación oficial de skills y de memoria de Claude Code, cursos de Claude Academy y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
-  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de skills y de memoria de Claude Code, cursos de Claude Academy y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 07-12-2026",
   "tutorReplacements": []
 }

@@ -120,7 +120,7 @@
     "3": "Si existen ambos archivos, Claude Code usa solo CLAUDE.md y deja fuera AGENTS.md. Para que considere también el otro, haz que CLAUDE.md lo importe con @AGENTS.md o cambia en /config el ajuste Project instructions.",
     "4": "El sandbox es un límite del sistema operativo que no depende de tu aprobación, así que frena al comando aunque lo hayas aceptado. Pero solo envuelve comandos de shell, no las herramientas de lectura y edición de archivos.",
     "5": "Un archivo de reglas es contexto: seguirlo es decisión del modelo en cada turno. Lo que debe cumplirse siempre va en una regla deny de los permisos o en un hook, que aplica el programa y no el modelo.",
-    "6": "Los puntos de control de /rewind cubren solo lo que Claude editó con sus herramientas de archivos, no lo que cambió un comando de shell. Lo que te permite volver atrás es git, y debías guardar el estado antes de pedir la tarea.",
+    "6": "Los puntos de control de /rewind siguen lo que Claude editó con sus herramientas de archivos; un archivo que solo cambió un comando de shell no se restaura. Lo que te permite volver atrás es git, y debías guardar el estado antes de pedir la tarea.",
     "7": "Lo que importa es la brecha entre percepción y medición: los desarrolladores creían haber ganado tiempo y los datos mostraron lo contrario. Por eso no basta fiarse de la sensación de rapidez y conviene medir tu propia tarea.",
     "8": "Un empate se informa como empate, sin desempatar a ojo. En la conclusión describe para qué situación conviene cada herramienta, apoyándote en las notas por criterio, sin declarar ganadora general."
   },
@@ -206,11 +206,11 @@
       ]
     }
   },
-  "verifiedDate": "06-12-2026",
+  "verifiedDate": "07-12-2026",
   "update": {
     "id": "actualizacion-w07",
     "title": "Verificación de herramientas, permisos y evidencia de productividad",
-    "dateLabel": "Verificación del 06-12-2026",
+    "dateLabel": "Verificación del 07-12-2026",
     "paragraphs": [
       {
         "text": "Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default.",
@@ -248,15 +248,36 @@
         }
       },
       {
+        "text": "Codex sigue en la versión 0.174.0 de su CLI (04-12-2026) y Antigravity en la app 2.38.0 (03-12-2026): figuran como las más recientes en sus páginas de cambios al reverificar.",
+        "source": {
+          "url": "https://antigravity.google/docs/changelog/",
+          "label": "Changelog de Antigravity"
+        }
+      },
+      {
+        "text": "/rewind sigue archivos que Claude editó con sus herramientas de archivos; un archivo que solo cambió un comando de shell, y la mayoría de las ediciones de subagentes, no se restauran. Para eso está git.",
+        "source": {
+          "url": "https://code.claude.com/docs/en/checkpointing",
+          "label": "Checkpointing de Claude Code"
+        }
+      },
+      {
+        "text": "El Centro de ayuda de OpenAI llama Codex Cloud (Legacy) a la versión anterior de Codex Cloud durante una transición.",
+        "source": {
+          "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+          "label": "Using Codex Cloud, Centro de ayuda de OpenAI"
+        }
+      },
+      {
         "text": "La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales.",
         "source": {
-          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
-          "label": "Texto oficial en LeyChile"
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial del 23-11-2026"
         }
       }
     ]
   },
-  "bibliographyIntro": "Recursos verificados en internet el 06-12-2026: documentación oficial de Claude Code, Codex y Antigravity, el estándar AGENTS.md, los estudios de METR y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
-  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de Claude Code, Codex y Antigravity, el estándar AGENTS.md, los estudios de METR y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación de proveedores verificadas el 07-12-2026",
   "tutorReplacements": []
 }

@@ -1,9 +1,9 @@
 {
   "heroArt": {
-    "file": "hero-llm.jpg",
-    "width": 1376,
-    "height": 768,
-    "alt": "Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token"
+    "file": "hero-llm.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Una frase dividida en fragmentos con un arco de atención entre «la» y «tarjeta», cuatro candidatos con probabilidades de ejemplo para el siguiente fragmento y un recuadro que recuerda verificar antes de usar la respuesta."
   },
   "labScripts": [
     "labs/bloque-1.js"
@@ -109,7 +109,7 @@
         "id": "ndT-3ACvnsQ",
         "title": "Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro",
         "duration": "23:31 · Español nativo",
-        "description": "Cubre ajuste humano (RLHF), alucinaciones, limitaciones y riesgos de los LLM en español · Ruta mínima.",
+        "description": "Cubre el ajuste con retroalimentación humana (aprendizaje por refuerzo con retroalimentación humana, RLHF), las alucinaciones, las limitaciones y los riesgos de los LLM en español · Ruta mínima.",
         "inBibliography": true
       }
     ],
@@ -132,24 +132,29 @@
     "2": "Define qué necesitas para ordenar las llamadas. Piensa cómo validarías el riesgo de fuga usando el historial de clientes.",
     "3": "Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.",
     "4": "Parte por la política de datos del banco y ubica dónde están los correos. Revisa el entorno autorizado y los permisos que aplica.",
-    "5": "Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente."
+    "5": "Toma un prompt laboral anonimizado. Revisa rol, contexto, tarea, insumo delimitado, formato, restricciones y ejemplo. Identifica qué queda a interpretación del asistente.",
+    "7": "Abre la configuración de memoria de tu asistente personal, lee lo que guardó y decide qué borrarías y por qué. Recuerda que el material del banco no va en cuentas personales.",
+    "8": "Marca lo comprobable, pide la fuente, ábrela y compara. Una cifra sin fuente primaria no va en la lámina, aunque el asistente la diga con seguridad.",
+    "9": "Un buen resultado tiene verbo observable, objeto, condición y criterio, y nombra la evidencia. Repetir definiciones corresponde a nota 3 en la rúbrica."
   },
   "quizGuides": {
     "1": {
       "anchor": "capitulo-3-7",
-      "label": "§3.7 Alucinaciones",
+      "label": "§3.7 Alucinaciones y §8 Verificación",
       "criteria": [
         "El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.",
-        "El entrenamiento suele premiar dar una respuesta fluida antes que decir «no sé».",
-        "El tono seguro es estilo lingüístico, no una señal de certeza real."
+        "El entrenamiento y las pruebas que solo miden precisión suelen premiar dar una respuesta fluida antes que decir «no sé».",
+        "El tono seguro es estilo lingüístico, no una señal de certeza real.",
+        "Se verifica marcando lo comprobable, pidiendo fuente y cita textual y abriendo la fuente primaria; que dos respuestas coincidan no prueba que sean verdaderas."
       ]
     },
     "2": {
-      "anchor": "capitulo-3-5",
-      "label": "§3.5 Ventana de contexto",
+      "anchor": "capitulo-7",
+      "label": "§7 Memoria, instrucciones y proyectos",
       "criteria": [
         "La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).",
-        "La memoria del asistente persiste datos breves entre conversaciones distintas, pero es limitada y debe revisarse."
+        "La memoria del asistente guarda datos entre conversaciones distintas y los vuelve a insertar en el contexto; es limitada y debe revisarse.",
+        "En cuentas personales se guardan preferencias de estudio, no datos del banco, de clientes ni claves; borrar un chat no borra la memoria que nació de él."
       ]
     },
     "3": {
@@ -164,7 +169,7 @@
       "anchor": "capitulo-2",
       "label": "§2 Dónde se ubica la IA generativa",
       "criteria": [
-        "Casos de predicción numérica o clasificación sobre datos tabulares (ej. scoring de crédito, fuga de clientes, detección de fraude).",
+        "Casos de predicción numérica o clasificación sobre datos tabulares (ej. puntaje de crédito, fuga de clientes, detección de fraude).",
         "Cuando se necesita precisión cuantitativa repetible, auditabilidad y menor costo que un LLM."
       ]
     },
@@ -195,15 +200,17 @@
       "anchor": "capitulo-5-2",
       "label": "§5.2 Técnicas que más rinden",
       "criteria": [
-        "Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas."
+        "Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas.",
+        "Los delimitadores (comillas triples o etiquetas como <correo> y </correo>) separan claramente tus instrucciones del texto o los datos a procesar.",
+        "Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes."
       ]
     },
     "9": {
-      "anchor": "capitulo-5-2",
-      "label": "§5.2 Técnicas que más rinden",
+      "anchor": "capitulo-9",
+      "label": "§9 Tu mapa de brechas",
       "criteria": [
-        "Separan claramente tus instrucciones del texto/datos a procesar (ej. comillas triples o etiquetas XML).",
-        "Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes."
+        "Un verbo observable, el objeto, la condición en que lo haces y el criterio con que se juzga.",
+        "El mapa lleva, por bloque, lo que ya sé hacer, la brecha, el resultado de aprendizaje y la evidencia; solo pasa a «ya sé hacer» lo que se puede demostrar."
       ]
     },
     "10": {
@@ -214,7 +221,7 @@
       ]
     }
   },
-  "bibliographySourceSuffix": "Videos en español verificados el 06-12-2026",
+  "bibliographySourceSuffix": "Videos: existencia y título verificados el 07-12-2026; duración e idioma, el 06-12-2026",
   "routeOverrides": {
     "0": {
       "text": "Ver el bloque introductorio en español con gráficos legibles (~53 min en total): Codificando Bits (14 min) y Dot CSV (15 min + 23 min).",
@@ -233,5 +240,42 @@
         ]
       ]
     }
-  }
+  },
+  "verifiedDate": "07-12-2026",
+  "update": {
+    "id": "actualizacion-w01",
+    "title": "Verificación de memoria, parámetros y normas",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "Los modelos Gemini 4 y Gemini 3.6 o posteriores ignoran los valores personalizados de temperature, top_p y top_k.",
+        "source": {
+          "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "label": "Guía de diseño de prompts de Gemini"
+        }
+      },
+      {
+        "text": "La memoria de Claude viene activada por defecto en los planes Free, Pro, Max y Ultra; en Team y Enterprise decide el administrador.",
+        "source": {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "label": "Centro de ayuda de Claude"
+        }
+      },
+      {
+        "text": "La personalización y la memoria de Microsoft Copilot están en versión preliminar; la memoria vive en el buzón de Exchange del usuario y las políticas de retención de Purview no la alcanzan.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory",
+          "label": "Microsoft Learn"
+        }
+      },
+      {
+        "text": "La Ley 21.855, publicada el 23-11-2026, posterga la entrada en vigencia de la Ley 21.719 hasta el 15-10-2027.",
+        "source": {
+          "url": "https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica",
+          "label": "Resumen de Garrigues"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: se abrió cada enlace y se leyeron las páginas que sustentan datos que cambian (memoria de los asistentes, guía de Gemini, borrador del libro de Jurafsky y Martin). De los videos se comprobó que existen y su título; la duración y el idioma son los de la última verificación (06-12-2026). La mayoría de los recursos está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana 1; el resto sirve para profundizar."
 }

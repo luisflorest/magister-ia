@@ -127,6 +127,14 @@
         "duration": "19 min · Audio/subt. ES",
         "description": "Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción."
       }
+    ],
+    "8.1": [
+      {
+        "type": "figure",
+        "file": "informe-modelo",
+        "alt": "Seis tarjetas numeradas con las preguntas para leer el informe de un modelo: decisión, datos y fechas, tasa base y referencia, umbral y costos, calibración y grupos, y monitoreo con responsable.",
+        "caption": "Haz estas seis preguntas antes de aceptar una cifra de desempeño: sin ellas, una métrica aislada no alcanza para decidir."
+      }
     ]
   },
   "controlHints": {
@@ -135,7 +143,8 @@
     "4": "Ubica el cambio después de la puesta en producción. Compara el uso de medios de pago y la relación entre esas variables y los fraudes confirmados.",
     "5": "Suma las dos celdas de la fila con alerta para contar las llamadas. Dentro de esa fila, identifica el falso positivo.",
     "6": "Evalúa si comuna y tipo de establecimiento actúan como variables sustitutas. Compara tasas de aprobación y errores por grupo en una validación autorizada.",
-    "7": "Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso."
+    "7": "Define el resultado de cada paso. Priorizar requiere una estimación de riesgo por persona y el guion requiere texto ajustado al caso.",
+    "8": "Calcula primero cuánto lograría un modelo que dice siempre «no se fuga»: 97%, igual que el modelo del informe. Pide entonces la matriz de confusión con el umbral usado, la comparación con una referencia simple y el costo de cada tipo de error, y pregunta además por la fecha de la prueba y por quién monitorea."
   },
   "quizGuides": {
     "1": {
@@ -203,8 +212,8 @@
       ]
     },
     "9": {
-      "anchor": "capitulo-8",
-      "label": "§8 Uso responsable",
+      "anchor": "capitulo-9",
+      "label": "§9 Uso responsable",
       "criteria": [
         "Porque una instrucción en el prompt es solo una sugerencia probabilística que el modelo puede incumplir.",
         "Un control real opera fuera del modelo (validación contra fuente, permisos, revisión humana)."
@@ -214,8 +223,32 @@
       "anchor": "capitulo-7",
       "label": "§7 Cuándo no usar IA generativa",
       "criteria": [
-        "Mencionar dos tareas concretas (ej. cálculo exacto de cuotas/reglas determinísticas, scoring o pronóstico tabular) y su alternativa adecuada (reglas/SQL/Excel o ML clásico)."
+        "Mencionar dos tareas concretas (ej. cálculo exacto de cuotas o reglas determinísticas, puntaje de riesgo (scoring) o pronóstico con datos de tabla) y su alternativa adecuada (reglas, SQL o Excel, o aprendizaje automático clásico)."
       ]
     }
+  },
+  "verifiedDate": "07-12-2026",
+  "bibliographyIntro": "Recursos revisados en internet el 07-12-2026, salvo los tres videos de YouTube, que no se pudieron abrir desde el equipo de verificación y solo se confirmaron por búsqueda. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Enlaces y normas verificados el 07-12-2026 (videos de YouTube comprobados solo por búsqueda)",
+  "update": {
+    "id": "actualizacion-w02",
+    "title": "Verificación del riesgo de modelo: SR 26-2",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "La SR 26-2 (17-04-2026) reemplaza a la SR 11-7 y a la SR 21-8 como guía interagencias de gestión del riesgo de modelo.",
+        "source": {
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm",
+          "label": "Carta SR 26-2 de la Reserva Federal"
+        }
+      },
+      {
+        "text": "Su texto deja fuera de alcance los modelos de IA generativa y de IA agéntica, y define «modelo» como un método cuantitativo complejo; excluye planillas de aritmética simple y reglas determinísticas.",
+        "source": {
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+          "label": "Texto completo de la SR 26-2"
+        }
+      }
+    ]
   }
 }

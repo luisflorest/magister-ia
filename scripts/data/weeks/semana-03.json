@@ -106,6 +106,14 @@
         "alt": "Una instrucción escrita en el prompt se compara con controles técnicos aplicados fuera del modelo.",
         "caption": "Define permisos mínimos, separa entornos y exige confirmación humana antes de acciones sensibles."
       }
+    ],
+    "6.3": [
+      {
+        "type": "figure",
+        "file": "incidente-relojes",
+        "alt": "Línea de tiempo de la Ley 21.663 con alerta temprana a las 3 horas, actualización a las 72 horas, plan de acción en 7 días solo para operadores de importancia vital e informe final a los 15 días, y tres franjas: Ley 21.663 vigente, Ley 21.719 desde el 15-10-2027 y normas CMF con plazo no verificado.",
+        "caption": "Un mismo incidente corre varios relojes a la vez. Solo los plazos de la Ley 21.663 están verificados en el texto oficial; los de la CMF debes confirmarlos en la norma."
+      }
     ]
   },
   "controlHints": {
@@ -113,29 +121,29 @@
     "3": "Revisa la finalidad y la proporcionalidad del tratamiento. Identifica qué menciones permiten inferir condiciones de salud y qué reglas aplican a datos sensibles.",
     "4": "Parte por el artículo 154. Identifica qué dato proviene de una operación de captación y qué datos corresponden a otras operaciones bancarias.",
     "5": "Revisa el efecto de cada sistema sobre el acceso al crédito y quién decide qué respuesta se envía. Aplica las categorías del proyecto que cita el apunte.",
-    "6": "Distingue el reporte de ciberseguridad, los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla aplicable.",
+    "6": "Distingue el reporte de ciberseguridad (alerta en 3 horas), los avisos bajo normativa CMF y la notificación por datos personales. Verifica el plazo y el inicio del cómputo en cada regla, y recuerda que la Ley 21.719 aún no rige.",
     "7": "Prioriza riesgos que el equipo pueda controlar desde el primer piloto. Piensa en datos permitidos, herramientas autorizadas y revisión antes de usar resultados.",
     "8": "Evalúa si el agregado es interno o publicado y si el reclamo puede reidentificarse cruzando sucursal y fecha. Contrasta ambos con una tasa ya publicada.",
     "9": "Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación."
   },
-  "verifiedDate": "03-12-2026",
+  "verifiedDate": "07-12-2026",
   "update": {
     "id": "actualizacion-ley-21855",
     "title": "Ley N° 21.855 y nueva vigencia de la Ley 21.719",
-    "dateLabel": "Verificación oficial del 03-12-2026",
+    "dateLabel": "Verificación oficial del 07-12-2026",
     "paragraphs": [
       {
-        "text": "La Ley N° 21.855 (Boletín 18.623-07), publicada el 23-11-2026 en el Diario Oficial N° 44.606, posterga la vigencia de la Ley N° 21.719 al 15-10-2027 y amplía de 3 a 5 integrantes el Consejo Directivo de la Agencia de Protección de Datos Personales.",
+        "text": "La Ley N° 21.855 (Boletín 18.623-07), promulgada el 19-11-2026 y publicada el 23-11-2026 en el Diario Oficial N° 44.606, fija en el 15-10-2027 la vigencia de la Ley N° 21.719 y amplía de 3 a 5 los consejeros del Consejo Directivo de la Agencia de Protección de Datos Personales, que durarán seis años sin nuevo período.",
         "source": {
-          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
-          "label": "Texto oficial en LeyChile"
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Texto oficial en el Diario Oficial"
         }
       }
     ]
   },
   "history": {
     "subsection": "3.1",
-    "context": "La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó en el Diario Oficial el 13-12-2024 y reemplaza en lo sustantivo a la antigua Ley 19.628, que sigue rigiendo mientras entra en vigencia el nuevo régimen (su fecha original era el 1-12-2026).",
+    "context": "La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó en el Diario Oficial el 13-12-2024 y reemplaza en lo sustantivo a la antigua Ley 19.628, que sigue rigiendo mientras entra en vigencia el nuevo régimen (su fecha original era el 1-12-2026). La Ley 21.855 no cambia las obligaciones de fondo: fija la nueva vigencia y rediseña el Consejo Directivo (ver 3.8).",
     "summary": "Antecedentes del apunte al 22-11-2026",
     "text": "Al 22-11-2026, el Congreso ya había despachado el Boletín 18.623-07. El apunte lo consignaba como pendiente de promulgación. El Diario Oficial registra que se promulgó el 19-11-2026 y se publicó el 23-11-2026 como Ley N° 21.855, que fijó la vigencia de la Ley 21.719 para el 15-10-2027."
   },
@@ -148,8 +156,8 @@
   "quiz": {
     "1": "¿Cuándo entra en vigencia la Ley 21.719 tras la publicación de la Ley N° 21.855 y qué ajuste introdujo esta última en el Consejo Directivo de la Agencia?"
   },
-  "bibliographySourceSuffix": "Ley N° 21.855 verificada el 03-12-2026",
-  "bibliographyIntro": "La bibliografía del apunte se verificó el 22-11-2026 y la Ley N° 21.855 se verificó el 03-12-2026. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+  "bibliographySourceSuffix": "Ley N° 21.855, Ley 21.663 y decreto 12 leídos en el Diario Oficial el 07-12-2026",
+  "bibliographyIntro": "Los textos oficiales (Leyes 21.719, 21.855 y 21.663 y el decreto 12) se leyeron en el Diario Oficial el 07-12-2026, y los enlaces del apunte se comprobaron el mismo día. No se pudo abrir el sitio del Senado, la Cámara ni EUR-Lex, y la nota de Tus Datos Protegidos se retiró por un error de certificado de su sitio. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
   "tutorReplacements": [
     [
       "Antes de partir, verifica si ya se publicó la ley que posterga la Ley 21.719.",
@@ -176,7 +184,7 @@
       "anchor": "capitulo-3-4",
       "label": "§3.4 Derechos de los titulares",
       "criteria": [
-        "Regula decisiones basadas únicamente en tratamiento automatizado con efectos jurídicos o significativos (derecho a explicación, revisión humana e impugnación).",
+        "Regula decisiones basadas en el tratamiento automatizado de datos, incluida la elaboración de perfiles, con efectos jurídicos o que afecten significativamente (derecho a explicación, intervención humana, exponer el punto de vista y pedir revisión).",
         "Aplica en banca a evaluaciones automatizadas de crédito, rechazos o perfilamientos con impacto directo en el cliente."
       ]
     },
@@ -184,7 +192,7 @@
       "anchor": "capitulo-3-5",
       "label": "§3.5 Evaluación de impacto",
       "criteria": [
-        "Cuando el tratamiento entraña un alto riesgo para los derechos de las personas (ej. uso de nuevas tecnologías/IA, datos sensibles o perfilamiento masivo).",
+        "Cuando el tratamiento puede entrañar un alto riesgo para los derechos de las personas; la ley la exige siempre en perfilamiento sistemático con efectos significativos, tratamiento masivo, observación de zonas públicas y datos sensibles con excepción al consentimiento.",
         "Ejemplo bancario: modelo de IA que evalúa riesgo o analiza reclamos con posibles datos de salud."
       ]
     },
@@ -192,7 +200,7 @@
       "anchor": "capitulo-4",
       "label": "§4 Secreto y reserva bancaria",
       "criteria": [
-        "Art. 154 LGB: el secreto protege depósitos y captaciones (estricto; solo titular o autorización judicial/legal); la reserva cubre las demás operaciones (requiere interés legítimo y que no dañe al cliente).",
+        "Art. 154 de la Ley General de Bancos (LGB): el secreto protege depósitos y captaciones (estricto; solo titular o autorización judicial/legal); la reserva cubre las demás operaciones (requiere interés legítimo y que no dañe al cliente).",
         "Dar un producto de cada tipo (ej. cuenta corriente/depósito a plazo vs. crédito de consumo/hipotecario)."
       ]
     },
@@ -201,14 +209,14 @@
       "label": "§5.1 Proyecto de ley de IA",
       "criteria": [
         "Comparten el enfoque basado en niveles de riesgo (inaceptable, alto, limitado, mínimo).",
-        "Indicar que el proyecto chileno sigue en tramitación legislativa (no es ley vigente todavía; verificar estado actualizado antes de citar en comité)."
+        "Indicar que el proyecto chileno sigue en segundo trámite (aprobado en general en comisión el 26-10-2026; indicación sustitutiva del Gobierno anunciada) y que su estado debe confirmarse en la ficha oficial antes de citarlo."
       ]
     },
     "7": {
       "anchor": "capitulo-6-1",
       "label": "§6.1 Normas CMF",
       "criteria": [
-        "Aunque no haya norma exclusiva de IA, contratar un modelo externo es externalización de servicios (RAN 20-7), que exige debida diligencia, continuidad operativa, ubicación/resguardo de datos y responsabilidad del banco."
+        "Aunque no haya norma exclusiva de IA, contratar un modelo externo es externalización de servicios (capítulo 20-7 de la RAN, con modificación en consulta desde el 7-04-2026), que exige debida diligencia, continuidad operativa, ubicación y resguardo de datos y responsabilidad del banco."
       ]
     },
     "8": {

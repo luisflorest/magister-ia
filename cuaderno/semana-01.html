@@ -20,7 +20,7 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados">
+  <meta name="description" content="Cómo funciona un modelo de lenguaje grande (LLM), qué distingue a los asistentes, cómo escribir instrucciones avanzadas (prompts) y cómo verificar sus respuestas">
   <title>Cómo funciona un LLM · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
@@ -71,17 +71,23 @@
     <div class="lesson-hero-copy">
       <span class="eyebrow">Semana 1 · Fundamentos I</span>
       <h1>Cómo funciona un LLM</h1>
-      <p>Cómo funciona un modelo de lenguaje, qué distingue a los asistentes y cómo escribir prompts avanzados</p>
+      <p>Cómo funciona un modelo de lenguaje grande (LLM), qué distingue a los asistentes, cómo escribir instrucciones avanzadas (prompts) y cómo verificar sus respuestas</p>
       <div class="hero-badges">
         <span class="week-badge badge-complete">Apunte completo</span>
         <span class="hero-badge">Unos 45 minutos de lectura</span>
-        <span class="hero-badge">17-11-2026</span>
+        <span class="hero-badge">07-12-2026</span>
       </div>
     </div>
-    <figure class="hero-art"><img src="assets/semana-01/hero-llm.jpg" alt="Ilustración editorial: tokens fluyendo por arcos de atención hacia barras de probabilidad y la predicción del siguiente token" width="1376" height="768" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-art"><img src="assets/semana-01/hero-llm.svg" alt="Una frase dividida en fragmentos con un arco de atención entre «la» y «tarjeta», cuatro candidatos con probabilidades de ejemplo para el siguiente fragmento y un recuadro que recuerda verificar antes de usar la respuesta." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w01">
+  <p><strong>Verificación del 07-12-2026</strong></p>
+  <p>Los modelos Gemini 4 y Gemini 3.6 o posteriores ignoran los valores personalizados de temperature, top_p y top_k. <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Guía de diseño de prompts de Gemini</a>.</p>
+  <p>La memoria de Claude viene activada por defecto en los planes Free, Pro, Max y Ultra; en Team y Enterprise decide el administrador. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Centro de ayuda de Claude</a>.</p>
+  <p>La personalización y la memoria de Microsoft Copilot están en versión preliminar; la memoria vive en el buzón de Exchange del usuario y las políticas de retención de Purview no la alcanzan. <a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory">Microsoft Learn</a>.</p>
+  <p>La Ley 21.855, publicada el 23-11-2026, posterga la entrada en vigencia de la Ley 21.719 hasta el 15-10-2027. <a href="https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica">Resumen de Garrigues</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -92,7 +98,10 @@
       <a href="#capitulo-4">Asistentes comparados</a>
       <a href="#capitulo-5">Prompting avanzado</a>
       <a href="#capitulo-6">Uso responsable desde el primer día</a>
-      <a href="#capitulo-7">Glosario</a>
+      <a href="#capitulo-7">Memoria, instrucciones y proyectos</a>
+      <a href="#capitulo-8">Cuánto creerle a un LLM: calibración y verificación</a>
+      <a href="#capitulo-9">Tu mapa de brechas: el entregable de la semana</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -116,7 +125,7 @@
         <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
         <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
       </div>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
     <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
       <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
@@ -133,7 +142,7 @@
       </div>
     </div>
     <article class="reading" aria-label="Material de estudio" lang="es-CL">
-      <p class="study-meta">Apunte de estudio: Fundamentos I · Fundamentos (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
+      <p class="study-meta">Apunte de estudio: Fundamentos I · Fundamentos y gobierno (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
 <nav data-tts-skip="true" aria-label="Esquemas de la semana">
@@ -146,14 +155,17 @@
               <li><a href="#visual-prompt">Prompt anotado</a></li>
             </ul>
           </nav>
-<p>Este apunte entrega el marco completo de la semana 1 antes de la sesión con el tutor. La idea es leerlo primero, marcar lo que no quede claro y llevar esas dudas a la conversación, que se usa para profundizar y aplicar, no para escuchar la materia por primera vez.</p>
+<p>Este apunte entrega el marco completo de la semana 1 del programa de inteligencia artificial (IA) antes de la sesión con el tutor. La idea es leerlo primero, marcar lo que no quede claro y llevar esas dudas a la conversación, que se usa para profundizar y aplicar, no para escuchar la materia por primera vez.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Explicar con tus palabras cómo un modelo de lenguaje genera una respuesta y por qué a veces se equivoca.</li>
+<li>Explicar con tus palabras cómo un modelo de lenguaje grande (LLM, por la sigla en inglés de large language model) genera una respuesta y por qué a veces se equivoca.</li>
 <li>Reconocer los conceptos de token, ventana de contexto, temperatura, fecha de corte y alucinación, y su efecto práctico.</li>
 <li>Elegir entre ChatGPT, Claude, Gemini y Copilot según la tarea y el entorno de trabajo.</li>
-<li>Escribir prompts con estructura, ejemplos y verificación, y convertir un prompt que funciona en una plantilla reutilizable.</li>
+<li>Escribir prompts (las instrucciones que le entregas al modelo) con estructura, ejemplos y verificación, y convertir un prompt que funciona en una plantilla reutilizable.</li>
+<li>Configurar la memoria y las instrucciones personalizadas de un asistente sin exponer datos del banco.</li>
+<li>Verificar una cifra, una fecha o una norma antes de usarla, y dimensionar cuánta verificación pide cada uso.</li>
+<li>Armar tu mapa de brechas y resultados de aprendizaje por bloque.</li>
 </ul></div>
-<p>Cada sección termina con una pregunta de control. Al final hay un glosario, una autoevaluación de 10 preguntas y una bibliografía con recursos disponibles en internet para profundizar.</p>
+<p>El apunte tiene nueve capítulos de contenido: los seis primeros explican cómo funciona el modelo, cómo se elige un asistente y cómo se escribe un buen prompt; los tres últimos llevan eso a tu forma de trabajar (memoria, verificación y mapa de brechas). Cada capítulo termina con una pregunta de control. Al final hay un glosario, una autoevaluación de 10 preguntas y una bibliografía con recursos disponibles en internet para profundizar.</p>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -260,7 +272,7 @@
 <p>El modelo no lee palabras ni letras, sino tokens: fragmentos de texto que pueden ser una palabra, una parte de ella o un signo. Como referencia aproximada, en español una palabra equivale a algo más de un token.</p>
 <ul>
 <li>Los límites de los modelos se miden en tokens: cuánto texto acepta y cuánto puede responder.</li>
-<li>El costo de usar un modelo por API se cobra por tokens de entrada y de salida.</li>
+<li>El costo de usar un modelo por API (interfaz de programación de aplicaciones: la vía con que un programa envía texto al modelo) se cobra por tokens de entrada y de salida.</li>
 <li>Por trabajar con fragmentos y no con letras, a los modelos les cuesta contar caracteres o deletrear.</li>
 </ul>
 <h3 id="capitulo-3-3">3.3 Cómo se entrena</h3>
@@ -311,7 +323,7 @@
 </div>
 <h3 id="capitulo-3-4">3.4 Atención y embeddings, en versión intuitiva</h3>
 <p>Los LLM actuales usan la arquitectura <strong>Transformer</strong>. Su pieza clave es el mecanismo de <strong>atención</strong>: para predecir cada token, el modelo pondera qué partes del texto anterior son relevantes. Así, en &quot;el cliente pidió la tarjeta y luego la bloqueó&quot;, relaciona &quot;la&quot; con &quot;tarjeta&quot;.</p>
-<p>Un <strong>embedding</strong> es la representación de un texto como una lista de números, de forma que textos con significado parecido quedan cerca. Es la base de la búsqueda semántica y de RAG, que se estudian en la semana 14.</p>
+<p>Un <strong>embedding</strong> es la representación de un texto como una lista de números, de forma que textos con significado parecido quedan cerca. Es la base de la búsqueda semántica y de RAG (generación aumentada por recuperación, que busca información relevante y se la entrega al modelo antes de responder), que se estudian en la semana 14.</p>
 <figure class="week-visual" id="visual-atencion" aria-labelledby="visual-atencion-title">
             <div class="viz-kicker">Atención</div>
             <h4 id="visual-atencion-title">La frase cambia qué palabras importan</h4>
@@ -347,7 +359,7 @@
 <li><strong>Se llena.</strong> Cuando se supera, lo más antiguo se recorta o pierde peso.</li>
 <li><strong>No todo pesa igual.</strong> En textos muy largos, los modelos tienden a aprovechar peor la información que queda en la mitad.</li>
 </ul>
-<p>Fuera de la ventana, el modelo no recuerda nada. La &quot;memoria&quot; de los asistentes es una función aparte que guarda datos y los vuelve a insertar en el contexto.</p>
+<p>Fuera de la ventana, el modelo no recuerda nada. La &quot;memoria&quot; de los asistentes es una función aparte que guarda datos y los vuelve a insertar en el contexto; el capítulo 7 explica cómo funciona y cómo configurarla.</p>
 <figure class="week-visual" id="visual-contexto" aria-labelledby="visual-contexto-title">
             <div class="viz-kicker">Ventana de contexto</div>
             <h4 id="visual-contexto-title">Qué puede usar el modelo en esta consulta</h4>
@@ -363,7 +375,7 @@
             <figcaption>Si el asistente recupera el acuerdo y lo incluye en otra consulta, pasa a formar parte de su contexto. Por eso importa revisar qué insumos se incorporaron antes de confiar en la salida.</figcaption>
           </figure>
 <h3 id="capitulo-3-6">3.6 Temperatura y variabilidad</h3>
-<p>El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La <strong>temperatura</strong> regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas.</p>
+<p>El modelo no siempre elige el token más probable: elige al azar entre los candidatos, ponderados por su probabilidad. La <strong>temperatura</strong> regula ese azar. Baja temperatura da respuestas más predecibles; alta, más variadas y creativas. En los asistentes de chat no se controla directamente, pero explica por qué el mismo prompt da respuestas distintas. Tampoco todos los modelos lo aceptan: la guía de Gemini indica que los modelos Gemini 4 y Gemini 3.6 o posteriores ignoran los valores personalizados de temperature (temperatura), top_p y top_k, otros dos parámetros que controlan la variedad de la respuesta.</p>
 <section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="temperature" aria-labelledby="sim-temp-title">
   <span class="lab-kicker">Laboratorio interactivo · Predicción y temperatura</span>
   <h4 id="sim-temp-title">Cómo cambia la elección del siguiente token</h4>
@@ -390,6 +402,7 @@
     </tbody>
   </table>
 </div>
+<p>La seguridad con que habla el modelo no mide cuán probable es que esté en lo correcto. El capítulo 8 profundiza en la calibración y propone una rutina de verificación.</p>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato.">
   <img src="assets/semana-01/alucinacion-vs-evidencia.svg" alt="Comparación entre una circular inventada y una respuesta que cita la ficha adjunta y declara el plazo como sin dato." loading="lazy" decoding="async">
   <figcaption>Delimita la fuente, pide que se declare la información faltante y verifica cifras y normas contra el original.</figcaption>
@@ -402,18 +415,18 @@
   </button>
   <div class="yt-meta">
     <strong>Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro</strong>
-    <p>Cubre ajuste humano (RLHF), alucinaciones, limitaciones y riesgos de los LLM en español · Ruta mínima.</p>
+    <p>Cubre el ajuste con retroalimentación humana (aprendizaje por refuerzo con retroalimentación humana, RLHF), las alucinaciones, las limitaciones y los riesgos de los LLM en español · Ruta mínima.</p>
   </div>
 </div>
 <h3 id="capitulo-3-8">3.8 Más allá del texto: razonamiento, herramientas y multimodalidad</h3>
 <ul>
 <li><strong>Razonamiento.</strong> Los modos &quot;pensar más a fondo&quot; hacen que el modelo genere razonamiento intermedio antes de responder. Mejora análisis, cálculos y planificación, a cambio de más tiempo.</li>
-<li><strong>Herramientas.</strong> El asistente puede buscar en la web, leer archivos o ejecutar código. El modelo decide cuándo usarlas; el resultado entra al contexto.</li>
+<li><strong>Herramientas.</strong> El asistente puede buscar en la web, leer archivos o ejecutar código. El modelo decide cuándo usarlas; el resultado entra al contexto. Cuando el sistema encadena acciones con herramientas por su cuenta, deja de ser un asistente que responde y pasa a ser un agente; los agentes se estudian desde la semana 5.</li>
 <li><strong>Multimodalidad.</strong> Muchos modelos leen imágenes y documentos, y algunos generan imágenes o voz.</li>
 </ul>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un asistente te da el número exacto de una circular de la CMF de 2026. ¿Qué tres preguntas te haces antes de usar ese dato?</p>
+  <div class="details-body"><p>Un asistente te da el número exacto de una circular de la Comisión para el Mercado Financiero (CMF) de 2026. ¿Qué tres preguntas te haces antes de usar ese dato?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Comprueba si la circular existe en la CMF, si está vigente y si su texto respalda el dato para tu caso.</p></div>
@@ -435,7 +448,7 @@
 
 
 <h3 id="capitulo-4-1">4.1 Modelo y asistente no son lo mismo</h3>
-<p>El <strong>modelo</strong> es el motor (por ejemplo, la familia GPT, Claude o Gemini). El <strong>asistente</strong> es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea.</p>
+<p>El <strong>modelo</strong> es el motor (por ejemplo, la familia GPT de OpenAI (GPT son las siglas en inglés de Generative Pre-trained Transformer), Claude de Anthropic o Gemini de Google). El <strong>asistente</strong> es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea. Un asistente que solo responde por chat tampoco es lo mismo que un agente, que ejecuta acciones con herramientas; los agentes se estudian desde la semana 5.</p>
 <h3 id="capitulo-4-2">4.2 Los cuatro asistentes del programa</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-4">
   <table style="--label-2:&#39;Empresa&#39;;--label-3:&#39;Fuerte en&#39;;--label-4:&#39;Contexto natural&#39;;">
@@ -443,7 +456,7 @@
     <thead><tr><th scope="col">Asistente</th><th scope="col">Empresa</th><th scope="col">Fuerte en</th><th scope="col">Contexto natural</th></tr></thead>
     <tbody>
       <tr><th scope="row">ChatGPT</th><td>OpenAI</td><td>Uso general, amplio ecosistema de funciones, proyectos, voz y creación de imágenes</td><td>Uso personal y profesional general</td></tr>
-      <tr><th scope="row">Claude</th><td>Anthropic</td><td>Redacción, análisis de documentos largos, programación, skills y trabajo con archivos</td><td>Trabajo de conocimiento y desarrollo</td></tr>
+      <tr><th scope="row">Claude</th><td>Anthropic</td><td>Redacción, análisis de documentos largos, programación, skills (habilidades reutilizables que se le enseñan al asistente) y trabajo con archivos</td><td>Trabajo de conocimiento y desarrollo</td></tr>
       <tr><th scope="row">Gemini</th><td>Google</td><td>Integración con Google Workspace y el buscador; multimodalidad</td><td>Organizaciones que usan Google</td></tr>
       <tr><th scope="row">Microsoft Copilot</th><td>Microsoft</td><td>Integración con Outlook, Teams y Microsoft 365, con protección de datos empresarial</td><td>Organizaciones que usan Microsoft, como el banco</td></tr>
     </tbody>
@@ -484,7 +497,7 @@
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Prompting avanzado</h2>
 
-
+<p>Prompting es el oficio de escribir buenos prompts: la instrucción, el contexto y el material que entregas a un modelo para guiar su respuesta.</p>
 <h3 id="capitulo-5-1">5.1 La estructura de un buen prompt</h3>
 <p>Un prompt avanzado no es más largo por ser largo: entrega lo que el modelo necesita para predecir la respuesta que quieres.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-5">
@@ -520,7 +533,7 @@
     <caption id="tbl-w01-6">Tabla 6. Prompting avanzado</caption>
     <thead><tr><th scope="col">Técnica</th><th scope="col">En qué consiste</th><th scope="col">Cuándo usarla</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Ejemplos (few-shot)</th><td>Incluir uno a tres ejemplos de entrada y salida</td><td>Cuando el formato o el tono son difíciles de describir</td></tr>
+      <tr><th scope="row">Ejemplos (few-shot, «pocos ejemplos»)</th><td>Incluir uno a tres ejemplos de entrada y salida</td><td>Cuando el formato o el tono son difíciles de describir</td></tr>
       <tr><th scope="row">Razonar antes de responder</th><td>Pedir que analice paso a paso antes de concluir, o usar el modo de razonamiento</td><td>Comparaciones, cálculos y decisiones</td></tr>
       <tr><th scope="row">Delimitadores</th><td>Separar instrucciones e insumo con etiquetas, como &lt;correo&gt; y &lt;/correo&gt;</td><td>Siempre que el prompt incluya texto pegado</td></tr>
       <tr><th scope="row">Descomposición</th><td>Dividir una tarea grande en pasos y pedir uno a la vez</td><td>Informes largos o análisis con varias partes</td></tr>
@@ -583,11 +596,13 @@
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde el primer día</h2>
 
-<p>La semana 3 profundiza en gobierno, regulación y seguridad. Desde ya conviene aplicar tres reglas:</p>
+<p>La semana 3 profundiza en gobierno, regulación y seguridad. Desde ya conviene aplicar cinco reglas:</p>
 <ul>
 <li>Material del banco, solo en las herramientas corporativas autorizadas.</li>
 <li>Ningún dato de clientes en ejercicios de estudio: usa casos ficticios o públicos.</li>
 <li>Todo resultado que vayas a usar lo revisas tú: el modelo propone, la persona responde.</li>
+<li>En tus cuentas personales, la memoria y las instrucciones personalizadas guardan solo preferencias de estudio (capítulo 7).</li>
+<li>Lo que se pueda comprobar, cifras, fechas y normas, se verifica en la fuente primaria antes de usarlo (capítulo 8).</li>
 </ul>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
@@ -601,15 +616,234 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Glosario</h2>
+  <h2>7. Memoria, instrucciones y proyectos</h2>
+
+<p>En la sección 3.5 viste que la ventana de contexto es la memoria de trabajo de una conversación y que, fuera de ella, el modelo no recuerda nada. Los asistentes agregan tres capas para que no tengas que repetir lo mismo en cada chat: instrucciones personalizadas, memoria y proyectos. Las tres funcionan igual por dentro: guardan texto y lo vuelven a insertar en el contexto antes de que el modelo responda. Este capítulo explica qué hace cada capa, cómo la resuelve cada asistente y qué conviene decidir antes de activarla. Con él cierras el pendiente «activar la memoria en Claude y en ChatGPT» de la lista «Antes de partir» del programa.</p>
+<h3 id="capitulo-7-1">7.1 Tres capas con el mismo mecanismo</h3>
+<p>Las capas se diferencian por quién escribe el texto y por cuándo se carga.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-7">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Quién la escribe&#39;;--label-4:&#39;Cuándo entra al contexto&#39;;">
+    <caption id="tbl-w01-7">Tabla 7. Capas de contexto estable</caption>
+    <thead><tr><th scope="col">Capa</th><th scope="col">Qué es</th><th scope="col">Quién la escribe</th><th scope="col">Cuándo entra al contexto</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Instrucciones personalizadas</th><td>Texto fijo sobre cómo quieres que responda: tono, formato y nivel de detalle</td><td>Tú</td><td>En todas las conversaciones de la cuenta</td></tr>
+      <tr><th scope="row">Memoria</th><td>Datos que el asistente guarda a partir de tus conversaciones o cuando le pides que recuerde algo</td><td>El asistente, con tu revisión</td><td>Cuando el asistente considera que el dato sirve para la consulta</td></tr>
+      <tr><th scope="row">Proyecto</th><td>Espacio con instrucciones y archivos propios para un tema o un trabajo</td><td>Tú</td><td>En las conversaciones que abres dentro del proyecto</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Como todo lo guardado entra al contexto, ocupa parte de la ventana y cambia el texto desde el que el modelo predice (sección 3.1). Una instrucción vieja o un dato erróneo en la memoria influyen en la respuesta aunque no los veas en pantalla.</p>
+<h3 id="capitulo-7-2">7.2 Cómo lo resuelve cada asistente</h3>
+<p>Lo siguiente resume la documentación oficial de cada proveedor, consultada el 07-12-2026. Los menús, los planes y la disponibilidad cambian con frecuencia: si un ajuste no aparece en tu cuenta, puede que todavía no esté disponible.</p>
+<ul>
+<li><strong>Claude.</strong> Según su <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Centro de ayuda</a>, guarda la memoria como temas individuales mientras conversas y la deja activada por defecto en los planes Free, Pro, Max y Ultra; en Team y Enterprise decide el administrador de la organización. Se gestiona en Configuración, en «Tu Claude»: puedes pausarla, reiniciarla (borra todo) o leer, editar y borrar cada tema. Cada proyecto tiene su propia memoria y el chat incógnito no contribuye a ella. Por defecto no guarda temas sensibles como salud, religión o política.</li>
+<li><strong>ChatGPT.</strong> La <a href="https://help.openai.com/en/articles/8590148-memory-faq">guía de memoria de OpenAI</a> distingue las memorias guardadas de la referencia al historial de chats, y se gestiona en Ajustes, Personalización, Memory. Borrar un chat no borra la memoria que nació de él, y el chat temporal no usa ni crea memorias. OpenAI indica que, por defecto, no usa el contenido de los espacios de trabajo Business, Enterprise y Edu para entrenar modelos.</li>
+<li><strong>Gemini.</strong> Su función de memoria usa tus chats anteriores para personalizar las respuestas. Según la <a href="https://support.google.com/gemini/answer/16598469?hl=es-419">ayuda de Google</a>, exige ser mayor de 18 años, usar una cuenta de Google personal (no está disponible con cuentas laborales ni educativas) y tener activada la opción «Conservar la actividad».</li>
+<li><strong>Microsoft Copilot.</strong> La documentación de <a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory">Microsoft Learn</a> indica que la personalización y la memoria están en versión preliminar y sujetas a cambios. Las memorias (guardadas, deducidas del historial e instrucciones personalizadas) viven en el buzón de Exchange del usuario. El control «Enhanced personalization» (personalización mejorada) viene activado por defecto y el administrador puede apagarlo; las políticas de retención de Microsoft Purview no se aplican a esta memoria y sus acciones no generan registros de auditoría.</li>
+</ul>
+<p>La última viñeta tiene una consecuencia práctica: en el banco, activar o apagar la memoria de Copilot no es una decisión personal, sino de TI (tecnología de la información) y de seguridad. Antes de usarla con material del trabajo, confirma qué está habilitado y qué dice la política interna.</p>
+<h3 id="capitulo-7-3">7.3 Qué guardar y qué no</h3>
+<p>La regla de la sección 6 se mantiene: el material del banco va solo en las herramientas corporativas autorizadas. En tus cuentas personales de estudio, la memoria guarda preferencias, no datos.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-8">
+  <table style="--label-2:&#39;No conviene guardar&#39;;">
+    <caption id="tbl-w01-8">Tabla 8. Qué guardar en la memoria de una cuenta personal</caption>
+    <thead><tr><th scope="col">Conviene guardar</th><th scope="col">No conviene guardar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tono, idioma y formato que prefieres: español de Chile, frases cortas, tablas</th><td>Nombres de clientes, de colegas o de proyectos internos</td></tr>
+      <tr><th scope="row">Tu nivel y tus objetivos de estudio</th><td>Cifras, documentos o correos del banco</td></tr>
+      <tr><th scope="row">Reglas de verificación: «indica la fuente y di cuándo no sabes»</th><td>Contraseñas, claves o números de cuenta</td></tr>
+      <tr><th scope="row">Convenciones de tus plantillas: secciones y extensión</th><td>Datos de salud u otros datos sensibles de personas</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p><strong>EJEMPLO DE INSTRUCCIONES PERSONALIZADAS (FICTICIO)</strong></p><p>Responde en español de Chile, con tuteo y frases cortas. Estoy estudiando IA aplicada a la gestión de proyectos; explica los conceptos con ejemplos ficticios de banca minorista. Cuando entregues una cifra, una fecha o una norma, indica de dónde sale y dime si no pudiste comprobarla. Si te falta información, pregúntame antes de responder.</p></div>
+<p>El ejemplo no menciona el banco ni datos internos: describe cómo trabajar, no sobre qué trabajar.</p>
+<h3 id="capitulo-7-4">7.4 Riesgos y buenas prácticas</h3>
+<ul>
+<li><strong>Datos viejos que siguen influyendo.</strong> Una preferencia que cambió o un dato erróneo seguirán condicionando las respuestas hasta que los edites. Revisa la lista de lo guardado cada cierto tiempo.</li>
+<li><strong>Borrar el chat no basta.</strong> Según la documentación de ChatGPT, Claude y Copilot, borrar la conversación no elimina las memorias generadas a partir de ella: hay que borrarlas por separado. En Claude, además, la memoria se incluye en las exportaciones de datos.</li>
+<li><strong>Pruebas contaminadas.</strong> Cuando pruebes un prompt para convertirlo en plantilla (sección 5.3), hazlo en un chat sin memoria. En ChatGPT, el chat temporal no usa memorias ni instrucciones personalizadas; en Claude, el chat incógnito no contribuye a la memoria. Así lo que ves es el prompt y no lo que el asistente recuerda de ti.</li>
+<li><strong>La memoria no es una fuente.</strong> Que el asistente «recuerde» algo no lo vuelve verdadero: es contexto que escribiste tú o dedujo él, y sigue expuesto a las alucinaciones de la sección 3.7.</li>
+</ul>
+<h3 id="capitulo-7-5">7.5 Tu configuración de la semana</h3>
+<ol>
+<li>Revisa la configuración de memoria de Claude y de ChatGPT en tus cuentas personales y decide, con lo anterior, si la dejas activada.</li>
+<li>Escribe unas instrucciones personalizadas sin datos del banco y pruébalas con un caso ficticio.</li>
+<li>Siete días después, lee lo que guardó el asistente y borra lo que sobre o esté equivocado.</li>
+<li>Respecto de Copilot en el banco, pregunta a TI qué está habilitado y no cambies ajustes por tu cuenta.</li>
+</ol>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un colega cuenta que dejó la memoria activada y que el asistente «aprendió» los nombres de los clientes de su cartera. ¿Qué le recomiendas hacer y por qué?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Abre la configuración de memoria de tu asistente personal, lee lo que guardó y decide qué borrarías y por qué. Recuerda que el material del banco no va en cuentas personales.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Cuánto creerle a un LLM: calibración y verificación</h2>
+
+<p>La semana 2 explica qué significa que un modelo predictivo esté calibrado: sus probabilidades dicen la verdad. Este capítulo traslada esa idea a los modelos de lenguaje y la convierte en una rutina de trabajo. Completa la sección 3.7 con tres preguntas: cuánta confianza justifica el tono de una respuesta, qué hay que verificar y cómo hacerlo.</p>
+<h3 id="capitulo-8-1">8.1 El tono no mide la certeza</h3>
+<p>Un LLM puede expresar certeza de tres maneras distintas, y ninguna garantiza que la respuesta sea correcta. La primera es la probabilidad que el modelo asigna a cada token (sección 3.6). La segunda es lo que el modelo dice sobre su propia certeza: «estoy seguro», «probablemente». La tercera es el estilo de la respuesta: un tono firme, ordenado y con cifras exactas suena a conocimiento aunque no lo sea.</p>
+<p>Hay evidencia de que los modelos grandes tienen alguna noción de cuándo aciertan. Un estudio de Anthropic (<a href="https://arxiv.org/abs/2207.05221">Kadavath y otros, 2022</a>) encontró que los modelos más grandes están bien calibrados en preguntas de opción múltiple y de verdadero o falso, siempre que se presenten en el formato adecuado, y que pueden estimar la probabilidad de que su propia respuesta sea correcta. Los autores concluyen que esa capacidad es imperfecta, sobre todo cuando la tarea es nueva para el modelo.</p>
+<p>La evaluación empuja en la dirección contraria. Según <a href="https://openai.com/index/why-language-models-hallucinate/">OpenAI (Kalai y otros, 2025)</a>, el entrenamiento y las pruebas que solo miden la precisión premian adivinar: responder «no sé» garantiza cero puntos, mientras que adivinar tiene alguna probabilidad de acertar. En su ejemplo con la prueba SimpleQA, un modelo casi nunca se abstuvo (1 %) y cometió 75 % de errores; otro se abstuvo en 52 % de los casos y cometió 26 % de errores, con una precisión parecida (24 % frente a 22 %). La conclusión práctica no es desconfiar de todo, sino no tomar la seguridad del tono como evidencia.</p>
+<h3 id="capitulo-8-2">8.2 Qué verificar y dónde</h3>
+<p>No todo se comprueba igual. Lo que más falla es lo más específico: cifras, fechas, nombres, números de norma y citas. La tabla indica dónde está la fuente de cada tipo de dato.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-9">
+  <table style="--label-2:&#39;Dónde comprobarla&#39;;">
+    <caption id="tbl-w01-9">Tabla 9. Dónde comprobar cada tipo de dato</caption>
+    <thead><tr><th scope="col">Tipo de afirmación</th><th scope="col">Dónde comprobarla</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Número, texto o vigencia de una ley</th><td>LeyChile, el portal de la Biblioteca del Congreso Nacional (bcn.cl/leychile)</td></tr>
+      <tr><th scope="row">Circular o norma de la Comisión para el Mercado Financiero (CMF)</th><td>El sitio oficial de la CMF (cmfchile.cl)</td></tr>
+      <tr><th scope="row">Cifra de un informe o de una estadística</th><td>El informe original, no el resumen que hizo el asistente</td></tr>
+      <tr><th scope="row">Cita de un artículo científico</th><td>Buscar el título en arXiv o en el sitio del editor y confirmar autores, año y contenido</td></tr>
+      <tr><th scope="row">Función, plan o precio de un producto</th><td>La página oficial del proveedor, anotando la fecha de consulta</td></tr>
+      <tr><th scope="row">Un cálculo</th><td>Rehacerlo en una planilla o una calculadora</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-8-3">8.3 Un dato que cambia: el caso de la Ley 21.719</h3>
+<p>Hasta noviembre de 2026, muchos materiales decían que la Ley 21.719, de protección de datos personales, entraba en vigencia el 1 de diciembre de 2026. La Ley 21.855, publicada en el Diario Oficial el 23 de noviembre de 2026, posterga la entrada en vigencia de la Ley 21.719 hasta el 15 de octubre de 2027, según el <a href="https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica">resumen de Garrigues</a> (el texto de la <a href="https://www.bcn.cl/leychile/navegar?idLey=21855">Ley 21.855 está en LeyChile</a>). Un asistente con fecha de corte anterior, o que no buscó en la web, responderá con la fecha antigua y con total seguridad.</p>
+<p>No es una alucinación en sentido estricto: es un dato que cambió después de lo que el modelo aprendió (sección 3.3). El remedio es el de siempre: activar la búsqueda o adjuntar el texto y comprobar en LeyChile. La semana 3 trabaja el marco de protección de datos completo; aquí interesa el método.</p>
+<h3 id="capitulo-8-4">8.4 Una rutina de verificación en cuatro pasos</h3>
+<ol>
+<li><strong>Marca lo comprobable.</strong> Subraya las cifras, fechas, nombres, normas y citas de la respuesta. Lo demás es redacción.</li>
+<li><strong>Pide fuente y cita textual.</strong> La <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">documentación de Anthropic</a> recomienda dar permiso explícito para decir «no sé», pedir primero citas textuales cuando el documento es largo y exigir que cada afirmación tenga una cita de respaldo; si no la encuentra, que la retire.</li>
+<li><strong>Abre la fuente primaria.</strong> Comprueba que el enlace existe y que el texto dice lo que el asistente afirma. Un enlace inventado o una paráfrasis forzada son señales de alucinación.</li>
+<li><strong>Compara si el riesgo lo justifica.</strong> Repite la pregunta en otra conversación o con otro asistente. La misma documentación sugiere comparar varias ejecuciones del mismo prompt, porque las inconsistencias pueden indicar alucinaciones. Pero que dos respuestas coincidan no demuestra que sean verdaderas: ambas pueden repetir el mismo error.</li>
+</ol>
+<p>Anthropic advierte que estas técnicas reducen las alucinaciones de forma importante, pero no las eliminan, y que la información crítica siempre debe validarse, sobre todo en decisiones de alto riesgo.</p>
+<h3 id="capitulo-8-5">8.5 Cuánta verificación es suficiente</h3>
+<p>La verificación se dimensiona según lo que ocurre si el dato está mal.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-10">
+  <table style="--label-2:&#39;Verificación mínima&#39;;">
+    <caption id="tbl-w01-10">Tabla 10. Nivel de verificación según el uso</caption>
+    <thead><tr><th scope="col">Uso del resultado</th><th scope="col">Verificación mínima</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Borrador personal de ideas</th><td>Lectura crítica; no se cita como hecho</td></tr>
+      <tr><th scope="row">Cifra o fecha en una lámina para un comité</th><td>Fuente primaria abierta y citada en la lámina</td></tr>
+      <tr><th scope="row">Texto con una norma, dirigido a un cliente o a un regulador</th><td>Fuente primaria y revisión del área responsable, por ejemplo la jurídica o la de cumplimiento</td></tr>
+      <tr><th scope="row">Insumo de una decisión de crédito, riesgo o fraude</th><td>No se delega a un LLM: modelo predictivo validado y revisión humana (semana 2)</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un asistente afirma que «según un informe de 2026, el 70 % de los bancos ya usa agentes de IA» (cifra inventada para este ejercicio). ¿Qué haces, paso a paso, antes de poner esa cifra en una lámina para el comité?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Marca lo comprobable, pide la fuente, ábrela y compara. Una cifra sin fuente primaria no va en la lámina, aunque el asistente la diga con seguridad.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Tu mapa de brechas: el entregable de la semana</h2>
+
+<p>El entregable de la semana 1 es el mapa de brechas y resultados de aprendizaje por bloque. No es un trámite: es la herramienta con que decidirás en qué gastar las cerca de cinco horas semanales y con que comprobarás, al cierre de cada bloque, que aprendiste lo que dijiste que ibas a aprender. Este capítulo explica su estructura y cómo armarlo. El tutor revisa la redacción, pero el contenido lo defines tú.</p>
+<h3 id="capitulo-9-1">9.1 De dónde salen las brechas</h3>
+<p>Una brecha es la distancia entre lo que sabes hacer hoy, con evidencia, y lo que necesitas para cumplir un bloque de la malla. La alimentan tres fuentes: el examen de diagnóstico de 15 preguntas sobre los cuatro bloques y el proyecto final, los errores que detectes al estudiar (por ejemplo, una pregunta de la autoevaluación que no puedas explicar) y la bitácora, donde cada brecha queda registrada con su estado. Una brecha no es una falta: es la lista de trabajo del programa.</p>
+<h3 id="capitulo-9-2">9.2 Los bloques de la malla</h3>
+<p>El mapa se ordena por bloques, porque cada uno termina con un examen y con la nota de un evaluador separado, y la aprobación exige nota 5,0 en cada bloque.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-11">
+  <table style="--label-2:&#39;Semanas&#39;;--label-3:&#39;Qué trabajas&#39;;--label-4:&#39;Examen de bloque&#39;;">
+    <caption id="tbl-w01-11">Tabla 11. Bloques, semanas y examen</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Semanas</th><th scope="col">Qué trabajas</th><th scope="col">Examen de bloque</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Fundamentos y gobierno</th><td>1 a 4</td><td>Cómo funciona un LLM, aprendizaje automático y datos, gobierno y seguridad, ofimática con IA</td><td>Semana 4</td></tr>
+      <tr><th scope="row">2. Agentes y evaluación</th><td>5 a 9</td><td>Herramientas y memoria de los agentes, skills (habilidades reutilizables que se le enseñan al agente), agentes de programación, agentes autónomos y evaluación de sistemas de IA</td><td>Semana 9</td></tr>
+      <tr><th scope="row">3. Automatización</th><td>10 a 13</td><td>Conexión entre sistemas con APIs y webhooks (avisos automáticos entre sistemas), Make, n8n y Power Automate con Microsoft 365</td><td>Semana 13</td></tr>
+      <tr><th scope="row">4. Empresa</th><td>14 a 16</td><td>API de Claude y RAG, Copilot Studio y Power Automate para las acciones de un agente</td><td>Semana 16</td></tr>
+      <tr><th scope="row">Cierre del programa</th><td>17 a 20</td><td>Prototipado y marketing con IA, estrategia y proyecto final</td><td>Examen final, semana 20</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-9-3">9.3 Estructura del mapa</h3>
+<p>El mapa tiene una fila por bloque y cinco columnas. La columna «Lo que ya sé hacer» solo admite lo que puedas demostrar: un entregable, una conversación guardada o una prueba superada.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-12">
+  <table style="--label-2:&#39;Lo que ya sé hacer&#39;;--label-3:&#39;Brecha&#39;;--label-4:&#39;Resultado de aprendizaje&#39;;--label-5:&#39;Evidencia&#39;;">
+    <caption id="tbl-w01-12">Tabla 12. Estructura del mapa, con una fila de ejemplo ficticio</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Lo que ya sé hacer</th><th scope="col">Brecha</th><th scope="col">Resultado de aprendizaje</th><th scope="col">Evidencia</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2. Agentes y evaluación</th><td>Explico qué es un caso de prueba</td><td>No sé armar pruebas de regresión</td><td>Al terminar la semana 9, diseño 10 casos de prueba con criterio de aprobación para uno de mis agentes</td><td>Conjunto de 10 casos en el portafolio de la semana 9</td></tr>
+      <tr><th scope="row">1, 3 y 4</th><td>Completa tú</td><td>Completa tú</td><td>Completa tú</td><td>Completa tú</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-9-4">9.4 Cómo escribir un resultado de aprendizaje</h3>
+<p>Un buen resultado de aprendizaje describe algo que un tercero puede observar. Tiene cuatro partes: un verbo observable, el objeto, la condición en que lo haces y el criterio con que se juzga. El criterio se conecta con la rúbrica del programa, que califica de 1 a 7 el dominio conceptual (30 %), la ejecución práctica (30 %), el riesgo y gobierno (20 %) y la aplicabilidad al banco (20 %).</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-13">
+  <table style="--label-2:&#39;Redacción observable&#39;;">
+    <caption id="tbl-w01-13">Tabla 13. De un deseo a un resultado observable</caption>
+    <thead><tr><th scope="col">Redacción débil</th><th scope="col">Redacción observable</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Entender RAG</th><td>Explicar las etapas de un RAG y construir un cuaderno que responda con citas sobre normativa pública (semana 14)</td></tr>
+      <tr><th scope="row">Saber usar agentes autónomos</th><td>Ejecutar un agente autónomo solo en mi computador personal, con datos ficticios y permisos acotados, y entregar su revisión de riesgos (semana 8)</td></tr>
+      <tr><th scope="row">Conocer la regulación</th><td>Aplicar una lista de verificación (checklist) de uso responsable a un entregable y justificar cada control (semana 3)</td></tr>
+      <tr><th scope="row">Dominar los prompts</th><td>Convertir un prompt que funciona en una plantilla con los siete componentes y probarla en dos asistentes (semana 1)</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-9-5">9.5 Cómo armarlo, paso a paso</h3>
+<ol>
+<li><strong>Reúne las brechas.</strong> Abre la bitácora y tu diagnóstico, y anota cada una en una frase.</li>
+<li><strong>Asigna cada brecha a un bloque y a una semana,</strong> usando la malla del programa.</li>
+<li><strong>Escribe un resultado de aprendizaje por bloque</strong> con las cuatro partes de la sección 9.4.</li>
+<li><strong>Define la evidencia.</strong> Nombra el entregable, la conversación o la prueba que lo demostrará.</li>
+<li><strong>Pide al tutor una revisión de redacción,</strong> no que lo escriba; para eso sirve el prompt de la sección 12.</li>
+<li><strong>Guárdalo en portafolio/semana-01/</strong> y revísalo al cierre de cada bloque, en las semanas 4, 9, 13 y 16. Pasa a «Lo que ya sé hacer» solo lo que tenga evidencia.</li>
+</ol>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Elige una brecha tuya y escríbela como resultado de aprendizaje, con verbo observable, condición y evidencia. ¿Qué nota de la rúbrica recibiría quien solo repite definiciones?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Un buen resultado tiene verbo observable, objeto, condición y criterio, y nombra la evidencia. Repetir definiciones corresponde a nota 3 en la rúbrica.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (11)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (19)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-7" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w01-14" data-glossary-table>
   <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w01-7">Tabla 7. Glosario</caption>
+    <caption id="tbl-w01-14">Tabla 14. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
       <tr id="glosario-1-token"><th scope="row">Token</th><td>Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro</td></tr>
@@ -623,6 +857,14 @@
       <tr id="glosario-9-prompt-de-sistema"><th scope="row">Prompt de sistema</th><td>Instrucciones fijas que el asistente aplica a toda la conversación</td></tr>
       <tr id="glosario-10-rag"><th scope="row">RAG</th><td>Técnica que busca información relevante y la entrega al modelo antes de responder</td></tr>
       <tr id="glosario-11-multimodal"><th scope="row">Multimodal</th><td>Modelo que trabaja con más de un tipo de dato: texto, imagen, audio</td></tr>
+      <tr id="glosario-12-llm-modelo-de-lenguaje-grande"><th scope="row">LLM (modelo de lenguaje grande)</th><td>Modelo de IA generativa entrenado con enormes cantidades de texto para predecir y producir texto</td></tr>
+      <tr id="glosario-13-prompt"><th scope="row">Prompt</th><td>Texto de entrada que entregas al modelo: instrucción, contexto, insumo y formato</td></tr>
+      <tr id="glosario-14-api"><th scope="row">API</th><td>Interfaz de programación de aplicaciones: la vía con que un programa envía texto a un modelo y recibe la respuesta; se cobra por tokens</td></tr>
+      <tr id="glosario-15-memoria-del-asistente"><th scope="row">Memoria del asistente</th><td>Función que guarda datos de tus conversaciones y los vuelve a insertar en el contexto; es distinta de la ventana de contexto</td></tr>
+      <tr id="glosario-16-instrucciones-personalizadas"><th scope="row">Instrucciones personalizadas</th><td>Texto fijo que defines una vez para que el asistente lo aplique en todas tus conversaciones</td></tr>
+      <tr id="glosario-17-calibracion"><th scope="row">Calibración</th><td>Grado en que la seguridad que expresa un modelo coincide con su tasa real de aciertos</td></tr>
+      <tr id="glosario-18-anclaje-en-fuentes-grounding"><th scope="row">Anclaje en fuentes (grounding)</th><td>Pedir que la respuesta se base solo en un documento entregado y que cite el fragmento que la respalda</td></tr>
+      <tr id="glosario-19-mapa-de-brechas"><th scope="row">Mapa de brechas</th><td>Tabla por bloque con lo que ya sabes hacer, lo que falta, el resultado de aprendizaje esperado y la evidencia</td></tr>
     </tbody>
   </table>
 </div>
@@ -633,18 +875,18 @@
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 11</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 19</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Token","definition":"Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro"},{"term":"Ventana de contexto","definition":"Todo lo que el modelo tiene presente en una conversación"},{"term":"Fecha de corte","definition":"Último momento cubierto por los datos de entrenamiento"},{"term":"Temperatura","definition":"Parámetro que regula cuán variable es la respuesta"},{"term":"Alucinación","definition":"Respuesta falsa entregada con seguridad"},{"term":"Embedding","definition":"Representación numérica de un texto según su significado"},{"term":"Transformer","definition":"Arquitectura de los LLM actuales, basada en atención"},{"term":"Few-shot","definition":"Prompt que incluye ejemplos de entrada y salida"},{"term":"Prompt de sistema","definition":"Instrucciones fijas que el asistente aplica a toda la conversación"},{"term":"RAG","definition":"Técnica que busca información relevante y la entrega al modelo antes de responder"},{"term":"Multimodal","definition":"Modelo que trabaja con más de un tipo de dato: texto, imagen, audio"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Token","definition":"Fragmento de texto con el que trabaja el modelo; unidad de límites y de cobro"},{"term":"Ventana de contexto","definition":"Todo lo que el modelo tiene presente en una conversación"},{"term":"Fecha de corte","definition":"Último momento cubierto por los datos de entrenamiento"},{"term":"Temperatura","definition":"Parámetro que regula cuán variable es la respuesta"},{"term":"Alucinación","definition":"Respuesta falsa entregada con seguridad"},{"term":"Embedding","definition":"Representación numérica de un texto según su significado"},{"term":"Transformer","definition":"Arquitectura de los LLM actuales, basada en atención"},{"term":"Few-shot","definition":"Prompt que incluye ejemplos de entrada y salida"},{"term":"Prompt de sistema","definition":"Instrucciones fijas que el asistente aplica a toda la conversación"},{"term":"RAG","definition":"Técnica que busca información relevante y la entrega al modelo antes de responder"},{"term":"Multimodal","definition":"Modelo que trabaja con más de un tipo de dato: texto, imagen, audio"},{"term":"LLM (modelo de lenguaje grande)","definition":"Modelo de IA generativa entrenado con enormes cantidades de texto para predecir y producir texto"},{"term":"Prompt","definition":"Texto de entrada que entregas al modelo: instrucción, contexto, insumo y formato"},{"term":"API","definition":"Interfaz de programación de aplicaciones: la vía con que un programa envía texto a un modelo y recibe la respuesta; se cobra por tokens"},{"term":"Memoria del asistente","definition":"Función que guarda datos de tus conversaciones y los vuelve a insertar en el contexto; es distinta de la ventana de contexto"},{"term":"Instrucciones personalizadas","definition":"Texto fijo que defines una vez para que el asistente lo aplique en todas tus conversaciones"},{"term":"Calibración","definition":"Grado en que la seguridad que expresa un modelo coincide con su tasa real de aciertos"},{"term":"Anclaje en fuentes (grounding)","definition":"Pedir que la respuesta se base solo en un documento entregado y que cite el fragmento que la respalda"},{"term":"Mapa de brechas","definition":"Tabla por bloque con lo que ya sabes hacer, lo que falta, el resultado de aprendizaje esperado y la evidencia"}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
-  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
     <span>Escuchar sección</span>
   </button>
-  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w01-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -661,34 +903,34 @@
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
 <p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
   <details class="quiz-item" data-quiz-id="w01-q1">
-    <summary>Pregunta 1: ¿Por qué un LLM puede dar una cifra falsa con total seguridad?</summary>
+    <summary>Pregunta 1: ¿Por qué un LLM puede dar una cifra falsa con total seguridad y cómo verificarías esa cifra antes de usarla?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w01-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
-        <a class="quiz-review-link" href="#capitulo-3-7" data-quiz-review="w01-q1" data-quiz-num="1">Ir a repasar (§3.7 Alucinaciones)</a>
+        <a class="quiz-review-link" href="#capitulo-3-7" data-quiz-review="w01-q1" data-quiz-num="1">Ir a repasar (§3.7 Alucinaciones y §8 Verificación)</a>
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.</li><li>El entrenamiento suele premiar dar una respuesta fluida antes que decir «no sé».</li><li>El tono seguro es estilo lingüístico, no una señal de certeza real.</li></ul></div>
+        <div class="details-body"><ul><li>El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.</li><li>El entrenamiento y las pruebas que solo miden precisión suelen premiar dar una respuesta fluida antes que decir «no sé».</li><li>El tono seguro es estilo lingüístico, no una señal de certeza real.</li><li>Se verifica marcando lo comprobable, pidiendo fuente y cita textual y abriendo la fuente primaria; que dos respuestas coincidan no prueba que sean verdaderas.</li></ul></div>
       </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q2">
-    <summary>Pregunta 2: ¿Qué diferencia hay entre la memoria de un asistente y la ventana de contexto?</summary>
+    <summary>Pregunta 2: ¿Qué diferencia hay entre la memoria de un asistente y la ventana de contexto, y qué conviene no guardar en ella?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w01-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
-        <a class="quiz-review-link" href="#capitulo-3-5" data-quiz-review="w01-q2" data-quiz-num="2">Ir a repasar (§3.5 Ventana de contexto)</a>
+        <a class="quiz-review-link" href="#capitulo-7" data-quiz-review="w01-q2" data-quiz-num="2">Ir a repasar (§7 Memoria, instrucciones y proyectos)</a>
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).</li><li>La memoria del asistente persiste datos breves entre conversaciones distintas, pero es limitada y debe revisarse.</li></ul></div>
+        <div class="details-body"><ul><li>La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).</li><li>La memoria del asistente guarda datos entre conversaciones distintas y los vuelve a insertar en el contexto; es limitada y debe revisarse.</li><li>En cuentas personales se guardan preferencias de estudio, no datos del banco, de clientes ni claves; borrar un chat no borra la memoria que nació de él.</li></ul></div>
       </details>
     </div>
   </details>
@@ -720,7 +962,7 @@
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>Casos de predicción numérica o clasificación sobre datos tabulares (ej. scoring de crédito, fuga de clientes, detección de fraude).</li><li>Cuando se necesita precisión cuantitativa repetible, auditabilidad y menor costo que un LLM.</li></ul></div>
+        <div class="details-body"><ul><li>Casos de predicción numérica o clasificación sobre datos tabulares (ej. puntaje de crédito, fuga de clientes, detección de fraude).</li><li>Cuando se necesita precisión cuantitativa repetible, auditabilidad y menor costo que un LLM.</li></ul></div>
       </details>
     </div>
   </details>
@@ -773,7 +1015,7 @@
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q8">
-    <summary>Pregunta 8: ¿Cuándo usarías ejemplos (few-shot) en vez de describir el formato?</summary>
+    <summary>Pregunta 8: ¿Cuándo usarías ejemplos (few-shot) en vez de describir el formato, y para qué sirven los delimitadores en un prompt?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
@@ -784,23 +1026,23 @@
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas.</li></ul></div>
+        <div class="details-body"><ul><li>Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas.</li><li>Los delimitadores (comillas triples o etiquetas como &lt;correo&gt; y &lt;/correo&gt;) separan claramente tus instrucciones del texto o los datos a procesar.</li><li>Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes.</li></ul></div>
       </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w01-q9">
-    <summary>Pregunta 9: ¿Para qué sirven los delimitadores en un prompt?</summary>
+    <summary>Pregunta 9: ¿Qué partes tiene un resultado de aprendizaje observable y qué columnas tiene tu mapa de brechas?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w01-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
-        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w01-q9" data-quiz-num="9">Ir a repasar (§5.2 Técnicas que más rinden)</a>
+        <a class="quiz-review-link" href="#capitulo-9" data-quiz-review="w01-q9" data-quiz-num="9">Ir a repasar (§9 Tu mapa de brechas)</a>
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>Separan claramente tus instrucciones del texto/datos a procesar (ej. comillas triples o etiquetas XML).</li><li>Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes.</li></ul></div>
+        <div class="details-body"><ul><li>Un verbo observable, el objeto, la condición en que lo haces y el criterio con que se juzga.</li><li>El mapa lleva, por bloque, lo que ya sé hacer, la brecha, el resultado de aprendizaje y la evidencia; solo pasa a «ya sé hacer» lo que se puede demostrar.</li></ul></div>
       </details>
     </div>
   </details>
@@ -826,8 +1068,8 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w01">Copiar prompt</button>
   </div>
-<p>El entregable de la semana es el mapa de brechas y resultados de aprendizaje por bloque; el tutor te ayuda a armarlo. Después de leer, abre el chat de la semana 1 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w01" class="prompt-pre"><code>Ya leí el apunte de la semana 1: Fundamentos I. Mis dudas son: [tus dudas]. Partamos por ellas. Luego hazme la autoevaluación del apunte de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>El entregable de la semana es el mapa de brechas y resultados de aprendizaje por bloque; el tutor te ayuda a armarlo y el capítulo 9 explica cómo. Después de leer, abre el chat de la semana 1 en el proyecto y usa este prompt:</p>
+  <pre id="prompt-w01" class="prompt-pre"><code>Ya leí el apunte de la semana 1: Fundamentos I. Mis dudas son: [tus dudas]. Partamos por ellas. Luego hazme la autoevaluación del apunte de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en el mecanismo de un LLM y en su calibración, que son brechas de mi diagnóstico. Termina con un caso aplicado a mi trabajo y con la revisión de la redacción de mi mapa de brechas.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
@@ -836,10 +1078,10 @@
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
   <ol><li><p>Ver el bloque introductorio en español con gráficos legibles (~53 min en total): Codificando Bits (14 min) y Dot CSV (15 min + 23 min).</p><ul><li><a href="https://www.youtube.com/watch?v=grRGzOxi9TQ">Codificando Bits · Grandes Modelos de Lenguaje (14:04, español)</a></li><li><a href="https://www.youtube.com/watch?v=Sz4qacFBHLk">Dot CSV · ¿Qué es un LLM? Enormes Modelos del Lenguaje (15:25, español)</a></li><li><a href="https://www.youtube.com/watch?v=ndT-3ACvnsQ">Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro (23:31, español)</a></li></ul></li>
 <li><p>Ver el capítulo 5 de 3Blue1Brown sobre Transformers (menos de media hora).</p><ul><li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Capítulo 5 con audio en español</a></li></ul></li>
-<li><p>Leer la guía de Microsoft sobre indicaciones para Copilot, en español (15 minutos).</p><ul><li><a href="https://support.microsoft.com/es-es/topic/aprenda-sobre-los-mensajes-de-copilot-f6c3b467-f07c-4db1-ae54-ffac96184dd5">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a></li></ul></li></ol>
+<li><p>Leer la guía de Microsoft sobre indicaciones para Copilot, en español (15 minutos).</p><ul><li><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana1_FundamentosI_20261117.docx · Enlaces verificados el 17-11-2026 · Opciones de video en español verificadas el 22-11-2026 · Videos en español verificados el 06-12-2026</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 17-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana1_FundamentosI_20261117.docx · Enlaces verificados el 07-12-2026 · Videos: existencia y título verificados el 07-12-2026; duración e idioma, el 06-12-2026</p>
+<p>Recursos verificados en internet el 07-12-2026: se abrió cada enlace y se leyeron las páginas que sustentan datos que cambian (memoria de los asistentes, guía de Gemini, borrador del libro de Jurafsky y Martin). De los videos se comprobó que existen y su título; la duración y el idioma son los de la última verificación (06-12-2026). La mayoría de los recursos está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana 1; el resto sirve para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w01" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -853,7 +1095,7 @@
       <ul class="bibliography">
   <li><a href="https://www.youtube.com/watch?v=Sz4qacFBHLk">Dot CSV · ¿Qué es un LLM? Enormes Modelos del Lenguaje</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Introducción visual en español sobre qué son los LLM y por qué escalar modelos cambia sus capacidades.</p></li>
   <li><a href="https://www.youtube.com/watch?v=grRGzOxi9TQ">Codificando Bits · Grandes Modelos de Lenguaje (LLM)</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Explicación estructurada con láminas grandes en español: arquitectura, entrenamiento y capacidades · Ruta mínima.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=ndT-3ACvnsQ">Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Cubre ajuste humano (RLHF), alucinaciones, limitaciones y riesgos de los LLM en español · Ruta mínima.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=ndT-3ACvnsQ">Dot CSV · ChatGPT: el Hype, los Desafíos y el Futuro</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Cubre el ajuste con retroalimentación humana (aprendizaje por refuerzo con retroalimentación humana, RLHF), las alucinaciones, las limitaciones y los riesgos de los LLM en español · Ruta mínima.</p></li>
   <li><a href="https://www.youtube.com/watch?v=eiJUl90Qw38">Karpathy, A. (2023). Introducción a los modelos de lenguaje de gran escala. Versión en español publicada por Luis Eduardo de Miguel.</a><p>Esencial. La mejor introducción general: qué es un LLM, cómo se entrena y hacia dónde va. Complementa las secciones 2 y 3.</p></li>
   <li><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy, A. (2025). Deep Dive into LLMs like ChatGPT. Audio en inglés con subtítulos traducibles al español.</a><p>Para profundizar. Recorre en detalle tokens, preentrenamiento, ajuste fino, aprendizaje por refuerzo y alucinaciones. Se puede ver por capítulos. En YouTube, selecciona Configuración → Subtítulos → Traducción automática → Español.</p></li>
   <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Sanderson, G. / 3Blue1Brown (2024). Transformers, the tech behind LLMs. Deep Learning, capítulo 5. Audio y subtítulos en español.</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Esencial. Explicación visual de cómo el modelo predice el siguiente token y qué son los embeddings. Complementa las secciones 3.1 y 3.4.</p></li>
@@ -875,7 +1117,7 @@
     <summary>Libro de referencia <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky, D. y Martin, J. H. Speech and Language Processing, 3.ª edición (borrador de agosto de 2026). Stanford University. Inglés, gratuito en línea.</a><p>El texto de referencia universitario. Para esta semana: capítulos 5 (Embeddings), 7 (Transformers and Pretraining) y 8 (Post-training).</p></li>
+  <li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky, D. y Martin, J. H. Speech and Language Processing, 3.ª edición (borrador del 19 de agosto de 2026). Stanford University. Inglés, gratuito en línea.</a><p>El texto de referencia universitario. Para esta semana: capítulos 5 (Embeddings), 7 (Transformers and Pretraining) y 8 (Post-training).</p></li>
       </ul>
     </div>
   </details>
@@ -896,11 +1138,11 @@
     <summary>Guías oficiales de prompting <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://support.microsoft.com/es-es/topic/aprenda-sobre-los-mensajes-de-copilot-f6c3b467-f07c-4db1-ae54-ffac96184dd5">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial para el contexto del banco: los cuatro elementos de una indicación en Copilot, con ejemplos de trabajo.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic. Prompting best practices. Claude Platform Docs. Inglés.</a><p>Guía detallada de claridad, ejemplos, etiquetas XML, roles, razonamiento y encadenamiento de prompts.</p></li>
-  <li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI. Prompt engineering. OpenAI API Docs. Inglés.</a><p>Roles de los mensajes, formato con Markdown y XML, ejemplos y diferencias al trabajar con modelos de razonamiento.</p></li>
-  <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Google. Prompt design strategies. Gemini API Docs. Inglés.</a><p>Instrucciones claras, zero-shot y few-shot, contexto, descomposición de tareas y parámetros como la temperatura.</p></li>
-  <li><a href="https://www.promptingguide.ai/es">DAIR.AI. Guía de Ingeniería de Prompt. Español.</a><p>Compendio abierto de técnicas de prompting, con ejemplos y enlaces a los papers originales.</p></li>
+  <li><a href="https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot">Microsoft. Introducción a la escritura de indicaciones en Microsoft Copilot. Soporte de Microsoft. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial para el contexto del banco: los cuatro elementos de una indicación en Copilot, con ejemplos de trabajo.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic. Prompting best practices. Claude Platform Docs. Inglés.</a><p>Guía detallada de claridad, ejemplos, etiquetas (por ejemplo, en XML, un formato de marcado), roles, razonamiento y encadenamiento de prompts.</p></li>
+  <li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI. Prompt engineering. OpenAI API Docs. Inglés.</a><p>Roles de los mensajes, formato con Markdown y XML (dos formatos de marcado de texto), ejemplos y diferencias al trabajar con modelos de razonamiento.</p></li>
+  <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Google. Prompt design strategies. Gemini API Docs. Inglés.</a><p>Instrucciones claras, prompts sin ejemplos (zero-shot) y con pocos ejemplos (few-shot), contexto, descomposición de tareas y parámetros como la temperatura, que varios modelos Gemini recientes ignoran.</p></li>
+  <li><a href="https://www.promptingguide.ai/es">DAIR.AI. Guía de Ingeniería de Prompt. Español.</a><p>Compendio abierto de técnicas de prompting, con ejemplos y enlaces a los artículos originales.</p></li>
       </ul>
     </div>
   </details>
@@ -910,6 +1152,28 @@
       <ul class="bibliography">
   <li><a href="https://www.elementsofai.com/es/">Universidad de Helsinki y MinnaLearn. Elements of AI: Introducción a la IA. Curso en línea gratuito. Español.</a><p>Curso introductorio que cubre la ubicación de la IA, el aprendizaje automático y las redes neuronales. Refuerza la sección 2.</p></li>
   <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI (2026). The 2026 AI Index Report. Inglés.</a><p>Informe anual con datos sobre desempeño de modelos, inversión, adopción y regulación. Útil como respaldo de cifras en presentaciones.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>MEMORIA Y PERSONALIZACIÓN <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Anthropic. Use Claude&#39;s chat search and memory to build on previous context. Centro de ayuda de Claude. Inglés.</a><p>Qué guarda la memoria de Claude, quién la tiene activada por defecto, cómo pausarla, reiniciarla y editarla, la memoria por proyecto y el chat incógnito. Base del capítulo 7.</p></li>
+  <li><a href="https://help.openai.com/en/articles/8590148-memory-faq">OpenAI. Memory FAQ. Centro de ayuda de OpenAI. Inglés.</a><p>Memorias guardadas frente a referencia al historial de chats, cómo borrarlas y qué hace el chat temporal. Base del capítulo 7.</p></li>
+  <li><a href="https://support.google.com/gemini/answer/16598469?hl=es-419">Google. Memoria de chats anteriores en Gemini. Ayuda de Gemini. Español.</a><p>Requisitos de la función de memoria (mayoría de edad, cuenta personal y actividad conservada) y cómo activarla o desactivarla. Base del capítulo 7.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory">Microsoft. Manage Copilot personalization and memory. Microsoft Learn. Inglés.</a><p>Dónde se guarda la memoria de Copilot, el control de personalización mejorada y lo que no cubren la retención ni la auditoría. Base del capítulo 7.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>VERIFICACIÓN Y CONFIABILIDAD <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://arxiv.org/abs/2207.05221">Kadavath, S. et al. (2022). Language Models (Mostly) Know What They Know. arXiv:2207.05221.</a><p>Estudio sobre la calibración de los modelos de lenguaje y su capacidad, imperfecta, para estimar si su respuesta es correcta. Base de la sección 8.1.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic. Reduce hallucinations. Claude Platform Docs. Inglés.</a><p>Técnicas para reducir alucinaciones: permitir el «no sé», pedir citas textuales y verificar cada afirmación con una cita. Base de la sección 8.4.</p></li>
+  <li><a href="https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica">Garrigues (2026). Chile aplaza a octubre de 2027 la entrada en vigencia de la nueva ley de protección de datos personales. Español.</a><p>Resume la Ley 21.855, publicada el 23-11-2026, que fija el 15-10-2027 para la Ley 21.719. Caso de la sección 8.3.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/">Biblioteca del Congreso Nacional de Chile. LeyChile. Español.</a><p>Portal oficial para comprobar el texto y la vigencia de una ley. Incluye la Ley 21.855.</p></li>
       </ul>
     </div>
   </details>

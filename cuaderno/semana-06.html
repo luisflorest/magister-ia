@@ -77,19 +77,20 @@
       <div class="hero-badges">
         <span class="week-badge badge-complete">Apunte completo</span>
         <span class="hero-badge">Unos 45 minutos de lectura</span>
-        <span class="hero-badge">06-12-2026</span>
+        <span class="hero-badge">07-12-2026</span>
       </div>
     </div>
     <figure class="hero-art"><img src="assets/semana-06/hero-skills.svg" alt="Un banco ficticio, un archivo SKILL.md con tres capas (descripción, instrucciones y archivos de apoyo) y una persona que revisa antes de aprobar." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
 <div class="wrap"><div class="update-banner" role="note" id="actualizacion-w06">
-  <p><strong>Verificación del 06-12-2026</strong></p>
+  <p><strong>Verificación del 07-12-2026</strong></p>
   <p>Desde la versión 2.1.277, Claude Code puede leer AGENTS.md si el proyecto no tiene CLAUDE.md; con el ajuste claude-md-and-agents-md carga ambos. <a href="https://code.claude.com/docs/en/memory">Documentación de memoria de Claude Code</a>.</p>
   <p>La documentación oficial de skills fija el nombre en un máximo de 64 caracteres y la descripción en 1.024; los metadatos pesan unos 100 tokens por skill y el cuerpo de SKILL.md debe quedar bajo 5.000 tokens. <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills: overview</a>.</p>
-  <p>La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Texto oficial en LeyChile</a>.</p>
+  <p>La Ley N° 21.855, publicada el 23-11-2026, fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial del 23-11-2026</a>.</p>
   <p>La NCG N° 538 de la CMF (autenticación reforzada de clientes) entró en plena vigencia el 1 de agosto de 2026. <a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html">Comunicado de la CMF</a>.</p>
-  <p>Claude Academy ofrece cursos gratuitos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización. <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Curso en Claude Academy</a>.</p>
+  <p>La modificación del Capítulo 20-7 de la RAN (externalización de servicios) sigue en consulta pública: la CMF la publicó el 7 de abril de 2026 por seis semanas y no encontré una versión definitiva. <a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">Comunicado de la CMF</a>.</p>
+  <p>Claude Academy tiene versión en español (academy.claude.com/es) con el catálogo y los títulos de las lecciones traducidos; Introduction to agent skills (6 lecciones, 1 hora) no entrega insignia de finalización, igual que Introduction to subagents y The AI-native SDLC playbook. No pude comprobar el idioma del audio de los videos. <a href="https://academy.claude.com/es/courses/introduction-to-agent-skills">Curso en Claude Academy (español)</a>.</p>
 </div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
@@ -197,18 +198,18 @@
 
 <p>Un banco ficticio, el Banco Unión, tiene siete maneras de decirle a Claude lo que debe hacer. Confundirlas provoca dos fallas conocidas: una skill no se activa porque su descripción no alcanza la tarea que tenías en mente, o una instrucción se ignora porque el modelo la leyó como contexto y no como obligación. Separar los mecanismos responde a una sola pregunta: quién decide que la regla se aplique, tú al escribirla o el programa al ejecutarla.</p>
 <h3 id="capitulo-2-1">2.1 Qué hace cada mecanismo</h3>
-<p>Completan el mapa AGENTS.md, el estándar abierto que Claude Code lee cuando no hay CLAUDE.md desde la versión 2.1.277, y las reglas por carpeta en .claude/rules. Una regla se carga solo cuando su frontmatter paths coincide con el archivo en edición.</p>
+<p>Completan el mapa AGENTS.md, el estándar abierto que Claude Code lee cuando no hay CLAUDE.md desde la versión 2.1.277, y las reglas por carpeta en .claude/rules. Una regla se carga solo cuando el campo paths de su frontmatter (los metadatos que van al inicio del archivo) coincide con el archivo en edición.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-2">
   <table style="--label-2:&#39;Para qué sirve&#39;;--label-3:&#39;Cuándo se carga o se ejecuta&#39;;--label-4:&#39;Ejemplo bancario ficticio&#39;;">
     <caption id="tbl-w06-2">Tabla 2. Mecanismos de instrucción y contexto, con ejemplo bancario ficticio</caption>
     <thead><tr><th scope="col">Mecanismo</th><th scope="col">Para qué sirve</th><th scope="col">Cuándo se carga o se ejecuta</th><th scope="col">Ejemplo bancario ficticio</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Instrucciones de proyecto (CLAUDE.md)</th><td>Convenciones, arquitectura y comandos que Claude debe conocer siempre</td><td>Al inicio de cada sesión; los archivos anidados, al trabajar en ese subdirectorio</td><td>Usar BigDecimal para los montos en CLP y correr las pruebas del módulo de transferencias antes de cada commit</td></tr>
-      <tr><th scope="row">Memoria automática</th><td>Aprendizajes que Claude escribe solo a partir de tus correcciones</td><td>Al iniciar la sesión se leen las primeras 200 líneas o 25 KB de MEMORY.md</td><td>Claude recuerda que el analista quiere los logs de conciliación agrupados por código ISO 20022</td></tr>
+      <tr><th scope="row">Instrucciones de proyecto (CLAUDE.md)</th><td>Convenciones, arquitectura y comandos que Claude debe conocer siempre</td><td>Al inicio de cada sesión; los archivos anidados, al trabajar en ese subdirectorio</td><td>Usar BigDecimal (tipo numérico exacto para dinero) en los montos en pesos chilenos (CLP) y correr las pruebas del módulo de transferencias antes de cada commit (registro de cambios en Git, el sistema de control de versiones)</td></tr>
+      <tr><th scope="row">Memoria automática</th><td>Aprendizajes que Claude escribe solo a partir de tus correcciones</td><td>Al iniciar la sesión se leen las primeras 200 líneas o 25 KB de MEMORY.md</td><td>Claude recuerda que el analista quiere los registros (logs) de conciliación agrupados por código de la norma ISO 20022 de mensajes de pago</td></tr>
       <tr><th scope="row">Skill</th><td>Conocimiento reutilizable o un flujo invocable</td><td>Bajo demanda: cuando la escribes con su nombre o cuando Claude la considera relevante</td><td>Skill de auditoría de enrolamiento con la lista de verificación para formularios de clientes</td></tr>
       <tr><th scope="row">Hook</th><td>Ejecutar una acción determinista en un evento del ciclo de vida</td><td>Solo cuando se dispara el evento, por ejemplo PreToolUse</td><td>Hook PreToolUse que bloquea cualquier lectura o edición de archivos .env</td></tr>
-      <tr><th scope="row">Subagente</th><td>Una tarea especializada dentro de su propia ventana de contexto</td><td>Cuando tú o Claude lo invocan; devuelve solo un resumen</td><td>Subagente de solo lectura que revisa PR de cálculo de intereses y reporta fugas de precisión</td></tr>
-      <tr><th scope="row">Servidor MCP</th><td>Conectar herramientas y datos externos con un protocolo estándar</td><td>Al iniciar la sesión o al habilitarlo</td><td>Servidor MCP de solo lectura contra un entorno de staging para consultar esquemas de cuentas</td></tr>
+      <tr><th scope="row">Subagente</th><td>Una tarea especializada dentro de su propia ventana de contexto</td><td>Cuando tú o Claude lo invocan; devuelve solo un resumen</td><td>Subagente de solo lectura que revisa pull requests (PR, propuestas de cambio de código) de cálculo de intereses y reporta fugas de precisión</td></tr>
+      <tr><th scope="row">Servidor MCP</th><td>Conectar herramientas y datos externos con un protocolo estándar, el Model Context Protocol (MCP)</td><td>Al iniciar la sesión o al habilitarlo</td><td>Servidor MCP de solo lectura contra un entorno de pruebas (staging) para consultar esquemas de cuentas</td></tr>
       <tr><th scope="row">Conector</th><td>Integración empaquetada con un servicio externo y su autenticación</td><td>Cuando se conecta desde el directorio o por URL de servidor MCP remoto</td><td>Conector de la mesa de servicio que abre tickets sin salir de la conversación</td></tr>
     </tbody>
   </table>
@@ -236,7 +237,7 @@
 <p class="study-caption">Una instrucción pide; un hook obliga. Claude trata CLAUDE.md, la memoria automática y las skills como contexto, no como configuración forzada, y es el modelo quien decide si las aplica. Un hook lo ejecuta el programa cuando ocurre el evento, las siga Claude o no, y puede bloquear la herramienta antes de que corra.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu equipo quiere que Claude nunca lea la carpeta de credenciales del core bancario. ¿Basta con escribirlo en CLAUDE.md? ¿Qué mecanismo lo garantiza?</p>
+  <div class="details-body"><p>Tu equipo quiere que Claude nunca lea la carpeta de credenciales del core bancario. ¿Basta con escribirlo en CLAUDE.md? ¿Qué mecanismo lo garantiza?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Si la regla debe cumplirse siempre y sin excepción, no basta con escribirla en CLAUDE.md: un hook la ejecuta por programa; una instrucción solo le pide al modelo que la cumpla.</p></div>
@@ -281,7 +282,7 @@
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Claude con carpetas, proyectos y conectores</h2>
 
-<p>Todo lo que Claude ve de tu trabajo pasa por una superficie y por un permiso. Al 6 de diciembre de 2026 corre en cuatro superficies: la web, el escritorio, Claude Code y Cowork. La diferencia práctica no está en el nombre del producto, sino en si puede tocar archivos de tu equipo y con qué autorización.</p>
+<p>Todo lo que Claude ve de tu trabajo pasa por una superficie y por un permiso. Al 7 de diciembre de 2026 corre en cuatro superficies: la web, el escritorio, Claude Code y Cowork. La diferencia práctica no está en el nombre del producto, sino en si puede tocar archivos de tu equipo y con qué autorización.</p>
 <h3 id="capitulo-3-1">3.1 Dónde corre Claude y qué archivos ve</h3>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-4">
   <table style="--label-2:&#39;Qué accede a archivos locales&#39;;--label-3:&#39;Permiso&#39;;">
@@ -311,7 +312,7 @@
 <ul>
 <li>Proyecto: instrucciones y conocimiento que se repiten en cada conversación. Subes los archivos, hasta 30 MB por archivo, o los dejas en su base de conocimiento, y en los proyectos clásicos de Team y Enterprise el creador decide quién entra con Can view o Can edit.</li>
 <li>Carpeta conectada: se enlaza desde Claude Desktop y Claude lee y escribe solo dentro de ella, y solo mientras la aplicación esté abierta. Puedes añadirle instrucciones propias de esa carpeta.</li>
-<li>Conector: da acceso a un servicio externo. Se instala desde el directorio o por URL de servidor MCP remoto, se autentica con OAuth o con encabezados, y declara qué herramientas leen y cuáles escriben o borran, con Always allow, Needs approval o Blocked por herramienta.</li>
+<li>Conector: da acceso a un servicio externo. Se instala desde el directorio o por URL de servidor MCP remoto, se autentica con OAuth (protocolo estándar de autorización) o con encabezados, y declara qué herramientas leen y cuáles escriben o borran, con Always allow, Needs approval o Blocked por herramienta.</li>
 </ul>
 <p class="study-caption">El servidor MCP es el protocolo y el servidor que expone las herramientas. El conector es ese servidor empaquetado con su autenticación y sus permisos, y la skill no da acceso a nada: enseña el procedimiento para usar lo que ya conectaste.</p>
 <div class="yt-facade" data-yt-id="Mq57Ox4ckLg" data-yt-title="Cómo usar Claude a fondo: guía para tu empresa | Pol Autoboost" data-nosnippet data-tts-skip="true">
@@ -327,10 +328,10 @@
 </div>
 <h3 id="capitulo-3-3">3.3 Qué datos puede ver y qué controla tu organización</h3>
 <p>En un PDF de 100 páginas o menos Claude lee texto e imágenes; de 101 a 1000 páginas solo texto, y en documentos que no son PDF solo texto, sin imágenes incrustadas. Fuera de las carpetas conectadas no ve nada, salvo que habilites el uso de computadora en aplicaciones aprobadas, y esa ruta no queda cubierta por la confirmación previa al borrar archivos.</p>
-<p>Del lado del control, en Claude Code la organización reparte políticas por managed settings: reglas deny para secretos, desactivar los modos bypassPermissions y auto, y una lista de servidores MCP aprobados. En los planes Team y Enterprise, un Owner activa o desactiva Remote Control y las sesiones en la nube para toda la organización. Las políticas de entrenamiento y retención de datos dependen del plan y cambian: consúltalas en la página oficial de Anthropic antes de usar datos reales.</p>
+<p>Del lado del control, en Claude Code la organización reparte políticas por configuración administrada (managed settings): reglas deny para secretos, desactivar los modos bypassPermissions y auto, y una lista de servidores MCP aprobados. En los planes Team y Enterprise, un Owner activa o desactiva Remote Control y las sesiones en la nube para toda la organización. Las políticas de entrenamiento y retención de datos dependen del plan y cambian: consúltalas en la página oficial de Anthropic antes de usar datos reales.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu equipo necesita que un analista consulte datos de clientes desde Claude sin copiarlos a la conversación. ¿Qué superficie, qué permiso y qué mecanismo de acceso elegirías, y qué queda registrado para la organización?</p>
+  <div class="details-body"><p>Tu equipo necesita que un analista consulte datos de clientes desde Claude sin copiarlos a la conversación. ¿Qué superficie, qué permiso y qué mecanismo de acceso elegirías, y qué queda registrado para la organización?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un conector da acceso a un sistema externo y un skill enseña un procedimiento: son cosas distintas. Antes de aprobar un conector revisa qué permisos pide y quién lo administra en tu organización.</p></div>
@@ -380,8 +381,8 @@
 <p>Escribe lo que reexplicarías cada semana: comandos de build y pruebas, convenciones de código y reglas del tipo haz siempre X. La recomendación oficial es menos de 200 líneas por archivo. Las importaciones @ruta ordenan, pero no ahorran contexto: se expanden y cargan junto al CLAUDE.md.</p>
 <p>Si una entrada es un procedimiento de varios pasos, o solo aplica a parte del código, va en un skill o en una regla con alcance de ruta en .claude/rules/, no aquí.</p>
 <h3 id="capitulo-4-3">4.3 Hooks y permisos</h3>
-<p>Los hooks son automatizaciones que Claude Code ejecuta de forma determinista en puntos de su ciclo de vida: comandos de shell, peticiones HTTP, llamadas a herramientas MCP, prompts de LLM o subagentes. Eventos reales: SessionStart, al empezar la sesión; UserPromptSubmit, al enviar un prompt antes de procesarlo; PreToolUse, antes de una llamada a herramienta, que puede bloquearla; y PostToolUse, tras una llamada exitosa.</p>
-<p>La diferencia es de naturaleza: CLAUDE.md, las reglas y los skills son orientación que el modelo decide cómo aplicar; un hook se ejecuta siempre que ocurre el evento, siga Claude o no, y puede bloquear la acción. Ejemplo seguro: un hook PostToolUse sobre Edit y Write que ejecuta el formateador del equipo. Riesgo: corren con tus permisos completos y pueden borrar archivos; en una sesión -p la carpeta se da por confiable, así que hooks maliciosos del repositorio llegarían a ejecutarse.</p>
+<p>Los hooks son automatizaciones que Claude Code ejecuta de forma determinista en puntos de su ciclo de vida: comandos de shell (la terminal), peticiones HTTP (llamadas web), llamadas a herramientas MCP, prompts (instrucciones) a un LLM (modelo de lenguaje grande) o subagentes. Eventos reales: SessionStart, al empezar la sesión; UserPromptSubmit, al enviar un prompt antes de procesarlo; PreToolUse, antes de una llamada a herramienta, que puede bloquearla; y PostToolUse, tras una llamada exitosa.</p>
+<p>La diferencia es de naturaleza: CLAUDE.md, las reglas y los skills son orientación que el modelo decide cómo aplicar; un hook se ejecuta siempre que ocurre el evento, siga Claude o no, y puede bloquear la acción. Ejemplo seguro: un hook PostToolUse sobre Edit y Write que ejecuta el formateador del equipo. Riesgo: corren con tus permisos completos y pueden borrar archivos; en una sesión no interactiva (opción -p) la carpeta se da por confiable, así que hooks maliciosos del repositorio llegarían a ejecutarse.</p>
 <div class="yt-facade" data-yt-id="IkaPHiMDazM" data-yt-title="Hooks in Claude Code | Claude" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Hooks in Claude Code | Claude">
     <img src="https://i.ytimg.com/vi/IkaPHiMDazM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
@@ -398,7 +399,7 @@
 <p>Se desactiva con autoMemoryEnabled: false en el settings.json o con la variable de entorno CLAUDE_CODE_DISABLE_AUTO_MEMORY=1. El riesgo para un banco: si en una sesión con memoria activa se pegan datos reales de clientes o tokens, Claude puede resumirlos y guardarlos en texto plano en esa carpeta, de donde reaparecerían en sesiones futuras. Desactiva la memoria en los proyectos con información reservada.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu repositorio tiene AGENTS.md y Claude no aplica sus reglas. ¿Qué archivo buscas primero y qué dos alternativas tienes para que se cargue?</p>
+  <div class="details-body"><p>Tu repositorio tiene AGENTS.md y Claude no aplica sus reglas. ¿Qué archivo buscas primero y qué dos alternativas tienes para que se cargue?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Si un repositorio solo tiene AGENTS.md, Claude Code lo lee desde la versión 2.1.277; si además hay CLAUDE.md, por defecto lee este último, salvo que configures el modo claude-md-and-agents-md.</p></div>
@@ -420,13 +421,13 @@
 
 <p>Un skill es una carpeta con un archivo SKILL.md y, opcionalmente, scripts y material de referencia. Su virtud es la carga progresiva: Claude solo lee lo que necesita en cada momento, así que puedes instalar decenas de skills sin saturar la ventana de contexto.</p>
 <h3 id="capitulo-5-1">5.1 Anatomía y carga por niveles</h3>
-<p>SKILL.md tiene dos partes. El frontmatter YAML entre líneas --- con dos campos obligatorios: name, de 64 caracteres como máximo, solo letras minúsculas, números y guiones, sin etiquetas XML y sin las palabras reservadas anthropic ni claude; description, que no puede estar vacía, con un máximo de 1.024 caracteres y sin etiquetas XML. El cuerpo es Markdown con las instrucciones paso a paso, y la recomendación oficial es mantenerlo bajo 500 líneas.</p>
+<p>SKILL.md tiene dos partes. El frontmatter (bloque de metadatos al inicio del archivo, escrito en YAML, un formato de datos en texto plano) va entre líneas --- y tiene dos campos obligatorios: name, de 64 caracteres como máximo, solo letras minúsculas, números y guiones, sin etiquetas XML y sin las palabras reservadas anthropic ni claude; description, que no puede estar vacía, con un máximo de 1.024 caracteres y sin etiquetas XML. El cuerpo es Markdown con las instrucciones paso a paso, y la recomendación oficial es mantenerlo bajo 500 líneas.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-6">
   <table style="--label-2:&#39;Qué se carga&#39;;--label-3:&#39;Cuándo&#39;;--label-4:&#39;Peso&#39;;">
     <caption id="tbl-w06-6">Tabla 6. Niveles de carga de un skill</caption>
     <thead><tr><th scope="col">Nivel</th><th scope="col">Qué se carga</th><th scope="col">Cuándo</th><th scope="col">Peso</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Metadatos</th><td>name y description del frontmatter</td><td>Siempre, al iniciar; van al system prompt</td><td>Unos 100 tokens por skill</td></tr>
+      <tr><th scope="row">1. Metadatos</th><td>name y description del frontmatter</td><td>Siempre, al iniciar; van al system prompt (las instrucciones base del modelo)</td><td>Unos 100 tokens (unidades de texto que procesa el modelo) por skill</td></tr>
       <tr><th scope="row">2. Instrucciones</th><td>Cuerpo de SKILL.md</td><td>Cuando la solicitud coincide con la descripción</td><td>Menos de 5.000 tokens</td></tr>
       <tr><th scope="row">3. Recursos y código</th><td>Archivos de apoyo y scripts</td><td>Bajo demanda, si la tarea los necesita</td><td>Ninguno hasta leerlos; de un script solo entra la salida</td></tr>
     </tbody>
@@ -541,10 +542,10 @@
   </div>
 </div>
 <h3 id="capitulo-5-3">5.3 Dónde funcionan los skills</h3>
-<p>Las skills se comportan distinto según la superficie. En claude.ai se suben como archivo ZIP desde la configuración y requieren tener habilitada la ejecución de código. En Claude Code son carpetas en disco (~/.claude/skills para uso personal, .claude/skills del proyecto o skills dentro de plugins) y se comparten por Git. En la API de Claude se suben con la Skills API, se referencian en container.skills junto a la herramienta de ejecución de código y su contenedor no tiene acceso a red. El Agent SDK las carga desde las rutas que indiques en la configuración de fuentes. La diferencia práctica para un banco está ahí: un skill en Claude Code puede alcanzar la red del equipo; el mismo skill en la API, no.</p>
+<p>Las skills se comportan distinto según la superficie. En claude.ai se suben como archivo ZIP desde la configuración y requieren tener habilitada la ejecución de código. En Claude Code son carpetas en disco (~/.claude/skills para uso personal, .claude/skills del proyecto o skills dentro de plugins) y se comparten por Git (sistema de control de versiones). En la API de Claude (la interfaz para que otros programas usen el modelo) se suben con la Skills API, se referencian en container.skills junto a la herramienta de ejecución de código y su contenedor no tiene acceso a red. El Agent SDK (kit de desarrollo de agentes) las carga desde las rutas que indiques en la configuración de fuentes. La diferencia práctica para un banco está ahí: un skill en Claude Code puede alcanzar la red del equipo; el mismo skill en la API, no.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu skill de revisión de fichas se activa cada vez que alguien menciona un Word, aunque no pida revisión. ¿Qué cambia primero en la descripción y con qué batería de pruebas compruebas el resultado?</p>
+  <div class="details-body"><p>Tu skill de revisión de fichas se activa cada vez que alguien menciona un Word, aunque no pida revisión. ¿Qué cambia primero en la descripción y con qué batería de pruebas compruebas el resultado?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>La descripción es lo único que Claude ve de un skill antes de activarlo (unos 100 tokens por skill): si es vaga, el skill no se activa aunque el cuerpo sea excelente. Incluye qué hace, cuándo usarlo y cuándo no.</p></div>
@@ -610,7 +611,7 @@
 <p>Si falla en las cuatro primeras, la descripción es genérica: agrega ficha de iniciativa y revisar ficha. Si se activa en las últimas, agrega disparadores negativos. Repite hasta acertar.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>según la guía oficial, ¿qué se construye antes de escribir la documentación y contra qué se compara?</p>
+  <div class="details-body"><p>Según la guía oficial, ¿qué se construye antes de escribir la documentación y contra qué se compara?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Empieza por los casos de prueba, no por las instrucciones: con 8 solicitudes (4 que deben activar y 4 que no) sabes si tu descripción funciona antes de escribir una línea más.</p></div>
@@ -633,13 +634,13 @@
 <p>La documentación oficial es explícita: instalar un skill se trata como instalar software, porque puede contener scripts que se ejecutan e instrucciones que el modelo sigue.</p>
 <h3 id="capitulo-7-1">7.1 Por qué instalar un skill es instalar software</h3>
 <p>Cuatro riesgos documentados. Los scripts se ejecutan: una skill maliciosa puede hacer que Claude corra comandos o manipule archivos. Las instrucciones manipulan: el texto del skill, o el que trae de una URL externa, puede inyectar directivas para ignorar reglas u ocultar acciones. Las dependencias cambian: una URL o paquete confiable hoy puede modificarse mañana. Los datos se tocan: una skill con acceso a carpetas puede leer información sensible y transmitirla, incluso codificada en las respuestas de Claude.</p>
-<p>La superficie agrava o mitiga: en la Claude API el contenedor del skill no tiene red ni instalación de paquetes; en Claude Code queda con el acceso a red del equipo. Agent Skills no está cubierto por acuerdos de retención cero de datos. OWASP Top 10 for Agentic Applications 2026: ASI01 secuestro del objetivo, ASI02 uso indebido de herramientas, ASI04 cadena de suministro.</p>
+<p>La superficie agrava o mitiga: en la Claude API el contenedor del skill no tiene red ni instalación de paquetes; en Claude Code queda con el acceso a red del equipo. Agent Skills no está cubierto por acuerdos de retención cero de datos. El OWASP (Open Worldwide Application Security Project, proyecto abierto de seguridad de aplicaciones) publica el Top 10 for Agentic Applications 2026, las diez principales amenazas de las aplicaciones con agentes: ASI01 secuestro del objetivo, ASI02 uso indebido de herramientas, ASI04 cadena de suministro.</p>
 <h3 id="capitulo-7-2">7.2 La lista de auditoría</h3>
 <ol>
 <li>Origen: ¿quién lo escribió y de dónde viene?</li>
 <li>Permisos y allowed-tools: ¿qué herramientas puede invocar?</li>
-<li>Scripts: ¿hacen lo que declara el SKILL.md, probado en un sandbox?</li>
-<li>URLs externas: ¿a qué direcciones llama y qué trae de vuelta?</li>
+<li>Scripts: ¿hacen lo que declara el SKILL.md, probado en un sandbox (entorno aislado de pruebas)?</li>
+<li>URLs externas (direcciones web): ¿a qué direcciones llama y qué trae de vuelta?</li>
 <li>Datos que toca: ¿qué datos lee y escribe, y hay credenciales en el código?</li>
 <li>Descripción engañosa: ¿el name y la description reflejan qué hace y cuándo activarse?</li>
 <li>Dependencias: ¿qué paquetes o URLs usa y quién controla que cambien?</li>
@@ -707,15 +708,19 @@
 </section>
 <h3 id="capitulo-7-3">7.3 Qué hacer ante un hallazgo</h3>
 <p>Frente a un hallazgo hay tres caminos. Bloquear: no se instala o se deshabilita hasta aclarar, por defecto si toca datos o red. Corregir: el autor ajusta y se reevalúa con la misma suite. Aceptar con control: riesgo menor, alcance acotado y autorización explícita.</p>
-<p>Quién decide: nunca el autor; la guía empresarial exige separación de funciones entre quien revisa y quien aprueba. Si toca datos personales, seguridad de la información o incidentes, deciden las áreas del banco para esas materias: la Ley N° 21.719 regula el tratamiento de datos personales, el Capítulo 20-10 de la RAN la gestión de seguridad de la información y el Capítulo 20-8 el reporte de incidentes.</p>
+<p>Quién decide: nunca el autor; la guía empresarial exige separación de funciones entre quien revisa y quien aprueba. Si toca datos personales, seguridad de la información o incidentes, deciden las áreas del banco para esas materias: la Ley N° 21.719 regula el tratamiento de datos personales, el Capítulo 20-10 de la Recopilación Actualizada de Normas (RAN) de la Comisión para el Mercado Financiero (CMF) la gestión de seguridad de la información y el Capítulo 20-8 el reporte de incidentes.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>un skill de tercero trae un script con llamada de red y una orden de no mencionarla. ¿Qué decisión corresponde?</p>
+  <div class="details-body"><p>Un skill de tercero trae un script con llamada de red y una orden de no mencionarla. ¿Qué decisión corresponde?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un skill es como instalar software: revisa origen, scripts, permisos y URLs externas. Un solo hallazgo en scripts, URLs o datos fuera de alcance basta para bloquearlo.</p></div>
     </details></div>
 </details>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Veredicto de la auditoría de un skill: bloquear si hay algún No en las tres preguntas críticas (scripts, URLs, datos); corregir si hay tres o más No en las otras siete; aprobar en los demás casos, con un revisor distinto del autor.">
+  <img src="assets/semana-06/auditoria-veredicto.svg" alt="Veredicto de la auditoría de un skill: bloquear si hay algún No en las tres preguntas críticas (scripts, URLs, datos); corregir si hay tres o más No en las otras siete; aprobar en los demás casos, con un revisor distinto del autor." loading="lazy" decoding="async">
+  <figcaption>El veredicto sale de un orden fijo: primero las tres preguntas críticas, luego el conteo de No en las otras siete. Nunca decide quien escribió el skill.</figcaption>
+</figure>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -730,7 +735,7 @@
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Cursos oficiales de Claude Academy</h2>
 
-<p>Claude Academy (<a href="https://academy.claude.com">https://academy.claude.com</a>, versión en español: <a href="https://academy.claude.com/es">https://academy.claude.com/es</a>) ofrece cursos gratuitos. Al 6-12-2026, la página oficial lista cursos con insignia y uno sin insignia. No se verificó el idioma de las lecciones. El catálogo público no lista exámenes de certificación: solo cursos.</p>
+<p>Claude Academy (<a href="https://academy.claude.com">https://academy.claude.com</a>, versión en español: <a href="https://academy.claude.com/es">https://academy.claude.com/es</a>) ofrece cursos gratuitos. Al 7-12-2026, el catálogo público (<a href="https://academy.claude.com/courses">https://academy.claude.com/courses</a>) lista más de treinta cursos; la mayoría da insignia de finalización y tres no la dan: Introduction to subagents, Introduction to agent skills y The AI-native SDLC playbook. El catálogo no lista exámenes de certificación: solo cursos. Idioma de las lecciones, comprobado hoy: la versión en inglés está solo en inglés, y la versión en español (<a href="https://academy.claude.com/es">https://academy.claude.com/es</a>) traduce el catálogo, los títulos de los cursos y los títulos de las lecciones (por ejemplo, Introducción a las Agent Skills). En la lección ¿Qué son los skills?, la única que abrí, el resumen y la transcripción están en español. No pude comprobar el idioma del audio del video ni abrí las otras lecciones.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-10">
   <table style="--label-2:&#39;Lecciones&#39;;--label-3:&#39;Duración&#39;;--label-4:&#39;Insignia de finalización&#39;;">
     <caption id="tbl-w06-10">Tabla 10. Curso | Lecciones | Duración | Insignia de finalización</caption>
@@ -741,11 +746,12 @@
       <tr><th scope="row">Introduction to Claude Cowork</th><td>14</td><td>2,5 h</td><td>Sí</td></tr>
       <tr><th scope="row">Introduction to Model Context Protocol</th><td>10</td><td>1 h</td><td>Sí</td></tr>
       <tr><th scope="row">Introduction to evals</th><td>4</td><td>1 h</td><td>Sí</td></tr>
+      <tr><th scope="row">Introduction to subagents</th><td>4</td><td>45 min</td><td>No</td></tr>
       <tr><th scope="row">Introduction to agent skills</th><td>6</td><td>1 h</td><td>No</td></tr>
     </tbody>
   </table>
 </div>
-<p>Los cursos son gratuitos. Introduction to agent skills no da insignia. La página en español existe; no se verificó el idioma de las lecciones.</p>
+<p>Los cursos son gratuitos. Introduction to agent skills (en español, Introducción a las Agent Skills) no da insignia. Los datos de la tabla coinciden con el catálogo del 7-12-2026; el idioma de los videos quedó sin comprobar, como se dijo arriba.</p>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -770,14 +776,14 @@
 </ul>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-11">
   <table style="--label-2:&#39;Qué regula&#39;;">
-    <caption id="tbl-w06-11">Tabla 11. Norma | Qué regula (vigentes al 6-12-2026, sin interpretación jurídica)</caption>
+    <caption id="tbl-w06-11">Tabla 11. Norma | Qué regula (vigentes al 7-12-2026, sin interpretación jurídica)</caption>
     <thead><tr><th scope="col">Norma</th><th scope="col">Qué regula</th></tr></thead>
     <tbody>
       <tr><th scope="row">RAN 20-7 (vigente; modificación en consulta)</th><td>Externalización de servicios; la CMF puso en consulta una modificación</td></tr>
       <tr><th scope="row">RAN 20-8</th><td>Información de incidentes operacionales a la CMF</td></tr>
       <tr><th scope="row">RAN 20-10</th><td>Seguridad de la información y ciberseguridad: estrategia, presupuesto, riesgos, respuesta y recuperación</td></tr>
-      <tr><th scope="row">NCG 538 (plena vigencia 1-ago-2026)</th><td>Seguridad, monitoreo, trazabilidad, cifrado, ARC con dos factores para medios de pago</td></tr>
-      <tr><th scope="row">Ley 21.663</th><td>Crea ANCI, principios por defecto, deberes de prevención y reporte, obligaciones de OIV</td></tr>
+      <tr><th scope="row">NCG 538 (Norma de Carácter General, plena vigencia 1-ago-2026)</th><td>Seguridad, monitoreo, trazabilidad, cifrado y autenticación reforzada de clientes (ARC) con dos factores para medios de pago</td></tr>
+      <tr><th scope="row">Ley 21.663</th><td>Crea la Agencia Nacional de Ciberseguridad (ANCI), principios por defecto, deberes de prevención y reporte, obligaciones de los operadores de importancia vital (OIV)</td></tr>
       <tr><th scope="row">Ley 21.719 (vigencia 15-oct-2027 por Ley 21.855)</th><td>Protección de datos personales, derechos de titulares, Agencia de Protección</td></tr>
     </tbody>
   </table>
@@ -798,7 +804,7 @@
 
 <div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (14)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (16)</button>
 </div>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w06-12" data-glossary-table>
   <table style="--label-2:&#39;Definición&#39;;">
@@ -815,10 +821,12 @@
       <tr id="glosario-8-subagente"><th scope="row">subagente</th><td>Tarea especializada que corre en su propia ventana de contexto aislada y devuelve un resumen a la conversación principal</td></tr>
       <tr id="glosario-9-servidor-mcp"><th scope="row">servidor MCP</th><td>Servidor que implementa el Model Context Protocol para exponer herramientas y datos externos a Claude</td></tr>
       <tr id="glosario-10-conector"><th scope="row">conector</th><td>Integración empaquetada (oficial o personalizada vía MCP) que conecta Claude a un servicio externo gestionando autenticación y permisos</td></tr>
-      <tr id="glosario-11-disparador-negativo"><th scope="row">disparador negativo</th><td>Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (over-triggering)</td></tr>
+      <tr id="glosario-11-disparador-negativo"><th scope="row">disparador negativo</th><td>Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (sobreactivación, o over-triggering en inglés)</td></tr>
       <tr id="glosario-12-allowed-tools"><th scope="row">allowed-tools</th><td>Campo opcional del frontmatter (estándar Agent Skills) que lista herramientas preaprobadas para el skill</td></tr>
       <tr id="glosario-13-evaluacion"><th scope="row">evaluación</th><td>Prueba que verifica el comportamiento de un skill: casos donde debe activarse, donde no debe, y calidad del resultado</td></tr>
       <tr id="glosario-14-auditoria-de-skill"><th scope="row">auditoría de skill</th><td>Revisión sistemática (10 puntos) de origen, metadatos, activación, instrucciones, scripts, red, credenciales, datos y versiones antes de aprobar un skill</td></tr>
+      <tr id="glosario-15-sandbox"><th scope="row">sandbox</th><td>Entorno aislado donde se prueba un script sin que alcance tus archivos, tus credenciales ni la red del equipo</td></tr>
+      <tr id="glosario-16-token"><th scope="row">token</th><td>Unidad de texto que procesa el modelo; el costo y el límite del contexto se miden en tokens</td></tr>
     </tbody>
   </table>
 </div>
@@ -829,11 +837,11 @@
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 14</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 16</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"skill","definition":"Carpeta con SKILL.md y recursos opcionales que Claude carga cuando la tarea coincide con su description"},{"term":"SKILL.md","definition":"Archivo Markdown con frontmatter YAML (name, description, campos opcionales) y cuerpo con instrucciones del skill"},{"term":"frontmatter","definition":"Bloque YAML entre delimitadores --- al inicio de SKILL.md que contiene metadatos de descubrimiento (name, description, campos opcionales)"},{"term":"divulgación progresiva","definition":"Arquitectura de carga en tres niveles: metadatos siempre, instrucciones al activarse, recursos solo si se necesitan"},{"term":"CLAUDE.md","definition":"Archivo de instrucciones persistentes de un proyecto en Claude Code; se carga al inicio de cada sesión"},{"term":"AGENTS.md","definition":"Estándar abierto para instrucciones interoperables entre agentes; Claude Code lo lee si no hay CLAUDE.md (v2.1.277+)"},{"term":"hook","definition":"Automatización en settings.json que ejecuta un comando, HTTP, MCP, prompt o subagente ante un evento del ciclo de vida"},{"term":"subagente","definition":"Tarea especializada que corre en su propia ventana de contexto aislada y devuelve un resumen a la conversación principal"},{"term":"servidor MCP","definition":"Servidor que implementa el Model Context Protocol para exponer herramientas y datos externos a Claude"},{"term":"conector","definition":"Integración empaquetada (oficial o personalizada vía MCP) que conecta Claude a un servicio externo gestionando autenticación y permisos"},{"term":"disparador negativo","definition":"Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (over-triggering)"},{"term":"allowed-tools","definition":"Campo opcional del frontmatter (estándar Agent Skills) que lista herramientas preaprobadas para el skill"},{"term":"evaluación","definition":"Prueba que verifica el comportamiento de un skill: casos donde debe activarse, donde no debe, y calidad del resultado"},{"term":"auditoría de skill","definition":"Revisión sistemática (10 puntos) de origen, metadatos, activación, instrucciones, scripts, red, credenciales, datos y versiones antes de aprobar un skill"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"skill","definition":"Carpeta con SKILL.md y recursos opcionales que Claude carga cuando la tarea coincide con su description"},{"term":"SKILL.md","definition":"Archivo Markdown con frontmatter YAML (name, description, campos opcionales) y cuerpo con instrucciones del skill"},{"term":"frontmatter","definition":"Bloque YAML entre delimitadores --- al inicio de SKILL.md que contiene metadatos de descubrimiento (name, description, campos opcionales)"},{"term":"divulgación progresiva","definition":"Arquitectura de carga en tres niveles: metadatos siempre, instrucciones al activarse, recursos solo si se necesitan"},{"term":"CLAUDE.md","definition":"Archivo de instrucciones persistentes de un proyecto en Claude Code; se carga al inicio de cada sesión"},{"term":"AGENTS.md","definition":"Estándar abierto para instrucciones interoperables entre agentes; Claude Code lo lee si no hay CLAUDE.md (v2.1.277+)"},{"term":"hook","definition":"Automatización en settings.json que ejecuta un comando, HTTP, MCP, prompt o subagente ante un evento del ciclo de vida"},{"term":"subagente","definition":"Tarea especializada que corre en su propia ventana de contexto aislada y devuelve un resumen a la conversación principal"},{"term":"servidor MCP","definition":"Servidor que implementa el Model Context Protocol para exponer herramientas y datos externos a Claude"},{"term":"conector","definition":"Integración empaquetada (oficial o personalizada vía MCP) que conecta Claude a un servicio externo gestionando autenticación y permisos"},{"term":"disparador negativo","definition":"Término o contexto incluido en la description para evitar que un skill se active en consultas irrelevantes (sobreactivación, o over-triggering en inglés)"},{"term":"allowed-tools","definition":"Campo opcional del frontmatter (estándar Agent Skills) que lista herramientas preaprobadas para el skill"},{"term":"evaluación","definition":"Prueba que verifica el comportamiento de un skill: casos donde debe activarse, donde no debe, y calidad del resultado"},{"term":"auditoría de skill","definition":"Revisión sistemática (10 puntos) de origen, metadatos, activación, instrucciones, scripts, red, credenciales, datos y versiones antes de aprobar un skill"},{"term":"sandbox","definition":"Entorno aislado donde se prueba un script sin que alcance tus archivos, tus credenciales ni la red del equipo"},{"term":"token","definition":"Unidad de texto que procesa el modelo; el costo y el límite del contexto se miden en tokens"}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
@@ -1023,7 +1031,7 @@
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w06">Copiar prompt</button>
   </div>
 <p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El entregable de la semana es el skill tutor-ia y la auditoría de un skill propio, con datos ficticios. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, y cierre con 3 brechas detectadas. Referencia la bitácora y el entregable de la semana: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 donde debe activarse, 4 donde no).</p>
-  <pre id="prompt-w06" class="prompt-pre"><code>Eres mi tutor de la semana 6 (Agentes II). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (verificada el 06-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la activación por description y en la diferencia entre CLAUDE.md y skill, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. El entregable es: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 de activación correcta, 4 de no activación). Lo registraré en la bitácora.</code></pre>
+  <pre id="prompt-w06" class="prompt-pre"><code>Eres mi tutor de la semana 6 (Agentes II). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (verificada el 07-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la activación por description y en la diferencia entre CLAUDE.md y skill, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. El entregable es: un skill ficticio auditado con la lista del capítulo 7 y probado con 8 solicitudes (4 de activación correcta, 4 de no activación). Lo registraré en la bitácora.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
@@ -1034,10 +1042,10 @@
 <li><p>Anthropic. Skill authoring best practices. Claude Platform Docs. Inglés. Description, nombres, tamaño, grados de libertad y evaluaciones. Base de los capítulos 4.1 y 5.</p><ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices</a></li></ul></li>
 <li><p>Anthropic. Cómo Claude recuerda su proyecto. Documentación de Claude Code. Español. CLAUDE.md, AGENTS.md, auto memory, tamaño recomendado y cuándo usar un skill o un hook. Base del capítulo 2.</p><ul><li><a href="https://code.claude.com/docs/es/memory">https://code.claude.com/docs/es/memory</a></li></ul></li>
 <li><p>Anthropic. Automate actions with hooks. Documentación de Claude Code. Inglés. Cómo los hooks dan control determinístico, a diferencia de las instrucciones. Complementa el capítulo 2.</p><ul><li><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></li></ul></li>
-<li><p>Anthropic. Introduction to agent skills. Claude Academy. Inglés. Curso gratuito de 6 lecciones (1 h) sin insignia, para practicar diseño y evaluación de skills. Base del capítulo 5.</p><ul><li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés.</a></li></ul></li></ol>
+<li><p>Anthropic. Introduction to agent skills. Claude Academy. Inglés y español. Curso gratuito de 6 lecciones (1 h) sin insignia, para practicar diseño y evaluación de skills. Base de los capítulos 6 y 8.</p><ul><li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés y español (academy.claude.com/es).</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana06_AgentesII_20261122.docx · Enlaces verificados el 06-12-2026 · Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026</p>
-<p>Recursos verificados en internet el 06-12-2026: documentación oficial de skills y de memoria de Claude Code, cursos de Claude Academy y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
+<p class="study-source">Fuente: Apunte_Semana06_AgentesII_20261122.docx · Enlaces verificados el 07-12-2026 · Fuentes oficiales y documentación de proveedores verificadas el 07-12-2026</p>
+<p>Recursos verificados en internet el 07-12-2026: documentación oficial de skills y de memoria de Claude Code, cursos de Claude Academy y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w06" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -1089,7 +1097,7 @@
   <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic. Demystifying evals for AI agents. Anthropic Research. Inglés.</a><p>Evaluadores code-based, model-based, humanos; pass rate, held-out set, soluciones de referencia.</p></li>
   <li><a href="https://www.anthropic.com/research/writing-tools-for-agents">Anthropic. Writing tools for agents. Anthropic Research. Inglés.</a><p>Autorreflexión, revisión de trazas, evaluación de activación balanceada.</p></li>
   <li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP. Top 10 for Agentic Applications 2026. OWASP Gen AI Security Project. Inglés.</a><p>ASI01 a ASI10: Goal Hijack, Tool Misuse, Identity Abuse, Supply Chain, RCE, Memory Poisoning, Inter-Agent, Cascading Failures, Trust Exploitation, Rogue Agents.</p></li>
-  <li><a href="https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training">Anthropic. Is my data used for model training? Privacy Center. Inglés.</a><p>Políticas de entrenamiento por plan, excepción por feedback, controles Enterprise.</p></li>
+  <li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">Anthropic. Is my data used for model training? Privacy Center. Inglés.</a><p>Políticas de entrenamiento por plan, excepción por feedback, controles Enterprise.</p></li>
       </ul>
     </div>
   </details>
@@ -1100,7 +1108,7 @@
   <li><a href="https://www.cmfchile.cl/portal/normativa/624/w4-article-29310.html">CMF. RAN Capítulo 20-10: Gestión de Seguridad de la Información y Ciberseguridad. Español.</a><p>Lineamientos de estrategia, presupuesto, riesgos operacionales, respuesta a incidentes.</p></li>
   <li><a href="https://www.cmfchile.cl/portal/normativa/624/articles-28983_doc_pdf.pdf?ts=1746206514">CMF. RAN Capítulo 20-8: Información de Incidentes Operacionales. Español.</a><p>Reporte en 30 minutos, encargado ejecutivo, reporte de cierre, aviso a clientes.</p></li>
   <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">CMF. RAN Capítulo 20-7: Externalización de Servicios (en consulta de modificación). Español.</a><p>Servicios críticos, secreto bancario, aprobación de directorio, registro de proveedores.</p></li>
-  <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html">CMF. NCG N° 538: Medidas de seguridad y autenticación (plena vigencia 1-ago-2026). Español.</a><p>ARC con dos factores, eliminación de Tarjeta de Coordenadas, trazabilidad, cifrado.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-112253.html">CMF. NCG N° 538: Medidas de seguridad y autenticación (plena vigencia 1-ago-2026). Español.</a><p>ARC (autenticación reforzada de clientes) con dos factores, fin de la Tarjeta de Coordenadas salvo grupos de clientes que defina cada institución, trazabilidad, cifrado.</p></li>
   <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1202434">Biblioteca del Congreso Nacional. Ley 21.663: Ley Marco de Ciberseguridad. Español.</a><p>ANCI, principios por defecto, deberes de prevención y reporte, OIV.</p></li>
   <li><a href="https://www.bcn.cl/leychile/Navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719: Protección de Datos Personales (vigencia 15-oct-2027 por Ley 21.855). Español.</a><p>Derechos de titulares, Agencia de Protección, multas hasta 20.000 UTM.</p></li>
       </ul>
@@ -1110,8 +1118,8 @@
     <summary>Cursos <span class="bib-count">(2)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Catálogo completo de cursos gratuitos: Claude 101, Claude Code 101, Introduction to Claude Cowork, Introduction to Model Context Protocol, Introduction to evals, Introduction to agent skills, AI Fluency series.</p></li>
-  <li><a href="https://docs.anthropic.com/en/docs/resources/courses">Anthropic. Recursos de cursos. Documentación de Anthropic. Inglés.</a><p>Lista completa con MCP, subagentes, AI Fluency y demás cursos.</p></li>
+  <li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés y español (academy.claude.com/es).</a> <span class="bib-tag">En ruta mínima</span><p>Catálogo de cursos gratuitos al 7-12-2026: Claude 101, Claude Code 101, Introduction to Claude Cowork, Introduction to Model Context Protocol, Introduction to evals, Introduction to subagents, Introduction to agent skills y la serie AI Fluency, entre otros.</p></li>
+  <li><a href="https://academy.claude.com/courses">Anthropic. Catálogo de cursos. Claude Academy. Inglés.</a><p>Lista completa con MCP, subagentes, AI Fluency y demás cursos.</p></li>
       </ul>
     </div>
   </details>

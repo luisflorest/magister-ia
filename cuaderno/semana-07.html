@@ -77,20 +77,23 @@
       <div class="hero-badges">
         <span class="week-badge badge-complete">Apunte completo</span>
         <span class="hero-badge">Unos 45 minutos de lectura</span>
-        <span class="hero-badge">06-12-2026</span>
+        <span class="hero-badge">07-12-2026</span>
       </div>
     </div>
     <figure class="hero-art"><img src="assets/semana-07/hero-agentes-codigo.svg" alt="Una persona frente a un escritorio con tres pantallas, una por herramienta de programación con agente, y a los lados un candado de permisos y un visto de verificación." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
 <div class="wrap"><div class="update-banner" role="note" id="actualizacion-w07">
-  <p><strong>Verificación del 06-12-2026</strong></p>
+  <p><strong>Verificación del 07-12-2026</strong></p>
   <p>Desde la versión 2.1.283, las sesiones interactivas de Claude Code en terminal y VS Code parten en modo auto; claude -p y el SDK parten en default. <a href="https://code.claude.com/docs/en/permission-modes">Modos de permiso de Claude Code</a>.</p>
   <p>El sandbox de Claude Code viene apagado por defecto y no existe en Windows nativo, solo en macOS, Linux y WSL2. <a href="https://code.claude.com/docs/en/sandboxing">Sandboxing de Claude Code</a>.</p>
   <p>Codex retiró la política de aprobación untrusted; vigentes: on-request, never y granular. Su documentación migró a learn.chatgpt.com. <a href="https://learn.chatgpt.com/docs/agent-approvals-security">Aprobaciones y seguridad de Codex</a>.</p>
   <p>Antigravity 2.0 (19-05-2026) es una app de escritorio independiente, sin IDE. La CLI agy tiene numeración 1.x propia. <a href="https://antigravity.google/blog/introducing-google-antigravity-2/">Blog de Google Antigravity</a>.</p>
   <p>METR actualizó el 24-02-2026 su estudio de productividad: cambió el diseño por sesgo de selección y sus cifras nuevas tienen intervalos que incluyen cero. <a href="https://metr.org/blog/2026-02-24-uplift-update/">Actualización de METR</a>.</p>
-  <p>La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Texto oficial en LeyChile</a>.</p>
+  <p>Codex sigue en la versión 0.174.0 de su CLI (04-12-2026) y Antigravity en la app 2.38.0 (03-12-2026): figuran como las más recientes en sus páginas de cambios al reverificar. <a href="https://antigravity.google/docs/changelog/">Changelog de Antigravity</a>.</p>
+  <p>/rewind sigue archivos que Claude editó con sus herramientas de archivos; un archivo que solo cambió un comando de shell, y la mayoría de las ediciones de subagentes, no se restauran. Para eso está git. <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing de Claude Code</a>.</p>
+  <p>El Centro de ayuda de OpenAI llama Codex Cloud (Legacy) a la versión anterior de Codex Cloud durante una transición. <a href="https://help.openai.com/en/articles/20001545-using-codex-cloud">Using Codex Cloud, Centro de ayuda de OpenAI</a>.</p>
+  <p>La Ley N° 21.855 fijó el 15 de octubre de 2027 como entrada en vigencia de la Ley 21.719 de datos personales. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial del 23-11-2026</a>.</p>
 </div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
@@ -218,7 +221,7 @@
   <figcaption>El agente repite el ciclo hasta terminar; tu punto de control está en Actuar, antes de que se ejecute algo.</figcaption>
 </figure>
 <h3 id="capitulo-2-2">2.2 Qué lo distingue de un chat y de un autocompletado</h3>
-<p>Tres tipos de herramienta de inteligencia artificial se confunden con facilidad. La diferencia clave es quién ejecuta las acciones, porque ahí está el riesgo.</p>
+<p>Tres tipos de herramienta de inteligencia artificial (IA) se confunden con facilidad. La diferencia clave es quién ejecuta las acciones, porque ahí está el riesgo.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-2">
   <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Quién ejecuta&#39;;--label-4:&#39;Riesgo principal&#39;;">
     <caption id="tbl-w07-2">Tabla 2. Chat, autocompletado y agente de programación</caption>
@@ -233,7 +236,7 @@
 <p>En un chat, nada ocurre en tu computador hasta que tú actúas. En un agente, las acciones ocurren directamente en tu carpeta de trabajo, y por eso se agregan controles: permisos, aislamiento y reglas del proyecto. Los veremos herramienta por herramienta en el capítulo siguiente.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>el agente te pide permiso para ejecutar un comando que no reconoces. ¿En qué paso del ciclo está, y qué información necesitas antes de aprobar o rechazar?</p>
+  <div class="details-body"><p>El agente te pide permiso para ejecutar un comando que no reconoces. ¿En qué paso del ciclo está, y qué información necesitas antes de aprobar o rechazar?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Estás en el paso de ejecutar algo. Antes de aprobar, averigua qué hace el comando, sobre qué archivos actúa y si puede salir de tu carpeta; si no lo entiendes, niégalo y pregunta para qué sirve.</p></div>
@@ -253,12 +256,12 @@
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Las tres herramientas</h2>
 
-<p>Esta semana comparas tres agentes de programación: Claude Code, Codex y Antigravity. Todos los datos de este capítulo se verificaron el 06-12-2026 en documentación oficial.</p>
+<p>Esta semana comparas tres agentes de programación: Claude Code, Codex y Antigravity. Todos los datos de este capítulo se verificaron el 07-12-2026 en documentación oficial.</p>
 <h3 id="capitulo-3-1">3.1 Claude Code</h3>
-<p>Claude Code es la herramienta de Anthropic que lee un proyecto, edita archivos y ejecuta comandos. Corre en la terminal, en VS Code, en JetBrains, en una aplicación de escritorio y en la web. El plan Free no lo incluye.</p>
+<p>Claude Code es la herramienta de Anthropic que lee un proyecto, edita archivos y ejecuta comandos. Corre en la terminal, en VS Code, en JetBrains, en una aplicación de escritorio y en la web. La mayoría de sus superficies exige una suscripción de Claude o una cuenta de la Consola de Anthropic.</p>
 <p>Sus reglas de proyecto van en CLAUDE.md, un archivo de texto con instrucciones que lee al iniciar cada sesión. Lee AGENTS.md solo si no existe ningún CLAUDE.md; si existen ambos, usa CLAUDE.md, salvo que este importe a AGENTS.md. Desde la versión 2.1.283, las sesiones interactivas de terminal y VS Code parten en modo auto, en que un clasificador (otro modelo que juzga si la acción calza con lo pedido) revisa los comandos y los accesos de red, y el sandbox, que es un entorno aislado para los comandos, viene apagado y no existe en Windows nativo.</p>
 <h3 id="capitulo-3-2">3.2 Codex</h3>
-<p>Codex es el agente de OpenAI. Está en la app de ChatGPT para escritorio, móvil y web, en una CLI (programa de terminal) que corre en tu computador, en una extensión de IDE (el programa donde se escribe código) y en Codex Cloud, que trabaja en contenedores administrados por OpenAI y que la documentación marca como legado. La última CLI confirmada es la 0.174.0, del 04-12-2026.</p>
+<p>Codex es el agente de OpenAI. Está en la app de ChatGPT para escritorio, móvil y web, en una CLI (interfaz de línea de comandos, un programa de terminal) que corre en tu computador, en una extensión de IDE (entorno de desarrollo integrado, el programa donde se escribe código) y en Codex Cloud, que trabaja en contenedores administrados por OpenAI y que el Centro de ayuda de OpenAI llama Codex Cloud (Legacy) durante una transición. La última CLI confirmada es la 0.174.0, del 04-12-2026.</p>
 <p>Lee reglas desde AGENTS.md: recorre desde la raíz del proyecto hasta la carpeta actual, y el archivo más cercano prima. El comando /init crea uno. Se verificó que el sandbox tiene tres modos (read-only, workspace-write y danger-full-access), que por defecto no tiene red y que la política de aprobación untrusted fue retirada.</p>
 <div class="yt-facade" data-yt-id="_1yMovPTJGM" data-yt-title="Dame 26 Minutos y Te Enseñaré el 95% de Codex OpenAI | CenteIA Education" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Dame 26 Minutos y Te Enseñaré el 95% de Codex OpenAI | CenteIA Education">
@@ -272,7 +275,7 @@
   </div>
 </div>
 <h3 id="capitulo-3-3">3.3 Antigravity</h3>
-<p>Antigravity es la plataforma de desarrollo agéntico de Google. Hoy tiene una app de escritorio, una CLI que se invoca agy, extensiones de IDE, un SDK (un kit para programar sobre la herramienta) y el IDE original. Hay una confusión frecuente: Antigravity 2.0, anunciado el 19-05-2026, es la app de escritorio independiente, sin IDE. No significa que la CLI y el SDK sean 2.0: la CLI tiene su propia numeración, 1.x, y la app va en la 2.38.0 (03-12-2026).</p>
+<p>Antigravity es la plataforma de desarrollo agéntico de Google. Hoy tiene una app de escritorio, una CLI que se invoca agy, extensiones de IDE, un SDK (kit de desarrollo de software, para programar sobre la herramienta) y el IDE original. Hay una confusión frecuente: Antigravity 2.0, anunciado el 19-05-2026, es la app de escritorio independiente, sin IDE. No significa que la CLI y el SDK sean 2.0: la CLI tiene su propia numeración, 1.x, y la app va en la 2.38.0 (03-12-2026).</p>
 <p>Lee AGENTS.md y GEMINI.md, además de archivos en .agents/rules. En la app, el sandbox viene activo con el preajuste Default; en la CLI, apagado. En Windows, ese sandbox exige Windows 11 24H2 con la actualización de agosto de 2026.</p>
 <div class="yt-facade" data-yt-id="3al-Ec-nSzs" data-yt-title="Así se usa el nuevo Google Antigravity (tutorial completo) | Rodrigo Olivares - Crea con IA" data-nosnippet data-tts-skip="true">
   <button type="button" class="yt-trigger" aria-label="Reproducir video: Así se usa el nuevo Google Antigravity (tutorial completo) | Rodrigo Olivares - Crea con IA">
@@ -293,9 +296,9 @@
     <tbody>
       <tr><th scope="row">Dónde corre</th><td>Terminal, VS Code, JetBrains, escritorio y web</td><td>App de ChatGPT, CLI, extensión de IDE y Codex Cloud</td><td>App de escritorio, CLI agy, IDE y SDK</td></tr>
       <tr><th scope="row">Archivo de reglas que lee</th><td>CLAUDE.md; AGENTS.md solo si no hay CLAUDE.md</td><td>AGENTS.md</td><td>AGENTS.md y GEMINI.md</td></tr>
-      <tr><th scope="row">Control de permisos</th><td>Seis modos; reglas deny, ask y allow, en ese orden</td><td>Políticas on-request, never y granular</td><td>App: Request Review, Default, Auto y Turbo; Deny sobre Ask sobre Allow</td></tr>
+      <tr><th scope="row">Control de permisos</th><td>Seis modos; reglas deny (denegar), ask (preguntar) y allow (permitir), en ese orden</td><td>Políticas on-request, never y granular</td><td>App: Request Review, Default, Auto y Turbo; Deny sobre Ask sobre Allow</td></tr>
       <tr><th scope="row">Aislamiento</th><td>Sandbox apagado por defecto; no existe en Windows nativo</td><td>Sandbox de tres modos; sin red por defecto</td><td>Sandbox activo en la app, apagado en la CLI</td></tr>
-      <tr><th scope="row">Instalación o acceso</th><td>Script de PowerShell o winget; requiere plan de pago o cuenta de API</td><td>CLI por script, npm o Homebrew; incluido en planes de ChatGPT</td><td>App descargable y CLI; hay plan gratuito y planes de pago</td></tr>
+      <tr><th scope="row">Instalación o acceso</th><td>Script de PowerShell o winget (gestor de paquetes de Windows); requiere suscripción de Claude o cuenta de la Consola de Anthropic (API, interfaz de programación)</td><td>CLI por script, npm (gestor de paquetes de JavaScript) o Homebrew (gestor de paquetes de macOS); inicio de sesión con cuenta de ChatGPT u otro método disponible</td><td>App descargable y CLI; hay plan gratuito y planes de pago</td></tr>
     </tbody>
   </table>
 </div>
@@ -305,7 +308,7 @@
     <thead><tr><th scope="col">Si tu situación es...</th><th scope="col">Mira primero...</th></tr></thead>
     <tbody>
       <tr><th scope="row">Quieres un solo archivo de reglas para varias herramientas</th><td>AGENTS.md: Codex y Antigravity lo leen directo; en Claude Code, sin CLAUDE.md o importándolo</td></tr>
-      <tr><th scope="row">Trabajas desde un equipo con Windows y quieres aislamiento</th><td>El sandbox de Codex; el de Antigravity, solo en la app y con Windows 11 24H2 actualizado; Claude Code lo ofrece solo en WSL2</td></tr>
+      <tr><th scope="row">Trabajas desde un equipo con Windows y quieres aislamiento</th><td>El sandbox de Codex; el de Antigravity, solo en la app y con Windows 11 24H2 actualizado; Claude Code lo ofrece solo en WSL2 (Windows Subsystem for Linux, Linux dentro de Windows)</td></tr>
       <tr><th scope="row">Prefieres trabajar en la terminal</th><td>Las tres tienen CLI: claude, codex y agy</td></tr>
       <tr><th scope="row">Prefieres una app de escritorio con varios agentes</th><td>La app de Antigravity o la app de ChatGPT con Codex</td></tr>
     </tbody>
@@ -313,7 +316,7 @@
 </div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu proyecto tiene un CLAUDE.md y un AGENTS.md con reglas distintas. ¿Cuál lee Claude Code por defecto y qué harías para que considere también el otro?</p>
+  <div class="details-body"><p>Tu proyecto tiene un CLAUDE.md y un AGENTS.md con reglas distintas. ¿Cuál lee Claude Code por defecto y qué harías para que considere también el otro?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Si existen ambos archivos, Claude Code usa solo CLAUDE.md y deja fuera AGENTS.md. Para que considere también el otro, haz que CLAUDE.md lo importe con @AGENTS.md o cambia en /config el ajuste Project instructions.</p></div>
@@ -341,7 +344,7 @@
 <h3 id="capitulo-4-1">4.1 Dos capas: permisos y aislamiento</h3>
 <p>Un agente de programación puede leer archivos, editarlos y ejecutar comandos en tu computador. Para controlar ese poder existen dos capas distintas. Los permisos deciden qué acciones el agente debe consultarte antes de hacerlas. El aislamiento, o sandbox, es un límite que aplica el sistema operativo: restringe qué carpetas puede escribir y qué conexiones de red puede abrir un comando, aunque tú lo hayas aprobado.</p>
 <p>Imagina un repositorio ficticio del Banco Andino con una calculadora de cuotas. El agente propone correr las pruebas. Con permisos, tú ves el comando y decides si lo aceptas. Si lo aceptas y el comando, por un error, intenta borrar una carpeta fuera del proyecto o enviar datos a una dirección externa, el sandbox es lo que lo frena.</p>
-<p>Ninguna capa reemplaza a la otra. Los permisos dependen de que leas bien lo que apruebas; el aislamiento no depende de ti, pero tiene alcance limitado. En Claude Code, el sandbox viene apagado por defecto, se activa con /sandbox, solo envuelve comandos de shell (la terminal de comandos) (no las herramientas de lectura y edición de archivos) y no existe en Windows nativo: funciona en macOS, Linux y WSL2. Si tu computador personal usa Windows, en Claude Code la protección real descansa en los permisos, salvo que uses WSL2 (Linux dentro de Windows). Recuerda: estas herramientas nunca van en el equipo del banco.</p>
+<p>Ninguna capa reemplaza a la otra. Los permisos dependen de que leas bien lo que apruebas; el aislamiento no depende de ti, pero tiene alcance limitado. En Claude Code, el sandbox viene apagado por defecto, se activa con /sandbox, solo envuelve comandos de shell (la terminal de comandos), no las herramientas de lectura y edición de archivos, y no existe en Windows nativo: funciona en macOS, Linux y WSL2. Si tu computador personal usa Windows, en Claude Code la protección real descansa en los permisos, salvo que uses WSL2 (Linux dentro de Windows). Recuerda: estas herramientas nunca van en el equipo del banco.</p>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Tres franjas apiladas: permisos, aislamiento o sandbox y tu revisión del cambio y de las pruebas. Ninguna capa reemplaza a las otras.">
   <img src="assets/semana-07/capas-control.svg" alt="Tres franjas apiladas: permisos, aislamiento o sandbox y tu revisión del cambio y de las pruebas. Ninguna capa reemplaza a las otras." loading="lazy" decoding="async">
   <figcaption>Los permisos deciden qué se consulta; el aislamiento limita lo que un comando puede tocar; tu revisión cierra el circuito.</figcaption>
@@ -353,7 +356,7 @@
     <caption id="tbl-w07-5">Tabla 5. Modos y políticas de permisos por herramienta</caption>
     <thead><tr><th scope="col">Herramienta</th><th scope="col">Modos o políticas</th><th scope="col">Qué cambia en la práctica</th><th scope="col">Fuente</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Claude Code</th><td>Seis modos: default (se muestra como Manual), acceptEdits, plan, auto, dontAsk, bypassPermissions</td><td>Las reglas se evalúan en orden deny, ask, allow y gana la primera que coincide. Desde la versión 2.1.283 las sesiones interactivas parten en auto, donde un clasificador (otro modelo que juzga si la acción calza con lo pedido) revisa los comandos y los accesos de red; claude -p parte en default</td><td>code.claude.com/docs/en/permission-modes y /permissions</td></tr>
+      <tr><th scope="row">Claude Code</th><td>Seis modos: default (se muestra como Manual), acceptEdits, plan, auto, dontAsk, bypassPermissions</td><td>Las reglas se evalúan en orden deny, ask, allow y gana la primera que coincide. Desde la versión 2.1.283 las sesiones interactivas parten en auto, donde un clasificador (otro modelo que juzga si la acción calza con lo pedido) revisa los comandos y los accesos de red; claude -p (modo no interactivo) parte en default</td><td>code.claude.com/docs/en/permission-modes y /permissions</td></tr>
       <tr><th scope="row">Codex</th><td>Sandbox: read-only, workspace-write, danger-full-access. Aprobaciones: on-request, never, granular</td><td>Por defecto no hay red y la escritura se limita al espacio de trabajo. El preajuste Auto es workspace-write con on-request. La política untrusted como approval_policy está retirada</td><td>learn.chatgpt.com/docs/agent-approvals-security</td></tr>
       <tr><th scope="row">Antigravity</th><td>App: Request Review, Default, Auto y Turbo. CLI: auto, accept-edits y default</td><td>La precedencia es Deny, Ask, Allow. Auto no está disponible en cuentas de negocio. En la CLI el sandbox de terminal está apagado por defecto y se activa solo en modo auto</td><td>antigravity.google/docs/permissions y /sandbox</td></tr>
     </tbody>
@@ -377,7 +380,7 @@
 <p>En el laboratorio de este capítulo recibes 10 acciones que un agente propone sobre un repositorio ficticio. Tú las clasificas como permitir, preguntar o bloquear, según el riesgo que veas en cada una. Luego comparas tu resultado con una clasificación de referencia basada en la documentación, con dos perfiles didácticos: Cauteloso y Equilibrado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si activas el sandbox en Claude Code dentro de WSL2 y apruebas un comando, ¿qué le impide escribir fuera de tu carpeta de trabajo, qué pasa si luego apruebas reintentarlo fuera del sandbox y qué herramientas del agente quedan fuera de ese límite?</p>
+  <div class="details-body"><p>Si activas el sandbox en Claude Code dentro de WSL2 y apruebas un comando, ¿qué le impide escribir fuera de tu carpeta de trabajo, qué pasa si luego apruebas reintentarlo fuera del sandbox y qué herramientas del agente quedan fuera de ese límite?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>El sandbox es un límite del sistema operativo que no depende de tu aprobación, así que frena al comando aunque lo hayas aceptado. Pero solo envuelve comandos de shell, no las herramientas de lectura y edición de archivos.</p></div>
@@ -427,7 +430,7 @@
 
 
 <h3 id="capitulo-5-1">5.1 Qué es AGENTS.md y quién lo lee</h3>
-<p>AGENTS.md es un archivo de texto en formato Markdown que suele vivir en la raíz de un repositorio (puede haber otros en subcarpetas) (la carpeta que contiene el proyecto y su historial). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.</p>
+<p>AGENTS.md es un archivo de texto en formato Markdown (texto con marcas simples de formato) que suele vivir en la raíz de un repositorio (la carpeta que contiene el proyecto y su historial; puede haber otros en subcarpetas). Le dice al agente cómo trabajar ahí: cómo se prueba el código, qué convenciones se siguen, qué no se toca. Es un formato simple y abierto, hoy administrado por la Agentic AI Foundation, que depende de la Linux Foundation, según el sitio agents.md.</p>
 <p>Las tres herramientas del apunte no lo tratan igual. Codex y Antigravity lo leen directamente. Claude Code tiene un archivo propio, CLAUDE.md, y lee AGENTS.md solo si no existe ningún CLAUDE.md, requisito de la versión 2.1.277 o posterior. Si existen ambos, Claude Code usa solo CLAUDE.md.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w07-6">
   <table style="--label-2:&#39;Archivo(s) que lee&#39;;--label-3:&#39;Nota&#39;;">
@@ -522,7 +525,7 @@
 <p>Lo que debe cumplirse sin excepción va en otro lugar. Una regla deny en los permisos, por ejemplo, vale en todos los modos de Claude Code, y la aplica el programa y no el modelo. También sirve un mecanismo que ejecute la acción siempre, como un hook (un comando que la herramienta ejecuta siempre en un momento fijo); ese tema se trabaja en la semana 6. Si te da igual que el agente ignore una regla una vez, va en el archivo; si no, va en un permiso o un mecanismo.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>tu equipo escribe en AGENTS.md la regla &quot;nunca leas el archivo .env&quot;. ¿Por qué eso no basta para proteger una clave, y dónde la pondrías para que se cumpla siempre?</p>
+  <div class="details-body"><p>Tu equipo escribe en AGENTS.md la regla &quot;nunca leas el archivo .env&quot;. ¿Por qué eso no basta para proteger una clave, y dónde la pondrías para que se cumpla siempre?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un archivo de reglas es contexto: seguirlo es decisión del modelo en cada turno. Lo que debe cumplirse siempre va en una regla deny de los permisos o en un hook, que aplica el programa y no el modelo.</p></div>
@@ -565,13 +568,13 @@
 </div>
 <h3 id="capitulo-6-3">6.3 Deshacer</h3>
 <p>Antes de que el agente toque algo, guarda el estado con git, la herramienta de control de versiones que registra los commits y permite volver a una versión anterior. Es tu red de seguridad.</p>
-<p>Claude Code tiene /rewind (también Esc dos veces), que devuelve el código, la conversación o ambos a un punto anterior. Ayuda, pero no reemplaza a git: sus puntos de control cubren solo los archivos que Claude editó con sus herramientas de archivos. Si un comando de shell modificó un archivo, ese cambio no se restaura. Trabajan junto a git, no en su lugar.</p>
+<p>Claude Code tiene /rewind (también Esc dos veces), que devuelve el código, la conversación o ambos a un punto anterior. Ayuda, pero no reemplaza a git: sus puntos de control siguen los archivos que Claude editó con sus herramientas de archivos. Si un archivo lo cambió solo un comando de shell, sin que Claude lo hubiera editado antes con esas herramientas, /rewind no lo restaura, y las ediciones de la mayoría de los subagentes tampoco quedan en los puntos de control. Trabajan junto a git, no en su lugar.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si un agente modificó un archivo mediante un comando de shell y /rewind no lo restaura, ¿qué te permite volver a la versión anterior y qué debiste hacer antes de pedir la tarea?</p>
+  <div class="details-body"><p>Si un agente modificó un archivo mediante un comando de shell y /rewind no lo restaura, ¿qué te permite volver a la versión anterior y qué debiste hacer antes de pedir la tarea?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
-      <div class="details-body"><p>Los puntos de control de /rewind cubren solo lo que Claude editó con sus herramientas de archivos, no lo que cambió un comando de shell. Lo que te permite volver atrás es git, y debías guardar el estado antes de pedir la tarea.</p></div>
+      <div class="details-body"><p>Los puntos de control de /rewind siguen lo que Claude editó con sus herramientas de archivos; un archivo que solo cambió un comando de shell no se restaura. Lo que te permite volver atrás es git, y debías guardar el estado antes de pedir la tarea.</p></div>
     </details></div>
 </details>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
@@ -615,7 +618,7 @@
 <p>El entregable de la semana aplica la tercera regla: medirás tiempo y calidad en tu tarea, con datos ficticios.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>los desarrolladores creían ir 20% más rápido y las tareas tomaron 19% más tiempo. ¿Qué enseña esa brecha sobre confiar solo en tu impresión al evaluar una herramienta?</p>
+  <div class="details-body"><p>Los desarrolladores creían ir 20% más rápido y las tareas tomaron 19% más tiempo. ¿Qué enseña esa brecha sobre confiar solo en tu impresión al evaluar una herramienta?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Lo que importa es la brecha entre percepción y medición: los desarrolladores creían haber ganado tiempo y los datos mostraron lo contrario. Por eso no basta fiarse de la sensación de rapidez y conviene medir tu propia tarea.</p></div>
@@ -761,7 +764,7 @@
 <p>Registra el entregable en tu bitácora.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si ambas herramientas obtienen 80 puntos, ¿cómo lo informas y qué escribes en la conclusión?</p>
+  <div class="details-body"><p>Si ambas herramientas obtienen 80 puntos, ¿cómo lo informas y qué escribes en la conclusión?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un empate se informa como empate, sin desempatar a ojo. En la conclusión describe para qué situación conviene cada herramienta, apoyándote en las notas por criterio, sin declarar ganadora general.</p></div>
@@ -791,7 +794,7 @@
 <p>Este apunte no entrega interpretación jurídica; solo señala qué normas existen, para que consultes a las áreas competentes.</p>
 <ul>
 <li>La Ley 21.719 regula los datos personales. Entrará en vigencia el 15 de octubre de 2027, según la Ley 21.855.</li>
-<li>La NCG 538 de la CMF, sobre autenticación reforzada, está vigente desde el 1 de agosto de 2026.</li>
+<li>La NCG 538 (Norma de Carácter General) de la CMF (Comisión para el Mercado Financiero), sobre autenticación reforzada de clientes, está vigente desde el 1 de agosto de 2026.</li>
 <li>La externalización de servicios tecnológicos tiene normativa de la CMF, y la CMF puso en consulta una modificación de esa normativa.</li>
 </ul>
 <p>Usar un agente con datos reales de clientes puede tocar estos marcos. Por eso la regla de la malla es la salida segura.</p>
@@ -834,7 +837,7 @@
       <tr id="glosario-14-gemini-md"><th scope="row">GEMINI.md</th><td>Archivo de reglas que Antigravity lee, además de AGENTS.md y de los archivos en .agents/rules</td></tr>
       <tr id="glosario-15-criterio-de-termino"><th scope="row">criterio de término</th><td>Frase que dice cuándo una tarea está hecha, por ejemplo &quot;las pruebas pasan y no cambió ningún otro archivo&quot;</td></tr>
       <tr id="glosario-16-prueba-automatica"><th scope="row">prueba automática</th><td>Programa corto que ejecuta el código con casos conocidos y avisa si un resultado no coincide</td></tr>
-      <tr id="glosario-17-rewind"><th scope="row">/rewind</th><td>Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura cambios hechos por comandos de shell</td></tr>
+      <tr id="glosario-17-rewind"><th scope="row">/rewind</th><td>Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura los archivos que solo cambió un comando de shell ni la mayoría de las ediciones de subagentes</td></tr>
       <tr id="glosario-18-intervalo-de-confianza"><th scope="row">intervalo de confianza</th><td>Rango de valores que acompaña a una estimación de un estudio; si incluye el cero, no permite concluir una diferencia firme</td></tr>
       <tr id="glosario-19-rubrica"><th scope="row">rúbrica</th><td>Tabla de criterios con peso y nota de 0 a 4 que permite comparar dos herramientas con un puntaje total sobre 100</td></tr>
     </tbody>
@@ -851,7 +854,7 @@
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"agente de programación","definition":"Programa que, a partir de una instrucción tuya, lee archivos de un proyecto, los modifica y ejecuta comandos, repitiendo el ciclo de pedir, leer, actuar y observar"},{"term":"repositorio","definition":"Carpeta del proyecto junto con su historial de cambios"},{"term":"diff","definition":"Lista de líneas que se agregaron, borraron o modificaron respecto de la versión anterior"},{"term":"commit","definition":"Foto guardada de un conjunto de cambios, con un mensaje que explica qué se hizo"},{"term":"rama","definition":"Línea de trabajo paralela donde se prueba un cambio sin tocar la versión principal"},{"term":"git","definition":"Herramienta de control de versiones que registra los commits y permite volver a una versión anterior"},{"term":"sandbox","definition":"Entorno aislado, aplicado por el sistema operativo, que limita qué carpetas puede escribir y qué conexiones de red puede abrir un comando aunque tú lo hayas aprobado"},{"term":"permiso","definition":"Regla que decide qué acciones del agente debe consultarte la herramienta antes de hacerlas"},{"term":"modo de permiso","definition":"Configuración que fija cuánta confirmación pide la herramienta; Claude Code tiene seis: default (Manual), acceptEdits, plan, auto, dontAsk y bypassPermissions"},{"term":"aprobación","definition":"Respuesta que das cuando el agente pide permiso para una acción; en Codex, la política que decide cuándo se pide (on-request, never o granular)"},{"term":"regla deny","definition":"Regla de permisos que prohíbe una acción; se evalúa antes que ask y allow, y en Claude Code vale en todos los modos"},{"term":"AGENTS.md","definition":"Archivo Markdown en la raíz del repositorio con instrucciones para el agente; formato abierto que Codex y Antigravity leen directamente"},{"term":"CLAUDE.md","definition":"Archivo de reglas de proyecto propio de Claude Code; si existe, Claude Code usa solo CLAUDE.md e ignora AGENTS.md, salvo que CLAUDE.md lo importe con @AGENTS.md o se cambie el ajuste Project instructions"},{"term":"GEMINI.md","definition":"Archivo de reglas que Antigravity lee, además de AGENTS.md y de los archivos en .agents/rules"},{"term":"criterio de término","definition":"Frase que dice cuándo una tarea está hecha, por ejemplo \"las pruebas pasan y no cambió ningún otro archivo\""},{"term":"prueba automática","definition":"Programa corto que ejecuta el código con casos conocidos y avisa si un resultado no coincide"},{"term":"/rewind","definition":"Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura cambios hechos por comandos de shell"},{"term":"intervalo de confianza","definition":"Rango de valores que acompaña a una estimación de un estudio; si incluye el cero, no permite concluir una diferencia firme"},{"term":"rúbrica","definition":"Tabla de criterios con peso y nota de 0 a 4 que permite comparar dos herramientas con un puntaje total sobre 100"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"agente de programación","definition":"Programa que, a partir de una instrucción tuya, lee archivos de un proyecto, los modifica y ejecuta comandos, repitiendo el ciclo de pedir, leer, actuar y observar"},{"term":"repositorio","definition":"Carpeta del proyecto junto con su historial de cambios"},{"term":"diff","definition":"Lista de líneas que se agregaron, borraron o modificaron respecto de la versión anterior"},{"term":"commit","definition":"Foto guardada de un conjunto de cambios, con un mensaje que explica qué se hizo"},{"term":"rama","definition":"Línea de trabajo paralela donde se prueba un cambio sin tocar la versión principal"},{"term":"git","definition":"Herramienta de control de versiones que registra los commits y permite volver a una versión anterior"},{"term":"sandbox","definition":"Entorno aislado, aplicado por el sistema operativo, que limita qué carpetas puede escribir y qué conexiones de red puede abrir un comando aunque tú lo hayas aprobado"},{"term":"permiso","definition":"Regla que decide qué acciones del agente debe consultarte la herramienta antes de hacerlas"},{"term":"modo de permiso","definition":"Configuración que fija cuánta confirmación pide la herramienta; Claude Code tiene seis: default (Manual), acceptEdits, plan, auto, dontAsk y bypassPermissions"},{"term":"aprobación","definition":"Respuesta que das cuando el agente pide permiso para una acción; en Codex, la política que decide cuándo se pide (on-request, never o granular)"},{"term":"regla deny","definition":"Regla de permisos que prohíbe una acción; se evalúa antes que ask y allow, y en Claude Code vale en todos los modos"},{"term":"AGENTS.md","definition":"Archivo Markdown en la raíz del repositorio con instrucciones para el agente; formato abierto que Codex y Antigravity leen directamente"},{"term":"CLAUDE.md","definition":"Archivo de reglas de proyecto propio de Claude Code; si existe, Claude Code usa solo CLAUDE.md e ignora AGENTS.md, salvo que CLAUDE.md lo importe con @AGENTS.md o se cambie el ajuste Project instructions"},{"term":"GEMINI.md","definition":"Archivo de reglas que Antigravity lee, además de AGENTS.md y de los archivos en .agents/rules"},{"term":"criterio de término","definition":"Frase que dice cuándo una tarea está hecha, por ejemplo \"las pruebas pasan y no cambió ningún otro archivo\""},{"term":"prueba automática","definition":"Programa corto que ejecuta el código con casos conocidos y avisa si un resultado no coincide"},{"term":"/rewind","definition":"Comando de Claude Code que devuelve código, conversación o ambos a un punto anterior; no reemplaza a git porque no restaura los archivos que solo cambió un comando de shell ni la mayoría de las ediciones de subagentes"},{"term":"intervalo de confianza","definition":"Rango de valores que acompaña a una estimación de un estudio; si incluye el cero, no permite concluir una diferencia firme"},{"term":"rúbrica","definition":"Tabla de criterios con peso y nota de 0 a 4 que permite comparar dos herramientas con un puntaje total sobre 100"}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
@@ -1040,8 +1043,8 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w07">Copiar prompt</button>
   </div>
-<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es la misma tarea resuelta en dos herramientas, con la comparación del capítulo 8.</p>
-  <pre id="prompt-w07" class="prompt-pre"><code>Eres mi tutor de la semana 7 (Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión verificada el 06-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la diferencia entre permisos y sandbox, y en la diferencia entre AGENTS.md y CLAUDE.md, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios. El entregable es: la calculadora de cuota de crédito de consumo resuelta con Claude Code y con una segunda herramienta (Codex o Antigravity), comparadas con la rúbrica del capítulo 8. Lo registraré en la bitácora.</code></pre>
+<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es la misma tarea resuelta en dos herramientas, con la comparación del capítulo 8.</p>
+  <pre id="prompt-w07" class="prompt-pre"><code>Eres mi tutor de la semana 7 (Agentes de programación en la práctica: Codex y Antigravity frente a Claude Code). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión verificada el 07-12-2026) y dime qué cambió. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la diferencia entre permisos y sandbox, y en la diferencia entre AGENTS.md y CLAUDE.md, que son brechas de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios. El entregable es: la calculadora de cuota de crédito de consumo resuelta con Claude Code y con una segunda herramienta (Codex o Antigravity), comparadas con la rúbrica del capítulo 8. Lo registraré en la bitácora.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
@@ -1054,8 +1057,8 @@
 <li><p>Google. Permissions. Documentación de Antigravity. Inglés. Preajustes de la app, modos de la CLI y precedencia Deny, Ask, Allow. Base del capítulo 4.</p><ul><li><a href="https://antigravity.google/docs/permissions">https://antigravity.google/docs/permissions</a></li></ul></li>
 <li><p>METR. We are Changing our Developer Productivity Experiment Design (24-02-2026). METR. Inglés. La actualización de 2026 y por qué sus datos son evidencia débil. Base del capítulo 7.</p><ul><li><a href="https://metr.org/blog/2026-02-24-uplift-update/">https://metr.org/blog/2026-02-24-uplift-update/</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana07_AgentesIII_20261122.docx · Enlaces verificados el 06-12-2026 · Fuentes oficiales y documentación de proveedores verificadas el 06-12-2026</p>
-<p>Recursos verificados en internet el 06-12-2026: documentación oficial de Claude Code, Codex y Antigravity, el estándar AGENTS.md, los estudios de METR y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
+<p class="study-source">Fuente: Apunte_Semana07_AgentesIII_20261122.docx · Enlaces verificados el 07-12-2026 · Fuentes oficiales y documentación de proveedores verificadas el 07-12-2026</p>
+<p>Recursos verificados en internet el 07-12-2026: documentación oficial de Claude Code, Codex y Antigravity, el estándar AGENTS.md, los estudios de METR y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w07" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -1075,25 +1078,27 @@
     </div>
   </details>
   <details class="bib-group">
-    <summary>Claude code <span class="bib-count">(5)</span></summary>
+    <summary>Claude code <span class="bib-count">(6)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://code.claude.com/docs/en/sandboxing">Anthropic. Sandboxing. Documentación de Claude Code. Inglés.</a><p>Qué envuelve el sandbox, cómo se activa y en qué sistemas existe.</p></li>
   <li><a href="https://code.claude.com/docs/en/permissions">Anthropic. Configure permissions. Documentación de Claude Code. Inglés.</a><p>Reglas deny, ask y allow y su orden de evaluación.</p></li>
   <li><a href="https://code.claude.com/docs/en/best-practices">Anthropic. Best practices for Claude Code. Documentación de Claude Code. Inglés.</a><p>Darle al agente criterios de verificación, tareas acotadas y evidencia. Base del capítulo 6.</p></li>
-  <li><a href="https://code.claude.com/docs/en/common-workflows">Anthropic. Common workflows. Documentación de Claude Code. Inglés.</a><p>Flujos habituales, incluido deshacer con /rewind. Complementa el capítulo 6.3.</p></li>
+  <li><a href="https://code.claude.com/docs/en/common-workflows">Anthropic. Common workflows. Documentación de Claude Code. Inglés.</a><p>Flujos habituales: explorar código, corregir errores, probar, ramas paralelas y planificar antes de editar. Complementa el capítulo 6.</p></li>
+  <li><a href="https://code.claude.com/docs/en/checkpointing">Anthropic. Checkpointing. Documentación de Claude Code. Inglés.</a><p>Qué cubre /rewind y sus límites: cambios hechos solo por comandos de shell, subagentes y archivos enlazados. Base del capítulo 6.3.</p></li>
   <li><a href="https://code.claude.com/docs/en/overview">Anthropic. Claude Code overview. Documentación de Claude Code. Inglés.</a><p>Qué es Claude Code y dónde corre. Base del capítulo 3.1.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Codex <span class="bib-count">(4)</span></summary>
+    <summary>Codex <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI. Custom instructions with AGENTS.md. Documentación de Codex. Inglés.</a><p>Cómo Codex lee AGENTS.md, del raíz a la carpeta actual.</p></li>
   <li><a href="https://learn.chatgpt.com/docs/cli">OpenAI. Codex CLI. Documentación de Codex. Inglés.</a><p>Uso de la CLI, /init y /permissions.</p></li>
   <li><a href="https://learn.chatgpt.com/docs/changelog">OpenAI. Codex changelog. Documentación de Codex. Inglés.</a><p>Versiones y cambios recientes, útil para reverificar.</p></li>
   <li><a href="https://github.com/openai/codex">OpenAI. Codex (repositorio). GitHub. Inglés.</a><p>Código y notas de la CLI de Codex.</p></li>
+  <li><a href="https://help.openai.com/en/articles/20001545-using-codex-cloud">OpenAI. Using Codex Cloud. Centro de ayuda de OpenAI. Inglés.</a><p>Describe Codex Cloud (Legacy), su migración y qué flujos siguen en él durante la transición.</p></li>
       </ul>
     </div>
   </details>
@@ -1143,7 +1148,7 @@
             <li>Misma tarea y copia inicial</li>
             <li>Cambios</li>
             <li>Pruebas equivalentes</li>
-            <li>Revisión del diff</li>
+            <li>Revisión del diff (lista de cambios)</li>
           </ol>
         </section>
 <section class="case" id="caso">

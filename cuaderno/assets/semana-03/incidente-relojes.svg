@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" role="img" aria-labelledby="t-inc d-inc">
+  <title id="t-inc">Un incidente con un agente de IA activa varios relojes al 07-12-2026</title>
+  <desc id="d-inc">Línea de tiempo de la Ley 21.663: alerta temprana a las 3 horas, actualización a las 72 horas, plan de acción en 7 días solo para operadores de importancia vital e informe final a los 15 días. Debajo, tres franjas: la Ley 21.663 vigente, la Ley 21.719 desde el 15-10-2027 y las normas de la CMF con plazo no verificado. Al pie, el secreto bancario del artículo 154.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .axis { stroke: #142236; stroke-width: 2.5; }
+      .dot { fill: #0d736f; stroke: #f7f3eb; stroke-width: 3; }
+      .dot-w { fill: #9e481a; stroke: #f7f3eb; stroke-width: 3; }
+      .when { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; text-anchor: middle; }
+      .what { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; text-anchor: middle; }
+      .card { fill: #fffdf8; stroke: #d5cfc2; stroke-width: 1.5; }
+      .card-hi { fill: #f3faf8; stroke: #0d736f; stroke-width: 2; }
+      .title { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; }
+      .body { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .badge-ok { fill: #d8f0eb; }
+      .badge-warn { fill: #fae6d9; }
+      .b-ok { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; text-anchor: middle; }
+      .b-warn { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; text-anchor: middle; }
+      .foot { font: 600 16px "Segoe UI", system-ui, sans-serif; fill: #4a5b6f; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="580" rx="14"/>
+  <text class="kicker" x="32" y="38">SECCIÓN 6.3 · UN INCIDENTE, VARIOS RELOJES</text>
+  <text class="h1" x="32" y="66">Una filtración por un agente activa deberes con plazos distintos</text>
+
+  <!-- línea de tiempo Ley 21.663 art. 9 -->
+  <text class="kicker" x="32" y="104">Ley 21.663 · art. 9 · plazos máximos</text>
+  <line class="axis" x1="70" y1="150" x2="850" y2="150"/>
+  <circle class="dot" cx="70" cy="150" r="9"/>
+  <circle class="dot" cx="250" cy="150" r="9"/>
+  <circle class="dot" cx="430" cy="150" r="9"/>
+  <circle class="dot-w" cx="610" cy="150" r="9"/>
+  <circle class="dot" cx="790" cy="150" r="9"/>
+  <text class="when" x="70" y="132">0 h</text>
+  <text class="when" x="250" y="132">3 horas</text>
+  <text class="when" x="430" y="132">72 horas</text>
+  <text class="when" x="610" y="132">7 días *</text>
+  <text class="when" x="790" y="132">15 días</text>
+  <text class="what" x="70" y="182">se conoce</text>
+  <text class="what" x="70" y="202">el incidente</text>
+  <text class="what" x="250" y="182">alerta</text>
+  <text class="what" x="250" y="202">temprana</text>
+  <text class="what" x="430" y="182">actualización *</text>
+  <text class="what" x="610" y="182">plan de</text>
+  <text class="what" x="610" y="202">acción</text>
+  <text class="what" x="790" y="182">informe</text>
+  <text class="what" x="790" y="202">final</text>
+
+  <!-- 1. Ley 21.663 -->
+  <rect class="card-hi" x="32" y="226" width="856" height="90" rx="12"/>
+  <rect class="badge-ok" x="690" y="240" width="180" height="30" rx="15"/>
+  <text class="b-ok" x="780" y="261">VIGENTE</text>
+  <text class="title" x="50" y="256">Ley 21.663 · ANCI y CSIRT Nacional</text>
+  <text class="body" x="50" y="282">Reporta si el incidente puede tener efectos significativos.</text>
+  <text class="body" x="50" y="304">El informe final corre 15 días desde la alerta temprana.</text>
+
+  <!-- 2. Ley 21.719 -->
+  <rect class="card" x="32" y="328" width="856" height="90" rx="12"/>
+  <rect class="badge-warn" x="690" y="342" width="180" height="30" rx="15"/>
+  <text class="b-warn" x="780" y="363">DESDE 15-10-2027</text>
+  <text class="title" x="50" y="358">Ley 21.719 · Agencia de Protección de Datos</text>
+  <text class="body" x="50" y="384">Reporte sin dilaciones indebidas. Aviso a los titulares si hay</text>
+  <text class="body" x="50" y="406">datos sensibles, de menores de 14 años o bancarios.</text>
+
+  <!-- 3. CMF -->
+  <rect class="card" x="32" y="430" width="856" height="90" rx="12"/>
+  <rect class="badge-warn" x="650" y="444" width="220" height="30" rx="15"/>
+  <text class="b-warn" x="760" y="465">PLAZO NO VERIFICADO</text>
+  <text class="title" x="50" y="460">CMF · capítulos 20-8 y 20-10 de la RAN</text>
+  <text class="body" x="50" y="486">Incidentes operacionales y ciberseguridad bancaria.</text>
+  <text class="body" x="50" y="508">Revisa el plazo en el texto de la norma antes de citarlo.</text>
+
+  <text class="foot" x="32" y="548">Secreto bancario (art. 154): revelar un depósito es infracción por sí sola.</text>
+  <text class="foot" x="32" y="570">* Operadores de importancia vital: actualización en 24 h y plan de acción en 7 días. Escala no proporcional.</text>
+</svg>

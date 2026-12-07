@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="t-cot d-cot">
+  <title id="t-cot">Cotejo de un borrador hecho con IA en cinco pasos</title>
+  <desc id="d-cot">Cinco pasos para revisar un resumen o una minuta contra el original: tener el original completo, compararlo por bloques, comprobar cifras, nombres y fechas, marcar lo que falta como sin dato y anotar los errores y el tiempo de corrección en la ficha. El último cuadro muestra que ese registro alimenta el ahorro neto real.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; text-transform: uppercase; }
+      .h1 { font: 700 22px Georgia, "Times New Roman", serif; fill: #142236; }
+      .ok { fill: #f4fbf9; stroke: #0d736f; stroke-width: 1.6; }
+      .warn { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .dark { fill: #142236; }
+      .num { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .title { font: 700 17px Georgia, "Times New Roman", serif; fill: #142236; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="430" rx="14"/>
+  <text class="kicker" x="32" y="38">CAPÍTULO 7 · ERRORES Y COTEJO</text>
+  <text class="h1" x="32" y="66">Cinco pasos para revisar un borrador antes de circularlo</text>
+
+  <!-- Fila 1 -->
+  <rect class="ok" x="32" y="88" width="272" height="150" rx="12"/>
+  <circle cx="64" cy="120" r="14" fill="#0d736f"/>
+  <text class="num" x="64" y="126" text-anchor="middle">1</text>
+  <text class="title" x="88" y="126">Ten el original</text>
+  <text class="sub" x="52" y="162">El texto completo a mano,</text>
+  <text class="sub" x="52" y="186">no solo tu recuerdo de lo</text>
+  <text class="sub" x="52" y="210">que se dijo.</text>
+  <path d="M 306 163 L 322 163" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="322,157 332,163 322,169" fill="#0d736f"/>
+
+  <rect class="ok" x="324" y="88" width="272" height="150" rx="12"/>
+  <circle cx="356" cy="120" r="14" fill="#0d736f"/>
+  <text class="num" x="356" y="126" text-anchor="middle">2</text>
+  <text class="title" x="380" y="126">Compara por bloques</text>
+  <text class="sub" x="344" y="162">Lee el borrador junto al</text>
+  <text class="sub" x="344" y="186">original, por bloques,</text>
+  <text class="sub" x="344" y="210">no de corrido.</text>
+  <path d="M 598 163 L 614 163" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="614,157 624,163 614,169" fill="#0d736f"/>
+
+  <rect class="warn" x="616" y="88" width="272" height="150" rx="12"/>
+  <circle cx="648" cy="120" r="14" fill="#9e481a"/>
+  <text class="num" x="648" y="126" text-anchor="middle">3</text>
+  <text class="title" x="672" y="126">Comprueba datos</text>
+  <text class="sub" x="636" y="162">Cada cifra, nombre y fecha</text>
+  <text class="sub" x="636" y="186">con su fuente. Cálculos</text>
+  <text class="sub" x="636" y="210">se rehacen con fórmulas.</text>
+
+  <!-- Fila 2 -->
+  <rect class="warn" x="32" y="262" width="272" height="150" rx="12"/>
+  <circle cx="64" cy="294" r="14" fill="#9e481a"/>
+  <text class="num" x="64" y="300" text-anchor="middle">4</text>
+  <text class="title" x="88" y="300">Marca lo que falta</text>
+  <text class="sub" x="52" y="336">Lo ausente del original</text>
+  <text class="sub" x="52" y="360">queda como «sin dato» o se</text>
+  <text class="sub" x="52" y="384">borra. Nunca se supone.</text>
+  <path d="M 306 337 L 322 337" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="322,331 332,337 322,343" fill="#0d736f"/>
+
+  <rect class="ok" x="324" y="262" width="272" height="150" rx="12"/>
+  <circle cx="356" cy="294" r="14" fill="#0d736f"/>
+  <text class="num" x="356" y="300" text-anchor="middle">5</text>
+  <text class="title" x="380" y="300">Anota en la ficha</text>
+  <text class="sub" x="344" y="336">Los errores encontrados y</text>
+  <text class="sub" x="344" y="360">el tiempo que tomó la</text>
+  <text class="sub" x="344" y="384">corrección.</text>
+  <path d="M 598 337 L 614 337" stroke="#0d736f" stroke-width="2"/>
+  <polygon points="614,331 624,337 614,343" fill="#0d736f"/>
+
+  <rect class="dark" x="616" y="262" width="272" height="150" rx="12"/>
+  <text x="636" y="294" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="1.1" fill="#7de2d8">ALIMENTA TU MEDICIÓN</text>
+  <text x="636" y="330" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fffdf8">Ahorro neto real</text>
+  <text x="636" y="358" font-family="Segoe UI, sans-serif" font-size="16" fill="#c7d3df">sin IA − (con IA</text>
+  <text x="636" y="382" font-family="Segoe UI, sans-serif" font-size="16" fill="#c7d3df">+ corrección y cotejo)</text>
+</svg>

@@ -155,7 +155,7 @@
     <li><a href="#sim-escenario-title">Revisor de escenarios de automatización</a></li>
   </ul>
 </nav>
-<p>Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs y webhooks), cómo se escriben los datos que intercambian (JSON) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.</p>
+<p>Empieza el bloque de Automatización. Verás cómo se hablan dos sistemas por internet (APIs, las interfaces de programación de aplicaciones, y webhooks, avisos automáticos entre sistemas), cómo se escriben los datos que intercambian (JSON, JavaScript Object Notation, un formato de texto para datos) y cómo armar un flujo en Make, una plataforma que conecta aplicaciones. La lectura toma unos 45 minutos, más tres ejercicios interactivos.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Explicar qué es una API, un webhook y un JSON.</li>
 <li>Armar en Make un flujo que reciba un aviso, lea datos, filtre y escriba o avise.</li>
@@ -165,7 +165,7 @@
 <li>Trabaja solo en tu computador personal, con datos ficticios y una cuenta de prueba. Nunca en el equipo del banco ni con datos de clientes.</li>
 <li>Los casos son ficticios. El apunte no enseña a conectar cuentas del banco.</li>
 </ul></div>
-<p>Los ejercicios interactivos son tres: el Lector de peticiones y respuestas HTTP (sección 2.2), el Explorador de JSON (sección 4.2) y el Revisor de escenarios de automatización (sección 8.3).</p>
+<p>Los ejercicios interactivos son tres: el Lector de peticiones y respuestas HTTP, el protocolo de la web (sección 2.2), el Explorador de JSON (sección 4.2) y el Revisor de escenarios de automatización (sección 8.3).</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-1">
   <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
     <caption id="tbl-w10-1">Tabla 1. Resultado de la semana y cómo comprobarlo</caption>
@@ -204,7 +204,7 @@
   </button>
   <div class="yt-meta">
     <strong>QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo</strong>
-    <p>audio en español sobre qué es una API y para qué sirve, según su descripción. No cubre métodos ni códigos de estado. La pantalla no se verificó. Ojo: es de 2019</p>
+    <p>audio en español según su título y su descripción; explica qué es una API y para qué sirve. No cubre métodos ni códigos de estado. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: es una animación con figuras y engranajes, sin interfaz ni código, así que no muestra peticiones reales. El audio no se pudo escuchar. Ojo: es de 2019</p>
   </div>
 </div>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Una herramienta cliente envía una petición con método, dirección, encabezados y cuerpo a un sistema ficticio, que devuelve una respuesta con código de estado y cuerpo en JSON.">
@@ -212,7 +212,7 @@
   <figcaption>Toda conversación entre sistemas es una petición y una respuesta.</figcaption>
 </figure>
 <h3 id="capitulo-2-2">2.2 Métodos y códigos de estado</h3>
-<p>El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110, que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.</p>
+<p>El método dice la intención. Importa qué pasa si repites la petición: una operación es idempotente si repetirla deja el mismo efecto que hacerla una vez. Según el RFC 9110 (Request for Comments, documento técnico de la IETF, el organismo que estandariza internet), que define HTTP, son idempotentes PUT, DELETE y los métodos seguros, los que solo leen, como GET. POST no lo es: repetirlo puede crear dos registros. PATCH se define en el RFC 5789, que lo declara ni seguro ni idempotente; por eso no garantiza idempotencia.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w10-2">
   <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Si lo repites&#39;;">
     <caption id="tbl-w10-2">Tabla 2. Métodos HTTP y qué pasa al repetirlos</caption>
@@ -248,12 +248,12 @@
   </details>
 </section>
 <h3 id="capitulo-2-3">2.3 Autenticación y claves</h3>
-<p>Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP, una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens van fuera de la URL.</p>
-<p>Un token Bearer funciona como una llave: quien lo posee puede usarlo. Se envía como Authorization: Bearer seguido del token, siempre sobre TLS, el cifrado de la conexión. Debería durar una hora o menos y no ponerse en la URL, porque queda en registros.</p>
-<p>OAuth 2.0 permite que una aplicación obtenga acceso limitado a un servicio con un token, sin conocer tu usuario ni tu contraseña. El esquema Basic solo codifica en Base64, que es reversible: sin HTTPS no protege nada.</p>
+<p>Autenticar es demostrar quién eres. Una clave de API es un texto secreto que identifica a la aplicación que llama, no a los usuarios finales, según OWASP (Open Worldwide Application Security Project), una organización de seguridad web. No conviene confiar solo en ella para recursos críticos, y claves y tokens (códigos de acceso) van fuera de la URL (la dirección web).</p>
+<p>Un token Bearer funciona como una llave: quien lo posee puede usarlo. Se envía como Authorization: Bearer seguido del token, siempre sobre TLS (Transport Layer Security), el cifrado de la conexión. Debería durar una hora o menos y no ponerse en la URL, porque queda en registros.</p>
+<p>OAuth 2.0, un estándar de autorización, permite que una aplicación obtenga acceso limitado a un servicio con un token, sin conocer tu usuario ni tu contraseña. El esquema Basic solo codifica en Base64 (una forma de escribir datos como texto), que es reversible: sin HTTPS (HTTP con la conexión cifrada) no protege nada.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>una clave de prueba recibe un 403 al pedir los datos de Camila Rojas. ¿Qué te dice ese código y por qué volver a iniciar sesión no lo arreglaría?</p>
+  <div class="details-body"><p>Una clave de prueba recibe un 403 al pedir los datos de Camila Rojas. ¿Qué te dice ese código y por qué volver a iniciar sesión no lo arreglaría?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Un 403 indica que el servidor reconoció tus credenciales pero no te dio permiso sobre ese recurso, a diferencia de un 401 por credenciales ausentes o inválidas. Volver a iniciar sesión no otorga permisos nuevos; revisa qué rol o alcance tiene asignada la clave.</p></div>
@@ -278,15 +278,15 @@
 <p>Hay dos maneras de enterarte de que algo cambió en otro sistema. Una es preguntar cada cierto tiempo, lo que se llama sondeo o polling. La otra es un webhook: una dirección web tuya que el otro sistema llama cuando tiene un dato nuevo.</p>
 <p>En Make, un disparador de sondeo pregunta al servicio según el horario que definas; si no hay datos nuevos, esa ejecución no trae bundles, los paquetes de datos. Un disparador instantáneo usa un webhook. Según Make Academy, un escenario programado gasta créditos en cada ejecución aunque no haya datos; el de webhook, solo cuando llega un evento.</p>
 <p>Caso ficticio: el Banco Andino (ficticio) quiere registrar cada solicitud de la clienta ficticia Camila Rojas. Preguntar cada cinco minutos sirve, pero casi todas las revisiones vuelven vacías. Con un webhook, el flujo corre solo cuando hay una solicitud.</p>
-<div class="yt-facade" data-yt-id="qS-ag-QLcKI" data-yt-title="¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori" data-nosnippet data-tts-skip="true">
-  <button type="button" class="yt-trigger" aria-label="Reproducir video: ¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori">
+<div class="yt-facade" data-yt-id="qS-ag-QLcKI" data-yt-title="¿Qué es un Webhook? Explicación con Metáfora Fácil | Make, Zapier, n8n | Charlie Mori" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: ¿Qué es un Webhook? Explicación con Metáfora Fácil | Make, Zapier, n8n | Charlie Mori">
     <img src="https://i.ytimg.com/vi/qS-ag-QLcKI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="yt-play" aria-hidden="true"></span>
     <span class="yt-duration">Español · 8:00</span>
   </button>
   <div class="yt-meta">
-    <strong>¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori</strong>
-    <p>audio en español; compara preguntar cada tanto con recibir un aviso y muestra una URL de webhook en Make (desde 02:40), según sus capítulos. La pantalla no se verificó. Ojo: la interfaz es de 2025 y puede diferir</p>
+    <strong>¿Qué es un Webhook? Explicación con Metáfora Fácil | Make, Zapier, n8n | Charlie Mori</strong>
+    <p>audio en español según su título; compara preguntar cada tanto con recibir un aviso. Según sus capítulos muestra una URL de webhook en Make desde 02:40, pero esa parte no se pudo comprobar. Pantalla comprobada el 07-12-2026 en tres fotogramas sueltos: solo se ve al presentador a cámara. El audio no se pudo escuchar. Ojo: la interfaz es de 2025 y puede diferir</p>
   </div>
 </div>
 <h3 id="capitulo-3-2">3.2 Anatomía de un webhook</h3>
@@ -304,12 +304,12 @@
   </table>
 </div>
 <h3 id="capitulo-3-3">3.3 Verificar quién llama</h3>
-<p>La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.</p>
+<p>La dirección de un webhook puede filtrarse, y quien la tenga puede enviarle datos. Por eso los servicios firman sus avisos. Una firma HMAC SHA-256 (HMAC, código de autenticación de mensajes con clave; SHA-256, una función de resumen criptográfico) es un código calculado con un secreto compartido sobre el contenido del mensaje: si el que calculas coincide con el recibido, el aviso es auténtico y no fue alterado.</p>
 <p>GitHub pide comparar la firma en tiempo constante, nunca con una igualdad común, y guardar el secreto fuera del código. Stripe tolera por defecto 5 minutos de diferencia en el sello de tiempo para frenar repeticiones; Slack pide rechazar los avisos cuyo sello difiera en más de 5 minutos. Sin verificar, un atacante podría enviar eventos falsos.</p>
 <p>Para Make, Make Academy recomienda mantener en secreto la URL del webhook y compartirla solo con socios y servicios de confianza. Esa URL es la única barrera. Además, lo que llega se guarda siempre en la cola de Make, incluso con la opción de datos confidenciales. Por eso el entregable usa solo datos ficticios.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si la dirección del webhook del Banco Andino (ficticio) apareciera en un chat, ¿qué podría hacer un tercero y qué cuidado tomarías antes de usar datos reales?</p>
+  <div class="details-body"><p>Si la dirección del webhook del Banco Andino (ficticio) apareciera en un chat, ¿qué podría hacer un tercero y qué cuidado tomarías antes de usar datos reales?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Según Make Academy, la URL de un webhook personalizado es la única barrera de entrada: quien la tenga podría enviar eventos falsos al escenario. Antes de pensar en datos reales, protege esa dirección como un secreto, verifica el origen cuando el emisor firme con HMAC y usa datos ficticios en el curso.</p></div>
@@ -356,7 +356,7 @@
   </button>
   <div class="yt-meta">
     <strong>Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti</strong>
-    <p>audio en español sobre la estructura de JSON. La pantalla no se verificó. Ojo: es de 2022</p>
+    <p>audio en español según su título; explica la estructura de JSON. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: diapositivas en español con un ejemplo user.json y un editor de código con un archivo abierto. El audio no se pudo escuchar. Ojo: es de 2022</p>
   </div>
 </div>
 <h3 id="capitulo-4-2">4.2 Rutas y mapeo</h3>
@@ -416,7 +416,7 @@
 <p>Si un dato aparece vacío en el destino, primero revisa el texto recibido y luego la ruta. Un JSON válido puede traer un campo escrito distinto al esperado o con valor null. Usa nombres únicos dentro de cada objeto para que el dato se pueda interpretar sin ambigüedad.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si necesitas guardar el nombre del primer producto de Camila, ¿qué ruta usarías y qué revisarías en la salida del módulo de origen?</p>
+  <div class="details-body"><p>Si necesitas guardar el nombre del primer producto de Camila, ¿qué ruta usarías y qué revisarías en la salida del módulo de origen?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Recuerda que en un arreglo los elementos siguen un orden y el primero corresponde a la primera posición; si vas a mapear ese campo en Make, ejecuta primero Run this module only en el módulo de origen para ver la ruta exacta y el bundle devuelto.</p></div>
@@ -461,7 +461,7 @@
   </button>
   <div class="yt-meta">
     <strong>Make tutorial en español: tu primera automatización con IA | IA PARA PYMES</strong>
-    <p>audio en español sobre un primer escenario en Make (disparador, conexión, filtro, historial y programación), según su descripción. La pantalla no se verificó y usa Google Forms, Sheets y Gmail: en tu entregable usa solo datos ficticios y cuentas propias de prueba</p>
+    <p>audio en español según su título; según su descripción cubre un primer escenario en Make (disparador, conexión, filtro, historial y programación). Pantalla comprobada el 07-12-2026 en fotogramas sueltos: son diapositivas en español (portada Make en español, llamada a suscribirse y pantalla final); no se llegó a ver el editor de Make, así que no está comprobado que use Google Forms, Sheets y Gmail como dice su descripción. En tu entregable usa solo datos ficticios y cuentas propias de prueba</p>
   </div>
 </div>
 <figure class="editorial-figure" role="region" tabindex="0" aria-label="Un escenario de Make: disparador por webhook, lectura de datos, filtro y un router con dos ramas, con una línea de manejo de errores debajo.">
@@ -488,7 +488,7 @@
 <p>Prueba primero un aviso completo y luego uno sin identificador. En el historial, comprueba qué módulos recibieron datos y qué resultado quedó en el destino de prueba.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si llega una solicitud sin identificador, ¿qué condición pondrías en la rama de escritura y cómo comprobarías que solo corrió la rama de aviso?</p>
+  <div class="details-body"><p>Si llega una solicitud sin identificador, ¿qué condición pondrías en la rama de escritura y cómo comprobarías que solo corrió la rama de aviso?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>En la línea hacia la rama de escritura puedes filtrar por la existencia del identificador (operador de existe/no existe) para detener los bundles sin ID, y en la pestaña History revisas qué módulos ejecutaron operaciones para confirmar que solo corrió la rama del aviso.</p></div>
@@ -534,7 +534,7 @@
 <p>La idempotencia significa que enviar varias veces la misma petición tiene el mismo efecto previsto que enviarla una sola vez. GET, PUT y DELETE tienen esa propiedad. Con POST puedes crear dos registros si el primer intento alcanzó a escribir antes de que fallara la respuesta. Antes de reintentarlo, comprueba si el registro quedó guardado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si el destino da error después de recibir un POST y luego llega el mismo aviso, ¿qué comprobarías antes de volver a escribir?</p>
+  <div class="details-body"><p>Si el destino da error después de recibir un POST y luego llega el mismo aviso, ¿qué comprobarías antes de volver a escribir?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Como POST no es idempotente y un webhook puede entregar el mismo evento más de una vez, reintentar sin verificar puede duplicar el registro; revisa primero en History si el primer envío llegó a ejecutarse o registra los ID de evento procesados antes de escribir.</p></div>
@@ -557,7 +557,7 @@
 
 <h3 id="capitulo-7-1">7.1 Conexiones y credenciales</h3>
 <p>Una automatización actúa en tu nombre sin que estés mirando, así que las llaves que usa importan tanto como el flujo. En Make, una conexión vincula la herramienta con una aplicación externa; si queda mal protegida, quien la use actúa con los permisos de esa cuenta.</p>
-<p>El principio central es el mínimo privilegio: cada usuario o proceso recibe solo el acceso necesario para su tarea, según el NIST.</p>
+<p>El principio central es el mínimo privilegio: cada usuario o proceso recibe solo el acceso necesario para su tarea, según el NIST (Instituto Nacional de Estándares y Tecnología de Estados Unidos).</p>
 <p>OWASP recomienda centralizar los secretos (claves, tokens, contraseñas), rotarlos, no escribirlos en el código, no registrarlos y preferir credenciales de vida corta. Las claves y los tokens nunca van en la URL, porque quedan en los registros del servidor, y todo viaja por HTTPS. La URL de un webhook de Make también es un secreto: Make Academy pide mantenerla en reserva y compartirla solo con socios y servicios de confianza.</p>
 <p class="study-caption">Caso ficticio: en Banco Andino, una analista pega en un chat de equipo la URL del webhook de su escenario de prueba. Desde ese momento, cualquiera que lea el chat puede enviar datos a su flujo. Corresponde tratar la URL como una contraseña: reemplazarla y compartirla solo con quien la necesite.</p>
 <h3 id="capitulo-7-2">7.2 Qué datos pasan por un tercero</h3>
@@ -576,7 +576,7 @@
     <thead><tr><th scope="col">Riesgo</th><th scope="col">Cómo aparece</th><th scope="col">Control</th></tr></thead>
     <tbody>
       <tr><th scope="row">Clave expuesta</th><td>URL o token pegado en un chat</td><td>Reemplazar, compartir lo mínimo</td></tr>
-      <tr><th scope="row">BOLA</th><td>El flujo consulta cualquier ID recibido</td><td>Validar permiso por dato</td></tr>
+      <tr><th scope="row">BOLA</th><td>El flujo consulta cualquier identificador (ID) recibido</td><td>Validar permiso por dato</td></tr>
       <tr><th scope="row">Consumo excesivo</th><td>Avisos repetidos gastan créditos</td><td>Límites y alertas de gasto</td></tr>
       <tr><th scope="row">Fallos repetidos</th><td>El escenario puede desactivarse</td><td>Revisar historial y ejecuciones incompletas</td></tr>
     </tbody>
@@ -585,7 +585,7 @@
 <p>Revisa con regularidad el historial y las ejecuciones incompletas, que guardan el estado del fallo para resolverlo a mano.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si compartes por error la URL del webhook de un flujo de prueba, ¿qué harías con ella y qué revisarías en la cola y el historial?</p>
+  <div class="details-body"><p>Si compartes por error la URL del webhook de un flujo de prueba, ¿qué harías con ella y qué revisarías en la cola y el historial?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Make Academy advierte mantener secreta la URL del webhook porque cualquiera que la conozca puede enviar datos, y Make igual guarda esos datos entrantes en la cola (3 días de registro, 30 en Enterprise; revisar cifras) y en el historial según el plan. Rotar o reemplazar esa URL de prueba y revisar qué quedó registrado en cola e historial es el primer paso.</p></div>
@@ -679,7 +679,7 @@
 </div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si tu filtro deja pasar un aviso que no debía y un módulo ya escribió la fila, ¿qué revisarías en el historial y qué directivo habrías elegido?</p>
+  <div class="details-body"><p>Si tu filtro deja pasar un aviso que no debía y un módulo ya escribió la fila, ¿qué revisarías en el historial y qué directivo habrías elegido?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>La pestaña History muestra estado, duración, operaciones, créditos y el detalle por bundle de cada módulo ejecutado. Sin embargo, para revertir acciones en módulos transaccionales ante un fallo habría servido Rollback, porque Skip y Resume siguen adelante y Commit conserva lo ya ejecutado.</p></div>
@@ -702,7 +702,7 @@
 
 <h3 id="capitulo-9-1">9.1 La pregunta del comité: dónde viven los datos</h3>
 <p>Cuando propongas automatizar algo, el comité preguntará primero dónde viven los datos. Con Make, los datos viajan por un tercero y quedan en la cola del webhook y en el historial, durante un tiempo que depende del plan. Tres preguntas ordenan la conversación: qué datos entran, dónde se guardan y por cuánto tiempo.</p>
-<p>El Informe Normativo de la CMF de abril de 2026, un documento de consulta y no una norma vigente, plantea que al externalizar se cede cierto control al proveedor, pero no la responsabilidad de la entidad.</p>
+<p>El Informe Normativo de la CMF (Comisión para el Mercado Financiero) de abril de 2026, un documento de consulta y no una norma vigente, plantea que al externalizar se cede cierto control al proveedor, pero no la responsabilidad de la entidad.</p>
 <h3 id="capitulo-9-2">9.2 Marco normativo chileno en términos generales</h3>
 <p>Resumen general, sin interpretación jurídica; ante dudas, consulta a cumplimiento.</p>
 <p>La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó el 13-12-2024, y la Ley 21.855 (Diario Oficial, 23-11-2026) fijó el 15 de octubre de 2027 como fecha de vigencia.</p>
@@ -718,13 +718,13 @@
   </table>
 </div>
 <p>Distingue el encargo, en que el proveedor trata datos por cuenta del banco, de la cesión, que es la transferencia de un responsable a otro. Si el encargado usa los datos para otro fin o los cede sin autorización expresa, responde como responsable.</p>
-<p>Para bancos, la externalización se regula en el Capítulo 20-7 de la RAN de la CMF. El 07-04-2026 la CMF puso en consulta una modificación; es una propuesta, revisa si fue aprobada.</p>
+<p>Para bancos, la externalización se regula en el Capítulo 20-7 de la Recopilación Actualizada de Normas (RAN) de la CMF. El 07-04-2026 la CMF puso en consulta una modificación; es una propuesta, revisa si fue aprobada.</p>
 <h3 id="capitulo-9-3">9.3 Uso responsable desde esta semana</h3>
 <p>La regla del curso es simple: practicas solo en tu computador personal, con datos ficticios y cuentas de prueba. Cuatro hábitos: URL del webhook secreta, ningún dato real, mínimo privilegio en cada conexión y secretos fuera del flujo.</p>
 <p>Si más adelante quieres llevar una automatización al trabajo, presenta tu diseño, tus pruebas y las respuestas a las tres preguntas a quienes gobiernan tecnología, seguridad y cumplimiento: ellos deciden.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>si un colega propone automatizar avisos con datos de clientes en una herramienta externa, ¿qué tres preguntas le harías antes de aceptar la idea?</p>
+  <div class="details-body"><p>Si un colega propone automatizar avisos con datos de clientes en una herramienta externa, ¿qué tres preguntas le harías antes de aceptar la idea?</p>
     <details class="control-hint">
       <summary>Ver pista / criterio clave</summary>
       <div class="details-body"><p>Piensa en las preguntas de comité del capítulo 9: qué datos salen hacia el tercero (encargado de tratamiento según art. 15 bis de la Ley 21.719), dónde quedan retenidos en cola e historial y qué dice el apunte sobre la externalización bancaria (Capítulo 20-7 de la RAN y su propuesta de modificación en consulta), recordando que el documento en consulta plantea que externalizar cede control pero no responsabilidad.</p></div>
@@ -874,7 +874,7 @@
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w10-q5">
-    <summary>Pregunta 5: Según RFC 8259 y MDN, ¿cuáles son los cuatro tipos primitivos y los dos estructurados de JSON, y qué errores de sintaxis debes evitar al armar un cuerpo JSON?</summary>
+    <summary>Pregunta 5: Según RFC 8259 y MDN (Mozilla Developer Network), ¿cuáles son los cuatro tipos primitivos y los dos estructurados de JSON, y qué errores de sintaxis debes evitar al armar un cuerpo JSON?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
@@ -975,7 +975,7 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w10">Copiar prompt</button>
   </div>
-<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.</p>
+<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 10 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo de punta a punta en Make (recibe un aviso, lee datos JSON, filtra, escribe o avisa) en tu computador personal, evaluado con la rúbrica del capítulo 8.</p>
   <pre id="prompt-w10" class="prompt-pre"><code>Eres mi tutor de la semana 10 (Automatización I: APIs, webhooks, JSON y Make). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión verificada el 07-12-2026) y dime qué cambió en Make, sus límites del plan gratuito o la normativa citada. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en la diferencia entre códigos 401 y 403 e idempotencia, y en qué datos quedan en la cola e historial de un webhook en Make, que son brechas frecuentes de mi diagnóstico. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable. Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios y cuentas de prueba, nunca con cuentas reales ni en el equipo del banco. El entregable es: un flujo de punta a punta en Make en mi computador personal con datos ficticios (recibe un aviso por webhook, lee datos JSON, filtra, escribe o avisa), con manejo de errores, URL secreta y revisión de riesgos, evaluado con la rúbrica del capítulo 8.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
@@ -1002,10 +1002,10 @@
     <summary>Videos <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.youtube.com/watch?v=mawPztD3zl0">QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre qué es una API y para qué sirve, según su descripción. No cubre métodos ni códigos de estado. La pantalla no se verificó. Ojo: es de 2019</p></li>
-  <li><a href="https://www.youtube.com/watch?v=qS-ag-QLcKI">¿Qué es un Webhook? Explicación con Metáfora Fácil | Charlie Mori</a> <span class="bib-tag">Video en la lectura</span><p>audio en español; compara preguntar cada tanto con recibir un aviso y muestra una URL de webhook en Make (desde 02:40), según sus capítulos. La pantalla no se verificó. Ojo: la interfaz es de 2025 y puede diferir</p></li>
-  <li><a href="https://www.youtube.com/watch?v=YYfediyCwAU">Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre la estructura de JSON. La pantalla no se verificó. Ojo: es de 2022</p></li>
-  <li><a href="https://www.youtube.com/watch?v=MAVKj-5kf1Q">Make tutorial en español: tu primera automatización con IA | IA PARA PYMES</a> <span class="bib-tag">Video en la lectura</span><p>audio en español sobre un primer escenario en Make (disparador, conexión, filtro, historial y programación), según su descripción. La pantalla no se verificó y usa Google Forms, Sheets y Gmail: en tu entregable usa solo datos ficticios y cuentas propias de prueba</p></li>
+  <li><a href="https://www.youtube.com/watch?v=mawPztD3zl0">QUÉ ES UNA API | Te lo explico en 3 minutos! | Leonardo Kuffo</a> <span class="bib-tag">Video en la lectura</span><p>audio en español según su título y su descripción; explica qué es una API y para qué sirve. No cubre métodos ni códigos de estado. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: es una animación con figuras y engranajes, sin interfaz ni código, así que no muestra peticiones reales. El audio no se pudo escuchar. Ojo: es de 2019</p></li>
+  <li><a href="https://www.youtube.com/watch?v=qS-ag-QLcKI">¿Qué es un Webhook? Explicación con Metáfora Fácil | Make, Zapier, n8n | Charlie Mori</a> <span class="bib-tag">Video en la lectura</span><p>audio en español según su título; compara preguntar cada tanto con recibir un aviso. Según sus capítulos muestra una URL de webhook en Make desde 02:40, pero esa parte no se pudo comprobar. Pantalla comprobada el 07-12-2026 en tres fotogramas sueltos: solo se ve al presentador a cámara. El audio no se pudo escuchar. Ojo: la interfaz es de 2025 y puede diferir</p></li>
+  <li><a href="https://www.youtube.com/watch?v=YYfediyCwAU">Aprende JSON en 10 minutos | Tutorial de JSON en Español | Uri Marti</a> <span class="bib-tag">Video en la lectura</span><p>audio en español según su título; explica la estructura de JSON. Pantalla comprobada el 07-12-2026 en fotogramas sueltos: diapositivas en español con un ejemplo user.json y un editor de código con un archivo abierto. El audio no se pudo escuchar. Ojo: es de 2022</p></li>
+  <li><a href="https://www.youtube.com/watch?v=MAVKj-5kf1Q">Make tutorial en español: tu primera automatización con IA | IA PARA PYMES</a> <span class="bib-tag">Video en la lectura</span><p>audio en español según su título; según su descripción cubre un primer escenario en Make (disparador, conexión, filtro, historial y programación). Pantalla comprobada el 07-12-2026 en fotogramas sueltos: son diapositivas en español (portada Make en español, llamada a suscribirse y pantalla final); no se llegó a ver el editor de Make, así que no está comprobado que use Google Forms, Sheets y Gmail como dice su descripción. En tu entregable usa solo datos ficticios y cuentas propias de prueba</p></li>
       </ul>
     </div>
   </details>
@@ -1120,7 +1120,7 @@
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>El éxito se mide en el estado final esperado. Recibir una respuesta HTTP exitosa acredita únicamente lo que ese endpoint se compromete a confirmar.</p>
+          <p>El éxito se mide en el estado final esperado. Recibir una respuesta HTTP exitosa acredita únicamente lo que ese endpoint (la dirección donde una API recibe peticiones) se compromete a confirmar.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="10" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 10</h2>
