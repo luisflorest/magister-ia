@@ -1,0 +1,245 @@
+{
+  "heroArt": {
+    "file": "hero-n8n.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un disparador conecta con dos nodos de acción. Del primer nodo sale una rama de error, con un reloj y un candado a los lados."
+  },
+  "labScripts": [
+    "labs/s11-items.js",
+    "labs/s11-webhook.js",
+    "labs/s11-errores.js"
+  ],
+  "visualJump": [
+    [
+      "sim-items-title",
+      "Lector de ítems y expresiones"
+    ],
+    [
+      "sim-webhook-title",
+      "Configurador de webhook"
+    ],
+    [
+      "sim-errores-title",
+      "Diseñador de manejo de errores"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "3.1": [
+      {
+        "type": "figure",
+        "file": "flujo-n8n",
+        "alt": "Las flechas conectan un disparador con Edit Fields, IF, HTTP Request y la salida. Una lista de ítems con la clave json acompaña el recorrido y una credencial se conecta a HTTP Request.",
+        "caption": "En n8n, los nodos se pasan listas de ítems y puedes enlazar una credencial al nodo que consulta la API."
+      },
+      {
+        "type": "video",
+        "id": "0BzaIm7Fwyo",
+        "title": "Build your first workflow",
+        "duration": "Inglés · 15:30",
+        "description": "audio en inglés según su título y su canal; es un tutorial para armar un primer flujo en n8n. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: se publicó el 30-10-2026, pero la interfaz de n8n cambia seguido.",
+        "inBibliography": true
+      }
+    ],
+    "3.3": [
+      {
+        "headingId": "sim-items-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"items-lector\" aria-labelledby=\"sim-items-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Lector de ítems y expresiones de n8n</span>\n  <h3 id=\"sim-items-title\">Lee los ítems de un nodo y resuelve expresiones</h3>\n  <p class=\"lab-prompt\">En n8n, los datos viajan entre nodos como una lista de ítems. Cada ítem tiene un objeto <code>json</code>, en notación de objetos de JavaScript (JSON), y puede incluir <code>binary</code> para datos binarios. En la salida del nodo Webhook, lo que envió el emisor queda dentro de <code>body</code> (por eso se lee con <code>$json.body.…</code>). Revisa tres solicitudes de Banco Andino (ficticio), prueba expresiones y elige qué dato usar en cada campo de destino.</p>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n\n  <h4 id=\"items-source-title\" style=\"margin:0 0 0.5rem;\">Salida de ejemplo del nodo Webhook</h4>\n  <pre data-items-source tabindex=\"0\" aria-labelledby=\"items-source-title\" style=\"margin:0 0 1rem; padding:0.75rem; min-width:0; max-height:22rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem;\"></pre>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Consultar una expresión</h4>\n  <div style=\"min-width:0; margin-block-end:1rem;\">\n    <label for=\"items-item\" style=\"display:block; font-weight:650;\">Ítem que quieres consultar</label>\n    <select id=\"items-item\" data-items-item style=\"display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; min-block-size:2.5rem; margin:0.15rem 0 0.75rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font:inherit;\"></select>\n    <label for=\"items-expression\" style=\"display:block; font-weight:650;\">Expresión</label>\n    <p id=\"items-expression-hint\" style=\"margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;\">Este laboratorio admite solo <code>{{ $json.ruta }}</code> y <code>{{ $('Nombre').item.json.ruta }}</code>. Separa las claves con puntos y usa índices entre corchetes, desde 0. En el ejemplo, la referencia a Webhook lee el ítem de origen correspondiente al ítem seleccionado.</p>\n    <p style=\"margin:0 0 0.5rem; min-width:0; overflow-wrap:anywhere;\">Prueba <code>{{ $json.body.cliente.correo }}</code>, <code>{{ $json.body.productos[0].nombre }}</code> o <code>{{ $('Webhook').item.json.body.id }}</code>. Para ver qué pasa cuando falta un campo, consulta <code>{{ $json.body.cliente.canalPreferido }}</code> en el ítem de Camila y después cambia de ítem.</p>\n    <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;\">\n      <input type=\"text\" id=\"items-expression\" data-items-expression maxlength=\"200\" autocomplete=\"off\" autocapitalize=\"none\" spellcheck=\"false\" aria-describedby=\"items-expression-hint items-result\" style=\"flex:1 1 14rem; box-sizing:border-box; max-inline-size:100%; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;\">\n      <button type=\"button\" class=\"btn-primary\" data-items-resolve>Resolver</button>\n    </div>\n    <p id=\"items-result\" data-items-result style=\"margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);\"></p>\n  </div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Mini-desafío de mapeo · Edit Fields</h4>\n  <p style=\"margin:0 0 0.5rem; overflow-wrap:anywhere;\">Escribe la expresión que entrega el dato de cada campo de destino. La revisión usa los tres ítems originales.</p>\n  <div data-items-map style=\"display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n\n  <h4 style=\"margin:0 0 0.5rem;\">Preguntas de concepto</h4>\n  <div data-items-concepts style=\"display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;\"></div>\n  <p data-items-score style=\"margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;\"></p>\n\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-items-check>Revisar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-items-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-items-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-items-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-items-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Lector de ítems y expresiones"
+      }
+    ],
+    "4.1": [
+      {
+        "type": "figure",
+        "file": "webhook-prueba-produccion",
+        "alt": "Una llave acompaña al nodo Webhook, conectado a dos tarjetas. La URL de prueba muestra datos en el editor al pulsar Listen for test event, y la de producción lleva a Executions con el flujo activo.",
+        "caption": "Pulsa Listen for test event para revisar los datos en el editor y consulta Executions cuando uses la URL de producción con el flujo activo."
+      },
+      {
+        "type": "video",
+        "id": "tb9kUgOfHCw",
+        "title": "Super powers of the Webhook node - Ben Hesseldieck",
+        "duration": "Inglés · 11:15",
+        "description": "audio en inglés según su título y su canal; trata del nodo Webhook y, según su título, de sus rutas dinámicas. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2021 y la interfaz pudo haber cambiado; hoy la documentación habla de publicar donde antes decía activar.",
+        "inBibliography": true
+      }
+    ],
+    "4.3": [
+      {
+        "headingId": "sim-webhook-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"webhook-config\" aria-labelledby=\"sim-webhook-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Configurador de webhook de n8n</span>\n  <h3 id=\"sim-webhook-title\">Configura el nodo Webhook en seis casos</h3>\n  <p class=\"lab-prompt\">Para cada caso del Banco Andino ficticio, elige la dirección web (URL, localizador uniforme de recursos), el método del protocolo de transferencia de hipertexto (HTTP), la autenticación, el modo de respuesta y si hay que publicar el flujo (la documentación actual de n8n dice «publicar», publish, donde la interfaz antigua decía «activar»). En autenticación, Header significa encabezado y JWT corresponde a JSON Web Token, un token web en formato JSON (notación de objetos de JavaScript).</p>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n  <div data-webhook-casos style=\"display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <fieldset data-webhook-riesgos style=\"min-width:0; margin:0 0 1rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <legend>Resumen final · Riesgos del borrador</legend>\n    <p style=\"margin:0 0 0.5rem;\">Marca los riesgos del borrador ficticio. Se compartió una dirección de prueba como si fuera definitiva, con una clave en la propia dirección. El nodo acepta solicitudes de cualquiera y alguien propone probarlo con datos personales de clientes reales.</p>\n    <label style=\"display:block;\"><input type=\"checkbox\" value=\"sin-autenticacion\"> URL sin autenticación</label>\n    <label style=\"display:block;\"><input type=\"checkbox\" value=\"secreto-url\"> Secreto en la URL</label>\n    <label style=\"display:block;\"><input type=\"checkbox\" value=\"prueba-en-produccion\"> URL de prueba usada en producción</label>\n    <label style=\"display:block;\"><input type=\"checkbox\" value=\"datos-reales\"> Datos personales reales</label>\n  </fieldset>\n  <p data-webhook-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-webhook-check style=\"max-width:100%; white-space:normal;\">Revisar respuestas</button>\n    <button type=\"button\" class=\"btn-secondary\" data-webhook-reset style=\"max-width:100%; white-space:normal;\">Reiniciar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-webhook-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-webhook-feedback role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-webhook-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo en Markdown</summary>\n    <pre data-webhook-trace tabindex=\"0\" aria-label=\"Resultado del laboratorio en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Configurador de webhook"
+      }
+    ],
+    "6.1": [
+      {
+        "type": "figure",
+        "file": "errores-n8n",
+        "alt": "El nodo puede reintentar y tiene una salida normal y otra de error. La rama de error pasa por Stop and Error, y un flujo separado empieza con Error Trigger y envía un aviso.",
+        "caption": "Puedes reintentar el nodo y, si la ejecución termina en fallo, hacer que un flujo de errores configurado envíe un aviso."
+      }
+    ],
+    "6.2": [
+      {
+        "type": "video",
+        "id": "c1sIl4_wCVQ",
+        "title": "How to set up an error workflow in n8n",
+        "duration": "Inglés · 3:59",
+        "description": "audio en inglés según su título y su canal; muestra cómo configurar un flujo de errores. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2022 y la interfaz pudo haber cambiado.",
+        "inBibliography": true
+      }
+    ],
+    "6.3": [
+      {
+        "headingId": "sim-errores-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"errores-n8n\" aria-labelledby=\"sim-errores-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Diseñador de manejo de errores de n8n</span>\n  <h3 id=\"sim-errores-title\">Diseña una política para siete fallas</h3>\n  <p class=\"lab-prompt\">Revisa los siete escenarios del Banco Andino ficticio. Elige una herramienta principal para cada caso, configura los intentos y la espera si corresponde, y justifica tu decisión con un dato del escenario. Después, revisa la política resultante y compara tu justificación con la pauta.</p>\n  <p role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>\n  <div data-errores-scenarios style=\"display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <h4>Resumen de la política de errores</h4>\n  <p data-errores-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <ol data-errores-policy style=\"min-width:0; padding-inline-start:1.5rem;\"></ol>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-errores-check style=\"max-width:100%; white-space:normal;\">Revisar respuestas</button>\n    <button type=\"button\" class=\"btn-secondary\" data-errores-reset style=\"max-width:100%; white-space:normal;\">Reiniciar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-errores-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-errores-feedback role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details data-errores-details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver política y resultado en Markdown</summary>\n    <pre data-errores-trace tabindex=\"0\" aria-label=\"Política y resultado en Markdown\" style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere; min-width:0;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Diseñador de manejo de errores"
+      }
+    ],
+    "9.3": [
+      {
+        "type": "video",
+        "id": "O1ZOvWV7spk",
+        "title": "Let's Build an AI Agent (n8n Agents Course 1/7)",
+        "duration": "Inglés · 2:16",
+        "description": "adelanto opcional de la semana 12: primer video de un curso de siete del canal oficial, publicado en noviembre de 2026. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. No lo necesitas para el entregable de esta semana.",
+        "inBibliography": true
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Solo las ejecuciones de producción cuentan para la cuota del plan, así que las 30 pruebas manuales no se suman: son 100 ejecuciones. En Make, en cambio, cada módulo que se ejecuta suma créditos, de modo que el mismo flujo gastaría del orden de 1.200 créditos. Confirma las cifras de ambos planes en sus páginas oficiales el día que las uses.",
+    "3": "Un nodo ejecuta su operación una vez por ítem, así que 50 solicitudes significan 50 ejecuciones de esa operación. Como los datos llegaron por un Webhook, el cuerpo cuelga de body: prueba $json.body.monto y confirma la ruta mirando el ítem de entrada en el editor, o con el Lector del capítulo 3.",
+    "4": "La URL de prueba solo escucha mientras el editor espera un evento de prueba; el emisor debe apuntar a la URL de producción, que se registra al publicar el flujo. Para que no quede abierta, agrega autenticación (por ejemplo, por encabezado) y revisa en la pestaña Executions, no en el editor, que la ejecución llegó.",
+    "5": "El JSON exportado incluye los nombres y los ID de las credenciales, pero no los secretos. Un nodo HTTP Request importado desde cURL, en cambio, puede traer cabeceras de autenticación escritas en el propio nodo: revísalos, reemplaza o revoca esos valores y exporta de nuevo antes de compartir.",
+    "6": "Un monto vacío es un error de contenido: reintentar no lo arregla, conviene validarlo y desviarlo o provocar un fallo con Stop and Error. Una planilla que no responde es una falla pasajera: Retry On Fail (hasta cinco intentos) y, si persiste, un flujo de errores con Error Trigger que te avise; recuerda que solo corre con ejecuciones de producción.",
+    "7": "Ni8mare (CVE-2026-21858, CVSS 10,0) afecta desde la 1.65.0 hasta antes de la 1.121.0 y se corrige actualizando. El aviso no ofrece soluciones alternativas oficiales; como mitigación temporal, restringe o desactiva los endpoints públicos de webhooks y formularios. Además, no expongas n8n directamente a Internet.",
+    "8": "Tres cosas sobre el flujo de errores: que esté publicado, que esté elegido en Settings > Error workflow del flujo vigilado y que el fallo ocurra en una ejecución de producción, porque las pruebas manuales no lo disparan. Revisa también que el emisor llamó a la URL de producción, y guarda en portafolio/semana-11/ las capturas de la ejecución fallida y del aviso.",
+    "9": "Parte por los datos (qué entra, dónde se guarda y por cuánto tiempo; las ejecuciones se guardan 14 días por defecto), sigue con quién actualiza y asegura la instalación (capítulo 7) y con qué plan se necesita para gobernarla (SSO, entornos y compartir credenciales son de pago), y cierra con el encargado de tratamiento (art. 15 bis de la Ley 21.719, vigente desde el 15-10-2027). La decisión es de quienes gobiernan tecnología, seguridad y cumplimiento."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Planes, precios y prueba",
+      "criteria": [
+        "Distingue n8n Cloud (administrado por n8n), la Community de instalación propia (gratis, con la seguridad y las actualizaciones a tu cargo) y Business o Enterprise de instalación propia (de pago, con SSO, entornos y proyectos).",
+        "Explica que solo las ejecuciones de producción cuentan para la cuota del plan, no las pruebas manuales, y que en Starter y Pro los pasos por flujo son ilimitados."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-3",
+      "label": "§2.3 Instalación local y versión actual",
+      "criteria": [
+        "Resume los límites de la licencia de uso sostenible (fair-code): uso interno del negocio o personal no comercial, distribución a terceros solo gratis y sin fines comerciales, y avisos de licencia intactos.",
+        "Indica que npm exige Node.js entre 20.19 y 24.x, que las versiones 3.0 y posteriores no se publican en npm (se usa Docker o la instalación de una línea), y que Docker monta el volumen n8n_data y publica el puerto 5678."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Ítems: los datos que viajan entre nodos",
+      "criteria": [
+        "Responde que el nodo ejecuta su operación una vez por ítem (tres veces) y que cada ítem es un objeto con json y, opcionalmente, binary.",
+        "Lee el monto con $json.body.monto cuando el dato llega por un Webhook, y recuerda que los datos fijados sirven solo para desarrollo, no para producción."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 El nodo Webhook y sus dos direcciones",
+      "criteria": [
+        "Explica que la URL de prueba se registra al escuchar un evento de prueba y muestra los datos en el editor, mientras la de producción se registra al publicar y sus ejecuciones se ven en Executions.",
+        "Concluye que, si el emisor sigue apuntando a la URL de prueba, no llega nada cuando el editor no está escuchando; el Form Trigger sigue la misma lógica."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Autenticación y exposición",
+      "criteria": [
+        "Nombra las opciones de autenticación (Basic, Header, JWT, n8n User Auth o ninguna) y la lista de IP permitidas, cuyas demás direcciones reciben un 403, y recuerda que la checklist exige autenticación en todo webhook con entrada externa.",
+        "Declara que la página del nodo no menciona firmas HMAC, así que no se afirma cómo validarlas, y que el túnel de n8n es solo para desarrollo local: no se expone n8n directamente a Internet."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cifrado y respaldo de la clave",
+      "criteria": [
+        "Explica que n8n genera una clave aleatoria en el primer arranque, la guarda en ~/.n8n y cifra con ella las credenciales; que N8N_ENCRYPTION_KEY la fija; que si se pierde no se descifran y que no se cambia en una base existente.",
+        "Señala que el JSON exportado incluye nombres e ID de credenciales, no secretos, pero que un HTTP Request importado desde cURL puede traer cabeceras de autenticación, y que --decrypted entrega las credenciales en texto plano."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Flujo de errores y Stop and Error",
+      "criteria": [
+        "Describe Retry On Fail (máximo cinco intentos y 5.000 milisegundos entre ellos), las tres opciones de On Error y Stop and Error, con un uso para cada una.",
+        "Explica que el Error Trigger solo se dispara con fallos de ejecuciones automáticas de producción, que su flujo debe estar publicado y que recibe datos de execution, workflow o trigger."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Vulnerabilidades críticas de 2026",
+      "criteria": [
+        "Identifica Ni8mare (CVE-2026-21858, CVSS 10,0) como acceso a archivos mediante flujos con formularios, que afecta desde la 1.65.0 hasta antes de la 1.121.0, y que la mitigación temporal es restringir los endpoints públicos de webhooks y formularios.",
+        "Enumera medidas de endurecimiento de la documentación: clave de cifrado fuerte, SSO y 2FA, TLS en proxy inverso, no exponer n8n a Internet, NODES_EXCLUDE, autenticación en webhooks, task runners endurecidos y retención de ejecuciones."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Revisión de riesgos y evidencia",
+      "criteria": [
+        "Comprueba la higiene: computador personal, datos ficticios, webhook autenticado, URL de producción no compartida, credenciales con permisos mínimos y ningún secreto en los nodos ni en el JSON exportado.",
+        "Verifica la resiliencia y la evidencia: cuatro pruebas (una fallida), reintento, salida de error y flujo de errores publicado, con capturas y la lista de revisión guardadas en portafolio/semana-11/."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-9-3",
+      "label": "§9.3 Inventario, aprobaciones y producción",
+      "criteria": [
+        "Plantea las preguntas de datos (qué entra, dónde se guarda y por cuánto tiempo), de mantención (quién actualiza y asegura) y de licencia (qué funciones de gobierno son de pago), y deja la decisión a tecnología, seguridad y cumplimiento.",
+        "Relaciona la Ley 21.719, vigente desde el 15-10-2027 según la Ley 21.855, con el encargado de tratamiento (art. 15 bis), la seguridad y el reporte, y la transferencia internacional (art. 27), sin afirmar que n8n la cumpla."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "update": {
+    "id": "actualizacion-w11",
+    "title": "Verificación de fuentes de n8n: versión, instalación, precios y seguridad",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "Al 07-12-2026 la versión marcada como la última (Latest) es la n8n@3.4.5, con la 3.5.4 como versión previa; también hay versiones 2.50.8 y 1.123.104. Las versiones 3.0 y posteriores no se publican en npm: para la 3.x se usa Docker o la instalación de una línea.",
+        "source": {
+          "url": "https://github.com/n8n-io/n8n/releases",
+          "label": "Lanzamientos de n8n en GitHub"
+        }
+      },
+      {
+        "text": "La documentación de n8n se reorganizó y ahora dice \"publicar\" donde antes decía \"activar\"; las rutas antiguas (/hosting/..., /integrations/...) ya no coinciden con las nuevas (/build/..., /deploy/...).",
+        "source": {
+          "url": "https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows",
+          "label": "Guardar y publicar flujos, documentación de n8n"
+        }
+      },
+      {
+        "text": "Los precios cambian: al 07-12-2026 la página muestra Starter a 20 EUR al mes, Pro a 50 EUR y Business a 667 EUR (solo instalación propia), con facturación anual. Revísalos el día que los uses.",
+        "source": {
+          "url": "https://n8n.io/pricing/",
+          "label": "Planes y precios de n8n"
+        }
+      },
+      {
+        "text": "En 2026 se publicaron varios avisos críticos de seguridad; los más recientes de la primera página del listado (octubre y noviembre) eran de gravedad alta o moderada, no críticos. Revisa el listado antes de instalar una versión.",
+        "source": {
+          "url": "https://github.com/n8n-io/n8n/security/advisories",
+          "label": "Avisos de seguridad de n8n en GitHub"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de n8n, avisos de seguridad, cursos de la n8n Academy, videos y normas chilenas. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Documentación oficial, avisos de seguridad y normativa verificados el 07-12-2026",
+  "tutorReplacements": []
+}

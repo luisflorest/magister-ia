@@ -4486,7 +4486,7 @@
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "n8n I · Flujos y manejo de errores",
-      "snippet": "n8n desde cero: nodos, credenciales, disparadores, webhooks y manejo de errores · n8n I: nodos, credenciales, disparadores, webhooks, manejo de errores",
+      "snippet": "n8n desde cero: nodos, ítems, credenciales, disparadores, webhooks, manejo de errores y seguridad de una instalación propia · n8n I: nodos, credenciales, disparadores, webhooks, manejo de errores",
       "url": "semana-11.html"
     },
     {
@@ -4494,167 +4494,447 @@
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "1. Cómo usar este apunte",
-      "snippet": "n8n es la herramienta de automatización con más peso en la malla: dos semanas, porque permite construir flujos con IA, instalarse en el propio computador y entender en detalle qué pasa en cada paso. Esta semana es la base técnica; la semana 12 le agrega agentes de IA.",
+      "snippet": "Esta semana empieza n8n, la segunda herramienta del bloque de Automatización. En la semana 10 armaste un flujo en Make, con APIs (interfaces de programación de aplicaciones), webhooks (avisos automáticos entre sistemas) y JSON (JavaScript Object Notation, un formato de texto para datos); ahora haces el mismo trabajo en n8n, una plataforma que puedes probar en la nube o instalar en tu propio computador. n8n pesa más en la malla porque ocupa dos semanas: esta es la base técnica (nodos, datos, disparadores, credenciales, errores y seguridad) y la semana 12 le suma nodos de inteligencia artificial (IA) y agentes, es decir, modelos que usan herramientas para ejecutar acciones. La lectura toma unos 60 minutos, más tres ejercicios interactivos.",
       "url": "semana-11.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "2. Qué es n8n",
-      "snippet": "n8n es una herramienta de automatización de flujos de trabajo que combina integraciones con funciones de IA. Su licencia es de tipo \"fair-code\": el código es visible y se puede instalar en un servidor propio, con restricciones de uso comercial que conviene revisar si algún día se pensara en usarlo en una organización.",
+      "title": "2. Qué es n8n y cómo usarlo",
+      "snippet": "n8n es una herramienta de automatización: conecta aplicaciones, mueve y transforma datos y puede sumar funciones de IA. Un flujo (workflow en inglés) es un conjunto de nodos, los pasos individuales, que automatizan un proceso, y empieza cuando ocurre una condición de disparo, según la documentación de nodos de n8n. Hasta aquí se parece a un escenario de Make.",
       "url": "semana-11.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "3. Las piezas de un flujo",
-      "snippet": "Los datos viajan entre nodos como ítems en formato JSON (semana 10). Cada nodo recibe una lista de ítems y entrega otra. Entender eso evita la mayoría de las confusiones: si un nodo recibe tres ítems, se ejecuta tres veces.",
+      "title": "2.1 Qué es n8n y qué licencia tiene",
+      "snippet": "n8n es una herramienta de automatización: conecta aplicaciones, mueve y transforma datos y puede sumar funciones de IA. Un flujo (workflow en inglés) es un conjunto de nodos, los pasos individuales, que automatizan un proceso, y empieza cuando ocurre una condición de disparo, según la documentación de nodos de n8n. Hasta aquí se parece a un escenario de Make.",
+      "url": "semana-11.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "2.2 Planes, precios y prueba (al 07-12-2026)",
+      "snippet": "Los precios de n8n cambian, así que lo que sigue es una foto del 07-12-2026 tomada de la página de precios; confirma las cifras el día que las uses. La página muestra los valores con facturación anual, en euros (EUR), y ofrece también facturación mensual; el pago anual ahorra un 17 %.",
+      "url": "semana-11.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "2.3 Instalación local y versión actual",
+      "snippet": "La alternativa a la nube es instalar n8n en tu computador. Antes, mira qué versión existe. En la página de lanzamientos, al 07-12-2026, la versión marcada como la última (Latest) es la n8n@3.4.5, publicada ese mismo día; la 3.5.4 figura como versión previa (pre-release), y también aparecen la 2.50.8, de la rama 2.x, y la 1.123.104, de la rama 1.x. Las etiquetas stable, beta y v2 apuntan a 3.4.5, 3.5.4 y 2.50.8. n8n usa versionado semántico, MAJOR.MINOR.PATCH, donde un cambio de MAJOR (el primer número) puede traer cambios incompatibles que exigen acción tuya. Cuánto tiempo mantiene n8n los parches de cada rama antigua no se verificó: confírmalo antes de quedarte en una versión vieja.",
+      "url": "semana-11.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "3. Las piezas de un flujo: nodos, ítems y expresiones",
+      "snippet": "Un flujo se arma con nodos. Según la documentación, un nodo es el componente individual que dispara el flujo, obtiene, envía o procesa datos, controla el camino o conecta un servicio. Todo flujo de producción necesita al menos un disparador (trigger en inglés), un nodo especial que inicia la ejecución.",
       "url": "semana-11.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "3.1 Credenciales",
-      "snippet": "Una credencial guardada en n8n permite que el flujo actúe en tu nombre en otro servicio. Por eso: una credencial por servicio y propósito, con los permisos mínimos, nunca credenciales del banco, y revocarlas cuando el ejercicio termine.",
+      "title": "3.1 Nodos, disparadores y ejecuciones",
+      "snippet": "Un flujo se arma con nodos. Según la documentación, un nodo es el componente individual que dispara el flujo, obtiene, envía o procesa datos, controla el camino o conecta un servicio. Todo flujo de producción necesita al menos un disparador (trigger en inglés), un nodo especial que inicia la ejecución.",
       "url": "semana-11.html#capitulo-3-1"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "4. Disparadores y webhooks en n8n",
-      "snippet": "El nodo Webhook tiene dos direcciones distintas, y confundirlas es el error más común al empezar:",
+      "title": "3.2 Ítems: los datos que viajan entre nodos",
+      "snippet": "Entre un nodo y otro viaja un arreglo de ítems (items). Según la documentación de la estructura de datos, cada ítem es un objeto con un campo json, que guarda los datos y al que accedes con $json.campo, y un campo binary opcional para archivos, con los datos en base64 (una forma de escribir bytes como texto) y los atributos mimeType, fileExtension y fileName. Si en la semana 10 aprendiste a leer un JSON, esto es lo mismo: el json de un ítem es un objeto, y el conjunto de ítems es una lista de esos objetos.",
+      "url": "semana-11.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "3.3 Expresiones y nodos de uso diario",
+      "snippet": "Una expresión es un trozo de código entre llaves dobles que n8n evalúa para sacar un valor de los datos, como {{ $json.body.cliente }}. Se usan en los campos de los nodos y también en los campos de las credenciales, según la guía de expresiones. Según la referencia de expresiones, las variables que más usarás son $json, atajo de $input.item.json; $(\"Nodo\").first(), .last() y .all(), para leer la salida de otro nodo; $input.all(), .first() y .item, para la entrada; $now, la fecha y la hora en la zona horaria del flujo; $workflow.name, .id y .active; y $execution.id y $execution.mode, que vale test o production y permite saber si disparaste tú el flujo o lo disparó un evento real.",
+      "url": "semana-11.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "4. Disparadores y webhooks",
+      "snippet": "En la semana 10 viste que un webhook es una dirección tuya que otro sistema llama cuando tiene un dato nuevo, y que en Make esa dirección era la única barrera. En n8n el disparador es el nodo Webhook. Según su documentación, acepta los métodos DELETE, GET, HEAD, PATCH, POST y PUT, y su ruta por defecto se genera al azar para evitar choques; puedes cambiarla por una propia, incluso con parámetros del tipo /:variable.",
       "url": "semana-11.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "5. Manejo de errores",
-      "snippet": "Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera.",
+      "title": "4.1 El nodo Webhook y sus dos direcciones",
+      "snippet": "En la semana 10 viste que un webhook es una dirección tuya que otro sistema llama cuando tiene un dato nuevo, y que en Make esa dirección era la única barrera. En n8n el disparador es el nodo Webhook. Según su documentación, acepta los métodos DELETE, GET, HEAD, PATCH, POST y PUT, y su ruta por defecto se genera al azar para evitar choques; puedes cambiarla por una propia, incluso con parámetros del tipo /:variable.",
+      "url": "semana-11.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "4.2 Autenticación y exposición",
+      "snippet": "Un webhook sin protección es una puerta abierta: cualquiera que conozca la dirección puede disparar el flujo. n8n ofrece autenticación Basic, Header, JWT (JSON Web Token, un token firmado), n8n User Auth (OAuth2) o ninguna, según la documentación del nodo. Recuerda de la semana 10 que Basic solo codifica en Base64 y que sin HTTPS (HTTP con la conexión cifrada) no protege nada; Header exige que el emisor mande un encabezado con un valor secreto. La lista de verificación de seguridad de n8n es explícita: exige autenticación en todo webhook que reciba entrada externa.",
+      "url": "semana-11.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "4.3 Cómo responde el webhook",
+      "snippet": "El nodo también decide qué contesta al emisor y cuándo, y eso importa porque, como viste en la semana 10, el emisor espera un 2xx rápido (GitHub en 10 segundos, Slack en 3) y algunos reintentan si no lo reciben. Según la documentación del nodo, hay cuatro modos de respuesta, y el código de respuesta se puede configurar.",
+      "url": "semana-11.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "5. Credenciales",
+      "snippet": "Una credencial es la autorización guardada que permite que un flujo actúe en tu nombre en otro servicio. Importa tanto como el flujo mismo: quien use una credencial actúa con los permisos de esa cuenta, igual que con una conexión de Make (semana 10), y los riesgos de autenticación rota y de consumo sin límites del listado de OWASP (Open Worldwide Application Security Project, una organización de seguridad web) para APIs valen igual aquí. Según la documentación de credenciales, se crean desde el botón Create, desde la página Overview o la de un proyecto, o desde el desplegable de credenciales dentro de un nodo, y al guardarlas n8n las prueba. La documentación recomienda un nombre que diga el servicio, el tipo y el propósito, por ejemplo \"Planilla de prueba, cuenta personal, solo escribir\".",
       "url": "semana-11.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "6. Seguridad de una instalación propia",
-      "snippet": "Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas:",
+      "title": "5.1 Qué es una credencial y cómo se crea",
+      "snippet": "Una credencial es la autorización guardada que permite que un flujo actúe en tu nombre en otro servicio. Importa tanto como el flujo mismo: quien use una credencial actúa con los permisos de esa cuenta, igual que con una conexión de Make (semana 10), y los riesgos de autenticación rota y de consumo sin límites del listado de OWASP (Open Worldwide Application Security Project, una organización de seguridad web) para APIs valen igual aquí. Según la documentación de credenciales, se crean desde el botón Create, desde la página Overview o la de un proyecto, o desde el desplegable de credenciales dentro de un nodo, y al guardarlas n8n las prueba. La documentación recomienda un nombre que diga el servicio, el tipo y el propósito, por ejemplo \"Planilla de prueba, cuenta personal, solo escribir\".",
+      "url": "semana-11.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "5.2 Cifrado y respaldo de la clave",
+      "snippet": "n8n no guarda las credenciales en texto plano. Según la documentación de la clave de cifrado, en el primer arranque genera una clave aleatoria, la guarda en la carpeta ~/.n8n y cifra con ella las credenciales antes de grabarlas en la base de datos. Puedes fijar tu propia clave con la variable N8N_ENCRYPTION_KEY. La documentación sugiere una clave fuerte (por ejemplo, la que produce openssl rand -hex 32), la misma en todos los procesos de una instalación, una distinta por entorno y un respaldo guardado en otro lugar, porque si la pierdes no podrás descifrar las credenciales. Tampoco conviene cambiarla en una base existente: n8n no arranca. Para cambiarla hay un procedimiento de rotación de claves.",
+      "url": "semana-11.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "5.3 Qué se exporta y qué no",
+      "snippet": "Para mostrar un flujo al tutor o guardarlo en tu portafolio lo exportarás como JSON. Según la documentación de exportación e importación, el JSON incluye los nombres y los identificadores (ID) de las credenciales, pero no los secretos. La trampa está en otro lado: un nodo HTTP Request que importaste desde un comando cURL puede traer cabeceras de autenticación escritas dentro del nodo, y esas sí viajan en el archivo. Límpialas antes de compartir.",
+      "url": "semana-11.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "6. Manejo de errores",
+      "snippet": "Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera. n8n ofrece seis herramientas, de lo más local a lo más global, que resume la tabla siguiente según la documentación de manejo de errores y la de nodos.",
       "url": "semana-11.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Reintentos y qué hacer cuando un nodo falla",
+      "snippet": "Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera. n8n ofrece seis herramientas, de lo más local a lo más global, que resume la tabla siguiente según la documentación de manejo de errores y la de nodos.",
+      "url": "semana-11.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "6.2 Flujo de errores y Stop and Error",
+      "snippet": "Un flujo de errores (error workflow) es un flujo aparte que n8n ejecuta cuando falla otro. Según la documentación, lo eliges en Options > Settings > Error workflow del flujo que quieres vigilar. Debe empezar con un nodo Error Trigger, y un mismo flujo de errores puede servir a varios flujos.",
+      "url": "semana-11.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "6.3 Cómo combinar las herramientas en un diseño",
+      "snippet": "6. Manejo de errores",
+      "url": "semana-11.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "7. Seguridad de una instalación propia",
+      "snippet": "Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas. Cada una tiene un CVE (Common Vulnerabilities and Exposures), un identificador público del tipo CVE-2026-21858, y un puntaje CVSS (Common Vulnerability Scoring System), de 0 a 10. n8n adoptó CVSS 4.0 como puntaje principal; sus avisos traen además un vector de la versión 3.1 por compatibilidad, según el aviso de CVE-2026-25049. La tabla resume seis casos, consultados en la base de avisos de GitHub el 07-12-2026. RCE significa ejecución remota de código: que alguien logre correr comandos en la máquina afectada.",
       "url": "semana-11.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 Vulnerabilidades críticas de 2026",
+      "snippet": "Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas. Cada una tiene un CVE (Common Vulnerabilities and Exposures), un identificador público del tipo CVE-2026-21858, y un puntaje CVSS (Common Vulnerability Scoring System), de 0 a 10. n8n adoptó CVSS 4.0 como puntaje principal; sus avisos traen además un vector de la versión 3.1 por compatibilidad, según el aviso de CVE-2026-25049. La tabla resume seis casos, consultados en la base de avisos de GitHub el 07-12-2026. RCE significa ejecución remota de código: que alguien logre correr comandos en la máquina afectada.",
+      "url": "semana-11.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "7.2 Endurecimiento: lo que pide la documentación",
+      "snippet": "La sección Securing n8n reúne el endurecimiento: preparar la instalación para producción, SSL (el cifrado de la conexión), inicio de sesión único y doble factor, rotación de las claves de cifrado, bloqueo de nodos, desactivar la API pública, protección contra SSRF (Server-Side Request Forgery, que engaña al servidor para que haga peticiones a destinos internos), aislamiento del nodo Code, ocultar datos de ejecución y desactivar la telemetría. Su lista de verificación para producción pide, entre otras cosas, una N8N_ENCRYPTION_KEY fuerte; SSO y doble factor (2FA); una duración de sesión acotada con N8N_USER_MANAGEMENT_JWT_DURATION_HOURS; TLS (Transport Layer Security) 1.2 o superior en un proxy inverso (un servidor intermedio que recibe las conexiones en lugar de n8n), con N8N_PROXY_HOPS y N8N_EDITOR_BASE_URL; no exponer n8n directamente a Internet; limitar los puertos y la salida con protección SSRF; bloquear con NODES_EXCLUDE los nodos con acceso al servidor; exigir autenticación en los webhooks; desactivar la telemetría y las plantillas si la política lo pide; ajustar la retención de datos de ejecución; separar los entornos de desarrollo y producción; hacer auditorías de seguridad y respaldos probados.",
+      "url": "semana-11.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "7.3 Datos que quedan en las ejecuciones",
+      "snippet": "Cada ejecución guarda la entrada y la salida de los nodos. En n8n con instalación propia, eso significa que los datos de Camila Rojas (si fueran reales) quedarían en tu base de datos, no en la de un tercero. En Make (semana 10) el dato quedaba en la cola y el historial durante un tiempo que dependía del plan; aquí lo defines tú, y por eso también eres tú quien responde. Según las variables de ejecuciones, esto es lo que ocurre por defecto:",
+      "url": "semana-11.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "8. El entregable: un flujo en n8n con datos ficticios y su revisión de riesgos",
+      "snippet": "El entregable es un flujo en n8n, construido en tu computador personal con datos inventados, que recibe un aviso por un webhook autenticado, valida y transforma los datos, escribe en una planilla de prueba o avisa a tu propia cuenta, y maneja los errores por completo: reintento, salida de error y un flujo de errores que te avise. Nunca lo construyas en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
       "url": "semana-11.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "8.1 El caso ficticio",
+      "snippet": "El entregable es un flujo en n8n, construido en tu computador personal con datos inventados, que recibe un aviso por un webhook autenticado, valida y transforma los datos, escribe en una planilla de prueba o avisa a tu propia cuenta, y maneja los errores por completo: reintento, salida de error y un flujo de errores que te avise. Nunca lo construyas en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
+      "url": "semana-11.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "8.2 Diseño y paso a paso",
+      "snippet": "Tabla 14. Diseño del flujo del entregable",
+      "url": "semana-11.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "8.3 Revisión de riesgos y evidencia",
+      "snippet": "Antes de entregar, revisa esta lista. Cada punto viene de los capítulos anteriores:",
+      "url": "semana-11.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "9. Gobierno para un gestor",
+      "snippet": "Cuando propongas automatizar algo con n8n, el comité preguntará primero dónde viven los datos, como en la semana 10: qué datos entran, dónde se guardan y por cuánto tiempo. La respuesta depende de cómo uses n8n, y cambia también quién responde por la seguridad.",
+      "url": "semana-11.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "9.1 Dónde viven los datos y quién mantiene la herramienta",
+      "snippet": "Cuando propongas automatizar algo con n8n, el comité preguntará primero dónde viven los datos, como en la semana 10: qué datos entran, dónde se guardan y por cuánto tiempo. La respuesta depende de cómo uses n8n, y cambia también quién responde por la seguridad.",
+      "url": "semana-11.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "9.2 Marco normativo chileno en términos generales",
+      "snippet": "Resumen general, sin interpretación jurídica; ante dudas, consulta a cumplimiento. La Ley 21.719 regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó el 13-12-2024, y la Ley 21.855 (Diario Oficial, 23-11-2026) fijó el 15 de octubre de 2027 como fecha de vigencia de la Ley 21.719.",
+      "url": "semana-11.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "9.3 Inventario, aprobaciones y qué decidir antes de producción",
+      "snippet": "Una automatización que nadie recuerda es un riesgo: sigue corriendo con sus credenciales y sus datos. La auditoría de n8n incluso tiene un criterio de flujo abandonado, con 90 días por defecto (N8N_SECURITY_AUDIT_DAYS_ABANDONED_WORKFLOW), según la documentación de variables de seguridad. Por eso, antes de pasar un flujo a producción conviene tener una ficha por automatización.",
+      "url": "semana-11.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-11.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "n8n",
-      "snippet": "Herramienta de automatización de flujos con funciones de IA, en la nube o instalada",
+      "snippet": "Plataforma de automatización de flujos de trabajo que conecta aplicaciones y puede sumar funciones de IA; se usa en la nube de n8n o instalada por ti",
       "url": "semana-11.html#glosario-1-n8n"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Fair-code",
-      "snippet": "Licencia con código visible y restricciones de uso comercial",
+      "title": "fair-code",
+      "snippet": "Modelo de licencia en que el código es visible, con límites de uso, como los de la Sustainable Use License de n8n",
       "url": "semana-11.html#glosario-2-fair-code"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Nodo",
-      "snippet": "Paso de un flujo: disparador, acción o lógica",
-      "url": "semana-11.html#glosario-3-nodo"
+      "title": "flujo (workflow)",
+      "snippet": "Conjunto de nodos conectados que automatizan un proceso; empieza cuando ocurre una condición de disparo",
+      "url": "semana-11.html#glosario-3-flujo-workflow"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Ítem",
-      "snippet": "Unidad de datos en JSON que pasa entre nodos",
-      "url": "semana-11.html#glosario-4-item"
+      "title": "nodo",
+      "snippet": "Componente individual de un flujo: dispara, obtiene, envía o procesa datos, controla el camino o conecta un servicio",
+      "url": "semana-11.html#glosario-4-nodo"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Ejecución",
-      "snippet": "Una corrida completa de un flujo",
-      "url": "semana-11.html#glosario-5-ejecucion"
+      "title": "disparador (trigger)",
+      "snippet": "Nodo especial que inicia el flujo; todo flujo de producción necesita al menos uno",
+      "url": "semana-11.html#glosario-5-disparador-trigger"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Credencial",
-      "snippet": "Autorización guardada para conectarse a un servicio",
-      "url": "semana-11.html#glosario-6-credencial"
+      "title": "ítem",
+      "snippet": "Unidad de datos que viaja entre nodos: un objeto con un campo json y, opcionalmente, binary; cada nodo ejecuta su operación una vez por ítem",
+      "url": "semana-11.html#glosario-6-item"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "URL de prueba / producción",
-      "snippet": "Direcciones del webhook para depurar y para uso real",
-      "url": "semana-11.html#glosario-7-url-de-prueba-produccion"
+      "title": "expresión",
+      "snippet": "Código entre llaves dobles, como {{ $json.body.cliente }}, que n8n evalúa para leer o calcular un dato",
+      "url": "semana-11.html#glosario-7-expresion"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "ejecución",
+      "snippet": "Una corrida del flujo, con la entrada y la salida de cada nodo; solo las de producción cuentan para la cuota de un plan de Cloud",
+      "url": "semana-11.html#glosario-8-ejecucion"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "publicar",
+      "snippet": "Fijar una versión del flujo para producción: se registran las URL de producción y corren los horarios y los eventos (antes se decía activar)",
+      "url": "semana-11.html#glosario-9-publicar"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "datos fijados (pinned data)",
+      "snippet": "Salida de un nodo que se reutiliza en las pruebas manuales sin llamar a la fuente; sirve solo para desarrollo",
+      "url": "semana-11.html#glosario-10-datos-fijados-pinned-data"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "URL de prueba y de producción",
+      "snippet": "Las dos direcciones del nodo Webhook: la de prueba escucha mientras el editor espera un evento y la de producción se registra al publicar",
+      "url": "semana-11.html#glosario-11-url-de-prueba-y-de-produccion"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "credencial",
+      "snippet": "Autorización guardada para que un flujo se conecte a un servicio; n8n la cifra con una clave antes de guardarla",
+      "url": "semana-11.html#glosario-12-credencial"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "N8N_ENCRYPTION_KEY",
+      "snippet": "Variable que fija la clave con que n8n cifra las credenciales; si se pierde, no se pueden descifrar",
+      "url": "semana-11.html#glosario-13-n8n-encryption-key"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "Retry On Fail",
-      "snippet": "Reintento automático de un nodo que falla",
-      "url": "semana-11.html#glosario-8-retry-on-fail"
+      "snippet": "Ajuste de un nodo que reintenta si falla, con Max Tries y Wait Between Tries; la documentación fija un máximo de cinco intentos y 5.000 milisegundos entre ellos",
+      "url": "semana-11.html#glosario-14-retry-on-fail"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "Error workflow",
-      "snippet": "Flujo que se ejecuta cuando otro falla, para avisar o registrar",
-      "url": "semana-11.html#glosario-9-error-workflow"
+      "title": "flujo de errores (error workflow)",
+      "snippet": "Flujo aparte que se ejecuta cuando otro falla y que empieza con un Error Trigger; solo se dispara con fallos de producción",
+      "url": "semana-11.html#glosario-15-flujo-de-errores-error-workflow"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Stop and Error",
+      "snippet": "Nodo que provoca un fallo deliberado y dispara el flujo de errores, con un mensaje propio",
+      "url": "semana-11.html#glosario-16-stop-and-error"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "task runner",
+      "snippet": "Proceso aparte que ejecuta el JavaScript y el Python del nodo Code; es la capa de aislamiento entre ese código y n8n",
+      "url": "semana-11.html#glosario-17-task-runner"
     },
     {
       "type": "glossary",
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "CVE y CVSS",
-      "snippet": "Identificador público de una vulnerabilidad y su puntaje de gravedad (0 a 10)",
-      "url": "semana-11.html#glosario-10-cve-y-cvss"
+      "snippet": "Identificador público de una vulnerabilidad y su puntaje de gravedad, de 0 a 10",
+      "url": "semana-11.html#glosario-18-cve-y-cvss"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "mínimo privilegio",
+      "snippet": "Principio por el cual cada usuario o proceso recibe solo el acceso que su tarea necesita",
+      "url": "semana-11.html#glosario-19-minimo-privilegio"
+    },
+    {
+      "type": "glossary",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "redacción de datos de ejecución",
+      "snippet": "Función de Enterprise que oculta la entrada y la salida de los nodos en las ejecuciones, conservando los metadatos",
+      "url": "semana-11.html#glosario-20-redaccion-de-datos-de-ejecucion"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "9. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-11.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "11",
       "weekTitle": "Automatización II",
-      "title": "10. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 11 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 11 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo en n8n con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8.",
       "url": "semana-11.html#tutor"
     },
     {
@@ -4662,8 +4942,16 @@
       "week": "11",
       "weekTitle": "Automatización II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-11.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "11",
+      "weekTitle": "Automatización II",
+      "title": "Verificación de fuentes de n8n: versión, instalación, precios y seguridad",
+      "snippet": "Al 07-12-2026 la versión marcada como la última (Latest) es la n8n@3.4.5, con la 3.5.4 como versión previa; también hay versiones 2.50.8 y 1.123.104. Las versiones 3.0 y posteriores no se publican en npm: para la 3.x se usa Docker o la instalación de una línea. La documentación de n8n se reorganizó y ahora dice \"publicar\" donde antes decía \"activar\"; las rutas antiguas (/hosting/..., /integrations/...) ya no coinciden con las nuevas (/build/..., /deploy/...). Los precios cambian: al 07-12-2026 la página muestra Starter a 20 EUR al mes, Pro a 50 EUR y Business a 667 EUR (solo instalación propia), con facturación anual. Revísalos el día que los uses. En 2026 se publicaron varios avisos críticos de seguridad; los más recientes de la primera página del listado (octubre y noviembre) eran de gravedad alta o moderada, no críticos. Revisa el listado antes de instalar una versión.",
+      "url": "semana-11.html#actualizacion-w11"
     },
     {
       "type": "week",

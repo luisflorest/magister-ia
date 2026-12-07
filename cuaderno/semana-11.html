@@ -20,12 +20,15 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="n8n desde cero: nodos, credenciales, disparadores, webhooks y manejo de errores">
+  <meta name="description" content="n8n desde cero: nodos, ítems, credenciales, disparadores, webhooks, manejo de errores y seguridad de una instalación propia">
   <title>n8n I · Flujos y manejo de errores · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/s11-items.js" defer></script>
+  <script src="labs/s11-webhook.js" defer></script>
+  <script src="labs/s11-errores.js" defer></script>
 </head>
-<body data-page="semana" data-week="11">
+<body data-page="semana" data-week="11" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,31 +68,42 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 11 · Automatización II</span>
-    <h1>n8n I · Flujos y manejo de errores</h1>
-    <p>n8n desde cero: nodos, credenciales, disparadores, webhooks y manejo de errores</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 11 · Automatización II</span>
+      <h1>n8n I · Flujos y manejo de errores</h1>
+      <p>n8n desde cero: nodos, ítems, credenciales, disparadores, webhooks, manejo de errores y seguridad de una instalación propia</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 60 minutos de lectura</span>
+        <span class="hero-badge">07-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-11/hero-n8n.svg" alt="Un disparador conecta con dos nodos de acción. Del primer nodo sale una rama de error, con un reloj y un candado a los lados." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w11">
+  <p><strong>Verificación del 07-12-2026</strong></p>
+  <p>Al 07-12-2026 la versión marcada como la última (Latest) es la n8n@3.4.5, con la 3.5.4 como versión previa; también hay versiones 2.50.8 y 1.123.104. Las versiones 3.0 y posteriores no se publican en npm: para la 3.x se usa Docker o la instalación de una línea. <a href="https://github.com/n8n-io/n8n/releases">Lanzamientos de n8n en GitHub</a>.</p>
+  <p>La documentación de n8n se reorganizó y ahora dice &quot;publicar&quot; donde antes decía &quot;activar&quot;; las rutas antiguas (/hosting/..., /integrations/...) ya no coinciden con las nuevas (/build/..., /deploy/...). <a href="https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows">Guardar y publicar flujos, documentación de n8n</a>.</p>
+  <p>Los precios cambian: al 07-12-2026 la página muestra Starter a 20 EUR al mes, Pro a 50 EUR y Business a 667 EUR (solo instalación propia), con facturación anual. Revísalos el día que los uses. <a href="https://n8n.io/pricing/">Planes y precios de n8n</a>.</p>
+  <p>En 2026 se publicaron varios avisos críticos de seguridad; los más recientes de la primera página del listado (octubre y noviembre) eran de gravedad alta o moderada, no críticos. Revisa el listado antes de instalar una versión. <a href="https://github.com/n8n-io/n8n/security/advisories">Avisos de seguridad de n8n en GitHub</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">Qué es n8n</a>
-      <a href="#capitulo-3">Las piezas de un flujo</a>
-      <a href="#capitulo-4">Disparadores y webhooks en n8n</a>
-      <a href="#capitulo-5">Manejo de errores</a>
-      <a href="#capitulo-6">Seguridad de una instalación propia</a>
-      <a href="#capitulo-7">Uso responsable desde esta semana</a>
-      <a href="#capitulo-8">Glosario</a>
+      <a href="#capitulo-2">Qué es n8n y cómo usarlo</a>
+      <a href="#capitulo-3">Las piezas de un flujo: nodos, ítems y expresiones</a>
+      <a href="#capitulo-4">Disparadores y webhooks</a>
+      <a href="#capitulo-5">Credenciales</a>
+      <a href="#capitulo-6">Manejo de errores</a>
+      <a href="#capitulo-7">Seguridad de una instalación propia</a>
+      <a href="#capitulo-8">El entregable: un flujo en n8n con datos ficticios y su revisión de riesgos</a>
+      <a href="#capitulo-9">Gobierno para un gestor</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -98,8 +112,8 @@
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
-  <article class="reading" aria-label="Material de estudio">
-    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
+  <div class="lesson-column">
+    <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
       <div class="comfort-group" role="group" aria-label="Tamaño de letra">
         <span class="comfort-label">Texto</span>
         <button type="button" class="comfort-btn" data-font-scale-btn="sm" aria-pressed="false" aria-label="Texto compacto">A−</button>
@@ -107,21 +121,73 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+      <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn" data-tts-toggle data-tts-state="idle" aria-label="Escuchar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Escuchar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-stop-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+        <button type="button" class="comfort-btn tts-rate-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+      </div>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Automatización II · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
+    <div class="tts-status-bar" data-tts-status-bar hidden data-nosnippet>
+      <span class="tts-status-text" data-tts-status>Listo para leer en voz alta.</span>
+      <span class="sr-only" data-tts-announce role="status" aria-live="polite"></span>
+      <div class="tts-nav-group" role="group" aria-label="Controles de lectura en voz alta">
+        <button type="button" class="comfort-btn tts-play-btn tts-step-btn" data-tts-toggle data-tts-state="idle" aria-label="Pausar lectura en voz alta">
+          <span class="tts-icon" aria-hidden="true"></span>
+          <span data-tts-label>Pausar</span>
+        </button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-prev aria-label="Párrafo anterior">Anterior</button>
+        <button type="button" class="comfort-btn tts-step-btn" data-tts-next aria-label="Párrafo siguiente">Siguiente</button>
+        <button type="button" class="comfort-btn tts-rate-btn tts-step-btn" data-tts-rate aria-label="Velocidad de lectura: 1x">1×</button>
+        <button type="button" class="comfort-btn tts-stop-btn tts-step-btn" data-tts-stop hidden aria-label="Detener lectura">Detener</button>
+      </div>
+    </div>
+    <article class="reading" aria-label="Material de estudio" lang="es-CL">
+      <p class="study-meta">Apunte de estudio: Automatización II · Automatización (semanas 10 a 13) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
-<p>n8n es la herramienta de automatización con más peso en la malla: dos semanas, porque permite construir flujos con IA, instalarse en el propio computador y entender en detalle qué pasa en cada paso. Esta semana es la base técnica; la semana 12 le agrega agentes de IA.</p>
+<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-items-title">Lector de ítems y expresiones</a></li>
+    <li><a href="#sim-webhook-title">Configurador de webhook</a></li>
+    <li><a href="#sim-errores-title">Diseñador de manejo de errores</a></li>
+  </ul>
+</nav>
+<p>Esta semana empieza n8n, la segunda herramienta del bloque de Automatización. En la semana 10 armaste un flujo en Make, con APIs (interfaces de programación de aplicaciones), webhooks (avisos automáticos entre sistemas) y JSON (JavaScript Object Notation, un formato de texto para datos); ahora haces el mismo trabajo en n8n, una plataforma que puedes probar en la nube o instalar en tu propio computador. n8n pesa más en la malla porque ocupa dos semanas: esta es la base técnica (nodos, datos, disparadores, credenciales, errores y seguridad) y la semana 12 le suma nodos de inteligencia artificial (IA) y agentes, es decir, modelos que usan herramientas para ejecutar acciones. La lectura toma unos 60 minutos, más tres ejercicios interactivos.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Explicar las piezas de n8n: flujos, nodos, disparadores, acciones, credenciales y ejecuciones.</li>
-<li>Configurar un webhook en n8n distinguiendo la URL de prueba y la de producción, con autenticación.</li>
-<li>Diseñar el manejo de errores de un flujo: reintentos, continuar con salida de error y flujo de errores.</li>
-<li>Evaluar los riesgos de una instalación propia de n8n, incluidas las vulnerabilidades publicadas en 2026.</li>
+<li>Explicar de qué piezas se compone un flujo en n8n (nodos, ítems y expresiones) y leer lo que entra y sale de cada nodo.</li>
+<li>Configurar un webhook distinguiendo la URL (dirección web) de prueba de la de producción, con autenticación y el modo de respuesta adecuado.</li>
+<li>Diseñar el manejo de errores de un flujo: reintento, salida de error, flujo de errores y detención deliberada.</li>
+<li>Decidir entre la nube y una instalación propia, y qué obligaciones de seguridad trae la segunda.</li>
+<li>Revisar los riesgos de un flujo y saber qué decidir antes de pasarlo a producción.</li>
 </ul></div>
-<p>Cubre la brecha &quot;n8n desde cero&quot; de tu diagnóstico y aplica lo de la semana 10 (APIs, webhooks y JSON).</p>
-<div class="chapter-footer">
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Instala y automatiza solo en tu computador personal, con datos ficticios y cuentas de prueba. Nunca en el equipo del banco ni con cuentas reales.</li>
+<li>Los casos son ficticios (Banco Andino y la clienta ficticia Camila Rojas). El apunte no enseña a conectar cuentas del banco.</li>
+<li>Las versiones, los precios y las normas citadas son del 07-12-2026 y cambian: abre la fuente del día antes de repetir una cifra.</li>
+</ul></div>
+<p>Esta semana cubre la brecha &quot;n8n desde cero&quot; de tu diagnóstico y aplica lo que viste en la semana 10 sobre APIs, webhooks, HTTP (el protocolo de la web) y JSON. Los ejercicios interactivos son tres: el Lector de ítems y expresiones (sección 3.3), el Configurador de webhook (sección 4.3) y el Diseñador de manejo de errores (sección 6.3).</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w11-1">Tabla 1. Resultado de la semana y cómo comprobarlo</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Explicar las piezas de un flujo y leer un ítem</th><td>Lector de ítems y expresiones: respuestas correctas, con la explicación a la vista</td></tr>
+      <tr><th scope="row">Configurar un webhook con la URL y la autenticación correctas</th><td>Configurador de webhook: configuración sin hallazgos graves</td></tr>
+      <tr><th scope="row">Diseñar el manejo de errores de un flujo</th><td>Diseñador de manejo de errores: cada falla con el mecanismo que le corresponde</td></tr>
+      <tr><th scope="row">Construir un flujo en n8n con datos ficticios</th><td>Entregable: el flujo recibe un aviso autenticado, valida, escribe o avisa y falla de forma controlada</td></tr>
+      <tr><th scope="row">Revisar los riesgos de una instalación y de un flujo</th><td>Lista de revisión del capítulo 8 completa, con la evidencia guardada en portafolio/semana-11/</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -129,26 +195,65 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. Qué es n8n</h2>
+  <h2>2. Qué es n8n y cómo usarlo</h2>
 
-<p>n8n es una herramienta de automatización de flujos de trabajo que combina integraciones con funciones de IA. Su licencia es de tipo &quot;fair-code&quot;: el código es visible y se puede instalar en un servidor propio, con restricciones de uso comercial que conviene revisar si algún día se pensara en usarlo en una organización.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-1">
+
+<h3 id="capitulo-2-1">2.1 Qué es n8n y qué licencia tiene</h3>
+<p>n8n es una herramienta de automatización: conecta aplicaciones, mueve y transforma datos y puede sumar funciones de IA. Un flujo (workflow en inglés) es un conjunto de nodos, los pasos individuales, que automatizan un proceso, y empieza cuando ocurre una condición de disparo, según <a href="https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes">la documentación de nodos de n8n</a>. Hasta aquí se parece a un escenario de Make.</p>
+<p>La diferencia más visible está en la licencia. n8n se publica con dos licencias, la Sustainable Use License (licencia de uso sostenible, que n8n creó en 2022) y la n8n Enterprise License. Según <a href="https://docs.n8n.io/n8n-community-license/community-license">la documentación de la licencia</a>, ambas siguen el modelo fair-code: el código es visible, pero con límites de uso. La licencia de uso sostenible permite usar, modificar, crear obras derivadas y redistribuir con tres límites: usar o modificar solo para fines internos del negocio o para uso personal no comercial; entregar o distribuir a terceros solo de forma gratuita y sin fines comerciales; y no quitar ni ocultar los avisos de licencia. Para otros usos se firma un acuerdo comercial aparte.</p>
+<p>Según <a href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md">el archivo de licencia del repositorio</a>, la licencia de uso sostenible cubre el código del repositorio principal, salvo las ramas distintas de master y los archivos con &quot;.ee.&quot; en el nombre, que quedan bajo la Enterprise License. La licencia se pierde si se incumple y no se corrige dentro de los 30 días siguientes al aviso. En lo que revisamos no aparece una regla explícita sobre ofrecer n8n como servicio, pero esta semana no leímos el texto jurídico completo, así que no afirmamos nada al respecto: para un uso comercial, la lectura de la licencia es una consulta a cumplimiento y a asesoría legal, no una decisión tuya.</p>
+<p>Hay cinco formas de usar n8n, según <a href="https://docs.n8n.io/choose-how-to-use-n8n">la guía para elegir cómo usarlo</a>:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-2">
   <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Para el programa&#39;;">
-    <caption id="tbl-w11-1">Tabla 1. Formas de usarlo (verificado el 22-11-2026)</caption>
+    <caption id="tbl-w11-2">Tabla 2. Formas de usar n8n (al 07-12-2026)</caption>
     <thead><tr><th scope="col">Opción</th><th scope="col">Qué es</th><th scope="col">Para el programa</th></tr></thead>
     <tbody>
-      <tr><th scope="row">n8n Cloud</th><td>Servicio administrado por n8n; prueba gratuita y luego planes Starter, Pro o Business por ejecuciones al mes</td><td>La forma más simple de partir; la prueba tiene límite de ejecuciones</td></tr>
-      <tr><th scope="row">Community Edition</th><td>Versión que se instala en un servidor o computador propio</td><td>Útil para aprender en el computador personal; la seguridad y las actualizaciones quedan de tu cargo</td></tr>
+      <tr><th scope="row">n8n Cloud</th><td>Servicio administrado por n8n, en los planes Starter, Pro y Enterprise</td><td>La forma más simple de partir, con prueba gratuita; tus datos pasan por un tercero</td></tr>
+      <tr><th scope="row">Community (instalación propia)</th><td>Gratis y con casi todas las funciones; la instalas tú</td><td>Útil para aprender en tu computador personal; la seguridad y las actualizaciones quedan de tu cargo</td></tr>
+      <tr><th scope="row">Community registrada</th><td>Gratis; al registrar tu correo en Settings &gt; Plan &amp; usage &gt; Unlock se habilitan carpetas, depuración en el editor y datos de ejecución personalizados</td><td>Opcional; no cambia la regla de usar solo datos ficticios</td></tr>
+      <tr><th scope="row">Business (instalación propia)</th><td>De pago, con clave de licencia: inicio de sesión único, entornos y proyectos</td><td>Es lo que una empresa necesitaría para gobernar el uso (capítulo 9)</td></tr>
+      <tr><th scope="row">Enterprise (instalación propia)</th><td>De pago, con seguridad, escalamiento y gobernanza avanzados</td><td>Fuera del alcance de la semana</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: documentación y página de precios de n8n. Los planes y límites cambian.</p>
-<p>A diferencia de Make, n8n cobra en la nube por <strong>ejecución</strong> (una corrida completa del flujo, sin importar cuántos pasos tenga), no por operación.</p>
+<p>No todo está en la edición gratuita. Según <a href="https://docs.n8n.io/deploy/host-n8n/community-edition-features">la comparación de ediciones</a>, son solo de pago las variables personalizadas, los entornos, los secretos externos, el almacenamiento externo de archivos binarios, el envío continuo de registros a otro sistema (streaming de logs), el modo multi-main (varias instancias principales a la vez), los proyectos de equipo, el inicio de sesión único (SSO, por SAML, la norma Security Assertion Markup Language; OIDC, OpenID Connect; o LDAP, un protocolo de directorios corporativos), el compartir flujos y credenciales, y el control de versiones con Git. La Community sí incluye los registros (logging). Guarda esta lista: en el capítulo 9 verás que varias de esas funciones son justo las que un banco pediría para gobernar una herramienta de automatización.</p>
+<h3 id="capitulo-2-2">2.2 Planes, precios y prueba (al 07-12-2026)</h3>
+<p>Los precios de n8n cambian, así que lo que sigue es una foto del 07-12-2026 tomada de <a href="https://n8n.io/pricing/">la página de precios</a>; confirma las cifras el día que las uses. La página muestra los valores con facturación anual, en euros (EUR), y ofrece también facturación mensual; el pago anual ahorra un 17 %.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-3">
+  <table style="--label-2:&#39;Precio mostrado&#39;;--label-3:&#39;Dónde corre&#39;;--label-4:&#39;Ejecuciones al mes&#39;;">
+    <caption id="tbl-w11-3">Tabla 3. Planes de n8n según su página de precios (al 07-12-2026)</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Precio mostrado</th><th scope="col">Dónde corre</th><th scope="col">Ejecuciones al mes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Starter</th><td>20 EUR al mes</td><td>Cloud</td><td>2.500</td></tr>
+      <tr><th scope="row">Pro</th><td>50 EUR al mes</td><td>Cloud</td><td>10.000</td></tr>
+      <tr><th scope="row">Business</th><td>667 EUR al mes</td><td>Solo instalación propia (la versión Cloud figura en lista de espera)</td><td>40.000</td></tr>
+      <tr><th scope="row">Enterprise</th><td>Contactar a ventas</td><td>Cloud o instalación propia</td><td>Sin dato verificado</td></tr>
+      <tr><th scope="row">Community</th><td>Gratis</td><td>Instalación propia, desde GitHub</td><td>Sin dato verificado</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>El número que más importa en tu cuenta es la ejecución, una corrida completa del flujo. Según <a href="https://docs.n8n.io/build/understand-workflows/understand-executions">la documentación de ejecuciones</a>, solo las ejecuciones de producción cuentan para la cuota del plan; las pruebas manuales que haces en el editor no cuentan. Además, en Starter y Pro los pasos por flujo son ilimitados, de modo que un flujo de 12 pasos que corre 100 veces consume 100 ejecuciones. En Make, en cambio, cada módulo que se ejecuta suma créditos (semana 10), así que el mismo flujo gastaría del orden de 1.200 créditos, menos los pasos que Make no cobra. La comparación sirve para cotizar, no para elegir: esa decisión es más amplia que el precio.</p>
+<p>La página de precios agrega que la clave de licencia de los planes Business y Enterprise consulta cada día el servidor de licencias de n8n, y que existe un plan para startups con un 50 % de descuento en Business para empresas de menos de 20 empleados. Ninguno aplica al curso; el primero se anota porque en el capítulo 9 será una pregunta para el área de tecnología.</p>
+<p>La prueba gratuita de n8n Cloud dura 14 días, incluye las funciones del plan Pro con un límite de 1.000 ejecuciones y una potencia equivalente a Starter, según <a href="https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial">la documentación de la prueba</a>. También incluye las variables globales, la búsqueda de ejecuciones y 5 días de historial de versiones. Si no pagas, la instancia se elimina; puedes descargar tus flujos hasta 90 días después, y no te cobran ni necesitas cancelar. La página de precios añade que esta prueba permite 5 ejecuciones concurrentes, un tiempo máximo de 180 segundos por ejecución y un proyecto de equipo, y no pide tarjeta. La prueba de Business, en cambio, dura 14 días y sí pide tarjeta, y la de Enterprise no es de autoservicio.</p>
+<p class="study-caption">Caso ficticio: en el Banco Andino (ficticio), una analista abre la prueba de n8n Cloud con su correo personal para practicar con la clienta ficticia Camila Rojas. Todo lo que envíe quedará en una instancia de un tercero, así que solo usa datos inventados.</p>
+<h3 id="capitulo-2-3">2.3 Instalación local y versión actual</h3>
+<p>La alternativa a la nube es instalar n8n en tu computador. Antes, mira qué versión existe. En <a href="https://github.com/n8n-io/n8n/releases">la página de lanzamientos</a>, al 07-12-2026, la versión marcada como la última (Latest) es la n8n@3.4.5, publicada ese mismo día; la 3.5.4 figura como versión previa (pre-release), y también aparecen la 2.50.8, de la rama 2.x, y la 1.123.104, de la rama 1.x. Las etiquetas stable, beta y v2 apuntan a 3.4.5, 3.5.4 y 2.50.8. n8n usa <a href="https://docs.n8n.io/changelog/release-notes">versionado semántico</a>, MAJOR.MINOR.PATCH, donde un cambio de MAJOR (el primer número) puede traer cambios incompatibles que exigen acción tuya. Cuánto tiempo mantiene n8n los parches de cada rama antigua no se verificó: confírmalo antes de quedarte en una versión vieja.</p>
+<p>Con npm (el gestor de paquetes de Node.js, un entorno que ejecuta JavaScript fuera del navegador) necesitas una versión de Node.js entre la 20.19 y la 24.x. Según <a href="https://docs.n8n.io/hosting/installation/npm/">la guía de instalación con npm</a>, el comando npx n8n descarga y arranca n8n, que se abre en el puerto 5678 de tu propio equipo (localhost:5678). También puedes instalarlo de forma global con npm install n8n -g, arrancarlo con n8n o n8n start y actualizarlo con npm update -g n8n. Ojo con un cambio importante: las versiones 3.0 y posteriores no se publican en npm, así que esos comandos instalan la última 2.x. Para la 3.x la documentación indica usar su instalación de una línea o Docker.</p>
+<p>Con Docker (un programa que ejecuta aplicaciones en contenedores aislados), <a href="https://docs.n8n.io/hosting/installation/docker/">la guía de Docker</a> usa la imagen n8nio/n8n, publica el puerto con -p 5678:5678 y monta un volumen llamado n8n_data en /home/node/.n8n. La variable GENERIC_TIMEZONE fija la zona horaria de los nodos programados y TZ la del contenedor. Por defecto n8n guarda sus datos en SQLite (una base de datos contenida en un archivo), y esa misma carpeta guarda las claves de cifrado y los registros. La propia página se declara desactualizada y recomienda Docker Compose, un archivo que describe varios contenedores juntos. El puerto lo controla N8N_PORT (5678 por defecto) y N8N_PROTOCOL vale http por defecto, según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment">las variables de despliegue</a>.</p>
+<div class="study-note"><p><strong>REGLA DE LA MALLA</strong></p><p>Instala y automatiza solo en tu computador personal, con datos ficticios y cuentas de prueba. Nunca instales n8n en el computador del banco ni lo conectes a cuentas reales o a datos de clientes. Si no quieres cargar con las actualizaciones y la seguridad de una instalación propia (capítulo 7), usa la prueba de n8n Cloud.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un flujo de 12 pasos que corre 100 veces al mes, ¿cuántas ejecuciones consume en n8n Cloud? ¿Y cómo se contaría en Make?</p></div>
+  <div class="details-body"><p>Un flujo de 12 pasos corre 100 veces al mes en producción y lo probaste 30 veces a mano en el editor. ¿Cuántas ejecuciones cuentan para la cuota de un plan de n8n Cloud y cómo se compara eso con Make?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Solo las ejecuciones de producción cuentan para la cuota del plan, así que las 30 pruebas manuales no se suman: son 100 ejecuciones. En Make, en cambio, cada módulo que se ejecuta suma créditos, de modo que el mismo flujo gastaría del orden de 1.200 créditos. Confirma las cifras de ambos planes en sus páginas oficiales el día que las uses.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-2" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -156,30 +261,134 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. Las piezas de un flujo</h2>
+  <h2>3. Las piezas de un flujo: nodos, ítems y expresiones</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-2">
-  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo&#39;;">
-    <caption id="tbl-w11-2">Tabla 2. Las piezas de un flujo</caption>
-    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
+
+<h3 id="capitulo-3-1">3.1 Nodos, disparadores y ejecuciones</h3>
+<p>Un flujo se arma con nodos. Según <a href="https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes">la documentación</a>, un nodo es el componente individual que dispara el flujo, obtiene, envía o procesa datos, controla el camino o conecta un servicio. Todo flujo de producción necesita al menos un disparador (trigger en inglés), un nodo especial que inicia la ejecución.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-4">
+  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;Ejemplo ficticio&#39;;">
+    <caption id="tbl-w11-4">Tabla 4. Las piezas de un flujo en n8n</caption>
+    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">Ejemplo ficticio</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Flujo (workflow)</th><td>El conjunto de nodos conectados</td><td>&quot;Inscripciones taller IA&quot;</td></tr>
-      <tr><th scope="row">Nodo disparador</th><td>Inicia el flujo ante un evento o una hora; todo flujo en producción necesita al menos uno</td><td>Webhook, horario, nuevo correo</td></tr>
-      <tr><th scope="row">Nodo de acción</th><td>Hace algo: transformar datos o actuar en otro sistema</td><td>Editar campos, escribir en una planilla, llamar a una API</td></tr>
-      <tr><th scope="row">Nodos de lógica</th><td>Deciden el camino</td><td>If, Switch, Merge</td></tr>
-      <tr><th scope="row">Credencial</th><td>Autorización guardada para conectarse a un servicio</td><td>Tu cuenta personal de Google</td></tr>
+      <tr><th scope="row">Flujo (workflow)</th><td>Conjunto de nodos conectados que automatizan un proceso</td><td>&quot;Solicitudes de línea (ficticio)&quot;</td></tr>
+      <tr><th scope="row">Disparador (trigger)</th><td>Nodo que inicia el flujo ante un evento o una hora</td><td>Webhook, Schedule Trigger, Form Trigger, Manual Trigger</td></tr>
+      <tr><th scope="row">Nodo de acción</th><td>Obtiene, envía o transforma datos</td><td>Edit Fields, HTTP Request, Code</td></tr>
+      <tr><th scope="row">Nodo de lógica</th><td>Decide el camino que siguen los datos</td><td>If, Switch, Merge</td></tr>
+      <tr><th scope="row">Credencial</th><td>Autorización guardada para conectarse a un servicio</td><td>Una cuenta personal de prueba</td></tr>
       <tr><th scope="row">Ejecución</th><td>Una corrida del flujo, con los datos que pasaron por cada nodo</td><td>Se revisa en la pestaña Executions</td></tr>
     </tbody>
   </table>
 </div>
-<p>Los datos viajan entre nodos como <strong>ítems</strong> en formato JSON (semana 10). Cada nodo recibe una lista de ítems y entrega otra. Entender eso evita la mayoría de las confusiones: si un nodo recibe tres ítems, se ejecuta tres veces.</p>
-<h3 id="capitulo-3-1">3.1 Credenciales</h3>
-<p>Una credencial guardada en n8n permite que el flujo actúe en tu nombre en otro servicio. Por eso: una credencial por servicio y propósito, con los permisos mínimos, nunca credenciales del banco, y revocarlas cuando el ejercicio termine.</p>
+<p>Cuatro disparadores te bastan esta semana. El <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger">Manual Trigger</a> inicia el flujo cuando pulsas Execute Workflow y no se ejecuta solo. El <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger">Schedule Trigger</a> corre a intervalos y a horas fijas, como un reloj programable, y exige guardar y publicar el flujo. El <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger">Form Trigger</a> genera una página con un formulario y tiene su URL de prueba y su URL de producción. Y el Webhook ocupa el capítulo 4.</p>
+<p>Hay dos maneras de correr un flujo. La ejecución manual la inicias tú con Execute Workflow y no exige publicar. La ejecución de producción la disparan los disparadores, los horarios o la consulta periódica a una aplicación (polling, o sondeo, como en la semana 10) una vez publicado el flujo. <a href="https://docs.n8n.io/build/understand-workflows/understand-executions">La documentación de ejecuciones</a> explica que cada ejecución guarda la entrada y la salida de cada nodo y que la pestaña Executions existe dentro de cada flujo y también como lista global con filtros. Eso es lo que usarás para depurar.</p>
+<p>n8n guarda los cambios solo, entre 1 y 5 segundos después de editar, como borrador. Publicar fija una versión para producción: los webhooks y los formularios pasan a usar sus URL de producción, los horarios empiezan a correr y los eventos de las aplicaciones disparan el flujo, según <a href="https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows">la documentación de guardar y publicar</a>. Esa documentación dice &quot;publicar&quot; donde la interfaz y muchos tutoriales antiguos decían &quot;activar&quot;; si ves un video viejo que habla de activar, corresponde a publicar.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Las flechas conectan un disparador con Edit Fields, IF, HTTP Request y la salida. Una lista de ítems con la clave json acompaña el recorrido y una credencial se conecta a HTTP Request.">
+  <img src="assets/semana-11/flujo-n8n.svg" alt="Las flechas conectan un disparador con Edit Fields, IF, HTTP Request y la salida. Una lista de ítems con la clave json acompaña el recorrido y una credencial se conecta a HTTP Request." loading="lazy" decoding="async">
+  <figcaption>En n8n, los nodos se pasan listas de ítems y puedes enlazar una credencial al nodo que consulta la API.</figcaption>
+</figure>
+<div class="yt-facade" data-yt-id="0BzaIm7Fwyo" data-yt-title="Build your first workflow" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Build your first workflow">
+    <img src="https://i.ytimg.com/vi/0BzaIm7Fwyo/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · 15:30</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Build your first workflow</strong>
+    <p>audio en inglés según su título y su canal; es un tutorial para armar un primer flujo en n8n. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: se publicó el 30-10-2026, pero la interfaz de n8n cambia seguido.</p>
+  </div>
+</div>
+<h3 id="capitulo-3-2">3.2 Ítems: los datos que viajan entre nodos</h3>
+<p>Entre un nodo y otro viaja un arreglo de ítems (items). Según <a href="https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure">la documentación de la estructura de datos</a>, cada ítem es un objeto con un campo json, que guarda los datos y al que accedes con $json.campo, y un campo binary opcional para archivos, con los datos en base64 (una forma de escribir bytes como texto) y los atributos mimeType, fileExtension y fileName. Si en la semana 10 aprendiste a leer un <a href="https://www.rfc-editor.org/rfc/rfc8259.html">JSON</a>, esto es lo mismo: el json de un ítem es un objeto, y el conjunto de ítems es una lista de esos objetos.</p>
+<p>La regla que evita la mayoría de las confusiones es que un nodo ejecuta su operación una vez por ítem. Si un nodo que escribe en una planilla recibe tres ítems, escribe tres veces; si recibe 50, escribe 50. Por eso una carga masiva puede llenar una planilla, o gastar el límite de una API, sin que el flujo tenga un solo nodo más.</p>
+<p>Caso ficticio: el Banco Andino (ficticio) recibe el aviso {&quot;cliente&quot;:&quot;Camila Rojas&quot;,&quot;monto&quot;:1500000,&quot;estado&quot;:&quot;pendiente&quot;}. Cuando un aviso llega por un Webhook, el ítem que entrega el nodo trae el cuerpo de la petición bajo body y los encabezados bajo headers: la propia documentación lo ejemplifica con $json.body.city y con $(&#39;Webhook&#39;).item.json.headers.authorization, según <a href="https://docs.n8n.io/build/work-with-data/transform-data/expressions-for-data-transformation">la guía de expresiones</a>. Por eso, para leer el monto, la ruta es $json.body.monto y no $json.monto.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-5">
+  <table style="--label-2:&#39;Qué entrega&#39;;--label-3:&#39;Con el aviso ficticio&#39;;">
+    <caption id="tbl-w11-5">Tabla 5. Cómo leer el aviso ficticio en el ítem del Webhook</caption>
+    <thead><tr><th scope="col">Expresión</th><th scope="col">Qué entrega</th><th scope="col">Con el aviso ficticio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{{ $json.body.cliente }}</th><td>Un campo del cuerpo de la petición</td><td>Camila Rojas</td></tr>
+      <tr><th scope="row">{{ $json.body.monto }}</th><td>Un número del cuerpo de la petición</td><td>1500000</td></tr>
+      <tr><th scope="row">{{ $json.body.estado }}</th><td>Un texto del cuerpo de la petición</td><td>pendiente</td></tr>
+      <tr><th scope="row">{{ $(&#39;Webhook&#39;).item.json.headers.authorization }}</th><td>Un encabezado leído desde otro nodo</td><td>Un secreto: no lo muestres ni lo copies a otro nodo</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Mientras construyes, puedes fijar (pin) la salida de un nodo para reutilizarla en las pruebas manuales sin volver a llamar a la fuente. Según <a href="https://docs.n8n.io/build/work-with-data/pin-and-mock-data">la documentación de datos fijados</a>, solo se pueden fijar nodos con una salida main, no nodos con datos binarios, y sirven solo para desarrollo: no se usan en las ejecuciones de producción. Un dato fijado se queda ahí aunque la fuente cambie, así que desfíjalo antes de dar por bueno el flujo.</p>
+<h3 id="capitulo-3-3">3.3 Expresiones y nodos de uso diario</h3>
+<p>Una expresión es un trozo de código entre llaves dobles que n8n evalúa para sacar un valor de los datos, como {{ $json.body.cliente }}. Se usan en los campos de los nodos y también en los campos de las credenciales, según <a href="https://docs.n8n.io/build/work-with-data/transform-data/expressions-for-data-transformation">la guía de expresiones</a>. Según <a href="https://docs.n8n.io/build/work-with-data/transform-data/expression-reference">la referencia de expresiones</a>, las variables que más usarás son $json, atajo de $input.item.json; $(&quot;Nodo&quot;).first(), .last() y .all(), para leer la salida de otro nodo; $input.all(), .first() y .item, para la entrada; $now, la fecha y la hora en la zona horaria del flujo; $workflow.name, .id y .active; y $execution.id y $execution.mode, que vale test o production y permite saber si disparaste tú el flujo o lo disparó un evento real.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-6">
+  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Uso en el caso ficticio&#39;;">
+    <caption id="tbl-w11-6">Tabla 6. Nodos de uso diario</caption>
+    <thead><tr><th scope="col">Nodo</th><th scope="col">Qué hace</th><th scope="col">Uso en el caso ficticio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Edit Fields (Set)</th><td>Fija datos nuevos o sobrescribe los existentes</td><td>Quedarse con cliente, monto y estado</td></tr>
+      <tr><th scope="row">If</th><td>Divide el flujo según condiciones</td><td>Dejar pasar solo las solicitudes pendientes sobre el umbral</td></tr>
+      <tr><th scope="row">Switch</th><td>Como If, pero con varias salidas (modos Rules y Expression)</td><td>Separar las solicitudes por tipo</td></tr>
+      <tr><th scope="row">Merge</th><td>Combina datos de varias ramas cuando todas están disponibles</td><td>Unir el resultado de dos consultas</td></tr>
+      <tr><th scope="row">Loop Over Items</th><td>Entrega un lote por vuelta por la salida loop y, al terminar, junta todo por la salida done</td><td>Procesar de a poco una lista larga; muchas veces no hace falta, porque los nodos ya procesan listas</td></tr>
+      <tr><th scope="row">HTTP Request</th><td>Llama a cualquier API que siga el estilo REST, sobre HTTP; puedes configurarlo o importar un comando cURL (una herramienta que envía peticiones desde la línea de comandos)</td><td>Consultar una API de pruebas</td></tr>
+      <tr><th scope="row">Code</th><td>Ejecuta JavaScript o Python</td><td>Un cálculo que los otros nodos no hacen</td></tr>
+      <tr><th scope="row">Wait</th><td>Pausa el flujo, guarda los datos en la base y reanuda por intervalo, hora fija o llamada a un webhook</td><td>Esperar una aprobación ficticia</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Cada nodo tiene su página en la documentación: <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set">Edit Fields</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if">If</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch">Switch</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge">Merge</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches">Loop Over Items</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest">HTTP Request</a>, <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code">Code</a> y <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait">Wait</a>. Del nodo Code conviene saber que tiene dos modos, Run Once for All Items (el predeterminado) y Run Once for Each Item. En Python hay dos variantes: Pyodide, la heredada, y el Python nativo con task runners (procesos aparte que ejecutan el código), disponible desde la 1.111.0 y estable en la 2.x, que solo admite _items y _item. En una instalación propia se pueden habilitar módulos externos de npm; en Cloud no. Por su poder, este nodo aparece en varios de los avisos de seguridad del capítulo 7.</p>
+<p>Cada nodo tiene además una pestaña Settings con ajustes que cambian su comportamiento. Always Output Data devuelve un ítem vacío si no hay datos (cuidado en un nodo If, donde puede provocar un bucle infinito); Execute Once usa solo el primer ítem; y Retry On Fail y On Error los verás en el capítulo 6. A nivel del flujo, <a href="https://docs.n8n.io/build/manage-workflows/configure-workflow-settings">la configuración del flujo</a> incluye el orden de ejecución (se recomienda la v1, que termina una rama antes de seguir con la siguiente), el flujo de errores, quién puede llamarlo, la zona horaria, qué ejecuciones se guardan, el tiempo máximo y la redacción de datos. Define la zona horaria: si no hay ninguna, n8n usa la de Nueva York, y un horario pensado para las 8:00 de Chile saldría desfasado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un nodo de Google Sheets recibe una lista con 50 inscritos. ¿Cuántas veces se ejecuta y qué pasaría si la credencial tiene permiso para borrar archivos de tu Drive?</p></div>
+  <div class="details-body"><p>Un nodo que escribe en una planilla de prueba recibe, en un solo envío, 50 solicitudes ficticias del Banco Andino que llegaron por un Webhook. ¿Cuántas veces ejecuta su operación y qué expresión leería el monto de cada una?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Un nodo ejecuta su operación una vez por ítem, así que 50 solicitudes significan 50 ejecuciones de esa operación. Como los datos llegaron por un Webhook, el cuerpo cuelga de body: prueba $json.body.monto y confirma la ruta mirando el ítem de entrada en el editor, o con el Lector del capítulo 3.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="items-lector" aria-labelledby="sim-items-title" style="min-width:0;">
+  <span class="lab-kicker">Laboratorio interactivo · Lector de ítems y expresiones de n8n</span>
+  <h3 id="sim-items-title">Lee los ítems de un nodo y resuelve expresiones</h3>
+  <p class="lab-prompt">En n8n, los datos viajan entre nodos como una lista de ítems. Cada ítem tiene un objeto <code>json</code>, en notación de objetos de JavaScript (JSON), y puede incluir <code>binary</code> para datos binarios. En la salida del nodo Webhook, lo que envió el emisor queda dentro de <code>body</code> (por eso se lee con <code>$json.body.…</code>). Revisa tres solicitudes de Banco Andino (ficticio), prueba expresiones y elige qué dato usar en cada campo de destino.</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+
+  <h4 id="items-source-title" style="margin:0 0 0.5rem;">Salida de ejemplo del nodo Webhook</h4>
+  <pre data-items-source tabindex="0" aria-labelledby="items-source-title" style="margin:0 0 1rem; padding:0.75rem; min-width:0; max-height:22rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem;"></pre>
+
+  <h4 style="margin:0 0 0.5rem;">Consultar una expresión</h4>
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="items-item" style="display:block; font-weight:650;">Ítem que quieres consultar</label>
+    <select id="items-item" data-items-item style="display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; min-block-size:2.5rem; margin:0.15rem 0 0.75rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font:inherit;"></select>
+    <label for="items-expression" style="display:block; font-weight:650;">Expresión</label>
+    <p id="items-expression-hint" style="margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;">Este laboratorio admite solo <code>{{ $json.ruta }}</code> y <code>{{ $('Nombre').item.json.ruta }}</code>. Separa las claves con puntos y usa índices entre corchetes, desde 0. En el ejemplo, la referencia a Webhook lee el ítem de origen correspondiente al ítem seleccionado.</p>
+    <p style="margin:0 0 0.5rem; min-width:0; overflow-wrap:anywhere;">Prueba <code>{{ $json.body.cliente.correo }}</code>, <code>{{ $json.body.productos[0].nombre }}</code> o <code>{{ $('Webhook').item.json.body.id }}</code>. Para ver qué pasa cuando falta un campo, consulta <code>{{ $json.body.cliente.canalPreferido }}</code> en el ítem de Camila y después cambia de ítem.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;">
+      <input type="text" id="items-expression" data-items-expression maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="items-expression-hint items-result" style="flex:1 1 14rem; box-sizing:border-box; max-inline-size:100%; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;">
+      <button type="button" class="btn-primary" data-items-resolve>Resolver</button>
+    </div>
+    <p id="items-result" data-items-result style="margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);"></p>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Mini-desafío de mapeo · Edit Fields</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Escribe la expresión que entrega el dato de cada campo de destino. La revisión usa los tres ítems originales.</p>
+  <div data-items-map style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+
+  <h4 style="margin:0 0 0.5rem;">Preguntas de concepto</h4>
+  <div data-items-concepts style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;"></div>
+  <p data-items-score style="margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;"></p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-items-check>Revisar respuestas</button>
+    <button type="button" class="btn-primary" data-items-copy>Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-items-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-items-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo (copiable)</summary>
+    <pre data-items-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-3" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -187,27 +396,100 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. Disparadores y webhooks en n8n</h2>
+  <h2>4. Disparadores y webhooks</h2>
 
-<p>El nodo Webhook tiene dos direcciones distintas, y confundirlas es el error más común al empezar:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-3">
+
+<h3 id="capitulo-4-1">4.1 El nodo Webhook y sus dos direcciones</h3>
+<p>En la semana 10 viste que un webhook es una dirección tuya que otro sistema llama cuando tiene un dato nuevo, y que en Make esa dirección era la única barrera. En n8n el disparador es el nodo Webhook. Según <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook">su documentación</a>, acepta los métodos DELETE, GET, HEAD, PATCH, POST y PUT, y su ruta por defecto se genera al azar para evitar choques; puedes cambiarla por una propia, incluso con parámetros del tipo /:variable.</p>
+<p>Lo que más confunde al empezar es que el nodo tiene dos direcciones. La URL de prueba se registra cuando pulsas Listen for Test Event (o Execute workflow, si el flujo no está activo) y muestra los datos en el editor. La URL de producción se registra al publicar el flujo y no muestra datos en el editor: las ejecuciones se ven en la pestaña Executions.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-7">
   <table style="--label-2:&#39;URL de prueba&#39;;--label-3:&#39;URL de producción&#39;;">
-    <caption id="tbl-w11-3">Tabla 3. Disparadores y webhooks en n8n</caption>
-    <thead><tr><th scope="col">Criterio</th><th scope="col">URL de prueba</th><th scope="col">URL de producción</th></tr></thead>
+    <caption id="tbl-w11-7">Tabla 7. URL de prueba y URL de producción del nodo Webhook</caption>
+    <thead><tr><th scope="col">Aspecto</th><th scope="col">URL de prueba</th><th scope="col">URL de producción</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Cuándo funciona</th><td>Mientras escuchas un evento de prueba en el editor</td><td>Cuando el flujo está publicado y activo</td></tr>
-      <tr><th scope="row">Dónde ves los datos</th><td>En el editor, en vivo</td><td>En la pestaña de ejecuciones</td></tr>
-      <tr><th scope="row">Para qué</th><td>Construir y depurar</td><td>Uso real</td></tr>
+      <tr><th scope="row">Cuándo funciona</th><td>Mientras el editor escucha un evento de prueba</td><td>Cuando el flujo está publicado</td></tr>
+      <tr><th scope="row">Dónde ves los datos</th><td>En el editor, en vivo</td><td>En la pestaña Executions</td></tr>
+      <tr><th scope="row">Para qué sirve</th><td>Construir y depurar</td><td>Uso real</td></tr>
+      <tr><th scope="row">Quién debería llamarla</th><td>Tú, desde tu equipo</td><td>El sistema emisor</td></tr>
     </tbody>
   </table>
 </div>
-<p>Opciones de seguridad del webhook: autenticación básica, por encabezado o con token, y una lista de direcciones IP permitidas. Un webhook <strong>sin autenticación</strong> es una puerta abierta: cualquiera que conozca la URL puede disparar el flujo.</p>
-<p>También define cómo responde: de inmediato, cuando termina el último nodo, o con un nodo específico de respuesta. Esto importa si quien envía los datos espera una confirmación.</p>
+<p>El error clásico es probar con la URL de prueba, ver que todo funciona y dejar al emisor apuntando a esa misma dirección. Al día siguiente no llega nada, porque esa URL solo escuchaba mientras el editor esperaba un evento. El Form Trigger funciona igual: su URL de producción exige que el flujo esté guardado y publicado, no muestra datos en el editor y los parámetros de consulta solo funcionan en producción, según <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger">su documentación</a>.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Una llave acompaña al nodo Webhook, conectado a dos tarjetas. La URL de prueba muestra datos en el editor al pulsar Listen for test event, y la de producción lleva a Executions con el flujo activo.">
+  <img src="assets/semana-11/webhook-prueba-produccion.svg" alt="Una llave acompaña al nodo Webhook, conectado a dos tarjetas. La URL de prueba muestra datos en el editor al pulsar Listen for test event, y la de producción lleva a Executions con el flujo activo." loading="lazy" decoding="async">
+  <figcaption>Pulsa Listen for test event para revisar los datos en el editor y consulta Executions cuando uses la URL de producción con el flujo activo.</figcaption>
+</figure>
+<div class="yt-facade" data-yt-id="tb9kUgOfHCw" data-yt-title="Super powers of the Webhook node - Ben Hesseldieck" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Super powers of the Webhook node - Ben Hesseldieck">
+    <img src="https://i.ytimg.com/vi/tb9kUgOfHCw/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · 11:15</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Super powers of the Webhook node - Ben Hesseldieck</strong>
+    <p>audio en inglés según su título y su canal; trata del nodo Webhook y, según su título, de sus rutas dinámicas. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2021 y la interfaz pudo haber cambiado; hoy la documentación habla de publicar donde antes decía activar.</p>
+  </div>
+</div>
+<h3 id="capitulo-4-2">4.2 Autenticación y exposición</h3>
+<p>Un webhook sin protección es una puerta abierta: cualquiera que conozca la dirección puede disparar el flujo. n8n ofrece autenticación Basic, Header, JWT (JSON Web Token, un token firmado), n8n User Auth (OAuth2) o ninguna, según <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook">la documentación del nodo</a>. Recuerda de la semana 10 que Basic solo codifica en Base64 y que sin HTTPS (HTTP con la conexión cifrada) no protege nada; Header exige que el emisor mande un encabezado con un valor secreto. La <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist">lista de verificación de seguridad</a> de n8n es explícita: exige autenticación en todo webhook que reciba entrada externa.</p>
+<p>Además de la autenticación, el nodo trae opciones. IP(s) Allowlist es una lista de direcciones IP (el número que identifica a cada equipo en una red) permitidas: las demás reciben un <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403">403</a>, el código que ya conoces, y vacía deja pasar a todas. Binary Property sirve para recibir archivos, Raw Body entrega el cuerpo sin interpretar, Ignore Bots descarta a los robots y Allowed Origins vale por defecto &quot;*&quot;; es la opción CORS (intercambio de recursos entre orígenes), la regla del navegador que decide qué sitios web pueden llamar a una dirección. El tamaño máximo del cuerpo es de 16 MB (megabytes); en una instalación propia se cambia con N8N_PAYLOAD_SIZE_MAX.</p>
+<p>Algunos emisores, como <a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">GitHub</a>, <a href="https://docs.stripe.com/webhooks">Stripe</a> y <a href="https://docs.slack.dev/authentication/verifying-requests-from-slack">Slack</a>, firman sus avisos con HMAC (código de autenticación de mensajes con clave; semana 10) para que el receptor compruebe quién llama. Al 07-12-2026, la página del nodo Webhook de n8n no menciona firmas ni HMAC, así que este apunte no enseña cómo validar una firma en n8n: es un tema no verificado. Si algún día tu emisor firma, pregunta al tutor cómo hacerlo con la documentación vigente, antes de inventar una solución con un nodo Code.</p>
+<p>Recibir un webhook real desde internet en tu computador exige exponerlo. El túnel que trae n8n (basado en cloudflared, un programa que abre un túnel hacia internet, y que requiere Docker) es solo para desarrollo local, y <a href="https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm">la guía de instalación con npm</a> advierte que no es seguro usarlo en producción. La recomendación general es no exponer n8n directamente a Internet. Para este curso no lo expongas: envía tus avisos de prueba desde el mismo computador hacia localhost, con datos ficticios. Recuerda además el vínculo con el capítulo 7: la vulnerabilidad Ni8mare se explotaba por flujos con formularios, y la mitigación temporal fue restringir o desactivar los endpoints públicos (las direcciones donde se reciben peticiones) de webhooks y formularios.</p>
+<h3 id="capitulo-4-3">4.3 Cómo responde el webhook</h3>
+<p>El nodo también decide qué contesta al emisor y cuándo, y eso importa porque, como viste en la semana 10, el emisor espera un 2xx rápido (<a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub</a> en 10 segundos, <a href="https://docs.slack.dev/apis/events-api/">Slack</a> en 3) y algunos reintentan si no lo reciben. Según <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook">la documentación del nodo</a>, hay cuatro modos de respuesta, y el código de respuesta se puede configurar.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-8">
+  <table style="--label-2:&#39;Qué responde&#39;;--label-3:&#39;Cuándo usarlo&#39;;">
+    <caption id="tbl-w11-8">Tabla 8. Modos de respuesta del nodo Webhook</caption>
+    <thead><tr><th scope="col">Modo</th><th scope="col">Qué responde</th><th scope="col">Cuándo usarlo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Immediately</th><td>Responde de inmediato con el texto &quot;Workflow got started.&quot;</td><td>El emisor solo necesita la confirmación y el flujo es largo</td></tr>
+      <tr><th scope="row">When Last Node Finishes</th><td>Responde al terminar el último nodo: todas las entradas, la primera como JSON, la primera como binario o sin cuerpo</td><td>El emisor espera el resultado y el flujo es corto</td></tr>
+      <tr><th scope="row">Using &#39;Respond to Webhook&#39; Node</th><td>Responde desde un nodo específico, en el punto del flujo que elijas</td><td>Responder según una decisión del flujo, por ejemplo con otro código si falta un dato</td></tr>
+      <tr><th scope="row">Streaming</th><td>Envía la respuesta por partes; requiere nodos con soporte de streaming, como el nodo de agente de IA</td><td>Solo en la semana 12</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Si respondes al final y el flujo tarda, algunos emisores agotan su espera y reenvían el aviso, y entonces tu flujo procesa dos veces lo mismo. Por eso, en el entregable, responde de inmediato o con Respond to Webhook y registra el identificador del evento ya procesado, como en la semana 10 (idempotencia, definida en el <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods">RFC 9110</a> (Request for Comments, &quot;solicitud de comentarios&quot;), un documento técnico de la IETF, el organismo que estandariza internet: repetir la petición deja el mismo efecto que hacerla una vez).</p>
+<p class="study-caption">Caso ficticio: el sistema de solicitudes del Banco Andino (ficticio) envía el aviso de Camila Rojas y espera un 200 en pocos segundos. Si tu flujo escribe en una planilla lenta y respondes al final, el emisor puede reintentar y duplicar la fila. Con respuesta inmediata y un identificador de evento registrado, el duplicado se detecta y se omite.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Pruebas tu flujo con la URL de prueba y funciona; publicas el formulario con esa misma URL y al día siguiente no llega nada. ¿Qué pasó?</p></div>
+  <div class="details-body"><p>Probaste tu flujo con la URL de prueba y funcionó. Lo publicas, pero el sistema emisor sigue enviando a esa misma URL y al día siguiente no llega nada. ¿Qué pasó y qué más configurarías para que la URL de producción no quede abierta a cualquiera?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>La URL de prueba solo escucha mientras el editor espera un evento de prueba; el emisor debe apuntar a la URL de producción, que se registra al publicar el flujo. Para que no quede abierta, agrega autenticación (por ejemplo, por encabezado) y revisa en la pestaña Executions, no en el editor, que la ejecución llegó.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="webhook-config" aria-labelledby="sim-webhook-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Configurador de webhook de n8n</span>
+  <h3 id="sim-webhook-title">Configura el nodo Webhook en seis casos</h3>
+  <p class="lab-prompt">Para cada caso del Banco Andino ficticio, elige la dirección web (URL, localizador uniforme de recursos), el método del protocolo de transferencia de hipertexto (HTTP), la autenticación, el modo de respuesta y si hay que publicar el flujo (la documentación actual de n8n dice «publicar», publish, donde la interfaz antigua decía «activar»). En autenticación, Header significa encabezado y JWT corresponde a JSON Web Token, un token web en formato JSON (notación de objetos de JavaScript).</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <div data-webhook-casos style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+  <fieldset data-webhook-riesgos style="min-width:0; margin:0 0 1rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <legend>Resumen final · Riesgos del borrador</legend>
+    <p style="margin:0 0 0.5rem;">Marca los riesgos del borrador ficticio. Se compartió una dirección de prueba como si fuera definitiva, con una clave en la propia dirección. El nodo acepta solicitudes de cualquiera y alguien propone probarlo con datos personales de clientes reales.</p>
+    <label style="display:block;"><input type="checkbox" value="sin-autenticacion"> URL sin autenticación</label>
+    <label style="display:block;"><input type="checkbox" value="secreto-url"> Secreto en la URL</label>
+    <label style="display:block;"><input type="checkbox" value="prueba-en-produccion"> URL de prueba usada en producción</label>
+    <label style="display:block;"><input type="checkbox" value="datos-reales"> Datos personales reales</label>
+  </fieldset>
+  <p data-webhook-score style="margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);"></p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-webhook-check style="max-width:100%; white-space:normal;">Revisar respuestas</button>
+    <button type="button" class="btn-secondary" data-webhook-reset style="max-width:100%; white-space:normal;">Reiniciar respuestas</button>
+    <button type="button" class="btn-primary" data-webhook-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-webhook-feedback role="status" aria-live="polite" aria-atomic="true" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-webhook-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo en Markdown</summary>
+    <pre data-webhook-trace tabindex="0" aria-label="Resultado del laboratorio en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-4" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -215,30 +497,46 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Manejo de errores</h2>
+  <h2>5. Credenciales</h2>
 
-<p>Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-4">
-  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Cuándo usarla&#39;;">
-    <caption id="tbl-w11-4">Tabla 2. Herramientas de n8n</caption>
-    <thead><tr><th scope="col">Herramienta</th><th scope="col">Qué hace</th><th scope="col">Cuándo usarla</th></tr></thead>
+
+<h3 id="capitulo-5-1">5.1 Qué es una credencial y cómo se crea</h3>
+<p>Una credencial es la autorización guardada que permite que un flujo actúe en tu nombre en otro servicio. Importa tanto como el flujo mismo: quien use una credencial actúa con los permisos de esa cuenta, igual que con una conexión de Make (semana 10), y los riesgos de autenticación rota y de consumo sin límites del <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10">listado de OWASP (Open Worldwide Application Security Project, una organización de seguridad web) para APIs</a> valen igual aquí. Según <a href="https://docs.n8n.io/build/understand-workflows/create-and-edit-credentials">la documentación de credenciales</a>, se crean desde el botón Create, desde la página Overview o la de un proyecto, o desde el desplegable de credenciales dentro de un nodo, y al guardarlas n8n las prueba. La documentación recomienda un nombre que diga el servicio, el tipo y el propósito, por ejemplo &quot;Planilla de prueba, cuenta personal, solo escribir&quot;.</p>
+<p>El nodo HTTP Request tiene un resguardo útil: Allowed HTTP Request Domains limita a qué dominios se puede enviar una credencial (a todos, a una lista o a ninguno), de modo que no viaje a una dirección que no corresponde. En OAuth, en Cloud Enterprise y en Enterprise de instalación propia, puedes elegir entre una credencial fija (Fixed, igual para todos) o por usuario final (End-user). Cómo funciona paso a paso una conexión OAuth2 en n8n (la dirección de retorno y el refresco del token) no se verificó esta semana; de OAuth 2.0 en general, repasa la semana 10.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-9">
+  <table style="--label-2:&#39;Cómo viaja&#39;;--label-3:&#39;Cuidado&#39;;">
+    <caption id="tbl-w11-9">Tabla 9. Los mecanismos de autenticación de la semana 10, en n8n</caption>
+    <thead><tr><th scope="col">Mecanismo</th><th scope="col">Cómo viaja</th><th scope="col">Cuidado</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Retry On Fail (en el nodo)</th><td>Reintenta el nodo si falla</td><td>Fallas pasajeras, como una API saturada (código 429 o 503)</td></tr>
-      <tr><th scope="row">On Error: Stop Workflow</th><td>Detiene todo el flujo</td><td>Cuando seguir con datos malos es peor que parar</td></tr>
-      <tr><th scope="row">On Error: Continue</th><td>Sigue con los últimos datos válidos</td><td>Pasos opcionales</td></tr>
-      <tr><th scope="row">On Error: Continue (using error output)</th><td>Envía el error por una salida aparte para tratarlo</td><td>Registrar el ítem fallido y seguir con los demás</td></tr>
-      <tr><th scope="row">Error workflow + Error Trigger</th><td>Un flujo aparte que se ejecuta cuando otro falla, con el mensaje, el nodo y el enlace a la ejecución</td><td>Avisarte por correo o mensaje</td></tr>
-      <tr><th scope="row">Stop and Error</th><td>Fuerza una falla cuando se cumple una condición</td><td>Detener si un dato obligatorio viene vacío</td></tr>
+      <tr><th scope="row">Clave de API</th><td>En un encabezado; identifica a la aplicación, no a los usuarios</td><td>Nunca en la URL; no basta para recursos críticos</td></tr>
+      <tr><th scope="row">Token Bearer</th><td>En Authorization: Bearer, sobre TLS (Transport Layer Security, el cifrado de la conexión)</td><td>Quien lo posee lo usa; debe durar poco</td></tr>
+      <tr><th scope="row">Basic</th><td>Usuario y contraseña codificados en Base64</td><td>Es reversible: solo con HTTPS</td></tr>
+      <tr><th scope="row">OAuth 2.0</th><td>Un token de acceso limitado, sin entregar tu contraseña</td><td>En n8n se elige credencial Fixed o End-user en los planes que lo ofrecen</td></tr>
+      <tr><th scope="row">JWT</th><td>Un token firmado que el nodo Webhook admite como autenticación</td><td>No se profundiza esta semana</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: documentación de n8n. Verificado el 22-11-2026.</p>
-<div class="study-note"><p><strong>REGLA DE DISEÑO</strong></p><p>Todo flujo del programa tiene al menos: reintento en los nodos que llaman a APIs, una salida de error para los ítems que fallan y un flujo de errores que te avise. Un flujo que falla en silencio es peor que no tener flujo.</p></div>
+<h3 id="capitulo-5-2">5.2 Cifrado y respaldo de la clave</h3>
+<p>n8n no guarda las credenciales en texto plano. Según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key">la documentación de la clave de cifrado</a>, en el primer arranque genera una clave aleatoria, la guarda en la carpeta ~/.n8n y cifra con ella las credenciales antes de grabarlas en la base de datos. Puedes fijar tu propia clave con la variable N8N_ENCRYPTION_KEY. La documentación sugiere una clave fuerte (por ejemplo, la que produce openssl rand -hex 32), la misma en todos los procesos de una instalación, una distinta por entorno y un respaldo guardado en otro lugar, porque si la pierdes no podrás descifrar las credenciales. Tampoco conviene cambiarla en una base existente: n8n no arranca. Para cambiarla hay un procedimiento de rotación de claves.</p>
+<p>En tu computador personal esto se traduce en dos hábitos. Primero, la carpeta .n8n (o el volumen n8n_data, si usas Docker) contiene la base de datos y las claves: trátala como un secreto y no la subas a una nube compartida. Segundo, si quieres respaldarla para no reconstruir tus credenciales, guarda ese respaldo en un lugar privado. Si algún día pierdes la clave, tendrás que volver a crear las credenciales.</p>
+<h3 id="capitulo-5-3">5.3 Qué se exporta y qué no</h3>
+<p>Para mostrar un flujo al tutor o guardarlo en tu portafolio lo exportarás como JSON. Según <a href="https://docs.n8n.io/build/manage-workflows/export-and-import">la documentación de exportación e importación</a>, el JSON incluye los nombres y los identificadores (ID) de las credenciales, pero no los secretos. La trampa está en otro lado: un nodo HTTP Request que importaste desde un comando cURL puede traer cabeceras de autenticación escritas dentro del nodo, y esas sí viajan en el archivo. Límpialas antes de compartir.</p>
+<p>Por línea de comandos, n8n export:credentials exporta las credenciales cifradas por defecto; la opción --decrypted las entrega en texto plano, según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line">la guía de la interfaz de línea de comandos</a>. Nunca la uses con credenciales reales ni guardes ese archivo. Compartir flujos y credenciales entre usuarios es una función de pago, según la comparación de ediciones del capítulo 2.</p>
+<p>El principio que ordena todo esto es el mínimo privilegio (semana 10, definido por el <a href="https://csrc.nist.gov/glossary/term/least_privilege">NIST</a>, el Instituto Nacional de Estándares y Tecnología de Estados Unidos): cada usuario o proceso recibe solo el acceso que su tarea necesita. En la práctica: una credencial por servicio y propósito, con los permisos justos, que revocas cuando termina el ejercicio. La <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">guía de OWASP sobre secretos</a> agrega que los secretos se centralizan, se rotan y no se escriben en el código ni en los registros.</p>
+<p class="study-caption">Caso ficticio: en el Banco Andino (ficticio), una analista exporta su flujo de prueba y lo manda por correo para que lo revisen. El archivo no lleva el secreto de la planilla, pero sí un encabezado Authorization: Bearer que quedó pegado cuando importó un comando cURL. Corresponde reemplazar ese token, revocarlo y exportar de nuevo el flujo limpio.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>En el flujo de inscripciones, ¿qué harías si un inscrito viene sin correo electrónico? ¿Y si la planilla de destino no responde?</p></div>
+  <div class="details-body"><p>Exportas tu flujo para mostrarlo al tutor. ¿Qué viaja dentro del JSON y qué debes revisar antes de compartirlo, sobre todo si construiste un nodo HTTP Request pegando un comando cURL?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>El JSON exportado incluye los nombres y los ID de las credenciales, pero no los secretos. Un nodo HTTP Request importado desde cURL, en cambio, puede traer cabeceras de autenticación escritas en el propio nodo: revísalos, reemplaza o revoca esos valores y exporta de nuevo antes de compartir.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-5" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -246,28 +544,85 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Seguridad de una instalación propia</h2>
+  <h2>6. Manejo de errores</h2>
 
-<p>Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-5">
-  <table style="--label-2:&#39;Qué permitía&#39;;--label-3:&#39;Qué se recomendó&#39;;">
-    <caption id="tbl-w11-5">Tabla 5. Seguridad de una instalación propia</caption>
-    <thead><tr><th scope="col">Vulnerabilidad</th><th scope="col">Qué permitía</th><th scope="col">Qué se recomendó</th></tr></thead>
+
+<h3 id="capitulo-6-1">6.1 Reintentos y qué hacer cuando un nodo falla</h3>
+<p>Un flujo en producción va a fallar: una API caída, un dato con formato inesperado, una credencial vencida. La pregunta no es si falla, sino qué pasa cuando falla y quién se entera. n8n ofrece seis herramientas, de lo más local a lo más global, que resume la tabla siguiente según <a href="https://docs.n8n.io/build/flow-logic/handle-errors-gracefully">la documentación de manejo de errores</a> y <a href="https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes">la de nodos</a>.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-10">
+  <table style="--label-2:&#39;Qué hace&#39;;--label-3:&#39;Cuándo usarla&#39;;">
+    <caption id="tbl-w11-10">Tabla 10. Herramientas de n8n para manejar errores</caption>
+    <thead><tr><th scope="col">Herramienta</th><th scope="col">Qué hace</th><th scope="col">Cuándo usarla</th></tr></thead>
     <tbody>
-      <tr><th scope="row">CVE-2026-21858 &quot;Ni8mare&quot; (CVSS 10,0; enero de 2026)</th><td>Leer archivos sin autenticarse mediante formularios web con carga de archivos, con posible acceso de administrador</td><td>Actualizar a la versión 1.121.0 o posterior</td></tr>
-      <tr><th scope="row">CVE-2025-68668 &quot;N8scape&quot; (CVSS 9,9)</th><td>Escapar del aislamiento del nodo de código Python, para usuarios que pueden editar flujos</td><td>Seguir el aviso del fabricante y actualizar</td></tr>
-      <tr><th scope="row">CVE-2026-25049 (febrero de 2026)</th><td>Vulnerabilidad crítica en la plataforma</td><td>Actualizar a 1.123.17 o 2.5.2 o posterior; limitar quién edita flujos</td></tr>
+      <tr><th scope="row">Retry On Fail (en el nodo)</th><td>Reintenta el nodo; se configuran Max Tries y Wait Between Tries, en milisegundos</td><td>Fallas pasajeras, como una API saturada (códigos 429 o 503)</td></tr>
+      <tr><th scope="row">On Error: Stop Workflow</th><td>Detiene todo el flujo</td><td>Cuando seguir con datos malos es peor que parar</td></tr>
+      <tr><th scope="row">On Error: Continue</th><td>Sigue con los últimos datos válidos</td><td>Pasos opcionales</td></tr>
+      <tr><th scope="row">On Error: Continue (using error output)</th><td>Envía la información del error por una salida aparte, hacia el nodo siguiente</td><td>Registrar el ítem fallido y seguir con los demás</td></tr>
+      <tr><th scope="row">Error workflow + Error Trigger</th><td>Un flujo aparte que se ejecuta cuando otro falla</td><td>Avisarte por correo o mensaje</td></tr>
+      <tr><th scope="row">Stop and Error</th><td>Provoca un fallo deliberado donde tú decidas</td><td>Detener si un dato obligatorio viene vacío</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuentes: Rapid7 (8-01-2026) y la Agencia de Ciberseguridad de Singapur (6-02-2026).</p>
-<p>Recomendaciones de la documentación de n8n para instalaciones propias: auditoría de seguridad, conexión cifrada (SSL), inicio de sesión único y doble factor, bloquear los nodos que no se usan, desactivar la API pública si no se necesita y ocultar los datos de las ejecuciones.</p>
-<p>Para el programa: si instalas n8n en tu computador personal, que sea solo accesible desde tu propio equipo, mantenlo actualizado y apágalo cuando no lo uses. Si no quieres esa responsabilidad, usa la prueba de n8n Cloud.</p>
+<p>Reintentar tiene límites. Según <a href="https://docs.n8n.io/integrations/builtin/handle-rate-limits">la guía sobre límites de tasa</a>, Retry On Fail admite como máximo cinco intentos y hasta 5.000 milisegundos entre ellos, y el nodo HTTP Request no respeta de forma automática el encabezado <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After">Retry-After</a> que viste en la semana 10. Para esperas más largas, la documentación propone combinar Loop Over Items con Wait. Una propuesta de cambio (pull request) para subir esos límites a 1.000 intentos y 10 horas, la <a href="https://github.com/n8n-io/n8n/pull/39667">número 39667</a>, aparece cerrada sin fusionar al 07-12-2026, así que no cuentes con ella.</p>
+<p>Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 (<a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods">RFC 9110</a>): antes de volver a escribir, comprueba si el primer intento alcanzó a guardar el registro.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="El nodo puede reintentar y tiene una salida normal y otra de error. La rama de error pasa por Stop and Error, y un flujo separado empieza con Error Trigger y envía un aviso.">
+  <img src="assets/semana-11/errores-n8n.svg" alt="El nodo puede reintentar y tiene una salida normal y otra de error. La rama de error pasa por Stop and Error, y un flujo separado empieza con Error Trigger y envía un aviso." loading="lazy" decoding="async">
+  <figcaption>Puedes reintentar el nodo y, si la ejecución termina en fallo, hacer que un flujo de errores configurado envíe un aviso.</figcaption>
+</figure>
+<h3 id="capitulo-6-2">6.2 Flujo de errores y Stop and Error</h3>
+<p>Un flujo de errores (error workflow) es un flujo aparte que n8n ejecuta cuando falla otro. Según <a href="https://docs.n8n.io/build/flow-logic/handle-errors-gracefully">la documentación</a>, lo eliges en Options &gt; Settings &gt; Error workflow del flujo que quieres vigilar. Debe empezar con un nodo Error Trigger, y un mismo flujo de errores puede servir a varios flujos.</p>
+<p>El <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger">Error Trigger</a> tiene tres reglas que se olvidan. Solo se activa con fallos de ejecuciones automáticas de producción: las pruebas manuales no lo disparan. El flujo que lo contiene debe estar publicado. Y si un flujo contiene un Error Trigger, se usa a sí mismo como flujo de errores por defecto. Los datos que recibe son execution (el ID, la URL, el mensaje, el stack trace, que es la traza de llamadas hasta el fallo, el último nodo y el modo; retryOf aparece solo si fue un reintento), workflow (ID y nombre) y trigger, en lugar de execution, si falla el disparador principal.</p>
+<p>Stop and Error es el complemento: provoca un fallo a propósito en el punto que elijas, dispara el flujo de errores y permite un mensaje propio hacia el Error Trigger. Úsalo cuando los datos llegan, pero no sirven: un monto vacío, un estado desconocido. Es mejor un fallo claro y avisado que una fila a medias en una planilla.</p>
+<p>Qué queda guardado también se decide. Según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions">las variables de ejecuciones</a>, las ejecuciones fallidas se guardan según EXECUTIONS_DATA_SAVE_ON_ERROR (por defecto all) y el ajuste Save failed production executions, y las revisas en Executions. Para las ejecuciones que se cuelgan, el flujo tiene el ajuste Timeout Workflow (en Cloud hay un máximo). En una instalación propia, EXECUTIONS_TIMEOUT vale -1 por defecto, es decir, sin límite, y EXECUTIONS_TIMEOUT_MAX, el máximo que se puede fijar, vale 3.600 segundos.</p>
+<div class="yt-facade" data-yt-id="c1sIl4_wCVQ" data-yt-title="How to set up an error workflow in n8n" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: How to set up an error workflow in n8n">
+    <img src="https://i.ytimg.com/vi/c1sIl4_wCVQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · 3:59</span>
+  </button>
+  <div class="yt-meta">
+    <strong>How to set up an error workflow in n8n</strong>
+    <p>audio en inglés según su título y su canal; muestra cómo configurar un flujo de errores. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2022 y la interfaz pudo haber cambiado.</p>
+  </div>
+</div>
+<h3 id="capitulo-6-3">6.3 Cómo combinar las herramientas en un diseño</h3>
+<div class="study-note"><p><strong>REGLA DE DISEÑO</strong></p><p>Todo flujo del programa tiene al menos: reintento en los nodos que llaman a APIs, una salida de error para los ítems que fallan y un flujo de errores que te avise. Un flujo que falla en silencio es peor que no tener flujo.</p></div>
+<p>El orden importa. Primero valida lo que llega: un If, o un Stop and Error si falta un dato obligatorio. Después protege las llamadas externas con Retry On Fail. Los ítems que aun así fallan salen por Continue (using error output), para registrarlos sin frenar a los demás. Y por encima de todo, un flujo de errores que te avise, recordando que solo corre en producción.</p>
+<p class="study-caption">Caso ficticio: en el Banco Andino (ficticio) llega una carga de 40 solicitudes. Dos vienen sin monto: reintentar no las arregla, así que el If las desvía a una rama que las registra aparte. En tres, la planilla de prueba responde 503: son fallas pasajeras, y el nodo reintenta hasta tres veces con 2.000 milisegundos entre intentos. Si persisten, salen por la salida de error y el flujo de errores avisa a la analista.</p>
+<p>El Diseñador de manejo de errores, que sigue a continuación, te pide justo esto: para cada falla de un flujo ficticio, elegir la herramienta que corresponde y ver el resultado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Por qué una vulnerabilidad en una herramienta de automatización es más grave que en una aplicación común? Piensa en las credenciales que guarda.</p></div>
+  <div class="details-body"><p>En el flujo de solicitudes del Banco Andino (ficticio), llega una solicitud de Camila Rojas sin monto y, otro día, la planilla de destino no responde. ¿Qué mecanismo usarías en cada situación y cómo te enteras de que ocurrieron?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Un monto vacío es un error de contenido: reintentar no lo arregla, conviene validarlo y desviarlo o provocar un fallo con Stop and Error. Una planilla que no responde es una falla pasajera: Retry On Fail (hasta cinco intentos) y, si persiste, un flujo de errores con Error Trigger que te avise; recuerda que solo corre con ejecuciones de producción.</p></div>
+    </details></div>
 </details>
-<div class="chapter-footer">
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="errores-n8n" aria-labelledby="sim-errores-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Diseñador de manejo de errores de n8n</span>
+  <h3 id="sim-errores-title">Diseña una política para siete fallas</h3>
+  <p class="lab-prompt">Revisa los siete escenarios del Banco Andino ficticio. Elige una herramienta principal para cada caso, configura los intentos y la espera si corresponde, y justifica tu decisión con un dato del escenario. Después, revisa la política resultante y compara tu justificación con la pauta.</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <div data-errores-scenarios style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+  <h4>Resumen de la política de errores</h4>
+  <p data-errores-score style="margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);"></p>
+  <ol data-errores-policy style="min-width:0; padding-inline-start:1.5rem;"></ol>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-errores-check style="max-width:100%; white-space:normal;">Revisar respuestas</button>
+    <button type="button" class="btn-secondary" data-errores-reset style="max-width:100%; white-space:normal;">Reiniciar respuestas</button>
+    <button type="button" class="btn-primary" data-errores-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-errores-feedback role="status" aria-live="polite" aria-atomic="true" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-errores-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver política y resultado en Markdown</summary>
+    <pre data-errores-trace tabindex="0" aria-label="Política y resultado en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere; min-width:0;"></pre>
+  </details>
+</section>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -275,15 +630,77 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Uso responsable desde esta semana</h2>
+  <h2>7. Seguridad de una instalación propia</h2>
 
-<ul>
-<li>n8n se usa en la nube de prueba o instalado en el computador personal, nunca con cuentas ni datos del banco.</li>
-<li>Todo webhook con autenticación; ninguna URL de producción publicada sin protección.</li>
-<li>Credenciales con permisos mínimos, una por propósito, revocadas al terminar.</li>
-<li>Si lo instalas, mantenlo actualizado y accesible solo desde tu equipo.</li>
-</ul>
-<div class="chapter-footer">
+
+<h3 id="capitulo-7-1">7.1 Vulnerabilidades críticas de 2026</h3>
+<p>Instalar n8n en tu computador te da control, pero también te hace responsable de mantenerlo seguro. En 2026 se publicaron varias vulnerabilidades críticas. Cada una tiene un CVE (Common Vulnerabilities and Exposures), un identificador público del tipo CVE-2026-21858, y un puntaje CVSS (Common Vulnerability Scoring System), de 0 a 10. n8n adoptó CVSS 4.0 como puntaje principal; sus avisos traen además un vector de la versión 3.1 por compatibilidad, según <a href="https://github.com/advisories/GHSA-6cqr-8cfr-67f8">el aviso de CVE-2026-25049</a>. La tabla resume seis casos, consultados en la base de avisos de GitHub el 07-12-2026. RCE significa ejecución remota de código: que alguien logre correr comandos en la máquina afectada.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-11">
+  <table style="--label-2:&#39;Qué permitía&#39;;--label-3:&#39;Versiones afectadas&#39;;--label-4:&#39;Corregido en&#39;;">
+    <caption id="tbl-w11-11">Tabla 11. Vulnerabilidades críticas de n8n (consulta del 07-12-2026)</caption>
+    <thead><tr><th scope="col">Vulnerabilidad y puntaje</th><th scope="col">Qué permitía</th><th scope="col">Versiones afectadas</th><th scope="col">Corregido en</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ni8mare, CVE-2026-21858 (10,0)</th><td>Acceso a archivos del servidor mediante flujos con formularios; un flujo vulnerable podía dar acceso a un atacante remoto sin autenticar</td><td>Desde 1.65.0 y antes de 1.121.0</td><td>1.121.0</td></tr>
+      <tr><th scope="row">N8scape, CVE-2025-68668 (9,9)</th><td>Escape del aislamiento del nodo Code en Python (Pyodide): quien crea o modifica flujos ejecuta comandos en el servidor con los privilegios de n8n</td><td>Desde 1.0.0 y antes de 2.0.0</td><td>2.0.0</td></tr>
+      <tr><th scope="row">CVE-2026-25049 (9,4)</th><td>Escape de expresiones: un usuario autenticado que crea o modifica flujos puede ejecutar comandos del sistema; sigue a CVE-2025-68613</td><td>Antes de 1.123.17, y desde 2.0.0 hasta antes de 2.5.2</td><td>1.123.17 y 2.5.2</td></tr>
+      <tr><th scope="row">CVE-2025-68613 (9,9)</th><td>RCE por inyección de expresiones</td><td>Desde 0.211.0 y antes de 1.120.4</td><td>1.120.4</td></tr>
+      <tr><th scope="row">CVE-2026-21877 (9,9)</th><td>RCE por escritura arbitraria de archivos</td><td>Desde 0.123.0 y antes de 1.121.3</td><td>1.121.3</td></tr>
+      <tr><th scope="row">CVE-2026-42231 (10,0)</th><td>Contaminación de prototipo en el procesador de XML (un formato de texto con etiquetas) del webhook, que encadenada con el nodo Git permite RCE</td><td>Antes de 1.123.32; desde 2.17.0 hasta antes de 2.17.4; desde 2.18.0 hasta antes de 2.18.1</td><td>1.123.32, 2.17.4 y 2.18.1</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los detalles salen de los avisos de GitHub: <a href="https://github.com/advisories/GHSA-v4pr-fm98-w9pg">Ni8mare</a>, <a href="https://github.com/advisories/GHSA-62r4-hw23-cc8v">N8scape</a>, <a href="https://github.com/advisories/GHSA-6cqr-8cfr-67f8">CVE-2026-25049</a> y <a href="https://github.com/advisories/GHSA-q5f4-99jv-pgg5">CVE-2026-42231</a>. Sobre Ni8mare, el aviso recomienda actualizar a la 1.121.0 o posterior y dice que no hay soluciones alternativas oficiales; como mitigación temporal sugiere restringir o desactivar los endpoints públicos de webhooks y formularios. Para N8scape propone actualizar a la 2.0.0, excluir el nodo Code con NODES_EXCLUDE, desactivar Python con N8N_PYTHON_ENABLED=false o usar el Python nativo con task runners, que es el modo por defecto desde la 2.0.0. En CVE-2026-25049 y CVE-2026-42231, además de actualizar, pide limitar la edición de flujos a usuarios de confianza.</p>
+<p><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7</a>, en un informe de enero de 2026, bautizó Ni8mare a CVE-2026-21858 (publicada el 7-01-2026) y N8scape a CVE-2025-68668 (publicada el 26-12-2025), y resumió también CVE-2026-21877, CVE-2025-68613 y CVE-2025-68697 (5,4; lectura y escritura de archivos del servidor en el modo antiguo de JavaScript, sin task runner). Informa que existen pruebas de concepto públicas para Ni8mare y para CVE-2025-68613, y recomienda actualizar de inmediato a la 1.121.0 o posterior.</p>
+<p>Hay más avisos críticos en 2026: por ejemplo CVE-2026-1470 (9,9; antes de 1.123.17), CVE-2026-25115 (9,9; escape del aislamiento de Python; antes de 2.4.8), CVE-2026-33660 y CVE-2026-33696 (9,9; solo la 2.14.0, corregidos en la 2.14.1), CVE-2026-42232 (9,9; la 2.18.0, corregido en la 2.18.1) y CVE-2026-44789 y CVE-2026-44791 (9,9; antes de 1.123.43, de mayo de 2026). La lista completa está en <a href="https://github.com/n8n-io/n8n/security/advisories">el listado de avisos de n8n</a>; en su primera página, que muestra los más recientes (octubre y noviembre de 2026), no había críticos, solo de gravedad alta y moderada. Antes de instalar una versión, busca ahí si tiene avisos pendientes. Dos límites de esta consulta: no se pudo leer el detalle en la National Vulnerability Database (NVD), la base de vulnerabilidades del gobierno de Estados Unidos, y la alerta de la agencia de ciberseguridad de Singapur respondió 403, por lo que este apunte no la usa; el puntaje de Ni8mare se confirma en GitHub y en Rapid7. Tampoco se verificó cuánto tiempo mantiene n8n los parches de cada rama, aunque en los avisos se ven correcciones simultáneas en varias.</p>
+<h3 id="capitulo-7-2">7.2 Endurecimiento: lo que pide la documentación</h3>
+<p>La sección <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security">Securing n8n</a> reúne el endurecimiento: preparar la instalación para producción, SSL (el cifrado de la conexión), inicio de sesión único y doble factor, rotación de las claves de cifrado, bloqueo de nodos, desactivar la API pública, protección contra SSRF (Server-Side Request Forgery, que engaña al servidor para que haga peticiones a destinos internos), aislamiento del nodo Code, ocultar datos de ejecución y desactivar la telemetría. Su <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist">lista de verificación para producción</a> pide, entre otras cosas, una N8N_ENCRYPTION_KEY fuerte; SSO y doble factor (2FA); una duración de sesión acotada con N8N_USER_MANAGEMENT_JWT_DURATION_HOURS; TLS (Transport Layer Security) 1.2 o superior en un proxy inverso (un servidor intermedio que recibe las conexiones en lugar de n8n), con N8N_PROXY_HOPS y N8N_EDITOR_BASE_URL; no exponer n8n directamente a Internet; limitar los puertos y la salida con protección SSRF; bloquear con NODES_EXCLUDE los nodos con acceso al servidor; exigir autenticación en los webhooks; desactivar la telemetría y las plantillas si la política lo pide; ajustar la retención de datos de ejecución; separar los entornos de desarrollo y producción; hacer auditorías de seguridad y respaldos probados.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-12">
+  <table style="--label-2:&#39;Por defecto&#39;;--label-3:&#39;Qué controla&#39;;">
+    <caption id="tbl-w11-12">Tabla 12. Variables de seguridad y su valor por defecto</caption>
+    <thead><tr><th scope="col">Variable</th><th scope="col">Por defecto</th><th scope="col">Qué controla</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">N8N_BLOCK_ENV_ACCESS_IN_NODE</th><td>true</td><td>Bloquea el acceso a las variables de entorno desde expresiones y el nodo Code; solo se permite si vale exactamente false</td></tr>
+      <tr><th scope="row">N8N_BLOCK_FILE_ACCESS_TO_N8N_FILES</th><td>true</td><td>Impide que los nodos lean los archivos internos de n8n</td></tr>
+      <tr><th scope="row">N8N_RESTRICT_FILE_ACCESS_TO</th><td>Vacío</td><td>Limita el acceso a archivos a los directorios que listes, separados por punto y coma</td></tr>
+      <tr><th scope="row">N8N_SECURE_COOKIE</th><td>true</td><td>Marca segura de la cookie de sesión</td></tr>
+      <tr><th scope="row">N8N_SAMESITE_COOKIE</th><td>lax</td><td>Regla SameSite de la cookie de sesión</td></tr>
+      <tr><th scope="row">NODES_EXCLUDE</th><td>Execute Command y Local File Trigger</td><td>Nodos bloqueados; si lo fijas, reemplaza la lista por defecto</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los valores salen de <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security">las variables de seguridad</a> y <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes">las variables de nodos</a>. Hay una discrepancia: la lista de verificación habla además de SSH (Secure Shell, acceso remoto a un equipo) y de los nodos que leen y escriben archivos del disco como candidatos a bloquear, sin dar una lista por defecto. Para este apunte, solo Execute Command y Local File Trigger figuran como bloqueados por defecto; revisa qué pasa en la versión que instales.</p>
+<p>Los task runners ejecutan el JavaScript y el Python del nodo Code. Según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners">la documentación</a>, son la única capa de aislamiento entre el código de un usuario y n8n: sin ellos, o en modo interno, quien pueda editar flujos podría leer la base de datos, la clave de cifrado, las credenciales y las variables de entorno. El modo interno está deprecado (en retirada) desde n8n 3.0; la tabla de <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners">variables de task runners</a> todavía muestra internal como valor por defecto de N8N_RUNNERS_MODE, algo que podría haber cambiado en la 3.x y no se verificó. En producción, <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/harden-task-runners">la guía de endurecimiento</a> recomienda el modo externo (un proceso aparte, o sidecar) con una imagen -distroless (mínima, sin herramientas de más), un usuario sin privilegios (nobody, con los identificadores de usuario y de grupo, UID y GID, 65532), el sistema de archivos raíz de solo lectura y un perfil de AppArmor (un módulo de seguridad de Linux).</p>
+<p>Dos funciones más. La telemetría anónima viene activa por defecto en las instalaciones propias: se envían eventos al ocurrir y, cada seis horas, un conteo de ejecuciones. Para apagarla, <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry">la guía de telemetría</a> indica N8N_DIAGNOSTICS_ENABLED=false (que además desactiva Ask AI en el nodo Code) y N8N_VERSION_NOTIFICATIONS_ENABLED=false; para aislar del todo, <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n">la guía para aislar n8n</a> suma N8N_TEMPLATES_ENABLED=false. Y para revisar una instalación existe la auditoría de seguridad: el comando n8n audit, la ruta POST /audit de la API (como propietario) o el nodo n8n, con Audit &gt; Generate, según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/run-security-audits">la documentación de auditorías</a>.</p>
+<p class="study-caption">En tu computador personal esto se resume en cuatro reglas: mantén n8n actualizado, déjalo accesible solo desde tu propio equipo, no uses el túnel ni abras el puerto a internet, y apágalo cuando no lo uses.</p>
+<h3 id="capitulo-7-3">7.3 Datos que quedan en las ejecuciones</h3>
+<p>Cada ejecución guarda la entrada y la salida de los nodos. En n8n con instalación propia, eso significa que los datos de Camila Rojas (si fueran reales) quedarían en tu base de datos, no en la de un tercero. En Make (semana 10) el dato quedaba en la cola y el historial durante un tiempo que dependía del plan; aquí lo defines tú, y por eso también eres tú quien responde. Según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions">las variables de ejecuciones</a>, esto es lo que ocurre por defecto:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-13">
+  <table style="--label-2:&#39;Por defecto&#39;;--label-3:&#39;Qué hace&#39;;">
+    <caption id="tbl-w11-13">Tabla 13. Retención de datos de ejecución, valores por defecto</caption>
+    <thead><tr><th scope="col">Variable</th><th scope="col">Por defecto</th><th scope="col">Qué hace</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">EXECUTIONS_DATA_PRUNE</th><td>true</td><td>Borra los datos antiguos de ejecuciones</td></tr>
+      <tr><th scope="row">EXECUTIONS_DATA_MAX_AGE</th><td>336 horas (14 días)</td><td>Antigüedad máxima de los datos guardados</td></tr>
+      <tr><th scope="row">EXECUTIONS_DATA_PRUNE_MAX_COUNT</th><td>10.000 (0 significa sin tope)</td><td>Cantidad máxima de ejecuciones guardadas</td></tr>
+      <tr><th scope="row">EXECUTIONS_DATA_SAVE_ON_ERROR y EXECUTIONS_DATA_SAVE_ON_SUCCESS</th><td>all</td><td>Qué ejecuciones se guardan; none para no guardar</td></tr>
+      <tr><th scope="row">EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS</th><td>true</td><td>Guarda también las ejecuciones manuales</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Existe además la redacción de datos de ejecución, que oculta la entrada y la salida de los nodos conservando los metadatos. Según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/redact-execution-data">su documentación</a>, está disponible en Enterprise (Cloud y de instalación propia), se configura por flujo desde la versión 2.16.0 y es obligatoria a nivel de instancia desde la 2.26.0. La propia documentación la plantea para datos personales y cumplimiento (menciona el GDPR, el reglamento europeo de protección de datos, y SOC 2, un informe de controles de seguridad). Como el curso usa solo datos ficticios, aquí basta con saber que existe y que es de pago.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu instalación de n8n corre una versión anterior a la 1.121.0 y tiene un formulario o un webhook alcanzable desde internet. ¿Qué vulnerabilidad te afectaría, qué harías primero y qué mitigación temporal indica el aviso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Ni8mare (CVE-2026-21858, CVSS 10,0) afecta desde la 1.65.0 hasta antes de la 1.121.0 y se corrige actualizando. El aviso no ofrece soluciones alternativas oficiales; como mitigación temporal, restringe o desactiva los endpoints públicos de webhooks y formularios. Además, no expongas n8n directamente a Internet.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-7" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
   <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
@@ -291,45 +708,234 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
-  <h2>8. Glosario</h2>
+  <h2>8. El entregable: un flujo en n8n con datos ficticios y su revisión de riesgos</h2>
 
-<div class="view-switch" role="group" aria-label="Vista del glosario">
-  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
-</div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-6" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w11-6">Tabla 6. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+
+<h3 id="capitulo-8-1">8.1 El caso ficticio</h3>
+<p>El entregable es un flujo en n8n, construido en tu computador personal con datos inventados, que recibe un aviso por un webhook autenticado, valida y transforma los datos, escribe en una planilla de prueba o avisa a tu propia cuenta, y maneja los errores por completo: reintento, salida de error y un flujo de errores que te avise. Nunca lo construyas en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.</p>
+<p>El caso es el de la semana 10 con otra herramienta: el Banco Andino (ficticio) recibe avisos de solicitudes de aumento de línea. Cada aviso llega a un webhook con el nombre de la clienta (la ficticia Camila Rojas), el monto pedido y el estado. Tu flujo deja pasar solo las solicitudes pendientes sobre un umbral que defines y escribe una fila de prueba o avisa a tu cuenta personal. Un aviso de ejemplo: {&quot;cliente&quot;: &quot;Camila Rojas&quot;, &quot;monto&quot;: 1500000, &quot;estado&quot;: &quot;pendiente&quot;}.</p>
+<h3 id="capitulo-8-2">8.2 Diseño y paso a paso</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-14">
+  <table style="--label-2:&#39;Nodo&#39;;--label-3:&#39;Qué hace en el caso&#39;;">
+    <caption id="tbl-w11-14">Tabla 14. Diseño del flujo del entregable</caption>
+    <thead><tr><th scope="col">Paso</th><th scope="col">Nodo</th><th scope="col">Qué hace en el caso</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-n8n"><th scope="row">n8n</th><td>Herramienta de automatización de flujos con funciones de IA, en la nube o instalada</td></tr>
-      <tr id="glosario-2-fair-code"><th scope="row">Fair-code</th><td>Licencia con código visible y restricciones de uso comercial</td></tr>
-      <tr id="glosario-3-nodo"><th scope="row">Nodo</th><td>Paso de un flujo: disparador, acción o lógica</td></tr>
-      <tr id="glosario-4-item"><th scope="row">Ítem</th><td>Unidad de datos en JSON que pasa entre nodos</td></tr>
-      <tr id="glosario-5-ejecucion"><th scope="row">Ejecución</th><td>Una corrida completa de un flujo</td></tr>
-      <tr id="glosario-6-credencial"><th scope="row">Credencial</th><td>Autorización guardada para conectarse a un servicio</td></tr>
-      <tr id="glosario-7-url-de-prueba-produccion"><th scope="row">URL de prueba / producción</th><td>Direcciones del webhook para depurar y para uso real</td></tr>
-      <tr id="glosario-8-retry-on-fail"><th scope="row">Retry On Fail</th><td>Reintento automático de un nodo que falla</td></tr>
-      <tr id="glosario-9-error-workflow"><th scope="row">Error workflow</th><td>Flujo que se ejecuta cuando otro falla, para avisar o registrar</td></tr>
-      <tr id="glosario-10-cve-y-cvss"><th scope="row">CVE y CVSS</th><td>Identificador público de una vulnerabilidad y su puntaje de gravedad (0 a 10)</td></tr>
+      <tr><th scope="row">1</th><td>Webhook (POST, ruta propia, autenticación Header, respuesta inmediata)</td><td>Recibe el aviso</td></tr>
+      <tr><th scope="row">2</th><td>Edit Fields</td><td>Toma cliente, monto y estado con expresiones del ítem</td></tr>
+      <tr><th scope="row">3</th><td>If</td><td>Deja pasar las pendientes sobre el umbral; la otra rama registra el motivo</td></tr>
+      <tr><th scope="row">4</th><td>Destino: planilla personal de prueba, o un servicio de pruebas con HTTP Request</td><td>Escribe la fila de prueba, con Retry On Fail</td></tr>
+      <tr><th scope="row">5</th><td>Salida de error</td><td>Registra el ítem que falla y deja seguir a los demás</td></tr>
+      <tr><th scope="row">6</th><td>Flujo de errores con Error Trigger</td><td>Te avisa en tu cuenta de prueba cuando falla una ejecución de producción</td></tr>
     </tbody>
   </table>
 </div>
-<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w11-" hidden>
+<p>Sigue estos pasos en orden y anota qué ves en cada uno:</p>
+<ol>
+<li>Prepara el entorno: elige la prueba de n8n Cloud o una instalación local (capítulo 2) y anota la versión que tienes.</li>
+<li>Crea el flujo con un nombre que diga su propósito, por ejemplo &quot;Solicitudes de línea (ficticio)&quot;.</li>
+<li>Agrega el nodo Webhook: método POST, una ruta propia, autenticación por encabezado con una credencial que creas tú y respuesta inmediata.</li>
+<li>Pulsa Listen for Test Event y envía el aviso de ejemplo desde tu propio equipo a la URL de prueba, con el encabezado de autenticación. Confirma que el ítem trae body y headers.</li>
+<li>Fija (pin) esa salida para seguir construyendo sin reenviar, y recuerda desfijarla al terminar.</li>
+<li>Agrega Edit Fields con tres expresiones, por ejemplo {{ $json.body.cliente }}, {{ $json.body.monto }} y {{ $json.body.estado }}.</li>
+<li>Agrega un If con dos condiciones: estado igual a pendiente y monto mayor o igual que tu umbral. La rama falsa registra el motivo.</li>
+<li>Agrega el destino. Si usas una planilla, crea una credencial solo para esa planilla de prueba, en tu cuenta personal y con el permiso mínimo. Si prefieres no conectar nada, deja el resultado visible en la ejecución.</li>
+<li>Activa Retry On Fail en el destino (por ejemplo, tres intentos con 2.000 milisegundos, dentro de los límites del capítulo 6) y On Error con Continue (using error output) hacia una rama que registre el ítem fallido.</li>
+<li>Crea el flujo de errores con un Error Trigger que te avise, publícalo y elígelo en Settings &gt; Error workflow del flujo principal.</li>
+<li>Publica el flujo principal y repite las pruebas, esta vez con la URL de producción y mirando Executions.</li>
+<li>Completa la revisión de riesgos de la sección 8.3 y guarda la evidencia en portafolio/semana-11/.</li>
+</ol>
+<p>Para las pruebas, usa tres avisos inventados: uno que cumple el filtro, uno con estado distinto y uno bajo el umbral. Agrega una cuarta prueba que falle a propósito (por ejemplo, un aviso sin monto o un destino sin permiso) para comprobar la salida de error y el flujo de errores. Si algo no llega, revisa primero qué dirección usaste, de prueba o de producción, y luego la ruta de cada expresión.</p>
+<h3 id="capitulo-8-3">8.3 Revisión de riesgos y evidencia</h3>
+<p>Antes de entregar, revisa esta lista. Cada punto viene de los capítulos anteriores:</p>
+<ul>
+<li>El webhook tiene autenticación y su URL de producción no está compartida en ningún chat ni archivo.</li>
+<li>Los datos son ficticios y el computador es el personal. No hay cuentas ni datos del banco.</li>
+<li>Cada credencial es de un solo servicio y propósito, con permisos mínimos, y tiene un nombre claro.</li>
+<li>Ningún nodo contiene secretos escritos a mano, y el JSON exportado no trae cabeceras de autenticación.</li>
+<li>Si instalaste n8n, está actualizado, accesible solo desde tu equipo, sin túnel y apagado cuando no lo usas.</li>
+<li>La zona horaria del flujo está definida y la retención de las ejecuciones es la que quieres.</li>
+<li>El flujo tolera un aviso repetido: guarda el identificador del evento procesado.</li>
+<li>Hay reintento en el nodo que llama al destino, salida de error y un flujo de errores publicado que te avisa.</li>
+</ul>
+<p>Guarda en portafolio/semana-11/ la siguiente evidencia: una captura del flujo completo; el JSON exportado y ya limpio de secretos; una ejecución exitosa y una fallida vistas en Executions; una captura del flujo de errores y del aviso que recibiste; y la lista de revisión completa, con la fecha y la versión de n8n. No guardes la URL de producción ni ninguna credencial.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-15">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Qué se espera&#39;;">
+    <caption id="tbl-w11-15">Tabla 15. Rúbrica del entregable de la semana 11</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué se espera</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Comprensión técnica</th><td>30 %</td><td>Explica ítem, expresión, URL de prueba y de producción, y flujo de errores</td></tr>
+      <tr><th scope="row">Funcionamiento</th><td>30 %</td><td>Corre de punta a punta con datos ficticios, con evidencia</td></tr>
+      <tr><th scope="row">Pruebas y errores</th><td>20 %</td><td>Cuatro pruebas, una de ellas fallida, y un diseño de errores completo</td></tr>
+      <tr><th scope="row">Seguridad y datos</th><td>20 %</td><td>Webhook autenticado, credenciales mínimas, sin datos ni secretos reales</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Entregas el flujo, la evidencia de las pruebas y la revisión de riesgos, evaluados en escala de 1 a 7.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu flujo funciona con la URL de prueba, pero al publicarlo la ejecución falla y no recibes ningún aviso. ¿Qué tres cosas revisarías sobre el flujo de errores y la dirección usada, y qué evidencia guardarías?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Tres cosas sobre el flujo de errores: que esté publicado, que esté elegido en Settings &gt; Error workflow del flujo vigilado y que el fallo ocurra en una ejecución de producción, porque las pruebas manuales no lo disparan. Revisa también que el emisor llamó a la URL de producción, y guarda en portafolio/semana-11/ las capturas de la ejecución fallida y del aviso.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-8" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Gobierno para un gestor</h2>
+
+
+<h3 id="capitulo-9-1">9.1 Dónde viven los datos y quién mantiene la herramienta</h3>
+<p>Cuando propongas automatizar algo con n8n, el comité preguntará primero dónde viven los datos, como en la semana 10: qué datos entran, dónde se guardan y por cuánto tiempo. La respuesta depende de cómo uses n8n, y cambia también quién responde por la seguridad.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-16">
+  <table style="--label-2:&#39;Dónde quedan los datos&#39;;--label-3:&#39;Quién mantiene la seguridad&#39;;--label-4:&#39;Qué decidir&#39;;">
+    <caption id="tbl-w11-16">Tabla 16. Dónde viven los datos según cómo se use n8n</caption>
+    <thead><tr><th scope="col">Opción</th><th scope="col">Dónde quedan los datos</th><th scope="col">Quién mantiene la seguridad</th><th scope="col">Qué decidir</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">n8n Cloud</th><td>En una instancia que administra n8n, un tercero</td><td>Compartida con n8n, según el contrato</td><td>Contrato, país de procesamiento y retención (no se verificaron en este apunte)</td></tr>
+      <tr><th scope="row">Instalación propia en tu computador</th><td>En tu base de datos local, 14 días por defecto</td><td>Tú: actualizar, aislar y apagar</td><td>Solo para práctica con datos ficticios</td></tr>
+      <tr><th scope="row">Instalación propia en el banco</th><td>En la infraestructura del banco</td><td>El área de tecnología y seguridad</td><td>Quién actualiza, qué plan se necesita y qué se registra (fuera del alcance del curso)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La licencia importa para esa decisión. La licencia de uso sostenible (capítulo 2) permite el uso interno del negocio, pero lo que calza o no con un banco lo resuelve cumplimiento con asesoría legal, no un gestor. Además, varias funciones de gobierno solo están en los planes de pago: inicio de sesión único, entornos separados, secretos externos, compartir credenciales, control de versiones con Git y la redacción de datos de ejecución. Y la clave de licencia de Business y Enterprise consulta cada día un servidor de n8n: pregunta a tecnología qué implica eso en una red del banco.</p>
+<h3 id="capitulo-9-2">9.2 Marco normativo chileno en términos generales</h3>
+<p>Resumen general, sin interpretación jurídica; ante dudas, consulta a cumplimiento. La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley 21.719</a> regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. Se publicó el 13-12-2024, y la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855</a> (Diario Oficial, 23-11-2026) fijó el 15 de octubre de 2027 como fecha de vigencia de la Ley 21.719.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-17">
+  <table style="--label-2:&#39;En términos generales&#39;;--label-3:&#39;Relación con tu flujo&#39;;">
+    <caption id="tbl-w11-17">Tabla 17. Ideas generales de la Ley 21.719 y tu flujo en n8n</caption>
+    <thead><tr><th scope="col">Idea</th><th scope="col">En términos generales</th><th scope="col">Relación con tu flujo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Encargado (art. 15 bis)</th><td>Trata datos por cuenta del responsable, según contrato</td><td>Con Cloud, n8n podría ser encargado; en una instalación propia, tú o tu banco son el responsable</td></tr>
+      <tr><th scope="row">Seguridad y reporte (arts. 14 quinquies y 14 sexies)</th><td>Medidas de seguridad y reporte de vulneraciones a la Agencia</td><td>Actualizar a tiempo y definir qué datos guardan las ejecuciones</td></tr>
+      <tr><th scope="row">Transferencia internacional (art. 27)</th><td>Lícita, entre otros casos, con nivel adecuado o cláusulas contractuales</td><td>Pregunta dónde procesa n8n Cloud los datos (no verificado)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Distingue el encargo, en que el proveedor trata datos por cuenta del banco, de la cesión, que es la transferencia de un responsable a otro. Si el encargado usa los datos para otro fin o los cede sin autorización expresa, responde como responsable. Este apunte no verificó nada específico entre n8n y la normativa chilena: la documentación de n8n que revisamos menciona el GDPR y SOC 2, no la ley chilena, así que no afirmamos que n8n la cumpla ni que ofrezca un contrato de encargado. Son preguntas para el proveedor.</p>
+<p>Para bancos, la externalización se regula en el Capítulo 20-7 de la Recopilación Actualizada de Normas (RAN) de la CMF (Comisión para el Mercado Financiero). El 07-04-2026 la CMF puso en consulta <a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">una modificación</a>; es una propuesta, revisa si fue aprobada. Su <a href="https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1">Informe Normativo</a> plantea que al externalizar se cede cierto control, pero no la responsabilidad.</p>
+<h3 id="capitulo-9-3">9.3 Inventario, aprobaciones y qué decidir antes de producción</h3>
+<p>Una automatización que nadie recuerda es un riesgo: sigue corriendo con sus credenciales y sus datos. La auditoría de n8n incluso tiene un criterio de flujo abandonado, con 90 días por defecto (N8N_SECURITY_AUDIT_DAYS_ABANDONED_WORKFLOW), según <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security">la documentación de variables de seguridad</a>. Por eso, antes de pasar un flujo a producción conviene tener una ficha por automatización.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-18">
+  <table style="--label-2:&#39;Qué anotar&#39;;">
+    <caption id="tbl-w11-18">Tabla 18. Ficha mínima de cada automatización</caption>
+    <thead><tr><th scope="col">Campo</th><th scope="col">Qué anotar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dueño o dueña</th><td>Persona responsable, y quién la reemplaza</td></tr>
+      <tr><th scope="row">Propósito</th><td>Qué proceso automatiza y qué decisión no toma</td></tr>
+      <tr><th scope="row">Datos</th><td>Qué datos entran, su clasificación y por cuánto tiempo se guardan</td></tr>
+      <tr><th scope="row">Disparador</th><td>Tipo y cómo se autentica; la URL no va en la ficha, va en un lugar de secretos</td></tr>
+      <tr><th scope="row">Credenciales</th><td>Cuáles usa, con qué permisos y quién las revoca</td></tr>
+      <tr><th scope="row">Errores</th><td>Qué pasa si falla y a quién avisa</td></tr>
+      <tr><th scope="row">Instalación</th><td>Dónde corre, qué versión y quién la actualiza</td></tr>
+      <tr><th scope="row">Revisión</th><td>Fecha de la última revisión y plan de apagado</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Las aprobaciones no las pones tú. Presenta el diseño, las pruebas y las respuestas a las preguntas anteriores a quienes gobiernan tecnología, seguridad y cumplimiento: ellos deciden. Lo que sí puedes llevar es una lista de decisiones previas a producción:</p>
+<ul>
+<li>Datos: qué entra, dónde se guarda, por cuánto tiempo, y si hay datos personales.</li>
+<li>Dónde corre: nube o servidor propio, quién actualiza y quién responde ante un aviso de seguridad (capítulo 7).</li>
+<li>Licencia y plan: qué funciones de gobierno se necesitan (SSO, entornos, credenciales compartidas) y qué cuestan.</li>
+<li>Autenticación del disparador y credenciales con permisos mínimos.</li>
+<li>Manejo de errores: quién recibe el aviso y quién lo atiende.</li>
+<li>Contrato y normativa: encargado de tratamiento, transferencia internacional y externalización bancaria.</li>
+<li>Plan de apagado y revisión periódica de la ficha.</li>
+</ul>
+<p>La regla de la malla sigue vigente desde esta semana: practicas solo en tu computador personal, con datos ficticios y cuentas de prueba. Cuatro hábitos la resumen: webhook con autenticación, ningún dato real, mínimo privilegio en cada credencial y n8n actualizado y accesible solo desde tu equipo. La semana 12 le suma nodos de IA y agentes a lo que construiste aquí; si quieres un adelanto opcional, mira el primer video del curso de agentes de n8n.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Un colega propone mover tu flujo de n8n a un servidor del banco para procesar solicitudes reales de clientes. ¿Qué preguntas le harías antes de aceptar y quién debe aprobarlo?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Parte por los datos (qué entra, dónde se guarda y por cuánto tiempo; las ejecuciones se guardan 14 días por defecto), sigue con quién actualiza y asegura la instalación (capítulo 7) y con qué plan se necesita para gobernarla (SSO, entornos y compartir credenciales son de pago), y cierra con el encargado de tratamiento (art. 15 bis de la Ley 21.719, vigente desde el 15-10-2027). La decisión es de quienes gobiernan tecnología, seguridad y cumplimiento.</p></div>
+    </details></div>
+</details>
+<div class="yt-facade" data-yt-id="O1ZOvWV7spk" data-yt-title="Let&#39;s Build an AI Agent (n8n Agents Course 1/7)" data-nosnippet data-tts-skip="true">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Let&#39;s Build an AI Agent (n8n Agents Course 1/7)">
+    <img src="https://i.ytimg.com/vi/O1ZOvWV7spk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Inglés · 2:16</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Let&#39;s Build an AI Agent (n8n Agents Course 1/7)</strong>
+    <p>adelanto opcional de la semana 12: primer video de un curso de siete del canal oficial, publicado en noviembre de 2026. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. No lo necesitas para el entregable de esta semana.</p>
+  </div>
+</div>
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
+
+<div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
+  <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (20)</button>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w11-19" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w11-19">Tabla 19. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
+    <tbody>
+      <tr id="glosario-1-n8n"><th scope="row">n8n</th><td>Plataforma de automatización de flujos de trabajo que conecta aplicaciones y puede sumar funciones de IA; se usa en la nube de n8n o instalada por ti</td></tr>
+      <tr id="glosario-2-fair-code"><th scope="row">fair-code</th><td>Modelo de licencia en que el código es visible, con límites de uso, como los de la Sustainable Use License de n8n</td></tr>
+      <tr id="glosario-3-flujo-workflow"><th scope="row">flujo (workflow)</th><td>Conjunto de nodos conectados que automatizan un proceso; empieza cuando ocurre una condición de disparo</td></tr>
+      <tr id="glosario-4-nodo"><th scope="row">nodo</th><td>Componente individual de un flujo: dispara, obtiene, envía o procesa datos, controla el camino o conecta un servicio</td></tr>
+      <tr id="glosario-5-disparador-trigger"><th scope="row">disparador (trigger)</th><td>Nodo especial que inicia el flujo; todo flujo de producción necesita al menos uno</td></tr>
+      <tr id="glosario-6-item"><th scope="row">ítem</th><td>Unidad de datos que viaja entre nodos: un objeto con un campo json y, opcionalmente, binary; cada nodo ejecuta su operación una vez por ítem</td></tr>
+      <tr id="glosario-7-expresion"><th scope="row">expresión</th><td>Código entre llaves dobles, como {{ $json.body.cliente }}, que n8n evalúa para leer o calcular un dato</td></tr>
+      <tr id="glosario-8-ejecucion"><th scope="row">ejecución</th><td>Una corrida del flujo, con la entrada y la salida de cada nodo; solo las de producción cuentan para la cuota de un plan de Cloud</td></tr>
+      <tr id="glosario-9-publicar"><th scope="row">publicar</th><td>Fijar una versión del flujo para producción: se registran las URL de producción y corren los horarios y los eventos (antes se decía activar)</td></tr>
+      <tr id="glosario-10-datos-fijados-pinned-data"><th scope="row">datos fijados (pinned data)</th><td>Salida de un nodo que se reutiliza en las pruebas manuales sin llamar a la fuente; sirve solo para desarrollo</td></tr>
+      <tr id="glosario-11-url-de-prueba-y-de-produccion"><th scope="row">URL de prueba y de producción</th><td>Las dos direcciones del nodo Webhook: la de prueba escucha mientras el editor espera un evento y la de producción se registra al publicar</td></tr>
+      <tr id="glosario-12-credencial"><th scope="row">credencial</th><td>Autorización guardada para que un flujo se conecte a un servicio; n8n la cifra con una clave antes de guardarla</td></tr>
+      <tr id="glosario-13-n8n-encryption-key"><th scope="row">N8N_ENCRYPTION_KEY</th><td>Variable que fija la clave con que n8n cifra las credenciales; si se pierde, no se pueden descifrar</td></tr>
+      <tr id="glosario-14-retry-on-fail"><th scope="row">Retry On Fail</th><td>Ajuste de un nodo que reintenta si falla, con Max Tries y Wait Between Tries; la documentación fija un máximo de cinco intentos y 5.000 milisegundos entre ellos</td></tr>
+      <tr id="glosario-15-flujo-de-errores-error-workflow"><th scope="row">flujo de errores (error workflow)</th><td>Flujo aparte que se ejecuta cuando otro falla y que empieza con un Error Trigger; solo se dispara con fallos de producción</td></tr>
+      <tr id="glosario-16-stop-and-error"><th scope="row">Stop and Error</th><td>Nodo que provoca un fallo deliberado y dispara el flujo de errores, con un mensaje propio</td></tr>
+      <tr id="glosario-17-task-runner"><th scope="row">task runner</th><td>Proceso aparte que ejecuta el JavaScript y el Python del nodo Code; es la capa de aislamiento entre ese código y n8n</td></tr>
+      <tr id="glosario-18-cve-y-cvss"><th scope="row">CVE y CVSS</th><td>Identificador público de una vulnerabilidad y su puntaje de gravedad, de 0 a 10</td></tr>
+      <tr id="glosario-19-minimo-privilegio"><th scope="row">mínimo privilegio</th><td>Principio por el cual cada usuario o proceso recibe solo el acceso que su tarea necesita</td></tr>
+      <tr id="glosario-20-redaccion-de-datos-de-ejecucion"><th scope="row">redacción de datos de ejecución</th><td>Función de Enterprise que oculta la entrada y la salida de los nodos en las ejecuciones, conservando los metadatos</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w11-" hidden data-nosnippet data-tts-skip="true">
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">n8n</span>
-    <span class="flashcard-back">Herramienta de automatización de flujos con funciones de IA, en la nube o instalada</span>
+    <span class="flashcard-back">Plataforma de automatización de flujos de trabajo que conecta aplicaciones y puede sumar funciones de IA; se usa en la nube de n8n o instalada por ti</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 20</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"n8n","definition":"Herramienta de automatización de flujos con funciones de IA, en la nube o instalada"},{"term":"Fair-code","definition":"Licencia con código visible y restricciones de uso comercial"},{"term":"Nodo","definition":"Paso de un flujo: disparador, acción o lógica"},{"term":"Ítem","definition":"Unidad de datos en JSON que pasa entre nodos"},{"term":"Ejecución","definition":"Una corrida completa de un flujo"},{"term":"Credencial","definition":"Autorización guardada para conectarse a un servicio"},{"term":"URL de prueba / producción","definition":"Direcciones del webhook para depurar y para uso real"},{"term":"Retry On Fail","definition":"Reintento automático de un nodo que falla"},{"term":"Error workflow","definition":"Flujo que se ejecuta cuando otro falla, para avisar o registrar"},{"term":"CVE y CVSS","definition":"Identificador público de una vulnerabilidad y su puntaje de gravedad (0 a 10)"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"n8n","definition":"Plataforma de automatización de flujos de trabajo que conecta aplicaciones y puede sumar funciones de IA; se usa en la nube de n8n o instalada por ti"},{"term":"fair-code","definition":"Modelo de licencia en que el código es visible, con límites de uso, como los de la Sustainable Use License de n8n"},{"term":"flujo (workflow)","definition":"Conjunto de nodos conectados que automatizan un proceso; empieza cuando ocurre una condición de disparo"},{"term":"nodo","definition":"Componente individual de un flujo: dispara, obtiene, envía o procesa datos, controla el camino o conecta un servicio"},{"term":"disparador (trigger)","definition":"Nodo especial que inicia el flujo; todo flujo de producción necesita al menos uno"},{"term":"ítem","definition":"Unidad de datos que viaja entre nodos: un objeto con un campo json y, opcionalmente, binary; cada nodo ejecuta su operación una vez por ítem"},{"term":"expresión","definition":"Código entre llaves dobles, como {{ $json.body.cliente }}, que n8n evalúa para leer o calcular un dato"},{"term":"ejecución","definition":"Una corrida del flujo, con la entrada y la salida de cada nodo; solo las de producción cuentan para la cuota de un plan de Cloud"},{"term":"publicar","definition":"Fijar una versión del flujo para producción: se registran las URL de producción y corren los horarios y los eventos (antes se decía activar)"},{"term":"datos fijados (pinned data)","definition":"Salida de un nodo que se reutiliza en las pruebas manuales sin llamar a la fuente; sirve solo para desarrollo"},{"term":"URL de prueba y de producción","definition":"Las dos direcciones del nodo Webhook: la de prueba escucha mientras el editor espera un evento y la de producción se registra al publicar"},{"term":"credencial","definition":"Autorización guardada para que un flujo se conecte a un servicio; n8n la cifra con una clave antes de guardarla"},{"term":"N8N_ENCRYPTION_KEY","definition":"Variable que fija la clave con que n8n cifra las credenciales; si se pierde, no se pueden descifrar"},{"term":"Retry On Fail","definition":"Ajuste de un nodo que reintenta si falla, con Max Tries y Wait Between Tries; la documentación fija un máximo de cinco intentos y 5.000 milisegundos entre ellos"},{"term":"flujo de errores (error workflow)","definition":"Flujo aparte que se ejecuta cuando otro falla y que empieza con un Error Trigger; solo se dispara con fallos de producción"},{"term":"Stop and Error","definition":"Nodo que provoca un fallo deliberado y dispara el flujo de errores, con un mensaje propio"},{"term":"task runner","definition":"Proceso aparte que ejecuta el JavaScript y el Python del nodo Code; es la capa de aislamiento entre ese código y n8n"},{"term":"CVE y CVSS","definition":"Identificador público de una vulnerabilidad y su puntaje de gravedad, de 0 a 10"},{"term":"mínimo privilegio","definition":"Principio por el cual cada usuario o proceso recibe solo el acceso que su tarea necesita"},{"term":"redacción de datos de ejecución","definition":"Función de Enterprise que oculta la entrada y la salida de los nodos en las ejecuciones, conservando los metadatos"}]</script>
 </div>
-<div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+<div class="chapter-footer" data-nosnippet data-tts-skip="true">
+  <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
+    <span class="tts-icon" aria-hidden="true"></span>
+    <span>Escuchar sección</span>
+  </button>
+  <button type="button" class="chapter-read-btn" data-chapter-read="w11-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -344,137 +950,193 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
   <details class="quiz-item" data-quiz-id="w11-q1">
-    <summary>Pregunta 1: ¿Qué diferencia hay entre n8n Cloud y la Community Edition, y qué responsabilidad asumes en cada caso?</summary>
+    <summary>Pregunta 1: ¿Qué diferencia hay entre n8n Cloud, la Community Edition de instalación propia y las ediciones de pago de instalación propia, y qué ejecuciones cuentan para la cuota de un plan de Cloud?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w11-q1" data-quiz-num="1">Ir a repasar (§2.2 Planes, precios y prueba)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Distingue n8n Cloud (administrado por n8n), la Community de instalación propia (gratis, con la seguridad y las actualizaciones a tu cargo) y Business o Enterprise de instalación propia (de pago, con SSO, entornos y proyectos).</li><li>Explica que solo las ejecuciones de producción cuentan para la cuota del plan, no las pruebas manuales, y que en Starter y Pro los pasos por flujo son ilimitados.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q2">
-    <summary>Pregunta 2: ¿Cómo cobra n8n Cloud y en qué se diferencia de Make?</summary>
+    <summary>Pregunta 2: ¿Qué permite y qué limita la licencia de uso sostenible (fair-code) de n8n, y qué debes tener presente para instalar con npm o con Docker, incluida la versión 3.x?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-3" data-quiz-review="w11-q2" data-quiz-num="2">Ir a repasar (§2.3 Instalación local y versión actual)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Resume los límites de la licencia de uso sostenible (fair-code): uso interno del negocio o personal no comercial, distribución a terceros solo gratis y sin fines comerciales, y avisos de licencia intactos.</li><li>Indica que npm exige Node.js entre 20.19 y 24.x, que las versiones 3.0 y posteriores no se publican en npm (se usa Docker o la instalación de una línea), y que Docker monta el volumen n8n_data y publica el puerto 5678.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q3">
-    <summary>Pregunta 3: Explica qué es un ítem y por qué un nodo puede ejecutarse varias veces.</summary>
+    <summary>Pregunta 3: Si un nodo recibe tres ítems desde un Webhook, ¿cuántas veces ejecuta su operación, cómo lees el campo monto y para qué sirven y qué límites tienen los datos fijados?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w11-q3" data-quiz-num="3">Ir a repasar (§3.2 Ítems: los datos que viajan entre nodos)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Responde que el nodo ejecuta su operación una vez por ítem (tres veces) y que cada ítem es un objeto con json y, opcionalmente, binary.</li><li>Lee el monto con $json.body.monto cuando el dato llega por un Webhook, y recuerda que los datos fijados sirven solo para desarrollo, no para producción.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q4">
-    <summary>Pregunta 4: ¿Por qué una credencial debe tener permisos mínimos?</summary>
+    <summary>Pregunta 4: ¿Cuál es la diferencia entre la URL de prueba y la URL de producción del nodo Webhook, y qué pasa si el emisor queda apuntando a la de prueba?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w11-q4" data-quiz-num="4">Ir a repasar (§4.1 El nodo Webhook y sus dos direcciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Explica que la URL de prueba se registra al escuchar un evento de prueba y muestra los datos en el editor, mientras la de producción se registra al publicar y sus ejecuciones se ven en Executions.</li><li>Concluye que, si el emisor sigue apuntando a la URL de prueba, no llega nada cuando el editor no está escuchando; el Form Trigger sigue la misma lógica.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q5">
-    <summary>Pregunta 5: ¿Cuál es la diferencia entre la URL de prueba y la de producción de un webhook?</summary>
+    <summary>Pregunta 5: ¿Qué opciones de autenticación y de exposición tiene el nodo Webhook, y qué se sabe (y qué no) sobre validar una firma HMAC en n8n?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w11-q5" data-quiz-num="5">Ir a repasar (§4.2 Autenticación y exposición)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nombra las opciones de autenticación (Basic, Header, JWT, n8n User Auth o ninguna) y la lista de IP permitidas, cuyas demás direcciones reciben un 403, y recuerda que la checklist exige autenticación en todo webhook con entrada externa.</li><li>Declara que la página del nodo no menciona firmas HMAC, así que no se afirma cómo validarlas, y que el túnel de n8n es solo para desarrollo local: no se expone n8n directamente a Internet.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q6">
-    <summary>Pregunta 6: ¿Qué opciones de autenticación tiene el nodo Webhook?</summary>
+    <summary>Pregunta 6: ¿Cómo protege n8n las credenciales, qué papel cumple N8N_ENCRYPTION_KEY y qué debes revisar antes de compartir un flujo exportado?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w11-q6" data-quiz-num="6">Ir a repasar (§5.2 Cifrado y respaldo de la clave)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Explica que n8n genera una clave aleatoria en el primer arranque, la guarda en ~/.n8n y cifra con ella las credenciales; que N8N_ENCRYPTION_KEY la fija; que si se pierde no se descifran y que no se cambia en una base existente.</li><li>Señala que el JSON exportado incluye nombres e ID de credenciales, no secretos, pero que un HTTP Request importado desde cURL puede traer cabeceras de autenticación, y que --decrypted entrega las credenciales en texto plano.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q7">
-    <summary>Pregunta 7: Describe tres formas de manejar errores en n8n y cuándo usar cada una.</summary>
+    <summary>Pregunta 7: Describe las formas de manejar errores en n8n (reintento, On Error, flujo de errores y Stop and Error), cuándo usar cada una y cuándo se dispara el Error Trigger.</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w11-q7" data-quiz-num="7">Ir a repasar (§6.2 Flujo de errores y Stop and Error)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Describe Retry On Fail (máximo cinco intentos y 5.000 milisegundos entre ellos), las tres opciones de On Error y Stop and Error, con un uso para cada una.</li><li>Explica que el Error Trigger solo se dispara con fallos de ejecuciones automáticas de producción, que su flujo debe estar publicado y que recibe datos de execution, workflow o trigger.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q8">
-    <summary>Pregunta 8: ¿Qué es un flujo de errores y qué información recibe?</summary>
+    <summary>Pregunta 8: ¿Qué fue Ni8mare (CVE-2026-21858), qué versiones afectó y qué recomienda el aviso, y qué medidas de endurecimiento pide la documentación para una instalación propia?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-1" data-quiz-review="w11-q8" data-quiz-num="8">Ir a repasar (§7.1 Vulnerabilidades críticas de 2026)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Identifica Ni8mare (CVE-2026-21858, CVSS 10,0) como acceso a archivos mediante flujos con formularios, que afecta desde la 1.65.0 hasta antes de la 1.121.0, y que la mitigación temporal es restringir los endpoints públicos de webhooks y formularios.</li><li>Enumera medidas de endurecimiento de la documentación: clave de cifrado fuerte, SSO y 2FA, TLS en proxy inverso, no exponer n8n a Internet, NODES_EXCLUDE, autenticación en webhooks, task runners endurecidos y retención de ejecuciones.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q9">
-    <summary>Pregunta 9: ¿Qué fue Ni8mare y qué había que hacer?</summary>
+    <summary>Pregunta 9: Antes de entregar tu flujo en n8n con datos ficticios, ¿qué verificaciones de seguridad, de diseño de errores y de evidencia debes comprobar?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-8-3" data-quiz-review="w11-q9" data-quiz-num="9">Ir a repasar (§8.3 Revisión de riesgos y evidencia)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Comprueba la higiene: computador personal, datos ficticios, webhook autenticado, URL de producción no compartida, credenciales con permisos mínimos y ningún secreto en los nodos ni en el JSON exportado.</li><li>Verifica la resiliencia y la evidencia: cuatro pruebas (una fallida), reintento, salida de error y flujo de errores publicado, con capturas y la lista de revisión guardadas en portafolio/semana-11/.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w11-q10">
-    <summary>Pregunta 10: Diseña en voz alta el manejo de errores de un flujo que llama a una API pública cada mañana.</summary>
+    <summary>Pregunta 10: Si alguien propone pasar un flujo de n8n a producción con datos de clientes, ¿qué preguntas de gobierno harías y qué dice, en términos generales, la Ley 21.719?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w11-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-9-3" data-quiz-review="w11-q10" data-quiz-num="10">Ir a repasar (§9.3 Inventario, aprobaciones y producción)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Plantea las preguntas de datos (qué entra, dónde se guarda y por cuánto tiempo), de mantención (quién actualiza y asegura) y de licencia (qué funciones de gobierno son de pago), y deja la decisión a tecnología, seguridad y cumplimiento.</li><li>Relaciona la Ley 21.719, vigente desde el 15-10-2027 según la Ley 21.855, con el encargado de tratamiento (art. 15 bis), la seguridad y el reporte, y la transferencia internacional (art. 27), sin afirmar que n8n la cumpla.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
-<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading">
+<section class="study-chapter tutor-box" id="tutor" aria-labelledby="tutor-heading" data-nosnippet data-tts-skip="true">
   <div class="section-head-row">
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w11">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 11 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w11" class="prompt-pre"><code>Ya leí el apunte de la semana 11: Automatización II. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en el manejo de errores y en la seguridad de una instalación propia, que es brecha de mi diagnóstico partir desde cero en n8n. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 11 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo en n8n con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8.</p>
+  <pre id="prompt-w11" class="prompt-pre"><code>Eres mi tutor de la semana 11 (Automatización II: n8n I, con nodos, ítems, credenciales, disparadores, webhooks y manejo de errores). Ya leí el apunte e hice la autoevaluación. Antes de empezar, reverifica las fuentes y herramientas del apunte (versión verificada el 07-12-2026) y dime qué cambió en n8n: versión vigente, planes y precios, instalación con npm o Docker y avisos de seguridad nuevos. Hazme 5 preguntas de comprobación, una a la vez, sin pistas. Si mi respuesta queda incompleta, profundiza solo en ese punto sin darme la respuesta. Insiste en dos brechas de mi diagnóstico: n8n desde cero (ítems, y la URL de prueba frente a la de producción) y API frente a webhook y JSON. Termina señalando 3 brechas detectadas y cómo cerrarlas antes del entregable.
+
+Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios y cuentas de prueba, nunca con cuentas reales ni en el equipo del banco. El entregable es un flujo en n8n con datos ficticios (recibe un aviso por un webhook autenticado, lo valida, lo transforma y escribe en una planilla de prueba o avisa), con reintento, salida de error y flujo de errores, más su revisión de riesgos, guardado en portafolio/semana-11/ y evaluado con la rúbrica del capítulo 8.
+
+Cuando yo diga que cerramos la semana, hazme el quiz de cierre de 6 preguntas, una a la vez y sin pistas: 3 sobre la semana 11 (una de webhooks, una de manejo de errores y una de credenciales o seguridad), 2 de semanas anteriores (una de la semana 10, por ejemplo 401 frente a 403, idempotencia o firma HMAC, y otra de la semana 8 o 9, por ejemplo permisos frente a sandbox o casos de prueba) y 1 de aplicación a un caso nuevo que no esté en el apunte. Después entrégame el bloque de bitácora con lo logrado y las brechas que sigan abiertas.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> un flujo en n8n con datos ficticios, que reciba datos por un webhook autenticado, los transforme y los escriba en una planilla personal, con manejo de errores completo (reintento, salida de error y flujo de errores que te avise). Incluye la captura del flujo, una ejecución exitosa y una fallida, y su revisión de riesgos, en especial credenciales y exposición del webhook.</p>
+
 </section>
-<section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
+<section class="study-chapter refs" id="fuentes" data-nosnippet data-tts-skip="true"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Leer, en la documentación de n8n, las páginas de nodos y del nodo Webhook.</p><ul><li><a href="https://docs.n8n.io/workflows/components/nodes/">n8n. Work with nodes. Inglés.</a></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n. Webhook node. Inglés.</a></li></ul></li>
-<li><p>Leer la página de manejo de errores de n8n.</p><ul><li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a></li></ul></li>
-<li><p>Hacer el primer curso de la academia de n8n (N8N101) y leer el resumen de Rapid7 sobre las vulnerabilidades de 2026.</p><ul><li><a href="https://learn.n8n.io/">n8n Academy. Cursos N8N101, N8N102 y N8N103. Inglés.</a></li><li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (8-01-2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>n8n. Elegir cómo usar n8n, licencia de uso sostenible y precios. Documentación de n8n. Inglés. Qué es n8n, sus ediciones, la licencia y los planes. Base del capítulo 2.</p><ul><li><a href="https://docs.n8n.io/choose-how-to-use-n8n">Elegir cómo usar n8n</a></li><li><a href="https://docs.n8n.io/n8n-community-license/community-license">Licencia de uso sostenible</a></li><li><a href="https://n8n.io/pricing/">Planes y precios</a></li></ul></li>
+<li><p>n8n. Nodos, estructura de datos y expresiones. Documentación de n8n. Inglés. Cómo viajan los ítems y cómo se leen. Base del capítulo 3.</p><ul><li><a href="https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes">Nodos</a></li><li><a href="https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure">Estructura de datos</a></li><li><a href="https://docs.n8n.io/build/work-with-data/transform-data/expressions-for-data-transformation">Expresiones</a></li></ul></li>
+<li><p>n8n. Nodo Webhook y credenciales. Documentación de n8n. Inglés. URL de prueba y de producción, autenticación, modos de respuesta y cifrado de credenciales. Base de los capítulos 4 y 5.</p><ul><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook">Nodo Webhook</a></li><li><a href="https://docs.n8n.io/build/understand-workflows/create-and-edit-credentials">Crear y editar credenciales</a></li></ul></li>
+<li><p>n8n. Manejo de errores y Error Trigger. Documentación de n8n. Inglés. Reintentos, salidas de error y flujos de errores. Base del capítulo 6.</p><ul><li><a href="https://docs.n8n.io/build/flow-logic/handle-errors-gracefully">Manejo de errores</a></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger">Error Trigger</a></li></ul></li>
+<li><p>n8n. Lista de verificación de seguridad y aviso de Ni8mare. Documentación de n8n y GitHub. Inglés. Endurecimiento de una instalación propia y una vulnerabilidad crítica real. Base del capítulo 7.</p><ul><li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist">Lista de verificación de seguridad</a></li><li><a href="https://github.com/advisories/GHSA-v4pr-fm98-w9pg">Aviso de Ni8mare</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana11_AutomatizacionII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana11_AutomatizacionII_20261207.docx · Enlaces verificados el 07-12-2026 · Documentación oficial, avisos de seguridad y normativa verificados el 07-12-2026</p>
+<p>Recursos verificados en internet el 07-12-2026: documentación oficial de n8n, avisos de seguridad, cursos de la n8n Academy, videos y normas chilenas. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto queda para profundizar.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w11" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -483,42 +1145,100 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Documentación oficial de n8n <span class="bib-count">(7)</span></summary>
+    <summary>Videos <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://docs.n8n.io/">n8n. Documentación: inicio. Inglés.</a><p>Qué es n8n, licencia y formas de instalarlo. Base de la sección 2.</p></li>
-  <li><a href="https://docs.n8n.io/workflows/components/nodes/">n8n. Work with nodes. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Tipos de nodos y configuración de reintentos y errores. Base de las secciones 3 y 5.</p></li>
-  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n. Webhook node. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. URLs de prueba y producción, autenticación y modos de respuesta. Base de la sección 4.</p></li>
-  <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n. Handling errors. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Flujos de errores, Error Trigger y Stop and Error. Base de la sección 5.</p></li>
-  <li><a href="https://docs.n8n.io/credentials/">n8n. Credentials. Inglés.</a><p>Índice de guías para autenticar cada nodo. Complementa la sección 3.1.</p></li>
-  <li><a href="https://docs.n8n.io/hosting/securing/overview/">n8n. Securing n8n. Inglés.</a><p>Recomendaciones de seguridad para instalaciones propias. Base de la sección 6.</p></li>
-  <li><a href="https://n8n.io/pricing/">n8n. Pricing. Inglés.</a><p>Planes por ejecuciones y límites de la prueba. Complementa la sección 2.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=0BzaIm7Fwyo">Build your first workflow</a> <span class="bib-tag">Video en la lectura</span><p>audio en inglés según su título y su canal; es un tutorial para armar un primer flujo en n8n. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: se publicó el 30-10-2026, pero la interfaz de n8n cambia seguido.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=tb9kUgOfHCw">Super powers of the Webhook node - Ben Hesseldieck</a> <span class="bib-tag">Video en la lectura</span><p>audio en inglés según su título y su canal; trata del nodo Webhook y, según su título, de sus rutas dinámicas. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2021 y la interfaz pudo haber cambiado; hoy la documentación habla de publicar donde antes decía activar.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=c1sIl4_wCVQ">How to set up an error workflow in n8n</a> <span class="bib-tag">Video en la lectura</span><p>audio en inglés según su título y su canal; muestra cómo configurar un flujo de errores. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. Ojo: es de 2022 y la interfaz pudo haber cambiado.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=O1ZOvWV7spk">Let&#39;s Build an AI Agent (n8n Agents Course 1/7)</a> <span class="bib-tag">Video en la lectura</span><p>adelanto opcional de la semana 12: primer video de un curso de siete del canal oficial, publicado en noviembre de 2026. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla ni si tiene subtítulos en español; no encontré un video en español del canal oficial. No lo necesitas para el entregable de esta semana.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Cursos <span class="bib-count">(1)</span></summary>
+    <summary>N8N: USO, LICENCIA Y PRECIOS <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.n8n.io/">n8n Academy. Cursos N8N101, N8N102 y N8N103. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Ruta oficial de aprendizaje, desde el primer flujo hasta IA y pruebas. Complementa todo el apunte.</p></li>
+  <li><a href="https://docs.n8n.io/choose-how-to-use-n8n">n8n. Choose how to use n8n y Compare editions. Documentación de n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cloud, Community, Business y Enterprise, y qué funciones son solo de pago. Complementa el capítulo 2. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/community-edition-features">https://docs.n8n.io/deploy/host-n8n/community-edition-features</a></p></li>
+  <li><a href="https://docs.n8n.io/n8n-community-license/community-license">n8n. Community license y LICENSE.md del repositorio. Documentación de n8n y GitHub. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Licencia de uso sostenible (fair-code), su alcance y los 30 días para corregir un incumplimiento. Capítulos 2 y 9. Verificado el 07-12-2026.</p><p><a href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md">https://github.com/n8n-io/n8n/blob/master/LICENSE.md</a></p></li>
+  <li><a href="https://n8n.io/pricing/">n8n. Plans and Pricing y Try free then choose a plan. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Precios en euros, ejecuciones por plan y condiciones de la prueba gratuita; cambian seguido. Capítulo 2. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial">https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Seguridad <span class="bib-count">(2)</span></summary>
+    <summary>N8N: INSTALACIÓN Y VERSIONES <span class="bib-count">(2)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (8-01-2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Las vulnerabilidades críticas de comienzos de 2026, versiones afectadas y qué hacer. Base de la sección 6.</p></li>
-  <li><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-011/">Cyber Security Agency of Singapore (6-02-2026). Critical vulnerability in n8n platform (AL-2026-011). Inglés.</a><p>Aviso oficial sobre CVE-2026-25049 y medidas temporales. Complementa la sección 6.</p></li>
+  <li><a href="https://docs.n8n.io/hosting/installation/npm/">n8n. Install with npm e Install with Docker. Documentación de n8n. Inglés.</a><p>Node.js 20.19 a 24.x, la 3.x fuera de npm, el túnel solo para desarrollo, la imagen n8nio/n8n y el volumen n8n_data. Capítulos 2 y 4. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm">https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm</a></p><p><a href="https://docs.n8n.io/hosting/installation/docker/">https://docs.n8n.io/hosting/installation/docker/</a></p></li>
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment">n8n. Deployment (variables de entorno), Release notes y Releases en GitHub. Inglés.</a><p>Puerto y protocolo por defecto, versionado semántico y versiones vigentes al 07-12-2026. Capítulo 2. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/changelog/release-notes">https://docs.n8n.io/changelog/release-notes</a></p><p><a href="https://github.com/n8n-io/n8n/releases">https://github.com/n8n-io/n8n/releases</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Repaso de la semana 10 <span class="bib-count">(2)</span></summary>
+    <summary>N8N: NODOS, DATOS Y CREDENCIALES <span class="bib-count">(6)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://docs.github.com/es/webhooks/about-webhooks">GitHub Docs. Acerca de webhooks. Español.</a><p>Webhook frente a sondeo, aplicado al nodo Webhook. Complementa la sección 4.</p></li>
-  <li><a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/JSON">MDN Web Docs. Trabajar con JSON. Español.</a><p>Cómo leer los ítems que pasan entre nodos. Complementa la sección 3.</p></li>
+  <li><a href="https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes">n8n. Work with nodes, Understand executions y Save and publish workflows. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Nodos, ejecuciones manuales y de producción, guardado y publicación. Capítulo 3. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/build/understand-workflows/understand-executions">https://docs.n8n.io/build/understand-workflows/understand-executions</a></p><p><a href="https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows">https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows</a></p></li>
+  <li><a href="https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure">n8n. Understand n8n&#39;s data structure, Expressions for data transformation y Expression reference. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Ítems, json y binary, expresiones y variables como $json y $execution.mode. Capítulo 3. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/build/work-with-data/transform-data/expressions-for-data-transformation">https://docs.n8n.io/build/work-with-data/transform-data/expressions-for-data-transformation</a></p><p><a href="https://docs.n8n.io/build/work-with-data/transform-data/expression-reference">https://docs.n8n.io/build/work-with-data/transform-data/expression-reference</a></p></li>
+  <li><a href="https://docs.n8n.io/build/work-with-data/pin-and-mock-data">n8n. Pin and mock data y Configure workflow settings. Inglés.</a><p>Datos fijados y ajustes del flujo: zona horaria, orden de ejecución y flujo de errores. Capítulo 3. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/build/manage-workflows/configure-workflow-settings">https://docs.n8n.io/build/manage-workflows/configure-workflow-settings</a></p></li>
+  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set">n8n. Nodos Edit Fields, If, Switch, Merge, Loop Over Items, HTTP Request, Code y Wait. Inglés.</a><p>Una página por cada nodo de uso diario. Capítulo 3. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.splitinbatches</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait</a></p></li>
+  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger">n8n. Nodos Manual Trigger, Schedule Trigger y Form Trigger. Inglés.</a><p>Otros disparadores y sus URL de prueba y de producción. Capítulos 3 y 4. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger</a></p></li>
+  <li><a href="https://docs.n8n.io/build/understand-workflows/create-and-edit-credentials">n8n. Create and edit credentials, Set a custom encryption key, Export and import y Use the command line. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Creación de credenciales, clave de cifrado, qué sale al exportar y la opción --decrypted. Capítulo 5. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key">https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key</a></p><p><a href="https://docs.n8n.io/build/manage-workflows/export-and-import">https://docs.n8n.io/build/manage-workflows/export-and-import</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line">https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>N8N: WEBHOOKS Y ERRORES <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook">n8n. Webhook node. Documentación de n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Métodos, URL de prueba y de producción, autenticación, modos de respuesta y opciones. Esencial para el capítulo 4. Verificado el 07-12-2026.</p></li>
+  <li><a href="https://docs.n8n.io/build/flow-logic/handle-errors-gracefully">n8n. Handle errors gracefully y Error Trigger. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Flujos de errores, Error Trigger, Stop and Error y opciones On Error. Esencial para el capítulo 6. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger</a></p></li>
+  <li><a href="https://docs.n8n.io/integrations/builtin/handle-rate-limits">n8n. Handle rate limits y propuesta 39667 en GitHub. Inglés.</a><p>Límites de Retry On Fail y una propuesta de subirlos que quedó cerrada sin fusionar. Capítulo 6. Verificado el 07-12-2026.</p><p><a href="https://github.com/n8n-io/n8n/pull/39667">https://github.com/n8n-io/n8n/pull/39667</a></p></li>
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions">n8n. Variables de entorno de ejecuciones. Inglés.</a><p>Retención, guardado de errores y límites de tiempo. Capítulos 6 y 7. Verificado el 07-12-2026.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>N8N: SEGURIDAD <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security">n8n. Securing n8n, Security checklist for production y variables de seguridad y de nodos. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Endurecimiento de una instalación propia y valores por defecto de las variables. Esencial para el capítulo 7. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist">https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security">https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes">https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes</a></p></li>
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners">n8n. Task runners: Set up, Harden y variables. Inglés.</a><p>Aislamiento del nodo Code y su endurecimiento en producción. Capítulo 7. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/harden-task-runners">https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/harden-task-runners</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners">https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/task-runners</a></p></li>
+  <li><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry">n8n. Control telemetry, Isolate n8n, Redact execution data y Run security audits. Inglés.</a><p>Telemetría, aislamiento, redacción de datos de ejecución y auditorías. Capítulo 7. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n">https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/redact-execution-data">https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/redact-execution-data</a></p><p><a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/run-security-audits">https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/run-security-audits</a></p></li>
+  <li><a href="https://github.com/advisories/GHSA-v4pr-fm98-w9pg">GitHub Advisory Database. Avisos de Ni8mare, N8scape, CVE-2026-25049 y CVE-2026-42231, y listado de avisos de n8n. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Versiones afectadas, versiones corregidas y mitigaciones. Capítulo 7. Verificado el 07-12-2026.</p><p><a href="https://github.com/advisories/GHSA-62r4-hw23-cc8v">https://github.com/advisories/GHSA-62r4-hw23-cc8v</a></p><p><a href="https://github.com/advisories/GHSA-6cqr-8cfr-67f8">https://github.com/advisories/GHSA-6cqr-8cfr-67f8</a></p><p><a href="https://github.com/advisories/GHSA-q5f4-99jv-pgg5">https://github.com/advisories/GHSA-q5f4-99jv-pgg5</a></p><p><a href="https://github.com/n8n-io/n8n/security/advisories">https://github.com/n8n-io/n8n/security/advisories</a></p></li>
+  <li><a href="https://www.rapid7.com/blog/post/etr-ni8mare-n8scape-flaws-multiple-critical-vulnerabilities-affecting-n8n/">Rapid7 (enero de 2026). Ni8mare and N8scape flaws among multiple critical vulnerabilities affecting n8n. Inglés.</a><p>Resumen de las vulnerabilidades críticas de comienzos de 2026 y recomendación de actualizar. Capítulo 7. Verificado el 07-12-2026.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>CURSOS Y COMUNIDAD <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.n8n.io/courses">n8n Academy. Cursos y rutas de aprendizaje. Inglés.</a><p>Cursos con ejercicios, quizzes, examen final, insignias y certificado (70 % para aprobar). Listados el 07-12-2026: Essentials: Your First Workflows (N8N101), Integrations: APIs &amp; Connected Workflows (N8N102), In Practice: AI, Testing &amp; Best Practices (N8N103), n8n Quickstart (QS101) e Introduction to Agents (AI201). Complementa todo el apunte. Verificado el 07-12-2026.</p><p><a href="https://docs.n8n.io/learning-paths">https://docs.n8n.io/learning-paths</a></p></li>
+  <li><a href="https://docs.n8n.io/build/ways-of-building-workflows/use-templates">n8n. Use templates, galería de flujos y foro de la comunidad. Inglés.</a><p>Plantillas y foro oficiales; su contenido no se analizó, así que revisa cada plantilla antes de ejecutarla y úsala solo con datos ficticios. Verificado el 07-12-2026.</p><p><a href="https://n8n.io/workflows/">https://n8n.io/workflows/</a></p><p><a href="https://community.n8n.io/">https://community.n8n.io/</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>SEGURIDAD GENERAL Y NORMATIVA CHILENA <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP. Secrets Management Cheat Sheet. Inglés.</a><p>Centralizar, rotar y no registrar secretos. Capítulo 5. Verificado el 07-12-2026.</p></li>
+  <li><a href="https://csrc.nist.gov/glossary/term/least_privilege">NIST. Least Privilege (Glosario CSRC). Inglés.</a><p>Definición de mínimo privilegio para usuarios y procesos. Capítulo 5. Verificado el 07-12-2026.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719 (publicada el 13-12-2024; vigencia 15-10-2027). Español.</a><p>Regula la protección y el tratamiento de datos personales, encargado de tratamiento (art. 15 bis), seguridad y reporte de vulneraciones (art. 14 quinquies y 14 sexies) y transferencia internacional (art. 27). Capítulo 9. Verificado el 07-12-2026.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Diario Oficial de la República de Chile. Ley 21.855 (23-11-2026). Español.</a><p>Fija el 15 de octubre de 2027 como fecha de entrada en vigencia de la Ley 21.719. Capítulo 9. Verificado el 07-12-2026.</p></li>
+  <li><a href="https://www.cmfchile.cl/portal/prensa/625/w4-article-109289.html">CMF. Consulta pública sobre modificación al Capítulo 20-7 de la RAN (07-04-2026) e Informe Normativo (04-2026). Español.</a><p>Propuesta de modificación sobre externalización en bancos (en consulta; revisar si fue aprobada) e informe que plantea que externalizar cede cierto control pero no la responsabilidad. Capítulo 9. Verificado el 07-12-2026.</p><p><a href="https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1">https://www.cmfchile.cl/institucional/legislacion_normativa/normativa_tramite_ver_archivo.php?id=2026040763&amp;seq=1</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>REPASO DE LA SEMANA 10 <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods">IETF. RFC 9110: HTTP Semantics (sección Idempotent Methods, 06-2022) y RFC 8259: JSON (12-2017). Inglés.</a><p>Idempotencia de los métodos HTTP y reglas de JSON. Capítulos 3, 4 y 6. Verificado el 07-12-2026.</p><p><a href="https://www.rfc-editor.org/rfc/rfc8259.html">https://www.rfc-editor.org/rfc/rfc8259.html</a></p></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401">MDN Web Docs. Códigos 401, 403 y 429, y encabezado Retry-After. Documentación de MDN. Inglés.</a><p>Cómo distinguir fallos de credenciales, de permisos y de limitación de tasa. Capítulos 4 y 6. Verificado el 07-12-2026.</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403</a></p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429</a></p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After</a></p></li>
+  <li><a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">GitHub Docs, Stripe Docs y Slack Docs. Validación de webhooks, eventos y verificación de solicitudes. Inglés.</a><p>Firma HMAC, plazos de respuesta y reintentos de los emisores. Capítulo 4. Verificado el 07-12-2026.</p><p><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks</a></p><p><a href="https://docs.stripe.com/webhooks">https://docs.stripe.com/webhooks</a></p><p><a href="https://docs.slack.dev/authentication/verifying-requests-from-slack">https://docs.slack.dev/authentication/verifying-requests-from-slack</a></p><p><a href="https://docs.slack.dev/apis/events-api/">https://docs.slack.dev/apis/events-api/</a></p></li>
+  <li><a href="https://api-security.owasp.org/editions/2023/en/0x11-t10">OWASP. OWASP API Security Top 10 2023. Inglés.</a><p>Los diez riesgos principales de seguridad en APIs, entre ellos autenticación rota y consumo sin límites. Capítulo 5. Verificado el 07-12-2026.</p></li>
       </ul>
     </div>
   </details>
@@ -527,22 +1247,22 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Disparador</li>
-            <li>Validación de datos</li>
-            <li>Acción</li>
-            <li>Registro o flujo de error</li>
+            <li>Disparador autenticado</li>
+            <li>Ítems y validación</li>
+            <li>Acción con credencial</li>
+            <li>Salida de error y aviso</li>
           </ol>
         </section>
 <section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
           <h2>Banca y gestión de iniciativas</h2>
-          <p>El flujo ficticio crea una entrada en una tabla de prueba y falla antes de confirmar. En la siguiente ejecución busca el identificador existente y evita duplicar la entrada.</p>
+          <p>Una solicitud ficticia de Camila Rojas llega al webhook de producción del Banco Andino (ficticio). La planilla de prueba responde con un error pasajero, el flujo reintenta y, si persiste, el ítem sale por la salida de error. El flujo de errores avisa a la analista con el enlace a la ejecución.</p>
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>La idempotencia permite reintentar sin repetir el efecto. Diseñarla es más seguro que borrar manualmente casos duplicados.</p>
+          <p>Un flujo que falla en silencio es peor que no tener flujo. En n8n, la URL de prueba sirve para construir y la de producción para operar; las credenciales y los datos de las ejecuciones son responsabilidad de quien instala.</p>
         </section>
-<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="11">
+<section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="11" data-nosnippet data-tts-skip="true">
   <h2 id="ciclo-heading">Seguimiento de la semana 11</h2>
   <progress class="week-progress-bar" max="6" value="0" aria-labelledby="ciclo-heading"></progress>
   <p class="progress-meta" data-week-progress-label role="status" aria-live="polite">0 de 6 pasos completados</p>
@@ -555,12 +1275,13 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+    </article>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-10.html"><small>Semana 10</small>APIs, webhooks, JSON y Make</a>
       <a href="semana-12.html"><small>Semana 12</small>n8n II con IA y Botpress</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>
-  </article>
+  </div>
 </div>
   </main>
   <footer class="site-footer">

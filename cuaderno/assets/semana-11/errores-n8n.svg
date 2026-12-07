@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 716" role="img" aria-labelledby="t-e11 d-e11">
+  <title id="t-e11">Reintentos, salidas y flujo de errores en n8n</title>
+  <desc id="d-e11">El nodo puede reintentar y tiene una salida normal y otra de error. Si la rama de error llega a Stop and Error, la ejecución falla y el flujo de errores configurado se inicia con Error Trigger para enviar un aviso.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 36px Georgia, "Times New Roman", serif; }
+      .label { font-size: 27px; }
+      .sub { font-size: 24px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="620" height="716" rx="16"/>
+
+  <text class="kicker" x="32" y="48">SEMANA 11 · ERRORES</text>
+  <text class="heading" x="32" y="95">Qué pasa si falla un nodo</text>
+
+  <rect class="card" x="32" y="130" width="556" height="332" rx="14"/>
+  <text class="kicker" x="55" y="171">FLUJO PRINCIPAL</text>
+
+  <path class="track" d="M 225 275 H 321" marker-end="url(#next)"/>
+  <path class="track" d="M 187 250 V 220 H 103 V 243" marker-end="url(#next)"/>
+  <text class="sub" x="210" y="227">Reintento</text>
+  <path class="branch" d="M 225 302 H 263 V 385 H 321" marker-end="url(#fail)"/>
+
+  <rect class="panel" x="55" y="250" width="170" height="74" rx="12"/>
+  <text class="label" x="140" y="296" text-anchor="middle">Nodo</text>
+  <rect class="start" x="329" y="248" width="236" height="58" rx="12"/>
+  <text class="label on-teal" x="447" y="286" text-anchor="middle">Salida normal</text>
+  <text class="sub on-warm" x="284" y="350">Salida de error</text>
+  <rect class="warning" x="329" y="359" width="236" height="58" rx="12"/>
+  <text class="label on-warm" x="447" y="397" text-anchor="middle">Stop and Error</text>
+  <path class="branch" d="M 447 417 V 462"/>
+  <text class="sub on-warm" x="420" y="495" text-anchor="end">Ejecución fallida</text>
+
+  <rect class="panel" x="32" y="530" width="556" height="154" rx="14"/>
+  <path class="branch" d="M 447 462 V 515 H 576 V 580 H 165 V 592" marker-end="url(#fail)"/>
+  <text class="kicker" x="55" y="568">FLUJO DE ERRORES</text>
+  <rect class="warning" x="55" y="599" width="220" height="58" rx="12"/>
+  <text class="label on-warm" x="165" y="637" text-anchor="middle">Error Trigger</text>
+  <path class="track" d="M 280 628 H 325" marker-end="url(#next)"/>
+  <rect class="bar" x="333" y="599" width="232" height="58" rx="12"/>
+  <text class="label on-dark" x="449" y="637" text-anchor="middle">Enviar aviso</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 688" role="img" aria-labelledby="t-w11 d-w11">
+  <title id="t-w11">Webhook de prueba y de producción</title>
+  <desc id="d-w11">Una llave acompaña al nodo Webhook, conectado a dos tarjetas. La URL de prueba muestra datos en el editor al pulsar Listen for test event, y la de producción lleva a Executions con el flujo activo.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .card, .panel, .start { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 36px Georgia, "Times New Roman", serif; }
+      .label { font-size: 27px; }
+      .sub { font-size: 24px; font-weight: 400; fill: var(--muted); }
+      .mono { font: 700 24px Consolas, "Courier New", monospace; }
+      .on-teal { fill: var(--deep-teal); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="620" height="688" rx="16"/>
+
+  <text class="kicker" x="32" y="48">SEMANA 11 · WEBHOOK</text>
+  <text class="heading" x="32" y="95">Un nodo, dos URL</text>
+
+  <path class="guide" d="M 253 167 H 321"/>
+  <path class="track" d="M 64 203 V 313 H 91" marker-end="url(#next)"/>
+  <path class="track" d="M 64 313 V 527 H 91" marker-end="url(#next)"/>
+
+  <rect class="start" x="32" y="130" width="221" height="73" rx="12"/>
+  <text class="label on-teal" x="142" y="176" text-anchor="middle">Webhook</text>
+  <rect class="panel" x="321" y="130" width="267" height="73" rx="12"/>
+  <circle class="icon" cx="354" cy="164" r="10"/>
+  <path class="icon" d="M 361 171 L 375 185 M 368 178 L 375 171"/>
+  <text class="label" x="391" y="176">Autenticación</text>
+
+  <rect class="card" x="98" y="231" width="490" height="184" rx="14"/>
+  <text class="label" x="124" y="273">URL de prueba</text>
+  <text class="mono on-teal" x="124" y="311">/webhook-test/aviso</text>
+  <rect class="bar" x="124" y="332" width="328" height="42" rx="10"/>
+  <text class="mono on-dark" x="140" y="360">Listen for test event</text>
+  <text class="sub" x="124" y="401">Ves los datos en el editor.</text>
+
+  <rect class="start" x="98" y="445" width="490" height="211" rx="14"/>
+  <text class="label on-teal" x="124" y="487">URL de producción</text>
+  <text class="mono on-teal" x="124" y="525">/webhook/aviso</text>
+  <text class="sub" x="124" y="568">Solo con el flujo activo.</text>
+  <text class="sub" x="124" y="609">Revisa los datos en <tspan class="label">Executions</tspan>.</text>
+</svg>

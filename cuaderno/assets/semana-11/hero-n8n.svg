@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h11 d-h11">
+  <title id="t-h11">Nodos conectados en n8n</title>
+  <desc id="d-h11">Un disparador conecta con dos nodos de acción. Del primer nodo sale una rama de error, con un reloj y un candado a los lados.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 36px Georgia, "Times New Roman", serif; }
+      .label { font-size: 27px; }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .kicker, .label { font-size: 34px; }
+      .heading { font-size: 46px; }
+      .icon { stroke-width: 4; }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="59">SEMANA 11 · N8N I</text>
+  <text class="heading" x="44" y="113">Automatizar con nodos</text>
+
+  <path class="track" d="M 287 231 H 331" marker-end="url(#next)"/>
+  <path class="track" d="M 583 231 H 627" marker-end="url(#next)"/>
+  <path class="branch" d="M 460 309 V 368" marker-end="url(#fail)"/>
+
+  <rect class="start" x="44" y="153" width="240" height="156" rx="14"/>
+  <rect class="card" x="340" y="153" width="240" height="156" rx="14"/>
+  <rect class="card" x="636" y="153" width="240" height="156" rx="14"/>
+  <path class="icon" d="M 168 174 L 146 206 H 163 L 157 230 L 182 195 H 164 Z"/>
+  <path class="icon" d="M 433 184 H 488 M 433 205 H 488 M 433 226 H 488"/>
+  <circle class="teal" cx="448" cy="184" r="7"/>
+  <circle class="teal" cx="475" cy="205" r="7"/>
+  <circle class="teal" cx="453" cy="226" r="7"/>
+  <rect class="panel" x="725" y="184" width="62" height="44" rx="6"/>
+  <path class="icon" d="M 727 188 L 756 208 L 785 188"/>
+  <text class="label on-teal" x="164" y="277" text-anchor="middle">Disparador</text>
+  <text class="label" x="460" y="277" text-anchor="middle">Transformar</text>
+  <text class="label" x="756" y="277" text-anchor="middle">Enviar aviso</text>
+
+  <path class="guide" d="M 44 473 H 876"/>
+  <circle class="panel" cx="164" cy="411" r="38"/>
+  <path class="icon" d="M 164 389 V 411 L 181 420"/>
+  <rect class="warning" x="340" y="376" width="240" height="70" rx="12"/>
+  <text class="label on-warm" x="460" y="423" text-anchor="middle">Error</text>
+  <circle class="bar" cx="756" cy="411" r="38"/>
+  <path d="M 744 410 V 398 A 12 12 0 0 1 768 398 V 410" fill="none" stroke="var(--bright-mint)" stroke-width="4"/>
+  <rect x="736" y="407" width="40" height="25" rx="5" fill="var(--bright-mint)"/>
+  <path class="icon" d="M 756 417 V 422"/>
+</svg>

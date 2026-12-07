@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 660" role="img" aria-labelledby="t-f11 d-f11">
+  <title id="t-f11">Anatomía de un flujo en n8n</title>
+  <desc id="d-f11">Las flechas conectan un disparador con Edit Fields, IF, HTTP Request y la salida. Una lista de ítems con la clave json acompaña el recorrido y una credencial se conecta a HTTP Request.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .card, .panel, .start { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 36px Georgia, "Times New Roman", serif; }
+      .label { font-size: 27px; }
+      .sub { font-size: 24px; font-weight: 400; fill: var(--muted); }
+      .mono { font: 700 24px Consolas, "Courier New", monospace; }
+      .on-teal { fill: var(--deep-teal); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="620" height="660" rx="16"/>
+
+  <text class="kicker" x="32" y="48">SEMANA 11 · NODOS</text>
+  <text class="heading" x="32" y="95">Anatomía de un flujo</text>
+
+  <path class="track" d="M 158 206 V 236" marker-end="url(#next)"/>
+  <path class="track" d="M 158 315 V 345" marker-end="url(#next)"/>
+  <path class="track" d="M 158 424 V 454" marker-end="url(#next)"/>
+  <path class="track" d="M 158 533 V 563" marker-end="url(#next)"/>
+  <path class="track" d="M 284 385 H 367" marker-end="url(#next)"/>
+  <path class="guide" d="M 158 221 H 319 V 251 H 373 M 284 497 H 373"/>
+  <circle class="teal" cx="158" cy="221" r="5"/>
+  <circle class="teal" cx="290" cy="497" r="5"/>
+
+  <rect class="start" x="32" y="134" width="252" height="72" rx="12"/>
+  <text class="label on-teal" x="158" y="179" text-anchor="middle">Disparador</text>
+  <rect class="card" x="32" y="243" width="252" height="72" rx="12"/>
+  <text class="label" x="158" y="288" text-anchor="middle">Edit Fields</text>
+  <rect class="panel" x="32" y="352" width="252" height="72" rx="12"/>
+  <text class="label" x="158" y="397" text-anchor="middle">IF</text>
+  <text class="sub" x="181" y="448">Verdadero</text>
+  <rect class="card" x="32" y="461" width="252" height="72" rx="12"/>
+  <text class="label" x="158" y="506" text-anchor="middle">HTTP Request</text>
+  <rect class="bar" x="32" y="570" width="252" height="58" rx="12"/>
+  <text class="label on-dark" x="158" y="608" text-anchor="middle">Salida</text>
+
+  <rect class="start" x="373" y="167" width="215" height="159" rx="12"/>
+  <text class="label on-teal" x="480" y="204" text-anchor="middle">ítems</text>
+  <text class="mono" x="395" y="244">[{"json": {}},</text>
+  <text class="mono" x="409" y="277">{"json": {}}]</text>
+  <rect class="panel" x="373" y="352" width="215" height="72" rx="12"/>
+  <text class="label" x="480" y="397" text-anchor="middle">Falso</text>
+
+  <rect class="panel" x="373" y="461" width="215" height="72" rx="12"/>
+  <circle class="icon" cx="405" cy="494" r="8"/>
+  <path class="icon" d="M 411 500 L 423 512 M 417 506 L 423 500"/>
+  <text class="label" x="436" y="506">credencial</text>
+</svg>
