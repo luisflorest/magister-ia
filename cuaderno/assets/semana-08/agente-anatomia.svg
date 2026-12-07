@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-aa d-aa">
+  <title id="t-aa">Anatomía de un agente autónomo: del canal de mensajería a la ejecución con tus permisos</title>
+  <desc id="d-aa">Diagrama de flujo en marfil: de izquierda a derecha, Canal de mensajería conecta con Gateway, este con Modelo y este con Herramientas (ejecución de comandos). A los lados del flujo central aparecen Memoria (archivos) arriba y Skills (de terceros) abajo. Sobre Herramientas, un recuadro rojo-ámbar advierte: Aquí actúa con tus permisos.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-m { fill: #ebe4d6; stroke: #142236; stroke-width: 1.5; }
+      .c-s { fill: #fffdf8; stroke: #9e481a; stroke-width: 1.6; }
+      .c-w { fill: #fff4ec; stroke: #b83b14; stroke-width: 2.4; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .alert-h { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #fffdf8; }
+      .alert-s { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #ffe4d1; }
+      .band { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="42">SEMANA 8 · ANATOMÍA DE OPENCLAW</text>
+  <text class="h1" x="44" y="72">Del mensaje al comando en tu equipo</text>
+  <rect x="708" y="24" width="168" height="36" rx="18" fill="#142236"/>
+  <text class="kicker-m" x="792" y="48" text-anchor="middle">ARQUITECTURA</text>
+
+  <!-- Lateral superior: Memoria (archivos) -->
+  <rect class="c-m" x="258" y="96" width="318" height="64" rx="10"/>
+  <path d="M 274 113 H 288 L 294 119 V 143 H 274 Z" fill="#fffdf8" stroke="#142236" stroke-width="1.4"/>
+  <text class="lbl" x="306" y="124">Memoria (archivos)</text>
+  <text class="sub" x="306" y="147">Archivos del espacio de trabajo</text>
+
+  <!-- Flechas Memoria <-> Gateway / Modelo -->
+  <line x1="339" y1="168" x2="339" y2="184" stroke="#0d736f" stroke-width="2.2"/>
+  <polygon points="334,169 339,161 344,169" fill="#0d736f"/>
+  <polygon points="334,183 339,191 344,183" fill="#0d736f"/>
+  <line x1="515" y1="164" x2="515" y2="184" stroke="#0d736f" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="510,183 515,191 520,183" fill="#0d736f"/>
+
+  <!-- Flujo principal: 1 Canal de mensajería -->
+  <rect class="c-t" x="44" y="194" width="182" height="96" rx="10"/>
+  <text class="lbl-t" x="60" y="224">Canal de</text>
+  <text class="lbl-t" x="60" y="246">mensajería</text>
+  <text class="sub-t" x="60" y="272">Chat conectado</text>
+
+  <line x1="230" y1="242" x2="250" y2="242" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="248,236 256,242 248,248" fill="#0d736f"/>
+
+  <!-- Flujo principal: 2 Gateway -->
+  <rect class="c-n" x="258" y="194" width="162" height="96" rx="10"/>
+  <text class="lbl" x="274" y="224">Gateway</text>
+  <text class="sub" x="274" y="250">Coordina sesión</text>
+  <text class="sub" x="274" y="272">y conexiones</text>
+
+  <line x1="424" y1="242" x2="444" y2="242" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="442,236 450,242 442,248" fill="#0d736f"/>
+
+  <!-- Flujo principal: 3 Modelo -->
+  <rect class="c-n" x="452" y="194" width="162" height="96" rx="10"/>
+  <text class="lbl" x="468" y="224">Modelo</text>
+  <text class="sub" x="468" y="250">Interpreta y</text>
+  <text class="sub" x="468" y="272">elige acciones</text>
+
+  <line x1="618" y1="242" x2="638" y2="242" stroke="#b83b14" stroke-width="2.4"/>
+  <polygon points="636,236 644,242 636,248" fill="#b83b14"/>
+
+  <!-- Flujo principal: 4 Herramientas -->
+  <rect class="c-w" x="646" y="194" width="230" height="96" rx="10"/>
+  <text class="lbl-r" x="662" y="224">Herramientas</text>
+  <text class="sub-r" x="662" y="248">(ejecución de comandos)</text>
+  <text class="sub-r" x="662" y="272">Comandos, archivos y red</text>
+
+  <!-- Lateral inferior: Skills (de terceros) -->
+  <rect class="c-s" x="258" y="322" width="304" height="66" rx="10"/>
+  <rect x="274" y="344" width="18" height="18" rx="3" fill="#f1d9c9" stroke="#9e481a" stroke-width="1.4"/>
+  <text class="lbl-r" x="304" y="350">Skills (de terceros)</text>
+  <text class="sub-r" x="304" y="374">Instrucciones y código externo</text>
+
+  <!-- Flechas Skills -> Gateway / Modelo -->
+  <line x1="339" y1="318" x2="339" y2="300" stroke="#9e481a" stroke-width="2.2"/>
+  <polygon points="334,301 339,293 344,301" fill="#9e481a"/>
+  <line x1="515" y1="318" x2="515" y2="300" stroke="#9e481a" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="510,301 515,293 520,301" fill="#9e481a"/>
+
+  <!-- Marca rojo-ámbar sobre permisos -->
+  <line x1="761" y1="322" x2="761" y2="301" stroke="#b83b14" stroke-width="2.6"/>
+  <polygon points="755,302 761,292 767,302" fill="#b83b14"/>
+  <rect x="592" y="322" width="284" height="66" rx="10" fill="#b83b14" stroke="#7a2409" stroke-width="1.5"/>
+  <rect x="604" y="334" width="6" height="42" rx="3" fill="#ffb36b"/>
+  <text class="alert-h" x="622" y="350">Aquí actúa con tus permisos</text>
+  <text class="alert-s" x="622" y="374">Directo en tu sesión del host</text>
+
+  <rect class="bar" x="44" y="404" width="832" height="42" rx="10"/>
+  <text class="band" x="460" y="431" text-anchor="middle">El Gateway no es el modelo: conecta tus canales, archivos y comandos.</text>
+</svg>

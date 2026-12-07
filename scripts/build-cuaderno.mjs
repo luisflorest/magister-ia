@@ -1031,7 +1031,7 @@ function chapterFooter(week, id, immersive = false) {
 function weekHtml(entry, entries, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
   const { update, history } = edition ?? {};
-  const immersive = number <= 7;
+  const immersive = number <= 8;
   const file = `semana-${week}.html`;
   const context = { week, title, edition, immersive, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h8 d-h8">
+  <title id="t-h8">Un agente autónomo conectado por un Gateway local, con límites y apagado a mano</title>
+  <desc id="d-h8">Ilustración editorial en marfil, azul marino, verde petróleo y terracota: una persona sentada frente a una mesa donde un servidor pequeño actúa como Gateway conectado a burbujas de mensajería y a un modelo de inteligencia artificial. A la derecha, en un panel aparte, un interruptor de apagado y un candado recuerdan los límites y el corte rápido bajo control humano.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .ink { fill: #142236; }
+      .limb { stroke: #142236; stroke-linecap: round; fill: none; }
+      .chair { fill: #ebe4d6; stroke: #142236; stroke-width: 1.5; }
+      .card { fill: #fffdf8; stroke: #142236; stroke-width: 1.8; }
+      .panel { fill: #ebe4d6; stroke: #142236; stroke-width: 1.6; }
+      .bub-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.8; stroke-linejoin: round; }
+      .bub-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; stroke-linejoin: round; }
+      .lbl { font: 700 17px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <!-- Suelo -->
+  <line x1="44" y1="468" x2="876" y2="468" stroke="#d5cfc2" stroke-width="2"/>
+
+  <!-- Silla -->
+  <rect class="chair" x="84" y="268" width="16" height="110" rx="6"/>
+  <rect class="chair" x="84" y="362" width="112" height="14" rx="4"/>
+  <line x1="142" y1="376" x2="142" y2="462" stroke="#142236" stroke-width="4"/>
+  <line x1="108" y1="464" x2="176" y2="464" stroke="#142236" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Persona -->
+  <circle class="ink" cx="164" cy="232" r="24"/>
+  <line class="limb" x1="154" y1="268" x2="144" y2="352" stroke-width="34"/>
+  <line class="limb" x1="144" y1="358" x2="218" y2="362" stroke-width="24"/>
+  <line class="limb" x1="218" y1="364" x2="224" y2="452" stroke-width="20"/>
+  <line class="limb" x1="224" y1="458" x2="250" y2="458" stroke-width="10"/>
+  <line class="limb" x1="162" y1="288" x2="204" y2="330" stroke-width="16"/>
+  <line class="limb" x1="204" y1="332" x2="262" y2="354" stroke-width="14"/>
+
+  <!-- Mesa y teclado -->
+  <rect class="ink" x="232" y="372" width="424" height="14" rx="3"/>
+  <rect class="ink" x="248" y="386" width="10" height="80"/>
+  <rect class="ink" x="630" y="386" width="10" height="80"/>
+  <rect x="254" y="360" width="76" height="12" rx="3" fill="#ebe4d6" stroke="#142236" stroke-width="1.4"/>
+
+  <!-- Burbujas de mensajería -->
+  <path class="bub-t" d="M 250 76 H 374 A 12 12 0 0 1 386 88 V 126 A 12 12 0 0 1 374 138 H 286 L 266 154 V 138 H 250 A 12 12 0 0 1 238 126 V 88 A 12 12 0 0 1 250 76 Z"/>
+  <rect x="256" y="96" width="92" height="8" rx="4" fill="#0d736f"/>
+  <rect x="256" y="112" width="64" height="8" rx="4" fill="#7abdb8"/>
+
+  <path class="bub-n" d="M 304 150 H 408 A 12 12 0 0 1 420 162 V 194 A 12 12 0 0 1 408 206 H 386 V 220 L 368 206 H 304 A 12 12 0 0 1 292 194 V 162 A 12 12 0 0 1 304 150 Z"/>
+  <rect x="310" y="168" width="84" height="8" rx="4" fill="#142236"/>
+  <rect x="310" y="184" width="56" height="8" rx="4" fill="#d5cfc2"/>
+
+  <!-- Conexión mensajería <-> Gateway -->
+  <path d="M 426 178 H 446 V 252" fill="none" stroke="#0d736f" stroke-width="2.4"/>
+  <polygon points="430,172 422,178 430,184" fill="#0d736f"/>
+  <polygon points="440,250 446,260 452,250" fill="#0d736f"/>
+
+  <!-- Modelo -->
+  <rect class="card" x="518" y="76" width="144" height="104" rx="12"/>
+  <line x1="552" y1="106" x2="590" y2="116" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="552" y1="106" x2="590" y2="140" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="552" y1="128" x2="590" y2="116" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="552" y1="128" x2="590" y2="140" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="552" y1="150" x2="590" y2="116" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="552" y1="150" x2="590" y2="140" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="590" y1="116" x2="628" y2="128" stroke="#d5cfc2" stroke-width="1.8"/>
+  <line x1="590" y1="140" x2="628" y2="128" stroke="#d5cfc2" stroke-width="1.8"/>
+  <circle cx="552" cy="106" r="6" fill="#0d736f"/>
+  <circle cx="552" cy="128" r="6" fill="#0d736f"/>
+  <circle cx="552" cy="150" r="6" fill="#0d736f"/>
+  <circle cx="590" cy="116" r="6.5" fill="#142236"/>
+  <circle cx="590" cy="140" r="6.5" fill="#142236"/>
+  <circle cx="628" cy="128" r="7.5" fill="#9e481a"/>
+  <text class="lbl" x="590" y="208" text-anchor="middle">Modelo</text>
+
+  <!-- Conexión Gateway <-> Modelo -->
+  <path d="M 510 128 H 494 V 252" fill="none" stroke="#142236" stroke-width="2.4"/>
+  <polygon points="508,122 516,128 508,134" fill="#142236"/>
+  <polygon points="488,250 494,260 500,250" fill="#142236"/>
+
+  <!-- Servidor pequeño (Gateway) -->
+  <rect class="card" x="392" y="262" width="156" height="110" rx="10"/>
+  <rect class="ink" x="408" y="280" width="124" height="24" rx="5"/>
+  <circle cx="422" cy="292" r="4" fill="#7de2d8"/>
+  <circle cx="436" cy="292" r="4" fill="#0d736f"/>
+  <rect x="468" y="289" width="52" height="6" rx="3" fill="#3b4e63"/>
+  <rect class="ink" x="408" y="312" width="124" height="24" rx="5"/>
+  <circle cx="422" cy="324" r="4" fill="#7de2d8"/>
+  <circle cx="436" cy="324" r="4" fill="#d5cfc2"/>
+  <rect x="468" y="321" width="52" height="6" rx="3" fill="#3b4e63"/>
+  <rect x="408" y="348" width="36" height="8" rx="4" fill="#d5cfc2"/>
+  <rect x="452" y="348" width="36" height="8" rx="4" fill="#d5cfc2"/>
+  <rect x="496" y="348" width="36" height="8" rx="4" fill="#0d736f"/>
+  <text class="lbl" x="470" y="416" text-anchor="middle">Gateway</text>
+
+  <!-- Panel lateral: interruptor de apagado y candado -->
+  <rect class="panel" x="696" y="76" width="180" height="310" rx="14"/>
+
+  <!-- Interruptor de apagado -->
+  <rect x="730" y="112" width="112" height="56" rx="28" fill="#9e481a"/>
+  <circle cx="758" cy="140" r="21" fill="#fffdf8"/>
+  <path d="M 751 134 A 9 9 0 1 0 765 134" fill="none" stroke="#9e481a" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="758" y1="129" x2="758" y2="140" stroke="#9e481a" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="812" cy="140" r="8" fill="none" stroke="#fffdf8" stroke-width="2.6"/>
+
+  <!-- Candado -->
+  <circle cx="786" cy="252" r="40" fill="#142236"/>
+  <path d="M 774 250 V 239 A 12 12 0 0 1 798 239 V 250" fill="none" stroke="#7de2d8" stroke-width="4.2"/>
+  <rect x="766" y="248" width="40" height="28" rx="4" fill="#7de2d8"/>
+  <circle cx="786" cy="259" r="3.8" fill="#142236"/>
+  <rect x="784.3" y="260" width="3.4" height="9" fill="#142236"/>
+
+  <text class="lbl" x="786" y="348" text-anchor="middle">Apagado y límites</text>
+</svg>

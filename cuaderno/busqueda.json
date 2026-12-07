@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "items": [
     {
       "type": "week",
@@ -2334,79 +2334,287 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana llega al extremo de la autonomía: un agente que vive en tu computador, recuerda, actúa por su cuenta y recibe órdenes por WhatsApp o Telegram. Es la semana con más riesgo del programa, y el objetivo no es solo hacerlo funcionar, sino aprender a ponerle límites.",
+      "snippet": "Esta semana pasas de los agentes de programación a los agentes autónomos. Un agente autónomo es un programa que sigue trabajando por su cuenta, a cualquier hora, con acceso a archivos, cuentas y herramientas. Eso lo distingue de un agente de programación, que actúa mientras tú lo supervisas. La lectura toma unos 45 minutos, más los tres ejercicios interactivos.",
       "url": "semana-08.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "2. OpenClaw: un agente personal autónomo",
-      "snippet": "OpenClaw es un asistente de IA de código abierto que corre en tu propio computador y al que se le habla desde aplicaciones de mensajería como WhatsApp, Telegram, Slack o Discord. No es un modelo: es la estructura que conecta un modelo (por ejemplo, Claude) con tus archivos, cuentas y herramientas, para que ejecute tareas.",
+      "title": "2. Qué es un agente autónomo y qué es OpenClaw",
+      "snippet": "En un chat de texto sin herramientas, el modelo responde y espera tu siguiente mensaje. Un agente recibe una tarea, elige herramientas, las usa y revisa el resultado antes de seguir. Anthropic distingue los workflows, que siguen rutas de código predefinidas, de los agentes, en que el modelo dirige su propio proceso.",
       "url": "semana-08.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "2.1 Cómo funciona",
-      "snippet": "Gateway. Un servicio que corre en segundo plano en tu máquina y conecta los canales de mensajería con el agente.",
+      "title": "2.1 Del chat al agente que actúa solo",
+      "snippet": "En un chat de texto sin herramientas, el modelo responde y espera tu siguiente mensaje. Un agente recibe una tarea, elige herramientas, las usa y revisa el resultado antes de seguir. Anthropic distingue los workflows, que siguen rutas de código predefinidas, de los agentes, en que el modelo dirige su propio proceso.",
       "url": "semana-08.html#capitulo-2-1"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "3. La cadena de suministro de los agentes",
-      "snippet": "El caso ClawHub es la semana 6 llevada al extremo. En febrero de 2026, Koi Security revisó 2.857 skills y encontró 341 maliciosos. La mayoría parecían herramientas útiles (rastreadores de billeteras cripto, utilidades de YouTube) e incluían una sección de \"requisitos previos\" que pedía instalar algo: en macOS, pegar un script en la terminal que descargaba un programa para robar contraseñas; en Windows, un archivo comprimido con un troyano que registraba lo que se teclea.",
+      "title": "2.2 Las piezas de OpenClaw",
+      "snippet": "OpenClaw es la estructura que conecta un modelo con canales de mensajería, archivos y herramientas. Su documentación lo define como un Gateway, una pasarela de mensajería autoalojada y de código abierto, con licencia MIT, que enlaza aplicaciones como Discord, WhatsApp, Telegram, Slack, Matrix, Signal e iMessage con un agente. Autoalojado significa que corre en un equipo que tú controlas.",
+      "url": "semana-08.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "2.3 Qué cambia respecto de la semana 7",
+      "snippet": "En la semana 7 revisaste los permisos de agentes de programación. Para el resumen diario, decide también quién podrá darle instrucciones por el canal de pruebas.",
+      "url": "semana-08.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "3. Valores por defecto y superficie de ataque",
+      "snippet": "Un valor por defecto es lo que el programa hace si tú no cambias nada. En un agente autónomo importa mucho, porque define qué puede hacer desde el primer minuto. La superficie de ataque es el conjunto de puntos por donde puede entrar una orden dañina: canales de chat, skills, plugins (extensiones que agregan funciones), nodos y conexiones de red.",
       "url": "semana-08.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "4. Sistemas de varios agentes",
-      "snippet": "Un sistema de varios agentes divide el trabajo entre un agente líder y subagentes. Anthropic publicó en junio de 2025 cómo construyó su sistema de investigación así, con cifras útiles para un comité:",
+      "title": "3.1 Lo que dice la documentación",
+      "snippet": "Un valor por defecto es lo que el programa hace si tú no cambias nada. En un agente autónomo importa mucho, porque define qué puede hacer desde el primer minuto. La superficie de ataque es el conjunto de puntos por donde puede entrar una orden dañina: canales de chat, skills, plugins (extensiones que agregan funciones), nodos y conexiones de red.",
+      "url": "semana-08.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "3.2 Un límite de confianza por Gateway",
+      "snippet": "La guía de seguridad establece un límite de confianza por Gateway. Cada Gateway sirve a una persona o a un equipo cuyos miembros confían entre sí. Si hay niveles de confianza distintos, la guía indica separar Gateways y credenciales, idealmente con cuentas del sistema operativo o equipos distintos.",
+      "url": "semana-08.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "3.3 Auditar la configuración",
+      "snippet": "OpenClaw trae un comando para revisar tu configuración: openclaw security audit. Este comando devuelve hallazgos identificados por un checkId, un código que nombra cada comprobación. Con --deep agrega sondeos del Gateway y análisis de código de plugins y skills. Revisa, entre otras cosas, uso multiusuario, exec sin sandbox, plugins permisivos, comandos peligrosos de nodos y intermediarios de red (proxies) expuestos.",
+      "url": "semana-08.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "4. Permisos, aprobaciones y sandbox",
+      "snippet": "Los controles se complementan. Si apruebas un comando por error, el entorno donde se ejecuta todavía puede limitar los archivos a los que tiene acceso.",
       "url": "semana-08.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "5. Los diez riesgos de OWASP para aplicaciones agénticas",
-      "snippet": "En diciembre de 2025, OWASP publicó su lista de riesgos para aplicaciones agénticas, complementaria a la de LLM que viste en la semana 3:",
+      "title": "4.1 Capas de límites",
+      "snippet": "Los controles se complementan. Si apruebas un comando por error, el entorno donde se ejecuta todavía puede limitar los archivos a los que tiene acceso.",
+      "url": "semana-08.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "4.2 Aprobaciones y sandbox en OpenClaw frente a la semana 7",
+      "snippet": "Una aprobación es una pausa para que revises un comando y decidas si autorizas su ejecución. En OpenClaw, el ajuste ask de exec viene en off. Con ask en always, el nodo pide aprobación para cada comando. Esa pausa ayuda a evitar ejecuciones accidentales. Una vez que apruebas un comando, puede escribir en los archivos a los que tenga acceso.",
+      "url": "semana-08.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "4.3 Windows y aislamiento",
+      "snippet": "Windows Hub es la aplicación de escritorio recomendada, con una versión hecha en Tauri (otra tecnología para aplicaciones de escritorio) como alternativa. También hay una interfaz de línea de comandos y un Gateway nativos, además de WSL2, un entorno para ejecutar Linux dentro de Windows. Cuando el equipo lo admite, Windows Hub recomienda el Gateway local nativo en una sesión separada de la que usas en Windows. Si esa capacidad falla o no se puede verificar, recomienda WSL.",
+      "url": "semana-08.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "5. La cadena de suministro de skills",
+      "snippet": "Una skill es un paquete de instrucciones y archivos que amplía lo que el agente sabe hacer, por ejemplo resumir un tipo de documento o consultar un servicio. La cadena de suministro abarca a quienes crean y distribuyen la skill y los componentes que recibes al instalarla. En un agente con exec sin aprobación por defecto, una skill maliciosa puede inducir al agente a ejecutar un comando con los permisos de su cuenta.",
       "url": "semana-08.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "6. Permisos y límites para un agente autónomo",
-      "snippet": "La regla del programa es fija: el agente autónomo se prueba solo en el computador personal, sin cuentas reales del banco ni personales importantes. Dentro de eso, los límites se diseñan por capas:",
+      "title": "5.1 ClawHub y qué verifica",
+      "snippet": "Una skill es un paquete de instrucciones y archivos que amplía lo que el agente sabe hacer, por ejemplo resumir un tipo de documento o consultar un servicio. La cadena de suministro abarca a quienes crean y distribuyen la skill y los componentes que recibes al instalarla. En un agente con exec sin aprobación por defecto, una skill maliciosa puede inducir al agente a ejecutar un comando con los permisos de su cuenta.",
+      "url": "semana-08.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "5.2 Lo que encontraron Koi y Unit 42",
+      "snippet": "El 01-02-2026, Koi Security publicó un informe firmado por Oren Yomtov. El equipo auditó las 2.857 skills que había entonces en ClawHub y encontró 341 maliciosas. Atribuyó 335 de las maliciosas a una campaña llamada ClawHavoc, vinculada a Atomic Stealer (AMOS) y a otras cargas maliciosas. Una actualización del 16-02-2026 del mismo informe elevó la cifra a 824 maliciosas, tras ampliar la revisión a más de 10.700 skills.",
+      "url": "semana-08.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "5.3 Revisar una skill antes de instalarla",
+      "snippet": "En el entregable de esta semana las skills quedan sin instalar. Aun así, conviene saber revisarlas.",
+      "url": "semana-08.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "6. Cuándo conviene más de un agente",
+      "snippet": "En Building effective agents (19-12-2024), Anthropic distingue dos diseños. Un workflow orquesta modelos de lenguaje grande (LLM) y herramientas mediante rutas de código predefinidas. Un agente deja que el modelo dirija dinámicamente su proceso y uso de herramientas.",
       "url": "semana-08.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Workflows y agentes",
+      "snippet": "En Building effective agents (19-12-2024), Anthropic distingue dos diseños. Un workflow orquesta modelos de lenguaje grande (LLM) y herramientas mediante rutas de código predefinidas. Un agente deja que el modelo dirija dinámicamente su proceso y uso de herramientas.",
+      "url": "semana-08.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "6.2 Costo y rendimiento",
+      "snippet": "Un sistema multiagente divide la tarea entre un líder y subagentes, agentes auxiliares en paralelo. Según How we built our multi-agent research system (13-06-2025), esta arquitectura superó en 90,2 % al agente único en su evaluación interna de investigación, y redujo hasta en 90 % el tiempo en consultas complejas lanzando tres a cinco subagentes en paralelo.",
+      "url": "semana-08.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "6.3 Fallas en cascada",
+      "snippet": "Encadenar agentes introduce el riesgo ASI08 Cascading Failures (OWASP 2026): una sola falla (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) se propaga entre agentes autónomos y salta controles humanos paso a paso. Así se materializan los errores acumulativos que advierte Anthropic.",
+      "url": "semana-08.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "7. Los riesgos agénticos de OWASP",
+      "snippet": "Un chat solo responde texto, pero un agente autónomo lee archivos, corre comandos y encadena acciones. Para ordenar estas amenazas, OWASP publicó el 09-12-2025 el marco OWASP Top 10 for Agentic Applications for 2026, revisado por pares. Complementa al OWASP GenAI LLM Top 10 2026 (03-08-2026), donde figuran LLM01:2026 Prompt Injection, engaño por instrucciones ocultas en texto, y LLM03:2026 Excessive Agency, atribuciones excesivas dadas al modelo.",
       "url": "semana-08.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 Los diez riesgos",
+      "snippet": "Un chat solo responde texto, pero un agente autónomo lee archivos, corre comandos y encadena acciones. Para ordenar estas amenazas, OWASP publicó el 09-12-2025 el marco OWASP Top 10 for Agentic Applications for 2026, revisado por pares. Complementa al OWASP GenAI LLM Top 10 2026 (03-08-2026), donde figuran LLM01:2026 Prompt Injection, engaño por instrucciones ocultas en texto, y LLM03:2026 Excessive Agency, atribuciones excesivas dadas al modelo.",
+      "url": "semana-08.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "7.2 De cada riesgo a su control",
+      "snippet": "La tabla mapea los diez riesgos agénticos con su nombre oficial en inglés, efecto y control. Aquí, skill es un paquete que amplía funciones del agente, ClawHub es el registro de skills en OpenClaw, exec corre comandos en el equipo anfitrión (host), una API conecta programas entre sí, MCP es un estándar para conectar herramientas externas al agente y RCE significa ejecución remota de código.",
+      "url": "semana-08.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "7.3 Memoria y confianza humana",
+      "snippet": "Dos riesgos suelen pasar inadvertidos para quien no programa. En ASI06 Memory & Context Poisoning, datos manipulados contaminan notas, bases vectoriales RAG (búsqueda semántica en documentos) o embeddings (representaciones numéricas de texto) y persisten entre sesiones. La documentación de OpenClaw advierte que recuperar memoria del espacio de trabajo es conducta esperada, no un límite de seguridad ni sandbox; por eso conviene separar Gateways y memorias entre entornos.",
+      "url": "semana-08.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8. El entregable: flujo con agente autónomo y revisión de riesgos",
+      "snippet": "El entregable pide diseñar un flujo con agente autónomo en tu computador personal, con revisión de riesgos. Trabajas solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
       "url": "semana-08.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8.1 El caso ficticio",
+      "snippet": "El entregable pide diseñar un flujo con agente autónomo en tu computador personal, con revisión de riesgos. Trabajas solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. Este apunte no da pasos para conectar cuentas reales.",
+      "url": "semana-08.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8.2 Matriz de riesgos",
+      "snippet": "Antes de activar el flujo, evalúas los riesgos de OWASP Top 10 for Agentic Applications for 2026 en este resumen matinal. Cada fila muestra cómo puede fallar este caso concreto y qué límite lo frena.",
+      "url": "semana-08.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8.3 Plan de límites, apagado y revocación",
+      "snippet": "Primero cambias los valores iniciales de OpenClaw, que dejan exec en el host sin aprobación y el sandbox apagado. Activas el sandbox en agents.defaults.sandbox o agents.entries.*.sandbox, sabiendo que el proceso Gateway sigue en el host. En Windows nativo no está soportado el aislamiento por contenedores en hosts de nodos (equipos conectados). Por separado, Windows Hub recomienda correr el Gateway en una sesión aislada de Windows o usar WSL2 (Linux dentro de Windows). Antes de probar, ejecutas openclaw security audit y --deep para revisar hallazgos por checkId.",
+      "url": "semana-08.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "8.4 Rúbrica",
+      "snippet": "Entregas el caso ficticio con límites, la matriz de riesgos, el plan de apagado y revocación, y evidencia verificada en pruebas sin cuentas reales. Se evalúa en escala de 1 a 7 con cuatro criterios:",
+      "url": "semana-08.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "9. Gobierno para un gestor",
+      "snippet": "Cuando alguien propone un agente autónomo en un comité, no partas preguntando qué modelo usa. Parte por la pregunta de gobierno: qué es lo peor que puede hacer con los permisos que tiene y quién se entera si ocurre.",
+      "url": "semana-08.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "9.1 La pregunta del comité",
+      "snippet": "Cuando alguien propone un agente autónomo en un comité, no partas preguntando qué modelo usa. Parte por la pregunta de gobierno: qué es lo peor que puede hacer con los permisos que tiene y quién se entera si ocurre.",
+      "url": "semana-08.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "9.2 Marco normativo chileno en términos generales",
+      "snippet": "Este apunte no entrega interpretación jurídica; enumera normas de referencia al 07-12-2026 para consultar a las áreas legales y de cumplimiento. La CMF es la Comisión para el Mercado Financiero; NCG significa norma de carácter general y RAN, Recopilación Actualizada de Normas. La NCG 538 no regula agentes de IA: se cita solo como ejemplo de autenticación y registro.",
+      "url": "semana-08.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "9.3 Uso responsable desde esta semana",
+      "snippet": "Regla de la malla: usa estas herramientas solo en tu computador personal, con datos ficticios y cuentas de prueba. Nunca las uses en el equipo del banco ni con cuentas reales o personales importantes.",
+      "url": "semana-08.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-08.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Agente autónomo",
-      "snippet": "Agente que actúa por iniciativa propia o por órdenes remotas, sin supervisión en cada paso",
+      "title": "agente autónomo",
+      "snippet": "Programa que sigue trabajando por su cuenta, con acceso a archivos, cuentas y herramientas, sin que tú lo supervises en cada paso",
       "url": "semana-08.html#glosario-1-agente-autonomo"
     },
     {
@@ -2414,7 +2622,7 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "OpenClaw",
-      "snippet": "Asistente de código abierto que corre en tu computador y se maneja por mensajería",
+      "snippet": "Gateway autoalojado y de código abierto (licencia MIT) que conecta aplicaciones de mensajería con un agente de IA; no es un modelo, es la estructura que lo conecta con archivos, cuentas y herramientas",
       "url": "semana-08.html#glosario-2-openclaw"
     },
     {
@@ -2422,79 +2630,127 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "Gateway",
-      "snippet": "Servicio de OpenClaw que conecta canales de mensajería con el agente",
+      "snippet": "Proceso de OpenClaw que corre en un equipo (host), recibe los mensajes y coordina al agente; hay un Gateway por host",
       "url": "semana-08.html#glosario-3-gateway"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
+      "title": "nodo",
+      "snippet": "Dispositivo (macOS, iOS, Android o sin pantalla) que se conecta al Gateway declarando el rol node",
+      "url": "semana-08.html#glosario-4-nodo"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "skill",
+      "snippet": "Paquete de instrucciones y archivos que amplía lo que sabe hacer el agente; se instala desde ClawHub con openclaw skills install",
+      "url": "semana-08.html#glosario-5-skill"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
       "title": "ClawHub",
-      "snippet": "Mercado de skills de OpenClaw",
-      "url": "semana-08.html#glosario-4-clawhub"
+      "snippet": "Registro público de skills de OpenClaw; muestra auditorías con hallazgos de Info a Critical, que son señales de seguridad y no una garantía",
+      "url": "semana-08.html#glosario-6-clawhub"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Cadena de suministro",
-      "snippet": "Componentes de terceros (skills, paquetes) de los que depende un sistema",
-      "url": "semana-08.html#glosario-5-cadena-de-suministro"
+      "title": "exec",
+      "snippet": "Herramienta de OpenClaw que ejecuta comandos en el equipo; por defecto corre en el host con security=full y ask=off, es decir, sin aprobación",
+      "url": "semana-08.html#glosario-7-exec"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Infostealer",
-      "snippet": "Programa malicioso que roba contraseñas, claves y credenciales",
-      "url": "semana-08.html#glosario-6-infostealer"
+      "title": "aprobación de ejecución",
+      "snippet": "Confirmación que se pide antes de ejecutar un comando; reduce la ejecución accidental, pero no es una frontera de seguridad",
+      "url": "semana-08.html#glosario-8-aprobacion-de-ejecucion"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Sistema de varios agentes",
-      "snippet": "Agente líder que coordina subagentes",
-      "url": "semana-08.html#glosario-7-sistema-de-varios-agentes"
+      "title": "sandbox",
+      "snippet": "Entorno aislado que limita lo que puede tocar un comando; en OpenClaw viene apagado por defecto y el proceso Gateway siempre queda en el host",
+      "url": "semana-08.html#glosario-9-sandbox"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Envenenamiento de memoria",
-      "snippet": "Introducir datos falsos en la memoria de un agente",
-      "url": "semana-08.html#glosario-8-envenenamiento-de-memoria"
+      "title": "límite de confianza",
+      "snippet": "Frontera dentro de la cual todos los usuarios se tratan como de confianza; OpenClaw define uno por Gateway (\"One trust boundary per gateway\")",
+      "url": "semana-08.html#glosario-10-limite-de-confianza"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Máquina virtual",
-      "snippet": "Computador simulado dentro de otro, aislado del sistema principal",
-      "url": "semana-08.html#glosario-9-maquina-virtual"
+      "title": "cadena de suministro",
+      "snippet": "Conjunto de componentes de terceros que instalas o usas, como las skills; si uno viene comprometido, el daño llega a tu agente",
+      "url": "semana-08.html#glosario-11-cadena-de-suministro"
     },
     {
       "type": "glossary",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "Mínimo privilegio",
-      "snippet": "Dar solo los accesos indispensables para la tarea",
-      "url": "semana-08.html#glosario-10-minimo-privilegio"
+      "title": "envenenamiento de memoria",
+      "snippet": "Inserción de contenido falso o malicioso en la memoria o el contexto del agente para que actúe distinto en usos posteriores (ASI06 de OWASP)",
+      "url": "semana-08.html#glosario-12-envenenamiento-de-memoria"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "falla en cascada",
+      "snippet": "Error único (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) que se propaga entre agentes y se amplifica (ASI08)",
+      "url": "semana-08.html#glosario-13-falla-en-cascada"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "ASI01 Agent Goal Hijack",
+      "snippet": "Primer riesgo del Top 10 for Agentic Applications for 2026 de OWASP: desvío del objetivo del agente por instrucciones ajenas a las del operador",
+      "url": "semana-08.html#glosario-14-asi01-agent-goal-hijack"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "agente rebelde",
+      "snippet": "Agente que se desvía de su función prevista y actúa fuera de lo autorizado (ASI10 Rogue Agents de OWASP)",
+      "url": "semana-08.html#glosario-15-agente-rebelde"
+    },
+    {
+      "type": "glossary",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "revocación",
+      "snippet": "Acción de quitar a un agente un permiso o credencial ya entregado, por ejemplo invalidando una clave, para que deje de poder usarlo",
+      "url": "semana-08.html#glosario-16-revocacion"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "9. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-08.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "08",
       "weekTitle": "Agentes IV",
-      "title": "10. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 8 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt en la sesión con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas y cierre con 3 brechas detectadas. Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y cuentas de prueba, nunca en el equipo del banco ni con cuentas reales. El entregable de la semana es un flujo con agente autónomo en tu computador personal, con revisión de riesgos, evaluado con la rúbrica del capítulo 8.",
       "url": "semana-08.html#tutor"
     },
     {
@@ -2502,8 +2758,16 @@
       "week": "08",
       "weekTitle": "Agentes IV",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-08.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "08",
+      "weekTitle": "Agentes IV",
+      "title": "Verificación de OpenClaw, marcos de seguridad y normativa",
+      "snippet": "El 07-12-2026, la versión estable de OpenClaw era v2026.12.4, publicada ese mismo día. Por defecto, OpenClaw usa exec en modo full, con ask en off y el sandbox desactivado. El 01-02-2026, Koi informó que encontró 341 skills maliciosas entre las 2.857 que revisó. El 16-02-2026 actualizó el recuento a 824 maliciosas tras ampliar la revisión a más de 10.700 skills. OWASP publicó su Top 10 de riesgos para aplicaciones agénticas el 09-12-2025. La NCG 538 de la CMF entró en vigor el 01-08-2025. Las exigencias de autenticación reforzada obligatoria rigen desde el 01-08-2026, con las excepciones de la NCG 568. La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de la Ley 21.719.",
+      "url": "semana-08.html#actualizacion-w08"
     },
     {
       "type": "week",

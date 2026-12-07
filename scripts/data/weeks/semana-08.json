@@ -1,0 +1,253 @@
+{
+  "heroArt": {
+    "file": "hero-agente-autonomo.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Una persona frente a una mesa con un servidor pequeño conectado a burbujas de mensajería y a un modelo, con un interruptor de apagado y un candado a un lado."
+  },
+  "labScripts": [
+    "labs/s8-config.js",
+    "labs/s8-skills.js",
+    "labs/s8-limites.js"
+  ],
+  "visualJump": [
+    [
+      "sim-config-title",
+      "Auditor de configuración"
+    ],
+    [
+      "sim-skills-title",
+      "Revisor de skills"
+    ],
+    [
+      "sim-limites-title",
+      "Constructor del plan de límites"
+    ]
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "video",
+        "id": "T2lbVITR_gs",
+        "title": "¿Qué es OPENCLAW? | Computer Hoy",
+        "duration": "Español · 3:05",
+        "description": "audio original en español; explica qué es OpenClaw en pocos minutos. La pantalla no se verificó. Ojo: es del 08-02-2026 y usa nombres antiguos (Clawdbot y Moltbot), y los comandos y la versión pueden haber cambiado",
+        "inBibliography": true
+      }
+    ],
+    "2.2": [
+      {
+        "type": "figure",
+        "file": "agente-anatomia",
+        "alt": "Canal de mensajería, Gateway, modelo y herramientas en fila, con memoria y skills a los lados, y el punto donde el agente actúa con tus permisos.",
+        "caption": "El agente autónomo actúa con tus permisos en tu computador; ese es el punto que hay que limitar."
+      }
+    ],
+    "3.3": [
+      {
+        "headingId": "sim-config-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"config-auditor\" aria-labelledby=\"sim-config-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <h3 id=\"sim-config-title\">Lab 1 · Auditor de configuración</h3>\n  <p class=\"lab-prompt\">Un agente prepara un resumen de noticias públicas para un banco ficticio y lo entrega en un canal de pruebas. Cambia los ajustes para ver qué riesgos aparecen y cómo reducirlos. Usa estas herramientas solo en tu computador personal, con datos ficticios y cuentas de prueba.</p>\n  <p role=\"note\" style=\"padding:0.75rem; background:var(--banner-prelim-bg); color:var(--banner-prelim-ink); border:1px solid var(--banner-prelim-border); border-radius:var(--radius-sm);\">Ejercicio didáctico con una configuración ficticia; no refleja tu instalación ni sustituye <code>openclaw security audit</code>.</p>\n  <div data-config-controls style=\"display:grid; grid-template-columns:minmax(0,1fr); gap:0.75rem; min-width:0; margin-block-end:1rem;\"></div>\n  <button type=\"button\" class=\"btn-secondary\" data-config-defaults style=\"max-width:100%; white-space:normal;\">Cargar valores por defecto de OpenClaw</button>\n  <p style=\"font-size:0.9rem; color:var(--ink-secondary);\">Para el Gateway y los nodos sin configurar, el botón carga <code>full</code> para los comandos del host, aprobación <code>off</code> (nunca) y sandbox apagado. Referencia del 07-12-2026. <a href=\"https://docs.openclaw.ai/tools/exec-approvals\">Aprobaciones de exec</a> · <a href=\"https://docs.openclaw.ai/gateway/sandboxing\">Sandbox</a></p>\n  <p class=\"lab-feedback\" data-config-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; font-weight:700;\"></p>\n  <ol data-config-findings hidden style=\"min-width:0; padding-inline-start:1.5rem;\"></ol>\n  <details style=\"min-width:0; margin-block:0.75rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary>Cómo se calcula el nivel de riesgo</summary>\n    <p>Se aplica el nivel del hallazgo más grave. Sin hallazgos, el riesgo es Bajo según las reglas del ejercicio.</p>\n    <ul data-config-rules style=\"min-width:0; padding-inline-start:1.5rem;\"></ul>\n  </details>\n  <button type=\"button\" class=\"btn-primary\" data-config-copy style=\"max-width:100%; white-space:normal;\">Copiar resultado en Markdown</button>\n  <details data-config-details style=\"min-width:0; margin-block-start:0.75rem; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary>Ver resultado en Markdown</summary>\n    <pre data-config-trace tabindex=\"0\" aria-label=\"Resultado de la auditoría en Markdown\" style=\"min-width:0; max-height:40vh; margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Auditor de configuración"
+      }
+    ],
+    "4.1": [
+      {
+        "type": "figure",
+        "file": "capas-limites",
+        "alt": "Capas de afuera hacia adentro: cuenta de prueba, sandbox, aprobación de ejecución, skills revisadas y apagado con revocación.",
+        "caption": "Ninguna capa basta sola: se apilan."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "video",
+        "id": "iplaD_gBy_w",
+        "title": "OpenClaw es PELIGROSO si no hacés esto antes (6 pasos de seguridad) | Donweb Cloud",
+        "duration": "Español · tramo 00:00–07:47",
+        "description": "audio original en español (rioplatense); mira solo los capítulos de riesgos, sandbox, políticas de herramientas, entorno controlado y auditoría (00:00–07:47). La pantalla no se verificó. Ojo: incluye promoción y cupón de hosting, es del 27-03-2026 y los comandos pueden haber cambiado",
+        "inBibliography": true
+      }
+    ],
+    "5.1": [
+      {
+        "type": "video",
+        "id": "VcZdigfaYdQ",
+        "title": "Skills de OpenClaw y ClawHub | Mente Sintética",
+        "duration": "Español · unos 17 min",
+        "description": "audio en español sobre qué son las skills, cómo se organizan y cómo instalarlas y verificarlas. No trae capítulos y su pantalla no se verificó; míralo con la regla del apunte de revisar antes de instalar",
+        "inBibliography": true
+      }
+    ],
+    "5.3": [
+      {
+        "headingId": "sim-skills-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"skill-reviewer\" aria-labelledby=\"sim-skills-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Revisor de skills (Cap. 5.3)</span>\n  <h3 id=\"sim-skills-title\">Revisa 8 fichas de skills antes de instalarlas</h3>\n  <p class=\"lab-prompt\">Evalúa 8 fichas ficticias de ClawHub como si fueras a instalarlas en un equipo personal de práctica. Para cada skill decide si conviene <strong>Instalar en entorno de prueba</strong>, <strong>Revisar el código primero</strong> o <strong>Rechazar</strong>. Luego compara tus decisiones con la referencia y revisa qué señales debiste detectar.</p>\n  <p data-skills-notice role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con skills ficticias. En ClawHub, las auditorías no son garantía (&quot;Audits are strong safety signals, but they are not a guarantee&quot;) y openclaw skills verify no calcula el hash de los archivos locales actuales. Usa estas herramientas solo en tu computador personal y con cuentas de prueba.</p>\n  <p style=\"margin:0 0 1rem; min-width:0; overflow-wrap:anywhere; font-size:0.9rem; color:var(--ink-secondary);\"><strong>Instalar en entorno de prueba</strong>: permisos mínimos, autor con historial y sin señales de riesgo. <strong>Revisar el código primero</strong>: señales ambiguas (autor nuevo, descargas sin respaldo, README extenso o auditoría limpia como único aval). <strong>Rechazar</strong>: pide pegar comandos o bajar archivos externos, o exige permisos incompatibles con su función.</p>\n  <details open style=\"margin-block-end:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650; color:var(--ink-primary);\">7 señales de alerta que debes buscar en cada ficha</summary>\n    <div data-skills-guide style=\"margin-block-start:0.6rem; min-width:0;\"></div>\n  </details>\n  <div data-skills-list style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-skills-check>Comparar con la referencia</button>\n    <button type=\"button\" class=\"btn-secondary\" data-skills-reset>Reiniciar respuestas</button>\n    <button type=\"button\" class=\"btn-primary\" data-skills-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p data-skills-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <p class=\"lab-feedback\" data-skills-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-skills-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Revisor de skills"
+      }
+    ],
+    "7.2": [
+      {
+        "type": "figure",
+        "file": "riesgos-mapa",
+        "alt": "Seis riesgos de OWASP para agentes, cada uno con el control que lo cubre.",
+        "caption": "Cada riesgo se cubre con un control concreto, no con una instrucción al modelo."
+      }
+    ],
+    "8.3": [
+      {
+        "headingId": "sim-limites-title",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"limits-plan\" aria-labelledby=\"sim-limites-title\" style=\"min-width:0;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Constructor del plan de límites (Cap. 8.3)</span>\n  <h3 id=\"sim-limites-title\">Arma el plan de límites, apagado y revocación de tu agente</h3>\n  <p class=\"lab-prompt\">Caso ficticio: un agente prepara cada mañana un resumen de noticias públicas de bancos y lo entrega en un canal de pruebas, con una cuenta de prueba y sin credenciales reales. Completa las seis secciones; la lista de verificación puntúa tu plan sobre 10 mientras escribes. Usa estas herramientas solo en tu computador personal, con datos ficticios, nunca en el equipo del banco ni con cuentas reales.</p>\n  <p data-lim-notice role=\"note\" style=\"margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;\">Ejercicio didáctico con datos ficticios. La puntuación revisa la redacción de tu plan; no prueba que un agente real sea seguro.</p>\n  <div data-lim-form style=\"display:grid; gap:0.85rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;\"></div>\n  <h4 style=\"margin:0 0 0.5rem;\">Lista de verificación</h4>\n  <p data-lim-score style=\"margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);\"></p>\n  <ul data-lim-checklist style=\"list-style:none; margin:0 0 1rem; padding:0; min-width:0;\"></ul>\n  <div style=\"display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;\">\n    <button type=\"button\" class=\"btn-primary\" data-lim-check>Revisar mi plan</button>\n    <button type=\"button\" class=\"btn-secondary\" data-lim-reset>Reiniciar plan</button>\n    <button type=\"button\" class=\"btn-primary\" data-lim-copy>Copiar resultado en Markdown</button>\n  </div>\n  <p class=\"lab-feedback\" data-lim-feedback role=\"status\" aria-live=\"polite\" style=\"min-width:0; overflow-wrap:anywhere;\"></p>\n  <details style=\"margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n    <summary style=\"cursor:pointer; font-weight:650;\">Ver resultado completo (copiable)</summary>\n    <pre data-lim-trace style=\"margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;\"></pre>\n  </details>\n</section>",
+        "type": "lab",
+        "label": "Constructor del plan de límites"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Piensa en quién puede darle instrucciones al agente por el canal de pruebas y en qué hace OpenClaw si no cambias nada: ejecuta comandos sin pedir aprobación. Antes de dejarlo solo, define quién escribe en el canal y qué puede hacer el agente con esas órdenes.",
+    "3": "Según la documentación, los valores por defecto dejan exec sin aprobación y SECURITY.md normalmente no trata como fallo un plugin malicioso instalado por el operador. Por eso los límites los pones tú, y para comprobarlos corres openclaw security audit (con --deep para más análisis).",
+    "4": "Las aprobaciones reducen la ejecución accidental, pero un comando aprobado por error puede abrir los archivos a los que tenga acceso. Con el sandbox apagado ese riesgo sigue abierto; para limitarlo, activa el sandbox y el aislamiento del equipo.",
+    "5": "Que una auditoría sea favorable no garantiza que sea seguro instalar la skill, y openclaw skills verify no calcula el hash de tus archivos locales. Revisa quién la publica, qué pide ejecutar, si pide credenciales y si de verdad la necesitas.",
+    "6": "Un contrato estándar con cinco cláusulas fijas es una tarea de pasos estables y repetitivos. Compara el costo en tokens y la predictibilidad de un workflow con lo que aporta un sistema multiagente, que usa cerca de 15 veces los tokens de un chat.",
+    "7": "Se combinan un riesgo de memoria y uno de confianza: datos manipulados que persisten entre sesiones y un agente que proyecta certeza para que apruebes sin verificar. Ubica ASI06 y ASI09 en la tabla del capítulo.",
+    "8": "Primero se corta la actividad: detén el Gateway, desconecta los nodos y desactiva la tarea programada. Antes de reiniciar, revoca la credencial de prueba, anota el incidente con su evidencia, limpia la memoria por posible contaminación y vuelve a auditar.",
+    "9": "Antes de encender el agente, documenta cómo detenerlo y cómo revocar sus accesos. Recuerda las tres acciones que ningún agente autónomo con mensajería debe hacer sin aprobación humana: enviar mensajes, pagar y borrar."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Del chat al agente que actúa solo",
+      "criteria": [
+        "Un agente de programación actúa mientras tú lo supervisas, mientras que un agente autónomo sigue trabajando por su cuenta, a cualquier hora, con acceso a archivos, cuentas y herramientas.",
+        "Si queda encendido puede recibir mensajes y actuar sin que estés presente, por lo que los límites se definen antes de dejarlo trabajando."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Lo que dice la documentación",
+      "criteria": [
+        "Por defecto exec corre en el host con security=full y ask=off, es decir, sin pedir aprobación, y el sandbox viene apagado.",
+        "Importa porque el agente puede actuar mientras estás ausente y el proceso Gateway siempre queda en el host."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Un límite de confianza por Gateway",
+      "criteria": [
+        "Cada Gateway sirve a una persona o a un equipo cuyos miembros confían entre sí.",
+        "Si hay niveles de confianza distintos, se separan Gateways y credenciales, idealmente con cuentas del sistema operativo o equipos distintos."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Capas de límites",
+      "criteria": [
+        "Las aprobaciones reducen la ejecución accidental, pero un comando aprobado puede actuar sobre los archivos a los que tenga acceso.",
+        "El sandbox ejecuta las herramientas en un entorno aislado aunque hayas aprobado el comando, pero el proceso Gateway sigue en el host, por lo que las capas se complementan."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 Windows y aislamiento",
+      "criteria": [
+        "El aislamiento por contenedores en hosts de nodos está soportado en Linux y macOS, no en Windows nativo.",
+        "Windows Hub recomienda el Gateway local nativo en una sesión aislada de la cuenta de Windows y, si no se puede, WSL."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 ClawHub y qué verifica",
+      "criteria": [
+        "Las auditorías de ClawHub muestran estado, nivel de riesgo y hallazgos de Info a Critical, pero son señales fuertes y no una garantía.",
+        "El comando openclaw skills verify consulta el sobre de verificación de ClawHub y no calcula el hash de los archivos locales actuales."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Lo que encontraron Koi y Unit 42",
+      "criteria": [
+        "Koi Security (01-02-2026) auditó 2.857 skills y halló 341 maliciosas, 335 de la campaña ClawHavoc; Unit 42 (23-06-2026) halló cinco skills maliciosas sin bloquear, una de ellas evadió los dos escáneres citados.",
+        "La lección es revisar cada skill antes de instalarla, sin fiarse solo de los escáneres ni de la auditoría."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Costo y rendimiento",
+      "criteria": [
+        "Conviene en tareas valiosas, muy paralelizables o que exceden una ventana de contexto: en la evaluación interna de Anthropic el multiagente superó en 90,2 % al agente único, con cerca de 15 veces los tokens de un chat.",
+        "No conviene cuando todos los agentes comparten el mismo contexto o hay muchas dependencias, como en la mayoría de las tareas de programación."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 De cada riesgo a su control",
+      "criteria": [
+        "Nombra dos riesgos de OWASP Top 10 for Agentic Applications for 2026 con su identificador y nombre oficial, por ejemplo ASI04 Agentic Supply Chain Vulnerabilities y ASI05 Unexpected Code Execution (RCE).",
+        "Asocia a cada riesgo un control coherente con la tabla, como revisar la skill antes de instalarla o activar el sandbox y aprobar exec."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Plan de límites, apagado y revocación",
+      "criteria": [
+        "El apagado detiene el Gateway y desconecta los nodos, desactiva la tarea programada y silencia el canal; la revocación quita la credencial de prueba, anota el incidente con su evidencia y limpia archivos y memoria antes de reauditar.",
+        "Un prompt es texto que el agente interpreta y que una inyección puede redirigir, mientras que el sandbox, las aprobaciones, las credenciales de prueba y el apagado son controles que se aplican fuera de lo que el agente lea."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "update": {
+    "id": "actualizacion-w08",
+    "title": "Verificación de OpenClaw, marcos de seguridad y normativa",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "El 07-12-2026, la versión estable de OpenClaw era v2026.12.4, publicada ese mismo día.",
+        "source": {
+          "url": "https://github.com/openclaw/openclaw/releases",
+          "label": "Versiones de OpenClaw"
+        }
+      },
+      {
+        "text": "Por defecto, OpenClaw usa exec en modo full, con ask en off y el sandbox desactivado.",
+        "source": {
+          "url": "https://docs.openclaw.ai/tools/exec-approvals",
+          "label": "Aprobaciones de ejecución de OpenClaw"
+        }
+      },
+      {
+        "text": "El 01-02-2026, Koi informó que encontró 341 skills maliciosas entre las 2.857 que revisó. El 16-02-2026 actualizó el recuento a 824 maliciosas tras ampliar la revisión a más de 10.700 skills.",
+        "source": {
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+          "label": "Informe de Koi sobre ClawHavoc"
+        }
+      },
+      {
+        "text": "OWASP publicó su Top 10 de riesgos para aplicaciones agénticas el 09-12-2025.",
+        "source": {
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+          "label": "OWASP Top 10 para aplicaciones agénticas"
+        }
+      },
+      {
+        "text": "La NCG 538 de la CMF entró en vigor el 01-08-2025. Las exigencias de autenticación reforzada obligatoria rigen desde el 01-08-2026, con las excepciones de la NCG 568.",
+        "source": {
+          "url": "https://www.cmfchile.cl/portal/normativa/624/w4-article-106921.html",
+          "label": "NCG 538 de la CMF"
+        }
+      },
+      {
+        "text": "La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de la Ley 21.719.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Ley 21.855 en LeyChile"
+        }
+      }
+    ]
+  },
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de OpenClaw, informes originales sobre skills maliciosas, marcos de OWASP y NIST, artículos de Anthropic y normas chilenas. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Fuentes oficiales y documentación verificadas el 07-12-2026",
+  "tutorReplacements": []
+}

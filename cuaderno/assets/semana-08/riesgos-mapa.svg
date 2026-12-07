@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="t-rm d-rm">
+  <title id="t-rm">Mapa de seis riesgos agénticos de OWASP y el control que cubre cada uno</title>
+  <desc id="d-rm">Cuadrícula editorial en marfil de dos columnas por tres filas con seis riesgos del OWASP Top 10 for Agentic Applications for 2026 y su control en una línea: ASI01 Agent Goal Hijack con aislar entradas y acotar alcance; ASI02 Tool Misuse and Exploitation con sandbox y aprobación de comandos; ASI04 Agentic Supply Chain Vulnerabilities con auditar skills antes de instalar; ASI06 Memory &amp; Context Poisoning con revisar archivos de memoria local; ASI08 Cascading Failures con aislar agentes y validar entregas; ASI10 Rogue Agents con apagado rápido y revocar accesos.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .c-t { fill: #d8f0eb; stroke: #0d736f; stroke-width: 1.6; }
+      .c-n { fill: #fffdf8; stroke: #142236; stroke-width: 1.6; }
+      .c-w { fill: #fffaf6; stroke: #9e481a; stroke-width: 1.6; }
+      .bar { fill: #142236; }
+      .kicker { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #0d736f; }
+      .kicker-m { font: 700 16px "Segoe UI", system-ui, sans-serif; letter-spacing: 0.08em; fill: #7de2d8; }
+      .h1 { font: 700 24px Georgia, "Times New Roman", serif; fill: #142236; }
+      .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #142236; }
+      .lbl-t { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .lbl-r { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: #8c3a12; }
+      .sub { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #3b4e63; }
+      .sub-t { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #09524e; }
+      .sub-r { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #6b2d0d; }
+      .band { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #7de2d8; }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="460" rx="16"/>
+
+  <text class="kicker" x="44" y="40">SEMANA 8 · RIESGOS AGÉNTICOS OWASP</text>
+  <text class="h1" x="44" y="70">Seis riesgos clave y el control que los cubre</text>
+  <rect x="724" y="22" width="152" height="34" rx="17" fill="#142236"/>
+  <text class="kicker-m" x="800" y="45" text-anchor="middle">OWASP 2026</text>
+
+  <!-- Fila 1 -->
+  <rect class="c-n" x="44" y="92" width="408" height="92" rx="10"/>
+  <text class="lbl" x="62" y="123">ASI01 Agent Goal Hijack</text>
+  <line x1="62" y1="137" x2="434" y2="137" stroke="#d5cfc2" stroke-width="1.2"/>
+  <text class="sub" x="62" y="164">Control: aislar entradas y acotar alcance</text>
+
+  <rect class="c-w" x="468" y="92" width="408" height="92" rx="10"/>
+  <text class="lbl-r" x="486" y="123">ASI02 Tool Misuse and Exploitation</text>
+  <line x1="486" y1="137" x2="858" y2="137" stroke="#e2bfb0" stroke-width="1.2"/>
+  <text class="sub-r" x="486" y="164">Control: sandbox y aprobación de comandos</text>
+
+  <!-- Fila 2 -->
+  <rect class="c-w" x="44" y="196" width="408" height="92" rx="10"/>
+  <text class="lbl-r" x="62" y="227">ASI04 Agentic Supply Chain Vulnerabilities</text>
+  <line x1="62" y1="241" x2="434" y2="241" stroke="#e2bfb0" stroke-width="1.2"/>
+  <text class="sub-r" x="62" y="268">Control: auditar skills antes de instalar</text>
+
+  <rect class="c-t" x="468" y="196" width="408" height="92" rx="10"/>
+  <text class="lbl-t" x="486" y="227">ASI06 Memory &amp; Context Poisoning</text>
+  <line x1="486" y1="241" x2="858" y2="241" stroke="#9fd3cc" stroke-width="1.2"/>
+  <text class="sub-t" x="486" y="268">Control: revisar archivos de memoria local</text>
+
+  <!-- Fila 3 -->
+  <rect class="c-n" x="44" y="300" width="408" height="92" rx="10"/>
+  <text class="lbl" x="62" y="331">ASI08 Cascading Failures</text>
+  <line x1="62" y1="345" x2="434" y2="345" stroke="#d5cfc2" stroke-width="1.2"/>
+  <text class="sub" x="62" y="372">Control: aislar agentes y validar entregas</text>
+
+  <rect class="c-t" x="468" y="300" width="408" height="92" rx="10"/>
+  <text class="lbl-t" x="486" y="331">ASI10 Rogue Agents</text>
+  <line x1="486" y1="345" x2="858" y2="345" stroke="#9fd3cc" stroke-width="1.2"/>
+  <text class="sub-t" x="486" y="372">Control: apagado rápido y revocar accesos</text>
+
+  <rect class="bar" x="44" y="404" width="832" height="42" rx="10"/>
+  <text class="band" x="460" y="431" text-anchor="middle">Ningún control basta solo: combina aislamiento, revisión y apagado.</text>
+</svg>
