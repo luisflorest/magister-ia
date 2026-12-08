@@ -6534,7 +6534,7 @@
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Cambios que afectan el cuaderno",
-      "snippet": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719.",
+      "snippet": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k, incluso con su valor por defecto. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719.",
       "url": "semana-14.html#actualizacion-w14"
     },
     {

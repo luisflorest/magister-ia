@@ -197,7 +197,7 @@
     "dateLabel": "Verificación del 08-12-2026",
     "paragraphs": [
       {
-        "text": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros.",
+        "text": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k, incluso con su valor por defecto. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros.",
         "source": {
           "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
           "label": "Migración de la API"
