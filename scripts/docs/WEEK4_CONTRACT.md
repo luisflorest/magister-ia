@@ -1,6 +1,6 @@
 # Week 4 Full Interactive Contract — Closing Block 1 (Fundamentos y gobierno)
 
-Extends `scripts/BLOCK1_CONTRACT.md` to graduate **Semana 4 (`semana-04.html`)** from preliminary draft to **Full Interactive Edition** (`data-pilot="true"`), completing the entire **Block 1 (Semanas 01 a 04)**.
+Extends `scripts/docs/BLOCK1_CONTRACT.md` to graduate **Semana 4 (`semana-04.html`)** from preliminary draft to **Full Interactive Edition** (`data-pilot="true"`), completing the entire **Block 1 (Semanas 01 a 04)**.
 
 ---
 

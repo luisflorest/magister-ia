@@ -1,6 +1,6 @@
 # Pilot Contract — Stripe Press × Brilliant.org Redesign (`index.html` + `semana-01.html`)
 
-Extends `scripts/DESIGN_CONTRACT.md` without breaking `bitacora.html` or `semana-02.html`..`semana-20.html`.
+Extends `scripts/docs/DESIGN_CONTRACT.md` without breaking `bitacora.html` or `semana-02.html`..`semana-20.html`.
 
 ---
 

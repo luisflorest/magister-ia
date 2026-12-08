@@ -1,6 +1,6 @@
 # Block 1 Full Interactive Contract — Compressed Bibliography + Weeks 2 & 3
 
-Extends `scripts/PILOT_CONTRACT.md` to apply:
+Extends `scripts/docs/PILOT_CONTRACT.md` to apply:
 1. **Compressed, deduplicated bibliography accordions** across ALL 20 weeks (`#fuentes`).
 2. **Full Interactive Edition (`data-pilot="true"`)** to **Semana 1, Semana 2, and Semana 3** (the complete Block 1).
 

@@ -16,6 +16,7 @@ Versión 1.3 · 04 de diciembre de 2026 · Luis Alberto Flores
 | `tutor/` | Instrucciones de los proyectos de Claude y ChatGPT (v1.1), prompt del evaluador externo y prompts de uso |
 | `portafolio/` | Entregables de cada semana con evidencia, revisión de riesgos y nota del evaluador |
 | `cuaderno/` | Cuaderno de estudio web estático publicado en Vercel (`index.html`, 20 semanas, `bitacora.html`, `busqueda.json`, core `cuaderno.js` y laboratorios modulares en `cuaderno/labs/`) |
+| `scripts/` | **Fuente**: generador, datos por semana, autoría en Markdown (`author/`), laboratorios (`labs-html/` manuales y `labs-engine/` generados por datos), validador (`validate/`) y contratos de diseño (`docs/`). `cuaderno/` es la **salida generada**: se versiona porque Vercel no compila |
 | `scripts/build-cuaderno.mjs` | Generador Node.js sin dependencias externas que construye `cuaderno/` de forma autocontenida desde `scripts/data/` (`base-sections.json` y `weeks/semana-NN.json`) |
 
 ## Regenerar el cuaderno web
