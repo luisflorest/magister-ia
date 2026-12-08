@@ -33,7 +33,7 @@
       "id": "datos-personales-practica",
       "label": "Se usan datos personales reales de clientes en un flujo de práctica o prueba.",
       "risk": true,
-      "explanation": "Viola la regla del curso y expone información real sin respaldo ni auditoría productiva (los entornos Default no garantizan respaldo y la auditoría en Microsoft Purview aplica solo a entornos Production). Control: practicar solo en tu computador personal, con una cuenta que no sea la del banco y exclusivamente con datos ficticios."
+      "explanation": "Viola la regla del curso y expone información real sin respaldo ni auditoría productiva (los entornos Default no garantizan respaldo y la auditoría en Microsoft Purview aplica solo a entornos Production). Control: practicar exclusivamente con datos ficticios, en tu entorno corporativo solo si TI lo autoriza y sin conectar sistemas ni cuentas reales del banco."
     },
     {
       "id": "historial-sin-revisar",

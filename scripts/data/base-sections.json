@@ -29782,10 +29782,10 @@
                       },
                       {
                         "kind": "p",
-                        "text": "Automatiza solo en tu computador personal, con datos ficticios y con una cuenta que no sea la del banco. Nunca uses el equipo del banco ni cuentas reales.",
+                        "text": "Practica solo con datos ficticios. Usarás la licencia corporativa de Microsoft 365, porque es la que tendrás, y únicamente si seguridad y TI (tecnologías de la información) del banco permiten crear flujos en tu entorno. No conectes correos, listas, canales ni cuentas reales del banco: si algo toca datos reales, se pide aparte a TI y se aprueba antes.",
                         "runs": [
                           {
-                            "text": "Automatiza solo en tu computador personal, con datos ficticios y con una cuenta que no sea la del banco. Nunca uses el equipo del banco ni cuentas reales."
+                            "text": "Practica solo con datos ficticios. Usarás la licencia corporativa de Microsoft 365, porque es la que tendrás, y únicamente si seguridad y TI (tecnologías de la información) del banco permiten crear flujos en tu entorno. No conectes correos, listas, canales ni cuentas reales del banco: si algo toca datos reales, se pide aparte a TI y se aprueba antes."
                           }
                         ],
                         "style": "ListParagraph",
@@ -29814,10 +29814,10 @@
                       },
                       {
                         "kind": "p",
-                        "text": "Usarás tu propia licencia de Office 365. Antes de empezar, comprueba que tu cuenta abre Power Automate: la lista exacta de planes de Microsoft 365 que lo incluyen no se verificó (sección 2.3). Si no puedes acceder, el programa prevé estudiar la parte de Microsoft en Microsoft Learn y hacer el entregable con un equivalente en n8n.",
+                        "text": "Usarás la licencia corporativa de Microsoft 365. Antes de empezar, confirma con TI qué conectores quedan habilitados y que tu cuenta abre Power Automate y puede crear listas de SharePoint, como prevé el programa: la lista exacta de planes de Microsoft 365 que lo incluyen no se verificó (sección 2.3). Si TI no lo habilita a tiempo, el programa prevé estudiar la parte de Microsoft en Microsoft Learn y hacer el entregable con un equivalente en n8n, en tu computador personal y con datos ficticios.",
                         "runs": [
                           {
-                            "text": "Usarás tu propia licencia de Office 365. Antes de empezar, comprueba que tu cuenta abre Power Automate: la lista exacta de planes de Microsoft 365 que lo incluyen no se verificó (sección 2.3). Si no puedes acceder, el programa prevé estudiar la parte de Microsoft en Microsoft Learn y hacer el entregable con un equivalente en n8n."
+                            "text": "Usarás la licencia corporativa de Microsoft 365. Antes de empezar, confirma con TI qué conectores quedan habilitados y que tu cuenta abre Power Automate y puede crear listas de SharePoint, como prevé el programa: la lista exacta de planes de Microsoft 365 que lo incluyen no se verificó (sección 2.3). Si TI no lo habilita a tiempo, el programa prevé estudiar la parte de Microsoft en Microsoft Learn y hacer el entregable con un equivalente en n8n, en tu computador personal y con datos ficticios."
                           }
                         ],
                         "style": "ListParagraph",
@@ -31036,10 +31036,10 @@
           },
           {
             "kind": "p",
-            "text": "Eso responde a una pregunta práctica: con tu licencia de Office 365 podrás usar conectores estándar, no premium. Las páginas oficiales confirman que el conector de Outlook y el de aprobaciones son estándar; de los de Teams, SharePoint, Excel Online (Business) y Forms no verifiqué la clasificación, así que lee la etiqueta de cada uno en su página antes de diseñar. Tampoco verifiqué la lista exacta de planes de Office 365 o Microsoft 365 que incluyen Power Automate, así que comprueba con tu cuenta que el portal abre. La documentación habla de cuentas de trabajo o escolares; con una cuenta personal, como una de Outlook.com, no encontré un plan gratuito de flujos de nube, aunque eso último es una inferencia y no una frase explícita de la página.",
+            "text": "Eso responde a una pregunta práctica: con la licencia corporativa de Microsoft 365 esperarás usar conectores estándar, no premium, y TI (tecnologías de la información) decide cuáles quedan habilitados. Las páginas oficiales confirman que el conector de Outlook y el de aprobaciones son estándar; de los de Teams, SharePoint, Excel Online (Business) y Forms no verifiqué la clasificación, así que lee la etiqueta de cada uno en su página antes de diseñar. Tampoco verifiqué la lista exacta de planes de Office 365 o Microsoft 365 que incluyen Power Automate, así que comprueba con tu cuenta que el portal abre. La documentación habla de cuentas de trabajo o escolares; con una cuenta personal, como una de Outlook.com, no encontré un plan gratuito de flujos de nube, aunque eso último es una inferencia y no una frase explícita de la página.",
             "runs": [
               {
-                "text": "Eso responde a una pregunta práctica: con tu licencia de Office 365 podrás usar conectores estándar, no premium. Las páginas oficiales confirman que "
+                "text": "Eso responde a una pregunta práctica: con la licencia corporativa de Microsoft 365 esperarás usar conectores estándar, no premium, y TI (tecnologías de la información) decide cuáles quedan habilitados. Las páginas oficiales confirman que "
               },
               {
                 "text": "el conector de Outlook",
@@ -35737,10 +35737,10 @@
           },
           {
             "kind": "p",
-            "text": "El entregable es un flujo de Power Automate, construido en tu computador personal, con tu propia licencia de Office 365 y con datos inventados. Recibe una solicitud ficticia desde un formulario, la registra en una lista de SharePoint, pide una aprobación, actualiza la lista según el resultado y avisa por Outlook o Teams. Si algo falla, lo registra y lo dice. Es la misma estructura que tendría un flujo de seguimiento útil en el trabajo, pero con datos ficticios y con una cuenta que no es la del banco. No lo construyas en el equipo del banco ni con cuentas reales, y este apunte no da pasos para conectar cuentas, correos ni canales reales.",
+            "text": "El entregable es un flujo de Power Automate, construido en tu entorno corporativo de Microsoft 365, solo si TI (tecnologías de la información) lo autoriza, y con datos inventados. Recibe una solicitud ficticia desde un formulario, la registra en una lista de SharePoint, pide una aprobación, actualiza la lista según el resultado y avisa por Outlook o Teams. Si algo falla, lo registra y lo dice. Es la misma estructura que tendría un flujo de seguimiento útil en el trabajo, pero con datos ficticios. No lo conectes a correos, listas, canales ni cuentas reales del banco, y este apunte no da pasos para hacerlo. Si TI no autoriza crear flujos en tu entorno, haz el equivalente en n8n en tu computador personal.",
             "runs": [
               {
-                "text": "El entregable es un flujo de Power Automate, construido en tu computador personal, con tu propia licencia de Office 365 y con datos inventados. Recibe una solicitud ficticia desde un formulario, la registra en una lista de SharePoint, pide una aprobación, actualiza la lista según el resultado y avisa por Outlook o Teams. Si algo falla, lo registra y lo dice. Es la misma estructura que tendría un flujo de seguimiento útil en el trabajo, pero con datos ficticios y con una cuenta que no es la del banco. No lo construyas en el equipo del banco ni con cuentas reales, y este apunte no da pasos para conectar cuentas, correos ni canales reales."
+                "text": "El entregable es un flujo de Power Automate, construido en tu entorno corporativo de Microsoft 365, solo si TI (tecnologías de la información) lo autoriza, y con datos inventados. Recibe una solicitud ficticia desde un formulario, la registra en una lista de SharePoint, pide una aprobación, actualiza la lista según el resultado y avisa por Outlook o Teams. Si algo falla, lo registra y lo dice. Es la misma estructura que tendría un flujo de seguimiento útil en el trabajo, pero con datos ficticios. No lo conectes a correos, listas, canales ni cuentas reales del banco, y este apunte no da pasos para hacerlo. Si TI no autoriza crear flujos en tu entorno, haz el equivalente en n8n en tu computador personal."
               }
             ]
           },
@@ -39142,10 +39142,10 @@
           },
           {
             "kind": "p",
-            "text": "Para decidir, usa seis criterios. ¿El dolor es real y alguien concreto se beneficia? ¿Qué datos toca, y puedes probarlo con datos ficticios? ¿Tienes acceso a la herramienta? Según el programa, Copilot Studio exige licencia corporativa y no admite cuentas personales, mientras que Power Automate se estudió esta semana con tu licencia propia. ¿El riesgo es gobernable con los controles que aprendiste (aprobación humana, mínimo privilegio, datos ficticios)? ¿Cabe en dos semanas de construcción? ¿Puedes medirlo con diez casos de prueba?",
+            "text": "Para decidir, usa seis criterios. ¿El dolor es real y alguien concreto se beneficia? ¿Qué datos toca, y puedes probarlo con datos ficticios? ¿Tienes acceso a la herramienta? Según el programa, Copilot Studio exige licencia corporativa y no admite cuentas personales, mientras que Power Automate se estudió esta semana con la licencia corporativa y datos ficticios. ¿El riesgo es gobernable con los controles que aprendiste (aprobación humana, mínimo privilegio, datos ficticios)? ¿Cabe en dos semanas de construcción? ¿Puedes medirlo con diez casos de prueba?",
             "runs": [
               {
-                "text": "Para decidir, usa seis criterios. ¿El dolor es real y alguien concreto se beneficia? ¿Qué datos toca, y puedes probarlo con datos ficticios? ¿Tienes acceso a la herramienta? Según el programa, Copilot Studio exige licencia corporativa y no admite cuentas personales, mientras que Power Automate se estudió esta semana con tu licencia propia. ¿El riesgo es gobernable con los controles que aprendiste (aprobación humana, mínimo privilegio, datos ficticios)? ¿Cabe en dos semanas de construcción? ¿Puedes medirlo con diez casos de prueba?"
+                "text": "Para decidir, usa seis criterios. ¿El dolor es real y alguien concreto se beneficia? ¿Qué datos toca, y puedes probarlo con datos ficticios? ¿Tienes acceso a la herramienta? Según el programa, Copilot Studio exige licencia corporativa y no admite cuentas personales, mientras que Power Automate se estudió esta semana con la licencia corporativa y datos ficticios. ¿El riesgo es gobernable con los controles que aprendiste (aprobación humana, mínimo privilegio, datos ficticios)? ¿Cabe en dos semanas de construcción? ¿Puedes medirlo con diez casos de prueba?"
               }
             ]
           },
@@ -39317,10 +39317,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Power Automate, con tu licencia propia para el prototipo",
+                        "text": "Power Automate, con la licencia corporativa para el prototipo",
                         "runs": [
                           {
-                            "text": "Power Automate, con tu licencia propia para el prototipo"
+                            "text": "Power Automate, con la licencia corporativa para el prototipo"
                           }
                         ],
                         "style": "TableText"
@@ -40755,10 +40755,10 @@
           },
           {
             "kind": "p",
-            "text": "¿Qué conectores puedes usar con una licencia de Office 365, qué límite diario de solicitudes tienes y qué cifras debes declarar con su fecha?",
+            "text": "¿Qué conectores puedes esperar con la licencia corporativa de Microsoft 365, qué límite diario de solicitudes tienes y qué cifras debes declarar con su fecha?",
             "runs": [
               {
-                "text": "¿Qué conectores puedes usar con una licencia de Office 365, qué límite diario de solicitudes tienes y qué cifras debes declarar con su fecha?"
+                "text": "¿Qué conectores puedes esperar con la licencia corporativa de Microsoft 365, qué límite diario de solicitudes tienes y qué cifras debes declarar con su fecha?"
               }
             ],
             "style": "ListParagraph",
@@ -40904,10 +40904,10 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 13 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y con una cuenta que no sea la del banco. El entregable de la semana es un flujo de aprobación o seguimiento con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8; además, esta semana eliges el tema del proyecto final y te preparas para el examen de bloque 3.",
+            "text": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 13 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo con datos ficticios y, en el entorno corporativo, únicamente con aval de TI. El entregable de la semana es un flujo de aprobación o seguimiento con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8; además, esta semana eliges el tema del proyecto final y te preparas para el examen de bloque 3.",
             "runs": [
               {
-                "text": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 13 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo en tu computador personal, con datos ficticios y con una cuenta que no sea la del banco. El entregable de la semana es un flujo de aprobación o seguimiento con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8; además, esta semana eliges el tema del proyecto final y te preparas para el examen de bloque 3."
+                "text": "Después de leer el apunte y completar la autoevaluación, usa el siguiente prompt (la instrucción que le das al modelo) en el chat de la semana 13 con el tutor. El prompt pide 5 preguntas de comprobación, retroalimentación sin dar la respuesta, insistencia en dos brechas, cierre con 3 brechas detectadas y, al terminar la semana, un quiz de 6 preguntas (3 de la semana, 2 de semanas anteriores y 1 de aplicación a un caso nuevo). Recuerda la regla de la malla: estas herramientas se usan solo con datos ficticios y, en el entorno corporativo, únicamente con aval de TI. El entregable de la semana es un flujo de aprobación o seguimiento con datos ficticios y su revisión de riesgos, evaluado con la rúbrica del capítulo 8; además, esta semana eliges el tema del proyecto final y te preparas para el examen de bloque 3."
               }
             ]
           },
@@ -40939,10 +40939,10 @@
                       },
                       {
                         "kind": "p",
-                        "text": "Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios y con una cuenta que no sea la del banco. El entregable es un flujo que recibe una solicitud ficticia desde Forms, la registra en SharePoint, pide una aprobación y avisa por Outlook o Teams, con Try y Catch, más su revisión de riesgos, guardado en portafolio/semana-13/ y evaluado con la rúbrica del capítulo 8.",
+                        "text": "Recuerda la regla de la malla: uso solo datos ficticios, en mi entorno corporativo de Microsoft 365 únicamente si TI lo autoriza (si no, el equivalente en n8n en mi computador personal). El entregable es un flujo que recibe una solicitud ficticia desde Forms, la registra en SharePoint, pide una aprobación y avisa por Outlook o Teams, con Try y Catch, más su revisión de riesgos, guardado en portafolio/semana-13/ y evaluado con la rúbrica del capítulo 8.",
                         "runs": [
                           {
-                            "text": "Recuerda la regla de la malla: uso solo en mi computador personal, con datos ficticios y con una cuenta que no sea la del banco. El entregable es un flujo que recibe una solicitud ficticia desde Forms, la registra en SharePoint, pide una aprobación y avisa por Outlook o Teams, con Try y Catch, más su revisión de riesgos, guardado en portafolio/semana-13/ y evaluado con la rúbrica del capítulo 8."
+                            "text": "Recuerda la regla de la malla: uso solo datos ficticios, en mi entorno corporativo de Microsoft 365 únicamente si TI lo autoriza (si no, el equivalente en n8n en mi computador personal). El entregable es un flujo que recibe una solicitud ficticia desde Forms, la registra en SharePoint, pide una aprobación y avisa por Outlook o Teams, con Try y Catch, más su revisión de riesgos, guardado en portafolio/semana-13/ y evaluado con la rúbrica del capítulo 8."
                           }
                         ]
                       },
