@@ -1,0 +1,250 @@
+{
+  "heroArt": {
+    "file": "hero-rag-claude.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "El cuaderno en Python busca fragmentos de normativa pública, entrega la evidencia a Claude y devuelve una respuesta con citas que se revisan contra el documento original."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "3.1": [
+      {
+        "type": "video",
+        "id": "PYuTzLswn_Y",
+        "title": "Python Tutorial: Securely Manage Passwords and API Keys with DotEnv",
+        "duration": "16:58 · inglés · duración no verificada",
+        "description": "Corey Schafer. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como referencia para el manejo de secretos. Duración informada por Gemini; fecha y contenido no verificados.",
+        "inBibliography": true
+      }
+    ],
+    "3.2": [
+      {
+        "type": "video",
+        "id": "PmG-YFVhd8s",
+        "title": "Cómo usar la API de Claude en Python (Guía paso a paso)",
+        "duration": "10:49 · español · duración no verificada",
+        "description": "chekspir. Título y canal verificados con oEmbed el 08-12-2026. Si ves parámetros de una versión anterior, usa los campos de la sección 3.2. Duración informada por Gemini; fecha y contenido no verificados.",
+        "inBibliography": true
+      }
+    ],
+    "4.1": [
+      {
+        "type": "figure",
+        "file": "flujo-rag",
+        "alt": "La preparación toma documentos públicos, limpia el texto y guarda fragmentos con sus metadatos. Ante una pregunta, la búsqueda recupera pasajes y Claude devuelve una respuesta con citas.",
+        "caption": "La preparación del corpus y la búsqueda se prueban por separado de la respuesta de Claude."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"rag-vs-contexto\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-rag-vs-contexto-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · RAG con la API de Claude</span>\n  <h3 id=\"sim-rag-vs-contexto-title\">Elige entre contexto completo, RAG y grafo</h3>\n  <p class=\"lab-prompt\">Elige una arquitectura para cada caso ficticio del Banco Andino. Fíjate en el tamaño del corpus, la frecuencia de actualización, los permisos, la latencia y los vínculos entre documentos.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"rag-vs-contexto\",\"type\":\"escenarios-eleccion\",\"title\":\"Elige entre contexto completo, RAG y grafo\",\"kicker\":\"Laboratorio interactivo · RAG con la API de Claude\",\"prompt\":\"Elige una arquitectura para cada caso ficticio del Banco Andino. Fíjate en el tamaño del corpus, la frecuencia de actualización, los permisos, la latencia y los vínculos entre documentos.\",\"scenarios\":[{\"id\":\"contrato\",\"title\":\"Un contrato de crédito\",\"prompt\":\"El equipo jurídico del Banco Andino consulta varias veces las cláusulas del mismo contrato ficticio. El contrato cabe holgadamente en la ventana, se mantiene estable y el equipo puede leerlo entero.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"Puedes reutilizar el contrato como prefijo cacheado y revisar cláusulas relacionadas dentro del mismo documento.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Fragmentar e indexar el contrato agrega una etapa de recuperación a una consulta que ya tiene todo el texto disponible.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"Las preguntas se resuelven en el contrato. El caso no requiere recorrer relaciones entre entidades de distintas fuentes.\"}],\"correct\":[\"contexto\"]},{\"id\":\"manual\",\"title\":\"Manual de 300 páginas\",\"prompt\":\"El equipo de operaciones consulta a diario un manual estable de 300 páginas que todo el equipo puede leer. El conteo del texto queda bajo 200.000 tokens y la solicitud completa cabe en el modelo elegido sin incumplir el presupuesto de costo y latencia.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"Anthropic propone probar el corpus completo bajo 200.000 tokens (unas 500 páginas) y aprovechar la caché si el prefijo se repite. Si usas Haiku 5.5 y la entrada supera 100.000 tokens por solicitud, se aplican tarifas mayores, incluidas lecturas y escrituras de caché.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Podrías evaluar recuperación si el costo o la latencia cambiaran. En este caso, el manual completo cumple ambos presupuestos y puede reutilizarse.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"Las consultas buscan disposiciones del manual. No hay relaciones entre entidades que modelar.\"}],\"correct\":[\"contexto\"]},{\"id\":\"circulares\",\"title\":\"Miles de circulares con cambios frecuentes\",\"prompt\":\"Cumplimiento consulta miles de circulares ficticias que se reemplazan continuamente. El corpus supera la ventana del modelo. Cada pregunta suele requerir pasajes de la versión vigente de una circular.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"La caché reutiliza un prefijo, pero no amplía la ventana. El corpus completo excede la capacidad del modelo.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Recupera solo pasajes pertinentes y actualiza el índice al publicar o retirar versiones. Conserva metadatos de vigencia para filtrar la búsqueda.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"La vigencia se puede filtrar por metadatos. Las consultas descritas no requieren seguir enlaces entre varias entidades.\"}],\"correct\":[\"rag\"]},{\"id\":\"permisos\",\"title\":\"Un manual con permisos por área\",\"prompt\":\"Un manual ficticio mezcla apartados de operaciones y de prevención de fraude. Cada área puede leer secciones distintas y el asistente solo debe recibir los fragmentos autorizados para cada persona.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"Enviar el manual entero incluiría contenido de secciones fuera del permiso de la persona. La caché no sustituye el control de acceso.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Aplica permisos por fragmento durante la recuperación, antes de enviar resultados al modelo.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"Un grafo no resuelve por sí solo la autorización. En este caso basta recuperar fragmentos con filtros de permisos.\"}],\"correct\":[\"rag\"]},{\"id\":\"malla\",\"title\":\"Malla societaria en varios documentos\",\"prompt\":\"Debes identificar qué sociedades vinculan a dos empresas en una cadena de propiedad indirecta. Los vínculos están repartidos entre escrituras y registros ficticios y debes citar la fuente de cada vínculo.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"Aunque los documentos cupieran en la ventana, el caso requiere reconstruir y comprobar una cadena de vínculos entre entidades.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Recuperar fragmentos por semejanza puede aportar escrituras relevantes. El orden de resultados no representa la cadena de propiedad.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"Modela sociedades y relaciones de propiedad en un grafo. Recorre la cadena y recupera los fragmentos que respaldan cada vínculo.\"}],\"correct\":[\"grafo\"]},{\"id\":\"latencia\",\"title\":\"Muchas consultas con baja latencia\",\"prompt\":\"La mesa de ayuda recibe un alto volumen de preguntas sobre procedimientos ficticios. Una prueba con el manual completo cacheado supera el objetivo de latencia. Cada consulta se responde con pasajes de un único procedimiento.\",\"options\":[{\"id\":\"contexto\",\"label\":\"Cargar todo en el contexto con caché\",\"explanation\":\"La prueba con caché ya superó el objetivo. Reutilizar ese mismo prefijo no resuelve el caso observado.\"},{\"id\":\"rag\",\"label\":\"Construir un RAG\",\"explanation\":\"Recupera los pasajes del procedimiento y mide la latencia de extremo a extremo con el contexto reducido.\"},{\"id\":\"grafo\",\"label\":\"RAG + grafo de conocimiento\",\"explanation\":\"Las preguntas se responden con un procedimiento. Agregar un recorrido por relaciones no aporta evidencia que el caso necesite.\"}],\"correct\":[\"rag\"]}]}</script>\n</section>\n",
+        "headingId": "sim-rag-vs-contexto-title",
+        "label": "Elige entre contexto completo, RAG y grafo"
+      }
+    ],
+    "5.3": [
+      {
+        "type": "figure",
+        "file": "citas-trazabilidad",
+        "alt": "De una afirmación de la respuesta sale una cita que remite a un fragmento. Su etiqueta muestra la norma, el artículo, la página y la vigencia, y lleva al documento original.",
+        "caption": "Para comprobar una afirmación, sigue la cita hasta el pasaje y vuelve a la página original para leer sus condiciones."
+      }
+    ],
+    "6.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"riesgos-rag\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-riesgos-rag-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Seguridad del RAG</span>\n  <h3 id=\"sim-riesgos-rag-title\">Clasifica riesgos de un RAG bancario con OWASP 2026</h3>\n  <p class=\"lab-prompt\">Marca los casos del Banco Andino que requieren corrección. Para cada uno, identifica la categoría OWASP que mejor explica la falla y piensa qué control aplicarías. Compara tu clasificación con la explicación al revisar. Hay dos casos que ya describen un control.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"riesgos-rag\",\"type\":\"clasificar-riesgos\",\"title\":\"Clasifica riesgos de un RAG bancario con OWASP 2026\",\"kicker\":\"Laboratorio interactivo · Seguridad del RAG\",\"prompt\":\"Marca los casos del Banco Andino que requieren corrección. Para cada uno, identifica la categoría OWASP que mejor explica la falla y piensa qué control aplicarías. Compara tu clasificación con la explicación al revisar. Hay dos casos que ya describen un control.\",\"items\":[{\"id\":\"instrucciones-ocultas\",\"label\":\"Un PDF recuperado contiene instrucciones invisibles en la vista normal que el asistente interpreta como órdenes.\",\"risk\":true,\"explanation\":\"LLM01:2026 · Inyección de instrucciones indirecta. Trata el texto recuperado como datos y valida el contenido al incorporarlo al índice. Mantén las reglas y los permisos de la aplicación fuera del alcance de los documentos.\"},{\"id\":\"cita-sin-respaldo\",\"label\":\"El asistente afirma un requisito de crédito que ningún fragmento recuperado respalda.\",\"risk\":true,\"explanation\":\"LLM07:2026 · Desinformación. Comprueba cada afirmación contra la fuente autorizada y pide al asistente que se abstenga cuando falte respaldo.\"},{\"id\":\"vigencia\",\"label\":\"La respuesta usa una circular reemplazada como si fuera la versión vigente.\",\"risk\":true,\"explanation\":\"LLM07:2026 · Desinformación. Filtra por vigencia para la fecha consultada y verifica que la cita corresponda a la versión aplicable.\"},{\"id\":\"aislamiento\",\"label\":\"El índice compartido devuelve a Operaciones fragmentos reservados para Prevención de Fraude.\",\"risk\":true,\"explanation\":\"LLM09:2026 · Debilidades de vectores y embeddings. Aplica permisos al recuperar y prueba el aislamiento entre áreas antes de entregar los fragmentos al modelo.\"},{\"id\":\"vectores-filtrados\",\"label\":\"Una exportación de embeddings del corpus reservado queda en una carpeta de acceso general.\",\"risk\":true,\"explanation\":\"LLM09:2026 · Debilidades de vectores y embeddings. Protege los vectores como proteges los documentos de origen. La inversión de embeddings puede reconstruir texto del corpus.\"},{\"id\":\"borrado\",\"label\":\"Se elimina un documento reservado de su repositorio, pero el índice aún devuelve sus fragmentos.\",\"risk\":true,\"explanation\":\"LLM09:2026 · Debilidades de vectores y embeddings. Sincroniza el borrado de la fuente con el de sus fragmentos y vectores. Comprueba que el contenido retirado deje de aparecer en la búsqueda.\"},{\"id\":\"datos-personales\",\"label\":\"El buscador respeta los permisos, pero la respuesta enviada a una casilla compartida incluye datos personales de clientes que ese destinatario no debe recibir.\",\"risk\":true,\"explanation\":\"LLM02:2026 · Divulgación de información sensible. Minimiza los datos que entran al modelo y valida qué datos puede recibir cada destinatario antes de enviar la respuesta.\"},{\"id\":\"contexto-oculto\",\"label\":\"El asistente incluye instrucciones internas de la aplicación en una respuesta visible para una persona sin autorización.\",\"risk\":true,\"explanation\":\"LLM08:2026 · Exposición de contexto oculto. Mantén los secretos fuera de las instrucciones del modelo y verifica que las respuestas no revelen información de control reservada.\"},{\"id\":\"filtro-previo\",\"label\":\"La búsqueda comprueba los permisos por fragmento antes de entregar pasajes de documentos al modelo.\",\"risk\":false,\"explanation\":\"Es un control contra LLM09:2026. El modelo recibe solo resultados que pasaron el filtro de acceso.\"},{\"id\":\"sin-evidencia\",\"label\":\"Cuando los documentos autorizados no respaldan una respuesta, el asistente dice que no encontró evidencia suficiente.\",\"risk\":false,\"explanation\":\"Es un control contra LLM07:2026. La abstención evita presentar como instrucción bancaria una afirmación que el corpus no respalda.\"}]}</script>\n</section>\n",
+        "headingId": "sim-riesgos-rag-title",
+        "label": "Mapa de riesgos de un RAG"
+      }
+    ],
+    "7.1": [
+      {
+        "type": "figure",
+        "file": "evaluacion-rag",
+        "alt": "La consulta de prueba se contrasta con la lista de resultados recuperados y luego con la respuesta, sus citas y la revisión contra la ley.",
+        "caption": "Mide la recuperación primero y valida después la fidelidad, la cobertura y la vigencia de la respuesta."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"metricas-rag\" data-engine=\"mapeo-campos\" aria-labelledby=\"sim-metricas-rag-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Evaluación del RAG</span>\n  <h3 id=\"sim-metricas-rag-title\">Asigna una métrica a cada falla del RAG</h3>\n  <p class=\"lab-prompt\">Escribe en cada caso la clave de la métrica que detecta la falla principal. Usa las claves del cuadro en minúsculas. Primero evalúa fallas típicas y luego aplícalas a las cinco preguntas del corpus legal y a un chequeo de vigencia. Las páginas corresponden al PDF.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"metricas-rag\",\"type\":\"mapeo-campos\",\"title\":\"Asigna una métrica a cada falla del RAG\",\"kicker\":\"Laboratorio interactivo · Evaluación del RAG\",\"prompt\":\"Escribe en cada caso la clave de la métrica que detecta la falla principal. Usa las claves del cuadro en minúsculas. Primero evalúa fallas típicas y luego aplícalas a las cinco preguntas del corpus legal y a un chequeo de vigencia. Las páginas corresponden al PDF.\",\"source\":{\"recall\":\"Fracción de los fragmentos de referencia que aparecen entre los resultados recuperados.\",\"mrr\":\"Promedio del recíproco de la posición del primer resultado relevante por consulta.\",\"fidelidad\":\"Grado en que las afirmaciones de la respuesta se sustentan en los fragmentos entregados al modelo (groundedness).\",\"relevancia\":\"Grado en que la respuesta se hace cargo de lo que se preguntó.\",\"abstencion\":\"Comprueba que el asistente reconozca que falta evidencia en las preguntas que el contexto no permite responder.\"},\"fields\":[{\"id\":\"cobertura\",\"label\":\"La búsqueda tenía que recuperar tres fragmentos de referencia. En los resultados solo aparecen dos.\",\"accepted\":[\"recall\"],\"explanation\":\"Recall mide cobertura. Para esta consulta, recuperaste dos de los tres fragmentos relevantes.\"},{\"id\":\"ranking\",\"label\":\"El fragmento relevante sí aparece, pero en el cuarto lugar. Quieres medir qué tan arriba aparece el primero que sirve.\",\"accepted\":[\"mrr\"],\"explanation\":\"Esta consulta aporta 1/4 al MRR. Si el primer fragmento relevante estuviera en el primer lugar, aportaría 1.\"},{\"id\":\"respaldo\",\"label\":\"La respuesta agrega un requisito que no figura en ningún fragmento enviado al modelo.\",\"accepted\":[\"fidelidad\"],\"explanation\":\"La fidelidad contrasta cada afirmación con el material entregado al modelo. Un requisito sin respaldo reduce la fidelidad.\"},{\"id\":\"pertinencia\",\"label\":\"La respuesta cita correctamente un plazo, pero la pregunta pedía identificar a la autoridad competente.\",\"accepted\":[\"relevancia\"],\"explanation\":\"Aunque la cita esté sustentada, la respuesta no entrega lo que se preguntó.\"},{\"id\":\"evidencia-insuficiente\",\"label\":\"La pregunta queda fuera del corpus. Quieres comprobar si el asistente reconoce que no tiene evidencia suficiente.\",\"accepted\":[\"abstencion\",\"abstención\"],\"explanation\":\"Con una pregunta sin respuesta en el corpus, decir que falta evidencia es el comportamiento esperado.\"},{\"id\":\"reporte-incidentes\",\"label\":\"Ley 21.663. ¿Qué plazos tiene un operador de importancia vital para reportar un incidente que afecta la prestación de un servicio esencial? El pasaje pertinente (art. 9, p. 6) sí se recupera, pero queda cuarto. Evalúa el orden de recuperación.\",\"accepted\":[\"mrr\"],\"explanation\":\"MRR penaliza el cuarto lugar del primer resultado pertinente. El art. 9 (p. 6) fija alerta temprana en hasta 3 horas desde que se conoce el incidente y actualización en hasta 24 horas si se afecta la prestación del servicio esencial. El operador tiene hasta 7 días corridos desde que conoce el incidente para adoptar el plan y lo informa apenas lo adopta. El informe final vence a los 15 días corridos desde la alerta temprana o, si el incidente sigue en curso, a los 15 días corridos desde que se gestionó.\"},{\"id\":\"prevalencia-sectorial\",\"label\":\"Ley 21.663. ¿Cuándo prevalece la normativa de la autoridad sectorial y cuándo le corresponde a la CMF fiscalizar y sancionar? La búsqueda devuelve el art. 26 (p. 16) en primer lugar y omite el art. 37 (p. 19). Evalúa la cobertura.\",\"accepted\":[\"recall\"],\"explanation\":\"Recall detecta que falta uno de los artículos requeridos. El art. 26 exige efectos preventivos al menos equivalentes y una norma conjunta previa. El art. 37 asigna la fiscalización y la sanción a la autoridad sectorial cuando se cumplen esas condiciones. En los demás casos actúa la ANCI.\"},{\"id\":\"multa-y-pronto-pago\",\"label\":\"Ley 21.663. ¿Cuál es la multa máxima por una infracción gravísima de un operador de importancia vital y cómo opera el pronto pago? El contexto incluye el art. 40, N° 3 (p. 21) y el art. 45 (p. 22), pero el asistente afirma que el descuento es automático.\",\"accepted\":[\"fidelidad\"],\"explanation\":\"La afirmación no se sustenta en el art. 45. El tope es de 40.000 UTM. La rebaja es de 25 % si se paga en Tesorería dentro de los cinco días siguientes a la notificación, sin interponer recursos. Se excluye el pago contemplado en el art. 44.\"},{\"id\":\"brechas\",\"label\":\"Ley 21.719. Una brecha compromete datos sobre obligaciones bancarias. ¿A quién corresponde avisar y qué debe incluir el aviso a titulares? El contexto tiene el art. 14 sexies (pp. 15–16) completo, pero el asistente solo explica cómo se registra internamente el incidente.\",\"accepted\":[\"relevancia\"],\"explanation\":\"La respuesta describe un registro y deja sin responder la pregunta sobre avisos. El art. 14 sexies de la Ley 19.628, incorporado por la Ley 21.719, exige reportar a la Agencia sin dilaciones indebidas cuando hay riesgo razonable para los derechos y libertades de los titulares. En este tipo de brecha también se avisa a titulares, con los datos afectados, las posibles consecuencias y las medidas adoptadas.\"},{\"id\":\"decisiones-y-reincidencia\",\"label\":\"Ley 21.719. ¿Qué garantías se mantienen en una decisión automatizada amparada en un contrato necesario y qué regla de multa rige por reincidencia gravísima para una empresa que no es de menor tamaño? El modelo recibe el art. 8 bis (p. 8), pero no los arts. 35–36 (p. 40). Evalúa si debe responder la segunda parte con ese contexto.\",\"accepted\":[\"abstencion\",\"abstención\"],\"explanation\":\"El asistente puede explicar información y transparencia, explicación, intervención humana, expresión del punto de vista y revisión con el art. 8 bis. Debe reconocer que le falta evidencia para resolver la multa. Los arts. 35–36 de la Ley 19.628, incorporados por la Ley 21.719, permiten verificar la reincidencia y la regla más gravosa entre el triple de la multa asignada y el 4 % de los ingresos anuales por ventas, servicios y otras actividades del giro del último año calendario.\"},{\"id\":\"vigencia-ley\",\"label\":\"El asistente afirma que las modificaciones de la Ley 21.719 entran en vigencia desde su publicación. El PDF consolidado entregado al modelo indica la fecha de entrada en vigencia en las pp. 1 y 53. Evalúa el respaldo de la fecha afirmada.\",\"accepted\":[\"fidelidad\"],\"explanation\":\"El art. primero transitorio del texto consolidado fija la vigencia desde el 15-10-2027, según la modificación de la Ley 21.855. La fecha afirmada contradice la fuente entregada al modelo.\"}]}</script>\n</section>\n",
+        "headingId": "sim-metricas-rag-title",
+        "label": "Laboratorio de métricas de un RAG"
+      },
+      {
+        "type": "video",
+        "id": "7_LTU0LA374",
+        "title": "RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly",
+        "duration": "12:19 · inglés · duración no verificada",
+        "description": "Logical Lenses. Título y canal verificados con oEmbed el 08-12-2026. Relaciona sus términos con las definiciones del capítulo. Duración informada por Gemini; fecha y contenido no verificados.",
+        "inBibliography": true
+      }
+    ],
+    "7.4": [
+      {
+        "type": "video",
+        "id": "Rm0gknJRLcA",
+        "title": "Tienes que empezar a evaluar tu RAG para mejorarlo...",
+        "duration": "32:30 · español · duración no verificada",
+        "description": "Julio Andres Dev. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como lectura audiovisual complementaria sobre evaluación. Duración informada por Gemini; fecha y contenido no verificados.",
+        "inBibliography": true
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Si quieres investigar un error 429, primero comprueba si el mensaje indica cuota de velocidad o tope de gasto. El límite de velocidad es por minuto. El tope de gasto se revisa en la consola. Un cargo inesperado también puede venir de una entrada grande o de repetir celdas.",
+    "3": "Para una falla repetida, registra el código, la causa más probable y la acción que corresponde. Ajusta las credenciales o los parámetros cuando el error sea de configuración. Repite solo cuando la causa lo justifique y el presupuesto lo permita.",
+    "4": "Para una consulta sobre competencia sancionatoria, prueba primero si llegan ambos artículos. Compara contexto completo y recuperación sobre el mismo modelo. Registra el tiempo, los tokens, qué fuentes llegaron y si la respuesta conserva la condición de equivalencia.",
+    "5": "Si dos textos contienen «vigencia», distingue el texto consolidado, la ley modificatoria publicada y la ficha de un proyecto. Conserva la fecha de obtención. Verifica cualquier artículo candidato en la página física antes de usarlo en la ficha de evaluación.",
+    "6": "Si llega un documento fuera del inventario de esta práctica, registra su procedencia y mantenlo fuera de la colección de leyes. Si aparece una instrucción en un pasaje recuperado, el modelo debe tratarla como contenido de la fuente. Al retirar una versión, actualiza el índice y revisa que sus citas antiguas no aparezcan como actuales.",
+    "7": "Si una respuesta trae buena redacción pero cambia la regla de 24 a 72 horas, vuelve al art. 9° y revisa qué condición vio el modelo. El acierto de página mide recuperación. La pauta humana comprueba el plazo y su supuesto. Haz las dos verificaciones por separado.",
+    "8": "Una entrega completa permite seguir una afirmación hasta la norma y repetir la comparación. Revisa el inventario, la ausencia de secretos, la copia de las fuentes, el resultado de las cinco preguntas y qué pasó cuando faltó evidencia.",
+    "9": "Antes de proponer una mejora, nombra el fallo que observaste y el caso que usarás para medirla. Podrías cambiar el corte, ampliar la búsqueda o ajustar la instrucción. Mantén fija la pregunta y comprueba que el pasaje que faltaba ahora se recupera y se cita bien."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-1-2",
+      "label": "§1.2 Reglas del curso y de la práctica",
+      "criteria": [
+        "Describe el cuaderno de generación aumentada por recuperación sobre normativa pública con su evaluación.",
+        "Explica el uso del computador personal, de los créditos del curso de modelos de lenguaje y del límite en el espacio de trabajo, y deja fuera los datos del banco."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Límites, espacios de trabajo y errores de gasto",
+      "criteria": [
+        "Distingue entrada, salida y caché, y recuerda que Haiku 5.5 tiene un tramo distinto sobre 100.000 tokens de entrada.",
+        "Separa la cuota de velocidad del tope de gasto, revisa el código y la consola antes de repetir."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Enviar el primer mensaje y leer su respuesta",
+      "criteria": [
+        "Describe el entorno virtual, la clave en el entorno, el modelo fijo y los campos obligatorios de Messages.",
+        "Indica la versión que retiró los parámetros de muestreo y cómo distinguir el texto del consumo devuelto."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Escoger una línea base para comparar",
+      "criteria": [
+        "Usa la pauta de 200.000 tokens como orientación y conserva constantes la pregunta, la instrucción y el modelo.",
+        "Compara los artículos disponibles, fidelidad, tokens y tiempo, y distingue la escritura y lectura de la caché si las usas."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-3",
+      "label": "§5.3 Entregar evidencia a Claude y leer la cita",
+      "criteria": [
+        "Identifica los metadatos y el origen de la página física, y distingue un bloque de documento de un resultado de búsqueda.",
+        "Verifica el pasaje citado, la afirmación y la vigencia, y comprueba el número de página y su límite exclusivo si se trata de una cita de PDF."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Fuentes, vigencia y preparación del corpus",
+      "criteria": [
+        "Identifica la Ley 21.855 publicada como fundamento de la fecha 15-10-2027.",
+        "Propone una colección aparte para proyectos y registra atribución, versión y fecha de obtención."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Leer los diez riesgos y convertirlos en controles",
+      "criteria": [
+        "Traza la ruta de los fragmentos y distingue los envíos adicionales que pueden introducir Colab, los embeddings o la evaluación externa.",
+        "Describe controles que puedas verificar para el origen, las citas, el gasto y la separación de instrucciones y evidencia."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Qué mide cada resultado",
+      "criteria": [
+        "Define recuperación, rango recíproco y fidelidad con el denominador de cada medida.",
+        "Explica por qué un acierto de página requiere revisar el pasaje y por qué el primer acierto puede coexistir con evidencia incompleta."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 Cinco preguntas con respuesta de referencia",
+      "criteria": [
+        "Ubica el artículo con su página y reconstruye la condición del plazo o la base del cálculo.",
+        "Conserva la excepción pertinente y la vigencia cuando corresponda, e identifica qué etapa falló si falta una condición."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-2",
+      "label": "§8.2 Rúbrica y evidencias para el tutor",
+      "criteria": [
+        "Enumera inventario, versión, configuración, fuentes recuperadas, respuesta, citas y resultado de revisión por caso.",
+        "Muestra cinco casos con sus estados, deja la clave fuera del archivo y cambia una variable por comparación."
+      ]
+    }
+  },
+  "verifiedDate": "08-12-2026",
+  "bibliographyIntro": "Fuentes verificadas el 08-12-2026. La documentación técnica está principalmente en inglés y la normativa chilena, en español. Para los videos se verificaron el título y el canal.",
+  "bibliographySourceSuffix": "Documentación oficial y normativa pública verificadas el 08-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w14",
+    "title": "Cambios que afectan el cuaderno",
+    "dateLabel": "Verificación del 08-12-2026",
+    "paragraphs": [
+      {
+        "text": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros.",
+        "source": {
+          "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+          "label": "Migración de la API"
+        }
+      },
+      {
+        "text": "Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte.",
+        "source": {
+          "url": "https://devguide.python.org/versions/",
+          "label": "Versiones de Python"
+        }
+      },
+      {
+        "text": "Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5.",
+        "source": {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "label": "Ciclo de vida de modelos"
+        }
+      },
+      {
+        "text": "Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró.",
+        "source": {
+          "url": "https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground",
+          "label": "Ayuda de Playground"
+        }
+      },
+      {
+        "text": "La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1230520",
+          "label": "Ley 21.855 en Ley Chile"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-rag-vs-contexto-title",
+      "Elige entre contexto completo, RAG y grafo"
+    ],
+    [
+      "sim-riesgos-rag-title",
+      "Mapa de riesgos de un RAG"
+    ],
+    [
+      "sim-metricas-rag-title",
+      "Laboratorio de métricas de un RAG"
+    ]
+  ]
+}

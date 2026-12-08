@@ -280,7 +280,7 @@ export function parseWeek(markdown, week) {
     const blocks = [];
     const lists = [];
     const blockStart = line => !line.trim() || directive.test(line.trim()) || topicHeading.test(line)
-      || tableLine.test(line) || caption.test(line) || listItem.test(line);
+      || tableLine.test(line) || caption.test(line) || listItem.test(line) || line.trim().startsWith('```');
     for (let index = 0; index < input.length; index++) {
       const line = input[index];
       if (!line.trim()) {
@@ -299,6 +299,15 @@ export function parseWeek(markdown, week) {
         continue;
       }
       requireValue(section && line.trim() !== ':::', `Contenido fuera de un capítulo o cierre sin apertura: ${line}`);
+      if (line.trim().startsWith('```')) {
+        const close = input.findIndex((next, i) => i > index && next.trim() === '```');
+        requireValue(close >= 0, 'Falta cerrar el bloque de código');
+        const text = input.slice(index + 1, close).join(String.fromCharCode(10));
+        blocks.push({ kind: 'p', text, runs: [{ text }], style: 'Code' });
+        lists.length = 0;
+        index = close;
+        continue;
+      }
       const heading = topicHeading.exec(line);
       const item = listItem.exec(line);
       if (item) {

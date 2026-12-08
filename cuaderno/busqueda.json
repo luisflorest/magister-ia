@@ -6045,8 +6045,8 @@
       "type": "week",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "API de Claude con Python y RAG",
-      "snippet": "La API de Claude con Python y un RAG sobre normativa pública: llamadas, costos, embeddings, citas y evaluación · API de Claude con Python y RAG",
+      "title": "Empresa I · API de Claude con Python y RAG",
+      "snippet": "Consulta de normativa chilena con fuentes trazables, recuperación de fragmentos y evaluación de respuestas · API de Claude con Python y RAG",
       "url": "semana-14.html"
     },
     {
@@ -6054,191 +6054,471 @@
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana une el programa con tu curso de LLM con Python. Vas a llamar a Claude desde código y construir un RAG sencillo sobre normativa pública chilena, con su evaluación. El foco no es programar bonito, sino entender cada pieza lo suficiente para dimensionar, evaluar y discutir una iniciativa de este tipo en el banco.",
+      "snippet": "La interfaz de programación de aplicaciones (API) conecta el programa en Python con Claude. La generación aumentada por recuperación (RAG) agrega texto de fuentes al preparar una respuesta. La fila 14 del programa dice «Empresa I», «API de Claude con Python y RAG» y «Notebook RAG sobre normativa pública, con su evaluación». Un notebook o cuaderno ejecutable combina explicaciones, código y resultados en un archivo. Lo abres, ejecutas las celdas de arriba hacia abajo y puedes revisar qué se ingresó y qué devolvió cada etapa. En la entrega, otra persona debería poder repetir la búsqueda y encontrar en la ley la evidencia que respalda tu respuesta.",
       "url": "semana-14.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "2. La API de Claude",
-      "snippet": "La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.",
+      "title": "1.1 Qué harás esta semana",
+      "snippet": "La interfaz de programación de aplicaciones (API) conecta el programa en Python con Claude. La generación aumentada por recuperación (RAG) agrega texto de fuentes al preparar una respuesta. La fila 14 del programa dice «Empresa I», «API de Claude con Python y RAG» y «Notebook RAG sobre normativa pública, con su evaluación». Un notebook o cuaderno ejecutable combina explicaciones, código y resultados en un archivo. Lo abres, ejecutas las celdas de arriba hacia abajo y puedes revisar qué se ingresó y qué devolvió cada etapa. En la entrega, otra persona debería poder repetir la búsqueda y encontrar en la ley la evidencia que respalda tu respuesta.",
+      "url": "semana-14.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "1.2 Reglas del curso y de la práctica",
+      "snippet": "En el programa, LLM (large language model) significa modelo de lenguaje de gran tamaño. La tabla de herramientas indica «Créditos de API del curso de LLM». También señala «Costo por uso: bajo con Haiku». La clave de la API habilita llamadas que tienen costo. Cada ejecución con Claude consume créditos según el modelo y los tokens. El programa indica revisar la política interna sobre herramientas personales y permite pruebas con datos del banco únicamente en un entorno corporativo y con autorización. La adaptación práctica de esta semana es usar tu computador personal y exclusivamente normativa pública. Esa regla también se aplica a Colab y a los servicios de búsqueda o evaluación que decidas explorar.",
+      "url": "semana-14.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "2. Modelos, créditos y consumo de la API",
+      "snippet": "La API es el servicio al que Python le envía una solicitud. El modelo transforma la entrada, que incluye las instrucciones, la pregunta y los fragmentos, en una salida. Un token es una unidad en que el servicio divide texto para procesarlo. Puede representar parte de una palabra, una palabra o signos. Las páginas y los caracteres sirven para inspeccionar el corpus, mientras que para estimar el precio necesitas medir tokens. La guía de conteo informa que el tokenizador desde Claude 4.7 puede producir alrededor de un 30 % más de tokens para el mismo texto que modelos anteriores. La diferencia varía según el contenido.",
       "url": "semana-14.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "2.1 La primera llamada",
-      "snippet": "La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.",
+      "title": "2.1 Cómo leer un precio de Claude",
+      "snippet": "La API es el servicio al que Python le envía una solicitud. El modelo transforma la entrada, que incluye las instrucciones, la pregunta y los fragmentos, en una salida. Un token es una unidad en que el servicio divide texto para procesarlo. Puede representar parte de una palabra, una palabra o signos. Las páginas y los caracteres sirven para inspeccionar el corpus, mientras que para estimar el precio necesitas medir tokens. La guía de conteo informa que el tokenizador desde Claude 4.7 puede producir alrededor de un 30 % más de tokens para el mismo texto que modelos anteriores. La diferencia varía según el contenido.",
       "url": "semana-14.html#capitulo-2-1"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "2.2 Costos y elección de modelo",
-      "snippet": "Tabla 1. Precios por millón de tokens al 22-11-2026 (USD)",
+      "title": "2.2 Límites, espacios de trabajo y errores de gasto",
+      "snippet": "En Claude Console, el espacio de trabajo o workspace agrupa el uso y las claves de una práctica. Configura un límite de gasto en Spend limits, sección Workspace limits, y usa una clave de desarrollo de ese espacio. Los créditos prepagados vencen un año después de la compra. La recarga automática puede comprar créditos al cruzar el umbral configurado, así que revisa si está activada antes de probar varias celdas seguidas. Si una clave aparece en pantalla o en un archivo compartido, revócala y crea otra. Una fecha de expiración acotada ayuda a limitar la exposición.",
       "url": "semana-14.html#capitulo-2-2"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "3. RAG en código",
-      "snippet": "Las etapas son las de la semana 12, ahora con decisiones explícitas:",
+      "title": "3. Primera llamada con Python",
+      "snippet": "El kit de desarrollo de software (SDK) de Anthropic es la biblioteca que permite llamar a Claude desde Python. La versión `2.18.0` admite Python 3.10 o superior, pero Python 3.10 llegó al fin de soporte el 01-10-2026. Para el computador personal usa Python 3.14 o posterior con soporte. Elige una instalación para tu usuario en Windows y abre PowerShell como usuario normal. El entorno virtual, un directorio que aísla los paquetes de esta práctica, se crea dentro de tu carpeta de trabajo. Al invocar directamente su ejecutable de Python puedes trabajar sin activar el entorno ni cambiar la política de ejecución de PowerShell.",
       "url": "semana-14.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "3.1 Mejorar la recuperación",
-      "snippet": "Anthropic publicó en 2024 la técnica de recuperación contextual: antes de vectorizar, se le agrega a cada fragmento una breve explicación de su contexto (de qué ley y de qué tema trata), y se combina la búsqueda por significado (embeddings) con la búsqueda por palabras exactas (BM25). En sus pruebas, la tasa de fallas de recuperación bajó 49%, y 67% al agregar un reordenamiento final.",
+      "title": "3.1 Preparar Windows y guardar la clave",
+      "snippet": "El kit de desarrollo de software (SDK) de Anthropic es la biblioteca que permite llamar a Claude desde Python. La versión `2.18.0` admite Python 3.10 o superior, pero Python 3.10 llegó al fin de soporte el 01-10-2026. Para el computador personal usa Python 3.14 o posterior con soporte. Elige una instalación para tu usuario en Windows y abre PowerShell como usuario normal. El entorno virtual, un directorio que aísla los paquetes de esta práctica, se crea dentro de tu carpeta de trabajo. Al invocar directamente su ejecutable de Python puedes trabajar sin activar el entorno ni cambiar la política de ejecución de PowerShell.",
       "url": "semana-14.html#capitulo-3-1"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "4. Respuestas con citas",
-      "snippet": "La documentación de Claude propone varias técnicas para reducir alucinaciones, que no las eliminan: permitir que el modelo diga que no sabe, pedir citas textuales antes de responder, exigir una cita para cada afirmación y eliminar las que no tengan respaldo, y restringir la respuesta a los documentos entregados.",
+      "title": "3.2 Enviar el primer mensaje y leer su respuesta",
+      "snippet": "Ejecuta la celda de prueba una vez. `model` selecciona la versión que responde, `messages` lleva la solicitud y `max_tokens` limita la longitud máxima de la salida. `system` es la instrucción general y va como campo separado. La respuesta puede traer varios bloques. Imprime los bloques de texto y revisa el consumo devuelto. Si falla, el capítulo siguiente de la práctica depende de que primero resuelvas la instalación, la credencial o el saldo.",
+      "url": "semana-14.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "3.3 Interpretar el error antes de repetir",
+      "snippet": "El protocolo de transferencia de hipertexto (HTTP) devuelve códigos que orientan el diagnóstico. Un 400 indica un problema con la solicitud o con un límite configurable. Ante un 401, revisa la autenticación y la expiración de la clave. Un 404 puede venir de un modelo retirado, como Sonnet 4.5 en esta API desde el 30-11-2026. Un 429 suele pedir revisar la tasa de solicitudes o el gasto. Un 529 indica sobrecarga del servicio. En el cuaderno registra qué versión de código y de modelo ejecutaste y anota el mensaje de error sin copiar secretos en la bitácora.",
+      "url": "semana-14.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "4. Recuperar fragmentos o enviar el contexto completo",
+      "snippet": "Un corpus es el conjunto de documentos que autorizas como fuente. Un fragmento, también llamado chunk, es una porción del texto que puedes recuperar, citar y revisar por separado. Un RAG prepara ese corpus y guarda una forma de buscarlo. Cuando haces una consulta, el recuperador puntúa los fragmentos, elige los que tienen más posibilidades de responder y le pasa a Claude la pregunta junto con esos textos. La respuesta usa esa evidencia para indicar de dónde sale cada afirmación importante. Si falta una parte de la evidencia, la salida debe señalar cuál falta.",
       "url": "semana-14.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "5. Evaluar un RAG",
-      "snippet": "Un RAG se evalúa en dos partes, porque puede fallar en cualquiera de las dos:",
+      "title": "4.1 De una pregunta a una respuesta respaldada",
+      "snippet": "Un corpus es el conjunto de documentos que autorizas como fuente. Un fragmento, también llamado chunk, es una porción del texto que puedes recuperar, citar y revisar por separado. Un RAG prepara ese corpus y guarda una forma de buscarlo. Cuando haces una consulta, el recuperador puntúa los fragmentos, elige los que tienen más posibilidades de responder y le pasa a Claude la pregunta junto con esos textos. La respuesta usa esa evidencia para indicar de dónde sale cada afirmación importante. Si falta una parte de la evidencia, la salida debe señalar cuál falta.",
+      "url": "semana-14.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "4.2 Escoger una línea base para comparar",
+      "snippet": "El artículo de Anthropic sobre recuperación contextual propone enviar todo el corpus en la solicitud cuando tiene menos de 200.000 tokens, unas 500 páginas en su ejemplo. Es una pauta de diseño que puedes contrastar con tus mediciones. El corpus de dos leyes tiene 84 páginas en las copias verificadas, y necesitas medir sus tokens y los de la instrucción antes de aplicar la pauta. Puedes crear una primera ruta que mande el texto completo y una segunda que mande solo los primeros fragmentos de la búsqueda. Conserva la pregunta, instrucción y modelo en ambas. Compara el costo, el tiempo y la fidelidad de cada respuesta al texto original.",
+      "url": "semana-14.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "4.3 Qué muestran la recuperación contextual y los índices vectoriales",
+      "snippet": "Al partir por páginas, un fragmento puede comenzar con una excepción y perder el nombre del sujeto al que aplica. La recuperación contextual agrega al texto un breve contexto sobre su lugar en el documento antes de indexarlo. Puedes probar una versión sencilla incorporando el título de la ley y el artículo confirmado cuando lo tengas. El artículo de Anthropic reportó una tasa de fallo entre los primeros veinte resultados de 5,7 % en su base, 3,7 % con embeddings contextuales, 2,9 % al combinar con BM25 (Best Matching 25, un método de búsqueda por términos) contextual y 1,9 % con un reordenamiento adicional. Son reducciones relativas de 35 %, 49 % y 67 %, respectivamente, en ese experimento.",
+      "url": "semana-14.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "5. Corpus público, fragmentación y citas",
+      "snippet": "La copia consolidada de la Ley Marco de Ciberseguridad 21.663 tiene 28 páginas en formato PDF (Portable Document Format, formato de documento portátil). La versión que se usó comienza el 01-03-2025, según su portada. La Ley 21.719 tiene 56 páginas en la copia consultada. La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de las modificaciones de la Ley 21.719. En el archivo consolidado de la Ley 21.719 aparece en la portada y en el artículo primero transitorio, página 53. Al recuperar una regla de la Ley 21.719 en esta práctica, indica que corresponde a vigencia diferida. La banca, los servicios financieros y los medios de pago aparecen como servicios esenciales en el art. 4°, inciso segundo, página 3 de la Ley 21.663. Para un caso concreto, separa esa clasificación de la condición específica de operador de importancia vital (OIV).",
       "url": "semana-14.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "title": "5.1 Fuentes, vigencia y preparación del corpus",
+      "snippet": "La copia consolidada de la Ley Marco de Ciberseguridad 21.663 tiene 28 páginas en formato PDF (Portable Document Format, formato de documento portátil). La versión que se usó comienza el 01-03-2025, según su portada. La Ley 21.719 tiene 56 páginas en la copia consultada. La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de las modificaciones de la Ley 21.719. En el archivo consolidado de la Ley 21.719 aparece en la portada y en el artículo primero transitorio, página 53. Al recuperar una regla de la Ley 21.719 en esta práctica, indica que corresponde a vigencia diferida. La banca, los servicios financieros y los medios de pago aparecen como servicios esenciales en el art. 4°, inciso segundo, página 3 de la Ley 21.663. Para un caso concreto, separa esa clasificación de la condición específica de operador de importancia vital (OIV).",
+      "url": "semana-14.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "5.2 Extraer texto por página y buscar coincidencias",
+      "snippet": "Descarga los archivos con el contenido y las versiones indicadas. Pon a cada archivo el nombre de la tabla para usar la celda sin cambiar las rutas. En los nombres, ABR (abril) y DIC (diciembre) indican el mes de publicación. Al extraer el texto, revisa una página de cada ley antes y después de la limpieza. Los PDF de la muestra repiten el rótulo de ley, la línea institucional con fecha y la numeración física. Quitarlos reduce coincidencias repetidas y deja visible la parte sustantiva. En la portada el rótulo se repite dos veces. La limpieza de ejemplo quita solo la primera coincidencia si está al comienzo. Si tu biblioteca de lectura cambia los espacios o junta líneas, ajusta el patrón después de ver la extracción y valida que las palabras de la norma sobrevivan.",
+      "url": "semana-14.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "5.3 Entregar evidencia a Claude y leer la cita",
+      "snippet": "Claude acepta bloques `document` con texto plano, PDF o contenido personalizado. Devuelve respectivamente ubicaciones por caracteres, páginas o bloques. En una cita de PDF `start_page_number` empieza en 1 y `end_page_number` es exclusivo. Eso significa que un intervalo de 6 a 7 corresponde solo a la página 6. Las citas se habilitan de manera uniforme para los documentos de una solicitud. El campo `context` permite aportar contexto a un documento y queda fuera del texto que Claude puede citar. Para fragmentos que ya tienes en Python, la alternativa es `search_result`, que lleva un `source`, un `title` y sus bloques de texto en `content`. La cita `search_result_location` devuelve el fragmento citado, el `source` y los índices de sus bloques. Puedes seguir el índice hasta el PDF local con los metadatos del cuaderno.",
+      "url": "semana-14.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "6. Seguridad y gobierno del prototipo",
+      "snippet": "En la ruta de esta semana, los PDF quedan en tu computador y el recuperador local envía a Claude los fragmentos seleccionados junto con la pregunta. Dibuja esa ruta en la bitácora y marca qué sale del dispositivo. Agregar embeddings externos implica un envío adicional de texto, y usar un evaluador de modelo puede volver a enviar preguntas, citas y respuestas. Define desde el diseño qué tipos de documentos pueden entrar. Para el cuaderno, usa solo los dos textos de normativa pública. Mantén las claves en variables de entorno y los resultados con la fecha y procedencia de la norma.",
       "url": "semana-14.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.1 Dónde van los datos y qué se conserva",
+      "snippet": "En la ruta de esta semana, los PDF quedan en tu computador y el recuperador local envía a Claude los fragmentos seleccionados junto con la pregunta. Dibuja esa ruta en la bitácora y marca qué sale del dispositivo. Agregar embeddings externos implica un envío adicional de texto, y usar un evaluador de modelo puede volver a enviar preguntas, citas y respuestas. Define desde el diseño qué tipos de documentos pueden entrar. Para el cuaderno, usa solo los dos textos de normativa pública. Mantén las claves en variables de entorno y los resultados con la fecha y procedencia de la norma.",
+      "url": "semana-14.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "6.2 Leer los diez riesgos y convertirlos en controles",
+      "snippet": "El Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) publicó su lista de diez riesgos para aplicaciones con modelos de lenguaje en 2026. Los identificadores usan el prefijo LLM y un número. Usa la tabla para reconocer el riesgo y describir un control observable. Por ejemplo, conservar solo las dos leyes como fuentes ayuda a controlar el origen del corpus, pero también necesitas comprobar cómo responde el cuaderno ante evidencia incompleta. La revisión de fuente y la prueba de respuesta cubren etapas distintas.",
+      "url": "semana-14.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7. Evaluar recuperación, citas y respuesta",
+      "snippet": "Parte por separar tres preguntas. ¿El recuperador encontró la evidencia? ¿Cada afirmación de la respuesta está respaldada por los pasajes citados? ¿La respuesta cubre lo solicitado, incluidas las condiciones? Las dos últimas se conocen como fidelidad (faithfulness, sustento en la evidencia) y pertinencia (relevance, respuesta a lo que se preguntó). Anota además si el texto tiene la vigencia que corresponde. Una respuesta puede ser fiel al documento y quedar desfasada porque el documento es de otra fecha. Una respuesta pertinente también puede omitir un inciso que cambia cuándo empieza a correr el plazo.",
       "url": "semana-14.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7.1 Qué mide cada resultado",
+      "snippet": "Parte por separar tres preguntas. ¿El recuperador encontró la evidencia? ¿Cada afirmación de la respuesta está respaldada por los pasajes citados? ¿La respuesta cubre lo solicitado, incluidas las condiciones? Las dos últimas se conocen como fidelidad (faithfulness, sustento en la evidencia) y pertinencia (relevance, respuesta a lo que se preguntó). Anota además si el texto tiene la vigencia que corresponde. Una respuesta puede ser fiel al documento y quedar desfasada porque el documento es de otra fecha. Una respuesta pertinente también puede omitir un inciso que cambia cuándo empieza a correr el plazo.",
+      "url": "semana-14.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7.2 Cinco preguntas con respuesta de referencia",
+      "snippet": "Usa el mismo archivo y la misma paginación cuando revises las respuestas. Estas referencias son la pauta de evaluación y se mantienen fuera de la consulta enviada al modelo. Anota el pasaje de cada cita y revisa todas las condiciones que enumeramos, aunque el resultado principal parezca correcto.",
+      "url": "semana-14.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7.3 Ejecutar la evaluación y leer sus límites",
+      "snippet": "Primero ejecuta la recuperación de forma local. `esperadas` guarda pares de número de ley y página. En la última pregunta se usan las páginas 8 y 40 para las afirmaciones principales. Abre también la p. 39 si necesitas comprobar el comienzo del artículo 35. En la tabla de resultados registra qué fragmento recuperado contiene cada condición. `aciertos` representa páginas distintas, de modo que dos fragmentos de la página 6 cuentan una vez al medir cobertura. `rango` usa el orden de fragmentos, incluso si repiten página. Así puedes ver en qué posición llegó el primer pasaje de una página de referencia.",
+      "url": "semana-14.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "7.4 Evaluación automatizada y sesgos del juez",
+      "snippet": "Playground sirve para ensayar una solicitud y revisar su salida. La evaluación integrada del antiguo Workbench se retiró. Ragas 0.4.4 ofrece recuperación de contexto y fidelidad. Promptfoo 0.127.0 trae comprobaciones como `context-recall`, `context-faithfulness` y `answer-relevance`. DeepEval 4.3.7, según su publicación estable en PyPI, ofrece métricas de recuperación, precisión contextual, fidelidad y pertinencia. En cada herramienta revisa qué entrada usa la métrica y qué juzga. Un evaluador puede medir la proporción de afirmaciones respaldadas, mientras el código de la sección anterior mide páginas recuperadas. Para repetir las cinco pruebas basta el cuaderno y la revisión contra la ley. La interfaz alojada y el panel de OpenAI Evals cerraron el 30-11-2026.",
+      "url": "semana-14.html#capitulo-7-4"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "8. El entregable: cuaderno de normativa pública y evaluación",
+      "snippet": "Entrega un cuaderno ejecutable con la búsqueda sobre las leyes 21.663 y 21.719 y la evaluación de las cinco preguntas. Una persona que lo abre por primera vez debe poder identificar qué necesita descargar, qué pasos corren localmente y cuáles consumen créditos. Pon la preparación del entorno y del corpus arriba. Sigue con la recuperación, después con la llamada a Claude y al final con las pruebas. Antes de compartirlo, revisa primero las entradas y luego las salidas y comprueba que la clave esté ausente. El cuaderno puede mostrar fragmentos de las leyes públicas, identificadores de versión, citas y campos de uso de la API.",
+      "url": "semana-14.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "8.1 Ordenar el cuaderno para que se pueda repetir",
+      "snippet": "Entrega un cuaderno ejecutable con la búsqueda sobre las leyes 21.663 y 21.719 y la evaluación de las cinco preguntas. Una persona que lo abre por primera vez debe poder identificar qué necesita descargar, qué pasos corren localmente y cuáles consumen créditos. Pon la preparación del entorno y del corpus arriba. Sigue con la recuperación, después con la llamada a Claude y al final con las pruebas. Antes de compartirlo, revisa primero las entradas y luego las salidas y comprueba que la clave esté ausente. El cuaderno puede mostrar fragmentos de las leyes públicas, identificadores de versión, citas y campos de uso de la API.",
+      "url": "semana-14.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "8.2 Rúbrica y evidencias para el tutor",
+      "snippet": "Guarda el archivo `.ipynb` y, si usas un registro separado, la tabla de evaluación junto al cuaderno en `portafolio/semana-14/`. Puedes conservar las evidencias como salidas de las celdas con fecha o en una tabla adjunta. Para cada caso, muestra la pregunta, las páginas esperadas, las páginas recuperadas, el rango del primer acierto, la respuesta, las citas que comprobaste y el juicio de la persona revisora. Si una llamada falla, anota qué ocurrió. Un fallo de conexión, una búsqueda vacía y una respuesta con una cifra incorrecta requieren correcciones distintas y deben resultar visibles en el registro.",
+      "url": "semana-14.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "9. Cierre de Empresa I",
+      "snippet": "El producto de esta semana es una consulta verificable de documentos. Al llevarlo a la sesión, explica qué harías si se agregara un conjunto más grande de normas públicas. Si el costo de enviar todo subiera, mide cuánto aporta enviar menos fragmentos. Si el recuperador falla con sinónimos, compara una búsqueda híbrida sobre el mismo conjunto. Si hay una actualización de la norma, registra qué versión retiraste y repite las pruebas que dependían de esa fecha. Cada cambio debería responder a un problema visible en un resultado.",
+      "url": "semana-14.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "9.1 Convertir tu resultado en una decisión de diseño",
+      "snippet": "El producto de esta semana es una consulta verificable de documentos. Al llevarlo a la sesión, explica qué harías si se agregara un conjunto más grande de normas públicas. Si el costo de enviar todo subiera, mide cuánto aporta enviar menos fragmentos. Si el recuperador falla con sinónimos, compara una búsqueda híbrida sobre el mismo conjunto. Si hay una actualización de la norma, registra qué versión retiraste y repite las pruebas que dependían de esa fecha. Cada cambio debería responder a un problema visible en un resultado.",
+      "url": "semana-14.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "9.2 Preparar la revisión con el tutor",
+      "snippet": "Escribe en tu bitácora las páginas revisadas, una condición que al principio te costó encontrar y una prueba que repetirías al cambiar el corpus. Si algún resultado quedó sin verificación, indica exactamente cuál. Por ejemplo, comprobar la correspondencia de una cita con la p. 16 es distinto de determinar si hubo una norma conjunta de la autoridad sectorial con la Agencia. Esa segunda pregunta requiere otras fuentes y se mantiene fuera del alcance comprobado de estas copias. Haz el mismo ejercicio con precios. La tarifa de lista del modelo se puede citar con fecha, pero los créditos y cuotas de tu cuenta requieren consultar tu consola.",
+      "url": "semana-14.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-14.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "API de mensajes",
-      "snippet": "Interfaz para enviar una conversación a Claude y recibir su respuesta",
-      "url": "semana-14.html#glosario-1-api-de-mensajes"
+      "title": "Interfaz de programación de aplicaciones (API)",
+      "snippet": "Forma en que Python pide al servicio de Claude generar una respuesta",
+      "url": "semana-14.html#glosario-1-interfaz-de-programacion-de-aplicaciones-api"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Kit de desarrollo de software (SDK)",
+      "snippet": "Biblioteca que facilita hacer llamadas al servicio desde un lenguaje de programación",
+      "url": "semana-14.html#glosario-2-kit-de-desarrollo-de-software-sdk"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Clave de API",
-      "snippet": "Credencial secreta que identifica tu cuenta y cobra el uso",
-      "url": "semana-14.html#glosario-2-clave-de-api"
+      "snippet": "Credencial que habilita llamadas y las asocia al espacio de trabajo correspondiente",
+      "url": "semana-14.html#glosario-3-clave-de-api"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "Variable de entorno",
-      "snippet": "Valor guardado fuera del código, como la clave de API",
-      "url": "semana-14.html#glosario-3-variable-de-entorno"
+      "title": "Espacio de trabajo",
+      "snippet": "Agrupación de claves y consumo en Claude Console, con un límite de gasto configurable",
+      "url": "semana-14.html#glosario-4-espacio-de-trabajo"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Cuaderno ejecutable",
+      "snippet": "Archivo con celdas de texto, código y resultados",
+      "url": "semana-14.html#glosario-5-cuaderno-ejecutable"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Entorno virtual",
+      "snippet": "Directorio que aísla la instalación de paquetes de la práctica",
+      "url": "semana-14.html#glosario-6-entorno-virtual"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Token",
-      "snippet": "Unidad de texto con que se mide y cobra el uso",
-      "url": "semana-14.html#glosario-4-token"
+      "snippet": "Unidad que usa el modelo al procesar texto y que sirve para calcular uso y costo",
+      "url": "semana-14.html#glosario-7-token"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "Batch API",
-      "snippet": "Procesamiento por lotes no urgente, a mitad de precio",
-      "url": "semana-14.html#glosario-5-batch-api"
+      "title": "Ventana de contexto",
+      "snippet": "Capacidad de procesamiento del modelo para el texto de una solicitud",
+      "url": "semana-14.html#glosario-8-ventana-de-contexto"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "Caché de prompts",
-      "snippet": "Reutilización de partes repetidas del prompt a menor costo",
-      "url": "semana-14.html#glosario-6-cache-de-prompts"
+      "title": "Caché de instrucciones",
+      "snippet": "Reutilización temporal de una parte inicial repetida de la solicitud",
+      "url": "semana-14.html#glosario-9-cache-de-instrucciones"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Corpus",
+      "snippet": "Conjunto de documentos autorizados para la consulta",
+      "url": "semana-14.html#glosario-10-corpus"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Fragmento",
+      "snippet": "Trozo de documento que se recupera y se puede citar",
+      "url": "semana-14.html#glosario-11-fragmento"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Metadatos",
+      "snippet": "Campos que acompañan el texto, como norma, artículo, página y vigencia",
+      "url": "semana-14.html#glosario-12-metadatos"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Generación aumentada por recuperación (RAG)",
+      "snippet": "Método que busca pasajes pertinentes y se los entrega al modelo como evidencia",
+      "url": "semana-14.html#glosario-13-generacion-aumentada-por-recuperacion-rag"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Embedding",
-      "snippet": "Vector que representa el significado de un texto",
-      "url": "semana-14.html#glosario-7-embedding"
+      "snippet": "Representación numérica que permite comparar textos por cercanía de significado",
+      "url": "semana-14.html#glosario-14-embedding"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "BM25",
-      "snippet": "Método de búsqueda por coincidencia de palabras",
-      "url": "semana-14.html#glosario-8-bm25"
+      "title": "Índice vectorial",
+      "snippet": "Estructura para almacenar y buscar embeddings",
+      "url": "semana-14.html#glosario-15-indice-vectorial"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "Recuperación contextual",
-      "snippet": "Agregar contexto a cada fragmento antes de indexarlo",
-      "url": "semana-14.html#glosario-9-recuperacion-contextual"
+      "title": "Búsqueda híbrida",
+      "snippet": "Combinación de recuperación por términos y por cercanía semántica",
+      "url": "semana-14.html#glosario-16-busqueda-hibrida"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "Citas (API)",
-      "snippet": "Referencias exactas al pasaje que respalda cada parte de la respuesta",
-      "url": "semana-14.html#glosario-10-citas-api"
+      "title": "Reordenamiento",
+      "snippet": "Nueva puntuación aplicada a una lista de candidatos de búsqueda",
+      "url": "semana-14.html#glosario-17-reordenamiento"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Trazabilidad",
+      "snippet": "Posibilidad de reconstruir la relación entre respuesta, fragmento y documento original",
+      "url": "semana-14.html#glosario-18-trazabilidad"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Recall@k",
+      "snippet": "Fracción de evidencia relevante que aparece entre los primeros resultados",
+      "url": "semana-14.html#glosario-19-recall-k"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Rango recíproco medio (MRR)",
+      "snippet": "Promedio del inverso de la posición del primer acierto",
+      "url": "semana-14.html#glosario-20-rango-reciproco-medio-mrr"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Fidelidad",
-      "snippet": "Que la respuesta se base en las fuentes recuperadas",
-      "url": "semana-14.html#glosario-11-fidelidad"
+      "snippet": "Grado de sustento de las afirmaciones en la evidencia disponible",
+      "url": "semana-14.html#glosario-21-fidelidad"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Pertinencia",
+      "snippet": "Medida en que la salida responde lo solicitado",
+      "url": "semana-14.html#glosario-22-pertinencia"
     },
     {
       "type": "glossary",
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Abstención",
-      "snippet": "Decir que no hay información suficiente en vez de inventar",
-      "url": "semana-14.html#glosario-12-abstencion"
+      "snippet": "Salida que declara evidencia insuficiente para sostener una respuesta",
+      "url": "semana-14.html#glosario-23-abstencion"
+    },
+    {
+      "type": "glossary",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Vigencia diferida",
+      "snippet": "Situación de disposiciones publicadas cuya entrada en vigencia ocurre en una fecha posterior",
+      "url": "semana-14.html#glosario-24-vigencia-diferida"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "8. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde en voz alta o por escrito. Busca la sección enlazada después de intentar cada respuesta. Cuando detectes una brecha, vincúlala a una celda o una decisión de diseño de tu cuaderno.",
       "url": "semana-14.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "14",
       "weekTitle": "Empresa I",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 14 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Abre la conversación de la semana 14 con tu bitácora y el registro de las cinco pruebas. Lleva una cita que comprobaste y un caso en que dudaste de la cobertura o la vigencia. Usa el siguiente mensaje para orientar la sesión.",
       "url": "semana-14.html#tutor"
     },
     {
@@ -6246,8 +6526,16 @@
       "week": "14",
       "weekTitle": "Empresa I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Las fuentes técnicas y normativas se revisaron el 08-12-2026. Para los videos, oEmbed, el servicio de YouTube que devuelve sus datos básicos, permitió verificar título y canal. Las duraciones proceden de Gemini y quedaron sin verificación independiente.",
       "url": "semana-14.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "14",
+      "weekTitle": "Empresa I",
+      "title": "Cambios que afectan el cuaderno",
+      "snippet": "La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719.",
+      "url": "semana-14.html#actualizacion-w14"
     },
     {
       "type": "week",
@@ -6448,6 +6736,14 @@
       "title": "Bibliografía y ruta de lectura",
       "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
       "url": "semana-15.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Verificación de Copilot Studio y Power Platform",
+      "snippet": "Microsoft documenta tres harnesses. El ejercicio usa el standard harness y su diseñador de temas. Desde el 01-09-2025, la unidad de consumo es Copilot Credits. Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. El 30-11-2026 se retiraron el panel Copilot de los diseñadores de flujos de nube y de agente, y Describe it to design it en Power Automate. La Ley 21.855 fijó el 15-10-2027 como fecha de entrada en vigencia indicada en el artículo primero transitorio de la Ley 21.719.",
+      "url": "semana-15.html#actualizacion-w15"
     },
     {
       "type": "week",

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" role="img" aria-labelledby="t-f14 d-f14">
+  <title id="t-f14">Flujo de un RAG en dos carriles</title>
+  <desc id="d-f14">Carril de preparación: documentos vigentes, limpiar pies de página, fragmentos con metadatos, embeddings e índice. Carril de consulta: pregunta, filtro de permisos y vigencia, recuperar, Claude con citas y respuesta con artículo y página.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 42px Georgia, "Times New Roman", serif; }
+      .label { font-size: 20px; }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 16px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="620" rx="16"/>
+
+  <text class="kicker" x="44" y="48">SEMANA 14 · FLUJO RAG</text>
+  <text class="heading" x="44" y="96">Preparar y consultar</text>
+  <text class="sub" x="44" y="130">El índice se arma una vez; la consulta se repite.</text>
+
+  <rect class="panel" x="44" y="150" width="832" height="190" rx="16"/>
+  <text class="kicker" x="68" y="182">PREPARACIÓN · UNA VEZ</text>
+
+  <path class="track" d="M 212 262 H 228" marker-end="url(#next)"/>
+  <path class="track" d="M 372 262 H 388" marker-end="url(#next)"/>
+  <path class="track" d="M 532 262 H 548" marker-end="url(#next)"/>
+  <path class="track" d="M 692 262 H 708" marker-end="url(#next)"/>
+
+  <rect class="start" x="68" y="204" width="144" height="116" rx="12"/>
+  <text class="label on-teal" x="140" y="250" text-anchor="middle">Documentos</text>
+  <text class="sub-sm" x="140" y="282" text-anchor="middle">vigentes</text>
+
+  <rect class="card" x="228" y="204" width="144" height="116" rx="12"/>
+  <text class="label" x="300" y="244" text-anchor="middle">Limpiar</text>
+  <text class="sub-sm" x="300" y="276" text-anchor="middle">pies de</text>
+  <text class="sub-sm" x="300" y="300" text-anchor="middle">página</text>
+
+  <rect class="card" x="388" y="204" width="144" height="116" rx="12"/>
+  <text class="label" x="460" y="244" text-anchor="middle">Fragmentos</text>
+  <text class="sub-sm" x="460" y="276" text-anchor="middle">con</text>
+  <text class="sub-sm" x="460" y="300" text-anchor="middle">metadatos</text>
+
+  <rect class="card" x="548" y="204" width="144" height="116" rx="12"/>
+  <text class="label" x="620" y="250" text-anchor="middle">Embeddings</text>
+  <text class="sub-sm" x="620" y="282" text-anchor="middle">vectores</text>
+
+  <rect class="card" x="708" y="204" width="144" height="116" rx="12"/>
+  <text class="label" x="780" y="250" text-anchor="middle">Índice</text>
+  <text class="sub-sm" x="780" y="282" text-anchor="middle">vectorial</text>
+
+  <rect class="panel" x="44" y="364" width="832" height="190" rx="16"/>
+  <text class="kicker" x="68" y="396">CONSULTA · POR PREGUNTA</text>
+
+  <path class="track" d="M 212 476 H 228" marker-end="url(#next)"/>
+  <path class="track" d="M 372 476 H 388" marker-end="url(#next)"/>
+  <path class="track" d="M 532 476 H 548" marker-end="url(#next)"/>
+  <path class="track" d="M 692 476 H 708" marker-end="url(#next)"/>
+
+  <rect class="start" x="68" y="418" width="144" height="116" rx="12"/>
+  <text class="label on-teal" x="140" y="464" text-anchor="middle">Pregunta</text>
+  <text class="sub-sm" x="140" y="496" text-anchor="middle">de la persona</text>
+
+  <rect class="warning" x="228" y="418" width="144" height="116" rx="12"/>
+  <text class="label" x="300" y="458" text-anchor="middle">Filtro</text>
+  <text class="sub-sm" x="300" y="490" text-anchor="middle">permisos y</text>
+  <text class="sub-sm" x="300" y="514" text-anchor="middle">vigencia</text>
+
+  <rect class="card" x="388" y="418" width="144" height="116" rx="12"/>
+  <text class="label" x="460" y="464" text-anchor="middle">Recuperar</text>
+  <text class="sub-sm" x="460" y="496" text-anchor="middle">mejores trozos</text>
+
+  <rect class="bar" x="548" y="418" width="144" height="116" rx="12"/>
+  <text class="label on-dark" x="620" y="458" text-anchor="middle">Claude</text>
+  <text class="sub-sm on-dark" x="620" y="490" text-anchor="middle">con citas</text>
+
+  <rect class="start" x="708" y="418" width="144" height="116" rx="12"/>
+  <text class="label on-teal" x="780" y="458" text-anchor="middle">Respuesta</text>
+  <text class="sub-sm" x="780" y="490" text-anchor="middle">artículo y</text>
+  <text class="sub-sm" x="780" y="514" text-anchor="middle">página</text>
+
+  <text class="foot" x="44" y="596">El filtro descarta lo que la persona no puede ver o ya no está vigente.</text>
+</svg>

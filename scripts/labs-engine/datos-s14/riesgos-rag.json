@@ -1,0 +1,69 @@
+{
+  "id": "riesgos-rag",
+  "type": "clasificar-riesgos",
+  "title": "Clasifica riesgos de un RAG bancario con OWASP 2026",
+  "kicker": "Laboratorio interactivo · Seguridad del RAG",
+  "prompt": "Marca los casos del Banco Andino que requieren corrección. Para cada uno, identifica la categoría OWASP que mejor explica la falla y piensa qué control aplicarías. Compara tu clasificación con la explicación al revisar. Hay dos casos que ya describen un control.",
+  "items": [
+    {
+      "id": "instrucciones-ocultas",
+      "label": "Un PDF recuperado contiene instrucciones invisibles en la vista normal que el asistente interpreta como órdenes.",
+      "risk": true,
+      "explanation": "LLM01:2026 · Inyección de instrucciones indirecta. Trata el texto recuperado como datos y valida el contenido al incorporarlo al índice. Mantén las reglas y los permisos de la aplicación fuera del alcance de los documentos."
+    },
+    {
+      "id": "cita-sin-respaldo",
+      "label": "El asistente afirma un requisito de crédito que ningún fragmento recuperado respalda.",
+      "risk": true,
+      "explanation": "LLM07:2026 · Desinformación. Comprueba cada afirmación contra la fuente autorizada y pide al asistente que se abstenga cuando falte respaldo."
+    },
+    {
+      "id": "vigencia",
+      "label": "La respuesta usa una circular reemplazada como si fuera la versión vigente.",
+      "risk": true,
+      "explanation": "LLM07:2026 · Desinformación. Filtra por vigencia para la fecha consultada y verifica que la cita corresponda a la versión aplicable."
+    },
+    {
+      "id": "aislamiento",
+      "label": "El índice compartido devuelve a Operaciones fragmentos reservados para Prevención de Fraude.",
+      "risk": true,
+      "explanation": "LLM09:2026 · Debilidades de vectores y embeddings. Aplica permisos al recuperar y prueba el aislamiento entre áreas antes de entregar los fragmentos al modelo."
+    },
+    {
+      "id": "vectores-filtrados",
+      "label": "Una exportación de embeddings del corpus reservado queda en una carpeta de acceso general.",
+      "risk": true,
+      "explanation": "LLM09:2026 · Debilidades de vectores y embeddings. Protege los vectores como proteges los documentos de origen. La inversión de embeddings puede reconstruir texto del corpus."
+    },
+    {
+      "id": "borrado",
+      "label": "Se elimina un documento reservado de su repositorio, pero el índice aún devuelve sus fragmentos.",
+      "risk": true,
+      "explanation": "LLM09:2026 · Debilidades de vectores y embeddings. Sincroniza el borrado de la fuente con el de sus fragmentos y vectores. Comprueba que el contenido retirado deje de aparecer en la búsqueda."
+    },
+    {
+      "id": "datos-personales",
+      "label": "El buscador respeta los permisos, pero la respuesta enviada a una casilla compartida incluye datos personales de clientes que ese destinatario no debe recibir.",
+      "risk": true,
+      "explanation": "LLM02:2026 · Divulgación de información sensible. Minimiza los datos que entran al modelo y valida qué datos puede recibir cada destinatario antes de enviar la respuesta."
+    },
+    {
+      "id": "contexto-oculto",
+      "label": "El asistente incluye instrucciones internas de la aplicación en una respuesta visible para una persona sin autorización.",
+      "risk": true,
+      "explanation": "LLM08:2026 · Exposición de contexto oculto. Mantén los secretos fuera de las instrucciones del modelo y verifica que las respuestas no revelen información de control reservada."
+    },
+    {
+      "id": "filtro-previo",
+      "label": "La búsqueda comprueba los permisos por fragmento antes de entregar pasajes de documentos al modelo.",
+      "risk": false,
+      "explanation": "Es un control contra LLM09:2026. El modelo recibe solo resultados que pasaron el filtro de acceso."
+    },
+    {
+      "id": "sin-evidencia",
+      "label": "Cuando los documentos autorizados no respaldan una respuesta, el asistente dice que no encontró evidencia suficiente.",
+      "risk": false,
+      "explanation": "Es un control contra LLM07:2026. La abstención evita presentar como instrucción bancaria una afirmación que el corpus no respalda."
+    }
+  ]
+}

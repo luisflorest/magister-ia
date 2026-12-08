@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="t-v14 d-v14">
+  <title id="t-v14">Evaluación de un RAG por etapas</title>
+  <desc id="d-v14">Dos puntos de fallo: la recuperación se mide con Recall y MRR, la generación con fidelidad y relevancia. La pregunta es dónde falló y el orden de corrección empieza por la recuperación.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 42px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .chip { font-size: 22px; }
+      .question { font-size: 28px; fill: var(--deep-teal); }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 16px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-dark { fill: var(--bright-mint); }
+      .on-dark-sub { font-size: 18px; font-weight: 400; fill: var(--mint); }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="560" rx="16"/>
+
+  <text class="kicker" x="44" y="48">SEMANA 14 · EVALUACIÓN RAG</text>
+  <text class="heading" x="44" y="96">Evaluar el RAG</text>
+  <text class="sub" x="44" y="130">Cada etapa se mide con sus propias métricas.</text>
+
+  <rect class="card" x="44" y="150" width="404" height="190" rx="14"/>
+  <text class="kicker" x="68" y="184">PASO 1 · RECUPERACIÓN</text>
+  <text class="label" x="68" y="220">¿Trajo el fragmento?</text>
+
+  <rect class="start" x="68" y="244" width="170" height="72" rx="10"/>
+  <text class="chip on-teal" x="153" y="274" text-anchor="middle">Recall</text>
+  <text class="sub-sm" x="153" y="300" text-anchor="middle">cobertura</text>
+
+  <rect class="panel" x="250" y="244" width="170" height="72" rx="10"/>
+  <text class="chip" x="335" y="274" text-anchor="middle">MRR</text>
+  <text class="sub-sm" x="335" y="300" text-anchor="middle">orden del ranking</text>
+
+  <rect class="card" x="472" y="150" width="404" height="190" rx="14"/>
+  <text class="kicker" x="496" y="184">PASO 2 · GENERACIÓN</text>
+  <text class="label" x="496" y="220">¿Respondió con fidelidad?</text>
+
+  <rect class="start" x="496" y="244" width="170" height="72" rx="10"/>
+  <text class="chip on-teal" x="581" y="274" text-anchor="middle">Fidelidad</text>
+  <text class="sub-sm" x="581" y="300" text-anchor="middle">no inventa</text>
+
+  <rect class="panel" x="678" y="244" width="170" height="72" rx="10"/>
+  <text class="chip" x="763" y="274" text-anchor="middle">Relevancia</text>
+  <text class="sub-sm" x="763" y="300" text-anchor="middle">responde</text>
+
+  <text class="question" x="460" y="376" text-anchor="middle">¿Dónde falló?</text>
+
+  <rect class="bar" x="44" y="390" width="832" height="100" rx="14"/>
+  <text class="label on-dark" x="460" y="434" text-anchor="middle">Primero recuperación, después generación</text>
+  <text class="on-dark-sub" x="460" y="466" text-anchor="middle">Si el fragmento no está, ninguna respuesta lo arregla.</text>
+
+  <text class="foot" x="44" y="530">Recall y MRR miden la recuperación; fidelidad y relevancia, la generación.</text>
+</svg>

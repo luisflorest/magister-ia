@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" role="img" aria-labelledby="t-c14 d-c14">
+  <title id="t-c14">Citas y trazabilidad de un fragmento</title>
+  <desc id="d-c14">Un fragmento con metadatos de ley, título, artículo, página y vigencia produce una cita verificable; si el dato no está en los documentos, la respuesta es no consta en los documentos entregados.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .kicker-warm { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-rust); }
+      .heading { font: 700 38px Georgia, "Times New Roman", serif; }
+      .label { font-size: 22px; }
+      .chip { font-size: 21px; }
+      .sub { font-size: 19px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 17px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="620" rx="16"/>
+
+  <text class="kicker" x="36" y="48">SEMANA 14 · CITAS Y TRAZABILIDAD</text>
+  <text class="heading" x="36" y="94">De fragmento a cita</text>
+  <text class="sub" x="36" y="128">Los metadatos sostienen la cita.</text>
+
+  <rect class="panel" x="36" y="152" width="608" height="170" rx="14"/>
+  <text class="kicker" x="58" y="184">FRAGMENTO RECUPERADO</text>
+
+  <rect class="card" x="58" y="196" width="150" height="40" rx="8"/>
+  <text class="chip" x="74" y="223">Ley 21.663</text>
+  <rect class="card" x="220" y="196" width="130" height="40" rx="8"/>
+  <text class="chip" x="236" y="223">Título II</text>
+  <rect class="card" x="362" y="196" width="130" height="40" rx="8"/>
+  <text class="chip" x="378" y="223">Art. 9°</text>
+  <rect class="card" x="504" y="196" width="110" height="40" rx="8"/>
+  <text class="chip" x="520" y="223">p. 6</text>
+
+  <rect class="card" x="58" y="244" width="340" height="40" rx="8"/>
+  <text class="chip" x="74" y="271">Vigente desde 01-03-2025</text>
+
+  <text class="sub" x="58" y="308">Texto del artículo y su contexto.</text>
+
+  <path class="track" d="M 181 322 V 384" marker-end="url(#next)"/>
+  <path class="branch" d="M 499 322 V 384" marker-end="url(#fail)"/>
+
+  <rect class="start" x="36" y="390" width="290" height="140" rx="14"/>
+  <text class="kicker" x="58" y="422">CITA VERIFICABLE</text>
+  <text class="label on-teal" x="58" y="462">[Ley 21.663,</text>
+  <text class="label on-teal" x="58" y="492">Art. 9°, p. 6]</text>
+
+  <rect class="warning" x="354" y="390" width="290" height="140" rx="14"/>
+  <text class="kicker-warm" x="376" y="422">RECHAZO</text>
+  <text class="label on-warm" x="376" y="460">No consta en los</text>
+  <text class="label on-warm" x="376" y="486">documentos</text>
+  <text class="label on-warm" x="376" y="512">entregados</text>
+
+  <text class="foot" x="36" y="586">Sin fragmento no hay cita: el modelo no inventa la fuente.</text>
+</svg>

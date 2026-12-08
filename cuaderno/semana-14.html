@@ -20,12 +20,13 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="La API de Claude con Python y un RAG sobre normativa pública: llamadas, costos, embeddings, citas y evaluación">
-  <title>API de Claude con Python y RAG · Magíster IA autodidacta</title>
+  <meta name="description" content="Consulta de normativa chilena con fuentes trazables, recuperación de fragmentos y evaluación de respuestas">
+  <title>Empresa I · API de Claude con Python y RAG · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="14">
+<body data-page="semana" data-week="14" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,30 +66,43 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 14 · Empresa I</span>
-    <h1>API de Claude con Python y RAG</h1>
-    <p>La API de Claude con Python y un RAG sobre normativa pública: llamadas, costos, embeddings, citas y evaluación</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 14 · Empresa I</span>
+      <h1>Empresa I · API de Claude con Python y RAG</h1>
+      <p>Consulta de normativa chilena con fuentes trazables, recuperación de fragmentos y evaluación de respuestas</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 80 minutos de lectura</span>
+        <span class="hero-badge">08-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-14/hero-rag-claude.svg" alt="El cuaderno en Python busca fragmentos de normativa pública, entrega la evidencia a Claude y devuelve una respuesta con citas que se revisan contra el documento original." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w14">
+  <p><strong>Verificación del 08-12-2026</strong></p>
+  <p>La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">Migración de la API</a>.</p>
+  <p>Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. <a href="https://devguide.python.org/versions/">Versiones de Python</a>.</p>
+  <p>Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Ciclo de vida de modelos</a>.</p>
+  <p>Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. <a href="https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground">Ayuda de Playground</a>.</p>
+  <p>La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley 21.855 en Ley Chile</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">La API de Claude</a>
-      <a href="#capitulo-3">RAG en código</a>
-      <a href="#capitulo-4">Respuestas con citas</a>
-      <a href="#capitulo-5">Evaluar un RAG</a>
-      <a href="#capitulo-6">Uso responsable desde esta semana</a>
-      <a href="#capitulo-7">Glosario</a>
+      <a href="#capitulo-2">Modelos, créditos y consumo de la API</a>
+      <a href="#capitulo-3">Primera llamada con Python</a>
+      <a href="#capitulo-4">Recuperar fragmentos o enviar el contexto completo</a>
+      <a href="#capitulo-5">Corpus público, fragmentación y citas</a>
+      <a href="#capitulo-6">Seguridad y gobierno del prototipo</a>
+      <a href="#capitulo-7">Evaluar recuperación, citas y respuesta</a>
+      <a href="#capitulo-8">El entregable: cuaderno de normativa pública y evaluación</a>
+      <a href="#capitulo-9">Cierre de Empresa I</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -106,20 +120,49 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Empresa I · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
+    <p class="study-meta">Apunte de estudio de la semana 14 · Empresa I · Empresa I · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-rag-vs-contexto-title">Elige entre contexto completo, RAG y grafo</a></li>
+    <li><a href="#sim-riesgos-rag-title">Mapa de riesgos de un RAG</a></li>
+    <li><a href="#sim-metricas-rag-title">Laboratorio de métricas de un RAG</a></li>
+  </ul>
+</nav>
 
-<p>Esta semana une el programa con tu curso de LLM con Python. Vas a llamar a Claude desde código y construir un RAG sencillo sobre normativa pública chilena, con su evaluación. El foco no es programar bonito, sino entender cada pieza lo suficiente para dimensionar, evaluar y discutir una iniciativa de este tipo en el banco.</p>
-<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Hacer una llamada a la API de Claude desde Python y entender sus parámetros básicos.</li>
-<li>Estimar el costo de una solución por tokens y elegir el modelo adecuado.</li>
-<li>Construir las etapas de un RAG en código y explicar las decisiones de cada una.</li>
-<li>Reducir alucinaciones con citas y evaluar el RAG en recuperación y en respuesta.</li>
+<h3 id="capitulo-1-1">1.1 Qué harás esta semana</h3>
+<p>La interfaz de programación de aplicaciones (API) conecta el programa en Python con Claude. La generación aumentada por recuperación (RAG) agrega texto de fuentes al preparar una respuesta. La fila 14 del programa dice «Empresa I», «API de Claude con Python y RAG» y «Notebook RAG sobre normativa pública, con su evaluación». Un <em>notebook</em> o cuaderno ejecutable combina explicaciones, código y resultados en un archivo. Lo abres, ejecutas las celdas de arriba hacia abajo y puedes revisar qué se ingresó y qué devolvió cada etapa. En la entrega, otra persona debería poder repetir la búsqueda y encontrar en la ley la evidencia que respalda tu respuesta.</p>
+<p>Piensa en dos preguntas distintas. La primera es «¿encontré el texto pertinente?». La segunda es «¿lo interpreté bien para esta consulta?». Si buscas la sanción máxima de un operador y aparecen solo los montos para entidades de otra categoría, el problema está en los documentos recuperados. Si llega el inciso correcto y Claude confunde el tope general con el especial, el problema está en la respuesta. En ambos casos la salida puede sonar igual de convincente. Por eso guardarás tanto los fragmentos que llegaron al modelo como su respuesta.</p>
+<p>Los capítulos 2 y 3 cubren el acceso, el costo y la primera llamada desde Python. El 4 explica cómo comparar el contexto completo con la recuperación. El 5 convierte los documentos públicos en fragmentos trazables y enseña a revisarlos. El 6 revisa los riesgos y los datos que salen del computador. El 7 entrega las cinco pruebas y sus referencias. El 8 ordena la entrega y su rúbrica. El 9 cierra con los resultados que conviene llevar a la sesión. Sigue ese orden la primera vez y vuelve a la sección que corresponda cuando diagnostiques un error.</p>
+<h3 id="capitulo-1-2">1.2 Reglas del curso y de la práctica</h3>
+<p>En el programa, LLM (<em>large language model</em>) significa modelo de lenguaje de gran tamaño. La tabla de herramientas indica «Créditos de API del curso de LLM». También señala «Costo por uso: bajo con Haiku». La clave de la API habilita llamadas <strong>que tienen costo</strong>. Cada ejecución con Claude consume créditos según el modelo y los tokens. El programa indica revisar la política interna sobre herramientas personales y permite pruebas con datos del banco únicamente en un entorno corporativo y con autorización. La adaptación práctica de esta semana es usar tu computador personal y exclusivamente normativa pública. Esa regla también se aplica a Colab y a los servicios de búsqueda o evaluación que decidas explorar.</p>
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Configura un límite de gasto en el espacio de trabajo de Claude Console antes de ejecutar el cuaderno. Revisa los créditos disponibles del curso.</li>
+<li>Usa solo normativa pública. Deja fuera los datos de clientes, las cuentas, las credenciales, los expedientes y los documentos internos del banco.</li>
+<li>Descarga a mano las dos leyes desde Ley Chile. Registra la fecha, la versión y el archivo consultado.</li>
 </ul></div>
-<p>Profundiza la brecha &quot;etapas de RAG&quot; (semana 12, ahora con código) y aplica la evaluación de la semana 9.</p>
+<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
+<li>Llamar a Claude desde Python con una clave guardada fuera del cuaderno y del repositorio de código.</li>
+<li>Explicar la diferencia entre tokens, páginas y fragmentos, y elegir un método de búsqueda que puedas evaluar.</li>
+<li>Citar norma, artículo y página, y declarar si un texto está vigente, tiene vigencia diferida o es un proyecto.</li>
+<li>Mostrar cinco consultas evaluadas y explicar qué mejorarías con la evidencia de la ejecución.</li>
+</ul></div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-1">
+  <table style="--label-2:&#39;Evidencia&#39;;">
+    <caption id="tbl-w14-1">Tabla 1. Resultado y evidencia de la semana</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Evidencia</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Primera llamada</th><td>Identificador del modelo, salida y consumo, con la clave ausente del cuaderno</td></tr>
+      <tr><th scope="row">Corpus reproducible</th><td>Inventario de los documentos, versiones, procedencia y fecha de obtención</td></tr>
+      <tr><th scope="row">Recuperación</th><td>Lista ordenada de fragmentos por consulta y sus páginas de origen</td></tr>
+      <tr><th scope="row">Respuesta verificable</th><td>Afirmaciones respaldadas, citas y advertencias de vigencia</td></tr>
+      <tr><th scope="row">Evaluación</th><td>Cinco resultados comparados con referencias y revisión humana</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -128,43 +171,30 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. La API de Claude</h2>
+  <h2>2. Modelos, créditos y consumo de la API</h2>
 
 
-<h3 id="capitulo-2-1">2.1 La primera llamada</h3>
-<p>La guía oficial de inicio con Python tiene tres pasos: instalar la biblioteca con pip install anthropic, guardar la clave de API en la variable de entorno ANTHROPIC_API_KEY y llamar a la API de mensajes indicando el modelo, el máximo de tokens de respuesta y la lista de mensajes.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-1">
-  <table style="--label-2:&#39;Qué controla&#39;;">
-    <caption id="tbl-w14-1">Tabla 1. La API de Claude</caption>
-    <thead><tr><th scope="col">Parámetro</th><th scope="col">Qué controla</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">model</th><td>Qué modelo responde; define calidad, velocidad y costo</td></tr>
-      <tr><th scope="row">max_tokens</th><td>Tope de largo de la respuesta</td></tr>
-      <tr><th scope="row">system</th><td>Instrucciones de sistema: rol, reglas, formato</td></tr>
-      <tr><th scope="row">messages</th><td>La conversación, que parte con un turno del usuario</td></tr>
-    </tbody>
-  </table>
-</div>
-<div class="study-note"><p><strong>LA CLAVE DE API ES UNA CONTRASEÑA</strong></p><p>Va en una variable de entorno o un archivo .env que no se sube a GitHub, nunca escrita en el código ni en el notebook que compartes. Si se filtra, se revoca en la consola de inmediato. Recuerda que tu repositorio del programa es público.</p></div>
-<h3 id="capitulo-2-2">2.2 Costos y elección de modelo</h3>
+<h3 id="capitulo-2-1">2.1 Cómo leer un precio de Claude</h3>
+<p>La API es el servicio al que Python le envía una solicitud. El modelo transforma la entrada, que incluye las instrucciones, la pregunta y los fragmentos, en una salida. Un <em>token</em> es una unidad en que el servicio divide texto para procesarlo. Puede representar parte de una palabra, una palabra o signos. Las páginas y los caracteres sirven para inspeccionar el corpus, mientras que para estimar el precio necesitas medir tokens. La guía de conteo informa que el tokenizador desde Claude 4.7 puede producir alrededor de un 30 % más de tokens para el mismo texto que modelos anteriores. La diferencia varía según el contenido.</p>
+<p>La <em>ventana de contexto</em> fija cuánto texto puede manejar el modelo en una solicitud. La salida tiene un tope propio. Usar la máxima ventana disponible puede aumentar la espera y el gasto, y una respuesta corta todavía puede depender de una entrada larga. La tabla usa dólares estadounidenses por millón de tokens, con las cifras verificadas el 08-12-2026. <em>Batch</em> agrupa solicitudes para procesarlas por lotes. La caché permite reutilizar una parte inicial idéntica de la solicitud y distingue el costo de escribirla por primera vez del costo de leerla después.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-2">
-  <table style="--label-2:&#39;Entrada&#39;;--label-3:&#39;Salida&#39;;">
-    <caption id="tbl-w14-2">Tabla 1. Precios por millón de tokens al 22-11-2026 (USD)</caption>
-    <thead><tr><th scope="col">Modelo</th><th scope="col">Entrada</th><th scope="col">Salida</th></tr></thead>
+  <table style="--label-2:&#39;Entrada y salida&#39;;--label-3:&#39;Caché de 5 min, de 1 h y lectura&#39;;--label-4:&#39;Batch, entrada y salida&#39;;">
+    <caption id="tbl-w14-2">Tabla 2. Tarifas de Claude para la práctica y modelos de referencia</caption>
+    <thead><tr><th scope="col">Modelo o tramo</th><th scope="col">Entrada y salida</th><th scope="col">Caché de 5 min, de 1 h y lectura</th><th scope="col">Batch, entrada y salida</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Claude Haiku 5.5 (prompts de hasta 100.000 tokens)</th><td>0,10</td><td>0,50</td></tr>
-      <tr><th scope="row">Claude Sonnet 5.5</th><td>2</td><td>10</td></tr>
-      <tr><th scope="row">Claude Opus 5.5</th><td>4</td><td>20</td></tr>
+      <tr><th scope="row">Fable 5.2</th><td>8 y 40</td><td>10, 16 y 0,20</td><td>4 y 20</td></tr>
+      <tr><th scope="row">Opus 5.5</th><td>4 y 20</td><td>5, 8 y 0,20</td><td>2 y 10</td></tr>
+      <tr><th scope="row">Sonnet 5.5</th><td>2 y 10</td><td>2,50, 4 y 0,10</td><td>1 y 5</td></tr>
+      <tr><th scope="row">Haiku 5.5 hasta 100.000 tokens de entrada</th><td>0,10 y 0,50</td><td>0,125, 0,20 y 0,01</td><td>0,05 y 0,25</td></tr>
+      <tr><th scope="row">Haiku 5.5 sobre 100.000 tokens de entrada</th><td>0,50 y 2,50</td><td>0,625, 1 y 0,05</td><td>0,25 y 1,25</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: página de precios de la documentación de Claude. Verificado el 22-11-2026; cambia seguido.</p>
-<p>Dos descuentos importan: el procesamiento por lotes (Batch API) cobra la mitad para trabajos que no son urgentes, y el <strong>caché de prompts</strong> abarata mucho las partes del prompt que se repiten, como los documentos de un RAG. La documentación advierte que los modelos más recientes producen más tokens para el mismo texto, así que conviene medir con el contador de tokens en vez de suponer.</p>
-<p>Ejemplo para dimensionar: 1.000 consultas al día con 3.000 tokens de entrada y 500 de salida en Haiku 5.5 son 3 millones de tokens de entrada (USD 0,30) y 0,5 millones de salida (USD 0,25): unos USD 0,55 al día, antes de caché.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Cuánto costaría el mismo volumen en Sonnet 5.5? ¿Qué tendría que mostrar la evaluación para justificar la diferencia?</p></div>
-</details>
+<p>Los cuatro modelos de la tabla admiten hasta un millón de tokens de contexto y hasta 128.000 de salida. En Haiku 5.5, el tramo se determina por solicitud y considera las lecturas y escrituras de caché. Opus 5, que es una versión distinta de Opus 5.5, mantiene la tarifa estándar en todo su millón de tokens de contexto. El razonamiento adaptativo permite al modelo usar recursos para resolver una solicitud compleja. Está siempre activo en Fable 5.2 y Opus 5.5 y está disponible en Sonnet 5.5 y Haiku 5.5. Los tokens de razonamiento generados en el turno actual se cobran como salida. Para la práctica se fija `claude-sonnet-5-5`, cuyo identificador corresponde a una versión fija. Si comparas contra Haiku, registra ambos identificadores y repite las mismas preguntas y fuentes.</p>
+<p>Para estimar una llamada, multiplica los tokens de entrada por la tarifa de entrada y los de salida por la de salida, divide por un millón y suma. Si activas caché, usa las tarifas de lectura y escritura con sus respectivos contadores. Elige primero un tope de salida pequeño para la prueba de conexión y registra el objeto `usage` que devuelve el servicio. La Console muestra el consumo de la cuenta y permite revisar qué se cobró. El saldo inicial, los créditos disponibles y su valor en pesos para tu cuenta quedan por verificar en ella.</p>
+<h3 id="capitulo-2-2">2.2 Límites, espacios de trabajo y errores de gasto</h3>
+<p>En Claude Console, el espacio de trabajo o <em>workspace</em> agrupa el uso y las claves de una práctica. Configura un límite de gasto en <strong>Spend limits</strong>, sección <strong>Workspace limits</strong>, y usa una clave de desarrollo de ese espacio. Los créditos prepagados vencen un año después de la compra. La recarga automática puede comprar créditos al cruzar el umbral configurado, así que revisa si está activada antes de probar varias celdas seguidas. Si una clave aparece en pantalla o en un archivo compartido, revócala y crea otra. Una fecha de expiración acotada ayuda a limitar la exposición.</p>
+<p>Una cuota de velocidad controla cuántas solicitudes y tokens se pueden procesar por minuto. Un tope de gasto controla cuánto se puede consumir en dinero. Los niveles documentados son Evaluation, Start, Build, Scale y Custom. Los topes mensuales de nivel para Start, Build y Scale son, respectivamente, 500, 1.000 y 200.000 dólares estadounidenses. Custom usa límites acordados y carece de un tope mensual del nivel. En Evaluation, consulta la organización autenticada porque la cifra pública estándar quedó sin dato. Un límite de nivel agotado puede aparecer como error 429 con `enforced_spend_limit_reached` y sin instrucción de espera. El tope configurable de la organización o el espacio de trabajo suele dar 400. En ambos casos revisa el saldo, el nivel o el ajuste antes de repetir la solicitud.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -173,30 +203,54 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. RAG en código</h2>
+  <h2>3. Primera llamada con Python</h2>
 
-<p>Las etapas son las de la semana 12, ahora con decisiones explícitas:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-3">
-  <table style="--label-2:&#39;Decisión&#39;;--label-3:&#39;Pista para tu notebook&#39;;">
-    <caption id="tbl-w14-3">Tabla 3. RAG en código</caption>
-    <thead><tr><th scope="col">Etapa</th><th scope="col">Decisión</th><th scope="col">Pista para tu notebook</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Cargar</th><td>Qué documentos y en qué versión</td><td>Texto oficial de la Ley 21.719 y una o dos páginas de CMF Educa; guarda fuente y fecha</td></tr>
-      <tr><th scope="row">Dividir</th><td>Tamaño de los fragmentos y superposición</td><td>En normativa conviene dividir por artículo, no por número de caracteres</td></tr>
-      <tr><th scope="row">Vectorizar</th><td>Qué modelo de embeddings</td><td>Anthropic no ofrece embeddings propios; su documentación sugiere evaluar proveedores, como Voyage AI</td></tr>
-      <tr><th scope="row">Guardar</th><td>Dónde y con qué metadatos</td><td>Para un prototipo basta una lista en memoria con el número de artículo como metadato</td></tr>
-      <tr><th scope="row">Recuperar</th><td>Cuántos fragmentos y cómo ordenarlos</td><td>Prueba con 3 y con 5 y compara en tu evaluación</td></tr>
-      <tr><th scope="row">Generar</th><td>Qué instrucciones y formato</td><td>Responder solo con los fragmentos y citar el artículo</td></tr>
-    </tbody>
-  </table>
+
+<h3 id="capitulo-3-1">3.1 Preparar Windows y guardar la clave</h3>
+<p>El kit de desarrollo de software (SDK) de Anthropic es la biblioteca que permite llamar a Claude desde Python. La versión `2.18.0` admite Python 3.10 o superior, pero Python 3.10 llegó al fin de soporte el 01-10-2026. Para el computador personal usa Python 3.14 o posterior con soporte. Elige una instalación para tu usuario en Windows y abre PowerShell como usuario normal. El entorno virtual, un directorio que aísla los paquetes de esta práctica, se crea dentro de tu carpeta de trabajo. Al invocar directamente su ejecutable de Python puedes trabajar sin activar el entorno ni cambiar la política de ejecución de PowerShell.</p>
+<p>Copia estas tres líneas a PowerShell. Si la primera no encuentra Python 3.14 y tienes una versión posterior con soporte, ajusta el selector al que figura en tu computador. El cuaderno usa `pypdf` para leer los documentos, `notebook` para ejecutar las celdas y `anthropic` para llamar a Claude. La instalación de esos paquetes necesita acceso al repositorio de paquetes de Python (PyPI, <em>Python Package Index</em>).</p>
+<pre class="prompt-pre" tabindex="0"><code>py -3.14 -m venv .venv
+./.venv/Scripts/python.exe -m pip install anthropic==2.18.0 pypdf notebook
+./.venv/Scripts/python.exe -m notebook</code></pre>
+<p>En el cuaderno recién abierto, ejecuta la siguiente celda. `getpass` pide la clave sin mostrarla durante el ingreso. `os.environ` la deja en una variable de entorno disponible para el proceso que ejecuta las celdas. En cada sesión nueva tendrás que volver a ingresarla. Puedes cargarla también desde un archivo `.env` fuera del repositorio y del cuaderno compartido. Un archivo `.env` guarda pares de nombres y valores, y requiere que lo cargues al entorno antes de crear el cliente. Mantén la clave fuera de comandos con valores literales, del código y de las capturas.</p>
+<pre class="prompt-pre" tabindex="0"><code>import os
+from getpass import getpass
+from anthropic import Anthropic
+os.environ[&quot;ANTHROPIC_API_KEY&quot;] = getpass(&quot;Clave de Claude: &quot;)
+cliente = Anthropic(timeout=45.0, max_retries=2)</code></pre>
+<div class="yt-facade" data-yt-id="PYuTzLswn_Y" data-yt-title="Python Tutorial: Securely Manage Passwords and API Keys with DotEnv">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Python Tutorial: Securely Manage Passwords and API Keys with DotEnv">
+    <img src="https://i.ytimg.com/vi/PYuTzLswn_Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">16:58 · inglés · duración no verificada</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Python Tutorial: Securely Manage Passwords and API Keys with DotEnv</strong>
+    <p>Corey Schafer. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como referencia para el manejo de secretos. Duración informada por Gemini; fecha y contenido no verificados.</p>
+  </div>
 </div>
-<h3 id="capitulo-3-1">3.1 Mejorar la recuperación</h3>
-<p>Anthropic publicó en 2024 la técnica de <strong>recuperación contextual</strong>: antes de vectorizar, se le agrega a cada fragmento una breve explicación de su contexto (de qué ley y de qué tema trata), y se combina la búsqueda por significado (embeddings) con la búsqueda por palabras exactas (BM25). En sus pruebas, la tasa de fallas de recuperación bajó 49%, y 67% al agregar un reordenamiento final.</p>
-<p>La búsqueda por palabras exactas importa en normativa: &quot;artículo 8 bis&quot; o &quot;NCG 514&quot; son términos que un embedding puede no distinguir bien.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si alguien pregunta &quot;¿qué dice el 8 bis?&quot;, ¿qué podría fallar en una búsqueda solo por embeddings y cómo lo corregirías?</p></div>
-</details>
+<h3 id="capitulo-3-2">3.2 Enviar el primer mensaje y leer su respuesta</h3>
+<p>Ejecuta la celda de prueba una vez. `model` selecciona la versión que responde, `messages` lleva la solicitud y `max_tokens` limita la longitud máxima de la salida. `system` es la instrucción general y va como campo separado. La respuesta puede traer varios bloques. Imprime los bloques de texto y revisa el consumo devuelto. Si falla, el capítulo siguiente de la práctica depende de que primero resuelvas la instalación, la credencial o el saldo.</p>
+<pre class="prompt-pre" tabindex="0"><code>modelo = &quot;claude-sonnet-5-5&quot;
+prueba = cliente.messages.create(
+model=modelo, max_tokens=128, messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Di en una frase para qué sirve una cita verificable.&quot;}])
+print(&quot; &quot;.join(b.text for b in prueba.content if b.type == &quot;text&quot;))
+print(prueba.usage)</code></pre>
+<p>El SDK 2.18.0 usa por defecto la versión de API del 21-10-2026. Esa versión rechaza `temperature`, `top_p` y `top_k` con código 400 a nivel de servicio. La biblioteca nueva ya no ofrece esos argumentos. Antes de copiar un ejemplo, comprueba la versión y borra esos campos. Desde Claude 4.6, un mensaje final del asistente prellenado también da 400. Para pedir un formato, escribe la instrucción en `system` o en el mensaje de usuario.</p>
+<div class="yt-facade" data-yt-id="PmG-YFVhd8s" data-yt-title="Cómo usar la API de Claude en Python (Guía paso a paso)">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Cómo usar la API de Claude en Python (Guía paso a paso)">
+    <img src="https://i.ytimg.com/vi/PmG-YFVhd8s/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">10:49 · español · duración no verificada</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Cómo usar la API de Claude en Python (Guía paso a paso)</strong>
+    <p>chekspir. Título y canal verificados con oEmbed el 08-12-2026. Si ves parámetros de una versión anterior, usa los campos de la sección 3.2. Duración informada por Gemini; fecha y contenido no verificados.</p>
+  </div>
+</div>
+<h3 id="capitulo-3-3">3.3 Interpretar el error antes de repetir</h3>
+<p>El protocolo de transferencia de hipertexto (HTTP) devuelve códigos que orientan el diagnóstico. Un 400 indica un problema con la solicitud o con un límite configurable. Ante un 401, revisa la autenticación y la expiración de la clave. Un 404 puede venir de un modelo retirado, como Sonnet 4.5 en esta API desde el 30-11-2026. Un 429 suele pedir revisar la tasa de solicitudes o el gasto. Un 529 indica sobrecarga del servicio. En el cuaderno registra qué versión de código y de modelo ejecutaste y anota el mensaje de error sin copiar secretos en la bitácora.</p>
+<p>El <em>timeout</em> es el tiempo máximo de espera configurado para la llamada. El SDK aplica por defecto dos reintentos, además del intento inicial, con esperas que crecen y una variación aleatoria. Reintenta problemas de conexión y espera agotada, además de códigos 408, 409, 429 y de la familia 500, incluido 529, según los encabezados del servicio. En el ejemplo dejamos dos reintentos y acotamos el tiempo de espera. Después de un error de conexión puede seguir siendo necesario comprobar el consumo porque una solicitud puede haber alcanzado el servicio. Si activas <em>streaming</em> o entrega progresiva de la salida, puede fallar a mitad de una respuesta ya iniciada. Marca esa salida como incompleta y vuelve a evaluar con una respuesta completa cuando corresponda.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -205,15 +259,32 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. Respuestas con citas</h2>
+  <h2>4. Recuperar fragmentos o enviar el contexto completo</h2>
 
-<p>La documentación de Claude propone varias técnicas para reducir alucinaciones, que no las eliminan: permitir que el modelo diga que no sabe, pedir citas textuales antes de responder, exigir una cita para cada afirmación y eliminar las que no tengan respaldo, y restringir la respuesta a los documentos entregados.</p>
-<p>La API ofrece además una función de <strong>citas</strong>: se entregan los documentos con las citas activadas y cada parte de la respuesta viene con la referencia exacta al pasaje que la respalda (posición en el texto o página del PDF). Según Anthropic, elige mejor las citas que pedírselas solo con el prompt, y el texto citado no se cobra como salida.</p>
-<div class="study-note"><p><strong>CONEXIÓN CON TU ERROR RECURRENTE</strong></p><p>&quot;Responde solo con los documentos&quot; es una instrucción. Las citas estructuradas son verificables: tu código puede comprobar que cada afirmación tenga una cita y que el texto citado exista en la fuente. Eso es un control.</p></div>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Cómo comprobarías automáticamente que una respuesta de tu RAG no inventó un artículo?</p></div>
-</details>
+
+<h3 id="capitulo-4-1">4.1 De una pregunta a una respuesta respaldada</h3>
+<p>Un <em>corpus</em> es el conjunto de documentos que autorizas como fuente. Un <em>fragmento</em>, también llamado <em>chunk</em>, es una porción del texto que puedes recuperar, citar y revisar por separado. Un RAG prepara ese corpus y guarda una forma de buscarlo. Cuando haces una consulta, el recuperador puntúa los fragmentos, elige los que tienen más posibilidades de responder y le pasa a Claude la pregunta junto con esos textos. La respuesta usa esa evidencia para indicar de dónde sale cada afirmación importante. Si falta una parte de la evidencia, la salida debe señalar cuál falta.</p>
+<p>El <em>índice</em> es una estructura que facilita encontrar elementos del corpus. Para partir, basta con buscar coincidencias entre las palabras de la consulta y las de cada fragmento. Este método ayuda con números de artículos y nombres que se escriben de una manera reconocible. Un <em>embedding</em> representa un texto como una lista de números, llamada vector, y permite ordenar pasajes por cercanía de significado. Puede recuperar una regla sobre «vulneraciones de seguridad» cuando la persona pregunta por «brechas». En una búsqueda híbrida combinas ambos resultados. Un <em>reranker</em> vuelve a ordenar los candidatos con una comparación más detallada entre cada pasaje y la pregunta. Puedes medir el aporte de cada cambio manteniendo las mismas cinco preguntas y el mismo corpus.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="La preparación toma documentos públicos, limpia el texto y guarda fragmentos con sus metadatos. Ante una pregunta, la búsqueda recupera pasajes y Claude devuelve una respuesta con citas.">
+  <img src="assets/semana-14/flujo-rag.svg" alt="La preparación toma documentos públicos, limpia el texto y guarda fragmentos con sus metadatos. Ante una pregunta, la búsqueda recupera pasajes y Claude devuelve una respuesta con citas." loading="lazy" decoding="async">
+  <figcaption>La preparación del corpus y la búsqueda se prueban por separado de la respuesta de Claude.</figcaption>
+</figure>
+<h3 id="capitulo-4-2">4.2 Escoger una línea base para comparar</h3>
+<p>El artículo de Anthropic sobre recuperación contextual propone enviar todo el corpus en la solicitud cuando tiene menos de 200.000 tokens, unas 500 páginas en su ejemplo. Es una pauta de diseño que puedes contrastar con tus mediciones. El corpus de dos leyes tiene 84 páginas en las copias verificadas, y necesitas medir sus tokens y los de la instrucción antes de aplicar la pauta. Puedes crear una primera ruta que mande el texto completo y una segunda que mande solo los primeros fragmentos de la búsqueda. Conserva la pregunta, instrucción y modelo en ambas. Compara el costo, el tiempo y la fidelidad de cada respuesta al texto original.</p>
+<p>Enviar todo evita que un filtrado inicial deje fuera un artículo necesario, pero obliga a revisar cuánto entra, cuánto demora y si las citas siguen siendo manejables. La recuperación permite reducir la entrada y filtrar por fecha, tipo de documento o versión. A cambio, puede dejar fuera una excepción indispensable. En la pregunta sobre prevalencia sectorial vas a necesitar los artículos 26 y 37. Con un fragmento puede quedar a la vista una regla de coordinación y faltar el pasaje que asigna la competencia de sancionar. Una búsqueda que entrega varias páginas con evidencia complementaria sirve más que una que repite el artículo más parecido seis veces.</p>
+<p>La <em>caché de instrucciones</em> guarda temporalmente representaciones de un prefijo repetido. En esta API la caché automática se activa con `cache_control` de tipo `ephemeral`. El plazo de vida (TTL) por defecto es de cinco minutos, con cargo de escritura de 1,25 veces la entrada. La opción de una hora cobra dos veces la entrada al escribir. Se admiten hasta cuatro puntos de corte, contando el automático, y para Sonnet 5.5 el prefijo elegible debe alcanzar al menos 512 tokens. En una comparación, utiliza el registro de uso para saber si se escribió o leyó caché. El artículo de Anthropic reporta hasta 90 % de ahorro y una mejora de latencia superior a dos veces en sus escenarios de reutilización. Mide tu propio caso con y sin reutilización antes de estimar el ahorro.</p>
+<p>Un <em>grafo de conocimiento</em> registra relaciones entre entidades, como las normas que modifican el mismo artículo. Puedes sumarlo a la recuperación cuando para responder sea necesario recorrer esos vínculos. Cada relación debería guardar su procedencia. En el primer laboratorio, decide qué arquitectura calza con el tamaño del corpus, los permisos, la frecuencia de cambio y el tipo de consulta.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="rag-vs-contexto" data-engine="escenarios-eleccion" aria-labelledby="sim-rag-vs-contexto-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · RAG con la API de Claude</span>
+  <h3 id="sim-rag-vs-contexto-title">Elige entre contexto completo, RAG y grafo</h3>
+  <p class="lab-prompt">Elige una arquitectura para cada caso ficticio del Banco Andino. Fíjate en el tamaño del corpus, la frecuencia de actualización, los permisos, la latencia y los vínculos entre documentos.</p>
+  <script type="application/json" data-lab-data>{"id":"rag-vs-contexto","type":"escenarios-eleccion","title":"Elige entre contexto completo, RAG y grafo","kicker":"Laboratorio interactivo · RAG con la API de Claude","prompt":"Elige una arquitectura para cada caso ficticio del Banco Andino. Fíjate en el tamaño del corpus, la frecuencia de actualización, los permisos, la latencia y los vínculos entre documentos.","scenarios":[{"id":"contrato","title":"Un contrato de crédito","prompt":"El equipo jurídico del Banco Andino consulta varias veces las cláusulas del mismo contrato ficticio. El contrato cabe holgadamente en la ventana, se mantiene estable y el equipo puede leerlo entero.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"Puedes reutilizar el contrato como prefijo cacheado y revisar cláusulas relacionadas dentro del mismo documento."},{"id":"rag","label":"Construir un RAG","explanation":"Fragmentar e indexar el contrato agrega una etapa de recuperación a una consulta que ya tiene todo el texto disponible."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"Las preguntas se resuelven en el contrato. El caso no requiere recorrer relaciones entre entidades de distintas fuentes."}],"correct":["contexto"]},{"id":"manual","title":"Manual de 300 páginas","prompt":"El equipo de operaciones consulta a diario un manual estable de 300 páginas que todo el equipo puede leer. El conteo del texto queda bajo 200.000 tokens y la solicitud completa cabe en el modelo elegido sin incumplir el presupuesto de costo y latencia.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"Anthropic propone probar el corpus completo bajo 200.000 tokens (unas 500 páginas) y aprovechar la caché si el prefijo se repite. Si usas Haiku 5.5 y la entrada supera 100.000 tokens por solicitud, se aplican tarifas mayores, incluidas lecturas y escrituras de caché."},{"id":"rag","label":"Construir un RAG","explanation":"Podrías evaluar recuperación si el costo o la latencia cambiaran. En este caso, el manual completo cumple ambos presupuestos y puede reutilizarse."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"Las consultas buscan disposiciones del manual. No hay relaciones entre entidades que modelar."}],"correct":["contexto"]},{"id":"circulares","title":"Miles de circulares con cambios frecuentes","prompt":"Cumplimiento consulta miles de circulares ficticias que se reemplazan continuamente. El corpus supera la ventana del modelo. Cada pregunta suele requerir pasajes de la versión vigente de una circular.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"La caché reutiliza un prefijo, pero no amplía la ventana. El corpus completo excede la capacidad del modelo."},{"id":"rag","label":"Construir un RAG","explanation":"Recupera solo pasajes pertinentes y actualiza el índice al publicar o retirar versiones. Conserva metadatos de vigencia para filtrar la búsqueda."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"La vigencia se puede filtrar por metadatos. Las consultas descritas no requieren seguir enlaces entre varias entidades."}],"correct":["rag"]},{"id":"permisos","title":"Un manual con permisos por área","prompt":"Un manual ficticio mezcla apartados de operaciones y de prevención de fraude. Cada área puede leer secciones distintas y el asistente solo debe recibir los fragmentos autorizados para cada persona.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"Enviar el manual entero incluiría contenido de secciones fuera del permiso de la persona. La caché no sustituye el control de acceso."},{"id":"rag","label":"Construir un RAG","explanation":"Aplica permisos por fragmento durante la recuperación, antes de enviar resultados al modelo."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"Un grafo no resuelve por sí solo la autorización. En este caso basta recuperar fragmentos con filtros de permisos."}],"correct":["rag"]},{"id":"malla","title":"Malla societaria en varios documentos","prompt":"Debes identificar qué sociedades vinculan a dos empresas en una cadena de propiedad indirecta. Los vínculos están repartidos entre escrituras y registros ficticios y debes citar la fuente de cada vínculo.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"Aunque los documentos cupieran en la ventana, el caso requiere reconstruir y comprobar una cadena de vínculos entre entidades."},{"id":"rag","label":"Construir un RAG","explanation":"Recuperar fragmentos por semejanza puede aportar escrituras relevantes. El orden de resultados no representa la cadena de propiedad."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"Modela sociedades y relaciones de propiedad en un grafo. Recorre la cadena y recupera los fragmentos que respaldan cada vínculo."}],"correct":["grafo"]},{"id":"latencia","title":"Muchas consultas con baja latencia","prompt":"La mesa de ayuda recibe un alto volumen de preguntas sobre procedimientos ficticios. Una prueba con el manual completo cacheado supera el objetivo de latencia. Cada consulta se responde con pasajes de un único procedimiento.","options":[{"id":"contexto","label":"Cargar todo en el contexto con caché","explanation":"La prueba con caché ya superó el objetivo. Reutilizar ese mismo prefijo no resuelve el caso observado."},{"id":"rag","label":"Construir un RAG","explanation":"Recupera los pasajes del procedimiento y mide la latencia de extremo a extremo con el contexto reducido."},{"id":"grafo","label":"RAG + grafo de conocimiento","explanation":"Las preguntas se responden con un procedimiento. Agregar un recorrido por relaciones no aporta evidencia que el caso necesite."}],"correct":["rag"]}]}</script>
+</section>
+
+<h3 id="capitulo-4-3">4.3 Qué muestran la recuperación contextual y los índices vectoriales</h3>
+<p>Al partir por páginas, un fragmento puede comenzar con una excepción y perder el nombre del sujeto al que aplica. La recuperación contextual agrega al texto un breve contexto sobre su lugar en el documento antes de indexarlo. Puedes probar una versión sencilla incorporando el título de la ley y el artículo confirmado cuando lo tengas. El artículo de Anthropic reportó una tasa de fallo entre los primeros veinte resultados de 5,7 % en su base, 3,7 % con embeddings contextuales, 2,9 % al combinar con BM25 (<em>Best Matching 25</em>, un método de búsqueda por términos) contextual y 1,9 % con un reordenamiento adicional. Son reducciones relativas de 35 %, 49 % y 67 %, respectivamente, en ese experimento.</p>
+<p>El cuaderno de ejemplos de Anthropic (<em>Cookbook</em>) usó 248 consultas y midió el acierto entre los primeros diez resultados, llamado `Pass@10`. Las cuatro configuraciones obtuvieron 87,15 % en la base, 92,34 % con embeddings contextuales, 93,21 % en híbrido y 95,26 % con reordenamiento. A partir de las tasas publicadas, el fallo pasa de 12,85 % a 4,74 %, una reducción relativa de 63,1 %. El texto del cuaderno declara 47 % menos fallos y ambas cifras difieren. Conserva las cuatro tasas cuando cites el ejemplo. Los porcentajes del artículo y del cuaderno corresponden a experimentos y cortes distintos. Tu práctica con cinco preguntas medirá sus propios resultados.</p>
+<p>Anthropic carece de un modelo propio de embeddings. Su guía usa Voyage AI (sigla de <em>artificial intelligence</em>, inteligencia artificial) by MongoDB como ejemplo. `voyage-4` admite 32.000 tokens de entrada y produce normalmente vectores de 1.024 dimensiones. El modelo especializado `voyage-law-2` admite 16.000 tokens y produce 1.024 dimensiones. Prueba primero si la mejora justifica enviar el corpus a otro servicio. Los límites de Voyage sin un medio de pago registrado están sin dato verificado. Para guardar vectores localmente puedes evaluar Chroma, cuyo cliente persistente guarda el índice en disco, o FAISS (<em>Facebook AI Similarity Search</em>), una biblioteca de búsqueda de vectores. Hay paquetes de FAISS de la versión 1.16.1 publicados para Windows de 64 bits, en las arquitecturas x86-64 y ARM64. Vuelve a crear el índice al cambiar de modelo de embeddings para que todos los vectores sean comparables.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -222,26 +293,76 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Evaluar un RAG</h2>
+  <h2>5. Corpus público, fragmentación y citas</h2>
 
-<p>Un RAG se evalúa en dos partes, porque puede fallar en cualquiera de las dos:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-4">
-  <table style="--label-2:&#39;Pregunta&#39;;--label-3:&#39;Cómo medirla con un set pequeño&#39;;">
-    <caption id="tbl-w14-4">Tabla 4. Evaluar un RAG</caption>
-    <thead><tr><th scope="col">Parte</th><th scope="col">Pregunta</th><th scope="col">Cómo medirla con un set pequeño</th></tr></thead>
+
+<h3 id="capitulo-5-1">5.1 Fuentes, vigencia y preparación del corpus</h3>
+<p>La copia consolidada de la Ley Marco de Ciberseguridad 21.663 tiene 28 páginas en formato PDF (<em>Portable Document Format</em>, formato de documento portátil). La versión que se usó comienza el 01-03-2025, según su portada. La Ley 21.719 tiene 56 páginas en la copia consultada. La Ley 21.855, publicada el 23-11-2026, fija el 15-10-2027 como fecha de vigencia de las modificaciones de la Ley 21.719. En el archivo consolidado de la Ley 21.719 aparece en la portada y en el artículo primero transitorio, página 53. Al recuperar una regla de la Ley 21.719 en esta práctica, indica que corresponde a vigencia diferida. La banca, los servicios financieros y los medios de pago aparecen como servicios esenciales en el art. 4°, inciso segundo, página 3 de la Ley 21.663. Para un caso concreto, separa esa clasificación de la condición específica de operador de importancia vital (OIV).</p>
+<p>Guarda las dos leyes en una carpeta `normas` junto al cuaderno y usa un inventario con el número de ley, el nombre de archivo, la versión, la fecha de descarga y la atribución «Ley Chile – Biblioteca del Congreso Nacional». Usa el número físico de página desde 1 para que el tutor pueda abrir el mismo texto. Si vuelves a descargar una ley, revisa las versiones y su paginación antes de comparar ejecuciones o reutilizar las referencias. Si guardas las fichas `Proyectos_1202434.pdf` y `Proyectos_1209272.pdf`, déjalas en otra colección con estado `proyecto_en_tramite` y fecha de consulta. El boletín 18820-19 está asociado a la Ley 21.663 y el 18060-07 a la Ley 21.719. Sus fichas de trámite permiten registrar su estado al 08-12-2026. El texto íntegro de cada proyecto y sus posibles cambios a plazos quedaron sin verificación. La fecha del 15-10-2027 deriva de la Ley 21.855 publicada.</p>
+<p>La interfaz de Ley Chile de la Biblioteca del Congreso Nacional (BCN) tiene una cuota estándar de 500 solicitudes por 24 horas por clave. La descarga manual que usarás en el cuaderno queda fuera de esa interfaz. Las condiciones de uso de la API requieren autorización expresa para entrenar o ajustar modelos con sus datos y para indexar masivamente o replicar el servicio. Para una consulta con inteligencia artificial (IA), exigen trazabilidad razonable del origen, el procesamiento y la participación del modelo. Atribuye la fuente y su fecha de obtención. La referencia a Creative Commons Atribución–NoComercial–SinDerivadas 4.0 se aplica a metadatos y contenidos complementarios salvo indicación en contrario, con la aclaración de la BCN sobre los textos legales.</p>
+<h3 id="capitulo-5-2">5.2 Extraer texto por página y buscar coincidencias</h3>
+<p>Descarga los archivos con el contenido y las versiones indicadas. Pon a cada archivo el nombre de la tabla para usar la celda sin cambiar las rutas. En los nombres, ABR (abril) y DIC (diciembre) indican el mes de publicación. Al extraer el texto, revisa una página de cada ley antes y después de la limpieza. Los PDF de la muestra repiten el rótulo de ley, la línea institucional con fecha y la numeración física. Quitarlos reduce coincidencias repetidas y deja visible la parte sustantiva. En la portada el rótulo se repite dos veces. La limpieza de ejemplo quita solo la primera coincidencia si está al comienzo. Si tu biblioteca de lectura cambia los espacios o junta líneas, ajusta el patrón después de ver la extracción y valida que las palabras de la norma sobrevivan.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-3">
+  <table style="--label-2:&#39;Páginas&#39;;--label-3:&#39;Caracteres brutos&#39;;--label-4:&#39;Caracteres limpios&#39;;--label-5:&#39;Colección&#39;;">
+    <caption id="tbl-w14-3">Tabla 3. Archivos públicos cotejados y colección de destino</caption>
+    <thead><tr><th scope="col">Archivo</th><th scope="col">Páginas</th><th scope="col">Caracteres brutos</th><th scope="col">Caracteres limpios</th><th scope="col">Colección</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Recuperación</th><td>¿Trajo los fragmentos correctos?</td><td>Para cada pregunta, anota qué artículo debería recuperarse y mide en cuántas apareció entre los primeros 3 o 5</td></tr>
-      <tr><th scope="row">Fidelidad</th><td>¿La respuesta se basa en lo recuperado?</td><td>Revisa que cada afirmación tenga cita; un LLM juez calibrado puede ayudar</td></tr>
-      <tr><th scope="row">Utilidad</th><td>¿Responde la pregunta?</td><td>Revisión humana con una rúbrica simple</td></tr>
-      <tr><th scope="row">Abstención</th><td>¿Dice que no sabe cuando no hay respuesta?</td><td>Incluye preguntas cuya respuesta no está en los documentos</td></tr>
+      <tr><th scope="row">Ley-21663_08-ABR-2024.pdf</th><td>28</td><td>103.655</td><td>100.248</td><td>Leyes</td></tr>
+      <tr><th scope="row">Ley-21719_13-DIC-2024.pdf</th><td>56</td><td>164.704</td><td>157.881</td><td>Leyes con marca de vigencia por norma</td></tr>
+      <tr><th scope="row">Proyectos_1202434.pdf</th><td>1</td><td>1.122</td><td>1.029</td><td>Proyectos en trámite</td></tr>
+      <tr><th scope="row">Proyectos_1209272.pdf</th><td>1</td><td>1.330</td><td>1.237</td><td>Proyectos en trámite</td></tr>
     </tbody>
   </table>
 </div>
-<p>El marco RAGAS (Es y otros, 2023) propone medir justamente estas dimensiones sin depender siempre de respuestas de referencia escritas por personas. Para tu entregable basta una planilla con 10 preguntas y las cuatro columnas.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Escribe tres preguntas para tu set: una que el RAG debe responder, una ambigua y una cuya respuesta no esté en los documentos.</p></div>
-</details>
+<p>La extracción local de referencia sumó 270.811 caracteres brutos en 86 páginas en los cuatro archivos y 340 fragmentos brutos con ventanas de 1.000 caracteres y avance de 800 aplicadas por archivo. Al quitar encabezados y pies, la referencia contó 260.395 caracteres y 328 fragmentos. Para la práctica, el código solo toma las dos leyes y hace los cortes dentro de cada página, así que tus recuentos pueden variar. Conserva páginas y versiones por separado de esos recuentos. Los metadatos acompañan cada trozo de texto en el orden [norma|título|artículo|página|vigencia]. `inicio` registra el desplazamiento dentro de la página limpia. `articulo` devuelve rótulos candidatos visibles en el pasaje o «sin dato» si continúa un artículo de una página anterior. Verifica el artículo a mano antes de usarlo como evidencia.</p>
+<p>Ejecuta esta celda una vez. El patrón de encabezado se ancla al inicio, y los del pie a líneas completas. Prueba después `print(fragmentos[0])` para ver cómo quedó el primer trozo. El tamaño de corte usa caracteres como una decisión de este ejercicio. Registra el tamaño que uses y verifica si al reducirlo se pierde una condición o si al aumentarlo llegan demasiados artículos vecinos.</p>
+<pre class="prompt-pre" tabindex="0"><code>from pathlib import Path
+import re
+from collections import Counter
+from pypdf import PdfReader
+carpeta = Path(&quot;normas&quot;)
+leyes = [
+(&quot;Ley 21.663&quot;, &quot;Ley Marco de Ciberseguridad&quot;, &quot;Ley-21663_08-ABR-2024.pdf&quot;, &quot;versión desde 01-03-2025&quot;),
+(&quot;Ley 21.719&quot;, &quot;Protección y tratamiento de datos personales&quot;, &quot;Ley-21719_13-DIC-2024.pdf&quot;, &quot;vigencia diferida al 15-10-2027&quot;),
+]
+cabecera = re.compile(r&quot;\A\s*Ley[ \t]+(?:21663|21719)[ \t]*$&quot;, re.M)
+pie = re.compile(r&quot;^[ \t]*Biblioteca del Congreso Nacional de Chile[ \t]*(?:-[ \t]*)?www[.]leychile[.]cl[ \t]*-[ \t]*documento generado el[^\r\n]*$&quot;, re.M)
+numero = re.compile(r&quot;^[ \t]*página[ \t]+\d+[ \t]+de[ \t]+(?:28|56)[ \t]*$&quot;, re.M | re.I)
+articulos = re.compile(r&quot;^[ \t]*[«“\&quot;]?[ \t]*Artículo[ \t]+(\d+[°º]?(?:[ \t]+(?:bis|ter|quáter|quinquies|sexies))?)&quot;, re.M | re.I)
+def limpiar(texto): return numero.sub(&quot;&quot;, pie.sub(&quot;&quot;, cabecera.sub(&quot;&quot;, texto, count=1))).strip()
+paginas = [(norma, titulo, vigencia, n, limpiar(p.extract_text() or &quot;&quot;))
+for norma, titulo, nombre, vigencia in leyes
+for n, p in enumerate(PdfReader(carpeta / nombre).pages, start=1)]
+fragmentos = [{&quot;norma&quot;: norma, &quot;titulo&quot;: titulo, &quot;articulo&quot;: &quot;, &quot;.join(articulos.findall(trozo)) or &quot;sin dato&quot;,
+&quot;pagina&quot;: n, &quot;vigencia&quot;: vigencia, &quot;inicio&quot;: i, &quot;texto&quot;: trozo}
+for norma, titulo, vigencia, n, texto in paginas if texto
+for i in range(0, max(1, len(texto) - 200), 800)
+for trozo in [texto[i:i + 1000]]]
+print(len(paginas), len(fragmentos))</code></pre>
+<p>Después añade una búsqueda local. `palabras` transforma una cadena de texto en un contador de palabras. La intersección entre dos contadores conserva las coincidencias. La puntuación añade coincidencias de la consulta con el cuerpo del fragmento, el número de ley y sus rótulos de artículo. Esta línea base permite inspeccionar el motivo de un acierto. Si las mismas palabras de la pregunta aparecen en artículos irrelevantes, cambia la redacción de la consulta en una prueba adicional o compara con búsqueda semántica. Guarda siempre la pregunta original de evaluación para poder repetirla sin cambios.</p>
+<pre class="prompt-pre" tabindex="0"><code>def palabras(texto): return Counter(re.findall(r&quot;[^\W_]+&quot;, texto.casefold()))
+indice = [(f, palabras(f&quot;{f[&#39;norma&#39;]} {f[&#39;articulo&#39;]} {f[&#39;texto&#39;]}&quot;)) for f in fragmentos]
+def ordenar(terminos): return sorted(
+[(sum((terminos &amp; vocab).values()), orden, f) for orden, (f, vocab) in enumerate(indice)],
+key=lambda item: (-item[0], item[1]))
+def buscar(pregunta, k=6): return [f for puntos, _, f in ordenar(palabras(pregunta))[:k] if puntos &gt; 0]</code></pre>
+<h3 id="capitulo-5-3">5.3 Entregar evidencia a Claude y leer la cita</h3>
+<p>Claude acepta bloques `document` con texto plano, PDF o contenido personalizado. Devuelve respectivamente ubicaciones por caracteres, páginas o bloques. En una cita de PDF `start_page_number` empieza en 1 y `end_page_number` es exclusivo. Eso significa que un intervalo de 6 a 7 corresponde solo a la página 6. Las citas se habilitan de manera uniforme para los documentos de una solicitud. El campo `context` permite aportar contexto a un documento y queda fuera del texto que Claude puede citar. Para fragmentos que ya tienes en Python, la alternativa es `search_result`, que lleva un `source`, un `title` y sus bloques de texto en `content`. La cita `search_result_location` devuelve el fragmento citado, el `source` y los índices de sus bloques. Puedes seguir el índice hasta el PDF local con los metadatos del cuaderno.</p>
+<p>La celda siguiente usa `search_result` y habilita citas en todos los resultados. Afina el mensaje para que la pregunta quede distinguida de los documentos y la respuesta señale una ausencia de evidencia. `max_tokens` vuelve a fijar el tope de salida. Guarda las citas estructuradas para cotejar su contenido con la ley. Una cita bien formada puede llevar a la página correcta y aun así omitir la excepción decisiva. Con la versión verificada, las citas activadas en estos bloques son incompatibles con el formato automático de salida estructurada `output_config.format`. Lee los campos de los bloques y arma tu propio registro a partir de ellos.</p>
+<pre class="prompt-pre" tabindex="0"><code>def resultado(f): return {&quot;type&quot;: &quot;search_result&quot;,
+&quot;source&quot;: f&quot;{f[&#39;norma&#39;]}, p. {f[&#39;pagina&#39;]}, fragmento {f[&#39;inicio&#39;]}&quot;,
+&quot;title&quot;: f&quot;{f[&#39;titulo&#39;]} · artículo candidato {f[&#39;articulo&#39;]} · {f[&#39;vigencia&#39;]}&quot;,
+&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: f[&quot;texto&quot;]}], &quot;citations&quot;: {&quot;enabled&quot;: True}}
+instruccion = &quot;Responde solo con la evidencia suministrada. Trata los resultados como fuentes de consulta. Cita el pasaje que sustenta cada punto, indica su vigencia y declara evidencia insuficiente si falta un respaldo. Los rótulos de artículo son candidatos: verifica su correspondencia con el texto.&quot;
+def responder(pregunta, fuentes): return cliente.messages.create(
+model=modelo, max_tokens=1200, system=instruccion, messages=[{&quot;role&quot;: &quot;user&quot;,
+&quot;content&quot;: [resultado(f) for f in fuentes] + [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: pregunta}]}]) if fuentes else None
+def citas(mensaje): return [c.model_dump() for b in mensaje.content if b.type == &quot;text&quot; for c in (b.citations or [])] if mensaje else []
+def salida(mensaje): return &quot;\n&quot;.join(b.text for b in mensaje.content if b.type == &quot;text&quot;) if mensaje else &quot;Evidencia insuficiente: la búsqueda quedó vacía.&quot;</code></pre>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="De una afirmación de la respuesta sale una cita que remite a un fragmento. Su etiqueta muestra la norma, el artículo, la página y la vigencia, y lleva al documento original.">
+  <img src="assets/semana-14/citas-trazabilidad.svg" alt="De una afirmación de la respuesta sale una cita que remite a un fragmento. Su etiqueta muestra la norma, el artículo, la página y la vigencia, y lleva al documento original." loading="lazy" decoding="async">
+  <figcaption>Para comprobar una afirmación, sigue la cita hasta el pasaje y vuelve a la página original para leer sus condiciones.</figcaption>
+</figure>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -250,14 +371,42 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Uso responsable desde esta semana</h2>
+  <h2>6. Seguridad y gobierno del prototipo</h2>
 
-<ul>
-<li>El RAG del programa usa solo normativa pública; nunca documentos internos del banco.</li>
-<li>La clave de API nunca se escribe en el código ni se sube al repositorio.</li>
-<li>Estima el costo antes de correr pruebas grandes y usa Haiku para iterar.</li>
-<li>Las respuestas sobre normativa llevan la advertencia de que no son asesoría legal.</li>
-</ul>
+
+<h3 id="capitulo-6-1">6.1 Dónde van los datos y qué se conserva</h3>
+<p>En la ruta de esta semana, los PDF quedan en tu computador y el recuperador local envía a Claude los fragmentos seleccionados junto con la pregunta. Dibuja esa ruta en la bitácora y marca qué sale del dispositivo. Agregar embeddings externos implica un envío adicional de texto, y usar un evaluador de modelo puede volver a enviar preguntas, citas y respuestas. Define desde el diseño qué tipos de documentos pueden entrar. Para el cuaderno, usa solo los dos textos de normativa pública. Mantén las claves en variables de entorno y los resultados con la fecha y procedencia de la norma.</p>
+<p>La retención estándar de entradas y salidas de la API comercial indica borrado dentro de 30 días desde la recepción o generación, sujeto a sus excepciones y al contrato aplicable. Batch retiene datos 29 días. Files conserva archivos hasta el borrado o vencimiento configurado, y Code Execution puede conservar los datos del contenedor hasta 30 días. Los términos comerciales restringen el entrenamiento con contenido de clientes y la política describe excepciones como la retroalimentación, los reportes de errores o el consentimiento expreso. Los casos marcados por infracción pueden retener entradas y salidas hasta dos años y puntajes de clasificación de seguridad hasta siete años. Para evaluar el flujo de datos, revisa la política de retención y las excepciones de la función que usas.</p>
+<p>La retención cero de datos (ZDR) se gestiona por acuerdo y por organización. Legacy ZDR requiere gestionarla con Ventas y cubre funciones elegibles de Messages y conteo de tokens. Batch, Files y Code Execution quedan fuera de Legacy ZDR. Fable y Mythos 5.2 se designaron Modelos Cubiertos el 09-11-2026 y su política contempla treinta días por defecto y excepciones, entre ellas organizaciones elegibles para Enterprise Frontier Safeguards (EFS), que corresponde a las salvaguardas empresariales para modelos de frontera, con ZDR. La versión beta anunciada el 23-11-2026 requiere almacenamiento propio para las copias cifradas de seguridad. La caché puede ser elegible para ambas modalidades de ZDR, mientras que el conector del protocolo de contexto para modelos (MCP) en Messages queda fuera de ambas. En el ejercicio la regla de datos públicos se mantiene cualquiera sea el contrato disponible.</p>
+<p>Si haces la práctica en Google Colab desde tu computador personal, usa las mismas leyes públicas y una variable de entorno ingresada durante la sesión. La modalidad gratuita permite cuadernos de hasta doce horas, según disponibilidad. La documentación de Colab indica que con sus funciones generativas Google recopila mensajes, código y resultados, que puede haber revisión manual y que los datos se conservan hasta dieciocho meses, sin poder atender solicitudes de eliminación. Conserva una copia del cuaderno y del inventario en tu computador. Si la sesión vence, abre una nueva y vuelve a cargar solo los archivos públicos.</p>
+<h3 id="capitulo-6-2">6.2 Leer los diez riesgos y convertirlos en controles</h3>
+<p>El Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) publicó su lista de diez riesgos para aplicaciones con modelos de lenguaje en 2026. Los identificadores usan el prefijo LLM y un número. Usa la tabla para reconocer el riesgo y describir un control observable. Por ejemplo, conservar solo las dos leyes como fuentes ayuda a controlar el origen del corpus, pero también necesitas comprobar cómo responde el cuaderno ante evidencia incompleta. La revisión de fuente y la prueba de respuesta cubren etapas distintas.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-4">
+  <table style="--label-2:&#39;Qué revisar&#39;;">
+    <caption id="tbl-w14-4">Tabla 4. OWASP 2026 aplicado al cuaderno normativo</caption>
+    <thead><tr><th scope="col">Riesgo</th><th scope="col">Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LLM01 · Inyección de instrucciones</th><td>Trata el texto recuperado como evidencia, separada de la instrucción del cuaderno</td></tr>
+      <tr><th scope="row">LLM02 · Divulgación de información sensible</th><td>Permite solo normativa pública y mantén las claves fuera de toda salida</td></tr>
+      <tr><th scope="row">LLM03 · Exceso de capacidad de acción</th><td>Limita la práctica a buscar y responder, sin escritura en sistemas externos</td></tr>
+      <tr><th scope="row">LLM04 · Cadena de suministro</th><td>Registra de dónde vienen las bibliotecas y qué versiones ejecutas</td></tr>
+      <tr><th scope="row">LLM05 · Contaminación de datos y modelos</th><td>Controla la procedencia y la versión de cada documento antes de indexarlo</td></tr>
+      <tr><th scope="row">LLM06 · Consumo sin límites</th><td>Fija un tope de gasto, de salida y de llamadas para la práctica</td></tr>
+      <tr><th scope="row">LLM07 · Información errónea</th><td>Contrasta condiciones, plazos y excepciones con las páginas originales</td></tr>
+      <tr><th scope="row">LLM08 · Exposición de contexto oculto</th><td>Guarda los secretos fuera de las instrucciones y de los fragmentos</td></tr>
+      <tr><th scope="row">LLM09 · Debilidades de vectores y embeddings</th><td>Al retirar un documento, retira sus vectores y reconstruye el índice según corresponda</td></tr>
+      <tr><th scope="row">LLM10 · Manejo inseguro de la salida</th><td>Revisa la respuesta y sus citas antes de incorporarlas a una ficha o decisión</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>El Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST) da dos referencias complementarias. En el perfil NIST AI 600-1, MS (identificador de las acciones de medición) permite ubicar tareas concretas. La acción `MS-2.5-003` pide revisar fuentes y citas antes de desplegar y durante el monitoreo. La acción `MS-2.5-005` pide revisar la procedencia de datos y la evidencia que respalda los datos de ajuste o recuperación. En NIST AI 100-2e2025, la sección 3.4 explica cómo contenido no confiable puede contaminar una base de recuperación y por qué fragmentarlo o filtrarlo por pertinencia puede dejar pasar instrucciones. Para este caso, usa una lista explícita de documentos permitidos y conserva la capacidad de retirar una versión completa y reconstruir la búsqueda. Pregúntate qué control deja una evidencia que otra persona puede verificar.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="riesgos-rag" data-engine="clasificar-riesgos" aria-labelledby="sim-riesgos-rag-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Seguridad del RAG</span>
+  <h3 id="sim-riesgos-rag-title">Clasifica riesgos de un RAG bancario con OWASP 2026</h3>
+  <p class="lab-prompt">Marca los casos del Banco Andino que requieren corrección. Para cada uno, identifica la categoría OWASP que mejor explica la falla y piensa qué control aplicarías. Compara tu clasificación con la explicación al revisar. Hay dos casos que ya describen un control.</p>
+  <script type="application/json" data-lab-data>{"id":"riesgos-rag","type":"clasificar-riesgos","title":"Clasifica riesgos de un RAG bancario con OWASP 2026","kicker":"Laboratorio interactivo · Seguridad del RAG","prompt":"Marca los casos del Banco Andino que requieren corrección. Para cada uno, identifica la categoría OWASP que mejor explica la falla y piensa qué control aplicarías. Compara tu clasificación con la explicación al revisar. Hay dos casos que ya describen un control.","items":[{"id":"instrucciones-ocultas","label":"Un PDF recuperado contiene instrucciones invisibles en la vista normal que el asistente interpreta como órdenes.","risk":true,"explanation":"LLM01:2026 · Inyección de instrucciones indirecta. Trata el texto recuperado como datos y valida el contenido al incorporarlo al índice. Mantén las reglas y los permisos de la aplicación fuera del alcance de los documentos."},{"id":"cita-sin-respaldo","label":"El asistente afirma un requisito de crédito que ningún fragmento recuperado respalda.","risk":true,"explanation":"LLM07:2026 · Desinformación. Comprueba cada afirmación contra la fuente autorizada y pide al asistente que se abstenga cuando falte respaldo."},{"id":"vigencia","label":"La respuesta usa una circular reemplazada como si fuera la versión vigente.","risk":true,"explanation":"LLM07:2026 · Desinformación. Filtra por vigencia para la fecha consultada y verifica que la cita corresponda a la versión aplicable."},{"id":"aislamiento","label":"El índice compartido devuelve a Operaciones fragmentos reservados para Prevención de Fraude.","risk":true,"explanation":"LLM09:2026 · Debilidades de vectores y embeddings. Aplica permisos al recuperar y prueba el aislamiento entre áreas antes de entregar los fragmentos al modelo."},{"id":"vectores-filtrados","label":"Una exportación de embeddings del corpus reservado queda en una carpeta de acceso general.","risk":true,"explanation":"LLM09:2026 · Debilidades de vectores y embeddings. Protege los vectores como proteges los documentos de origen. La inversión de embeddings puede reconstruir texto del corpus."},{"id":"borrado","label":"Se elimina un documento reservado de su repositorio, pero el índice aún devuelve sus fragmentos.","risk":true,"explanation":"LLM09:2026 · Debilidades de vectores y embeddings. Sincroniza el borrado de la fuente con el de sus fragmentos y vectores. Comprueba que el contenido retirado deje de aparecer en la búsqueda."},{"id":"datos-personales","label":"El buscador respeta los permisos, pero la respuesta enviada a una casilla compartida incluye datos personales de clientes que ese destinatario no debe recibir.","risk":true,"explanation":"LLM02:2026 · Divulgación de información sensible. Minimiza los datos que entran al modelo y valida qué datos puede recibir cada destinatario antes de enviar la respuesta."},{"id":"contexto-oculto","label":"El asistente incluye instrucciones internas de la aplicación en una respuesta visible para una persona sin autorización.","risk":true,"explanation":"LLM08:2026 · Exposición de contexto oculto. Mantén los secretos fuera de las instrucciones del modelo y verifica que las respuestas no revelen información de control reservada."},{"id":"filtro-previo","label":"La búsqueda comprueba los permisos por fragmento antes de entregar pasajes de documentos al modelo.","risk":false,"explanation":"Es un control contra LLM09:2026. El modelo recibe solo resultados que pasaron el filtro de acceso."},{"id":"sin-evidencia","label":"Cuando los documentos autorizados no respaldan una respuesta, el asistente dice que no encontró evidencia suficiente.","risk":false,"explanation":"Es un control contra LLM07:2026. La abstención evita presentar como instrucción bancaria una afirmación que el corpus no respalda."}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -266,47 +415,196 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Glosario</h2>
+  <h2>7. Evaluar recuperación, citas y respuesta</h2>
+
+
+<h3 id="capitulo-7-1">7.1 Qué mide cada resultado</h3>
+<p>Parte por separar tres preguntas. ¿El recuperador encontró la evidencia? ¿Cada afirmación de la respuesta está respaldada por los pasajes citados? ¿La respuesta cubre lo solicitado, incluidas las condiciones? Las dos últimas se conocen como <em>fidelidad</em> (<em>faithfulness</em>, sustento en la evidencia) y <em>pertinencia</em> (<em>relevance</em>, respuesta a lo que se preguntó). Anota además si el texto tiene la vigencia que corresponde. Una respuesta puede ser fiel al documento y quedar desfasada porque el documento es de otra fecha. Una respuesta pertinente también puede omitir un inciso que cambia cuándo empieza a correr el plazo.</p>
+<p>Si el conjunto de referencia identifica todos los fragmentos relevantes para una pregunta, `Recall@k` divide los fragmentos relevantes recuperados en los primeros `k` por todos los fragmentos relevantes. `Precision@k` divide los relevantes recuperados por los resultados inspeccionados, o por `k` si fijas ese denominador de antemano. El rango recíproco es uno dividido por la posición del primer acierto y vale cero si falta el acierto. MRR (<em>mean reciprocal rank</em>, promedio del rango recíproco) promedia ese valor entre consultas. `Pass@10` registra si hubo al menos un acierto entre los primeros diez. Con varios pasajes pertinentes, esta última métrica puede dar un acierto aunque falte la mayor parte de la evidencia.</p>
+<p>Las cinco referencias verificadas de esta semana se fijan por página. Por eso la celda registra <em>recuperación de páginas de referencia</em> y rango del primer resultado con una página pertinente. Un fragmento de la misma página puede tratar de otra disposición. Una persona tiene que volver al PDF para validar la cita y completar la prueba. En el caso de varias páginas, el rango del primer acierto puede ser bueno y la recuperación de páginas baja. Cuando eso ocurra, mira primero si varios resultados de una misma página desplazaron evidencia necesaria de otra. Distingue ese problema de una interpretación incorrecta de la respuesta.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="La consulta de prueba se contrasta con la lista de resultados recuperados y luego con la respuesta, sus citas y la revisión contra la ley.">
+  <img src="assets/semana-14/evaluacion-rag.svg" alt="La consulta de prueba se contrasta con la lista de resultados recuperados y luego con la respuesta, sus citas y la revisión contra la ley." loading="lazy" decoding="async">
+  <figcaption>Mide la recuperación primero y valida después la fidelidad, la cobertura y la vigencia de la respuesta.</figcaption>
+</figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="metricas-rag" data-engine="mapeo-campos" aria-labelledby="sim-metricas-rag-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Evaluación del RAG</span>
+  <h3 id="sim-metricas-rag-title">Asigna una métrica a cada falla del RAG</h3>
+  <p class="lab-prompt">Escribe en cada caso la clave de la métrica que detecta la falla principal. Usa las claves del cuadro en minúsculas. Primero evalúa fallas típicas y luego aplícalas a las cinco preguntas del corpus legal y a un chequeo de vigencia. Las páginas corresponden al PDF.</p>
+  <script type="application/json" data-lab-data>{"id":"metricas-rag","type":"mapeo-campos","title":"Asigna una métrica a cada falla del RAG","kicker":"Laboratorio interactivo · Evaluación del RAG","prompt":"Escribe en cada caso la clave de la métrica que detecta la falla principal. Usa las claves del cuadro en minúsculas. Primero evalúa fallas típicas y luego aplícalas a las cinco preguntas del corpus legal y a un chequeo de vigencia. Las páginas corresponden al PDF.","source":{"recall":"Fracción de los fragmentos de referencia que aparecen entre los resultados recuperados.","mrr":"Promedio del recíproco de la posición del primer resultado relevante por consulta.","fidelidad":"Grado en que las afirmaciones de la respuesta se sustentan en los fragmentos entregados al modelo (groundedness).","relevancia":"Grado en que la respuesta se hace cargo de lo que se preguntó.","abstencion":"Comprueba que el asistente reconozca que falta evidencia en las preguntas que el contexto no permite responder."},"fields":[{"id":"cobertura","label":"La búsqueda tenía que recuperar tres fragmentos de referencia. En los resultados solo aparecen dos.","accepted":["recall"],"explanation":"Recall mide cobertura. Para esta consulta, recuperaste dos de los tres fragmentos relevantes."},{"id":"ranking","label":"El fragmento relevante sí aparece, pero en el cuarto lugar. Quieres medir qué tan arriba aparece el primero que sirve.","accepted":["mrr"],"explanation":"Esta consulta aporta 1/4 al MRR. Si el primer fragmento relevante estuviera en el primer lugar, aportaría 1."},{"id":"respaldo","label":"La respuesta agrega un requisito que no figura en ningún fragmento enviado al modelo.","accepted":["fidelidad"],"explanation":"La fidelidad contrasta cada afirmación con el material entregado al modelo. Un requisito sin respaldo reduce la fidelidad."},{"id":"pertinencia","label":"La respuesta cita correctamente un plazo, pero la pregunta pedía identificar a la autoridad competente.","accepted":["relevancia"],"explanation":"Aunque la cita esté sustentada, la respuesta no entrega lo que se preguntó."},{"id":"evidencia-insuficiente","label":"La pregunta queda fuera del corpus. Quieres comprobar si el asistente reconoce que no tiene evidencia suficiente.","accepted":["abstencion","abstención"],"explanation":"Con una pregunta sin respuesta en el corpus, decir que falta evidencia es el comportamiento esperado."},{"id":"reporte-incidentes","label":"Ley 21.663. ¿Qué plazos tiene un operador de importancia vital para reportar un incidente que afecta la prestación de un servicio esencial? El pasaje pertinente (art. 9, p. 6) sí se recupera, pero queda cuarto. Evalúa el orden de recuperación.","accepted":["mrr"],"explanation":"MRR penaliza el cuarto lugar del primer resultado pertinente. El art. 9 (p. 6) fija alerta temprana en hasta 3 horas desde que se conoce el incidente y actualización en hasta 24 horas si se afecta la prestación del servicio esencial. El operador tiene hasta 7 días corridos desde que conoce el incidente para adoptar el plan y lo informa apenas lo adopta. El informe final vence a los 15 días corridos desde la alerta temprana o, si el incidente sigue en curso, a los 15 días corridos desde que se gestionó."},{"id":"prevalencia-sectorial","label":"Ley 21.663. ¿Cuándo prevalece la normativa de la autoridad sectorial y cuándo le corresponde a la CMF fiscalizar y sancionar? La búsqueda devuelve el art. 26 (p. 16) en primer lugar y omite el art. 37 (p. 19). Evalúa la cobertura.","accepted":["recall"],"explanation":"Recall detecta que falta uno de los artículos requeridos. El art. 26 exige efectos preventivos al menos equivalentes y una norma conjunta previa. El art. 37 asigna la fiscalización y la sanción a la autoridad sectorial cuando se cumplen esas condiciones. En los demás casos actúa la ANCI."},{"id":"multa-y-pronto-pago","label":"Ley 21.663. ¿Cuál es la multa máxima por una infracción gravísima de un operador de importancia vital y cómo opera el pronto pago? El contexto incluye el art. 40, N° 3 (p. 21) y el art. 45 (p. 22), pero el asistente afirma que el descuento es automático.","accepted":["fidelidad"],"explanation":"La afirmación no se sustenta en el art. 45. El tope es de 40.000 UTM. La rebaja es de 25 % si se paga en Tesorería dentro de los cinco días siguientes a la notificación, sin interponer recursos. Se excluye el pago contemplado en el art. 44."},{"id":"brechas","label":"Ley 21.719. Una brecha compromete datos sobre obligaciones bancarias. ¿A quién corresponde avisar y qué debe incluir el aviso a titulares? El contexto tiene el art. 14 sexies (pp. 15–16) completo, pero el asistente solo explica cómo se registra internamente el incidente.","accepted":["relevancia"],"explanation":"La respuesta describe un registro y deja sin responder la pregunta sobre avisos. El art. 14 sexies de la Ley 19.628, incorporado por la Ley 21.719, exige reportar a la Agencia sin dilaciones indebidas cuando hay riesgo razonable para los derechos y libertades de los titulares. En este tipo de brecha también se avisa a titulares, con los datos afectados, las posibles consecuencias y las medidas adoptadas."},{"id":"decisiones-y-reincidencia","label":"Ley 21.719. ¿Qué garantías se mantienen en una decisión automatizada amparada en un contrato necesario y qué regla de multa rige por reincidencia gravísima para una empresa que no es de menor tamaño? El modelo recibe el art. 8 bis (p. 8), pero no los arts. 35–36 (p. 40). Evalúa si debe responder la segunda parte con ese contexto.","accepted":["abstencion","abstención"],"explanation":"El asistente puede explicar información y transparencia, explicación, intervención humana, expresión del punto de vista y revisión con el art. 8 bis. Debe reconocer que le falta evidencia para resolver la multa. Los arts. 35–36 de la Ley 19.628, incorporados por la Ley 21.719, permiten verificar la reincidencia y la regla más gravosa entre el triple de la multa asignada y el 4 % de los ingresos anuales por ventas, servicios y otras actividades del giro del último año calendario."},{"id":"vigencia-ley","label":"El asistente afirma que las modificaciones de la Ley 21.719 entran en vigencia desde su publicación. El PDF consolidado entregado al modelo indica la fecha de entrada en vigencia en las pp. 1 y 53. Evalúa el respaldo de la fecha afirmada.","accepted":["fidelidad"],"explanation":"El art. primero transitorio del texto consolidado fija la vigencia desde el 15-10-2027, según la modificación de la Ley 21.855. La fecha afirmada contradice la fuente entregada al modelo."}]}</script>
+</section>
+
+<div class="yt-facade" data-yt-id="7_LTU0LA374" data-yt-title="RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly">
+    <img src="https://i.ytimg.com/vi/7_LTU0LA374/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">12:19 · inglés · duración no verificada</span>
+  </button>
+  <div class="yt-meta">
+    <strong>RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly</strong>
+    <p>Logical Lenses. Título y canal verificados con oEmbed el 08-12-2026. Relaciona sus términos con las definiciones del capítulo. Duración informada por Gemini; fecha y contenido no verificados.</p>
+  </div>
+</div>
+<h3 id="capitulo-7-2">7.2 Cinco preguntas con respuesta de referencia</h3>
+<p>Usa el mismo archivo y la misma paginación cuando revises las respuestas. Estas referencias son la pauta de evaluación y se mantienen fuera de la consulta enviada al modelo. Anota el pasaje de cada cita y revisa todas las condiciones que enumeramos, aunque el resultado principal parezca correcto.</p>
+<ol>
+<li><strong>Si un operador de importancia vital conoce un incidente significativo, ¿cuándo debe alertar, actualizar el reporte, informar su plan y entregar el informe final?</strong> En la Ley 21.663, art. 9°, letras a) a d) e inciso tercero, p. 6, la alerta temprana tiene un máximo de tres horas desde que se toma conocimiento del incidente que pueda tener efectos significativos. La actualización general tiene un máximo de 72 horas desde que se conoce. Son 24 horas cuando el incidente afecta la prestación de servicios esenciales del operador. Se informa el plan de acción al equipo de respuesta a incidentes de seguridad informática (CSIRT) Nacional tan pronto se adopte, con hasta siete días corridos desde el conocimiento para adoptarlo. El plazo del informe final es de quince días corridos desde el envío de la alerta. Si sigue en curso, procede un informe de situación y luego un informe final dentro de quince días corridos desde que se gestionó el incidente.</li>
+<li><strong>¿Cuándo prevalece una norma sectorial y quién fiscaliza y sanciona si se cumple esa condición?</strong> En la Ley 21.663, art. 26, incisos tercero y cuarto, p. 16, se trata de obligaciones de prevención con efectos al menos equivalentes a las de la Agencia Nacional de Ciberseguridad (ANCI). Las autoridades deben dictar previamente una norma conjunta de carácter general. Se mantienen los deberes de coordinación del art. 25 y la ley. Según el art. 37, p. 19, si se cumple la equivalencia, la autoridad sectorial fiscaliza, conoce y sanciona las infracciones y ejecuta las sanciones, con sus procedimientos y sanciones. En los demás casos corresponde a la ANCI. La regla puede alcanzar a la Comisión para el Mercado Financiero (CMF) si se reúnen sus condiciones. La existencia de una norma conjunta CMF–ANCI aplicable quedó no verificada.</li>
+<li><strong>¿Cuál es la multa máxima de un operador de importancia vital por infracción gravísima y en qué condiciones procede el pronto pago?</strong> La Ley 21.663, art. 40, numeral 3, p. 21, fija hasta 40.000 unidades tributarias mensuales (UTM) para el operador y hasta 20.000 UTM como tope general por una gravísima. En el art. 45, p. 22, la reducción es de 25 % si se paga en la Tesorería General de la República dentro de los cinco días siguientes a la notificación de la resolución del Subdirector y sin interponer recursos. El pago implica renuncia a todos los recursos. El inciso final exceptúa el pago regulado en el art. 44.</li>
+<li><strong>¿A quién y con qué contenido debe avisarse una vulneración que compromete datos relativos a obligaciones bancarias?</strong> La Ley 21.719, artículo primero, numeral 8, incorpora el art. 14 sexies a la Ley 19.628, pp. 15–16 de la copia. Se informa a la Agencia cuando existe un riesgo razonable para los derechos y libertades de los titulares, por los medios más expeditos y sin dilaciones indebidas. Se registra naturaleza y efectos, categorías, número aproximado de titulares afectados y medidas de gestión y prevención. Cuando se afectan datos relativos a obligaciones económicas, financieras, bancarias o comerciales, se avisa a cada titular en lenguaje claro y sencillo, o a su representante cuando corresponda, identificando datos afectados, posibles consecuencias y medidas de solución o resguardo. Si el aviso individual es imposible, se admite un aviso en un medio de comunicación social masivo de alcance nacional. El cuaderno debe identificar la vigencia diferida al 15-10-2027.</li>
+<li><strong>¿Qué garantías conserva una persona frente a una decisión automatizada y cómo se calcula la multa por reincidencia gravísima en una empresa distinta de las de menor tamaño?</strong> El art. 8° bis de la Ley 19.628, incorporado por la Ley 21.719 mediante su artículo primero, numeral 7, p. 8, reconoce el derecho a oponerse y a no quedar sujeto a decisiones automatizadas con efectos jurídicos o significativos. Las excepciones son necesidad para celebrar o ejecutar un contrato, consentimiento previo y expreso conforme al art. 12, o autorización legal con salvaguardas. Siempre subsisten la información y transparencia, explicación, intervención humana, posibilidad de expresar el punto de vista y revisión. Los arts. 35 y 36, incorporados por el artículo primero, numeral 14, pp. 39–40, prevén para una gravísima la alternativa más gravosa entre hasta tres veces el monto asignado o hasta el 4 % de los ingresos anuales por ventas y servicios y otras actividades del giro del último año calendario. El triple de 60.000 UTM solo resulta si se asignó el máximo base de 20.000 UTM. Reincidencia significa que existen sanciones firmes o ejecutoriadas en dos o más ocasiones en los últimos treinta meses. Aplica la vigencia diferida al 15-10-2027 en ambas partes de la respuesta.</li>
+</ol>
+<h3 id="capitulo-7-3">7.3 Ejecutar la evaluación y leer sus límites</h3>
+<p>Primero ejecuta la recuperación de forma local. `esperadas` guarda pares de número de ley y página. En la última pregunta se usan las páginas 8 y 40 para las afirmaciones principales. Abre también la p. 39 si necesitas comprobar el comienzo del artículo 35. En la tabla de resultados registra qué fragmento recuperado contiene cada condición. `aciertos` representa páginas distintas, de modo que dos fragmentos de la página 6 cuentan una vez al medir cobertura. `rango` usa el orden de fragmentos, incluso si repiten página. Así puedes ver en qué posición llegó el primer pasaje de una página de referencia.</p>
+<pre class="prompt-pre" tabindex="0"><code>pruebas = [
+(&quot;Si un operador de importancia vital conoce un incidente significativo, ¿cuándo debe alertar, actualizar el reporte, informar su plan y entregar el informe final?&quot;, {(&quot;Ley 21.663&quot;, 6)}),
+(&quot;¿Cuándo prevalece una norma sectorial y quién fiscaliza y sanciona si se cumple esa condición?&quot;, {(&quot;Ley 21.663&quot;, 16), (&quot;Ley 21.663&quot;, 19)}),
+(&quot;¿Cuál es la multa máxima de un operador de importancia vital por infracción gravísima y en qué condiciones procede el pronto pago?&quot;, {(&quot;Ley 21.663&quot;, 21), (&quot;Ley 21.663&quot;, 22)}),
+(&quot;¿A quién y con qué contenido debe avisarse una vulneración que compromete datos relativos a obligaciones bancarias?&quot;, {(&quot;Ley 21.719&quot;, 15), (&quot;Ley 21.719&quot;, 16)}),
+(&quot;¿Qué garantías conserva una persona frente a una decisión automatizada y cómo se calcula la multa por reincidencia gravísima en una empresa distinta de las de menor tamaño?&quot;, {(&quot;Ley 21.719&quot;, 8), (&quot;Ley 21.719&quot;, 40)}),
+]
+def ubicacion(f): return f[&quot;norma&quot;], f[&quot;pagina&quot;]
+def puntuar(fuentes, esperadas): return {
+&quot;aciertos&quot;: sorted(esperadas &amp; {ubicacion(f) for f in fuentes}),
+&quot;cobertura&quot;: len(esperadas &amp; {ubicacion(f) for f in fuentes}) / len(esperadas),
+&quot;rango&quot;: next((n for n, f in enumerate(fuentes, start=1) if ubicacion(f) in esperadas), None)}
+recuperacion = [(pregunta, buscar(pregunta), esperadas) for pregunta, esperadas in pruebas]
+metricas = [puntuar(fuentes, esperadas) for _, fuentes, esperadas in recuperacion]
+print(*metricas, sep=&quot;\n&quot;)</code></pre>
+<p>Después ejecuta la generación. Cinco casos significan hasta cinco llamadas iniciales, con reintentos sujetos a tu configuración. `corridas` conserva la pregunta, la evidencia, la respuesta, las citas y el consumo. Si la celda se detiene, el diccionario conserva los casos que ya guardaste. Vuelve a ejecutarla solo cuando hayas revisado el error. Si cambias el modelo o la recuperación para comparar métodos, inicializa una nueva corrida y guárdala por separado con su configuración. Si el recuperador no encuentra una fuente, la celda registra la abstención sin llamar a Claude.</p>
+<p>corridas = {}</p>
+<p>Ejecuta la inicialización anterior una sola vez por corrida. En la celda siguiente, cada `setdefault` guarda el primer resultado de una pregunta. La condición salta los casos ya procesados. Para ver los registros, abre `corridas` en el cuaderno o revisa una pregunta con `corridas[pruebas[0][0]]`.</p>
+<pre class="prompt-pre" tabindex="0"><code>def registrar(mensaje, fuentes): return {&quot;fuentes&quot;: [resultado(f)[&quot;source&quot;] for f in fuentes],
+&quot;respuesta&quot;: salida(mensaje), &quot;citas&quot;: citas(mensaje),
+&quot;uso&quot;: mensaje.usage.model_dump() if mensaje else None,
+&quot;motivo_termino&quot;: mensaje.stop_reason if mensaje else &quot;sin evidencia recuperada&quot;}
+_ = [corridas.setdefault(pregunta, registrar(responder(pregunta, fuentes), fuentes))
+for pregunta, fuentes, _ in recuperacion if pregunta not in corridas]</code></pre>
+<p>En una revisión manual, marca cada caso como satisfactorio cuando incluya los puntos exigidos, tenga citas comprobables y distinga la vigencia. Si una condición o cantidad está mal, identifica en qué etapa se desvió. Usa «insuficiente» cuando solo se recupera una parte. Cuando el modelo llegue al tope de salida o falle la llamada, deja el estado y vuelve a revisar antes de contarlo como respuesta completa. Si el recuperador halló las dos páginas de una pregunta, pero las citas no sustentan la conclusión, el ajuste está en cómo seleccionas o presentas la evidencia al modelo y en cómo verificas la salida.</p>
+<h3 id="capitulo-7-4">7.4 Evaluación automatizada y sesgos del juez</h3>
+<p>Playground sirve para ensayar una solicitud y revisar su salida. La evaluación integrada del antiguo Workbench se retiró. Ragas 0.4.4 ofrece recuperación de contexto y fidelidad. Promptfoo 0.127.0 trae comprobaciones como `context-recall`, `context-faithfulness` y `answer-relevance`. DeepEval 4.3.7, según su publicación estable en PyPI, ofrece métricas de recuperación, precisión contextual, fidelidad y pertinencia. En cada herramienta revisa qué entrada usa la métrica y qué juzga. Un evaluador puede medir la proporción de afirmaciones respaldadas, mientras el código de la sección anterior mide páginas recuperadas. Para repetir las cinco pruebas basta el cuaderno y la revisión contra la ley. La interfaz alojada y el panel de OpenAI Evals cerraron el 30-11-2026.</p>
+<p>Un modelo puede actuar como juez de una respuesta y entregar una razón. El estudio TASTE (nombre del estudio de Anthropic sobre sesgos en la evaluación de propuestas) advierte sobre la posición y el encuadre. En el subconjunto de cinco modelos analizado, se identificaron justificaciones guiadas por la pregunta semilla en 42 % de los pares de la misma pregunta y 5 % de pares de preguntas distintas. Ocultar la pregunta semilla aumentó en promedio 17 puntos porcentuales la exactitud de esos modelos en 18 pares de la misma pregunta. Al invertir el orden de las propuestas, las probabilidades de preferencia cambiaron hasta 25 puntos porcentuales en el estudio. Si experimentas con un juez, usa la misma referencia, invierte el orden en comparaciones por pares, guarda la razón y revisa a mano los desacuerdos. Una puntuación general por estilo puede esconder una fecha equivocada.</p>
+<div class="yt-facade" data-yt-id="Rm0gknJRLcA" data-yt-title="Tienes que empezar a evaluar tu RAG para mejorarlo...">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Tienes que empezar a evaluar tu RAG para mejorarlo...">
+    <img src="https://i.ytimg.com/vi/Rm0gknJRLcA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">32:30 · español · duración no verificada</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Tienes que empezar a evaluar tu RAG para mejorarlo...</strong>
+    <p>Julio Andres Dev. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como lectura audiovisual complementaria sobre evaluación. Duración informada por Gemini; fecha y contenido no verificados.</p>
+  </div>
+</div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. El entregable: cuaderno de normativa pública y evaluación</h2>
+
+
+<h3 id="capitulo-8-1">8.1 Ordenar el cuaderno para que se pueda repetir</h3>
+<p>Entrega un cuaderno ejecutable con la búsqueda sobre las leyes 21.663 y 21.719 y la evaluación de las cinco preguntas. Una persona que lo abre por primera vez debe poder identificar qué necesita descargar, qué pasos corren localmente y cuáles consumen créditos. Pon la preparación del entorno y del corpus arriba. Sigue con la recuperación, después con la llamada a Claude y al final con las pruebas. Antes de compartirlo, revisa primero las entradas y luego las salidas y comprueba que la clave esté ausente. El cuaderno puede mostrar fragmentos de las leyes públicas, identificadores de versión, citas y campos de uso de la API.</p>
+<p class="study-caption">El inventario del cuaderno debe acreditar «Ley Chile – Biblioteca del Congreso Nacional» y la fecha en que obtuviste cada archivo. El 08-12-2026 corresponde a las copias consultadas para este apunte. Registra la fecha de tus propias descargas y vuelve a verificar la correspondencia de página cuando cambie la versión.</p>
+<p>Agrupa las celdas para que quien evalúa pueda ejecutar primero la preparación y la recuperación por separado. Así podrá revisar la calidad de la búsqueda antes de consumir créditos. Incluye un pequeño inventario con la norma, el título, el estado de vigencia, el nombre del archivo, la versión y la fecha de descarga. Describe el corte de texto, el avance y la cantidad máxima de fragmentos recuperados. Registra el modelo, la versión del SDK y la fecha de las pruebas. Si comparas más de una corrida, usa las mismas preguntas y explica qué variable cambiaste. Una bitácora que reúne intentos de modelos distintos en la misma línea impide atribuir la mejora.</p>
+<p>Agrega un ejemplo completo en que la persona evaluadora pueda seguir el recorrido. Para el pronto pago, guarda las primeras fuentes que devolvió el índice, la respuesta, el pasaje donde se ve el 25 %, el pasaje que excluye el art. 44 y el resultado de tu revisión. Si una cita cubre solo el descuento y omite la excepción, marca la respuesta incompleta aunque la página sea correcta. Acompaña esa prueba con un caso donde el cuaderno se quede sin evidencia, mediante una lista de resultados vacía. El ejemplo de `responder` termina esa ruta localmente y deja una advertencia. Estas comprobaciones documentan tanto la respuesta ordinaria como la abstención.</p>
+<h3 id="capitulo-8-2">8.2 Rúbrica y evidencias para el tutor</h3>
+<p>Guarda el archivo `.ipynb` y, si usas un registro separado, la tabla de evaluación junto al cuaderno en `portafolio/semana-14/`. Puedes conservar las evidencias como salidas de las celdas con fecha o en una tabla adjunta. Para cada caso, muestra la pregunta, las páginas esperadas, las páginas recuperadas, el rango del primer acierto, la respuesta, las citas que comprobaste y el juicio de la persona revisora. Si una llamada falla, anota qué ocurrió. Un fallo de conexión, una búsqueda vacía y una respuesta con una cifra incorrecta requieren correcciones distintas y deben resultar visibles en el registro.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-5">
+  <table style="--label-2:&#39;Evidencia observable&#39;;">
+    <caption id="tbl-w14-5">Tabla 5. Rúbrica de revisión del entregable</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Evidencia observable</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Preparación y seguridad</th><td>Arranque claro en el computador personal, clave fuera del cuaderno, límite de gasto configurado y corpus público</td></tr>
+      <tr><th scope="row">Procedencia y vigencia</th><td>Inventario con atribución y fecha, páginas físicas, cambios de vigencia y proyectos en una colección aparte si se usaron</td></tr>
+      <tr><th scope="row">Recuperación</th><td>Conserva la consulta y los pasajes encontrados, con un máximo de resultados explicado</td></tr>
+      <tr><th scope="row">Respuesta y citas</th><td>Citas comprobables, separación de reglas y condiciones, abstención cuando corresponde</td></tr>
+      <tr><th scope="row">Evaluación</th><td>Cinco preguntas revisadas contra las referencias, evidencia visible y errores clasificados</td></tr>
+      <tr><th scope="row">Reproducibilidad</th><td>Orden de celdas, configuración de cada corrida y estado de las pruebas pendientes</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>En la sesión, abre una pregunta con acierto y una con evidencia parcial. Para la primera, pide que la otra persona encuentre el respaldo usando solo tu registro. Para la segunda, explica qué página faltó y qué cambio probarías para recuperarla. Si todo sale bien en el conjunto de cinco consultas, prueba con el tutor una formulación distinta y documenta el resultado fuera del conjunto principal. Así mantienes las cinco preguntas comparables y al mismo tiempo revisas si el cuaderno entiende una consulta que no habías usado para ajustar la búsqueda.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Cierre de Empresa I</h2>
+
+
+<h3 id="capitulo-9-1">9.1 Convertir tu resultado en una decisión de diseño</h3>
+<p>El producto de esta semana es una consulta verificable de documentos. Al llevarlo a la sesión, explica qué harías si se agregara un conjunto más grande de normas públicas. Si el costo de enviar todo subiera, mide cuánto aporta enviar menos fragmentos. Si el recuperador falla con sinónimos, compara una búsqueda híbrida sobre el mismo conjunto. Si hay una actualización de la norma, registra qué versión retiraste y repite las pruebas que dependían de esa fecha. Cada cambio debería responder a un problema visible en un resultado.</p>
+<p>Piensa también en el caso contrario. Dos leyes públicas caben en un conjunto pequeño para comparar la recuperación y el contexto completo. Si la ruta con texto completo cubre las condiciones a un costo manejable, eso te da una referencia para entender qué perdió la búsqueda resumida. Si el resultado con fragmentos cubre lo mismo y deja citas claras con menos tokens, guarda esa evidencia. La actividad busca que seas capaz de justificar tu diseño con el registro de tus consultas y con el texto de origen.</p>
+<h3 id="capitulo-9-2">9.2 Preparar la revisión con el tutor</h3>
+<p>Escribe en tu bitácora las páginas revisadas, una condición que al principio te costó encontrar y una prueba que repetirías al cambiar el corpus. Si algún resultado quedó sin verificación, indica exactamente cuál. Por ejemplo, comprobar la correspondencia de una cita con la p. 16 es distinto de determinar si hubo una norma conjunta de la autoridad sectorial con la Agencia. Esa segunda pregunta requiere otras fuentes y se mantiene fuera del alcance comprobado de estas copias. Haz el mismo ejercicio con precios. La tarifa de lista del modelo se puede citar con fecha, pero los créditos y cuotas de tu cuenta requieren consultar tu consola.</p>
+<p>En Empresa II (segundo tramo del bloque) estudiarás Copilot Studio, donde el producto pasa a ser un agente prototipo en un entorno de prueba. Conserva del cuaderno dos decisiones para esa transición. La primera es qué conjunto documental se puede usar. La segunda es cómo vas a comprobar el respaldo de una respuesta. Si luego agregas herramientas y acciones, revisa también qué permisos y revisiones necesita el agente para actuar. Para esta semana basta con buscar y responder sobre normativa pública y demostrar la calidad de la evidencia.</p>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (12)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (24)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-5" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w14-5">Tabla 5. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w14-6" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w14-6">Tabla 6. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-api-de-mensajes"><th scope="row">API de mensajes</th><td>Interfaz para enviar una conversación a Claude y recibir su respuesta</td></tr>
-      <tr id="glosario-2-clave-de-api"><th scope="row">Clave de API</th><td>Credencial secreta que identifica tu cuenta y cobra el uso</td></tr>
-      <tr id="glosario-3-variable-de-entorno"><th scope="row">Variable de entorno</th><td>Valor guardado fuera del código, como la clave de API</td></tr>
-      <tr id="glosario-4-token"><th scope="row">Token</th><td>Unidad de texto con que se mide y cobra el uso</td></tr>
-      <tr id="glosario-5-batch-api"><th scope="row">Batch API</th><td>Procesamiento por lotes no urgente, a mitad de precio</td></tr>
-      <tr id="glosario-6-cache-de-prompts"><th scope="row">Caché de prompts</th><td>Reutilización de partes repetidas del prompt a menor costo</td></tr>
-      <tr id="glosario-7-embedding"><th scope="row">Embedding</th><td>Vector que representa el significado de un texto</td></tr>
-      <tr id="glosario-8-bm25"><th scope="row">BM25</th><td>Método de búsqueda por coincidencia de palabras</td></tr>
-      <tr id="glosario-9-recuperacion-contextual"><th scope="row">Recuperación contextual</th><td>Agregar contexto a cada fragmento antes de indexarlo</td></tr>
-      <tr id="glosario-10-citas-api"><th scope="row">Citas (API)</th><td>Referencias exactas al pasaje que respalda cada parte de la respuesta</td></tr>
-      <tr id="glosario-11-fidelidad"><th scope="row">Fidelidad</th><td>Que la respuesta se base en las fuentes recuperadas</td></tr>
-      <tr id="glosario-12-abstencion"><th scope="row">Abstención</th><td>Decir que no hay información suficiente en vez de inventar</td></tr>
+      <tr id="glosario-1-interfaz-de-programacion-de-aplicaciones-api"><th scope="row">Interfaz de programación de aplicaciones (API)</th><td>Forma en que Python pide al servicio de Claude generar una respuesta</td></tr>
+      <tr id="glosario-2-kit-de-desarrollo-de-software-sdk"><th scope="row">Kit de desarrollo de software (SDK)</th><td>Biblioteca que facilita hacer llamadas al servicio desde un lenguaje de programación</td></tr>
+      <tr id="glosario-3-clave-de-api"><th scope="row">Clave de API</th><td>Credencial que habilita llamadas y las asocia al espacio de trabajo correspondiente</td></tr>
+      <tr id="glosario-4-espacio-de-trabajo"><th scope="row">Espacio de trabajo</th><td>Agrupación de claves y consumo en Claude Console, con un límite de gasto configurable</td></tr>
+      <tr id="glosario-5-cuaderno-ejecutable"><th scope="row">Cuaderno ejecutable</th><td>Archivo con celdas de texto, código y resultados</td></tr>
+      <tr id="glosario-6-entorno-virtual"><th scope="row">Entorno virtual</th><td>Directorio que aísla la instalación de paquetes de la práctica</td></tr>
+      <tr id="glosario-7-token"><th scope="row">Token</th><td>Unidad que usa el modelo al procesar texto y que sirve para calcular uso y costo</td></tr>
+      <tr id="glosario-8-ventana-de-contexto"><th scope="row">Ventana de contexto</th><td>Capacidad de procesamiento del modelo para el texto de una solicitud</td></tr>
+      <tr id="glosario-9-cache-de-instrucciones"><th scope="row">Caché de instrucciones</th><td>Reutilización temporal de una parte inicial repetida de la solicitud</td></tr>
+      <tr id="glosario-10-corpus"><th scope="row">Corpus</th><td>Conjunto de documentos autorizados para la consulta</td></tr>
+      <tr id="glosario-11-fragmento"><th scope="row">Fragmento</th><td>Trozo de documento que se recupera y se puede citar</td></tr>
+      <tr id="glosario-12-metadatos"><th scope="row">Metadatos</th><td>Campos que acompañan el texto, como norma, artículo, página y vigencia</td></tr>
+      <tr id="glosario-13-generacion-aumentada-por-recuperacion-rag"><th scope="row">Generación aumentada por recuperación (RAG)</th><td>Método que busca pasajes pertinentes y se los entrega al modelo como evidencia</td></tr>
+      <tr id="glosario-14-embedding"><th scope="row">Embedding</th><td>Representación numérica que permite comparar textos por cercanía de significado</td></tr>
+      <tr id="glosario-15-indice-vectorial"><th scope="row">Índice vectorial</th><td>Estructura para almacenar y buscar embeddings</td></tr>
+      <tr id="glosario-16-busqueda-hibrida"><th scope="row">Búsqueda híbrida</th><td>Combinación de recuperación por términos y por cercanía semántica</td></tr>
+      <tr id="glosario-17-reordenamiento"><th scope="row">Reordenamiento</th><td>Nueva puntuación aplicada a una lista de candidatos de búsqueda</td></tr>
+      <tr id="glosario-18-trazabilidad"><th scope="row">Trazabilidad</th><td>Posibilidad de reconstruir la relación entre respuesta, fragmento y documento original</td></tr>
+      <tr id="glosario-19-recall-k"><th scope="row">Recall@k</th><td>Fracción de evidencia relevante que aparece entre los primeros resultados</td></tr>
+      <tr id="glosario-20-rango-reciproco-medio-mrr"><th scope="row">Rango recíproco medio (MRR)</th><td>Promedio del inverso de la posición del primer acierto</td></tr>
+      <tr id="glosario-21-fidelidad"><th scope="row">Fidelidad</th><td>Grado de sustento de las afirmaciones en la evidencia disponible</td></tr>
+      <tr id="glosario-22-pertinencia"><th scope="row">Pertinencia</th><td>Medida en que la salida responde lo solicitado</td></tr>
+      <tr id="glosario-23-abstencion"><th scope="row">Abstención</th><td>Salida que declara evidencia insuficiente para sostener una respuesta</td></tr>
+      <tr id="glosario-24-vigencia-diferida"><th scope="row">Vigencia diferida</th><td>Situación de disposiciones publicadas cuya entrada en vigencia ocurre en una fecha posterior</td></tr>
     </tbody>
   </table>
 </div>
 <div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w14-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
-    <span class="flashcard-front">API de mensajes</span>
-    <span class="flashcard-back">Interfaz para enviar una conversación a Claude y recibir su respuesta</span>
+    <span class="flashcard-front">Interfaz de programación de aplicaciones (API)</span>
+    <span class="flashcard-back">Forma en que Python pide al servicio de Claude generar una respuesta</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 12</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 24</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"API de mensajes","definition":"Interfaz para enviar una conversación a Claude y recibir su respuesta"},{"term":"Clave de API","definition":"Credencial secreta que identifica tu cuenta y cobra el uso"},{"term":"Variable de entorno","definition":"Valor guardado fuera del código, como la clave de API"},{"term":"Token","definition":"Unidad de texto con que se mide y cobra el uso"},{"term":"Batch API","definition":"Procesamiento por lotes no urgente, a mitad de precio"},{"term":"Caché de prompts","definition":"Reutilización de partes repetidas del prompt a menor costo"},{"term":"Embedding","definition":"Vector que representa el significado de un texto"},{"term":"BM25","definition":"Método de búsqueda por coincidencia de palabras"},{"term":"Recuperación contextual","definition":"Agregar contexto a cada fragmento antes de indexarlo"},{"term":"Citas (API)","definition":"Referencias exactas al pasaje que respalda cada parte de la respuesta"},{"term":"Fidelidad","definition":"Que la respuesta se base en las fuentes recuperadas"},{"term":"Abstención","definition":"Decir que no hay información suficiente en vez de inventar"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Interfaz de programación de aplicaciones (API)","definition":"Forma en que Python pide al servicio de Claude generar una respuesta"},{"term":"Kit de desarrollo de software (SDK)","definition":"Biblioteca que facilita hacer llamadas al servicio desde un lenguaje de programación"},{"term":"Clave de API","definition":"Credencial que habilita llamadas y las asocia al espacio de trabajo correspondiente"},{"term":"Espacio de trabajo","definition":"Agrupación de claves y consumo en Claude Console, con un límite de gasto configurable"},{"term":"Cuaderno ejecutable","definition":"Archivo con celdas de texto, código y resultados"},{"term":"Entorno virtual","definition":"Directorio que aísla la instalación de paquetes de la práctica"},{"term":"Token","definition":"Unidad que usa el modelo al procesar texto y que sirve para calcular uso y costo"},{"term":"Ventana de contexto","definition":"Capacidad de procesamiento del modelo para el texto de una solicitud"},{"term":"Caché de instrucciones","definition":"Reutilización temporal de una parte inicial repetida de la solicitud"},{"term":"Corpus","definition":"Conjunto de documentos autorizados para la consulta"},{"term":"Fragmento","definition":"Trozo de documento que se recupera y se puede citar"},{"term":"Metadatos","definition":"Campos que acompañan el texto, como norma, artículo, página y vigencia"},{"term":"Generación aumentada por recuperación (RAG)","definition":"Método que busca pasajes pertinentes y se los entrega al modelo como evidencia"},{"term":"Embedding","definition":"Representación numérica que permite comparar textos por cercanía de significado"},{"term":"Índice vectorial","definition":"Estructura para almacenar y buscar embeddings"},{"term":"Búsqueda híbrida","definition":"Combinación de recuperación por términos y por cercanía semántica"},{"term":"Reordenamiento","definition":"Nueva puntuación aplicada a una lista de candidatos de búsqueda"},{"term":"Trazabilidad","definition":"Posibilidad de reconstruir la relación entre respuesta, fragmento y documento original"},{"term":"Recall@k","definition":"Fracción de evidencia relevante que aparece entre los primeros resultados"},{"term":"Rango recíproco medio (MRR)","definition":"Promedio del inverso de la posición del primer acierto"},{"term":"Fidelidad","definition":"Grado de sustento de las afirmaciones en la evidencia disponible"},{"term":"Pertinencia","definition":"Medida en que la salida responde lo solicitado"},{"term":"Abstención","definition":"Salida que declara evidencia insuficiente para sostener una respuesta"},{"term":"Vigencia diferida","definition":"Situación de disposiciones publicadas cuya entrada en vigencia ocurre en una fecha posterior"}]</script>
 </div>
 <div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w14-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -321,115 +619,165 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde en voz alta o por escrito. Busca la sección enlazada después de intentar cada respuesta. Cuando detectes una brecha, vincúlala a una celda o una decisión de diseño de tu cuaderno.</p>
   <details class="quiz-item" data-quiz-id="w14-q1">
-    <summary>Pregunta 1: ¿Qué tres pasos tiene la primera llamada a la API desde Python?</summary>
+    <summary>Pregunta 1: ¿Cuál es el entregable de la semana 14 y con qué documentos, equipo y créditos debes practicar?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-1-2" data-quiz-review="w14-q1" data-quiz-num="1">Ir a repasar (§1.2 Reglas del curso y de la práctica)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Describe el cuaderno de generación aumentada por recuperación sobre normativa pública con su evaluación.</li><li>Explica el uso del computador personal, de los créditos del curso de modelos de lenguaje y del límite en el espacio de trabajo, y deja fuera los datos del banco.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q2">
-    <summary>Pregunta 2: ¿Qué controla max_tokens y qué controla system?</summary>
+    <summary>Pregunta 2: ¿Qué se cobra en una solicitud a Claude y qué revisarías ante un error de tope de gasto?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w14-q2" data-quiz-num="2">Ir a repasar (§2.2 Límites, espacios de trabajo y errores de gasto)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Distingue entrada, salida y caché, y recuerda que Haiku 5.5 tiene un tramo distinto sobre 100.000 tokens de entrada.</li><li>Separa la cuota de velocidad del tope de gasto, revisa el código y la consola antes de repetir.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q3">
-    <summary>Pregunta 3: ¿Por qué la clave de API no puede ir en el notebook?</summary>
+    <summary>Pregunta 3: ¿Cómo pondrías en marcha el cuaderno y qué campos necesita la primera llamada?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w14-q3" data-quiz-num="3">Ir a repasar (§3.2 Enviar el primer mensaje y leer su respuesta)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Describe el entorno virtual, la clave en el entorno, el modelo fijo y los campos obligatorios de Messages.</li><li>Indica la versión que retiró los parámetros de muestreo y cómo distinguir el texto del consumo devuelto.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q4">
-    <summary>Pregunta 4: Calcula el costo diario de 500 consultas de 2.000 tokens de entrada y 400 de salida en Haiku 5.5.</summary>
+    <summary>Pregunta 4: ¿Cómo compararías texto completo con recuperación de fragmentos para responder una pregunta con dos artículos?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w14-q4" data-quiz-num="4">Ir a repasar (§4.2 Escoger una línea base para comparar)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Usa la pauta de 200.000 tokens como orientación y conserva constantes la pregunta, la instrucción y el modelo.</li><li>Compara los artículos disponibles, fidelidad, tokens y tiempo, y distingue la escritura y lectura de la caché si las usas.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q5">
-    <summary>Pregunta 5: ¿Qué es el caché de prompts y por qué ayuda en un RAG?</summary>
+    <summary>Pregunta 5: ¿Qué registras al cortar un documento y cómo compruebas una cita de Claude?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-3" data-quiz-review="w14-q5" data-quiz-num="5">Ir a repasar (§5.3 Entregar evidencia a Claude y leer la cita)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Identifica los metadatos y el origen de la página física, y distingue un bloque de documento de un resultado de búsqueda.</li><li>Verifica el pasaje citado, la afirmación y la vigencia, y comprueba el número de página y su límite exclusivo si se trata de una cita de PDF.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q6">
-    <summary>Pregunta 6: ¿Por qué en normativa conviene dividir por artículo?</summary>
+    <summary>Pregunta 6: ¿Cómo evita el cuaderno confundir las leyes con proyectos en trámite o tratar las modificaciones de la Ley 21.719 como vigentes hoy?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w14-q6" data-quiz-num="6">Ir a repasar (§5.1 Fuentes, vigencia y preparación del corpus)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Identifica la Ley 21.855 publicada como fundamento de la fecha 15-10-2027.</li><li>Propone una colección aparte para proyectos y registra atribución, versión y fecha de obtención.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q7">
-    <summary>Pregunta 7: ¿Qué es la recuperación contextual y qué mejora reportó Anthropic?</summary>
+    <summary>Pregunta 7: ¿Qué datos salen del computador y qué riesgos subsisten aunque los documentos sean públicos?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w14-q7" data-quiz-num="7">Ir a repasar (§6.2 Leer los diez riesgos y convertirlos en controles)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Traza la ruta de los fragmentos y distingue los envíos adicionales que pueden introducir Colab, los embeddings o la evaluación externa.</li><li>Describe controles que puedas verificar para el origen, las citas, el gasto y la separación de instrucciones y evidencia.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q8">
-    <summary>Pregunta 8: ¿Por qué combinar embeddings con búsqueda por palabras exactas?</summary>
+    <summary>Pregunta 8: ¿Cuál es la diferencia entre cubrir páginas, recuperar fragmentos relevantes y obtener una respuesta fiel?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-1" data-quiz-review="w14-q8" data-quiz-num="8">Ir a repasar (§7.1 Qué mide cada resultado)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Define recuperación, rango recíproco y fidelidad con el denominador de cada medida.</li><li>Explica por qué un acierto de página requiere revisar el pasaje y por qué el primer acierto puede coexistir con evidencia incompleta.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q9">
-    <summary>Pregunta 9: ¿Qué diferencia hay entre pedir citas en el prompt y usar la función de citas?</summary>
+    <summary>Pregunta 9: ¿Cómo comprobarías una respuesta sobre plazos de reporte o una multa calculada con reincidencia?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w14-q9" data-quiz-num="9">Ir a repasar (§7.2 Cinco preguntas con respuesta de referencia)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Ubica el artículo con su página y reconstruye la condición del plazo o la base del cálculo.</li><li>Conserva la excepción pertinente y la vigencia cuando corresponda, e identifica qué etapa falló si falta una condición.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w14-q10">
-    <summary>Pregunta 10: ¿Qué cuatro dimensiones evaluarías en un RAG?</summary>
+    <summary>Pregunta 10: ¿Qué evidencias tiene que ver el tutor para repetir la práctica y decidir si una mejora funcionó?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w14-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-8-2" data-quiz-review="w14-q10" data-quiz-num="10">Ir a repasar (§8.2 Rúbrica y evidencias para el tutor)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Enumera inventario, versión, configuración, fuentes recuperadas, respuesta, citas y resultado de revisión por caso.</li><li>Muestra cinco casos con sus estados, deja la clave fuera del archivo y cambia una variable por comparación.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -438,20 +786,25 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w14">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 14 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w14" class="prompt-pre"><code>Ya leí el apunte de la semana 14: Empresa I. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en las etapas de RAG y en cómo evaluarlo, que son brechas de mi diagnóstico. No me escribas el código del entregable: dame pistas. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Abre la conversación de la semana 14 con tu bitácora y el registro de las cinco pruebas. Lleva una cita que comprobaste y un caso en que dudaste de la cobertura o la vigencia. Usa el siguiente mensaje para orientar la sesión.</p>
+  <pre id="prompt-w14" class="prompt-pre"><code>Eres mi tutor de la semana 14, Empresa I. Ya estudié la API de Claude con Python y la generación aumentada por recuperación. Verifica qué cambió desde el 08-12-2026 en el modelo, el SDK, los precios y límites de cuenta y la vigencia de las normas. Si algo depende de mi consola o de otras fuentes, márcalo como no verificado.
+
+Hazme cinco preguntas de comprobación, una a la vez. Insiste en cómo diagnostico una búsqueda incompleta y cómo distingo una cita válida de una conclusión bien fundamentada. Al revisar mi cuaderno, usa solo normativa pública. Pídeme que muestre las cinco pruebas y sigue al menos una cita hasta la página física. Hazme explicar qué probé para el costo, el gasto y la abstención. Cuando encuentres una brecha, dame una indicación de qué volver a revisar antes de repetir la prueba.
+
+Al cerrar, hazme seis preguntas, tres sobre esta semana, dos de semanas anteriores y una de aplicación a una consulta normativa nueva. Entrega una bitácora con lo logrado, las brechas que siguen abiertas y la evidencia que falta.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> un notebook de RAG sobre normativa pública (por ejemplo, la Ley 21.719 y páginas de CMF Educa), con las seis etapas comentadas, respuestas con citas y su evaluación: 10 preguntas con recuperación, fidelidad, utilidad y abstención. Incluye la estimación de costo y la revisión de riesgos. El código lo escribes tú; el tutor da pistas.</p>
+
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Hacer la guía de inicio rápido de la API con Python.</p><ul><li><a href="https://platform.claude.com/docs/en/get-started">Anthropic. Get started (Python quickstart). Claude Platform Docs. Inglés.</a></li></ul></li>
-<li><p>Leer el artículo de Anthropic sobre recuperación contextual.</p><ul><li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic (19-09-2024). Introducing Contextual Retrieval. Inglés.</a></li></ul></li>
-<li><p>Leer las páginas de citas y de reducción de alucinaciones.</p><ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Anthropic. Citations. Claude Platform Docs. Inglés.</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic. Reduce hallucinations. Claude Platform Docs. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>Lee la guía de Messages y verifica la versión de Python. Crea un entorno virtual y haz una llamada corta.</p><ul><li><a href="https://platform.claude.com/docs/en/api/messages/create">Crear un mensaje</a></li><li><a href="https://devguide.python.org/versions/">Versiones de Python</a></li></ul></li>
+<li><p>Revisa el gasto antes de ejecutar las cinco preguntas y estudia el ejemplo de recuperación contextual.</p><ul><li><a href="https://platform.claude.com/spending/spend-limits">Topes de gasto</a></li><li><a href="https://www.anthropic.com/research/contextual-retrieval">Recuperación contextual</a></li></ul></li>
+<li><p>Examina cómo se citan los resultados y comprueba la fecha de vigencia en la ley publicada.</p><ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/search-results">Resultados de búsqueda y citas</a></li><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley 21.855</a></li></ul></li>
+<li><p>Revisa las métricas de recuperación, corre las cinco pruebas y contrasta sus pasajes.</p><ul><li><a href="https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/retrieval_augmented_generation/guide.ipynb">Notebook de recuperación</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Perfil de riesgos de IA generativa</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana14_EmpresaI_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuentes oficiales y corpus de Ley Chile · Verificación del 08-12-2026 · Documentación oficial y normativa pública verificadas el 08-12-2026</p>
+<p>Fuentes verificadas el 08-12-2026. La documentación técnica está principalmente en inglés y la normativa chilena, en español. Para los videos se verificaron el título y el canal.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w14" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -460,42 +813,57 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Documentación de la API de Claude <span class="bib-count">(6)</span></summary>
+    <summary>Videos <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://platform.claude.com/docs/en/get-started">Anthropic. Get started (Python quickstart). Claude Platform Docs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Instalación, clave de API y primera llamada. Base de la sección 2.1.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic. Pricing. Claude Platform Docs. Inglés.</a><p>Precios por modelo, lotes y caché. Base de la sección 2.2.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">Anthropic. Embeddings. Claude Platform Docs. Inglés.</a><p>Por qué se usa un proveedor externo de embeddings y cómo elegirlo. Complementa la sección 3.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Anthropic. Citations. Claude Platform Docs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Cómo activar y leer las citas. Base de la sección 4.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Anthropic. Reduce hallucinations. Claude Platform Docs. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Técnicas para reducir respuestas inventadas. Base de la sección 4.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a><p>Repaso de la semana 9 aplicado al RAG. Complementa la sección 5.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=PYuTzLswn_Y">Python Tutorial: Securely Manage Passwords and API Keys with DotEnv</a> <span class="bib-tag">Video en la lectura</span><p>Corey Schafer. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como referencia para el manejo de secretos. Duración informada por Gemini; fecha y contenido no verificados.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=PmG-YFVhd8s">Cómo usar la API de Claude en Python (Guía paso a paso)</a> <span class="bib-tag">Video en la lectura</span><p>chekspir. Título y canal verificados con oEmbed el 08-12-2026. Si ves parámetros de una versión anterior, usa los campos de la sección 3.2. Duración informada por Gemini; fecha y contenido no verificados.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=7_LTU0LA374">RAG Evaluation: Precision, Recall, Faithfulness, RAGAS Explained Clearly</a> <span class="bib-tag">Video en la lectura</span><p>Logical Lenses. Título y canal verificados con oEmbed el 08-12-2026. Relaciona sus términos con las definiciones del capítulo. Duración informada por Gemini; fecha y contenido no verificados.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=Rm0gknJRLcA">Tienes que empezar a evaluar tu RAG para mejorarlo...</a> <span class="bib-tag">Video en la lectura</span><p>Julio Andres Dev. Título y canal verificados con oEmbed el 08-12-2026. Úsalo como lectura audiovisual complementaria sobre evaluación. Duración informada por Gemini; fecha y contenido no verificados.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Lecturas y papers <span class="bib-count">(3)</span></summary>
+    <summary>CLAUDE, CRÉDITOS Y PYTHON <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic (19-09-2024). Introducing Contextual Retrieval. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Recuperación contextual, BM25 y reordenamiento, con resultados. Base de la sección 3.1.</p></li>
-  <li><a href="https://arxiv.org/abs/2005.11401">Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. arXiv:2005.11401. Inglés.</a><p>El paper original de RAG. Complementa la sección 3.</p></li>
-  <li><a href="https://arxiv.org/abs/2309.15217">Es, S., James, J., Espinosa-Anke, L. y Schockaert, S. (2023). Ragas: Automated Evaluation of Retrieval Augmented Generation. arXiv:2309.15217. Inglés.</a><p>Cómo evaluar recuperación, fidelidad y calidad de un RAG. Complementa la sección 5.</p></li>
+  <li><a href="https://platform.claude.com/docs/en/models/overview">Anthropic. Modelos, precios y política de ciclo de vida. Inglés.</a><p>Ventanas, tarifas por tramo, precios por lotes y retiros.</p><p><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></p><p><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">https://platform.claude.com/docs/en/about-claude/model-deprecations</a></p></li>
+  <li><a href="https://platform.claude.com/docs/en/api/rate-limits">Anthropic. Límites, claves, espacios de trabajo y facturación. Inglés.</a><p>Consulta la consola autenticada para los límites efectivos de tu cuenta.</p><p><a href="https://platform.claude.com/docs/en/manage-claude/api-keys">https://platform.claude.com/docs/en/manage-claude/api-keys</a></p><p><a href="https://platform.claude.com/docs/en/manage-claude/workspaces">https://platform.claude.com/docs/en/manage-claude/workspaces</a></p><p><a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage">https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage</a></p></li>
+  <li><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.18.0/README.md">Anthropic y Python Developer’s Guide. SDK, migración, conteo de tokens y errores. Inglés.</a><p>Versión del cliente, campos vigentes, soporte de Python y códigos de error.</p><p><a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">https://platform.claude.com/docs/en/api/migration-2026-10-21</a></p><p><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">https://platform.claude.com/docs/en/build-with-claude/token-counting</a></p><p><a href="https://platform.claude.com/docs/en/api/errors">https://platform.claude.com/docs/en/api/errors</a></p></li>
+  <li><a href="https://academy.claude.com/courses">Claude Academy. Catálogo, acceso y cursos. Inglés.</a><p>Claude Platform 101 dura una hora y media, Building with the Claude API dura nueve horas e Introduction to evals dura una hora. El catálogo ofrece acceso gratuito.</p><p><a href="https://academy.claude.com/help/faq">https://academy.claude.com/help/faq</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Corpus de práctica (normativa pública) <span class="bib-count">(2)</span></summary>
+    <summary>RECUPERACIÓN, CITAS E ÍNDICES <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719 sobre protección de datos personales. Diario Oficial, 13-12-2024. Español.</a><p>Documento sugerido para el RAG; ya lo conoces de la semana 3.</p></li>
-  <li><a href="https://www.cmfchile.cl/educa/621/w3-article-27149.html">CMF Educa. Secreto y reserva bancaria. Español.</a><p>Segundo documento sugerido, breve y con lenguaje claro.</p></li>
+  <li><a href="https://www.anthropic.com/research/contextual-retrieval">Anthropic. Contextual Retrieval y guía de embeddings contextuales. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Recuperación híbrida y comparación de tasas, con cifras de experimentos distintos.</p><p><a href="https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/contextual-embeddings/guide.ipynb">https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/contextual-embeddings/guide.ipynb</a></p></li>
+  <li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Anthropic. Citas, resultados de búsqueda y caché. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Campos de cita y compatibilidad de funciones.</p><p><a href="https://platform.claude.com/docs/en/build-with-claude/search-results">https://platform.claude.com/docs/en/build-with-claude/search-results</a></p><p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">https://platform.claude.com/docs/en/build-with-claude/prompt-caching</a></p></li>
+  <li><a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">Anthropic y Voyage AI by MongoDB. Guía de embeddings, precios y límites. Inglés.</a><p>Modelos de documentos y consultas, cargos y franquicias.</p><p><a href="https://docs.voyageai.com/docs/pricing">https://docs.voyageai.com/docs/pricing</a></p><p><a href="https://docs.voyageai.com/docs/rate-limits">https://docs.voyageai.com/docs/rate-limits</a></p></li>
+  <li><a href="https://docs.trychroma.com/docs/run-chroma/clients">Chroma y FAISS. Clientes de Chroma y distribución de FAISS. Inglés.</a><p>Persistencia local de índices y paquetes para Windows.</p><p><a href="https://pypi.org/project/faiss-cpu/">https://pypi.org/project/faiss-cpu/</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Cursos <span class="bib-count">(1)</span></summary>
+    <summary>SEGURIDAD, RETENCIÓN Y NORMATIVA PÚBLICA <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://anthropic.skilljar.com/">Anthropic. Catálogo de cursos en Skilljar (Building with the Claude API). Inglés.</a><p>Curso gratuito de Anthropic sobre la API, útil junto a tu curso de LLM con Python.</p></li>
+  <li><a href="https://www.anthropic.com/legal/commercial-terms">Anthropic. Términos, retención comercial y Modelos Cubiertos. Inglés.</a><p>Reglas de entrenamiento y condiciones de retención por función.</p><p><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention">https://platform.claude.com/docs/en/manage-claude/api-and-data-retention</a></p><p><a href="https://support.claude.com/en/articles/15425695-covered-models">https://support.claude.com/en/articles/15425695-covered-models</a></p><p><a href="https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models</a></p><p><a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview">https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview</a></p></li>
+  <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">OWASP y NIST. Riesgos de aplicaciones generativas y gestión de datos. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Lista 2026 de riesgos y documentos para verificar fuentes, citas y procedencia del corpus.</p><p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></p><p><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">https://csrc.nist.gov/pubs/ai/100/2/e2025/final</a></p></li>
+  <li>Ley Chile – Biblioteca del Congreso Nacional. Ley 21.663 y Ley 21.719. Español.<p>Copias consolidadas cotejadas, obtenidas el 08-12-2026. Archivos y páginas en las secciones 5.2 y 7.2.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley Chile – Biblioteca del Congreso Nacional. Ley 21.855 y condiciones de la interfaz de Ley Chile. Español.</a> <span class="bib-tag">En ruta mínima</span><p>Vigencia, cuota, atribución, restricciones de entrenamiento y trazabilidad.</p><p><a href="https://www.bcn.cl/leychile/api/condiciones-de-uso">https://www.bcn.cl/leychile/api/condiciones-de-uso</a></p><p><a href="https://www.bcn.cl/leychile/api/docs">https://www.bcn.cl/leychile/api/docs</a></p></li>
+  <li><a href="https://research.google.com/colaboratory/faq.html">Google. Preguntas frecuentes de Colab. Inglés.</a><p>Disponibilidad, duración y tratamiento de datos de funciones generativas.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>MÉTRICAS Y EVALUACIÓN <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/retrieval_augmented_generation/guide.ipynb">Anthropic. Cookbook de recuperación y guía de evaluación. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Referencias de Recall, rango recíproco medio y calificación por código, modelos o personas.</p><p><a href="https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_evals.ipynb">https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_evals.ipynb</a></p></li>
+  <li><a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/">Ragas, Promptfoo y DeepEval. Métricas de fidelidad, recuperación y pertinencia. Inglés.</a><p>Cada herramienta aplica una definición y un insumo que se deben revisar antes de comparar resultados.</p><p><a href="https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/context-recall/">https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/context-recall/</a></p><p><a href="https://deepeval.com/docs/metrics-answer-relevancy">https://deepeval.com/docs/metrics-answer-relevancy</a></p></li>
+  <li><a href="https://assets.claude.com/dd5feddcb3b7d20aadda6af4093ac1fb0c9d419e.pdf#page=7">Anthropic. TASTE y guía de Playground. Inglés.</a><p>Sesgos de modelos jueces y retiro de la evaluación integrada de Workbench.</p><p><a href="https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground">https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground</a></p></li>
       </ul>
     </div>
   </details>
@@ -504,20 +872,20 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Consulta</li>
-            <li>Recuperación de fragmentos</li>
-            <li>API de generación</li>
-            <li>Respuesta con citas</li>
+            <li>Reúnes dos leyes públicas y conservas su versión y fecha de obtención.</li>
+            <li>Python extrae el texto por página y busca fragmentos que respondan la pregunta.</li>
+            <li>Claude recibe la pregunta y la evidencia mediante su interfaz de programación de aplicaciones (API).</li>
+            <li>Revisas las citas, comparas las respuestas con cinco referencias y dejas registro de los errores.</li>
           </ol>
         </section>
 <section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>Un prototipo trabaja con documentos públicos de la CMF. Ante una pregunta que alude a una versión anterior, identifica la versión de cada fragmento y evita mezclar condiciones de textos distintos.</p>
+          <h2>Una consulta normativa en banca</h2>
+          <p>Un equipo de gestión de iniciativas necesita ubicar las reglas de reporte de incidentes que podrían aplicar a un operador de importancia vital. La primera pregunta parece simple hasta que aparecen cuatro plazos y distintos hechos desde los que se cuentan. El cuaderno recopila los pasajes de la ley, Claude propone una respuesta y el equipo vuelve al artículo y a la página para comprobar cada condición antes de usarla en una decisión.</p>
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>Una respuesta verificable cita el fragmento y la versión aplicable. La revisión legal o de cumplimiento sigue el proceso institucional.</p>
+          <p>La generación aumentada por recuperación (RAG, retrieval-augmented generation) conecta una búsqueda con una respuesta. La búsqueda tiene que traer el pasaje pertinente y la respuesta tiene que respetar sus condiciones, excepciones y vigencia. Prueba ambas cosas por separado y guarda la evidencia que permite repetir la revisión.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="14">
   <h2 id="ciclo-heading">Seguimiento de la semana 14</h2>

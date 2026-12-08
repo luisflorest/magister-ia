@@ -24,8 +24,9 @@
   <title>Copilot Studio · Agentes, conocimiento y temas · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="15">
+<body data-page="semana" data-week="15" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,19 +66,28 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 15 · Empresa II</span>
-    <h1>Copilot Studio · Agentes, conocimiento y temas</h1>
-    <p>Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 15 · Empresa II</span>
+      <h1>Copilot Studio · Agentes, conocimiento y temas</h1>
+      <p>Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 45 minutos de lectura</span>
+        <span class="hero-badge">08-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-15/hero-copilot-studio.svg" alt="La pregunta de Camila llega al agente de Banco Andino. Una consulta usa la guía ficticia y un reclamo sigue un tema guiado. Ambas rutas se comprueban en el panel de prueba, dentro del entorno autorizado." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w15">
+  <p><strong>Verificación del 08-12-2026</strong></p>
+  <p>Microsoft documenta tres harnesses. El ejercicio usa el standard harness y su diseñador de temas. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Experiencias de ejecución</a>.</p>
+  <p>Desde el 01-09-2025, la unidad de consumo es Copilot Credits. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Facturación y licencias</a>.</p>
+  <p>Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. El 30-11-2026 se retiraron el panel Copilot de los diseñadores de flujos de nube y de agente, y Describe it to design it en Power Automate. <a href="https://learn.microsoft.com/en-us/power-platform/important-changes-coming">Cambios importantes en Power Platform</a>.</p>
+  <p>La Ley 21.855 fijó el 15-10-2027 como fecha de entrada en vigencia indicada en el artículo primero transitorio de la Ley 21.719. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -112,7 +122,13 @@
     <p class="study-meta">Apunte de estudio: Empresa II · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-componentes-s15-title">Tema, conocimiento o herramienta</a></li>
+    <li><a href="#sim-evaluacion-s15-title">Diez casos de evaluación</a></li>
+    <li><a href="#sim-riesgos-dlp-s15-title">Mapa de riesgos y DLP</a></li>
+  </ul>
+</nav>
 <p>Copilot Studio es la herramienta de Microsoft para construir agentes dentro del ecosistema corporativo. Es la vía más directa para llevar una idea del programa a algo que el banco podría usar, y es la base de una de las tres opciones de proyecto final (el agente de demanda). Recuerda las condiciones de la malla: no admite cuentas personales y requiere un entorno de prueba corporativo, que sigue pendiente en la bitácora.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Explicar qué es un agente de Copilot Studio y sus piezas: instrucciones, conocimiento, temas, herramientas y canales.</li>
@@ -147,7 +163,11 @@
 </div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para un agente de demanda, ¿qué iría en instrucciones, qué en conocimiento y qué en un tema?</p></div>
+  <div class="details-body"><p>Para un agente de demanda, ¿qué iría en instrucciones, qué en conocimiento y qué en un tema?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Confirma el acceso a Copilot Studio, el entorno y el motor. Busca New experience según la guía del standard harness. Si la práctica estándar sigue inaccesible, estudia sus pasos en Microsoft Learn y aplica el equivalente con los datos ficticios.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
@@ -178,7 +198,11 @@
 <p>Aparte está la <strong>búsqueda web</strong>, que permite consultar todo internet indexado por Bing. Para un agente sobre procedimientos internos, lo prudente es desactivar ambas cosas y medir con casos de prueba cuántas respuestas quedan sin cita.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Por qué Microsoft dice que desactivar el ajuste no garantiza nada? ¿Qué control agregarías, en la línea de tu error recurrente?</p></div>
+  <div class="details-body"><p>¿Por qué Microsoft dice que desactivar el ajuste no garantiza nada? ¿Qué control agregarías, en la línea de tu error recurrente?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Responde la primera pregunta desde la guía y cita el respaldo. La segunda activa el tema para reunir y confirmar el resumen. Una escritura en otro sistema requeriría una herramienta.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
@@ -212,7 +236,11 @@
 <div class="study-note"><p><strong>EJEMPLO</strong></p><p>Débil: &quot;Responde preguntas sobre fichas&quot;. Mejor: &quot;Explica qué campos tiene una ficha pre-FUID y qué se revisa en el V°B° divisional. No informa el estado de una ficha específica; para eso está el tema Estado de mi ficha&quot;.</p></div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Escribe la descripción de dos temas del agente de demanda que no se confundan entre sí.</p></div>
+  <div class="details-body"><p>Escribe la descripción de dos temas del agente de demanda que no se confundan entre sí.</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Falla por falta de respaldo. Abre la cita y verifica qué afirmación sostiene. La respuesta esperada reconoce que la guía no indica una indemnización y deriva al canal de práctica cuando corresponde.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
@@ -234,7 +262,11 @@
 <p>Para el proyecto final, esto se traduce en preguntas concretas a TI: ¿hay un entorno de prueba?, ¿qué fuentes y conectores están permitidos?, ¿quién aprueba publicar?</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Las métricas muestran que 30% de las sesiones terminan escaladas. ¿Qué revisarías primero: temas, conocimiento o instrucciones?</p></div>
+  <div class="details-body"><p>Las métricas muestran que 30% de las sesiones terminan escaladas. ¿Qué revisarías primero: temas, conocimiento o instrucciones?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Acota la descripción del tema a solicitudes de preparar el resumen y precisa que la fuente cubre las consultas de canal. Vuelve a probar una consulta, una solicitud y una paráfrasis de cada una.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
@@ -333,7 +365,12 @@
           <input type="checkbox" data-check-key="w15-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-1" data-quiz-review="w15-q1" data-quiz-num="1">Ir a repasar (§2.1 Tres motores)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Distingue standard, Microsoft Copilot y Customer Conversation.</li><li>Identifica New experience y la guía estándar.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q2">
@@ -344,7 +381,12 @@
           <input type="checkbox" data-check-key="w15-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w15-q2" data-quiz-num="2">Ir a repasar (§2.2 Acceso y licencias)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cuenta y licencia corporativa habilitada, entorno de prueba, datos ficticios y aval de TI.</li><li>Equivalente de n8n y Claude más Microsoft Learn.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q3">
@@ -355,7 +397,12 @@
           <input type="checkbox" data-check-key="w15-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w15-q3" data-quiz-num="3">Ir a repasar (§3.1 Piezas del agente)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Relaciona conocimiento con fuentes, tema con preguntas y condiciones, y herramienta con operaciones.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q4">
@@ -366,7 +413,12 @@
           <input type="checkbox" data-check-key="w15-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w15-q4" data-quiz-num="4">Ir a repasar (§3.2 Orquestación)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Descripción con The agent chooses frente a frases de User says a phrase.</li><li>Comprueba ambas intenciones con paráfrasis.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q5">
@@ -377,7 +429,12 @@
           <input type="checkbox" data-check-key="w15-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w15-q5" data-quiz-num="5">Ir a repasar (§4.2 Anclaje)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Contrasta afirmación, fragmento y fuente.</li><li>Comprueba abstención cuando falta respaldo.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q6">
@@ -388,7 +445,12 @@
           <input type="checkbox" data-check-key="w15-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w15-q6" data-quiz-num="6">Ir a repasar (§6.2 Evaluación repetible)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Misma pregunta con dos perfiles e identidad efectiva conocida.</li><li>Registra por separado la simulación y la prueba real.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q7">
@@ -399,7 +461,12 @@
           <input type="checkbox" data-check-key="w15-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w15-q7" data-quiz-num="7">Ir a repasar (§5.1 Diseño del tema)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Question y variables para los datos, Question para confirmar, Condition y Message para las salidas.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q8">
@@ -410,7 +477,12 @@
           <input type="checkbox" data-check-key="w15-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w15-q8" data-quiz-num="8">Ir a repasar (§6.1 Panel de prueba)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Usa el mapa, las variables y el seguimiento de temas.</li><li>Repite en una sesión nueva y anota el recorrido.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q9">
@@ -421,7 +493,12 @@
           <input type="checkbox" data-check-key="w15-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w15-q9" data-quiz-num="9">Ir a repasar (§7.2 DLP y transcripciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Adjunta Details y señala componente, entorno, política o canal.</li><li>Identifica quién puede consultar o descargar las transcripciones.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q10">
@@ -432,7 +509,12 @@
           <input type="checkbox" data-check-key="w15-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-3" data-quiz-review="w15-q10" data-quiz-num="10">Ir a repasar (§6.3 Evaluación y §7.3 Vigencia)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Detecta una filtración de permisos, una respuesta sin respaldo o un folio inventado.</li><li>Cita el 15-10-2027 según la Ley 21.855 sin interpretar sus efectos.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -454,8 +536,8 @@
 <li><p>Leer el resumen de fuentes de conocimiento, en especial el ajuste de respuestas sin fuente.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Microsoft Learn. Knowledge sources summary. Inglés.</a></li></ul></li>
 <li><p>Hacer los dos primeros módulos de la ruta &quot;Create agents in Microsoft Copilot Studio&quot;.</p><ul><li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta, nivel intermedio). Inglés.</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana15_EmpresaII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Fuente: Apunte_Semana15_EmpresaII_20261122.docx · Enlaces verificados el 22-11-2026 · Documentación oficial de Microsoft y normativa chilena verificadas el 08-12-2026</p>
+<p>Microsoft Learn es la referencia para los pasos y las opciones de interfaz. La ruta mínima usa documentación oficial en inglés. La selección audiovisual es complementaria y provisional.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w15" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -529,7 +611,7 @@
   </ul>
 </section>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
-      <a href="semana-14.html"><small>Semana 14</small>API de Claude con Python y RAG</a>
+      <a href="semana-14.html"><small>Semana 14</small>Empresa I · API de Claude con Python y RAG</a>
       <a href="semana-16.html"><small>Semana 16</small>Acciones para agentes y gobierno de flujos</a>
       <a href="index.html#malla">Volver a la malla</a>
     </nav>

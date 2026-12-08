@@ -230,6 +230,7 @@ function renderRuns(paragraph, { skip = 0 } = {}) {
 }
 
 function paragraphHtml(block) {
+  if (block.style === 'Code') return `<pre class="prompt-pre" tabindex="0"><code>${escapeHtml(block.text)}</code></pre>`;
   const heading = /^Heading([2-6])$/.exec(block.style);
   const tag = heading ? `h${Math.min(Number(heading[1]) + 1, 6)}` : 'p';
   const className = ['Caption', 'Nota'].includes(block.style) ? ' class="study-caption"' : '';
