@@ -3750,12 +3750,12 @@ li[data-study-state="done"] > .week-card-link {
   container-type: inline-size;
   overflow: auto;
   max-inline-size: 100%;
-  max-block-size: min(560px, 75dvh);
   margin-block: 1.2rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
-  overscroll-behavior: contain;
+  /* sin tope de alto ni contain: la rueda sigue moviendo la página al pasar sobre la tabla */
+  overscroll-behavior: auto;
 }
 
 .table-wrapper table {
