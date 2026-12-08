@@ -1,0 +1,41 @@
+{
+  "id": "andino-decisiones-n8n",
+  "type": "escenarios-eleccion",
+  "title": "Define cómo actuar ante una falla en n8n",
+  "kicker": "Laboratorio interactivo · Manejo de errores en n8n",
+  "prompt": "Elige una medida para cada escenario del Banco Andino (ficticio). Luego revisa la política resultante y compara las opciones.",
+  "scenarios": [
+    {
+      "id": "consulta-temporal",
+      "title": "Consulta de solo lectura con falla transitoria",
+      "prompt": "Un nodo HTTP Request consulta el estado de una solicitud ficticia. El servicio devuelve un 503 y el equipo confirmó que repetir la consulta no genera escrituras.",
+      "options": [
+        { "id": "reintentar", "label": "Activar Retry On Fail", "explanation": "Un reintento acotado puede recuperar una consulta de solo lectura ante una falla transitoria.", "policy": "Reintentar la consulta con límite de intentos y espera", "nuance": "Si se agotan los intentos, registra la falla para revisión." },
+        { "id": "continuar", "label": "Continuar como si hubiese respuesta", "explanation": "Los nodos siguientes podrían interpretar la falta de estado como un dato válido." }
+      ],
+      "correct": ["reintentar"]
+    },
+    {
+      "id": "dato-obligatorio",
+      "title": "Solicitud sin código de sucursal",
+      "prompt": "El flujo detecta que falta un dato obligatorio antes de enviar la solicitud. El contrato interno permite registrar el rechazo en una rama de validación o fallar la ejecución con un mensaje explícito.",
+      "control": "radio",
+      "options": [
+        { "id": "rama", "label": "Derivar a una rama de rechazo", "explanation": "La rama puede registrar que el dato falta y evitar el envío.", "nuance": "Distingue el rechazo de una solicitud procesada con éxito." },
+        { "id": "detener", "label": "Usar Stop and Error", "explanation": "Detener la ejecución con un mensaje explícito también cumple el contrato del flujo." },
+        { "id": "reintentar", "label": "Volver a enviar la misma solicitud", "explanation": "El reintento conserva el dato faltante y no resuelve el problema de validación." }
+      ],
+      "correct": ["rama", "detener"]
+    },
+    {
+      "id": "escritura-dudosa",
+      "title": "Confirmación perdida después de una escritura",
+      "prompt": "El nodo que registra un caso pierde la conexión. El servicio pudo haber creado el caso antes del corte y aún puedes consultar su identificador de referencia.",
+      "options": [
+        { "id": "conciliar", "label": "Consultar el registro antes de decidir", "explanation": "Confirmar el estado de la escritura ayuda a evitar casos duplicados.", "policy": "Conciliar mediante el identificador de referencia", "nuance": "Si la consulta no aclara el estado, deriva el caso a revisión." },
+        { "id": "reenviar", "label": "Reenviar de inmediato la creación", "explanation": "El primer intento pudo haberse guardado y el reenvío podría duplicar el caso." }
+      ],
+      "correct": ["conciliar"]
+    }
+  ]
+}

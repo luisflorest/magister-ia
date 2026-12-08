@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 660" role="img" aria-labelledby="t-a12 d-a12">
+  <title id="t-a12">Anatomía del nodo AI Agent en n8n</title>
+  <desc id="d-a12">El Chat Trigger entra al AI Agent. A su costado se conectan tres subnodos: modelo de chat, memoria y herramientas. Del agente baja una flecha hacia la salida.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .card, .panel, .start { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 26px; }
+      .node { font-size: 24px; }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="620" height="660" rx="16"/>
+
+  <text class="kicker" x="32" y="48">SEMANA 12 · AI AGENT</text>
+  <text class="heading" x="32" y="94">Anatomía del agente</text>
+  <text class="sub" x="32" y="130">Modelo, memoria y herramientas.</text>
+
+  <path class="track" d="M 158 236 V 262" marker-end="url(#next)"/>
+  <path class="track" d="M 158 366 V 512" marker-end="url(#next)"/>
+
+  <path class="track" d="M 284 318 H 306"/>
+  <path class="track" d="M 306 188 V 428"/>
+  <path class="track" d="M 306 188 H 326" marker-end="url(#next)"/>
+  <path class="track" d="M 306 308 H 326" marker-end="url(#next)"/>
+  <path class="track" d="M 306 428 H 326" marker-end="url(#next)"/>
+  <circle class="teal" cx="284" cy="318" r="5"/>
+
+  <rect class="start" x="32" y="160" width="252" height="76" rx="12"/>
+  <rect class="icon" x="48" y="184" width="32" height="26" rx="6"/>
+  <path class="icon" d="M 56 210 L 52 220 L 66 210"/>
+  <text class="label on-teal" x="180" y="207" text-anchor="middle">Chat Trigger</text>
+
+  <rect class="card" x="32" y="270" width="252" height="96" rx="12"/>
+  <rect class="icon" x="50" y="300" width="28" height="24" rx="5"/>
+  <path class="icon" d="M 64 300 V 294"/>
+  <path class="icon" d="M 58 310 H 62 M 66 310 H 70"/>
+  <text class="label" x="180" y="310" text-anchor="middle">AI Agent</text>
+  <text class="sub" x="180" y="344" text-anchor="middle">decide y actúa</text>
+
+  <rect class="bar" x="32" y="520" width="252" height="64" rx="12"/>
+  <text class="label on-dark" x="158" y="560" text-anchor="middle">Salida</text>
+
+  <rect class="card" x="330" y="150" width="266" height="76" rx="12"/>
+  <rect class="icon" x="346" y="174" width="26" height="26" rx="5"/>
+  <rect class="icon" x="352" y="180" width="14" height="14" rx="2"/>
+  <text class="node" x="382" y="198">Modelo de chat</text>
+
+  <rect class="card" x="330" y="270" width="266" height="76" rx="12"/>
+  <ellipse class="icon" cx="359" cy="300" rx="10" ry="4"/>
+  <path class="icon" d="M 349 300 V 314 A 10 4 0 0 0 369 314 V 300"/>
+  <text class="node" x="382" y="318">Memoria</text>
+
+  <rect class="card" x="330" y="390" width="266" height="76" rx="12"/>
+  <circle class="icon" cx="359" cy="428" r="8"/>
+  <path class="icon" d="M 359 417 V 420 M 359 436 V 439 M 348 428 H 351 M 367 428 H 370"/>
+  <text class="node" x="382" y="438">Herramientas</text>
+
+  <text class="foot" x="32" y="632">Tres conectores alimentan al agente.</text>
+</svg>

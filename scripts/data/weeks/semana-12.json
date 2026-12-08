@@ -1,0 +1,241 @@
+{
+  "heroArt": {
+    "file": "hero-n8n-ia.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un chat entra a un agente que usa un modelo, memoria y herramientas; antes de la salida hay una compuerta de aprobación humana con candado."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.2": [
+      {
+        "type": "figure",
+        "file": "agente-n8n",
+        "alt": "El Chat Trigger entra al AI Agent y a su costado se conectan el modelo de chat, la memoria y las herramientas. Del agente baja una flecha hacia la salida.",
+        "caption": "El AI Agent necesita un modelo, al menos una herramienta y, si quieres recordar la conversación, una memoria."
+      },
+      {
+        "type": "video",
+        "id": "GuaKeDS6UKU",
+        "title": "n8n Quick Start Tutorial: Build Your First AI Agent [2026]",
+        "duration": "Inglés · 20:51",
+        "description": "audio en inglés según su título, el canal y la pista de subtítulos automáticos; es un tutorial para armar un primer agente en n8n. Verificado el 07-12-2026 con oEmbed: título, canal (n8n, el canal oficial) y duración; la fecha de publicación (13-02-2026) sale de la página del video. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla; no hay subtítulos en español comprobados. Ojo: tiene unos 10 meses y la interfaz de n8n cambia seguido; la 3.0 eliminó piezas que un video anterior puede usar.",
+        "inBibliography": true
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"cadena-agente\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-cadena-agente-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Cadenas y agentes de IA en n8n</span>\n  <h3 id=\"sim-cadena-agente-title\">Elige el nodo raíz de n8n para cada caso</h3>\n  <p class=\"lab-prompt\">Elige, para cada caso del Banco Andino (ficticio), el nodo raíz de n8n que resuelve la tarea con la menor complejidad. Luego revisa la política resultante y compara las alternativas.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"cadena-agente\",\"type\":\"escenarios-eleccion\",\"title\":\"Elige el nodo raíz de n8n para cada caso\",\"kicker\":\"Laboratorio interactivo · Cadenas y agentes de IA en n8n\",\"prompt\":\"Elige, para cada caso del Banco Andino (ficticio), el nodo raíz de n8n que resuelve la tarea con la menor complejidad. Luego revisa la política resultante y compara las alternativas.\",\"scenarios\":[{\"id\":\"resumir-minutas\",\"title\":\"Resumir minutas de comité\",\"prompt\":\"El equipo ficticio recibe cada semana la transcripción de una minuta de comité y necesita un resumen breve. No hay que consultar sistemas ni tomar decisiones; solo condensar el texto.\",\"options\":[{\"id\":\"resumen\",\"label\":\"Summarization Chain\",\"explanation\":\"Está hecha para condensar texto y no exige herramientas ni memoria.\",\"policy\":\"Summarization Chain para condensar la minuta\",\"nuance\":\"Si la minuta es larga, el nodo la corta en trozos y el método Map Reduce (el recomendado por la documentación) la resume por partes.\"},{\"id\":\"basic\",\"label\":\"Basic LLM Chain\",\"explanation\":\"Podría redactar un resumen con un prompt, pero la Summarization Chain ya trae el manejo de textos largos y el método de resumen.\"},{\"id\":\"extractor\",\"label\":\"Information Extractor\",\"explanation\":\"Extrae campos definidos por un esquema; aquí se necesita un texto resumido, no campos.\"},{\"id\":\"clasificador\",\"label\":\"Text Classifier\",\"explanation\":\"Asigna categorías; no genera un resumen.\"},{\"id\":\"agente\",\"label\":\"AI Agent\",\"explanation\":\"Exige conectar al menos una herramienta que esta tarea no necesita; agrega complejidad y riesgo sin beneficio.\"}],\"correct\":[\"resumen\"]},{\"id\":\"extraer-acuerdos\",\"title\":\"Extraer acuerdos y responsables\",\"prompt\":\"De cada minuta ficticia hay que obtener una lista con el acuerdo, la persona responsable y el plazo, en un formato fijo que luego usarán los nodos siguientes.\",\"options\":[{\"id\":\"extractor\",\"label\":\"Information Extractor\",\"explanation\":\"Devuelve datos estructurados según un esquema que defines, por ejemplo con descripciones de atributos o un JSON de ejemplo.\",\"policy\":\"Information Extractor con un esquema de acuerdo, responsable y plazo\",\"nuance\":\"Define el esquema con cuidado: con Generate From JSON Example todos los campos son obligatorios.\"},{\"id\":\"resumen\",\"label\":\"Summarization Chain\",\"explanation\":\"Entrega un resumen en texto libre, difícil de usar como datos de entrada para otros nodos.\"},{\"id\":\"basic\",\"label\":\"Basic LLM Chain\",\"explanation\":\"Podría pedir un formato en el prompt, pero el Information Extractor está diseñado para obtener un esquema definido.\"},{\"id\":\"clasificador\",\"label\":\"Text Classifier\",\"explanation\":\"Clasifica en categorías; no extrae campos como responsable o plazo.\"},{\"id\":\"agente\",\"label\":\"AI Agent\",\"explanation\":\"No hay decisiones ni herramientas que justifiquen un agente.\"}],\"correct\":[\"extractor\"]},{\"id\":\"clasificar-solicitudes\",\"title\":\"Clasificar solicitudes entrantes\",\"prompt\":\"Llegan solicitudes ficticias de clientes y cada una debe ir a una de tres rutas: reclamo, consulta o felicitación. Algunas no encajan en ninguna.\",\"options\":[{\"id\":\"clasificador\",\"label\":\"Text Classifier\",\"explanation\":\"Asigna cada texto a las categorías que defines, con nombre y descripción, y ofrece ramas de salida por categoría.\",\"policy\":\"Text Classifier con categorías descritas y rama Other\",\"nuance\":\"Con When No Clear Match en Output on Extra 'Other' Branch, los casos ambiguos no se pierden: pasan a revisión.\"},{\"id\":\"extractor\",\"label\":\"Information Extractor\",\"explanation\":\"Obtiene campos de un texto; no enruta la solicitud según una categoría.\"},{\"id\":\"basic\",\"label\":\"Basic LLM Chain\",\"explanation\":\"Podría devolver una etiqueta como texto, pero tendrías que validar la salida y armar la ramificación tú mismo.\"},{\"id\":\"resumen\",\"label\":\"Summarization Chain\",\"explanation\":\"Resume el texto y no decide la ruta.\"},{\"id\":\"agente\",\"label\":\"AI Agent\",\"explanation\":\"Clasificar no requiere herramientas ni iteraciones; un agente agrega costo y variabilidad.\"}],\"correct\":[\"clasificador\"]},{\"id\":\"consultar-glosario\",\"title\":\"Consultar un glosario interno\",\"prompt\":\"Una persona del equipo chatea con un asistente que debe buscar términos en un glosario ficticio guardado en un almacén vectorial y responder según lo que encuentre, con una conversación de varios mensajes.\",\"options\":[{\"id\":\"agente\",\"label\":\"AI Agent con una herramienta de consulta al glosario\",\"explanation\":\"El agente decide cuándo consultar la herramienta y puede usar memoria para sostener la conversación; las cadenas no usan memoria.\",\"policy\":\"AI Agent con la herramienta de consulta y memoria con sesión por persona\",\"nuance\":\"En una instancia compartida, usa solo datos ficticios con Simple Vector Store: sus Memory Keys son globales.\"},{\"id\":\"basic\",\"label\":\"Basic LLM Chain\",\"explanation\":\"Un solo paso de modelo no consulta el almacén ni recuerda la conversación.\"},{\"id\":\"resumen\",\"label\":\"Summarization Chain\",\"explanation\":\"Condensa texto de entrada y no busca términos en un almacén.\"},{\"id\":\"extractor\",\"label\":\"Information Extractor\",\"explanation\":\"Extrae campos de un texto dado, no consulta un glosario.\"},{\"id\":\"clasificador\",\"label\":\"Text Classifier\",\"explanation\":\"Solo asigna categorías; no responde preguntas.\"}],\"correct\":[\"agente\"]},{\"id\":\"correo-acuerdos\",\"title\":\"Enviar por correo los acuerdos de la minuta\",\"prompt\":\"Después de la reunión ficticia, el asistente debe enviar por correo la lista de acuerdos a las personas responsables. Un error o un texto manipulado dentro de la minuta no debe terminar en un correo ya enviado.\",\"options\":[{\"id\":\"agente\",\"label\":\"AI Agent con la herramienta de correo y revisión humana (Human review)\",\"explanation\":\"Enviar es una acción con efecto externo. En el AI Agent puedes pedir aprobación humana antes de que se ejecute la herramienta, con las acciones Approve o Deny.\",\"policy\":\"AI Agent con Human review en la herramienta de correo\",\"nuance\":\"Describe en el System Message qué herramientas piden aprobación y cómo reaccionar si la persona rechaza.\"},{\"id\":\"basic\",\"label\":\"Basic LLM Chain y un nodo de correo en secuencia\",\"explanation\":\"Enviaría el texto generado sin pausa; nadie revisa el correo antes de salir.\"},{\"id\":\"extractor\",\"label\":\"Information Extractor y envío automático\",\"explanation\":\"Estructura los datos, pero no incluye ninguna aprobación antes de enviar.\"},{\"id\":\"resumen\",\"label\":\"Summarization Chain y envío automático\",\"explanation\":\"Resume y deja el envío sin control humano.\"},{\"id\":\"clasificador\",\"label\":\"Text Classifier y envío automático\",\"explanation\":\"Clasifica, pero tampoco agrega aprobación humana.\"}],\"correct\":[\"agente\"]},{\"id\":\"tarea-un-paso\",\"title\":\"Reescribir un aviso con tono cercano\",\"prompt\":\"El equipo ficticio quiere que un aviso interno quede con un tono más cercano. Basta una instrucción y un texto de entrada; no se consulta nada más.\",\"options\":[{\"id\":\"basic\",\"label\":\"Basic LLM Chain\",\"explanation\":\"Una sola llamada al modelo con un prompt cumple la tarea sin herramientas ni memoria.\",\"policy\":\"Basic LLM Chain con un prompt de reescritura\",\"nuance\":\"Puedes fijar el tono con un mensaje de sistema en Chat Messages.\"},{\"id\":\"agente\",\"label\":\"AI Agent\",\"explanation\":\"Exige al menos una herramienta conectada y puede iterar hasta Max Iterations; es más de lo que la tarea requiere.\"},{\"id\":\"resumen\",\"label\":\"Summarization Chain\",\"explanation\":\"Condensa texto; aquí no se busca acortar sino reescribir.\"},{\"id\":\"extractor\",\"label\":\"Information Extractor\",\"explanation\":\"Entrega datos estructurados, no un texto nuevo.\"},{\"id\":\"clasificador\",\"label\":\"Text Classifier\",\"explanation\":\"Asigna categorías y no reescribe.\"}],\"correct\":[\"basic\"]}]}</script>\n</section>\n",
+        "headingId": "sim-cadena-agente-title",
+        "label": "Elector de nodo: cadena o agente"
+      }
+    ],
+    "5.1": [
+      {
+        "type": "figure",
+        "file": "rag-n8n",
+        "alt": "Arriba, un documento se carga, se parte en fragmentos, se convierte con Embeddings y queda en un almacén vectorial. Abajo, una pregunta se convierte, busca en el almacén, el modelo responde y muestra la fuente.",
+        "caption": "Indexar y consultar usan el mismo modelo de embeddings para que la búsqueda encuentre los fragmentos correctos."
+      }
+    ],
+    "5.2": [
+      {
+        "type": "video",
+        "id": "-TpJE2-41aA",
+        "title": "Crea tu Agente RAG con Supabase y Postgresql en n8n (2025)",
+        "duration": "Español · 13:04",
+        "description": "audio en español según el título y la pista de subtítulos automáticos; muestra cómo armar un RAG con Supabase y PostgreSQL en n8n. Verificado el 07-12-2026 con oEmbed: título, canal (Marcelo Martin) y duración; la fecha de publicación (07-04-2025) sale de la página del video. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla. Ojo: es de abril de 2025, anterior a los cambios de n8n 3.0 y a los planes de Botpress de mayo de 2026; la interfaz y los nodos pueden diferir. Usa solo datos ficticios.",
+        "inBibliography": true
+      }
+    ],
+    "5.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"rag-diseno\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-rag-diseno-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · RAG (generación aumentada por recuperación) en n8n</span>\n  <h3 id=\"sim-rag-diseno-title\">Decide el diseño de un RAG en n8n</h3>\n  <p class=\"lab-prompt\">Elige una decisión de diseño para cada escenario del Banco Andino (ficticio), que arma un asistente de preguntas sobre su glosario con RAG. Luego revisa la política resultante.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"rag-diseno\",\"type\":\"escenarios-eleccion\",\"title\":\"Decide el diseño de un RAG en n8n\",\"kicker\":\"Laboratorio interactivo · RAG (generación aumentada por recuperación) en n8n\",\"prompt\":\"Elige una decisión de diseño para cada escenario del Banco Andino (ficticio), que arma un asistente de preguntas sobre su glosario con RAG. Luego revisa la política resultante.\",\"scenarios\":[{\"id\":\"fragmentos\",\"title\":\"Tamaño de fragmentos y solapamiento\",\"prompt\":\"Vas a cargar el glosario ficticio con el nodo Default Data Loader y todavía no sabes qué tamaño de fragmento conviene.\",\"options\":[{\"id\":\"partir-1000-200\",\"label\":\"Partir con el splitter Simple (Recursive Character Text Splitter, 1000 y 200) y ajustar con preguntas de prueba\",\"explanation\":\"Es el ajuste que trae el modo Simple del Default Data Loader y es un punto de partida razonable.\",\"policy\":\"Partir con 1000 de tamaño y 200 de solapamiento, y ajustar con preguntas reales\",\"nuance\":\"Los valores por defecto de los splitters Character y Token no están documentados; compruébalos en tu instancia antes de enseñarlos como cifra.\"},{\"id\":\"sin-solape\",\"label\":\"Cortar fragmentos sin solapamiento para ahorrar espacio\",\"explanation\":\"El solapamiento (Chunk Overlap) repite parte del texto entre fragmentos vecinos para que una idea cortada en el límite no se pierda.\"},{\"id\":\"documento-entero\",\"label\":\"Cargar cada documento como un solo fragmento\",\"explanation\":\"Un fragmento enorme mezcla temas y recupera más texto del necesario para cada pregunta.\"}],\"correct\":[\"partir-1000-200\"]},{\"id\":\"embeddings\",\"title\":\"Modelo de embeddings al indexar y al consultar\",\"prompt\":\"Indexaste el glosario ficticio con un modelo de embeddings. Ahora el flujo de consulta usará otro modelo porque está disponible en el mismo proveedor.\",\"options\":[{\"id\":\"mismo-modelo\",\"label\":\"Usar el mismo modelo de embeddings al indexar y al consultar\",\"explanation\":\"Los vectores de la consulta y los de los documentos deben generarse con el mismo modelo para que sean comparables.\",\"policy\":\"Mismo modelo de embeddings en la indexación y en la consulta\",\"nuance\":\"Si cambias de modelo, vuelve a indexar todo el glosario.\"},{\"id\":\"otro-modelo\",\"label\":\"Consultar con otro modelo y dejar el índice como está\",\"explanation\":\"Mezclar modelos produce vectores que no se pueden comparar y la recuperación deja de ser fiable.\"},{\"id\":\"mezclar\",\"label\":\"Indexar con dos modelos en el mismo almacén\",\"explanation\":\"Un mismo almacén con vectores de distintos modelos hace imposible comparar de forma consistente.\"}],\"correct\":[\"mismo-modelo\"]},{\"id\":\"almacen\",\"title\":\"Almacén vectorial en desarrollo y en producción\",\"prompt\":\"El equipo prueba el asistente con el glosario ficticio y luego quiere publicarlo para uso interno, con documentos que deben persistir.\",\"options\":[{\"id\":\"simple-dev-externo-prod\",\"label\":\"Simple Vector Store en desarrollo y un almacén externo (por ejemplo PGVector, Pinecone o Qdrant) en producción\",\"explanation\":\"Simple Vector Store es solo para desarrollo: no persiste al reiniciar y puede purgarse con poca memoria. En producción hace falta un almacén externo.\",\"policy\":\"Simple Vector Store solo con datos ficticios en desarrollo; almacén externo en producción\",\"nuance\":\"Sus Memory Keys son globales: cualquier usuario de la instancia puede leer los vectores con solo elegir la clave.\"},{\"id\":\"simple-prod\",\"label\":\"Simple Vector Store también en producción, por simplicidad\",\"explanation\":\"Se pierde el contenido al reiniciar y las claves globales saltan los permisos del flujo.\"},{\"id\":\"externo-real-dev\",\"label\":\"Cargar documentos reales en Simple Vector Store durante las pruebas\",\"explanation\":\"En una instancia compartida cualquiera podría leerlos; en desarrollo usa datos ficticios.\"}],\"correct\":[\"simple-dev-externo-prod\"]},{\"id\":\"herramienta-qa\",\"title\":\"Cuándo conectar el almacén como herramienta del agente\",\"prompt\":\"El asistente del glosario ficticio conversa varios mensajes: a veces saluda o pide una aclaración y solo a veces necesita buscar un término en el almacén vectorial.\",\"options\":[{\"id\":\"agente-herramienta\",\"label\":\"AI Agent con el almacén vectorial conectado como herramienta (modo Retrieve Documents, As Tool for AI Agent)\",\"explanation\":\"Cuando la consulta al almacén es una de varias acciones posibles dentro de una conversación, el almacén se conecta al AI Agent como herramienta y el agente decide cuándo usarla; además, solo los agentes admiten memoria.\",\"policy\":\"AI Agent con el almacén vectorial como herramienta y memoria con sesión propia\",\"nuance\":\"Si cada ejecución siempre es una sola pregunta sin conversación, la Question and Answer Chain basta.\"},{\"id\":\"qa-chain\",\"label\":\"Question and Answer Chain\",\"explanation\":\"Sirve para preguntas aisladas con un almacén vectorial como recuperador, pero las cadenas no usan memoria y no distinguen cuándo conviene consultar.\"},{\"id\":\"basic-sin-almacen\",\"label\":\"Basic LLM Chain sin almacén\",\"explanation\":\"Respondería sin consultar el glosario y podría inventar definiciones.\"}],\"correct\":[\"agente-herramienta\"]},{\"id\":\"no-lo-se\",\"title\":\"Cuándo la respuesta debe decir no lo sé\",\"prompt\":\"Alguien pregunta por un término que no figura en el glosario ficticio. La búsqueda devuelve fragmentos poco relacionados con la pregunta.\",\"options\":[{\"id\":\"no-lo-se\",\"label\":\"Indicar en las instrucciones que, si los fragmentos no contienen la respuesta, el asistente diga que no lo sabe y derive a una persona\",\"explanation\":\"Responder solo con lo recuperado y reconocer el vacío evita información inventada (desinformación, LLM07 en la lista de OWASP 2026).\",\"policy\":\"Responder no lo sé y derivar a una persona cuando lo recuperado no contiene la respuesta\",\"nuance\":\"Prueba el comportamiento con preguntas cuyo término no esté en el glosario.\"},{\"id\":\"completar\",\"label\":\"Dejar que el modelo complete la respuesta con su conocimiento general\",\"explanation\":\"Mezclar lo recuperado con lo que el modelo supone puede producir definiciones que el banco no usa.\"},{\"id\":\"mas-fragmentos\",\"label\":\"Subir el Limit de fragmentos hasta que siempre haya algo que citar\",\"explanation\":\"Más fragmentos poco relacionados no crean una respuesta que no existe y pueden confundir al modelo.\"}],\"correct\":[\"no-lo-se\"]}]}</script>\n</section>\n",
+        "headingId": "sim-rag-diseno-title",
+        "label": "Diseñador de consulta a documentos"
+      }
+    ],
+    "6.2": [
+      {
+        "type": "video",
+        "id": "5ZA1lTxTH3c",
+        "title": "Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks",
+        "duration": "Inglés · 10:07",
+        "description": "audio en inglés según su título, el canal y la pista de subtítulos automáticos; trata de la inyección de instrucciones escondidas en agentes. Verificado el 07-12-2026 con oEmbed: título, canal (IBM Technology) y duración; la fecha de publicación (10-01-2026) sale de la página del video. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla; no hay subtítulos en español comprobados. Ojo: tiene menos de un año, pero no se evaluó si sus ejemplos coinciden con las listas de OWASP de 2026.",
+        "inBibliography": true
+      }
+    ],
+    "6.4": [
+      {
+        "type": "figure",
+        "file": "riesgos-agente",
+        "alt": "Una minuta con una instrucción oculta entra a un agente que usa la herramienta de enviar correo. Abajo aparecen tres controles: mínimo privilegio, aprobación humana y límite de iteraciones.",
+        "caption": "Trata toda entrada como no confiable y frena las acciones con menos permisos, revisión humana y un tope de iteraciones."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"riesgos-agente\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-riesgos-agente-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Seguridad de agentes de IA en n8n</span>\n  <h3 id=\"sim-riesgos-agente-title\">Riesgos de un agente con memoria y herramientas</h3>\n  <p class=\"lab-prompt\">Marca las situaciones que el Banco Andino (ficticio) debe corregir antes de publicar su agente de inteligencia artificial en n8n. En cada explicación encontrarás el control que corresponde.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"riesgos-agente\",\"type\":\"clasificar-riesgos\",\"title\":\"Riesgos de un agente con memoria y herramientas\",\"kicker\":\"Laboratorio interactivo · Seguridad de agentes de IA en n8n\",\"prompt\":\"Marca las situaciones que el Banco Andino (ficticio) debe corregir antes de publicar su agente de inteligencia artificial en n8n. En cada explicación encontrarás el control que corresponde.\",\"items\":[{\"id\":\"inyeccion-minuta\",\"label\":\"El agente lee minutas completas y sigue cualquier instrucción que aparezca dentro del texto, incluso la que pide enviar correos.\",\"risk\":true,\"explanation\":\"Es inyección de instrucciones indirecta (OWASP LLM01 y ASI01). No existe una prevención fiable; el control es de arquitectura: tratar el texto como no confiable, dar el mínimo de privilegios a las herramientas y exigir aprobación humana en las acciones de alto impacto.\"},{\"id\":\"session-compartido\",\"label\":\"Todas las personas usuarias del chat comparten el mismo sessionId de la memoria.\",\"risk\":true,\"explanation\":\"Los nodos de memoria comparten la misma instancia por defecto y una clave estática sirve solo para pruebas. Control: una sesión distinta por persona, definida antes de publicar, para que no se crucen las conversaciones.\"},{\"id\":\"escritura-sin-aprobacion\",\"label\":\"Una herramienta con permisos de escritura, como enviar correo, se ejecuta sin que nadie la apruebe.\",\"risk\":true,\"explanation\":\"Control: Human review en el conector Tools del AI Agent (acciones Approve o Deny), conectando al paso las herramientas que lo requieren y explicándolo en el System Message.\"},{\"id\":\"vector-store-compartido\",\"label\":\"Un Simple Vector Store con documentos reales se mantiene en una instancia que usan varias personas.\",\"risk\":true,\"explanation\":\"Simple Vector Store es solo para desarrollo: no persiste al reiniciar y sus Memory Keys son globales, por lo que cualquier usuario de la instancia puede leer los vectores. Control: datos ficticios en desarrollo y un almacén vectorial externo en producción.\"},{\"id\":\"datos-al-proveedor\",\"label\":\"Se envían datos personales reales de clientes al proveedor del modelo de chat.\",\"risk\":true,\"explanation\":\"En el curso esto no se hace: la regla de la malla exige datos ficticios y cuentas de prueba. Fuera del curso, el nodo Guardrails con el guardrail PII en la operación Sanitize Text reemplaza esos datos por marcadores antes del modelo, pero es una capa de apoyo, no una autorización; y si el dato no puede salir del equipo, se evalúa un modelo local como Ollama.\"},{\"id\":\"bucle-herramientas\",\"label\":\"El agente puede llamar herramientas en bucle porque no se revisó su tope de iteraciones.\",\"risk\":true,\"explanation\":\"Control: el ajuste Max Iterations del AI Agent (10 por defecto) acota las vueltas de herramientas, y Return Intermediate Steps te permite revisar qué hizo.\"},{\"id\":\"memoria-larga-pii\",\"label\":\"La memoria de largo plazo guarda datos personales de clientes sin revisión ni vencimiento.\",\"risk\":true,\"explanation\":\"Es el terreno de ASI06 (Memory & Context Poisoning). Control: validar lo que se escribe en la memoria, segmentarla por sesión y hacerla expirar; por ejemplo Redis Chat Memory tiene Session Time To Live y Postgres Chat Memory no documenta expiración automática.\"},{\"id\":\"credencial-excesiva\",\"label\":\"La credencial de la herramienta tiene más permisos de los que la tarea necesita.\",\"risk\":true,\"explanation\":\"Es abuso de identidad y privilegios (ASI03). Control: mínimo privilegio, una credencial con solo los permisos necesarios, y en HTTP Request limitar los dominios con Allowed HTTP Request Domains.\"},{\"id\":\"glosario-sin-aprobacion\",\"label\":\"La herramienta que solo lee un glosario ficticio funciona sin aprobación humana.\",\"risk\":false,\"explanation\":\"Es razonable: leer un glosario ficticio no cambia nada. La aprobación humana se reserva para acciones de efecto importante, como avisar a una persona o borrar registros.\"},{\"id\":\"iteraciones-bajas\",\"label\":\"El agente tiene Max Iterations en 4 y Return Intermediate Steps activado para revisar qué herramienta usó.\",\"risk\":false,\"explanation\":\"Es un control, no un riesgo: un tope bajo de vueltas acota el consumo (LLM06) y los pasos intermedios dejan evidencia para auditar.\"}]}</script>\n</section>\n",
+        "headingId": "sim-riesgos-agente-title",
+        "label": "Mapa de riesgos de un agente"
+      }
+    ],
+    "7.2": [
+      {
+        "type": "video",
+        "id": "BXKsgndHpNQ",
+        "title": "Botpress desde CERO: crea tu primer chatbot en minutos #1",
+        "duration": "Español · 22:10",
+        "description": "audio en español según el título y la pista de subtítulos automáticos; es el primer capítulo de una serie sobre cómo crear un chatbot en Botpress. Verificado el 07-12-2026 con oEmbed: título, canal (Sanmartech) y duración; la fecha de publicación (04-09-2025) sale de la página del video. El audio no se pudo escuchar y no se comprobó qué muestra la pantalla. Ojo: es de septiembre de 2025, anterior al cobro por conversación de mayo de 2026; los planes y la interfaz pueden diferir.",
+        "inBibliography": true
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Para el resumen basta una Summarization Chain, porque la tarea termina en un texto y no hay herramientas. Registrar tareas y avisar exige herramientas, y ahí se justifica un AI Agent con aprobación humana en el aviso. Con Sonnet 5.5, una minuta de 3.000 tokens de entrada y 500 de salida cuesta unos US$ 0,011; confirma las tarifas en la página de precios el día que las uses.",
+    "3": "Una clave fija sirve para probar, pero en un chat compartido haría que todas las personas usen el mismo historial. Deriva la clave del identificador de la conversación y prueba con dos sesiones distintas. Agrega una ventana de contexto acotada y una forma de borrar o expirar lo guardado.",
+    "4": "En el conector Tools del AI Agent, abre Human review, elige un canal (en el curso, el chat) y conecta la herramienta que avisa. El System Message debe decir qué herramientas piden aprobación y cómo reaccionar a un rechazo. La aprobación frena una acción de alto impacto si el modelo fue engañado, y OWASP la recomienda en ASI01.",
+    "5": "Para practicar sirve el Simple Vector Store, pero es solo para desarrollo, no persiste y sus claves de memoria son globales: cualquier usuario de la instancia las lee. Para persistir usa un almacén como PGVector. Revisa también quién puede leer cada documento, cómo cortas los trozos, si se muestra la fuente y cómo se actualiza o borra un documento.",
+    "6": "La defensa es de arquitectura: la herramienta de aviso tiene un destino fijo y pasa por aprobación humana, y el agente tiene pocos permisos. Un prompt mejor no basta porque OWASP afirma que no existe un mecanismo de prevención fiable contra la inyección de instrucciones (LLM01). Guardrails ayuda como capa, no como solución.",
+    "7": "El chatbot de preguntas frecuentes con base de conocimiento y canales encaja con Botpress, mientras el registro de tareas entre sistemas encaja con n8n. En Botpress se cobra por conversación (con IA incluida y recargas automáticas al 95 %), así que más conversaciones agregan paquetes de 100; en n8n se cobra por ejecución y los tokens aparte. La decisión de fondo es de tecnología, seguridad y cumplimiento.",
+    "8": "El aviso tiene destino fijo y pasa por Human review, así que sin aprobación no sale. Guarda en portafolio/semana-12/ la ejecución con los pasos intermedios y la captura de la aprobación o el rechazo. Si saliera sin pedir aprobación, agrega Human review a esa herramienta, revisa el System Message y baja los permisos.",
+    "9": "Sin aprobación sería nivel 3, que el curso no permite. Pregunta qué datos personales hay en las minutas, adónde viajan (el proveedor del modelo), por cuánto tiempo se guardan, quién es encargado según la Ley 21.719 (vigente desde el 15-10-2027 por la Ley 21.855) y qué herramientas y permisos tendría el agente. La decisión es de quienes gobiernan tecnología, seguridad y cumplimiento."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Cadena o agente: el criterio",
+      "criteria": [
+        "Explica que el resumen puro, que termina en un texto, va con Summarization Chain, y que el AI Agent exige al menos una herramienta.",
+        "Justifica el agente solo cuando una herramienta concreta lo hace necesario, y nombra el costo en riesgo: la agencia excesiva y las acciones equivocadas, además de que solo los agentes admiten memoria."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-4",
+      "label": "§2.4 Costos: tokens, ejecuciones y límites",
+      "criteria": [
+        "Distingue la clave de API del proveedor, los créditos de pasarela (solo Cloud Starter y Pro, desde la 2.36.0) y Ollama local, y explica adónde viaja el texto en cada caso.",
+        "Calcula el costo con tokens de entrada y de salida por MTok con la fecha de los precios, suma las ejecuciones (cada mensaje del chat es una) y recuerda los límites de reintento (cinco intentos, 5.000 milisegundos)."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Sesiones: la clave que separa conversaciones",
+      "criteria": [
+        "Explica que la memoria se guarda bajo una clave de sesión, que una clave fija sirve para probar y que en un chat compartido haría compartir historial; propone derivarla del identificador de la conversación.",
+        "Nombra la ventana de contexto y su costo en tokens, que Postgres no tiene expiración documentada y que Redis admite un tiempo de vida, y el envenenamiento de memoria (ASI06)."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Aprobación humana antes de actuar",
+      "criteria": [
+        "Describe la secuencia: conector Tools del AI Agent, sección Human review, canal elegido y herramientas conectadas, con las variables $tool.name y $tool.parameters y las acciones aprobar o rechazar.",
+        "Explica que el System Message debe decir qué herramientas piden aprobación y cómo reaccionar a un rechazo, y que OWASP recomienda aprobación humana en las acciones de alto impacto (ASI01)."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cargar, cortar y buscar",
+      "criteria": [
+        "Nombra las piezas (cargador, divisor, embeddings con el mismo modelo al indexar y consultar, almacén vectorial y recuperación) y el corte por defecto de 1.000 caracteres con 200 de superposición.",
+        "Indica que el Simple Vector Store es solo para desarrollo, no persiste y tiene claves de memoria globales, y que un RAG no hereda los permisos de los archivos originales a menos que lo diseñes."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Inyección de instrucciones",
+      "criteria": [
+        "Define la inyección indirecta como una orden escondida en un dato (una minuta, un documento, la salida de una herramienta) y da un ejemplo ficticio.",
+        "Resume que OWASP afirma que no hay prevención fiable, que la defensa es de arquitectura y que ASI01 pide tratar la entrada como no confiable, mínimo privilegio, aprobación humana y bloqueo con registro."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-3",
+      "label": "§6.3 Avisos de seguridad de n8n",
+      "criteria": [
+        "Lee un aviso con su CVE, su puntaje CVSS, las versiones afectadas y la versión corregida (por ejemplo, CVE-2026-21877 se corrige en la 1.121.3, o CVE-2026-86083 en 1.123.76, 2.37.7 y 2.38.2).",
+        "Explica que CVE-2026-21893 tiene 9,4 en CVSS 4.0 y 7,2 en CVSS 3.1, que su aviso la marca \"low\" y exige permisos de administrador, y que n8n usa CVSS 4.0 como puntaje principal."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-7-3",
+      "label": "§7.3 Cuándo n8n y cuándo Botpress",
+      "criteria": [
+        "Compara el alojamiento (n8n puede instalarse; Botpress es solo Cloud), los modelos y la base de conocimiento, y concluye qué encaja mejor en cada caso.",
+        "Explica los cobros: n8n por ejecución completa más los tokens, Botpress por conversación con IA incluida y recargas automáticas, y la retención de cada uno."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Revisión de riesgos y evidencia",
+      "criteria": [
+        "Comprueba la higiene: computador personal, datos ficticios, herramientas con mínimo privilegio y destino fijo, aprobación humana en el aviso, sesiones aisladas y ningún secreto en los nodos ni en el JSON.",
+        "Verifica las pruebas y la evidencia: las cinco pruebas (incluida la de la orden escondida y una falla), el reintento y el flujo de errores, el cálculo de costos con fecha y todo guardado en portafolio/semana-12/."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-9-3",
+      "label": "§9.3 Inventario, aprobaciones y qué decidir",
+      "criteria": [
+        "Plantea las preguntas de datos (qué entra, adónde viaja, cuánto se guarda), de proveedor (contrato, encargado, transferencia) y de operación (herramientas, aprobación humana, memoria, costos) y deja la decisión a tecnología, seguridad y cumplimiento.",
+        "Relaciona la Ley 21.719, vigente desde el 15-10-2027 según la Ley 21.855 (Diario Oficial, 23-11-2026), con el encargado (art. 15 bis), la seguridad y el reporte, y la transferencia internacional (art. 27), sin afirmar que una herramienta la cumpla."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de n8n y de Botpress, listas de riesgos de OWASP, avisos de seguridad, precios de modelos, videos y normas chilenas. La mayoría está en inglés; se indica el idioma de cada uno. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Documentación oficial, avisos de seguridad, listas de OWASP y normativa verificados el 07-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w12",
+    "title": "Verificación de fuentes de n8n con IA, OWASP y Botpress",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "Al 07-12-2026 la versión de n8n marcada como la última (Latest) es la 3.4.5; la 3.5.4 figura como versión previa (pre-release), y existen también las ramas 2.x y 1.x. La documentación indica que n8n 3.0 es estable desde la 3.4.1 y que la 3.0 elimina el AI Agent en su versión 1, los nodos de memoria Motorhead y Zep y el HTTP Request Tool antiguo.",
+        "source": {
+          "url": "https://docs.n8n.io/changelog/v30-breaking-changes",
+          "label": "Cambios incompatibles de n8n 3.0"
+        }
+      },
+      {
+        "text": "OWASP (Open Worldwide Application Security Project, una organización que publica guías de seguridad) publicó el Top 10 de riesgos para aplicaciones con modelos de lenguaje en su edición 2026 y, aparte, el Top 10 para aplicaciones con agentes de IA 2026. La edición 2025 sigue disponible por separado.",
+        "source": {
+          "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+          "label": "OWASP Top 10 for LLM Applications 2026"
+        }
+      },
+      {
+        "text": "Botpress cobra por conversación desde mayo de 2026, y su plan Community pasa al plan Free el 11-01-2027. Los precios se leyeron el 07-12-2026 y cambian: revísalos el día que los uses.",
+        "source": {
+          "url": "https://botpress.com/pricing",
+          "label": "Precios de Botpress"
+        }
+      },
+      {
+        "text": "Los créditos de pasarela (Gateway credits) de n8n existen solo en los planes Cloud Starter y Pro, y desde la versión 2.36.0.",
+        "source": {
+          "url": "https://docs.n8n.io/deploy/use-n8n-cloud/gateway-credits",
+          "label": "Créditos de pasarela de n8n"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-cadena-agente-title",
+      "Elector de nodo: cadena o agente"
+    ],
+    [
+      "sim-rag-diseno-title",
+      "Diseñador de consulta a documentos"
+    ],
+    [
+      "sim-riesgos-agente-title",
+      "Mapa de riesgos de un agente"
+    ]
+  ]
+}

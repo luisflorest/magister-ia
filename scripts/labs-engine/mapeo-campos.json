@@ -1,0 +1,19 @@
+{
+  "id": "andino-mapeo-n8n",
+  "type": "mapeo-campos",
+  "title": "Mapea una solicitud recibida por Webhook",
+  "kicker": "Laboratorio interactivo · Edit Fields en n8n",
+  "prompt": "Usa el JSON del Banco Andino (ficticio) para asignar los campos de salida en Edit Fields. Escribe una ruta desde $json o una expresión entre {{ y }}.",
+  "source": {
+    "body": {
+      "solicitud": "caso-demo-alfa",
+      "origen": { "canal": "portal-demo" },
+      "avisos": [{ "tipo": "seguimiento-demo" }]
+    }
+  },
+  "fields": [
+    { "id": "referencia", "label": "referencia", "hint": "Usa la ruta desde $json, sin llaves.", "accepted": "$json.body.solicitud", "explanation": "El identificador ficticio está en solicitud, dentro de body. La ruta esperada es $json.body.solicitud." },
+    { "id": "canal", "label": "canal_origen", "hint": "Busca el canal dentro del objeto origen.", "accepted": ["$json.body.origen.canal", "{{ $json.body.origen.canal }}"], "explanation": "El campo canal está en origen. Una ruta aceptada es $json.body.origen.canal." },
+    { "id": "aviso", "label": "tipo_aviso", "hint": "Usa el primer elemento del arreglo avisos.", "accepted": ["$json.body.avisos[0].tipo", "{{ $json.body.avisos[0].tipo }}"], "explanation": "El índice inicial del arreglo es 0. Una ruta aceptada es $json.body.avisos[0].tipo." }
+  ]
+}

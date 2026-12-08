@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" role="img" aria-labelledby="t-x12 d-x12">
+  <title id="t-x12">Riesgos del agente con IA y sus controles</title>
+  <desc id="d-x12">Una minuta con una instrucción oculta entra a un agente que usa una herramienta de enviar correo. Abajo, tres controles frenan el efecto: mínimo privilegio, aprobación humana y límite de iteraciones.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 42px Georgia, "Times New Roman", serif; }
+      .label { font-size: 26px; }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .ctrl { font-size: 20px; }
+      .hint { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="600" rx="16"/>
+
+  <text class="kicker" x="44" y="52">SEMANA 12 · RIESGOS</text>
+  <text class="heading" x="44" y="104">Riesgos del agente</text>
+  <text class="sub" x="44" y="140">La minuta puede traer una orden escondida.</text>
+
+  <path class="branch" d="M 288 264 H 332" marker-end="url(#fail)"/>
+  <path class="track" d="M 584 264 H 628" marker-end="url(#next)"/>
+
+  <rect class="warning" x="44" y="180" width="240" height="168" rx="14"/>
+  <rect class="icon" x="139" y="192" width="50" height="52" rx="4"/>
+  <path class="icon" d="M 149 206 H 179 M 149 218 H 179"/>
+  <rect class="rust" x="141" y="228" width="46" height="10" rx="2"/>
+  <text class="label on-warm" x="164" y="278" text-anchor="middle">Minuta</text>
+  <text class="sub" x="164" y="310" text-anchor="middle">instrucción oculta</text>
+
+  <rect class="card" x="340" y="180" width="240" height="168" rx="14"/>
+  <rect class="icon" x="446" y="196" width="36" height="30" rx="6"/>
+  <path class="icon" d="M 464 196 V 190"/>
+  <path class="icon" d="M 455 208 H 459 M 465 208 H 469"/>
+  <text class="label" x="460" y="278" text-anchor="middle">Agente</text>
+  <text class="sub" x="460" y="310" text-anchor="middle">razona y decide</text>
+
+  <rect class="warning" x="636" y="180" width="240" height="168" rx="14"/>
+  <rect class="icon" x="735" y="198" width="58" height="40" rx="4"/>
+  <path class="icon" d="M 735 202 L 764 224 L 793 202"/>
+  <text class="label on-warm" x="756" y="278" text-anchor="middle">Enviar correo</text>
+  <text class="sub" x="756" y="310" text-anchor="middle">efecto real</text>
+
+  <text class="kicker" x="44" y="386">TRES CONTROLES</text>
+
+  <rect class="card" x="44" y="402" width="264" height="138" rx="14"/>
+  <circle class="icon" cx="170" cy="430" r="9"/>
+  <path class="icon" d="M 177 430 H 200 M 190 430 V 438"/>
+  <text class="ctrl" x="176" y="474" text-anchor="middle">Mínimo privilegio</text>
+  <text class="hint" x="176" y="504" text-anchor="middle">solo lo necesario</text>
+
+  <rect class="card" x="338" y="402" width="264" height="138" rx="14"/>
+  <circle class="icon" cx="470" cy="426" r="11"/>
+  <path class="icon" d="M 452 448 A 18 12 0 0 1 488 448"/>
+  <text class="ctrl" x="470" y="474" text-anchor="middle">Aprobación humana</text>
+  <text class="hint" x="470" y="504" text-anchor="middle">Human review</text>
+
+  <rect class="card" x="632" y="402" width="264" height="138" rx="14"/>
+  <path class="icon" d="M 760 428 A 14 14 0 1 1 774 442"/>
+  <path class="icon" d="M 760 428 L 755 436 M 760 428 L 768 432"/>
+  <text class="ctrl" x="764" y="474" text-anchor="middle">Límite de iteraciones</text>
+  <text class="hint" x="764" y="504" text-anchor="middle">máximo de vueltas</text>
+
+  <text class="foot" x="44" y="574">Menos permisos, revisión humana y un tope de vueltas reducen el daño.</text>
+</svg>

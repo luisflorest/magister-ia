@@ -1,0 +1,26 @@
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="webhook-config" aria-labelledby="sim-webhook-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Configurador de webhook de n8n</span>
+  <h3 id="sim-webhook-title">Configura el nodo Webhook en seis casos</h3>
+  <p class="lab-prompt">Para cada caso del Banco Andino ficticio, elige la dirección web (URL, localizador uniforme de recursos), el método del protocolo de transferencia de hipertexto (HTTP), la autenticación, el modo de respuesta y si hay que publicar el flujo (la documentación actual de n8n dice «publicar», publish, donde la interfaz antigua decía «activar»). En autenticación, Header significa encabezado y JWT corresponde a JSON Web Token, un token web en formato JSON (notación de objetos de JavaScript).</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <div data-webhook-casos style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+  <fieldset data-webhook-riesgos style="min-width:0; margin:0 0 1rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <legend>Resumen final · Riesgos del borrador</legend>
+    <p style="margin:0 0 0.5rem;">Marca los riesgos del borrador ficticio. Se compartió una dirección de prueba como si fuera definitiva, con una clave en la propia dirección. El nodo acepta solicitudes de cualquiera y alguien propone probarlo con datos personales de clientes reales.</p>
+    <label style="display:block;"><input type="checkbox" value="sin-autenticacion"> URL sin autenticación</label>
+    <label style="display:block;"><input type="checkbox" value="secreto-url"> Secreto en la URL</label>
+    <label style="display:block;"><input type="checkbox" value="prueba-en-produccion"> URL de prueba usada en producción</label>
+    <label style="display:block;"><input type="checkbox" value="datos-reales"> Datos personales reales</label>
+  </fieldset>
+  <p data-webhook-score style="margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);"></p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-webhook-check style="max-width:100%; white-space:normal;">Revisar respuestas</button>
+    <button type="button" class="btn-secondary" data-webhook-reset style="max-width:100%; white-space:normal;">Reiniciar respuestas</button>
+    <button type="button" class="btn-primary" data-webhook-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-webhook-feedback role="status" aria-live="polite" aria-atomic="true" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-webhook-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo en Markdown</summary>
+    <pre data-webhook-trace tabindex="0" aria-label="Resultado del laboratorio en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>

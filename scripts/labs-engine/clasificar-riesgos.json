@@ -1,0 +1,13 @@
+{
+  "id": "andino-riesgos-n8n",
+  "type": "clasificar-riesgos",
+  "title": "Identifica riesgos antes de publicar un flujo",
+  "kicker": "Laboratorio interactivo · Checklist de n8n",
+  "prompt": "Marca las situaciones que el Banco Andino (ficticio) debe corregir antes de publicar su flujo en n8n.",
+  "items": [
+    { "id": "dato-personal", "label": "Copiar el contenido completo de las solicitudes al canal de alertas.", "risk": true, "explanation": "La alerta debería incluir solo los datos necesarios para diagnosticar la falla." },
+    { "id": "validacion", "label": "Validar los campos obligatorios antes de escribir en el sistema de destino.", "risk": false, "explanation": "La validación permite derivar registros incompletos sin generar una escritura." },
+    { "id": "duplicados", "label": "Reintentar la creación de un caso tras un corte sin consultar si ya existe.", "risk": true, "explanation": "La escritura anterior pudo completarse antes del corte y un segundo intento podría duplicarla." },
+    { "id": "alerta", "label": "Registrar el identificador ficticio de la ejecución y el nodo que falló.", "risk": false, "explanation": "Esos datos permiten ubicar la ejecución al revisar el problema." }
+  ]
+}

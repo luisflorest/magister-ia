@@ -1,0 +1,69 @@
+{
+  "id": "riesgos-agente",
+  "type": "clasificar-riesgos",
+  "title": "Riesgos de un agente con memoria y herramientas",
+  "kicker": "Laboratorio interactivo · Seguridad de agentes de IA en n8n",
+  "prompt": "Marca las situaciones que el Banco Andino (ficticio) debe corregir antes de publicar su agente de inteligencia artificial en n8n. En cada explicación encontrarás el control que corresponde.",
+  "items": [
+    {
+      "id": "inyeccion-minuta",
+      "label": "El agente lee minutas completas y sigue cualquier instrucción que aparezca dentro del texto, incluso la que pide enviar correos.",
+      "risk": true,
+      "explanation": "Es inyección de instrucciones indirecta (OWASP LLM01 y ASI01). No existe una prevención fiable; el control es de arquitectura: tratar el texto como no confiable, dar el mínimo de privilegios a las herramientas y exigir aprobación humana en las acciones de alto impacto."
+    },
+    {
+      "id": "session-compartido",
+      "label": "Todas las personas usuarias del chat comparten el mismo sessionId de la memoria.",
+      "risk": true,
+      "explanation": "Los nodos de memoria comparten la misma instancia por defecto y una clave estática sirve solo para pruebas. Control: una sesión distinta por persona, definida antes de publicar, para que no se crucen las conversaciones."
+    },
+    {
+      "id": "escritura-sin-aprobacion",
+      "label": "Una herramienta con permisos de escritura, como enviar correo, se ejecuta sin que nadie la apruebe.",
+      "risk": true,
+      "explanation": "Control: Human review en el conector Tools del AI Agent (acciones Approve o Deny), conectando al paso las herramientas que lo requieren y explicándolo en el System Message."
+    },
+    {
+      "id": "vector-store-compartido",
+      "label": "Un Simple Vector Store con documentos reales se mantiene en una instancia que usan varias personas.",
+      "risk": true,
+      "explanation": "Simple Vector Store es solo para desarrollo: no persiste al reiniciar y sus Memory Keys son globales, por lo que cualquier usuario de la instancia puede leer los vectores. Control: datos ficticios en desarrollo y un almacén vectorial externo en producción."
+    },
+    {
+      "id": "datos-al-proveedor",
+      "label": "Se envían datos personales reales de clientes al proveedor del modelo de chat.",
+      "risk": true,
+      "explanation": "En el curso esto no se hace: la regla de la malla exige datos ficticios y cuentas de prueba. Fuera del curso, el nodo Guardrails con el guardrail PII en la operación Sanitize Text reemplaza esos datos por marcadores antes del modelo, pero es una capa de apoyo, no una autorización; y si el dato no puede salir del equipo, se evalúa un modelo local como Ollama."
+    },
+    {
+      "id": "bucle-herramientas",
+      "label": "El agente puede llamar herramientas en bucle porque no se revisó su tope de iteraciones.",
+      "risk": true,
+      "explanation": "Control: el ajuste Max Iterations del AI Agent (10 por defecto) acota las vueltas de herramientas, y Return Intermediate Steps te permite revisar qué hizo."
+    },
+    {
+      "id": "memoria-larga-pii",
+      "label": "La memoria de largo plazo guarda datos personales de clientes sin revisión ni vencimiento.",
+      "risk": true,
+      "explanation": "Es el terreno de ASI06 (Memory & Context Poisoning). Control: validar lo que se escribe en la memoria, segmentarla por sesión y hacerla expirar; por ejemplo Redis Chat Memory tiene Session Time To Live y Postgres Chat Memory no documenta expiración automática."
+    },
+    {
+      "id": "credencial-excesiva",
+      "label": "La credencial de la herramienta tiene más permisos de los que la tarea necesita.",
+      "risk": true,
+      "explanation": "Es abuso de identidad y privilegios (ASI03). Control: mínimo privilegio, una credencial con solo los permisos necesarios, y en HTTP Request limitar los dominios con Allowed HTTP Request Domains."
+    },
+    {
+      "id": "glosario-sin-aprobacion",
+      "label": "La herramienta que solo lee un glosario ficticio funciona sin aprobación humana.",
+      "risk": false,
+      "explanation": "Es razonable: leer un glosario ficticio no cambia nada. La aprobación humana se reserva para acciones de efecto importante, como avisar a una persona o borrar registros."
+    },
+    {
+      "id": "iteraciones-bajas",
+      "label": "El agente tiene Max Iterations en 4 y Return Intermediate Steps activado para revisar qué herramienta usó.",
+      "risk": false,
+      "explanation": "Es un control, no un riesgo: un tope bajo de vueltas acota el consumo (LLM06) y los pasos intermedios dejan evidencia para auditar."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="items-lector" aria-labelledby="sim-items-title" style="min-width:0;">
+  <span class="lab-kicker">Laboratorio interactivo · Lector de ítems y expresiones de n8n</span>
+  <h3 id="sim-items-title">Lee los ítems de un nodo y resuelve expresiones</h3>
+  <p class="lab-prompt">En n8n, los datos viajan entre nodos como una lista de ítems. Cada ítem tiene un objeto <code>json</code>, en notación de objetos de JavaScript (JSON), y puede incluir <code>binary</code> para datos binarios. En la salida del nodo Webhook, lo que envió el emisor queda dentro de <code>body</code> (por eso se lee con <code>$json.body.…</code>). Revisa tres solicitudes de Banco Andino (ficticio), prueba expresiones y elige qué dato usar en cada campo de destino.</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+
+  <h4 id="items-source-title" style="margin:0 0 0.5rem;">Salida de ejemplo del nodo Webhook</h4>
+  <pre data-items-source tabindex="0" aria-labelledby="items-source-title" style="margin:0 0 1rem; padding:0.75rem; min-width:0; max-height:22rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem;"></pre>
+
+  <h4 style="margin:0 0 0.5rem;">Consultar una expresión</h4>
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="items-item" style="display:block; font-weight:650;">Ítem que quieres consultar</label>
+    <select id="items-item" data-items-item style="display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; min-block-size:2.5rem; margin:0.15rem 0 0.75rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font:inherit;"></select>
+    <label for="items-expression" style="display:block; font-weight:650;">Expresión</label>
+    <p id="items-expression-hint" style="margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;">Este laboratorio admite solo <code>{{ $json.ruta }}</code> y <code>{{ $('Nombre').item.json.ruta }}</code>. Separa las claves con puntos y usa índices entre corchetes, desde 0. En el ejemplo, la referencia a Webhook lee el ítem de origen correspondiente al ítem seleccionado.</p>
+    <p style="margin:0 0 0.5rem; min-width:0; overflow-wrap:anywhere;">Prueba <code>{{ $json.body.cliente.correo }}</code>, <code>{{ $json.body.productos[0].nombre }}</code> o <code>{{ $('Webhook').item.json.body.id }}</code>. Para ver qué pasa cuando falta un campo, consulta <code>{{ $json.body.cliente.canalPreferido }}</code> en el ítem de Camila y después cambia de ítem.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;">
+      <input type="text" id="items-expression" data-items-expression maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="items-expression-hint items-result" style="flex:1 1 14rem; box-sizing:border-box; max-inline-size:100%; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;">
+      <button type="button" class="btn-primary" data-items-resolve>Resolver</button>
+    </div>
+    <p id="items-result" data-items-result style="margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);"></p>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Mini-desafío de mapeo · Edit Fields</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Escribe la expresión que entrega el dato de cada campo de destino. La revisión usa los tres ítems originales.</p>
+  <div data-items-map style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+
+  <h4 style="margin:0 0 0.5rem;">Preguntas de concepto</h4>
+  <div data-items-concepts style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;"></div>
+  <p data-items-score style="margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;"></p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-items-check>Revisar respuestas</button>
+    <button type="button" class="btn-primary" data-items-copy>Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-items-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-items-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo (copiable)</summary>
+    <pre data-items-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>

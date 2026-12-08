@@ -1,0 +1,231 @@
+{
+  "id": "cadena-agente",
+  "type": "escenarios-eleccion",
+  "title": "Elige el nodo raíz de n8n para cada caso",
+  "kicker": "Laboratorio interactivo · Cadenas y agentes de IA en n8n",
+  "prompt": "Elige, para cada caso del Banco Andino (ficticio), el nodo raíz de n8n que resuelve la tarea con la menor complejidad. Luego revisa la política resultante y compara las alternativas.",
+  "scenarios": [
+    {
+      "id": "resumir-minutas",
+      "title": "Resumir minutas de comité",
+      "prompt": "El equipo ficticio recibe cada semana la transcripción de una minuta de comité y necesita un resumen breve. No hay que consultar sistemas ni tomar decisiones; solo condensar el texto.",
+      "options": [
+        {
+          "id": "resumen",
+          "label": "Summarization Chain",
+          "explanation": "Está hecha para condensar texto y no exige herramientas ni memoria.",
+          "policy": "Summarization Chain para condensar la minuta",
+          "nuance": "Si la minuta es larga, el nodo la corta en trozos y el método Map Reduce (el recomendado por la documentación) la resume por partes."
+        },
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain",
+          "explanation": "Podría redactar un resumen con un prompt, pero la Summarization Chain ya trae el manejo de textos largos y el método de resumen."
+        },
+        {
+          "id": "extractor",
+          "label": "Information Extractor",
+          "explanation": "Extrae campos definidos por un esquema; aquí se necesita un texto resumido, no campos."
+        },
+        {
+          "id": "clasificador",
+          "label": "Text Classifier",
+          "explanation": "Asigna categorías; no genera un resumen."
+        },
+        {
+          "id": "agente",
+          "label": "AI Agent",
+          "explanation": "Exige conectar al menos una herramienta que esta tarea no necesita; agrega complejidad y riesgo sin beneficio."
+        }
+      ],
+      "correct": [
+        "resumen"
+      ]
+    },
+    {
+      "id": "extraer-acuerdos",
+      "title": "Extraer acuerdos y responsables",
+      "prompt": "De cada minuta ficticia hay que obtener una lista con el acuerdo, la persona responsable y el plazo, en un formato fijo que luego usarán los nodos siguientes.",
+      "options": [
+        {
+          "id": "extractor",
+          "label": "Information Extractor",
+          "explanation": "Devuelve datos estructurados según un esquema que defines, por ejemplo con descripciones de atributos o un JSON de ejemplo.",
+          "policy": "Information Extractor con un esquema de acuerdo, responsable y plazo",
+          "nuance": "Define el esquema con cuidado: con Generate From JSON Example todos los campos son obligatorios."
+        },
+        {
+          "id": "resumen",
+          "label": "Summarization Chain",
+          "explanation": "Entrega un resumen en texto libre, difícil de usar como datos de entrada para otros nodos."
+        },
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain",
+          "explanation": "Podría pedir un formato en el prompt, pero el Information Extractor está diseñado para obtener un esquema definido."
+        },
+        {
+          "id": "clasificador",
+          "label": "Text Classifier",
+          "explanation": "Clasifica en categorías; no extrae campos como responsable o plazo."
+        },
+        {
+          "id": "agente",
+          "label": "AI Agent",
+          "explanation": "No hay decisiones ni herramientas que justifiquen un agente."
+        }
+      ],
+      "correct": [
+        "extractor"
+      ]
+    },
+    {
+      "id": "clasificar-solicitudes",
+      "title": "Clasificar solicitudes entrantes",
+      "prompt": "Llegan solicitudes ficticias de clientes y cada una debe ir a una de tres rutas: reclamo, consulta o felicitación. Algunas no encajan en ninguna.",
+      "options": [
+        {
+          "id": "clasificador",
+          "label": "Text Classifier",
+          "explanation": "Asigna cada texto a las categorías que defines, con nombre y descripción, y ofrece ramas de salida por categoría.",
+          "policy": "Text Classifier con categorías descritas y rama Other",
+          "nuance": "Con When No Clear Match en Output on Extra 'Other' Branch, los casos ambiguos no se pierden: pasan a revisión."
+        },
+        {
+          "id": "extractor",
+          "label": "Information Extractor",
+          "explanation": "Obtiene campos de un texto; no enruta la solicitud según una categoría."
+        },
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain",
+          "explanation": "Podría devolver una etiqueta como texto, pero tendrías que validar la salida y armar la ramificación tú mismo."
+        },
+        {
+          "id": "resumen",
+          "label": "Summarization Chain",
+          "explanation": "Resume el texto y no decide la ruta."
+        },
+        {
+          "id": "agente",
+          "label": "AI Agent",
+          "explanation": "Clasificar no requiere herramientas ni iteraciones; un agente agrega costo y variabilidad."
+        }
+      ],
+      "correct": [
+        "clasificador"
+      ]
+    },
+    {
+      "id": "consultar-glosario",
+      "title": "Consultar un glosario interno",
+      "prompt": "Una persona del equipo chatea con un asistente que debe buscar términos en un glosario ficticio guardado en un almacén vectorial y responder según lo que encuentre, con una conversación de varios mensajes.",
+      "options": [
+        {
+          "id": "agente",
+          "label": "AI Agent con una herramienta de consulta al glosario",
+          "explanation": "El agente decide cuándo consultar la herramienta y puede usar memoria para sostener la conversación; las cadenas no usan memoria.",
+          "policy": "AI Agent con la herramienta de consulta y memoria con sesión por persona",
+          "nuance": "En una instancia compartida, usa solo datos ficticios con Simple Vector Store: sus Memory Keys son globales."
+        },
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain",
+          "explanation": "Un solo paso de modelo no consulta el almacén ni recuerda la conversación."
+        },
+        {
+          "id": "resumen",
+          "label": "Summarization Chain",
+          "explanation": "Condensa texto de entrada y no busca términos en un almacén."
+        },
+        {
+          "id": "extractor",
+          "label": "Information Extractor",
+          "explanation": "Extrae campos de un texto dado, no consulta un glosario."
+        },
+        {
+          "id": "clasificador",
+          "label": "Text Classifier",
+          "explanation": "Solo asigna categorías; no responde preguntas."
+        }
+      ],
+      "correct": [
+        "agente"
+      ]
+    },
+    {
+      "id": "correo-acuerdos",
+      "title": "Enviar por correo los acuerdos de la minuta",
+      "prompt": "Después de la reunión ficticia, el asistente debe enviar por correo la lista de acuerdos a las personas responsables. Un error o un texto manipulado dentro de la minuta no debe terminar en un correo ya enviado.",
+      "options": [
+        {
+          "id": "agente",
+          "label": "AI Agent con la herramienta de correo y revisión humana (Human review)",
+          "explanation": "Enviar es una acción con efecto externo. En el AI Agent puedes pedir aprobación humana antes de que se ejecute la herramienta, con las acciones Approve o Deny.",
+          "policy": "AI Agent con Human review en la herramienta de correo",
+          "nuance": "Describe en el System Message qué herramientas piden aprobación y cómo reaccionar si la persona rechaza."
+        },
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain y un nodo de correo en secuencia",
+          "explanation": "Enviaría el texto generado sin pausa; nadie revisa el correo antes de salir."
+        },
+        {
+          "id": "extractor",
+          "label": "Information Extractor y envío automático",
+          "explanation": "Estructura los datos, pero no incluye ninguna aprobación antes de enviar."
+        },
+        {
+          "id": "resumen",
+          "label": "Summarization Chain y envío automático",
+          "explanation": "Resume y deja el envío sin control humano."
+        },
+        {
+          "id": "clasificador",
+          "label": "Text Classifier y envío automático",
+          "explanation": "Clasifica, pero tampoco agrega aprobación humana."
+        }
+      ],
+      "correct": [
+        "agente"
+      ]
+    },
+    {
+      "id": "tarea-un-paso",
+      "title": "Reescribir un aviso con tono cercano",
+      "prompt": "El equipo ficticio quiere que un aviso interno quede con un tono más cercano. Basta una instrucción y un texto de entrada; no se consulta nada más.",
+      "options": [
+        {
+          "id": "basic",
+          "label": "Basic LLM Chain",
+          "explanation": "Una sola llamada al modelo con un prompt cumple la tarea sin herramientas ni memoria.",
+          "policy": "Basic LLM Chain con un prompt de reescritura",
+          "nuance": "Puedes fijar el tono con un mensaje de sistema en Chat Messages."
+        },
+        {
+          "id": "agente",
+          "label": "AI Agent",
+          "explanation": "Exige al menos una herramienta conectada y puede iterar hasta Max Iterations; es más de lo que la tarea requiere."
+        },
+        {
+          "id": "resumen",
+          "label": "Summarization Chain",
+          "explanation": "Condensa texto; aquí no se busca acortar sino reescribir."
+        },
+        {
+          "id": "extractor",
+          "label": "Information Extractor",
+          "explanation": "Entrega datos estructurados, no un texto nuevo."
+        },
+        {
+          "id": "clasificador",
+          "label": "Text Classifier",
+          "explanation": "Asigna categorías y no reescribe."
+        }
+      ],
+      "correct": [
+        "basic"
+      ]
+    }
+  ]
+}
