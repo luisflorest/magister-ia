@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 760" role="img" aria-labelledby="t-f13 d-f13">
+  <title id="t-f13">Flujo de aprobación en Power Automate</title>
+  <desc id="d-f13">Microsoft Forms recibe una respuesta nueva, SharePoint crea un elemento y Aprobaciones espera a aprobar o rechazar con una tarjeta de espera marcada; luego la condición envía un aviso por Outlook o Teams.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .wait { fill: var(--warm); stroke: var(--rust); stroke-width: 2; stroke-dasharray: 7 5; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 38px Georgia, "Times New Roman", serif; }
+      .label { font-size: 25px; }
+      .chip { font-size: 22px; }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .tag { font-size: 19px; }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+      .on-dark-sub { font-size: 19px; font-weight: 400; fill: var(--mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="760" rx="16"/>
+
+  <text class="kicker" x="36" y="48">SEMANA 13 · FLUJO DE APROBACIÓN</text>
+  <text class="heading" x="36" y="94">De Forms al aviso</text>
+  <text class="sub" x="36" y="128">El flujo se detiene hasta recibir una respuesta.</text>
+
+  <path class="track" d="M 212 238 V 270" marker-end="url(#next)"/>
+  <path class="track" d="M 212 358 V 390" marker-end="url(#next)"/>
+  <path class="track" d="M 212 492 V 524" marker-end="url(#next)"/>
+  <path class="track" d="M 182 612 V 646" marker-end="url(#next)"/>
+  <path class="branch" d="M 388 571 H 500 V 646" marker-end="url(#fail)"/>
+  <path class="branch" d="M 388 444 H 424"/>
+  <circle class="rust" cx="388" cy="444" r="5"/>
+
+  <rect class="start" x="36" y="156" width="352" height="82" rx="12"/>
+  <rect class="icon" x="56" y="177" width="34" height="38" rx="5"/>
+  <path class="icon" d="M 64 190 H 82 M 64 201 H 78"/>
+  <text class="label on-teal" x="106" y="193">Forms</text>
+  <text class="sub" x="106" y="222">respuesta nueva</text>
+
+  <rect class="card" x="36" y="276" width="352" height="82" rx="12"/>
+  <rect class="icon" x="56" y="298" width="34" height="36" rx="5"/>
+  <path class="icon" d="M 64 310 H 82 M 64 322 H 82"/>
+  <text class="label" x="106" y="313">SharePoint</text>
+  <text class="sub" x="106" y="342">crear elemento</text>
+
+  <rect class="warning" x="36" y="396" width="352" height="96" rx="12"/>
+  <circle class="icon" cx="73" cy="444" r="17"/>
+  <path class="icon" d="M 65 444 L 71 450 L 82 438"/>
+  <text class="label on-warm" x="106" y="434">Aprobaciones</text>
+  <text class="sub" x="106" y="468">aprobar o rechazar</text>
+
+  <rect class="wait" x="424" y="396" width="220" height="96" rx="12"/>
+  <circle class="icon" cx="456" cy="432" r="14"/>
+  <path class="icon" d="M 456 424 V 432 L 463 436"/>
+  <text class="chip on-warm" x="480" y="439">En espera</text>
+  <text class="sub-sm" x="444" y="472">pausa el flujo</text>
+
+  <rect class="panel" x="36" y="530" width="352" height="82" rx="12"/>
+  <path class="icon" d="M 73 553 L 91 571 L 73 589 L 55 571 Z"/>
+  <text class="label" x="106" y="567">Condición</text>
+  <text class="sub" x="106" y="596">¿fue aprobada?</text>
+
+  <text class="tag on-teal" x="196" y="636">Sí</text>
+  <text class="tag on-warm" x="434" y="559">No</text>
+
+  <rect class="bar" x="36" y="652" width="292" height="82" rx="12"/>
+  <text class="label on-dark" x="56" y="689">Outlook o Teams</text>
+  <text class="on-dark-sub" x="56" y="718">aviso de aprobación</text>
+
+  <rect class="warning" x="356" y="652" width="288" height="82" rx="12"/>
+  <text class="label on-warm" x="376" y="689">Outlook o Teams</text>
+  <text class="sub" x="376" y="718">aviso de rechazo</text>
+</svg>

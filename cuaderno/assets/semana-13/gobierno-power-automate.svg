@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 630" role="img" aria-labelledby="t-g13 d-g13">
+  <title id="t-g13">Gobierno, conexiones y política DLP en Power Automate</title>
+  <desc id="d-g13">Dentro de un entorno conviven el flujo, las conexiones del propietario y un copropietario. Abajo, la política DLP clasifica conectores en tres grupos: negocio, no negocio y bloqueado.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 42px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .title-lg { font-size: 28px; }
+      .sub { font-size: 19px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 19px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="630" rx="16"/>
+
+  <text class="kicker" x="44" y="48">SEMANA 13 · GOBIERNO Y DLP</text>
+  <text class="heading" x="44" y="96">Entorno, conexiones y DLP</text>
+
+  <rect class="panel" x="44" y="124" width="832" height="464" rx="16"/>
+  <text class="kicker" x="68" y="158">ENTORNO (ENVIRONMENT)</text>
+
+  <path class="track" d="M 324 246 H 354" marker-end="url(#next)"/>
+  <path class="track" d="M 596 246 H 566" marker-end="url(#next)"/>
+  <path class="track" d="M 460 314 V 352" marker-end="url(#next)"/>
+
+  <rect class="card" x="68" y="178" width="256" height="136" rx="14"/>
+  <circle class="icon" cx="102" cy="212" r="9"/>
+  <path class="icon" d="M 109 218 L 122 231 M 116 225 L 122 219"/>
+  <text class="label" x="210" y="224" text-anchor="middle">Conexiones</text>
+  <text class="sub" x="196" y="258" text-anchor="middle">del propietario</text>
+  <text class="sub-sm" x="196" y="288" text-anchor="middle">credenciales activas</text>
+
+  <rect class="start" x="360" y="178" width="200" height="136" rx="14"/>
+  <text class="title-lg on-teal" x="460" y="226" text-anchor="middle">Flujo</text>
+  <text class="sub" x="460" y="260" text-anchor="middle">Power Automate</text>
+  <text class="sub-sm on-teal" x="460" y="290" text-anchor="middle">usa conectores</text>
+
+  <rect class="card" x="596" y="178" width="256" height="136" rx="14"/>
+  <circle class="icon" cx="622" cy="208" r="8"/>
+  <path class="icon" d="M 609 228 A 13 9 0 0 1 635 228"/>
+  <text class="label" x="742" y="224" text-anchor="middle">Copropietario</text>
+  <text class="sub" x="724" y="258" text-anchor="middle">edita y respalda</text>
+  <text class="sub-sm" x="724" y="288" text-anchor="middle">sin perder el flujo</text>
+
+  <rect class="card" x="68" y="358" width="784" height="208" rx="14"/>
+  <text class="kicker" x="88" y="392">POLÍTICA DLP (TRES GRUPOS)</text>
+
+  <rect class="start" x="88" y="410" width="232" height="136" rx="12"/>
+  <text class="label on-teal" x="204" y="448" text-anchor="middle">Negocio</text>
+  <text class="sub-sm" x="204" y="482" text-anchor="middle">SharePoint, Outlook</text>
+  <text class="sub-sm on-teal" x="204" y="514" text-anchor="middle">pueden combinarse</text>
+
+  <rect class="panel" x="344" y="410" width="232" height="136" rx="12"/>
+  <text class="label" x="460" y="448" text-anchor="middle">No negocio</text>
+  <text class="sub-sm" x="460" y="482" text-anchor="middle">conectores externos</text>
+  <text class="sub-sm" x="460" y="514" text-anchor="middle">aislados de Negocio</text>
+
+  <rect class="warning" x="600" y="410" width="232" height="136" rx="12"/>
+  <text class="label on-warm" x="716" y="448" text-anchor="middle">Bloqueado</text>
+  <text class="sub-sm" x="716" y="482" text-anchor="middle">uso prohibido</text>
+  <text class="sub-sm on-warm" x="716" y="514" text-anchor="middle">no se puede usar</text>
+
+  <text class="foot" x="44" y="614">La DLP separa conectores por grupo y el copropietario da continuidad.</text>
+</svg>

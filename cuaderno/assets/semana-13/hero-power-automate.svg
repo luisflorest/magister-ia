@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h13 d-h13">
+  <title id="t-h13">Power Automate I con Microsoft 365</title>
+  <desc id="d-h13">Un formulario dispara un flujo que guarda en una lista, pide una aprobación y envía un aviso; abajo un reloj marca la espera y un candado muestra los permisos y la política DLP.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .track, .guide, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .guide { stroke: var(--rule); }
+      .icon { stroke: var(--ink); }
+      .icon-light {
+        fill: none;
+        stroke: var(--bright-mint);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .kicker-sm { font-size: 20px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .heading { font: 700 44px Georgia, "Times New Roman", serif; }
+      .label { font-size: 28px; }
+      .chip { font-size: 22px; }
+      .sub { font-size: 20px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+      .on-dark-sub { font-size: 18px; font-weight: 400; fill: var(--mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+
+  <text class="kicker" x="44" y="56">SEMANA 13 · POWER AUTOMATE I</text>
+  <text class="heading" x="44" y="106">Flujos con Microsoft 365</text>
+
+  <path class="track" d="M 288 220 H 332" marker-end="url(#next)"/>
+  <path class="track" d="M 584 220 H 628" marker-end="url(#next)"/>
+  <path class="track" d="M 756 298 V 354" marker-end="url(#next)"/>
+
+  <rect class="start" x="44" y="142" width="240" height="154" rx="14"/>
+  <rect class="card" x="340" y="142" width="240" height="154" rx="14"/>
+  <rect class="warning" x="636" y="142" width="240" height="154" rx="14"/>
+
+  <rect class="icon" x="142" y="162" width="44" height="48" rx="6"/>
+  <path class="icon" d="M 152 178 H 176 M 152 190 H 176 M 152 200 H 168"/>
+
+  <rect class="icon" x="436" y="164" width="48" height="44" rx="6"/>
+  <path class="icon" d="M 446 178 H 474 M 446 190 H 474 M 446 200 H 474"/>
+
+  <circle class="icon" cx="756" cy="186" r="20"/>
+  <path class="icon" d="M 746 186 L 753 193 L 767 179"/>
+
+  <text class="label on-teal" x="164" y="246" text-anchor="middle">Formulario</text>
+  <text class="sub" x="164" y="280" text-anchor="middle">dispara el flujo</text>
+
+  <text class="label" x="460" y="246" text-anchor="middle">Lista</text>
+  <text class="sub" x="460" y="280" text-anchor="middle">crea el elemento</text>
+
+  <text class="label on-warm" x="756" y="246" text-anchor="middle">Aprobación</text>
+  <text class="sub" x="756" y="280" text-anchor="middle">espera decisión</text>
+
+  <rect class="panel" x="44" y="330" width="536" height="146" rx="14"/>
+  <text class="kicker-sm" x="64" y="362">CONTROL Y RESGUARDO</text>
+
+  <rect class="card" x="64" y="378" width="240" height="82" rx="12"/>
+  <circle class="icon" cx="94" cy="419" r="16"/>
+  <path class="icon" d="M 94 410 V 419 L 101 423"/>
+  <text class="chip" x="122" y="414">Espera</text>
+  <text class="sub-sm" x="122" y="442">plazo y pausa</text>
+
+  <rect class="card" x="320" y="378" width="240" height="82" rx="12"/>
+  <path class="icon" d="M 342 414 V 407 A 9 9 0 0 1 360 407 V 414"/>
+  <rect class="bar" x="338" y="414" width="26" height="20" rx="4"/>
+  <path class="icon-light" d="M 351 421 V 427"/>
+  <text class="chip" x="378" y="414">Candado</text>
+  <text class="sub-sm" x="378" y="442">permisos y DLP</text>
+
+  <rect class="bar" x="636" y="360" width="240" height="116" rx="14"/>
+  <rect class="icon-light" x="734" y="374" width="44" height="30" rx="5"/>
+  <path class="icon-light" d="M 736 377 L 756 393 L 776 377"/>
+  <text class="label on-dark" x="756" y="436" text-anchor="middle">Aviso</text>
+  <text class="on-dark-sub" x="756" y="464" text-anchor="middle">correo o Teams</text>
+</svg>

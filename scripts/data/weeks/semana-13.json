@@ -1,0 +1,252 @@
+{
+  "heroArt": {
+    "file": "hero-power-automate.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "Un formulario dispara un flujo que guarda en una lista, pide una aprobación y termina en un aviso por correo o Teams. Abajo se muestran un reloj para la espera y los reintentos, y un candado para los permisos y la política DLP."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "video",
+        "id": "yTrKVpcYHuk",
+        "title": "Power Automate desde CERO: Automatiza tu Trabajo SIN Código",
+        "duration": "Español · duración no verificada",
+        "description": "Video en español según su título, publicado por el canal Founderz AI Business School. Se comprobó el 07-12-2026 con oEmbed (el servicio de YouTube que entrega los datos básicos de un video) únicamente el título y el canal. La duración, la fecha de publicación y el contenido no están verificados: no se escuchó el audio ni se revisó la pantalla. Úsalo como introducción y contrasta cada nombre de la interfaz con la documentación de Microsoft, porque puede mostrar versiones anteriores.",
+        "inBibliography": true
+      }
+    ],
+    "3.1": [
+      {
+        "type": "video",
+        "id": "TEYTbsZCrzE",
+        "title": "Microsoft Power Automate | FULL COURSE for Beginners [2026]",
+        "duration": "Inglés · duración no verificada",
+        "description": "Video en inglés según su título, publicado por el canal Powercademy. Se comprobó el 07-12-2026 con oEmbed únicamente el título y el canal; la duración, la fecha de publicación y el contenido no están verificados, y la etiqueta [2026] es del título, no una comprobación. No se escuchó el audio ni se revisó la pantalla. No tiene subtítulos en español comprobados; úsalo como complemento y contrasta lo que muestre con la documentación de Microsoft.",
+        "inBibliography": true
+      }
+    ],
+    "5.1": [
+      {
+        "type": "figure",
+        "file": "flujo-aprobacion",
+        "alt": "Microsoft Forms recibe una respuesta nueva, SharePoint crea un elemento y Aprobaciones pide aprobar o rechazar con una tarjeta de espera marcada. Luego la condición envía el aviso correspondiente por Outlook o Teams.",
+        "caption": "El flujo pausa en la acción de aprobaciones hasta recibir la decisión antes de bifurcar hacia el aviso."
+      }
+    ],
+    "5.2": [
+      {
+        "type": "video",
+        "id": "uasYE8OrIbQ",
+        "title": "Cómo crear un flujo de aprobación en Power Automate paso a paso",
+        "duration": "Español · duración no verificada",
+        "description": "Video en español según su título, publicado por el canal PowerThings. Se comprobó el 07-12-2026 con oEmbed únicamente el título y el canal; la duración, la fecha de publicación y el contenido no están verificados, y puede mostrar una interfaz anterior a los cambios de 2026. No se escuchó el audio ni se revisó la pantalla. Úsalo como apoyo para ver el recorrido y compara cada nombre con la documentación.",
+        "inBibliography": true
+      },
+      {
+        "type": "video",
+        "id": "cCz2y-RaD1Q",
+        "title": "Como crear flujos de aprobación / aprobaciones en Power Automate",
+        "duration": "Español · duración no verificada",
+        "description": "Video en español según su título, publicado por el canal DaniCCardenas. Se comprobó el 07-12-2026 con oEmbed únicamente el título y el canal; la duración, la fecha de publicación y el contenido no están verificados. No se escuchó el audio ni se revisó la pantalla. Úsalo como segunda explicación de las aprobaciones y confirma en la documentación todo lo que diga sobre licencias o límites.",
+        "inBibliography": true
+      }
+    ],
+    "5.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"aprobacion-tipo\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-aprobacion-tipo-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Aprobaciones en Power Automate</span>\n  <h3 id=\"sim-aprobacion-tipo-title\">Elige el tipo y patrón de aprobación en Microsoft 365 (M365)</h3>\n  <p class=\"lab-prompt\">Elige, para cada caso del Banco Andino (ficticio), el tipo de aprobación del conector Approvals y el patrón de flujo que resuelve la solicitud con el menor roce. Recuerda que para practicar en el curso debes usar solo tu computador personal, una cuenta que no sea del banco y datos ficticios.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"aprobacion-tipo\",\"type\":\"escenarios-eleccion\",\"title\":\"Elige el tipo y patrón de aprobación en Microsoft 365 (M365)\",\"kicker\":\"Laboratorio interactivo · Aprobaciones en Power Automate\",\"prompt\":\"Elige, para cada caso del Banco Andino (ficticio), el tipo de aprobación del conector Approvals y el patrón de flujo que resuelve la solicitud con el menor roce. Recuerda que para practicar en el curso debes usar solo tu computador personal, una cuenta que no sea del banco y datos ficticios.\",\"scenarios\":[{\"id\":\"excepcion-comercial\",\"title\":\"Excepción comercial con tres dictámenes posibles\",\"prompt\":\"Un ejecutivo ficticio pide aprobar una excepción de tarifa. Quien revisa necesita responder con una de tres opciones: «Aprobar tarifa», «Aprobar con tope» o «Rechazar», y basta el pronunciamiento de cualquiera de dos jefaturas comerciales habilitadas.\",\"options\":[{\"id\":\"resp-pers-una\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for one response\",\"explanation\":\"Permite definir respuestas personalizadas en lugar de solo aprobar o rechazar, y avanza apenas responde la primera jefatura disponible.\",\"policy\":\"Custom Responses - Wait for one response (Aprobar tarifa / Aprobar con tope / Rechazar)\",\"nuance\":\"La persona aprobadora puede responder desde el correo de Outlook, la tarjeta adaptable de Microsoft Teams (si la aplicación Approvals está habilitada) o el portal de Power Automate.\"},{\"id\":\"primero-en-responder\",\"label\":\"Start and wait for an approval con Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder)\",\"explanation\":\"Solo ofrece las opciones Aprobar o Rechazar; no te deja distinguir «Aprobar con tope» como respuesta estructurada.\"},{\"id\":\"resp-pers-todas\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for all responses (Respuestas personalizadas: esperar todas las respuestas)\",\"explanation\":\"Exigiría que ambas jefaturas respondan aunque el proceso ficticio solo requiere una decisión.\"},{\"id\":\"todos-deben-aprobar\",\"label\":\"Start and wait for an approval con Approve/Reject - Everyone must approve (Aprobar o rechazar: todos deben aprobar)\",\"explanation\":\"No ofrece respuestas personalizadas y además obliga a esperar a todas las personas asignadas.\"}],\"correct\":[\"resp-pers-una\"]},{\"id\":\"compra-menor\",\"title\":\"Compra menor de insumos de sucursal\",\"prompt\":\"Una sucursal ficticia solicita una compra menor de papelería. Basta con que una de dos jefaturas de turno apruebe o rechace la solicitud para avanzar.\",\"options\":[{\"id\":\"primero-en-responder\",\"label\":\"Start and wait for an approval con Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder)\",\"explanation\":\"Envía la solicitud a ambas jefaturas y continúa apenas la primera aprueba o rechaza.\",\"policy\":\"Approve/Reject - First to respond entre dos jefaturas de turno\",\"nuance\":\"El conector Approvals es estándar y guarda el registro de la aprobación en Dataverse.\"},{\"id\":\"todos-deben-aprobar\",\"label\":\"Start and wait for an approval con Approve/Reject - Everyone must approve (Aprobar o rechazar: todos deben aprobar)\",\"explanation\":\"Bloquearía una compra menor hasta que las dos jefaturas respondan, cuando basta una.\"},{\"id\":\"resp-pers-una\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for one response\",\"explanation\":\"No hace falta crear botones personalizados cuando solo se necesita aprobar o rechazar.\"},{\"id\":\"secuencial\",\"label\":\"Aprobación secuencial en dos etapas\",\"explanation\":\"Encadena dos aprobaciones distintas cuando en este caso basta una sola firma.\"}],\"correct\":[\"primero-en-responder\"]},{\"id\":\"vacaciones\",\"title\":\"Solicitud de vacaciones con doble visto bueno\",\"prompt\":\"Una analista ficticia pide vacaciones y el flujo necesita que aprueben tanto su jefatura directa como la coordinación de turnos, sin importar el orden en que respondan. Si cualquiera rechaza, la solicitud queda rechazada.\",\"options\":[{\"id\":\"todos-deben-aprobar\",\"label\":\"Start and wait for an approval con Approve/Reject - Everyone must approve (Aprobar o rechazar: todos deben aprobar)\",\"explanation\":\"Solicita la aprobación de ambas personas en paralelo y solo continúa como aprobada si todas aprueban.\",\"policy\":\"Approve/Reject - Everyone must approve (jefatura directa y coordinación de turnos)\",\"nuance\":\"Si necesitas saber quién aprobó y sus comentarios, usa el contenido dinámico como Responses Approver name y Responses comments.\"},{\"id\":\"primero-en-responder\",\"label\":\"Start and wait for an approval con Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder)\",\"explanation\":\"Aprobaría con una sola respuesta y dejaría fuera el visto bueno de la otra persona.\"},{\"id\":\"resp-pers-todas\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for all responses (Respuestas personalizadas: esperar todas las respuestas)\",\"explanation\":\"Añade etiquetas personalizadas innecesarias cuando la decisión es simplemente aprobar o rechazar.\"},{\"id\":\"secuencial\",\"label\":\"Aprobación secuencial en dos acciones\",\"explanation\":\"Sirve cuando una etapa debe ocurrir antes que la otra; aquí el orden no importa y el paralelo es más directo.\"}],\"correct\":[\"todos-deben-aprobar\"]},{\"id\":\"acceso-carpeta\",\"title\":\"Acceso a carpeta compartida con nivel definido por dos áreas\",\"prompt\":\"Para habilitar acceso a una carpeta ficticia en SharePoint, la persona dueña de la carpeta y seguridad de la información deben responder eligiendo entre «Solo lectura», «Edición» o «Denegar», y el flujo debe recoger ambas respuestas antes de seguir.\",\"options\":[{\"id\":\"resp-pers-todas\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for all responses (Respuestas personalizadas: esperar todas las respuestas)\",\"explanation\":\"Ofrece las opciones personalizadas de acceso y espera a que respondan todas las personas asignadas.\",\"policy\":\"Custom Responses - Wait for all responses (Solo lectura / Edición / Denegar)\",\"nuance\":\"Luego puedes evaluar con una Condition (combinando expresiones and u or) qué nivel acordaron antes de otorgar el permiso.\"},{\"id\":\"resp-pers-una\",\"label\":\"Start and wait for an approval con Custom Responses - Wait for one response\",\"explanation\":\"Avanzaría con la primera respuesta y no recogería el criterio de la segunda área.\"},{\"id\":\"todos-deben-aprobar\",\"label\":\"Start and wait for an approval con Approve/Reject - Everyone must approve (Aprobar o rechazar: todos deben aprobar)\",\"explanation\":\"Solo entrega Aprobar o Rechazar; no permite que escojan entre «Solo lectura» y «Edición».\"},{\"id\":\"primero-en-responder\",\"label\":\"Start and wait for an approval con Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder)\",\"explanation\":\"Ni admite respuestas personalizadas ni espera a ambas áreas.\"}],\"correct\":[\"resp-pers-todas\"]},{\"id\":\"documento-dos-firmas\",\"title\":\"Documento normativo con dos firmas en orden\",\"prompt\":\"Un documento ficticio debe pasar primero por la revisión de la jefatura de producto. Solo si esa jefatura aprueba, la solicitud debe llegar a cumplimiento para la segunda firma.\",\"options\":[{\"id\":\"secuencial\",\"label\":\"Aprobación secuencial (dos acciones Start and wait for an approval separadas por una Condition)\",\"explanation\":\"Envía la primera aprobación y, únicamente si el resultado es aprobar, lanza la segunda hacia cumplimiento.\",\"policy\":\"Aprobación secuencial en dos etapas con Condition intermedia\",\"nuance\":\"Así evitas enviar solicitudes a cumplimiento cuando el documento ya fue rechazado en la primera etapa.\"},{\"id\":\"todos-deben-aprobar\",\"label\":\"Una sola acción Approve/Reject - Everyone must approve (Aprobar o rechazar: todos deben aprobar)\",\"explanation\":\"Notificaría a cumplimiento desde el inicio al mismo tiempo que a producto, sin respetar el orden.\"},{\"id\":\"primero-en-responder\",\"label\":\"Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder)\",\"explanation\":\"Bastaría una sola firma y no exigiría ambas en orden.\"},{\"id\":\"resp-pers-una\",\"label\":\"Custom Responses - Wait for one response\",\"explanation\":\"Tampoco recoge dos firmas sucesivas.\"}],\"correct\":[\"secuencial\"]},{\"id\":\"solicitud-sin-respuesta\",\"title\":\"Solicitud que queda sin respuesta después del plazo\",\"prompt\":\"Una aprobación ficticia queda abierta si la persona asignada no responde en 5 días. Necesitas que el flujo no quede esperando indefinidamente y que, al cumplirse ese plazo, avise a quien la ingresó.\",\"options\":[{\"id\":\"espera-plazo\",\"label\":\"Start and wait for an approval con Timeout configurado y una rama con Configure run after al expirar\",\"explanation\":\"Fijas un plazo máximo en Timeout (dentro del tope de 30 días por ejecución) y agregas la acción de aviso configurada en Configure run after para ejecutarse cuando la aprobación expire.\",\"policy\":\"Aprobación con Timeout y rama de aviso mediante Configure run after (si expira)\",\"nuance\":\"No se encontró un escalamiento automático nativo documentado y toda ejecución o paso pendiente caduca como máximo a los 30 días; si alguna vez necesitaras esperas mayores a 30 días, se divide en dos flujos con Create an approval v2 en Dataverse.\"},{\"id\":\"sin-plazo\",\"label\":\"Dejar Start and wait for an approval sin Timeout y confiar en un escalamiento automático nativo\",\"explanation\":\"No hay un escalamiento automático nativo documentado y la aprobación quedaría abierta hasta caducar a los 30 días sin enviar el aviso a los 5 días.\"},{\"id\":\"reintento-aprobacion\",\"label\":\"Activar una política de reintentos (Retry policy) para reenviar la aprobación cada día\",\"explanation\":\"Los reintentos aplican a fallas técnicas de una acción, no a que una persona demore en responder.\"},{\"id\":\"primero-en-responder\",\"label\":\"Cambiar el tipo a Approve/Reject - First to respond sin plazo\",\"explanation\":\"Si la persona única no responde, la aprobación seguirá esperando hasta caducar a los 30 días, sin aviso a los 5 días.\"}],\"correct\":[\"espera-plazo\"]}]}</script>\n</section>\n",
+        "headingId": "sim-aprobacion-tipo-title",
+        "label": "Elector de tipo de aprobación"
+      }
+    ],
+    "6.1": [
+      {
+        "type": "figure",
+        "file": "errores-power-automate",
+        "alt": "La acción principal corre dentro de un Scope Try con reintentos arriba. Si falla, Configure run after conecta hacia un Scope Catch que envía un aviso por Teams o correo y cierra con Terminate en estado Failed.",
+        "caption": "Agrupa las acciones en Try y usa Configure run after hacia Catch para avisar y cerrar con Terminate en estado Failed."
+      }
+    ],
+    "6.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"errores-pa\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-errores-pa-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Control de errores en flujos de nube</span>\n  <h3 id=\"sim-errores-pa-title\">Elige el mecanismo de manejo de errores en Power Automate</h3>\n  <p class=\"lab-prompt\">Elige qué mecanismo corresponde usar en cada falla de un flujo ficticio del Banco Andino en Microsoft 365 (M365). Luego revisa la política resultante y compara las alternativas.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"errores-pa\",\"type\":\"escenarios-eleccion\",\"title\":\"Elige el mecanismo de manejo de errores en Power Automate\",\"kicker\":\"Laboratorio interactivo · Control de errores en flujos de nube\",\"prompt\":\"Elige qué mecanismo corresponde usar en cada falla de un flujo ficticio del Banco Andino en Microsoft 365 (M365). Luego revisa la política resultante y compara las alternativas.\",\"scenarios\":[{\"id\":\"teams-no-responde\",\"title\":\"Microsoft Teams no responde durante unos segundos\",\"prompt\":\"Una acción Post message in a chat or channel tiene los reintentos desactivados y falla con un error transitorio del servidor (500 o 502) mientras Microsoft Teams se recupera en pocos segundos.\",\"options\":[{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy) exponencial en la acción\",\"explanation\":\"La política de reintentos se configura por acción y la forma exponencial está recomendada para fallos transitorios como un 500 o 502.\",\"policy\":\"Retry policy exponencial en la acción de Microsoft Teams\",\"nuance\":\"Según el perfil de rendimiento, la política por defecto hace hasta 2 reintentos (~10 min el último) en Low o hasta 12 reintentos (~1 h el último) en Medium/High; si agota los intentos, puedes usar Resubmit desde el historial.\"},{\"id\":\"configure-run-after\",\"label\":\"Configure run after hacia otra acción de aviso en Microsoft Teams\",\"explanation\":\"Si Microsoft Teams está caído en ese instante, otra llamada inmediata al mismo servicio también puede fallar sin haber reintentado con espera.\"},{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch\",\"explanation\":\"Captura el fallo del bloque, pero por sí solo no reintenta la operación para recuperarla automáticamente.\"},{\"id\":\"terminate\",\"label\":\"Terminate (por ejemplo, con estado Failed)\",\"explanation\":\"Cortaría el flujo de inmediato ante un tropiezo pasajero que habría funcionado al reintentar.\"},{\"id\":\"alerta\",\"label\":\"Solo enviar alerta al propietario sin reintentos\",\"explanation\":\"Obliga a intervenir manualmente cuando un reintento automático habría resuelto la falla.\"},{\"id\":\"nada\",\"label\":\"No hacer nada y dejar la acción sin reintentos ni control\",\"explanation\":\"El mensaje se pierde al primer corte transitorio sin recuperación ni registro.\"}],\"correct\":[\"reintentos\"]},{\"id\":\"credencial-vencida\",\"title\":\"Credencial vencida en una conexión del flujo\",\"prompt\":\"La cuenta usada en una conexión caducó y las acciones del flujo dejan de autenticarse. Reintentar no va a renovar la contraseña ni el permiso: alguien debe volver a autenticar la conexión.\",\"options\":[{\"id\":\"alerta\",\"label\":\"Alerta al propietario\",\"explanation\":\"Una credencial vencida requiere intervención humana del dueño para actualizar la conexión; luego se puede reenviar la ejecución fallida con Resubmit desde el historial.\",\"policy\":\"Alertar al propietario (incluidos los correos de repair tips) para renovar la conexión\",\"nuance\":\"Power Automate envía por defecto correos de «repair tips» al dueño cuando el flujo falla; no los desactives en flujos que dependen de credenciales.\"},{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy) con más intentos\",\"explanation\":\"Volver a intentar con la misma credencial vencida fallará en todos los intentos.\"},{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch sin avisar a nadie\",\"explanation\":\"Atrapar la falla sin avisar al dueño no renueva la conexión y el flujo seguirá fallando en las próximas ejecuciones.\"},{\"id\":\"configure-run-after\",\"label\":\"Configure run after para saltar la acción y seguir\",\"explanation\":\"Saltar el paso autenticado deja el proceso incompleto sin resolver la conexión caída.\"},{\"id\":\"terminate\",\"label\":\"Terminate como si el flujo hubiera funcionado, para limpiar el historial\",\"explanation\":\"Ocultaría una falla real de autenticación y haría creer que el flujo funcionó.\"},{\"id\":\"nada\",\"label\":\"No hacer nada\",\"explanation\":\"El flujo seguirá acumulando fallas hasta quedar detenido sin que nadie renueve la conexión.\"}],\"correct\":[\"alerta\"]},{\"id\":\"sharepoint-sin-campo\",\"title\":\"Ítem de SharePoint sin un campo esperado dentro de un bloque\",\"prompt\":\"Un flujo ficticio ejecuta un grupo de acciones seguidas (leer el ítem de SharePoint, armar el resumen y actualizar un registro). Si al ítem le falta un campo esperado y cualquiera de esas acciones falla, quieres capturar el error de todo el bloque en un solo lugar para registrarlo.\",\"options\":[{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch\",\"explanation\":\"Agrupas las acciones principales en un Scope «Try» y agregas un Scope «Catch» con Configure run after para correr si «Try» falla o expira.\",\"policy\":\"Scope «Try» y Scope «Catch» configurado para ejecutarse cuando «Try» falla\",\"nuance\":\"Al final del Scope «Catch», recuerda usar Terminate con estado Failed si no quieres que el historial muestre la ejecución como exitosa.\"},{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy)\",\"explanation\":\"Si al ítem le falta el campo en SharePoint, reintentar leerlo no hará aparecer el dato.\"},{\"id\":\"configure-run-after\",\"label\":\"Configure run after suelto en una sola acción sin agrupar\",\"explanation\":\"Tendrías que cablear ramas de falla en cada acción por separado en vez de manejar todo el bloque de forma ordenada.\"},{\"id\":\"terminate\",\"label\":\"Solo Terminate (por ejemplo, con estado Failed) sin capturar el detalle\",\"explanation\":\"Corta el flujo, pero sin un bloque Catch previo no ejecutas el registro ordenado del ítem incompleto.\"},{\"id\":\"alerta\",\"label\":\"Esperar solo el correo automático al propietario al final del día\",\"explanation\":\"No evita que el resto del flujo intente ejecutarse sin estructura ni deja el manejo ordenado dentro del propio diseño.\"},{\"id\":\"nada\",\"label\":\"No hacer nada\",\"explanation\":\"El bloque rompe de forma desordenada sin dejar un manejo controlado.\"}],\"correct\":[\"scope-try-catch\"]},{\"id\":\"aprobacion-nunca-llega\",\"title\":\"La aprobación nunca llega porque nadie responde\",\"prompt\":\"La acción Start and wait for an approval tiene un Timeout de 7 días. Pasado ese tiempo sin respuesta, la acción expira y el flujo debe tomar una rama para notificar a quien envió la solicitud.\",\"options\":[{\"id\":\"configure-run-after\",\"label\":\"Configure run after marcado en expiración (has timed out)\",\"explanation\":\"Configure run after define qué hacer si una acción falla, expira, se omite o tiene éxito; al marcar expiración, la rama alterna corre justo cuando vence el Timeout.\",\"policy\":\"Timeout en Start and wait for an approval + Configure run after al expirar\",\"nuance\":\"Toda ejecución y paso pendiente caduca como máximo a los 30 días, y no hay escalamiento automático nativo documentado.\"},{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy)\",\"explanation\":\"No aplica a aprobaciones sin respuesta humana dentro del plazo.\"},{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch solo con condición de éxito\",\"explanation\":\"Si no configuras la condición de expiración en Configure run after, la rama alterna no se activará al vencer el plazo.\"},{\"id\":\"terminate\",\"label\":\"Terminate como si el flujo hubiera funcionado antes de esperar\",\"explanation\":\"Detendría el flujo sin esperar la respuesta ni avisar del vencimiento.\"},{\"id\":\"alerta\",\"label\":\"Esperar solo los correos de «repair tips» al dueño\",\"explanation\":\"No notifica automáticamente a la persona que ingresó la solicitud ni resuelve la ruta del proceso.\"},{\"id\":\"nada\",\"label\":\"No hacer nada\",\"explanation\":\"El flujo quedaría colgado hasta el tope de 30 días y quien solicitó nunca sabría qué pasó.\"}],\"correct\":[\"configure-run-after\"]},{\"id\":\"error-no-reintentar\",\"title\":\"Error de validación que no debe reintentarse ni continuar\",\"prompt\":\"Una condición detecta un dato inválido que no puede corregirse solo ni debe repetirse. Debes cortar el flujo en ese instante y dejarlo marcado explícitamente con estado Failed y un mensaje claro.\",\"options\":[{\"id\":\"terminate\",\"label\":\"Terminate (por ejemplo, Failed)\",\"explanation\":\"Terminate detiene inmediatamente el flujo con el estado y mensaje que definas (por ejemplo, Failed), evitando que sigan pasos posteriores.\",\"policy\":\"Terminate con estado Failed y mensaje explícito (sin reintentar)\",\"nuance\":\"Si el error proviene de una acción externa que no debe repetirse, también puedes desactivar su política de reintentos (None).\"},{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy) exponencial\",\"explanation\":\"Volver a intentar un dato inválido o un error definitivo no lo corrige y puede provocar efectos indeseados.\"},{\"id\":\"configure-run-after\",\"label\":\"Configure run after para ignorar el error y seguir\",\"explanation\":\"Dejaría correr las acciones siguientes sobre un dato que ya sabes inválido.\"},{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch que termina en blanco\",\"explanation\":\"Si el Catch no termina con Terminate en Failed, el flujo cerrará marcado como exitoso.\"},{\"id\":\"alerta\",\"label\":\"Enviar un correo de aviso y dejar que el flujo continúe\",\"explanation\":\"Avisar sin detener la ejecución permite que se ejecuten los pasos posteriores.\"},{\"id\":\"nada\",\"label\":\"No hacer nada\",\"explanation\":\"El flujo sigue adelante con datos inválidos.\"}],\"correct\":[\"terminate\"]},{\"id\":\"falla-nadie-notaria\",\"title\":\"Falla en un flujo programado que nadie notaría\",\"prompt\":\"Un flujo de nube programado corre de madrugada en segundo plano. Nadie abre el portal cada mañana para mirar el historial de ejecuciones (que se retiene unos 28 a 30 días) y desactivaron los avisos de error.\",\"options\":[{\"id\":\"alerta\",\"label\":\"Alerta al propietario (repair tips activos, registro en SharePoint o Application Insights)\",\"explanation\":\"Mantener activos los correos de «repair tips» al dueño, registrar fallas en una lista de SharePoint o conectar Application Insights evita que las fallas pasen inadvertidas.\",\"policy\":\"Alertas activas al propietario y registro de incidentes visible\",\"nuance\":\"Recuerda que el historial de ejecuciones dura unos 28 a 30 días y que un flujo que pasa 90 días sin dispararse puede apagarse automáticamente si no tiene licencia Premium o de capacidad.\"},{\"id\":\"nada\",\"label\":\"No hacer nada y confiar en revisar el historial una vez al trimestre\",\"explanation\":\"La retención del historial es de solo 28 a 30 días: las fallas antiguas desaparecen antes de que alguien las revise.\"},{\"id\":\"reintentos\",\"label\":\"Política de reintentos (Retry policy) solamente\",\"explanation\":\"Si todos los reintentos se agotan de madrugada, la falla igual quedará silenciosa si no hay alertas.\"},{\"id\":\"terminate\",\"label\":\"Terminate como si el flujo hubiera funcionado\",\"explanation\":\"Escondería aún más la falla haciéndola pasar por exitosa.\"},{\"id\":\"configure-run-after\",\"label\":\"Configure run after para omitir el paso que falla\",\"explanation\":\"Omitir en silencio agrava el problema: nadie se entera de que el proceso no se completó.\"},{\"id\":\"scope-try-catch\",\"label\":\"Scope para Try/Catch sin ninguna notificación ni registro\",\"explanation\":\"Un Catch vacío no avisa a nadie y hasta puede hacer que la ejecución aparezca como exitosa.\"}],\"correct\":[\"alerta\"]}]}</script>\n</section>\n",
+        "headingId": "sim-errores-pa-title",
+        "label": "Simulador de errores en un flujo"
+      }
+    ],
+    "7.3": [
+      {
+        "type": "figure",
+        "file": "gobierno-power-automate",
+        "alt": "Dentro de un entorno conviven el flujo, las conexiones del propietario y un copropietario que lo respalda. Abajo, la política DLP divide los conectores en tres grupos: negocio, no negocio y bloqueado.",
+        "caption": "La política DLP regula qué conectores puedes mezclar en un entorno y compartir como copropietario evita que el flujo dependa de una sola persona."
+      }
+    ],
+    "7.4": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"riesgos-pa\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-riesgos-pa-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Seguridad y gobierno en Power Automate</span>\n  <h3 id=\"sim-riesgos-pa-title\">Identifica riesgos antes de publicar un flujo en Microsoft 365 (M365)</h3>\n  <p class=\"lab-prompt\">Marca las situaciones que el Banco Andino (ficticio) debe corregir en un flujo de Power Automate con datos ficticios antes de pasarlo a producción. Hay dos situaciones que no representan un riesgo. En cada explicación verás el control que corresponde.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"riesgos-pa\",\"type\":\"clasificar-riesgos\",\"title\":\"Identifica riesgos antes de publicar un flujo en Microsoft 365 (M365)\",\"kicker\":\"Laboratorio interactivo · Seguridad y gobierno en Power Automate\",\"prompt\":\"Marca las situaciones que el Banco Andino (ficticio) debe corregir en un flujo de Power Automate con datos ficticios antes de pasarlo a producción. Hay dos situaciones que no representan un riesgo. En cada explicación verás el control que corresponde.\",\"items\":[{\"id\":\"credencial-personal-propietario\",\"label\":\"Un flujo compartido del área usa conexiones autenticadas con las credenciales personales del propietario.\",\"risk\":true,\"explanation\":\"Si el propietario deja la empresa o cambia su contraseña, el flujo puede fallar y quedar huérfano. Control: gestionar el flujo dentro de Soluciones (Solutions), usar cuentas o conexiones aprobadas según el entorno y asignar copropietarios. En tus prácticas del curso usa siempre tu computador personal y una cuenta que no sea la del banco.\"},{\"id\":\"conector-fuera-dlp\",\"label\":\"El flujo combina conectores de grupos distintos o incluye un conector bloqueado por la política de prevención de pérdida de datos (DLP, Data Loss Prevention).\",\"risk\":true,\"explanation\":\"Las políticas DLP separan los conectores en Business, Non-Business y Blocked; no se pueden mezclar conectores de grupos distintos en un mismo flujo, y un conector bloqueado impide guardar el flujo o lo hace fallar en ejecución. Control: verificar las políticas DLP del entorno y usar solo conectores permitidos dentro del mismo grupo.\"},{\"id\":\"enlace-sharepoint-abierto\",\"label\":\"El flujo comparte un enlace de SharePoint abierto a cualquier persona en vez de restringirlo a quienes deben ver el archivo.\",\"risk\":true,\"explanation\":\"Un enlace abierto expone documentos fuera del alcance autorizado. Control: restringir los permisos de la carpeta o archivo en SharePoint solo a las personas autorizadas y validar qué enlace se inserta en el mensaje.\"},{\"id\":\"sin-copropietario\",\"label\":\"El flujo productivo pertenece a un único dueño y no tiene ningún copropietario asignado por si esa persona se va.\",\"risk\":true,\"explanation\":\"Cuando el único dueño sale de la organización, el flujo queda huérfano y puede detenerse si usa sus conexiones. Control: designar copropietarios desde el inicio y empaquetar en Soluciones (Solutions) para poder transferir la propiedad directamente; el administrador también puede asignar co-dueño con Set-AdminFlowOwnerRole o desde el centro de administración.\"},{\"id\":\"datos-personales-practica\",\"label\":\"Se usan datos personales reales de clientes en un flujo de práctica o prueba.\",\"risk\":true,\"explanation\":\"Viola la regla del curso y expone información real sin respaldo ni auditoría productiva (los entornos Default no garantizan respaldo y la auditoría en Microsoft Purview aplica solo a entornos Production). Control: practicar solo en tu computador personal, con una cuenta que no sea la del banco y exclusivamente con datos ficticios.\"},{\"id\":\"historial-sin-revisar\",\"label\":\"Las ejecuciones fallan sin alertas activas ni revisión del historial.\",\"risk\":true,\"explanation\":\"El historial de ejecuciones se conserva solo unos 28 a 30 días, y un flujo que pasa 90 días sin dispararse puede apagarse automáticamente si no tiene licencia Premium o de capacidad. Control: mantener activos los correos de «repair tips», registrar incidentes en SharePoint o Application Insights y revisar las fallas para reenviar con Resubmit cuando corresponda.\"},{\"id\":\"aprobador-unico-sin-suplente\",\"label\":\"Una aprobación crítica apunta a una sola persona sin suplente ni plazo máximo configurado.\",\"risk\":true,\"explanation\":\"Si esa persona se ausenta, la aprobación queda detenida hasta caducar a los 30 días sin avisar ni derivar. Control: asignar un grupo o respaldo con Approve/Reject - First to respond (Aprobar/Rechazar - El primero en responder) o fijar un Timeout configurable en Start and wait for an approval con Configure run after al expirar.\"},{\"id\":\"correo-adjunto-sensible-exterior\",\"label\":\"El flujo envía un correo por Office 365 Outlook con un adjunto sensible hacia una casilla externa sin aprobación previa ni validación del destinatario.\",\"risk\":true,\"explanation\":\"Send an email (V2) despacha el mensaje de inmediato si no interpones una aprobación. Control: exigir aprobación con Start and wait for an approval antes de enviar, validar los destinatarios permitidos y preferir enlaces con permisos controlados en SharePoint.\"},{\"id\":\"aprobar-teams-o-outlook\",\"label\":\"Quien aprueba responde la misma solicitud desde Microsoft Teams o desde el correo de Outlook según donde se encuentre trabajando.\",\"risk\":false,\"explanation\":\"Es el funcionamiento nativo del conector Approvals: la persona aprobadora puede responder desde Outlook, la tarjeta adaptable de Microsoft Teams (si la aplicación Approvals está habilitada) o el portal de Power Automate. La aplicación móvil de Power Automate está deprecada desde el 31-08-2026 y salió de las tiendas; para aprobar desde un teléfono, Microsoft sugiere la aplicación Approvals de Teams, el portal en el navegador móvil o la aplicación de Power Apps.\"},{\"id\":\"variables-texto-mensaje\",\"label\":\"El flujo usa variables para armar el texto borrador de una notificación con datos ficticios antes de enviarla.\",\"risk\":false,\"explanation\":\"Ordenar el mensaje en una variable usando datos ficticios no expone credenciales ni evade políticas de datos (DLP); simplemente hace más legible y fácil de mantener el texto antes de enviarlo por Microsoft Teams u Outlook.\"}]}</script>\n</section>\n",
+        "headingId": "sim-riesgos-pa-title",
+        "label": "Mapa de riesgos de un flujo"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Copilot en el diseñador se retiró el 30-11-2026 y registrarse en el Developer Plan ya no crea un entorno desde el 15-11-2026, así que ese tutorial está desactualizado. Usa tu licencia propia de Office 365 con conectores estándar y declara con fecha el límite de 6.000 solicitudes por 24 horas, el precio de lista de Premium (US$15,00 por usuario al mes, sin precio en pesos verificado) y la discrepancia de la prueba gratuita (30 frente a 90 días).",
+    "3": "Los desencadenadores de Teams consultan cada cinco minutos, así que la demora es normal, y el de Outlook puede perder correos cuando llegan muchos a la vez. Para un proceso importante parte desde un formulario o desde una lista y deja que el correo o Teams sean solo el aviso de salida, no la única entrada.",
+    "4": "Menciona que opera sobre tablas con nombre, que devuelve 256 filas por defecto salvo que actives la paginación, que los cambios pueden tardar hasta 30 segundos y que no admite tablas dinámicas. Prefiere la lista de SharePoint cuando cada solicitud es un registro con estado, responsable y comentario que varias personas consultan.",
+    "5": "La ejecución esperaría, y los pasos pendientes caducan a los 30 días, de modo que dos semanas de espera caben, pero nadie se enteraría de que la solicitud sigue pendiente. Evita depender de una sola persona: usa un grupo con «el primero en responder» o una secuencia con reemplazante, y agrega una rama de run after que avise cuando la aprobación expire.",
+    "6": "Una política de reintento en la acción de SharePoint habría cubierto la caída corta. El Scope Catch habría avisado y marcado el error, y Terminate con Failed lo habría dejado visible en el historial. Guarda la ejecución fallida, el aviso recibido y la fila del registro de errores.",
+    "7": "Veo riesgos de conexión personal (si él se va, el flujo queda huérfano), de datos personales reales en una herramienta sin evaluar, de entorno (no debería vivir en el predeterminado) y de auditoría. Pregunta qué datos viajan, dónde se procesan, quién es dueño y reemplazo, y qué política de datos aplica. La aprobación es de quienes gobiernan tecnología, seguridad y cumplimiento.",
+    "8": "Falta un Terminate con estado Failed al final del Catch, para que el historial muestre el fallo, y falta el aviso dentro del Catch. Guarda la ejecución con los pasos, el aviso recibido y la fila marcada «Error». Cambia el Catch para que actualice la lista, avise y termine con Failed.",
+    "9": "Responde que no: el programa prohíbe datos reales de clientes en herramientas personales y la regla de la malla exige datos ficticios y una cuenta que no sea la del banco. Propón construir el prototipo con minutas ficticias y documentar los riesgos; cualquier prueba con datos del banco solo se hace en el entorno corporativo y con autorización de quienes gobiernan tecnología, seguridad y cumplimiento."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Qué es y qué tipos de flujo existen",
+      "criteria": [
+        "Nombra los tres flujos de nube (automatizado, instantáneo y programado) y distingue los de escritorio, los de proceso de negocio y los de agente de Copilot Studio, sin afirmar lo que no se verificó.",
+        "Elige el automatizado para la solicitud y el programado para lo periódico, y explica por qué cada uno parte distinto."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-3",
+      "label": "§2.3 Licencias, precios y límites",
+      "criteria": [
+        "Explica que Free y Microsoft 365 acceden a conectores estándar, que Outlook y Approvals son estándar y que no se verificó la clasificación de los demás, y da el límite de 6.000 solicitudes por 24 horas (Premium, 40.000).",
+        "Declara con fecha el precio de lista de Premium (US$15,00 por usuario al mes, pago anual, sin precio en pesos verificado) y la discrepancia de la prueba gratuita (30 frente a 90 días) sin elegir una."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-2-4",
+      "label": "§2.4 Los cambios de 2026",
+      "criteria": [
+        "Nombra la app móvil deprecada desde el 31-08-2026, el retiro de Copilot en el diseñador y de «Describe it to design it» el 30-11-2026, y los cambios del Developer Plan (sin entorno desde el 15-11-2026).",
+        "Explica el efecto práctico: no esperar notificaciones push, aprobar desde Teams o el navegador, diseñar a mano y desconfiar de pantallas anteriores a esos cambios."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Variables, condiciones y ciclos",
+      "criteria": [
+        "Distingue la condición (dos ramas según una regla), el Switch (varios caminos según un valor) y el Apply to each (repetir por cada elemento), y declara que las páginas de variables y de Switch no se pudieron verificar.",
+        "Recuerda el límite de 5.000 elementos con el perfil Low y 100.000 en los demás, que filtrar antes de repetir ahorra solicitudes y que una acción con efecto afuera dentro de un ciclo se repite por cada elemento."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 SharePoint y Excel Online (Business)",
+      "criteria": [
+        "Enumera que opera sobre tablas con nombre, que devuelve 256 filas por defecto salvo paginación, que el archivo llega a 25 MB y 500 columnas, que no admite tablas dinámicas y que los cambios pueden tardar hasta 30 segundos.",
+        "Elige la lista de SharePoint cuando cada solicitud es un registro con estado y responsable que varias personas consultan, y menciona el límite de 100 MB por archivo de SharePoint."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cómo funciona por dentro",
+      "criteria": [
+        "Relaciona los tipos (todos deben aprobar, el primero en responder, respuestas personalizadas, secuencial) con el caso, y explica que las aprobaciones se guardan en Dataverse y que el aprobador responde desde Outlook, Teams o el portal.",
+        "Indica que los pasos pendientes caducan a los 30 días, que no hay un escalamiento automático documentado y que se diseña una rama de run after para el caso «expira»."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Run after y Try/Catch con Scope",
+      "criteria": [
+        "Describe el patrón: acciones dentro de un Scope Try, un Scope Catch que corre si Try falla, y run after con los casos falla, expira, se omite o tiene éxito.",
+        "Agrega el reintento por acción (cuidando la idempotencia), Terminate con estado Failed para que el historial muestre el fallo y el aviso o el registro del error."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Conexiones y políticas de datos",
+      "criteria": [
+        "Explica los grupos Business, Non-Business y Blocked, que no se mezclan grupos distintos en un flujo y que un conector bloqueado impide guardar el flujo y hace fallar los que ya lo usaban.",
+        "Explica que la conexión actúa con los permisos de quien la crea y que, si esa persona se va, el flujo queda huérfano y debe transferirse o asignarse a un copropietario."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-3",
+      "label": "§7.3 Auditoría y avisos de seguridad de 2026",
+      "criteria": [
+        "Lee un aviso con producto, tipo, puntaje CVSS, si lo corrige Microsoft o debes actuar y la versión que corrige (CVE-2026-77897 se corrige en la 2.71.115.26224; CVE-2026-65818 ya fue mitigado), y recuerda que CVE-2026-59118 es de Copilot Cowork.",
+        "Relaciona la Ley 21.719, vigente desde el 15-10-2027 según la Ley 21.855 (Diario Oficial, 23-11-2026), con el encargado (art. 15 bis), la seguridad y el reporte (arts. 14 quinquies y 14 sexies) y la transferencia internacional (art. 27), sin afirmar que una herramienta la cumpla."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-8-3",
+      "label": "§8.3 Revisión de riesgos y evidencia",
+      "criteria": [
+        "Comprueba la higiene: computador personal, datos ficticios, cuenta que no es la del banco, acciones dentro de Scope, tres salidas de la aprobación con registro y aviso, Try y Catch y reintentos pensados.",
+        "Verifica las pruebas y la evidencia: las seis pruebas (incluida la falla deliberada y, si no se pudo, la declaración de la prueba de expiración), la ficha de la automatización y todo guardado en portafolio/semana-13/ con la fecha."
+      ]
+    }
+  },
+  "verifiedDate": "07-12-2026",
+  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: documentación oficial de Microsoft (Power Automate, Power Platform, conectores, avisos de seguridad y Microsoft Learn), videos, el programa de estudios y normas chilenas. La documentación está en inglés, con traducción automática al español en parte de las páginas; se indica el idioma de cada recurso. La ruta mínima basta para la semana; el resto queda para profundizar.",
+  "bibliographySourceSuffix": "Documentación oficial de Microsoft, avisos de seguridad y normativa verificados el 07-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w13",
+    "title": "Verificación de fuentes de Power Automate y Microsoft 365",
+    "dateLabel": "Verificación del 07-12-2026",
+    "paragraphs": [
+      {
+        "text": "Al 07-12-2026 la aplicación móvil de Power Automate para iOS y Android está deprecada desde el 31-08-2026: salió de las tiendas de aplicaciones, no recibe actualizaciones ni soporte y no envía notificaciones push. Los flujos y las aprobaciones existentes siguen funcionando.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-platform/important-changes-coming",
+          "label": "Cambios importantes en Power Platform"
+        }
+      },
+      {
+        "text": "Copilot en el diseñador de flujos de nube y la función «Describe it to design it» se retiraron el 30-11-2026; los flujos existentes no se tocan.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-platform/important-changes-coming",
+          "label": "Cambios importantes en Power Platform"
+        }
+      },
+      {
+        "text": "Desde el 15-11-2026, registrarse en el Developer Plan ya no crea un entorno de desarrollador; los entornos de desarrollador no administrados se suspenden desde el 15-12-2026 y se eliminan desde el 15-01-2027.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-apps/maker/developer-plan",
+          "label": "Developer Plan"
+        }
+      },
+      {
+        "text": "Power Automate Premium cuesta US$15,00 por usuario al mes con pago anual, según la página de precios del 07-12-2026; el precio en pesos chilenos no se pudo verificar. La prueba gratuita figura con 30 días en la página de precios y con 90 días en la documentación de licencias, y esa diferencia no se resolvió.",
+        "source": {
+          "url": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
+          "label": "Precios de Power Automate"
+        }
+      },
+      {
+        "text": "El 08-09-2026 Microsoft publicó dos avisos de seguridad sobre Power Automate, con su CVE (*Common Vulnerabilities and Exposures*, el identificador público de una vulnerabilidad): CVE-2026-65818, ya mitigado por Microsoft, y CVE-2026-77897, de Power Automate for desktop, que se corrige actualizando.",
+        "source": {
+          "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-77897.json",
+          "label": "Aviso CVE-2026-77897"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-aprobacion-tipo-title",
+      "Elector de tipo de aprobación"
+    ],
+    [
+      "sim-errores-pa-title",
+      "Simulador de errores en un flujo"
+    ],
+    [
+      "sim-riesgos-pa-title",
+      "Mapa de riesgos de un flujo"
+    ]
+  ]
+}

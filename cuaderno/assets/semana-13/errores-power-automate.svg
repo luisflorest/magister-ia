@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 692" role="img" aria-labelledby="t-e13 d-e13">
+  <title id="t-e13">Manejo de errores en Power Automate con Scope Try y Catch</title>
+  <desc id="d-e13">La acción principal se ejecuta dentro de un Scope Try con reintentos. Si falla, Configure run after deriva a un Scope Catch que envía un aviso y ejecuta Terminate con estado Failed.</desc>
+  <defs>
+    <style>
+      svg {
+        --paper: #f7f3eb;
+        --cream: #fffdf8;
+        --sand: #ebe4d6;
+        --rule: #d5cfc2;
+        --ink: #142236;
+        --muted: #3b4e63;
+        --teal: #0d736f;
+        --deep-teal: #09524e;
+        --mint: #d8f0eb;
+        --bright-mint: #7de2d8;
+        --rust: #9e481a;
+        --deep-rust: #8c3a12;
+        --warm: #fffaf6;
+      }
+      .bg { fill: var(--paper); }
+      .card { fill: var(--cream); stroke: var(--ink); }
+      .panel { fill: var(--sand); stroke: var(--ink); }
+      .start { fill: var(--mint); stroke: var(--teal); }
+      .warning { fill: var(--warm); stroke: var(--rust); }
+      .card, .panel, .start, .warning { stroke-width: 2; }
+      .bar { fill: var(--ink); }
+      .teal { fill: var(--teal); }
+      .rust { fill: var(--rust); }
+      .track, .branch, .icon {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .track { stroke: var(--teal); }
+      .branch { stroke: var(--rust); stroke-dasharray: 7 6; }
+      .icon { stroke: var(--ink); }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: var(--ink); }
+      .kicker { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-teal); }
+      .kicker-warm { font-size: 22px; letter-spacing: 0.08em; fill: var(--deep-rust); }
+      .heading { font: 700 38px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .chip { font-size: 21px; }
+      .sub { font-size: 19px; font-weight: 400; fill: var(--muted); }
+      .sub-sm { font-size: 18px; font-weight: 400; fill: var(--muted); }
+      .foot { font-size: 19px; font-weight: 400; fill: var(--muted); }
+      .on-teal { fill: var(--deep-teal); }
+      .on-warm { fill: var(--deep-rust); }
+      .on-dark { fill: var(--bright-mint); }
+      .on-dark-sub { font-size: 18px; font-weight: 400; fill: var(--mint); }
+    </style>
+    <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="teal" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+    <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="rust" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="680" height="692" rx="16"/>
+
+  <text class="kicker" x="36" y="48">SEMANA 13 · ERRORES EN POWER AUTOMATE</text>
+  <text class="heading" x="36" y="94">Patrón Try y Catch</text>
+  <text class="sub" x="36" y="128">Reintentos, captura de fallos y cierre explícito.</text>
+
+  <rect class="card" x="36" y="152" width="608" height="222" rx="14"/>
+  <text class="kicker" x="58" y="186">SCOPE: TRY</text>
+
+  <path class="track" d="M 250 248 V 210 H 120 V 242" marker-end="url(#next)"/>
+  <text class="chip on-teal" x="272" y="226">Reintentos</text>
+
+  <rect class="start" x="58" y="248" width="320" height="96" rx="12"/>
+  <text class="label on-teal" x="218" y="288" text-anchor="middle">Acción principal</text>
+  <text class="sub" x="218" y="322" text-anchor="middle">escribe o envía datos</text>
+
+  <path class="track" d="M 378 296 H 434" marker-end="url(#next)"/>
+
+  <rect class="panel" x="440" y="254" width="182" height="84" rx="12"/>
+  <text class="chip" x="531" y="290" text-anchor="middle">Éxito</text>
+  <text class="sub-sm" x="531" y="318" text-anchor="middle">sigue normal</text>
+
+  <path class="branch" d="M 218 374 V 448" marker-end="url(#fail)"/>
+  <text class="chip on-warm" x="238" y="406">Configure run after</text>
+  <text class="sub-sm" x="238" y="432">si Try falla o expira</text>
+
+  <rect class="warning" x="36" y="454" width="608" height="172" rx="14"/>
+  <text class="kicker-warm" x="58" y="488">SCOPE: CATCH</text>
+
+  <rect class="card" x="58" y="510" width="256" height="92" rx="12"/>
+  <text class="label on-warm" x="186" y="548" text-anchor="middle">Enviar aviso</text>
+  <text class="sub" x="186" y="582" text-anchor="middle">Teams o correo</text>
+
+  <path class="branch" d="M 314 556 H 366" marker-end="url(#fail)"/>
+
+  <rect class="bar" x="372" y="510" width="250" height="92" rx="12"/>
+  <text class="label on-dark" x="497" y="548" text-anchor="middle">Terminate</text>
+  <text class="on-dark-sub" x="497" y="582" text-anchor="middle">estado Failed</text>
+
+  <text class="foot" x="36" y="662">Catch avisa del fallo y Terminate marca Failed.</text>
+</svg>
