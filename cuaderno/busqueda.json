@@ -6542,7 +6542,7 @@
       "week": "15",
       "weekTitle": "Empresa II",
       "title": "Copilot Studio · Agentes, conocimiento y temas",
-      "snippet": "Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno · Copilot Studio: agentes, fuentes de conocimiento, temas",
+      "snippet": "Empresa II · Diseña un agente, conéctalo a una guía ficticia, arma un tema y comprueba su comportamiento en un entorno de prueba · Copilot Studio: agentes, fuentes de conocimiento, temas",
       "url": "semana-15.html"
     },
     {
@@ -6550,183 +6550,391 @@
       "week": "15",
       "weekTitle": "Empresa II",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Copilot Studio es la herramienta de Microsoft para construir agentes dentro del ecosistema corporativo. Es la vía más directa para llevar una idea del programa a algo que el banco podría usar, y es la base de una de las tres opciones de proyecto final (el agente de demanda). Recuerda las condiciones de la malla: no admite cuentas personales y requiere un entorno de prueba corporativo, que sigue pendiente en la bitácora.",
+      "snippet": "En la semana 14 practicaste recuperación aumentada por generación (RAG) con documentos de referencia. Ahora, además de fundamentar respuestas en una guía, vas a decidir qué preguntas debe hacer el agente y cuándo debe pedir una confirmación. El resultado es un agente prototipo en entorno de prueba. En la semana 16 podrás extender el caso con una acción de Power Automate.",
       "url": "semana-15.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "2. Qué es Copilot Studio",
-      "snippet": "Según Microsoft, Copilot Studio es un entorno gráfico de bajo código para construir y administrar agentes de IA, conectarlos a los datos y sistemas de la organización y publicarlos en canales como Teams, Microsoft Copilot o un sitio web.",
+      "title": "1.1 Qué cambia esta semana",
+      "snippet": "En la semana 14 practicaste recuperación aumentada por generación (RAG) con documentos de referencia. Ahora, además de fundamentar respuestas en una guía, vas a decidir qué preguntas debe hacer el agente y cuándo debe pedir una confirmación. El resultado es un agente prototipo en entorno de prueba. En la semana 16 podrás extender el caso con una acción de Power Automate.",
+      "url": "semana-15.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "1.2 Reglas del curso y de las fuentes",
+      "snippet": "1. Cómo usar este apunte",
+      "url": "semana-15.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "2. Microsoft Copilot Studio hoy",
+      "snippet": "Copilot Studio es una herramienta gráfica de bajo código para crear y administrar agentes y automatizaciones. Puedes definir instrucciones, agregar conocimiento y configurar herramientas. Los agent flows permiten ejecutar secuencias predefinidas y pueden incorporarse como herramientas. Microsoft usa harness para el motor que ejecuta el trabajo de un agente. Qué es Copilot Studio · Experiencias de ejecución · Flujos de agente",
       "url": "semana-15.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "3. Fuentes de conocimiento",
-      "snippet": "SharePoint, Dataverse y los conectores admiten autenticación del usuario: cada persona solo obtiene respuestas de lo que tiene permiso de ver. Es la misma lógica de la semana 4, con el mismo riesgo: si SharePoint tiene permisos demasiado amplios, el agente los expone.",
+      "title": "2.1 La plataforma y sus tres motores",
+      "snippet": "Copilot Studio es una herramienta gráfica de bajo código para crear y administrar agentes y automatizaciones. Puedes definir instrucciones, agregar conocimiento y configurar herramientas. Los agent flows permiten ejecutar secuencias predefinidas y pueden incorporarse como herramientas. Microsoft usa harness para el motor que ejecuta el trabajo de un agente. Qué es Copilot Studio · Experiencias de ejecución · Flujos de agente",
+      "url": "semana-15.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "2.2 Acceso, licencias y cambios de interfaz",
+      "snippet": "La licencia de prueba permite crear y usar el chat de prueba. Publicar requiere una modalidad que lo permita. Si TI habilita un Trial, distingue el vencimiento de la licencia del vencimiento del entorno, que puede eliminar los recursos. Un Sandbox con Dataverse autorizado también sirve como entorno de prueba. Pide confirmación del entorno, del permiso de autoría y del plan que lo cubre. Acceso y prueba · Entornos",
+      "url": "semana-15.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "2.3 Apoyo audiovisual opcional",
+      "snippet": "La selección es provisional y se basa en fichas y descripciones. Los videos son no vistos completos. La duración exacta, los subtítulos, el idioma de la interfaz y el contenido de la grabación están sin verificar. Usa Microsoft Learn para seguir los pasos.",
+      "url": "semana-15.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "3. Las piezas del agente",
+      "snippet": "Las instrucciones indican el propósito, los límites y cómo responder ante información insuficiente. La descripción de cada recurso ayuda al agente a elegir cuándo usarlo. Las instrucciones se editan en Overview, sección Instructions, con Edit. Dales nombres específicos a temas, fuentes y herramientas para que sus descripciones correspondan a situaciones distintas.",
       "url": "semana-15.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "3.1 El ajuste de conocimiento general",
-      "snippet": "3. Fuentes de conocimiento",
+      "title": "3.1 Instrucciones, conocimiento, temas y herramientas",
+      "snippet": "Las instrucciones indican el propósito, los límites y cómo responder ante información insuficiente. La descripción de cada recurso ayuda al agente a elegir cuándo usarlo. Las instrucciones se editan en Overview, sección Instructions, con Edit. Dales nombres específicos a temas, fuentes y herramientas para que sus descripciones correspondan a situaciones distintas.",
       "url": "semana-15.html#capitulo-3-1"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "4. Temas y orquestación",
-      "snippet": "Un tema se construye en un lienzo con nodos: mensajes, preguntas, condiciones, variables y llamadas a herramientas. Los temas de sistema cubren comportamientos básicos, como pedir hablar con una persona o terminar la conversación; se pueden editar con cuidado, pero no crear ni borrar.",
+      "title": "3.2 Orquestación generativa y clásica",
+      "snippet": "En el standard harness, los agentes nuevos usan orquestación generativa por defecto, salvo excepciones como una plantilla con otra configuración o una restricción administrativa. Con The agent chooses, el agente usa la descripción del tema para seleccionarlo y puede combinar recursos. En clásica, User says a phrase reconoce la intención a partir de frases desencadenantes, las herramientas se invocan desde temas y el conocimiento sirve como respaldo. La opción se revisa en Settings → Generative AI (inteligencia artificial generativa) → Orchestration. La práctica guiada usa generativa.",
+      "url": "semana-15.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "3.3 Laboratorio de componentes",
+      "snippet": "Elige una pieza por caso. Si la misma palabra aparece en una pregunta informativa y en una solicitud de acción, fíjate en el verbo y el resultado esperado.",
+      "url": "semana-15.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "4. Fuentes de conocimiento y permisos",
+      "snippet": "El agente recupera contenido de las fuentes que configuras. Una cita ayuda a ubicar la evidencia. Revisa que el fragmento citado respalde la afirmación, porque las respuestas generativas pueden variar y la plataforma advierte que pueden contener errores. Fuentes de conocimiento · Preguntas frecuentes sobre respuestas generativas",
       "url": "semana-15.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "4.1 Orquestación generativa o clásica",
-      "snippet": "4. Temas y orquestación",
+      "title": "4.1 Elegir la fuente",
+      "snippet": "El agente recupera contenido de las fuentes que configuras. Una cita ayuda a ubicar la evidencia. Revisa que el fragmento citado respalde la afirmación, porque las respuestas generativas pueden variar y la plataforma advierte que pueden contener errores. Fuentes de conocimiento · Preguntas frecuentes sobre respuestas generativas",
       "url": "semana-15.html#capitulo-4-1"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "4.2 Diseñar un tema",
-      "snippet": "Un tema se construye en un lienzo con nodos: mensajes, preguntas, condiciones, variables y llamadas a herramientas. Los temas de sistema cubren comportamientos básicos, como pedir hablar con una persona o terminar la conversación; se pueden editar con cuidado, pero no crear ni borrar.",
+      "title": "4.2 Anclaje, abstención y autenticación",
+      "snippet": "En el ejercicio usarás una sola guía corta. Para probar SharePoint integrado, conserva Authenticate with Microsoft y revisa qué identidad usa cada prueba. Con No authentication, el agente queda disponible para cualquiera con el enlace si se publica y la fuente SharePoint integrada queda sin recuperación. El canal Teams en chat grupal o en un canal tiene limitaciones para fuentes que piden autenticación de la persona usuaria. Autenticación · SharePoint integrado · Publicación en Teams",
       "url": "semana-15.html#capitulo-4-2"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "5. Gobierno, licencias y monitoreo",
-      "snippet": "Para el proyecto final, esto se traduce en preguntas concretas a TI: ¿hay un entorno de prueba?, ¿qué fuentes y conectores están permitidos?, ¿quién aprueba publicar?",
+      "title": "5. Diseñar un tema",
+      "snippet": "Un tema reúne nodos que guían una parte de la conversación. Question pide un dato y lo guarda en una variable. Las entidades ayudan a reconocer tipos de información. Condition decide qué rama seguir, y Message muestra texto o valores de la conversación. Para confirmar en el ejercicio usa opciones de respuesta dentro de un nodo Question.",
       "url": "semana-15.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "6. Certificados opcionales",
-      "snippet": "La malla pide verificar esta semana las rutas de Microsoft Learn. Al 22-11-2026: la ruta Create agents in Microsoft Copilot Studio (nivel intermedio, cuatro módulos) entrega insignias de aprendizaje, no una certificación oficial. Además, Microsoft publicó en agosto de 2025 el Copilot Studio Agent Academy, un currículo gratuito y práctico por niveles.",
+      "title": "5.1 Del desencadenador a la condición",
+      "snippet": "Un tema reúne nodos que guían una parte de la conversación. Question pide un dato y lo guarda en una variable. Las entidades ayudan a reconocer tipos de información. Condition decide qué rama seguir, y Message muestra texto o valores de la conversación. Para confirmar en el ejercicio usa opciones de respuesta dentro de un nodo Question.",
+      "url": "semana-15.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "5.2 Qué hacer cuando el agente se queda corto",
+      "snippet": "Los temas de sistema incluyen Fallback, On Error y Escalate. Adapta Fallback para que, si falta información, el agente indique que la guía carece de respaldo y oriente al canal de práctica. Escalate puede mostrar instrucciones para pedir ayuda. Transfer conversation requiere una integración de traspaso a un centro de contacto y queda fuera del ejercicio. Temas de sistema · Traspaso a una persona",
+      "url": "semana-15.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "6. Prueba y evaluación del agente",
+      "snippet": "Abre Test y usa Test your agent. Inicia una sesión nueva por caso con Start new test session. Activa Track between topics para seguir el recorrido y revisa Variables → Test para comprobar qué valores se guardaron. Con orquestación generativa, el activity map muestra la búsqueda de conocimiento, los recursos usados y errores. El panel cubre la prueba del prototipo. Un piloto posterior requiere probar también el canal que usaría el equipo, porque el panel y el canal publicado pueden comportarse distinto. El panel no activa bien los eventos por temporizador ni por inactividad. Tras publicar, las personas ven el contenido nuevo cuando empiezan una sesión nueva, y en la mayoría de los canales la sesión termina tras 30 minutos de inactividad. En Teams, escribir `start over` fuerza la versión más reciente. El sitio web de demostración sirve para probar con colegas y no para producción. Panel de prueba · Mapa de actividad",
       "url": "semana-15.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Una conversación a la vez",
+      "snippet": "Abre Test y usa Test your agent. Inicia una sesión nueva por caso con Start new test session. Activa Track between topics para seguir el recorrido y revisa Variables → Test para comprobar qué valores se guardaron. Con orquestación generativa, el activity map muestra la búsqueda de conocimiento, los recursos usados y errores. El panel cubre la prueba del prototipo. Un piloto posterior requiere probar también el canal que usaría el equipo, porque el panel y el canal publicado pueden comportarse distinto. El panel no activa bien los eventos por temporizador ni por inactividad. Tras publicar, las personas ven el contenido nuevo cuando empiezan una sesión nueva, y en la mayoría de los canales la sesión termina tras 30 minutos de inactividad. En Teams, escribir `start over` fuerza la versión más reciente. El sitio web de demostración sirve para probar con colegas y no para producción. Panel de prueba · Mapa de actividad",
+      "url": "semana-15.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "6.2 Una evaluación repetible",
+      "snippet": "Microsoft anunció disponibilidad general de las evaluaciones del agente estándar en marzo de 2026. La evaluación del Microsoft Copilot harness sigue documentada como vista previa. En estándar, si TI habilitó la opción, abre Evaluation → New evaluation y elige Single responses para preguntas individuales o Conversation para diálogos de varios turnos. Usa Compare meaning para comparar respuestas informativas con una referencia y Capability use en respuestas individuales para comprobar el recurso empleado. Las guías discrepan sobre Capability use en conversaciones. Esa compatibilidad queda sin verificar y en este ejercicio revisarás los diálogos con el mapa y la transcripción. Novedades · Evaluación en la nueva experiencia · Métodos de evaluación · Conjuntos de conversación",
+      "url": "semana-15.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "6.3 Laboratorio de diez casos",
+      "snippet": "El laboratorio te pide identificar la conducta esperada. Después reproduce las entradas en el prototipo y anota el resultado observado. Usa el mismo conjunto cada vez que cambies el tema, las instrucciones o la fuente.",
+      "url": "semana-15.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "7. Gobierno, políticas de datos y seguridad",
+      "snippet": "Un tenant es la instancia organizacional de Microsoft Entra. Un entorno de Power Platform agrupa recursos, agentes, conexiones y, si corresponde, datos en Dataverse. Environment Maker permite crear recursos. El permiso Editor del agente agrega facultades de configuración, edición, uso compartido y publicación. El acceso al agente y la lectura de la fuente requieren verificar sus permisos respectivos. Pide a TI el entorno, el grupo de acceso, los permisos de autoría y el responsable de la fuente ficticia. Entornos de Power Platform · Compartir un agente",
       "url": "semana-15.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 El entorno, los roles y la identidad",
+      "snippet": "Un tenant es la instancia organizacional de Microsoft Entra. Un entorno de Power Platform agrupa recursos, agentes, conexiones y, si corresponde, datos en Dataverse. Environment Maker permite crear recursos. El permiso Editor del agente agrega facultades de configuración, edición, uso compartido y publicación. El acceso al agente y la lectura de la fuente requieren verificar sus permisos respectivos. Pide a TI el entorno, el grupo de acceso, los permisos de autoría y el responsable de la fuente ficticia. Entornos de Power Platform · Compartir un agente",
+      "url": "semana-15.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "7.2 Políticas de datos y transcripciones",
+      "snippet": "Las políticas de prevención de pérdida de datos (DLP) de Power Platform agrupan conectores en Business, Non-business y Blocked. Pueden impedir combinaciones entre grupos incompatibles y restringir canales, autenticación, el protocolo de transferencia de hipertexto (HTTP), herramientas y desencadenadores de eventos. Si ves una infracción, abre Details y revisa con TI qué componente y política afectan el diseño. Un conector habilitado por licencia todavía requiere la política y los permisos adecuados. Políticas DLP de agentes · Políticas de Power Platform",
+      "url": "semana-15.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "7.3 Avisos de seguridad y vigencia legal",
+      "snippet": "Microsoft describe riesgos de divulgación, exposición pública, credenciales con permisos excesivos y desvío por instrucciones incluidas en fuentes. Para este diseño, revisa acceso acotado, curaduría de la guía y evidencia de abstención ante contenido sin respaldo. Configuraciones de riesgo · Riesgos de agentes",
+      "url": "semana-15.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "7.4 Laboratorio de riesgos y DLP",
+      "snippet": "Marca los riesgos presentes en cada propuesta para el agente ficticio. Justifica qué pedirías a TI y qué evidencia podrías guardar.",
+      "url": "semana-15.html#capitulo-7-4"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "8. Entregable · Agente prototipo en entorno de prueba",
+      "snippet": "Crea un archivo de Word (DOCX) breve titulado «Guía de reclamos de práctica · Banco Andino». Todo lo que sigue corresponde al caso simulado. Usa este contenido como fuente:",
       "url": "semana-15.html#capitulo-8"
     },
     {
-      "type": "glossary",
+      "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Copilot Studio",
-      "snippet": "Herramienta de bajo código de Microsoft para construir agentes",
-      "url": "semana-15.html#glosario-1-copilot-studio"
+      "title": "8.1 Prepara la fuente ficticia",
+      "snippet": "Crea un archivo de Word (DOCX) breve titulado «Guía de reclamos de práctica · Banco Andino». Todo lo que sigue corresponde al caso simulado. Usa este contenido como fuente:",
+      "url": "semana-15.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "8.2 Crea el prototipo en Copilot Studio",
+      "snippet": "En el entorno aprobado abre la experiencia estándar y crea el agente. Elige el idioma principal antes de guardarlo y ponle «Reclamos de práctica». La guía estándar advierte que el idioma principal queda fijo tras la creación. Crear un agente estándar",
+      "url": "semana-15.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "8.3 Equivalente en n8n y Claude",
+      "snippet": "Estudia en Microsoft Learn, en este orden, el standard harness y la guía de creación, Knowledge, Topics, el panel Test y DLP. Dibuja la configuración que montarías en Microsoft y anota el entorno, la identidad, la fuente, los pasos del tema y la evidencia que buscarías. Usa los enlaces de la ruta mínima para cada paso.",
+      "url": "semana-15.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "8.4 Evidencia y rúbrica",
+      "snippet": "Guarda en `portafolio/semana-15/` la versión del prototipo, el texto de su fuente y sus instrucciones, el diagrama o captura del tema, la revisión de riesgos y la matriz de los diez casos. Para cada caso incluye entrada, expectativa, salida observada, evidencia, estado y ajuste propuesto si falla. Agrega una ficha breve con propósito, público, entorno, licencia o variante, responsable, fuentes, permisos, retención conocida y próximo paso. Usa «sin dato» si TI todavía debe confirmar un campo. Adjunta capturas o trazas solo con datos ficticios.",
+      "url": "semana-15.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "9. Cierre de la semana",
+      "snippet": "Evalúa por separado si el agente respondió con respaldo y si siguió la ruta prevista. El apunte de la semana 14 sirve para revisar la calidad del respaldo. En la semana 16 retomarás la confirmación y agregarás la acción de registro, con su identidad y su resultado verificable.",
+      "url": "semana-15.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "9.1 Repaso y continuidad",
+      "snippet": "Evalúa por separado si el agente respondió con respaldo y si siguió la ruta prevista. El apunte de la semana 14 sirve para revisar la calidad del respaldo. En la semana 16 retomarás la confirmación y agregarás la acción de registro, con su identidad y su resultado verificable.",
+      "url": "semana-15.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "9.2 Examen de bloque",
+      "snippet": "Examen de bloque en la semana 15: no aplica. El programa agenda el examen del bloque en la semana 16. Esta semana cierras con el prototipo y el quiz de seis preguntas del tutor.",
+      "url": "semana-15.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-15.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Fuente de conocimiento",
-      "snippet": "Sitio, archivo o repositorio que el agente consulta",
-      "url": "semana-15.html#glosario-2-fuente-de-conocimiento"
+      "title": "Agente",
+      "snippet": "Asistente que sigue instrucciones y puede usar conocimiento, temas y herramientas.",
+      "url": "semana-15.html#glosario-1-agente"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Tema (topic)",
-      "snippet": "Conversación diseñada con nodos de mensaje, pregunta y condición",
-      "url": "semana-15.html#glosario-3-tema-topic"
+      "title": "Harness",
+      "snippet": "Motor que ejecuta el trabajo del agente.",
+      "url": "semana-15.html#glosario-2-harness"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Tema de sistema",
-      "snippet": "Tema predefinido para comportamientos básicos, como escalar o terminar",
-      "url": "semana-15.html#glosario-4-tema-de-sistema"
+      "title": "Anclaje o grounding",
+      "snippet": "Uso de fuentes de referencia para sustentar la respuesta.",
+      "url": "semana-15.html#glosario-3-anclaje-o-grounding"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Orquestación generativa",
-      "snippet": "El agente elige temas, herramientas y fuentes por su descripción",
-      "url": "semana-15.html#glosario-5-orquestacion-generativa"
+      "title": "Tema",
+      "snippet": "Tramo de conversación organizado con nodos.",
+      "url": "semana-15.html#glosario-4-tema"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Frase desencadenante",
-      "snippet": "Frase que activa un tema en la orquestación clásica",
-      "url": "semana-15.html#glosario-6-frase-desencadenante"
+      "title": "Desencadenador",
+      "snippet": "Condición que inicia un tema o evento que activa al agente, según el tipo.",
+      "url": "semana-15.html#glosario-5-desencadenador"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "Allow ungrounded responses",
-      "snippet": "Ajuste que permite responder sin fuentes ni herramientas",
-      "url": "semana-15.html#glosario-7-allow-ungrounded-responses"
+      "title": "Entidad",
+      "snippet": "Tipo de información reconocible en una entrada, como un monto.",
+      "url": "semana-15.html#glosario-6-entidad"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Variable",
+      "snippet": "Espacio para conservar un valor durante el diálogo según su alcance.",
+      "url": "semana-15.html#glosario-7-variable"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Herramienta",
+      "snippet": "Recurso que permite al agente ejecutar una operación o interactuar con un sistema.",
+      "url": "semana-15.html#glosario-8-herramienta"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Fallback",
+      "snippet": "Tema de sistema que atiende cuando falta una ruta o respuesta aplicable.",
+      "url": "semana-15.html#glosario-9-fallback"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Dataverse",
+      "snippet": "Plataforma de datos asociada al entorno de Power Platform.",
+      "url": "semana-15.html#glosario-10-dataverse"
+    },
+    {
+      "type": "glossary",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "DLP",
+      "snippet": "Políticas de prevención de pérdida de datos que regulan combinaciones y usos de conectores y otros componentes.",
+      "url": "semana-15.html#glosario-11-dlp"
     },
     {
       "type": "glossary",
       "week": "15",
       "weekTitle": "Empresa II",
       "title": "Copilot Credits",
-      "snippet": "Moneda de consumo de Copilot Studio",
-      "url": "semana-15.html#glosario-8-copilot-credits"
-    },
-    {
-      "type": "glossary",
-      "week": "15",
-      "weekTitle": "Empresa II",
-      "title": "Entorno",
-      "snippet": "Espacio aislado de Power Platform para construir y probar",
-      "url": "semana-15.html#glosario-9-entorno"
-    },
-    {
-      "type": "glossary",
-      "week": "15",
-      "weekTitle": "Empresa II",
-      "title": "Sesión escalada",
-      "snippet": "Conversación derivada a una persona",
-      "url": "semana-15.html#glosario-10-sesion-escalada"
+      "snippet": "Unidad de consumo de Copilot Studio desde el 01-09-2025.",
+      "url": "semana-15.html#glosario-12-copilot-credits"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "9. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.",
       "url": "semana-15.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "15",
       "weekTitle": "Empresa II",
-      "title": "10. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 15 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Usa el siguiente texto una vez que termines la lectura y los laboratorios.",
       "url": "semana-15.html#tutor"
     },
     {
@@ -6734,8 +6942,16 @@
       "week": "15",
       "weekTitle": "Empresa II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "El 08-12-2026 es la fecha de verificación documental. La ruta mínima propone unas dos horas de estudio, con más tiempo disponible para el prototipo. Puedes leer y dibujar el recorrido completo aunque todavía estés esperando acceso a Copilot Studio.",
       "url": "semana-15.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "15",
+      "weekTitle": "Empresa II",
+      "title": "Verificación de Copilot Studio y Power Platform",
+      "snippet": "Microsoft documenta tres harnesses. El ejercicio usa el standard harness y su diseñador de temas. Desde el 01-09-2025, la unidad de consumo es Copilot Credits. Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. El 30-11-2026 se retiraron el panel Copilot de los diseñadores de flujos de nube y de agente, y Describe it to design it en Power Automate. La Ley 21.855 fijó el 15-10-2027 como fecha de entrada en vigencia indicada en el artículo primero transitorio de la Ley 21.719.",
+      "url": "semana-15.html#actualizacion-w15"
     },
     {
       "type": "week",

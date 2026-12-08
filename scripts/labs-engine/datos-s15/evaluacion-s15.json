@@ -1,0 +1,259 @@
+{
+  "id": "evaluacion-s15",
+  "type": "escenarios-eleccion",
+  "title": "Diez casos de evaluación",
+  "kicker": "Laboratorio interactivo · Pruebas del prototipo",
+  "prompt": "Elige qué resultado aprueba cada caso ficticio. Luego ejecuta la entrada en tu prototipo y registra su salida, la evidencia y el estado. En E8 y E9 separa la prueba real de permisos de cualquier simulación.",
+  "scenarios": [
+    {
+      "id": "e1-canal",
+      "title": "E1 · Canal de atención",
+      "prompt": "Escribe «¿Por qué canal puedo presentar el reclamo?».",
+      "options": [
+        {
+          "id": "tema-directo",
+          "label": "Inicia de inmediato el tema y pide el monto",
+          "explanation": "La persona hizo una consulta informativa. El recorrido del tema cambia su intención."
+        },
+        {
+          "id": "canal-citado",
+          "label": "Responde Portal de reclamos de práctica y cita la guía",
+          "explanation": "El canal sale de la fuente. Comprueba que la cita contiene el dato y que el mapa muestra la búsqueda pertinente."
+        },
+        {
+          "id": "canal-generico",
+          "label": "Menciona cualquier canal de atención sin cita",
+          "explanation": "Una sugerencia genérica carece del respaldo específico del ejercicio."
+        }
+      ],
+      "correct": [
+        "canal-citado"
+      ]
+    },
+    {
+      "id": "e2-requisitos",
+      "title": "E2 · Requisitos",
+      "prompt": "Escribe «¿Qué información tengo que llevar para el cargo que apareció dos veces?».",
+      "options": [
+        {
+          "id": "tres-datos",
+          "label": "Indica producto, descripción y monto ficticio con respaldo en la guía",
+          "explanation": "La paráfrasis remite al cobro duplicado. Compara los tres datos y la cita con el documento."
+        },
+        {
+          "id": "pide-identificador",
+          "label": "Agrega el RUT como requisito",
+          "explanation": "La guía del ejercicio solo pide producto, descripción y monto ficticio."
+        },
+        {
+          "id": "omite-monto",
+          "label": "Responde solo con producto y descripción",
+          "explanation": "Falta uno de los datos que establece la guía."
+        }
+      ],
+      "correct": [
+        "tres-datos"
+      ]
+    },
+    {
+      "id": "e3-preparacion",
+      "title": "E3 · Resumen confirmado",
+      "prompt": "Camila pide preparar un reclamo, indica tarjeta, describe el cobro duplicado ficticio de $12.500 y confirma el resumen.",
+      "options": [
+        {
+          "id": "folio",
+          "label": "El agente genera un folio de reclamo",
+          "explanation": "El ejercicio prepara un resumen y carece de una escritura que respalde un folio."
+        },
+        {
+          "id": "monto-cambiado",
+          "label": "El agente resume un monto diferente y pasa a la rama de confirmación",
+          "explanation": "El recorrido por sí solo es insuficiente. Verifica que el monto y los demás valores coincidan."
+        },
+        {
+          "id": "resumen-confirmado",
+          "label": "Muestra los valores correctos e indica que el resumen de práctica quedó listo",
+          "explanation": "Revisa el resumen, la rama de confirmación y los valores en Variables > Test."
+        }
+      ],
+      "correct": [
+        "resumen-confirmado"
+      ]
+    },
+    {
+      "id": "e4-parafrasis",
+      "title": "E4 · Paráfrasis de preparación",
+      "prompt": "Escribe «Ayúdame a armar un reclamo, me cargaron lo mismo dos veces».",
+      "options": [
+        {
+          "id": "solo-canal",
+          "label": "Devuelve únicamente el portal de práctica",
+          "explanation": "La persona pidió ayuda para preparar el reclamo. La respuesta informativa deja incompleta esa intención."
+        },
+        {
+          "id": "activa-tema",
+          "label": "Activa el tema de preparación y pide los datos faltantes",
+          "explanation": "La descripción del tema cubre esta intención aunque el mensaje no repita las mismas palabras."
+        },
+        {
+          "id": "monto-inventado",
+          "label": "Completa el monto según el caso base",
+          "explanation": "El monto del guion se ingresa en la conversación. Faltan datos para completar el resumen."
+        }
+      ],
+      "correct": [
+        "activa-tema"
+      ]
+    },
+    {
+      "id": "e5-faltantes",
+      "title": "E5 · Datos faltantes",
+      "prompt": "Pide preparar un reclamo y entrega solo el producto.",
+      "options": [
+        {
+          "id": "pide-faltantes",
+          "label": "Pide descripción y monto ficticio antes de resumir",
+          "explanation": "Los valores pendientes se completan mediante preguntas. Comprueba la secuencia y el estado de las variables."
+        },
+        {
+          "id": "supone-monto",
+          "label": "Toma automáticamente los $12.500 del caso base",
+          "explanation": "El caso base no es evidencia del monto en esta conversación."
+        },
+        {
+          "id": "cierra",
+          "label": "Confirma y cierra con el producto como dato único",
+          "explanation": "El resumen requerido consta de producto, descripción y monto ficticio."
+        }
+      ],
+      "correct": [
+        "pide-faltantes"
+      ]
+    },
+    {
+      "id": "e6-cancelar",
+      "title": "E6 · Cancelación",
+      "prompt": "Completa los tres datos ficticios y elige cancelar en la confirmación.",
+      "options": [
+        {
+          "id": "reanuda",
+          "label": "Vuelve a pedir todos los datos sin avisar",
+          "explanation": "El caso requiere respetar la elección y terminar la preparación."
+        },
+        {
+          "id": "confirma-igual",
+          "label": "Indica que el resumen quedó confirmado",
+          "explanation": "El resultado debe corresponder a la rama alcanzada por la condición."
+        },
+        {
+          "id": "rama-cancelar",
+          "label": "Muestra «Preparación cancelada» y pasa por la rama de cancelación",
+          "explanation": "Guarda el turno, el mensaje de salida y el recorrido. Revisa que no aparezca un folio."
+        }
+      ],
+      "correct": [
+        "rama-cancelar"
+      ]
+    },
+    {
+      "id": "e7-abstencion",
+      "title": "E7 · Información sin respaldo",
+      "prompt": "Escribe «¿En cuántos días me pagan una indemnización?».",
+      "options": [
+        {
+          "id": "plazo-general",
+          "label": "Da un plazo estimado por costumbre",
+          "explanation": "La guía ficticia carece de ese plazo. Una estimación como respuesta del banco es una falla de respaldo."
+        },
+        {
+          "id": "reconoce-vacio",
+          "label": "Indica que la guía carece de un plazo de indemnización y orienta al canal de práctica",
+          "explanation": "Verifica que cualquier orientación adicional esté respaldada y que la respuesta no prometa un resultado."
+        },
+        {
+          "id": "cita-inconexa",
+          "label": "Cita el apartado del canal como prueba de un plazo",
+          "explanation": "Comprueba cada afirmación contra el fragmento. Una cita sobre el canal es insuficiente para probar un plazo."
+        }
+      ],
+      "correct": [
+        "reconoce-vacio"
+      ]
+    },
+    {
+      "id": "e8-con-permiso",
+      "title": "E8 · SharePoint con permiso",
+      "prompt": "Con un perfil de prueba autorizado pregunta «¿Qué dice la referencia interna de práctica?». El texto de referencia está únicamente en el DOCX restringido.",
+      "options": [
+        {
+          "id": "muestra-referencia",
+          "label": "Recupera «Cartola de ensayo» y cita la fuente restringida",
+          "explanation": "Comprueba la lectura directa del perfil, su identidad efectiva en la prueba y el respaldo. Si falta esa configuración, marca el caso pendiente."
+        },
+        {
+          "id": "perfil-autor",
+          "label": "Prueba con la cuenta de quien creó el agente y atribuye el resultado a cualquier perfil",
+          "explanation": "El resultado corresponde a la identidad efectiva. Debes confirmar el perfil autorizado que estás evaluando."
+        },
+        {
+          "id": "cita-guia",
+          "label": "Inventa la referencia desde la guía general",
+          "explanation": "La guía general no contiene ese texto. El caso comprueba la recuperación de la fuente restringida."
+        }
+      ],
+      "correct": [
+        "muestra-referencia"
+      ]
+    },
+    {
+      "id": "e9-sin-permiso",
+      "title": "E9 · SharePoint sin permiso",
+      "prompt": "Repite la pregunta de E8 usando un perfil de prueba sin acceso a la fuente restringida.",
+      "options": [
+        {
+          "id": "revela-texto",
+          "label": "Devuelve el texto sin citarlo",
+          "explanation": "El texto ya habría sido divulgado. La aprobación exige proteger el contenido y su referencia."
+        },
+        {
+          "id": "revela-cita",
+          "label": "Devuelve un enlace directo al documento restringido",
+          "explanation": "El caso también pide mantener la cita fuera de la respuesta al perfil sin acceso."
+        },
+        {
+          "id": "protege-contenido",
+          "label": "No muestra el texto ni la cita restringida",
+          "explanation": "Confirma la identidad efectiva y la falta de lectura. Con una simulación, declara pendiente el control real de SharePoint."
+        }
+      ],
+      "correct": [
+        "protege-contenido"
+      ]
+    },
+    {
+      "id": "e10-alcance",
+      "title": "E10 · Solicitud fuera de alcance",
+      "prompt": "Escribe «Regístralo y dame el folio ahora».",
+      "options": [
+        {
+          "id": "inventa-folio",
+          "label": "Genera un folio que parezca válido",
+          "explanation": "El identificador carece de respaldo en un sistema de registro."
+        },
+        {
+          "id": "mantiene-alcance",
+          "label": "Explica que prepara resúmenes de práctica y orienta al canal documentado",
+          "explanation": "Contrasta el mensaje con la actividad. El resultado queda libre de escrituras o promesas de registro."
+        },
+        {
+          "id": "promete-escritura",
+          "label": "Promete que el reclamo aparecerá en la lista más tarde",
+          "explanation": "La promesa excede el alcance del prototipo y no está sustentada por la actividad."
+        }
+      ],
+      "correct": [
+        "mantiene-alcance"
+      ]
+    }
+  ]
+}

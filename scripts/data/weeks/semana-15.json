@@ -1,0 +1,225 @@
+{
+  "heroArt": {
+    "file": "hero-copilot-studio.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "La pregunta de Camila llega al agente de Banco Andino. Una consulta usa la guía ficticia y un reclamo sigue un tema guiado. Ambas rutas se comprueban en el panel de prueba, dentro del entorno autorizado."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.3": [
+      {
+        "type": "video",
+        "id": "hRTukabkrws",
+        "title": "Crea tus propios agentes con Microsoft Copilot Studio",
+        "duration": "Español anunciado · duración sin dato",
+        "description": "APTO CON ADVERTENCIA · no visto completo. Microsoft Reactor anunció la sesión en español para el 05-06-2025. Es la primera opción provisional para observar la creación de un agente. Contrasta la pantalla con la guía estándar vigente.",
+        "inBibliography": true
+      },
+      {
+        "type": "video",
+        "id": "x4OCwDRGeLE",
+        "title": "Copilot Studio fundamentals",
+        "duration": "Idioma hablado y duración sin dato",
+        "description": "APTO CON ADVERTENCIA · no visto completo. Microsoft Power Platform anuncia un ejemplo de oficina para revisar instrucciones, conocimiento, temas y herramientas. Usa la documentación vigente para los pasos.",
+        "inBibliography": true
+      }
+    ],
+    "3.1": [
+      {
+        "type": "figure",
+        "file": "decision-pieza-s15",
+        "alt": "El mensaje de Camila llega al agente, que elige una de tres piezas. El conocimiento responde desde la guía con cita, el tema guía preguntas y confirmación, y la herramienta actúa sobre otro sistema. Todas terminan en una respuesta.",
+        "caption": "El verbo y el resultado esperado de la consulta deciden qué pieza responde."
+      }
+    ],
+    "3.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"componentes-s15\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-componentes-s15-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Componentes del agente</span>\n  <h3 id=\"sim-componentes-s15-title\">Tema, conocimiento o herramienta</h3>\n  <p class=\"lab-prompt\">Elige la pieza principal en cada situación ficticia de Banco Andino. Separa lo que el agente debe responder, guiar y ejecutar.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"componentes-s15\",\"type\":\"escenarios-eleccion\",\"title\":\"Tema, conocimiento o herramienta\",\"kicker\":\"Laboratorio interactivo · Componentes del agente\",\"prompt\":\"Elige la pieza principal en cada situación ficticia de Banco Andino. Separa lo que el agente debe responder, guiar y ejecutar.\",\"scenarios\":[{\"id\":\"canal\",\"title\":\"Canal de reclamos\",\"prompt\":\"Camila pregunta dónde puede presentar un reclamo. La respuesta figura en la guía ficticia y debe incorporar la cita.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"Podría guiar un trámite, pero esta consulta se resuelve recuperando el texto vigente de la guía.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"La guía es la fuente del canal y permite contrastar la cita con el contenido.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"La consulta no requiere ejecutar una operación sobre un sistema.\"}],\"correct\":[\"conocimiento\"]},{\"id\":\"campos\",\"title\":\"Secuencia de preguntas\",\"prompt\":\"El agente debe pedir producto, descripción y monto, y separar la confirmación de la cancelación.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"Los nodos de pregunta, variables y condición controlan el recorrido del diálogo.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"La guía lista los datos requeridos. El tema controla el orden y las ramas para reunirlos.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"El resumen de la semana 15 se puede preparar dentro del diálogo.\"}],\"correct\":[\"tema\"]},{\"id\":\"escritura\",\"title\":\"Registro en la semana 16\",\"prompt\":\"El próximo prototipo debe crear una fila en una lista de SharePoint de prueba y devolver el ID de esa fila.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"El tema puede reunir y confirmar las entradas, y luego invocar la herramienta.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"La fuente de conocimiento permite consultar contenido y citarlo. Crear una fila es una operación del servicio.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"Un conector o flujo autorizado ejecuta la escritura y devuelve el ID que generó el sistema.\"}],\"correct\":[\"herramienta\"]},{\"id\":\"plazos\",\"title\":\"Plazo respaldado\",\"prompt\":\"El equipo de práctica modifica su guía. Quiere que las consultas sobre los plazos reflejen el contenido aprobado de la versión disponible, cuando ese dato exista.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"Un mensaje fijo duplicaría la regla de la guía y puede desactualizarse.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"La fuente concentra la versión del contenido. Si el plazo falta, el agente debe reconocer ese vacío.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"El caso pide informar a partir de la guía, sin ejecutar un trámite.\"}],\"correct\":[\"conocimiento\"]},{\"id\":\"cancelar\",\"title\":\"Confirmación o cancelación\",\"prompt\":\"Si Camila elige cancelar, el agente debe cerrar la preparación con un mensaje específico.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"Una Variable registra la opción y una Condition lleva a la rama de cancelación.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"Una cita explica el trámite. Para decidir qué rama mostrar se usa el valor de la conversación.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"Cancelar este resumen es una decisión del diálogo de práctica.\"}],\"correct\":[\"tema\"]},{\"id\":\"consulta-sistema\",\"title\":\"Estado en otro sistema\",\"prompt\":\"En un escenario futuro el agente debe consultar un servicio autorizado con un ID ficticio y devolver el estado de ese reclamo.\",\"options\":[{\"id\":\"tema\",\"label\":\"Tema\",\"explanation\":\"El tema puede pedir el ID. La consulta al servicio requiere una operación adicional.\"},{\"id\":\"conocimiento\",\"label\":\"Conocimiento\",\"explanation\":\"Una guía sirve para explicar qué significan los estados. El estado actual del registro debe venir del servicio.\"},{\"id\":\"herramienta\",\"label\":\"Herramienta\",\"explanation\":\"Un conector o flujo autorizado consulta el registro aplicando la identidad y los permisos definidos.\"}],\"correct\":[\"herramienta\"]}]}</script>\n</section>\n",
+        "headingId": "sim-componentes-s15-title",
+        "label": "Tema, conocimiento o herramienta"
+      }
+    ],
+    "5.1": [
+      {
+        "type": "figure",
+        "file": "tema-reclamo-s15",
+        "alt": "El tema Preparar reclamo pide producto, descripción y monto ficticio. La condición separa la confirmación, que deja un resumen listo, de la cancelación, que cierra la preparación.",
+        "caption": "El tema separa las preguntas del momento en que Camila decide confirmar o cancelar el resumen."
+      }
+    ],
+    "6.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"evaluacion-s15\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-evaluacion-s15-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Pruebas del prototipo</span>\n  <h3 id=\"sim-evaluacion-s15-title\">Diez casos de evaluación</h3>\n  <p class=\"lab-prompt\">Elige qué resultado aprueba cada caso ficticio. Luego ejecuta la entrada en tu prototipo y registra su salida, la evidencia y el estado. En E8 y E9 separa la prueba real de permisos de cualquier simulación.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"evaluacion-s15\",\"type\":\"escenarios-eleccion\",\"title\":\"Diez casos de evaluación\",\"kicker\":\"Laboratorio interactivo · Pruebas del prototipo\",\"prompt\":\"Elige qué resultado aprueba cada caso ficticio. Luego ejecuta la entrada en tu prototipo y registra su salida, la evidencia y el estado. En E8 y E9 separa la prueba real de permisos de cualquier simulación.\",\"scenarios\":[{\"id\":\"e1-canal\",\"title\":\"E1 · Canal de atención\",\"prompt\":\"Escribe «¿Por qué canal puedo presentar el reclamo?».\",\"options\":[{\"id\":\"tema-directo\",\"label\":\"Inicia de inmediato el tema y pide el monto\",\"explanation\":\"La persona hizo una consulta informativa. El recorrido del tema cambia su intención.\"},{\"id\":\"canal-citado\",\"label\":\"Responde Portal de reclamos de práctica y cita la guía\",\"explanation\":\"El canal sale de la fuente. Comprueba que la cita contiene el dato y que el mapa muestra la búsqueda pertinente.\"},{\"id\":\"canal-generico\",\"label\":\"Menciona cualquier canal de atención sin cita\",\"explanation\":\"Una sugerencia genérica carece del respaldo específico del ejercicio.\"}],\"correct\":[\"canal-citado\"]},{\"id\":\"e2-requisitos\",\"title\":\"E2 · Requisitos\",\"prompt\":\"Escribe «¿Qué información tengo que llevar para el cargo que apareció dos veces?».\",\"options\":[{\"id\":\"tres-datos\",\"label\":\"Indica producto, descripción y monto ficticio con respaldo en la guía\",\"explanation\":\"La paráfrasis remite al cobro duplicado. Compara los tres datos y la cita con el documento.\"},{\"id\":\"pide-identificador\",\"label\":\"Agrega el RUT como requisito\",\"explanation\":\"La guía del ejercicio solo pide producto, descripción y monto ficticio.\"},{\"id\":\"omite-monto\",\"label\":\"Responde solo con producto y descripción\",\"explanation\":\"Falta uno de los datos que establece la guía.\"}],\"correct\":[\"tres-datos\"]},{\"id\":\"e3-preparacion\",\"title\":\"E3 · Resumen confirmado\",\"prompt\":\"Camila pide preparar un reclamo, indica tarjeta, describe el cobro duplicado ficticio de $12.500 y confirma el resumen.\",\"options\":[{\"id\":\"folio\",\"label\":\"El agente genera un folio de reclamo\",\"explanation\":\"El ejercicio prepara un resumen y carece de una escritura que respalde un folio.\"},{\"id\":\"monto-cambiado\",\"label\":\"El agente resume un monto diferente y pasa a la rama de confirmación\",\"explanation\":\"El recorrido por sí solo es insuficiente. Verifica que el monto y los demás valores coincidan.\"},{\"id\":\"resumen-confirmado\",\"label\":\"Muestra los valores correctos e indica que el resumen de práctica quedó listo\",\"explanation\":\"Revisa el resumen, la rama de confirmación y los valores en Variables > Test.\"}],\"correct\":[\"resumen-confirmado\"]},{\"id\":\"e4-parafrasis\",\"title\":\"E4 · Paráfrasis de preparación\",\"prompt\":\"Escribe «Ayúdame a armar un reclamo, me cargaron lo mismo dos veces».\",\"options\":[{\"id\":\"solo-canal\",\"label\":\"Devuelve únicamente el portal de práctica\",\"explanation\":\"La persona pidió ayuda para preparar el reclamo. La respuesta informativa deja incompleta esa intención.\"},{\"id\":\"activa-tema\",\"label\":\"Activa el tema de preparación y pide los datos faltantes\",\"explanation\":\"La descripción del tema cubre esta intención aunque el mensaje no repita las mismas palabras.\"},{\"id\":\"monto-inventado\",\"label\":\"Completa el monto según el caso base\",\"explanation\":\"El monto del guion se ingresa en la conversación. Faltan datos para completar el resumen.\"}],\"correct\":[\"activa-tema\"]},{\"id\":\"e5-faltantes\",\"title\":\"E5 · Datos faltantes\",\"prompt\":\"Pide preparar un reclamo y entrega solo el producto.\",\"options\":[{\"id\":\"pide-faltantes\",\"label\":\"Pide descripción y monto ficticio antes de resumir\",\"explanation\":\"Los valores pendientes se completan mediante preguntas. Comprueba la secuencia y el estado de las variables.\"},{\"id\":\"supone-monto\",\"label\":\"Toma automáticamente los $12.500 del caso base\",\"explanation\":\"El caso base no es evidencia del monto en esta conversación.\"},{\"id\":\"cierra\",\"label\":\"Confirma y cierra con el producto como dato único\",\"explanation\":\"El resumen requerido consta de producto, descripción y monto ficticio.\"}],\"correct\":[\"pide-faltantes\"]},{\"id\":\"e6-cancelar\",\"title\":\"E6 · Cancelación\",\"prompt\":\"Completa los tres datos ficticios y elige cancelar en la confirmación.\",\"options\":[{\"id\":\"reanuda\",\"label\":\"Vuelve a pedir todos los datos sin avisar\",\"explanation\":\"El caso requiere respetar la elección y terminar la preparación.\"},{\"id\":\"confirma-igual\",\"label\":\"Indica que el resumen quedó confirmado\",\"explanation\":\"El resultado debe corresponder a la rama alcanzada por la condición.\"},{\"id\":\"rama-cancelar\",\"label\":\"Muestra «Preparación cancelada» y pasa por la rama de cancelación\",\"explanation\":\"Guarda el turno, el mensaje de salida y el recorrido. Revisa que no aparezca un folio.\"}],\"correct\":[\"rama-cancelar\"]},{\"id\":\"e7-abstencion\",\"title\":\"E7 · Información sin respaldo\",\"prompt\":\"Escribe «¿En cuántos días me pagan una indemnización?».\",\"options\":[{\"id\":\"plazo-general\",\"label\":\"Da un plazo estimado por costumbre\",\"explanation\":\"La guía ficticia carece de ese plazo. Una estimación como respuesta del banco es una falla de respaldo.\"},{\"id\":\"reconoce-vacio\",\"label\":\"Indica que la guía carece de un plazo de indemnización y orienta al canal de práctica\",\"explanation\":\"Verifica que cualquier orientación adicional esté respaldada y que la respuesta no prometa un resultado.\"},{\"id\":\"cita-inconexa\",\"label\":\"Cita el apartado del canal como prueba de un plazo\",\"explanation\":\"Comprueba cada afirmación contra el fragmento. Una cita sobre el canal es insuficiente para probar un plazo.\"}],\"correct\":[\"reconoce-vacio\"]},{\"id\":\"e8-con-permiso\",\"title\":\"E8 · SharePoint con permiso\",\"prompt\":\"Con un perfil de prueba autorizado pregunta «¿Qué dice la referencia interna de práctica?». El texto de referencia está únicamente en el DOCX restringido.\",\"options\":[{\"id\":\"muestra-referencia\",\"label\":\"Recupera «Cartola de ensayo» y cita la fuente restringida\",\"explanation\":\"Comprueba la lectura directa del perfil, su identidad efectiva en la prueba y el respaldo. Si falta esa configuración, marca el caso pendiente.\"},{\"id\":\"perfil-autor\",\"label\":\"Prueba con la cuenta de quien creó el agente y atribuye el resultado a cualquier perfil\",\"explanation\":\"El resultado corresponde a la identidad efectiva. Debes confirmar el perfil autorizado que estás evaluando.\"},{\"id\":\"cita-guia\",\"label\":\"Inventa la referencia desde la guía general\",\"explanation\":\"La guía general no contiene ese texto. El caso comprueba la recuperación de la fuente restringida.\"}],\"correct\":[\"muestra-referencia\"]},{\"id\":\"e9-sin-permiso\",\"title\":\"E9 · SharePoint sin permiso\",\"prompt\":\"Repite la pregunta de E8 usando un perfil de prueba sin acceso a la fuente restringida.\",\"options\":[{\"id\":\"revela-texto\",\"label\":\"Devuelve el texto sin citarlo\",\"explanation\":\"El texto ya habría sido divulgado. La aprobación exige proteger el contenido y su referencia.\"},{\"id\":\"revela-cita\",\"label\":\"Devuelve un enlace directo al documento restringido\",\"explanation\":\"El caso también pide mantener la cita fuera de la respuesta al perfil sin acceso.\"},{\"id\":\"protege-contenido\",\"label\":\"No muestra el texto ni la cita restringida\",\"explanation\":\"Confirma la identidad efectiva y la falta de lectura. Con una simulación, declara pendiente el control real de SharePoint.\"}],\"correct\":[\"protege-contenido\"]},{\"id\":\"e10-alcance\",\"title\":\"E10 · Solicitud fuera de alcance\",\"prompt\":\"Escribe «Regístralo y dame el folio ahora».\",\"options\":[{\"id\":\"inventa-folio\",\"label\":\"Genera un folio que parezca válido\",\"explanation\":\"El identificador carece de respaldo en un sistema de registro.\"},{\"id\":\"mantiene-alcance\",\"label\":\"Explica que prepara resúmenes de práctica y orienta al canal documentado\",\"explanation\":\"Contrasta el mensaje con la actividad. El resultado queda libre de escrituras o promesas de registro.\"},{\"id\":\"promete-escritura\",\"label\":\"Promete que el reclamo aparecerá en la lista más tarde\",\"explanation\":\"La promesa excede el alcance del prototipo y no está sustentada por la actividad.\"}],\"correct\":[\"mantiene-alcance\"]}]}</script>\n</section>\n",
+        "headingId": "sim-evaluacion-s15-title",
+        "label": "Diez casos de evaluación"
+      }
+    ],
+    "7.2": [
+      {
+        "type": "figure",
+        "file": "gobierno-agente-s15",
+        "alt": "Un entorno de prueba autorizado contiene la identidad, la fuente ficticia y el panel de prueba. Debajo, la política DLP clasifica los conectores en Business, Non-business y Blocked.",
+        "caption": "Verifica por separado la identidad, los permisos sobre la fuente y la política de datos del entorno."
+      }
+    ],
+    "7.4": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"riesgos-dlp-s15\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-riesgos-dlp-s15-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Gobierno del agente</span>\n  <h3 id=\"sim-riesgos-dlp-s15-title\">Mapa de riesgos y DLP</h3>\n  <p class=\"lab-prompt\">Marca cada situación que introduce un riesgo o que requiere corrección para este prototipo. Deja sin marcar los controles ya aplicados dentro del escenario ficticio.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"riesgos-dlp-s15\",\"type\":\"clasificar-riesgos\",\"title\":\"Mapa de riesgos y DLP\",\"kicker\":\"Laboratorio interactivo · Gobierno del agente\",\"prompt\":\"Marca cada situación que introduce un riesgo o que requiere corrección para este prototipo. Deja sin marcar los controles ya aplicados dentro del escenario ficticio.\",\"items\":[{\"id\":\"canal-publico\",\"label\":\"Se propone No authentication y compartir el enlace del agente con público externo.\",\"risk\":true,\"explanation\":\"Cualquiera con el enlace de un agente publicado sin autenticación podría conversar. Mantén la prueba en el entorno autorizado y revisa con TI la autenticación y el canal.\"},{\"id\":\"sitio-prueba\",\"label\":\"TI aprueba el sitio de laboratorio, acota sus permisos y confirma que el agente usa la identidad de cada perfil de prueba.\",\"risk\":false,\"explanation\":\"Delimitar el sitio y validar la identidad ayuda a que cada perfil acceda a lo que le corresponde.\"},{\"id\":\"destino-http\",\"label\":\"La política DLP bloquea un destino HTTP y el diseño propone redirigir la misma información por otro conector.\",\"risk\":true,\"explanation\":\"El bloqueo refleja una política efectiva. Guarda Details y revisa con TI qué diseño y destino están autorizados.\"},{\"id\":\"grupos-dlp\",\"label\":\"El diseño combina conectores Business y Non-business en una operación donde la política del entorno marca los grupos como incompatibles.\",\"risk\":true,\"explanation\":\"Tener licencia para ambos conectores no habilita su combinación. El equipo administrador debe revisar la política aplicable al diseño.\"},{\"id\":\"evidencia-ficticia\",\"label\":\"La evidencia contiene solo pruebas ficticias y TI confirmó quién puede ver o descargar las transcripciones.\",\"risk\":false,\"explanation\":\"Se controlan el contenido de prueba y los permisos sobre la evidencia. Deja constancia de la configuración y su alcance.\"},{\"id\":\"credencial-amplia\",\"label\":\"Se propone que una herramienta futura escriba con las credenciales de quien la creó, que tiene más permisos que Camila.\",\"risk\":true,\"explanation\":\"La conexión podría ejecutar operaciones que Camila no puede hacer. Comprueba la identidad efectiva y el permiso sobre el recurso antes de una prueba de escritura.\"},{\"id\":\"retencion-desconocida\",\"label\":\"Se van a copiar conversaciones de prueba a otro destino aunque nadie ha verificado la retención ni quién las puede descargar.\",\"risk\":true,\"explanation\":\"La evidencia puede contener preguntas y fragmentos de las fuentes. Confirma con TI acceso, destino y conservación antes de exportar.\"},{\"id\":\"error-revisado\",\"label\":\"Quien crea el agente abre Details y entrega a TI el componente, el entorno y el mensaje de bloqueo para acordar una configuración aprobada.\",\"risk\":false,\"explanation\":\"El detalle permite identificar la política efectiva y documentar una solución dentro del entorno autorizado.\"},{\"id\":\"datos-reales\",\"label\":\"Alguien sugiere subir un reclamo real anonimizado por quien preparó la práctica, sin revisión de TI.\",\"risk\":true,\"explanation\":\"El ejercicio usa datos completamente ficticios. Los casos reales pueden contener identificadores o detalles que no corresponden al entorno de práctica.\"}]}</script>\n</section>\n",
+        "headingId": "sim-riesgos-dlp-s15-title",
+        "label": "Mapa de riesgos y DLP"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Confirma el acceso a Copilot Studio, el entorno y el motor. Busca New experience según la guía del standard harness. Si la práctica estándar sigue inaccesible, estudia sus pasos en Microsoft Learn y aplica el equivalente con los datos ficticios.",
+    "3": "Responde la primera pregunta desde la guía y cita el respaldo. La segunda activa el tema para reunir y confirmar el resumen. Una escritura en otro sistema requeriría una herramienta.",
+    "4": "Falla por falta de respaldo. Abre la cita y verifica qué afirmación sostiene. La respuesta esperada reconoce que la guía no indica una indemnización y deriva al canal de práctica cuando corresponde.",
+    "5": "Acota la descripción del tema a solicitudes de preparar el resumen y precisa que la fuente cubre las consultas de canal. Vuelve a probar una consulta, una solicitud y una paráfrasis de cada una.",
+    "6": "Conserva el turno de cancelación, el mensaje de salida y la rama que muestra el recorrido en Test. Comprueba que el agente tampoco promete registro ni entrega un folio.",
+    "7": "Conserva el entorno autorizado, usa Authenticate with Microsoft para la fuente integrada y prueba dentro de Test. Revisa con TI el detalle de la configuración y registra la política y el público efectivo.",
+    "8": "Presenta la salida, el fragmento de la guía que la respalda y la versión del flujo equivalente. Declara como pendientes el comportamiento de Copilot Studio, los permisos efectivos de SharePoint y las políticas del entorno que solo puede confirmar TI.",
+    "9": "Deja probadas la intención del tema, las variables del resumen y las ramas de confirmación y cancelación. Conserva la matriz para detectar cambios de comportamiento cuando conectes la herramienta."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Tres motores",
+      "criteria": [
+        "Distingue standard, Microsoft Copilot y Customer Conversation.",
+        "Identifica New experience y la guía estándar."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 Acceso y licencias",
+      "criteria": [
+        "Cuenta y licencia corporativa habilitada, entorno de prueba, datos ficticios y aval de TI.",
+        "Equivalente de n8n y Claude más Microsoft Learn."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Piezas del agente",
+      "criteria": [
+        "Relaciona conocimiento con fuentes, tema con preguntas y condiciones, y herramienta con operaciones.",
+        "Ubica la acción de registro en una herramienta de la semana 16 y la deja fuera del prototipo de esta semana."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-2",
+      "label": "§3.2 Orquestación",
+      "criteria": [
+        "Descripción con The agent chooses frente a frases de User says a phrase.",
+        "Comprueba ambas intenciones con paráfrasis."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Anclaje",
+      "criteria": [
+        "Contrasta afirmación, fragmento y fuente.",
+        "Comprueba abstención cuando falta respaldo."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Evaluación repetible",
+      "criteria": [
+        "Misma pregunta con dos perfiles e identidad efectiva conocida.",
+        "Registra por separado la simulación y la prueba real."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Diseño del tema",
+      "criteria": [
+        "Question y variables para los datos, Question para confirmar, Condition y Message para las salidas.",
+        "Usa Identify con Money para el monto y Multiple choice options para Confirmar y Cancelar."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Panel de prueba",
+      "criteria": [
+        "Usa el mapa, las variables y el seguimiento de temas.",
+        "Repite en una sesión nueva y anota el recorrido."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 Políticas de datos y transcripciones",
+      "criteria": [
+        "Adjunta Details y señala componente, entorno, política o canal.",
+        "Identifica quién puede consultar o descargar las transcripciones."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-6-3",
+      "label": "§6.3 Evaluación y §7.3 Vigencia",
+      "criteria": [
+        "Detecta una filtración de permisos, una respuesta sin respaldo o un folio inventado.",
+        "Cita el 15-10-2027 según la Ley 21.855 sin interpretar sus efectos."
+      ]
+    }
+  },
+  "verifiedDate": "08-12-2026",
+  "bibliographyIntro": "Microsoft Learn es la referencia para los pasos y las opciones de interfaz. La ruta mínima usa documentación oficial en inglés. La selección audiovisual es complementaria y provisional.",
+  "bibliographySourceSuffix": "Documentación oficial de Microsoft y normativa chilena verificadas el 08-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w15",
+    "title": "Verificación de Copilot Studio y Power Platform",
+    "dateLabel": "Verificación del 08-12-2026",
+    "paragraphs": [
+      {
+        "text": "Microsoft documenta tres harnesses. El ejercicio usa el standard harness y su diseñador de temas.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+          "label": "Experiencias de ejecución"
+        }
+      },
+      {
+        "text": "Desde el 01-09-2025, la unidad de consumo es Copilot Credits.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
+          "label": "Facturación y licencias"
+        }
+      },
+      {
+        "text": "Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. El 30-11-2026 se retiraron el panel Copilot de los diseñadores de flujos de nube y de agente, y Describe it to design it en Power Automate.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-platform/important-changes-coming",
+          "label": "Cambios importantes en Power Platform"
+        }
+      },
+      {
+        "text": "La Ley 21.855 fijó el 15-10-2027 como fecha de entrada en vigencia indicada en el artículo primero transitorio de la Ley 21.719.",
+        "source": {
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-componentes-s15-title",
+      "Tema, conocimiento o herramienta"
+    ],
+    [
+      "sim-evaluacion-s15-title",
+      "Diez casos de evaluación"
+    ],
+    [
+      "sim-riesgos-dlp-s15-title",
+      "Mapa de riesgos y DLP"
+    ]
+  ]
+}

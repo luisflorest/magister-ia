@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" role="img" aria-labelledby="s15-pieza-title s15-pieza-desc">
+  <title id="s15-pieza-title">Qué pieza del agente responde a cada mensaje</title>
+  <desc id="s15-pieza-desc">El mensaje de Camila llega al agente, que elige una de tres piezas. El conocimiento responde desde la guía con cita, el tema guía preguntas y confirmación, y la herramienta actúa sobre otro sistema. Todas terminan en una respuesta.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 21px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 39px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="s15-pieza-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="490" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 15 · ELEGIR LA PIEZA</text>
+  <text x="44" y="103" class="heading">¿Qué pieza responde?</text>
+
+  <path class="track" d="M 274 282 H 307 V 182 H 332" marker-end="url(#s15-pieza-next)"/>
+  <path class="track" d="M 307 282 H 332" marker-end="url(#s15-pieza-next)"/>
+  <path class="track" d="M 307 282 V 382 H 332" marker-end="url(#s15-pieza-next)"/>
+  <path class="track" d="M 610 182 H 638 V 282 H 658" marker-end="url(#s15-pieza-next)"/>
+  <path class="track" d="M 610 282 H 658" marker-end="url(#s15-pieza-next)"/>
+  <path class="track" d="M 610 382 H 638 V 282" />
+
+  <rect x="44" y="222" width="230" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="64" y="264" class="label">Mensaje</text>
+  <text x="64" y="294" class="sub">Camila escribe en</text>
+  <text x="64" y="318" class="sub">el panel de prueba</text>
+
+  <rect x="340" y="140" width="270" height="84" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="360" y="174" class="label">Conocimiento</text>
+  <text x="360" y="204" class="sub">Responde desde la guía</text>
+
+  <rect x="340" y="240" width="270" height="84" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="360" y="274" class="label">Tema</text>
+  <text x="360" y="304" class="sub">Pregunta, resume y confirma</text>
+
+  <rect x="340" y="340" width="270" height="84" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="360" y="374" class="label">Herramienta</text>
+  <text x="360" y="404" class="sub">Actúa en otro sistema</text>
+
+  <rect x="666" y="222" width="210" height="120" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="686" y="264" class="label">Respuesta</text>
+  <text x="686" y="294" class="sub">Con cita, resumen</text>
+  <text x="686" y="318" class="sub">o aviso de alcance</text>
+
+  <path d="M 44 448 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="476" class="sub">El verbo y el resultado esperado deciden qué pieza responde.</text>
+</svg>

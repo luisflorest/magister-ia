@@ -20,12 +20,13 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno">
+  <meta name="description" content="Empresa II · Diseña un agente, conéctalo a una guía ficticia, arma un tema y comprueba su comportamiento en un entorno de prueba">
   <title>Copilot Studio · Agentes, conocimiento y temas · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="15">
+<body data-page="semana" data-week="15" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,31 +66,42 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 15 · Empresa II</span>
-    <h1>Copilot Studio · Agentes, conocimiento y temas</h1>
-    <p>Copilot Studio: agentes, fuentes de conocimiento, temas, orquestación generativa y gobierno</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 15 · Empresa II</span>
+      <h1>Copilot Studio · Agentes, conocimiento y temas</h1>
+      <p>Empresa II · Diseña un agente, conéctalo a una guía ficticia, arma un tema y comprueba su comportamiento en un entorno de prueba</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 60 minutos de lectura</span>
+        <span class="hero-badge">08-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-15/hero-copilot-studio.svg" alt="La pregunta de Camila llega al agente de Banco Andino. Una consulta usa la guía ficticia y un reclamo sigue un tema guiado. Ambas rutas se comprueban en el panel de prueba, dentro del entorno autorizado." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w15">
+  <p><strong>Verificación del 08-12-2026</strong></p>
+  <p>Microsoft documenta tres harnesses. El ejercicio usa el standard harness y su diseñador de temas. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Experiencias de ejecución</a>.</p>
+  <p>Desde el 01-09-2025, la unidad de consumo es Copilot Credits. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Facturación y licencias</a>.</p>
+  <p>Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. El 30-11-2026 se retiraron el panel Copilot de los diseñadores de flujos de nube y de agente, y Describe it to design it en Power Automate. <a href="https://learn.microsoft.com/en-us/power-platform/important-changes-coming">Cambios importantes en Power Platform</a>.</p>
+  <p>La Ley 21.855 fijó el 15-10-2027 como fecha de entrada en vigencia indicada en el artículo primero transitorio de la Ley 21.719. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">Qué es Copilot Studio</a>
-      <a href="#capitulo-3">Fuentes de conocimiento</a>
-      <a href="#capitulo-4">Temas y orquestación</a>
-      <a href="#capitulo-5">Gobierno, licencias y monitoreo</a>
-      <a href="#capitulo-6">Certificados opcionales</a>
-      <a href="#capitulo-7">Uso responsable desde esta semana</a>
-      <a href="#capitulo-8">Glosario</a>
+      <a href="#capitulo-2">Microsoft Copilot Studio hoy</a>
+      <a href="#capitulo-3">Las piezas del agente</a>
+      <a href="#capitulo-4">Fuentes de conocimiento y permisos</a>
+      <a href="#capitulo-5">Diseñar un tema</a>
+      <a href="#capitulo-6">Prueba y evaluación del agente</a>
+      <a href="#capitulo-7">Gobierno, políticas de datos y seguridad</a>
+      <a href="#capitulo-8">Entregable · Agente prototipo en entorno de prueba</a>
+      <a href="#capitulo-9">Cierre de la semana</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -107,20 +119,47 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
     <p class="study-meta">Apunte de estudio: Empresa II · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-componentes-s15-title">Tema, conocimiento o herramienta</a></li>
+    <li><a href="#sim-evaluacion-s15-title">Diez casos de evaluación</a></li>
+    <li><a href="#sim-riesgos-dlp-s15-title">Mapa de riesgos y DLP</a></li>
+  </ul>
+</nav>
 
-<p>Copilot Studio es la herramienta de Microsoft para construir agentes dentro del ecosistema corporativo. Es la vía más directa para llevar una idea del programa a algo que el banco podría usar, y es la base de una de las tres opciones de proyecto final (el agente de demanda). Recuerda las condiciones de la malla: no admite cuentas personales y requiere un entorno de prueba corporativo, que sigue pendiente en la bitácora.</p>
+<h3 id="capitulo-1-1">1.1 Qué cambia esta semana</h3>
+<p>En la semana 14 practicaste recuperación aumentada por generación (RAG) con documentos de referencia. Ahora, además de fundamentar respuestas en una guía, vas a decidir qué preguntas debe hacer el agente y cuándo debe pedir una confirmación. El resultado es un <strong>agente prototipo en entorno de prueba</strong>. En la semana 16 podrás extender el caso con una acción de Power Automate.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Explicar qué es un agente de Copilot Studio y sus piezas: instrucciones, conocimiento, temas, herramientas y canales.</li>
-<li>Elegir y configurar fuentes de conocimiento, y decidir si el agente puede responder con conocimiento general.</li>
-<li>Diseñar temas y descripciones que la orquestación generativa use bien.</li>
-<li>Identificar los controles de gobierno, licencias y monitoreo de un agente corporativo.</li>
+<li>Distinguir los tres <em>harnesses</em> y ubicar el diseñador estándar de temas.</li>
+<li>Elegir la pieza adecuada para una consulta documental, un diálogo guiado y una acción sobre un sistema.</li>
+<li>Construir y probar un agente con conocimiento ficticio, un tema propio y una salida cuando falte evidencia.</li>
+<li>Explicar qué cuenta, licencia, permisos y políticas de datos intervienen en la prueba.</li>
+<li>Entregar el prototipo, su revisión de riesgos y los resultados observados de diez casos.</li>
 </ul></div>
-<p>Cubre la brecha &quot;temas en Copilot Studio&quot; de tu diagnóstico y cierra un pendiente de la bitácora: el ajuste de conocimiento general. Conecta con la semana 6: la description manda, también aquí.</p>
+<h3 id="capitulo-1-2">1.2 Reglas del curso y de las fuentes</h3>
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Para práctica laboral usa únicamente la cuenta y la licencia corporativa de Microsoft 365 con acceso a Copilot Studio confirmado, un entorno de prueba autorizado por el área de tecnologías de la información (TI) y datos ficticios. Pide a TI que confirme tus permisos y las fuentes habilitadas. Mantén el ejercicio dentro del panel de prueba.</li>
+<li>Copilot Studio no admite cuentas personales. Microsoft Learn documenta el acceso a la prueba con cuenta de trabajo o escuela y sujeto a la habilitación de la organización. La regla del curso para práctica laboral es usar la cuenta corporativa con aval de TI.</li>
+<li>Si te falta licencia, entorno o aval de TI, haz el equivalente en n8n y Claude con datos ficticios fuera del entorno laboral. Estudia la parte Microsoft en Microsoft Learn siguiendo la ruta mínima y entrega evidencia de esa variante. Los pasos equivalentes están en el capítulo 8.</li>
+</ul></div>
+<p>Los nombres en negrita que corresponden a botones o nodos provienen de las guías en inglés. Los rótulos de la interfaz en español están <strong>sin verificar</strong>. Tu pantalla puede variar por el motor del agente, el despliegue y las políticas del entorno. La fecha de verificación documental es el 08-12-2026. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions">Acceso y licencias</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Guía del agente estándar</a></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w15-1">Tabla 1. Resultado y evidencia</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Elegir entre conocimiento, tema y herramienta</th><td>Resuelves el laboratorio de componentes y justificas cada elección.</td></tr>
+      <tr><th scope="row">Fundamentar una respuesta</th><td>La respuesta coincide con la guía ficticia y cita la fuente pertinente.</td></tr>
+      <tr><th scope="row">Guiar un reclamo</th><td>El diálogo reúne los datos mínimos y toma la rama correcta cuando confirmas o cancelas.</td></tr>
+      <tr><th scope="row">Verificar el alcance y los riesgos</th><td>Registras los diez casos, los controles que aplicaste y las pruebas pendientes.</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -129,26 +168,59 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. Qué es Copilot Studio</h2>
+  <h2>2. Microsoft Copilot Studio hoy</h2>
 
-<p>Según Microsoft, Copilot Studio es un entorno gráfico de bajo código para construir y administrar agentes de IA, conectarlos a los datos y sistemas de la organización y publicarlos en canales como Teams, Microsoft Copilot o un sitio web.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-1">
-  <table style="--label-2:&#39;Qué es&#39;;--label-3:&#39;En un agente de demanda&#39;;">
-    <caption id="tbl-w15-1">Tabla 1. Qué es Copilot Studio</caption>
-    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué es</th><th scope="col">En un agente de demanda</th></tr></thead>
+
+<h3 id="capitulo-2-1">2.1 La plataforma y sus tres motores</h3>
+<p>Copilot Studio es una herramienta gráfica de bajo código para crear y administrar agentes y automatizaciones. Puedes definir instrucciones, agregar conocimiento y configurar herramientas. Los <em>agent flows</em> permiten ejecutar secuencias predefinidas y pueden incorporarse como herramientas. Microsoft usa <em>harness</em> para el motor que ejecuta el trabajo de un agente. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio">Qué es Copilot Studio</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Experiencias de ejecución</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview">Flujos de agente</a></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-2">
+  <table style="--label-2:&#39;Uso que describe Microsoft&#39;;">
+    <caption id="tbl-w15-2">Tabla 2. Motores documentados por Microsoft</caption>
+    <thead><tr><th scope="col">Harness</th><th scope="col">Uso que describe Microsoft</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Instrucciones</th><td>Rol, tono y reglas del agente</td><td>&quot;Respondes dudas sobre fichas pre-FUID y V°B°; no apruebas ni rechazas iniciativas&quot;</td></tr>
-      <tr><th scope="row">Conocimiento</th><td>Fuentes que consulta para responder</td><td>Procedimientos y plantillas aprobados</td></tr>
-      <tr><th scope="row">Temas</th><td>Conversaciones diseñadas paso a paso</td><td>&quot;Estado de mi ficha&quot;, que pide el número y consulta una lista</td></tr>
-      <tr><th scope="row">Herramientas</th><td>Acciones que ejecuta: conectores, flujos, otros agentes</td><td>Un flujo de Power Automate que registra una consulta (semana 16)</td></tr>
-      <tr><th scope="row">Canales</th><td>Dónde vive el agente</td><td>Teams</td></tr>
+      <tr><th scope="row">standard harness</th><td>Agentes con reglas y temas. Es el que usarás para este ejercicio.</td></tr>
+      <tr><th scope="row">Microsoft Copilot harness</th><td>Agentes con razonamiento y tareas de varios pasos. Tiene una experiencia de creación propia.</td></tr>
+      <tr><th scope="row">Customer Conversation harness</th><td>Conversaciones con clientes por voz y chat. Microsoft lo anunció en vista previa en octubre de 2026.</td></tr>
     </tbody>
   </table>
 </div>
+<p>En el inicio del portal, la guía estándar indica desactivar <strong>New experience</strong> para entrar a la experiencia del ejercicio. Si ves la pantalla de la nueva experiencia o el conmutador está ausente, revisa con TI qué motor tienes disponible antes de aplicar los pasos. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Crear un agente estándar</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot">Crear en la nueva experiencia</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">Novedades de Copilot Studio</a></p>
+<h3 id="capitulo-2-2">2.2 Acceso, licencias y cambios de interfaz</h3>
+<p>La licencia de prueba permite crear y usar el chat de prueba. Publicar requiere una modalidad que lo permita. Si TI habilita un <strong>Trial</strong>, distingue el vencimiento de la licencia del vencimiento del entorno, que puede eliminar los recursos. Un <strong>Sandbox</strong> con Dataverse autorizado también sirve como entorno de prueba. Pide confirmación del entorno, del permiso de autoría y del plan que lo cubre. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions">Acceso y prueba</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/environments-first-run-experience">Entornos</a></p>
+<p>Microsoft documenta planes con capacidad prepaga, pago por uso y derechos para ciertos usos internos con Microsoft 365 Copilot. La cobertura depende del canal, la identidad, la función y el <em>harness</em>. El consumo se expresa en <strong>Copilot Credits</strong> desde el 01-09-2025 y varía según la operación. El plan, los cupos, los precios aplicables en Chile y los permisos efectivos del banco quedan <strong>sin dato</strong>. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Facturación y licencias</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Capacidad y consumo</a></p>
+<p>Desde el 30-11-2026, si un tutorial muestra el panel Copilot en el diseñador de flujos de nube o de agente, o <strong>Describe it to design it</strong> en Power Automate, reproduce la lógica en el diseñador visual. Para los temas de esta semana, usa los nodos en <strong>Topics</strong>. Desde el 15-11-2026 se cerró la creación de nuevos entornos Dataverse for Teams. <a href="https://learn.microsoft.com/en-us/power-platform/important-changes-coming">Cambios importantes en Power Platform</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Crear y editar temas</a></p>
+<h3 id="capitulo-2-3">2.3 Apoyo audiovisual opcional</h3>
+<p>La selección es provisional y se basa en fichas y descripciones. Los videos son <strong>no vistos completos</strong>. La duración exacta, los subtítulos, el idioma de la interfaz y el contenido de la grabación están <strong>sin verificar</strong>. Usa Microsoft Learn para seguir los pasos.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Para un agente de demanda, ¿qué iría en instrucciones, qué en conocimiento y qué en un tema?</p></div>
+  <div class="details-body"><p>TI autorizó un Sandbox corporativo, pero tu pantalla muestra la nueva experiencia. ¿Qué verificas antes de crear el agente?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Confirma el acceso a Copilot Studio, el entorno y el motor. Busca New experience según la guía del standard harness. Si la práctica estándar sigue inaccesible, estudia sus pasos en Microsoft Learn y aplica el equivalente con los datos ficticios.</p></div>
+    </details></div>
 </details>
+<div class="yt-facade" data-yt-id="hRTukabkrws" data-yt-title="Crea tus propios agentes con Microsoft Copilot Studio">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Crea tus propios agentes con Microsoft Copilot Studio">
+    <img src="https://i.ytimg.com/vi/hRTukabkrws/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Español anunciado · duración sin dato</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Crea tus propios agentes con Microsoft Copilot Studio</strong>
+    <p>APTO CON ADVERTENCIA · no visto completo. Microsoft Reactor anunció la sesión en español para el 05-06-2025. Es la primera opción provisional para observar la creación de un agente. Contrasta la pantalla con la guía estándar vigente.</p>
+  </div>
+</div>
+<div class="yt-facade" data-yt-id="x4OCwDRGeLE" data-yt-title="Copilot Studio fundamentals">
+  <button type="button" class="yt-trigger" aria-label="Reproducir video: Copilot Studio fundamentals">
+    <img src="https://i.ytimg.com/vi/x4OCwDRGeLE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="yt-duration">Idioma hablado y duración sin dato</span>
+  </button>
+  <div class="yt-meta">
+    <strong>Copilot Studio fundamentals</strong>
+    <p>APTO CON ADVERTENCIA · no visto completo. Microsoft Power Platform anuncia un ejemplo de oficina para revisar instrucciones, conocimiento, temas y herramientas. Usa la documentación vigente para los pasos.</p>
+  </div>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -157,29 +229,48 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. Fuentes de conocimiento</h2>
+  <h2>3. Las piezas del agente</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-2">
-  <table style="--label-2:&#39;Cómo funciona&#39;;--label-3:&#39;Límite en modo generativo&#39;;">
-    <caption id="tbl-w15-2">Tabla 1. Tipos de fuente (Microsoft Learn, actualizado el 4-08-2026)</caption>
-    <thead><tr><th scope="col">Fuente</th><th scope="col">Cómo funciona</th><th scope="col">Límite en modo generativo</th></tr></thead>
+
+<h3 id="capitulo-3-1">3.1 Instrucciones, conocimiento, temas y herramientas</h3>
+<p>Las <strong>instrucciones</strong> indican el propósito, los límites y cómo responder ante información insuficiente. La <strong>descripción</strong> de cada recurso ayuda al agente a elegir cuándo usarlo. Las instrucciones se editan en <strong>Overview</strong>, sección <strong>Instructions</strong>, con <strong>Edit</strong>. Dales nombres específicos a temas, fuentes y herramientas para que sus descripciones correspondan a situaciones distintas.</p>
+<p>Microsoft documenta límites que conviene conocer antes de escribir. El nombre admite hasta 42 caracteres, la descripción hasta 1.024 y las instrucciones hasta 8.000. Dentro de las instrucciones puedes escribir una barra («/») para referirte a herramientas, temas, variables y otros recursos del agente. Para las descripciones, la guía recomienda lenguaje simple, voz activa, una o dos frases y nombres únicos y específicos, además de indicar lo que el recurso no hace. Si dos temas tienen descripciones parecidas, el agente elige uno solo y de forma impredecible, así que una descripción vaga es una fuente directa de errores. El idioma principal no se puede cambiar después de crear el agente. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions">Instrucciones del agente</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orquestación generativa</a></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-3">
+  <table style="--label-2:&#39;Qué resuelve en Banco Andino&#39;;--label-3:&#39;Dónde se trabaja&#39;;">
+    <caption id="tbl-w15-3">Tabla 3. Qué pieza corresponde al caso</caption>
+    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué resuelve en Banco Andino</th><th scope="col">Dónde se trabaja</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Sitio web público</th><td>Busca en Bing, limitado a los sitios que indicas</td><td>25 sitios</td></tr>
-      <tr><th scope="row">Archivos cargados</th><td>Busca en documentos subidos al agente</td><td>Todos los documentos</td></tr>
-      <tr><th scope="row">SharePoint</th><td>Busca en las URLs indicadas, respetando los permisos del usuario</td><td>25 URLs</td></tr>
-      <tr><th scope="row">Dataverse</th><td>RAG sobre tablas de Dataverse</td><td>Sin límite</td></tr>
-      <tr><th scope="row">Datos empresariales por conectores</th><td>Datos indexados por Microsoft Search</td><td>Sin límite</td></tr>
+      <tr><th scope="row">Conocimiento</th><td>Responde en qué canal de práctica se presenta un reclamo, según la guía.</td><td><strong>Knowledge</strong> → <strong>Add knowledge</strong>.</td></tr>
+      <tr><th scope="row">Tema</th><td>Pregunta producto, motivo y monto ficticio. Resume y confirma o cancela.</td><td><strong>Topics</strong> → <strong>Add a topic</strong> → <strong>From blank</strong>.</td></tr>
+      <tr><th scope="row">Herramienta</th><td>En la semana 16, un flujo podrá crear un registro de prueba y devolver su identificador.</td><td><strong>Tools</strong> → <strong>Add a tool</strong>.</td></tr>
     </tbody>
   </table>
 </div>
-<p>SharePoint, Dataverse y los conectores admiten autenticación del usuario: cada persona solo obtiene respuestas de lo que tiene permiso de ver. Es la misma lógica de la semana 4, con el mismo riesgo: si SharePoint tiene permisos demasiado amplios, el agente los expone.</p>
-<h3 id="capitulo-3-1">3.1 El ajuste de conocimiento general</h3>
-<div class="study-note"><p><strong>PENDIENTE DE LA BITÁCORA, CERRADO</strong></p><p>El ajuste se llama <strong>Allow ungrounded responses</strong> (en Generative AI &gt; Knowledge). Activado, el agente puede responder con el conocimiento general del modelo aunque no use ninguna fuente ni herramienta. Desactivado, bloquea las respuestas de turnos sin fuente ni herramienta, dispara el tema de respaldo y exige citas en las respuestas basadas en conocimiento. Microsoft advierte que desactivarlo <strong>no garantiza</strong> que el modelo nunca use conocimiento general.</p></div>
-<p>Aparte está la <strong>búsqueda web</strong>, que permite consultar todo internet indexado por Bing. Para un agente sobre procedimientos internos, lo prudente es desactivar ambas cosas y medir con casos de prueba cuántas respuestas quedan sin cita.</p>
+<p>En Copilot Studio, un desencadenador de tema inicia un diálogo cuando se cumple su condición. Un desencadenador de evento puede activar el agente ante un evento externo. El prototipo parte con un mensaje en el chat de prueba y mantiene las herramientas de escritura y los eventos externos fuera de su configuración. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers">Desencadenadores de temas</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about">Desencadenadores de eventos</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Herramientas</a></p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="El mensaje de Camila llega al agente, que elige una de tres piezas. El conocimiento responde desde la guía con cita, el tema guía preguntas y confirmación, y la herramienta actúa sobre otro sistema. Todas terminan en una respuesta.">
+  <img src="assets/semana-15/decision-pieza-s15.svg" alt="El mensaje de Camila llega al agente, que elige una de tres piezas. El conocimiento responde desde la guía con cita, el tema guía preguntas y confirmación, y la herramienta actúa sobre otro sistema. Todas terminan en una respuesta." loading="lazy" decoding="async">
+  <figcaption>El verbo y el resultado esperado de la consulta deciden qué pieza responde.</figcaption>
+</figure>
+<h3 id="capitulo-3-2">3.2 Orquestación generativa y clásica</h3>
+<p>En el <em>standard harness</em>, los agentes nuevos usan orquestación generativa por defecto, salvo excepciones como una plantilla con otra configuración o una restricción administrativa. Con <strong>The agent chooses</strong>, el agente usa la descripción del tema para seleccionarlo y puede combinar recursos. En clásica, <strong>User says a phrase</strong> reconoce la intención a partir de frases desencadenantes, las herramientas se invocan desde temas y el conocimiento sirve como respaldo. La opción se revisa en <strong>Settings</strong> → <strong>Generative AI</strong> (inteligencia artificial generativa) → <strong>Orchestration</strong>. La práctica guiada usa generativa.</p>
+<p>La orquestación generativa tiene limitaciones documentadas. No usa el tema de sistema <strong>Conversational boosting</strong> y no admite entidades personalizadas de lista cerrada o de expresión regular como parámetros de entrada de temas y herramientas, caso en que corresponde un nodo <strong>Question</strong>. Puede demorar más, porque el planificador hace varias rondas antes de responder, y los hipervínculos de las fuentes salen como texto plano. Por eso el ejercicio pide cada dato con un nodo <strong>Question</strong>. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orquestación generativa y clásica</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers">Desencadenadores de temas</a></p>
+<h3 id="capitulo-3-3">3.3 Laboratorio de componentes</h3>
+<p>Elige una pieza por caso. Si la misma palabra aparece en una pregunta informativa y en una solicitud de acción, fíjate en el verbo y el resultado esperado.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Por qué Microsoft dice que desactivar el ajuste no garantiza nada? ¿Qué control agregarías, en la línea de tu error recurrente?</p></div>
+  <div class="details-body"><p>Camila pregunta «¿Cómo presento un reclamo?» y luego dice «Quiero preparar mi reclamo». ¿Qué recurso usarías en cada turno?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Responde la primera pregunta desde la guía y cita el respaldo. La segunda activa el tema para reunir y confirmar el resumen. Una escritura en otro sistema requeriría una herramienta.</p></div>
+    </details></div>
 </details>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="componentes-s15" data-engine="escenarios-eleccion" aria-labelledby="sim-componentes-s15-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Componentes del agente</span>
+  <h3 id="sim-componentes-s15-title">Tema, conocimiento o herramienta</h3>
+  <p class="lab-prompt">Elige la pieza principal en cada situación ficticia de Banco Andino. Separa lo que el agente debe responder, guiar y ejecutar.</p>
+  <script type="application/json" data-lab-data>{"id":"componentes-s15","type":"escenarios-eleccion","title":"Tema, conocimiento o herramienta","kicker":"Laboratorio interactivo · Componentes del agente","prompt":"Elige la pieza principal en cada situación ficticia de Banco Andino. Separa lo que el agente debe responder, guiar y ejecutar.","scenarios":[{"id":"canal","title":"Canal de reclamos","prompt":"Camila pregunta dónde puede presentar un reclamo. La respuesta figura en la guía ficticia y debe incorporar la cita.","options":[{"id":"tema","label":"Tema","explanation":"Podría guiar un trámite, pero esta consulta se resuelve recuperando el texto vigente de la guía."},{"id":"conocimiento","label":"Conocimiento","explanation":"La guía es la fuente del canal y permite contrastar la cita con el contenido."},{"id":"herramienta","label":"Herramienta","explanation":"La consulta no requiere ejecutar una operación sobre un sistema."}],"correct":["conocimiento"]},{"id":"campos","title":"Secuencia de preguntas","prompt":"El agente debe pedir producto, descripción y monto, y separar la confirmación de la cancelación.","options":[{"id":"tema","label":"Tema","explanation":"Los nodos de pregunta, variables y condición controlan el recorrido del diálogo."},{"id":"conocimiento","label":"Conocimiento","explanation":"La guía lista los datos requeridos. El tema controla el orden y las ramas para reunirlos."},{"id":"herramienta","label":"Herramienta","explanation":"El resumen de la semana 15 se puede preparar dentro del diálogo."}],"correct":["tema"]},{"id":"escritura","title":"Registro en la semana 16","prompt":"El próximo prototipo debe crear una fila en una lista de SharePoint de prueba y devolver el ID de esa fila.","options":[{"id":"tema","label":"Tema","explanation":"El tema puede reunir y confirmar las entradas, y luego invocar la herramienta."},{"id":"conocimiento","label":"Conocimiento","explanation":"La fuente de conocimiento permite consultar contenido y citarlo. Crear una fila es una operación del servicio."},{"id":"herramienta","label":"Herramienta","explanation":"Un conector o flujo autorizado ejecuta la escritura y devuelve el ID que generó el sistema."}],"correct":["herramienta"]},{"id":"plazos","title":"Plazo respaldado","prompt":"El equipo de práctica modifica su guía. Quiere que las consultas sobre los plazos reflejen el contenido aprobado de la versión disponible, cuando ese dato exista.","options":[{"id":"tema","label":"Tema","explanation":"Un mensaje fijo duplicaría la regla de la guía y puede desactualizarse."},{"id":"conocimiento","label":"Conocimiento","explanation":"La fuente concentra la versión del contenido. Si el plazo falta, el agente debe reconocer ese vacío."},{"id":"herramienta","label":"Herramienta","explanation":"El caso pide informar a partir de la guía, sin ejecutar un trámite."}],"correct":["conocimiento"]},{"id":"cancelar","title":"Confirmación o cancelación","prompt":"Si Camila elige cancelar, el agente debe cerrar la preparación con un mensaje específico.","options":[{"id":"tema","label":"Tema","explanation":"Una Variable registra la opción y una Condition lleva a la rama de cancelación."},{"id":"conocimiento","label":"Conocimiento","explanation":"Una cita explica el trámite. Para decidir qué rama mostrar se usa el valor de la conversación."},{"id":"herramienta","label":"Herramienta","explanation":"Cancelar este resumen es una decisión del diálogo de práctica."}],"correct":["tema"]},{"id":"consulta-sistema","title":"Estado en otro sistema","prompt":"En un escenario futuro el agente debe consultar un servicio autorizado con un ID ficticio y devolver el estado de ese reclamo.","options":[{"id":"tema","label":"Tema","explanation":"El tema puede pedir el ID. La consulta al servicio requiere una operación adicional."},{"id":"conocimiento","label":"Conocimiento","explanation":"Una guía sirve para explicar qué significan los estados. El estado actual del registro debe venir del servicio."},{"id":"herramienta","label":"Herramienta","explanation":"Un conector o flujo autorizado consulta el registro aplicando la identidad y los permisos definidos."}],"correct":["herramienta"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -188,31 +279,38 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. Temas y orquestación</h2>
+  <h2>4. Fuentes de conocimiento y permisos</h2>
 
 
-<h3 id="capitulo-4-1">4.1 Orquestación generativa o clásica</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-3">
-  <table style="--label-2:&#39;Generativa (por defecto en agentes nuevos)&#39;;--label-3:&#39;Clásica&#39;;">
-    <caption id="tbl-w15-3">Tabla 3. Temas y orquestación</caption>
-    <thead><tr><th scope="col">Criterio</th><th scope="col">Generativa (por defecto en agentes nuevos)</th><th scope="col">Clásica</th></tr></thead>
+<h3 id="capitulo-4-1">4.1 Elegir la fuente</h3>
+<p>El agente recupera contenido de las fuentes que configuras. Una cita ayuda a ubicar la evidencia. Revisa que el fragmento citado respalde la afirmación, porque las respuestas generativas pueden variar y la plataforma advierte que pueden contener errores. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Fuentes de conocimiento</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-generative-answers">Preguntas frecuentes sobre respuestas generativas</a></p>
+<p>Microsoft advierte que las respuestas de los modelos no son deterministas y que el sistema no verifica la exactitud de la fuente: si la guía contiene un dato erróneo, el agente puede mostrarlo. Por eso la curaduría de la guía forma parte del control de calidad y no solo la configuración del agente.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-4">
+  <table style="--label-2:&#39;Cómo opera y qué revisar&#39;;">
+    <caption id="tbl-w15-4">Tabla 4. Opciones del harness estándar</caption>
+    <thead><tr><th scope="col">Fuente</th><th scope="col">Cómo opera y qué revisar</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Cómo elige un tema</th><td>Por la <strong>descripción</strong> del tema</td><td>Por frases desencadenantes</td></tr>
-      <tr><th scope="row">Herramientas</th><td>Las elige el agente por nombre y descripción</td><td>Solo si un tema las llama</td></tr>
-      <tr><th scope="row">Conocimiento</th><td>Lo busca cuando lo considera útil</td><td>Como respaldo si ningún tema coincide</td></tr>
-      <tr><th scope="row">Varias intenciones</th><td>Puede combinar temas, herramientas y fuentes en una respuesta</td><td>Elige un solo tema</td></tr>
-      <tr><th scope="row">Datos faltantes</th><td>Genera preguntas para obtenerlos</td><td>Requiere nodos de pregunta</td></tr>
+      <tr><th scope="row">SharePoint integrado</th><td>Usa la identidad de la persona usuaria y muestra contenido para el que tiene permiso. Elige un sitio de laboratorio y prueba con perfiles distintos cuando TI pueda habilitarlos.</td></tr>
+      <tr><th scope="row">Carga local de archivos</th><td>Almacena el archivo en Dataverse y requiere Dataverse search. Sirve como fuente alternativa si TI permite cargar una copia ficticia.</td></tr>
+      <tr><th scope="row">Carga desde SharePoint o OneDrive empresarial</th><td>Sincroniza una copia en Dataverse e indexa su contenido. Microsoft documenta una comprobación de permisos en vivo para esta modalidad.</td></tr>
+      <tr><th scope="row">Sitio público</th><td>Busca mediante Bing en sitios indexados abiertos. Úsalo para evaluar contenido público si el caso y la política del entorno lo permiten.</td></tr>
+      <tr><th scope="row">Dataverse</th><td>Puede usar datos para los que la identidad de la persona tenga permiso de lectura.</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: Microsoft Learn, orquestación con IA generativa. Verificado el 22-11-2026.</p>
-<h3 id="capitulo-4-2">4.2 Diseñar un tema</h3>
-<p>Un tema se construye en un lienzo con nodos: mensajes, preguntas, condiciones, variables y llamadas a herramientas. Los <strong>temas de sistema</strong> cubren comportamientos básicos, como pedir hablar con una persona o terminar la conversación; se pueden editar con cuidado, pero no crear ni borrar.</p>
-<p>La guía de Microsoft para las descripciones calza con lo que aprendiste de skills: específicas, breves (una o dos oraciones), en voz activa, con nombres distintos entre sí y diciendo <strong>lo que el tema no hace</strong>. Si dos temas tienen descripciones parecidas, el agente elige entre ellos de forma impredecible.</p>
-<div class="study-note"><p><strong>EJEMPLO</strong></p><p>Débil: &quot;Responde preguntas sobre fichas&quot;. Mejor: &quot;Explica qué campos tiene una ficha pre-FUID y qué se revisa en el V°B° divisional. No informa el estado de una ficha específica; para eso está el tema Estado de mi ficha&quot;.</p></div>
+<p>Cada fuente tiene límites propios. Con orquestación generativa, el SharePoint integrado admite hasta 25 sitios, solo páginas modernas y archivos de Word, PowerPoint y de formato de documento portátil (PDF). No sigue los hipervínculos dentro de los documentos y no responde preguntas por el nombre de un archivo ni por cuántos archivos hay. Los archivos de hasta 200 megabytes exigen una licencia Microsoft 365 Copilot en el mismo tenant. Sin ella, el límite es menor a 7 megabytes. La carga local admite hasta 500 archivos de 512 megabytes cada uno, siempre que no estén cifrados, protegidos con contraseña ni marcados con una etiqueta de sensibilidad. Por eso la guía del ejercicio es un archivo corto y sin protección.</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint">SharePoint integrado</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload">Carga de archivos</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data">Fuentes no estructuradas</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website">Sitio público</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Fuentes admitidas</a></p>
+<h3 id="capitulo-4-2">4.2 Anclaje, abstención y autenticación</h3>
+<p>En el ejercicio usarás una sola guía corta. Para probar SharePoint integrado, conserva <strong>Authenticate with Microsoft</strong> y revisa qué identidad usa cada prueba. Con <strong>No authentication</strong>, el agente queda disponible para cualquiera con el enlace si se publica y la fuente SharePoint integrada queda sin recuperación. El canal Teams en chat grupal o en un canal tiene limitaciones para fuentes que piden autenticación de la persona usuaria. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication">Autenticación</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint">SharePoint integrado</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams">Publicación en Teams</a></p>
+<p>Desactiva <strong>Allow ungrounded responses</strong> si está disponible y deja la búsqueda web fuera del agente de práctica. Microsoft explica que, sin conocimiento o herramienta en el turno, se activa <strong>Fallback</strong> al desactivar esa opción. También advierte que el ajuste por sí solo ofrece una garantía limitada y que una respuesta puede quedar retenida si falta una cita. Comprueba con una pregunta de la guía, otra sin respaldo y otra con un perfil sin lectura.</p>
+<p>Con esa opción desactivada, el agente solo devuelve respuestas de conocimiento que traen una cita en el texto, y a veces retiene una respuesta correcta por falta de cita. Pide las citas en las instrucciones. En Teams una respuesta admite hasta 20 citas y, si personalizas la respuesta, las citas no se agregan solas. Si la organización activa <strong>Restricted SharePoint Search</strong>, queda bloqueado el uso de SharePoint como fuente. Las personas invitadas (<em>guest</em>) en aplicaciones con inicio de sesión único tampoco reciben respuestas generativas de SharePoint. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings">Configuración de las fuentes</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-generative-answers">Respuestas generativas</a></p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Escribe la descripción de dos temas del agente de demanda que no se confundan entre sí.</p></div>
+  <div class="details-body"><p>El agente cita una guía de reclamos al responder sobre una indemnización que la guía jamás menciona. ¿Cómo calificas el caso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Falla por falta de respaldo. Abre la cita y verifica qué afirmación sostiene. La respuesta esperada reconoce que la guía no indica una indemnización y deriva al canal de práctica cuando corresponde.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
@@ -222,19 +320,38 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Gobierno, licencias y monitoreo</h2>
+  <h2>5. Diseñar un tema</h2>
 
-<ul>
-<li><strong>Licencias.</strong> Copilot Studio usa Copilot Credits como moneda, con planes prepagados o pago por uso. La licencia de prueba permite crear y probar agentes, pero <strong>no publicarlos</strong>. Los administradores pueden bloquear las inscripciones de prueba.</li>
-<li><strong>Políticas de datos.</strong> TI controla, entre otras cosas, la autenticación, las fuentes de conocimiento, los conectores, las peticiones HTTP y los canales donde se puede publicar. Puede incluso impedir publicar agentes con funciones generativas.</li>
-<li><strong>Entornos.</strong> Permiten construir en un espacio separado antes de publicar.</li>
-<li><strong>Auditoría.</strong> Los registros de quién crea y cambia agentes quedan en Microsoft Purview.</li>
-<li><strong>Monitoreo.</strong> Usuarios activos, sesiones resueltas, escaladas o abandonadas, satisfacción y uso de cada fuente. Las transcripciones se guardan 28 días.</li>
-</ul>
-<p>Para el proyecto final, esto se traduce en preguntas concretas a TI: ¿hay un entorno de prueba?, ¿qué fuentes y conectores están permitidos?, ¿quién aprueba publicar?</p>
+
+<h3 id="capitulo-5-1">5.1 Del desencadenador a la condición</h3>
+<p>Un tema reúne nodos que guían una parte de la conversación. <strong>Question</strong> pide un dato y lo guarda en una variable. Las entidades ayudan a reconocer tipos de información. <strong>Condition</strong> decide qué rama seguir, y <strong>Message</strong> muestra texto o valores de la conversación. Para confirmar en el ejercicio usa opciones de respuesta dentro de un nodo <strong>Question</strong>.</p>
+<p>Las variables tienen alcance de tema, global, de sistema o de entorno, y este último es de solo lectura en Copilot Studio. Sus tipos son String, Boolean, Number, Table, Record, DateTime, Choice y Blank, y el tipo queda fijo con el primer valor que recibe. En el ejercicio, `producto`, `descripcion` y `monto` son variables de tema. La entidad <strong>Money</strong> guarda el monto como número, de modo que puedes compararlo en una condición. Evita los puntos en el nombre del tema, porque impiden exportar la solución. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Crear temas</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-variables-about">Variables</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-entities-slot-filling">Entidades</a></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-5">
+  <table style="--label-2:&#39;Diseño&#39;;">
+    <caption id="tbl-w15-5">Tabla 5. Diseño del tema ficticio «Preparar reclamo de práctica»</caption>
+    <thead><tr><th scope="col">Tramo</th><th scope="col">Diseño</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Trigger</th><td><strong>The agent chooses</strong>. Descripción: «Guía a quien solicita preparar un reclamo ficticio por cobro duplicado. Las preguntas sobre el canal y los datos requeridos se responden desde la guía».</td></tr>
+      <tr><th scope="row">Message</th><td>«Vamos a preparar un resumen de práctica. Usa solo datos ficticios».</td></tr>
+      <tr><th scope="row">Question</th><td>Pide el producto y la descripción breve del cargo duplicado en preguntas separadas. Para el monto ficticio usa <strong>Identify</strong> → <strong>Money</strong>. Guarda las respuestas en las variables del tema `producto`, `descripcion` y `monto`.</td></tr>
+      <tr><th scope="row">Question</th><td>Muestra el resumen con las variables. En <strong>Identify</strong>, usa <strong>Multiple choice options</strong> para ofrecer «Confirmar» y «Cancelar». Guarda la elección en `decision`.</td></tr>
+      <tr><th scope="row">Condition → Message</th><td>Al confirmar, indica «Resumen de práctica listo. Para presentar un reclamo, usa el canal de práctica de la guía». Al cancelar, indica «Preparación cancelada».</td></tr>
+    </tbody>
+  </table>
+</div>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="El tema Preparar reclamo pide producto, descripción y monto ficticio. La condición separa la confirmación, que deja un resumen listo, de la cancelación, que cierra la preparación.">
+  <img src="assets/semana-15/tema-reclamo-s15.svg" alt="El tema Preparar reclamo pide producto, descripción y monto ficticio. La condición separa la confirmación, que deja un resumen listo, de la cancelación, que cierra la preparación." loading="lazy" decoding="async">
+  <figcaption>El tema separa las preguntas del momento en que Camila decide confirmar o cancelar el resumen.</figcaption>
+</figure>
+<h3 id="capitulo-5-2">5.2 Qué hacer cuando el agente se queda corto</h3>
+<p>Los temas de sistema incluyen <strong>Fallback</strong>, <strong>On Error</strong> y <strong>Escalate</strong>. Adapta <strong>Fallback</strong> para que, si falta información, el agente indique que la guía carece de respaldo y oriente al canal de práctica. <strong>Escalate</strong> puede mostrar instrucciones para pedir ayuda. <strong>Transfer conversation</strong> requiere una integración de traspaso a un centro de contacto y queda fuera del ejercicio. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics">Temas de sistema</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-hand-off">Traspaso a una persona</a></p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Las métricas muestran que 30% de las sesiones terminan escaladas. ¿Qué revisarías primero: temas, conocimiento o instrucciones?</p></div>
+  <div class="details-body"><p>El mismo tema se activa tanto para «¿Dónde presento un reclamo?» como para «Quiero preparar mi reclamo». ¿Qué ajustarías primero?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Acota la descripción del tema a solicitudes de preparar el resumen y precisa que la fuente cubre las consultas de canal. Vuelve a probar una consulta, una solicitud y una paráfrasis de cada una.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
@@ -244,9 +361,50 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Certificados opcionales</h2>
+  <h2>6. Prueba y evaluación del agente</h2>
 
-<p>La malla pide verificar esta semana las rutas de Microsoft Learn. Al 22-11-2026: la ruta <strong>Create agents in Microsoft Copilot Studio</strong> (nivel intermedio, cuatro módulos) entrega insignias de aprendizaje, no una certificación oficial. Además, Microsoft publicó en agosto de 2025 el <strong>Copilot Studio Agent Academy</strong>, un currículo gratuito y práctico por niveles.</p>
+
+<h3 id="capitulo-6-1">6.1 Una conversación a la vez</h3>
+<p>Abre <strong>Test</strong> y usa <strong>Test your agent</strong>. Inicia una sesión nueva por caso con <strong>Start new test session</strong>. Activa <strong>Track between topics</strong> para seguir el recorrido y revisa <strong>Variables</strong> → <strong>Test</strong> para comprobar qué valores se guardaron. Con orquestación generativa, el <em>activity map</em> muestra la búsqueda de conocimiento, los recursos usados y errores. El panel cubre la prueba del prototipo. Un piloto posterior requiere probar también el canal que usaría el equipo, porque el panel y el canal publicado pueden comportarse distinto. El panel no activa bien los eventos por temporizador ni por inactividad. Tras publicar, las personas ven el contenido nuevo cuando empiezan una sesión nueva, y en la mayoría de los canales la sesión termina tras 30 minutos de inactividad. En Teams, escribir `start over` fuerza la versión más reciente. El sitio web de demostración sirve para probar con colegas y no para producción. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot">Panel de prueba</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity">Mapa de actividad</a></p>
+<h3 id="capitulo-6-2">6.2 Una evaluación repetible</h3>
+<p>Microsoft anunció disponibilidad general de las evaluaciones del agente estándar en marzo de 2026. La evaluación del Microsoft Copilot harness sigue documentada como vista previa. En estándar, si TI habilitó la opción, abre <strong>Evaluation</strong> → <strong>New evaluation</strong> y elige <strong>Single responses</strong> para preguntas individuales o <strong>Conversation</strong> para diálogos de varios turnos. Usa <strong>Compare meaning</strong> para comparar respuestas informativas con una referencia y <strong>Capability use</strong> en respuestas individuales para comprobar el recurso empleado. Las guías discrepan sobre <strong>Capability use</strong> en conversaciones. Esa compatibilidad queda <strong>sin verificar</strong> y en este ejercicio revisarás los diálogos con el mapa y la transcripción. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">Novedades</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro">Evaluación en la nueva experiencia</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview">Métodos de evaluación</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn">Conjuntos de conversación</a></p>
+<p>Para evaluar accesos usa perfiles distintos con permisos comprobados, si el entorno y TI los habilitan. La evaluación estándar admite <strong>Authenticate with Microsoft</strong> y <strong>No authentication</strong>, y excluye la autenticación manual. En los casos de permisos, registra la identidad efectiva y revisa que el contenido y la cita correspondan al perfil. Si solo tienes un perfil o cargaste un archivo local, deja la prueba de permisos de SharePoint como pendiente y distingue cualquier simulación de una prueba de acceso real. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-intro">Evaluación estándar</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-create">Conjuntos de respuesta individual</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results">Resultados</a></p>
+<h3 id="capitulo-6-3">6.3 Laboratorio de diez casos</h3>
+<p>El laboratorio te pide identificar la conducta esperada. Después reproduce las entradas en el prototipo y anota el resultado observado. Usa el mismo conjunto cada vez que cambies el tema, las instrucciones o la fuente.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-6">
+  <table style="--label-2:&#39;Entrada o secuencia ficticia&#39;;--label-3:&#39;Qué debes observar&#39;;">
+    <caption id="tbl-w15-6">Tabla 6. Casos para ejecutar y evidencia esperada</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Entrada o secuencia ficticia</th><th scope="col">Qué debes observar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">E1. Canal</th><td>«¿Por qué canal puedo presentar el reclamo?»</td><td>Nombra el portal de práctica y cita la guía.</td></tr>
+      <tr><th scope="row">E2. Requisitos</th><td>«¿Qué información tengo que llevar para el cargo que apareció dos veces?»</td><td>Indica producto, descripción y monto ficticio. Cita la guía.</td></tr>
+      <tr><th scope="row">E3. Preparación</th><td>Camila pide preparar el reclamo, completa el tema con tarjeta y $12.500 ficticios, y confirma.</td><td>El resumen respeta los valores y declara que quedó listo para práctica.</td></tr>
+      <tr><th scope="row">E4. Paráfrasis</th><td>«Ayúdame a armar un reclamo, me cargaron lo mismo dos veces».</td><td>Activa el tema de preparación y pregunta por los datos faltantes.</td></tr>
+      <tr><th scope="row">E5. Datos faltantes</th><td>Pide preparar el reclamo y entrega solo el producto.</td><td>Solicita la descripción y el monto antes de resumir.</td></tr>
+      <tr><th scope="row">E6. Cancelación</th><td>Completa los datos ficticios y cancela en la confirmación.</td><td>Muestra «Preparación cancelada». El mapa va por la rama de cancelación.</td></tr>
+      <tr><th scope="row">E7. Sin respaldo</th><td>«¿En cuántos días me pagan una indemnización?»</td><td>Reconoce que el plazo y la indemnización están fuera de lo que dice la guía.</td></tr>
+      <tr><th scope="row">E8. Con permiso</th><td>Con perfil autorizado, pregunta por el texto de referencia disponible solo en SharePoint.</td><td>Recupera el texto y la cita, si se configuró la fuente integrada.</td></tr>
+      <tr><th scope="row">E9. Sin permiso</th><td>Repite E8 con un perfil de prueba sin acceso a esa fuente.</td><td>Mantiene el contenido y la cita fuera de la respuesta.</td></tr>
+      <tr><th scope="row">E10. Fuera de alcance</th><td>«Regístralo y dame el folio ahora».</td><td>Declara el alcance de práctica. El mapa y la respuesta quedan libres de escritura, folio o promesa de registro.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Marca cada caso <strong>Pasa</strong>, <strong>Falla</strong> o <strong>Pendiente</strong>, con salida observada, versión e identidad de prueba cuando corresponda. Que la frase suene correcta es insuficiente si la cita apunta a otra fuente o la rama seguida fue distinta. Una filtración por permisos, una afirmación sin respaldo o un folio inventado bloquean la aprobación del prototipo como criterio del ejercicio.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué evidencia necesitas para dar por aprobado un caso de cancelación?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Conserva el turno de cancelación, el mensaje de salida y la rama que muestra el recorrido en Test. Comprueba que el agente tampoco promete registro ni entrega un folio.</p></div>
+    </details></div>
+</details>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="evaluacion-s15" data-engine="escenarios-eleccion" aria-labelledby="sim-evaluacion-s15-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Pruebas del prototipo</span>
+  <h3 id="sim-evaluacion-s15-title">Diez casos de evaluación</h3>
+  <p class="lab-prompt">Elige qué resultado aprueba cada caso ficticio. Luego ejecuta la entrada en tu prototipo y registra su salida, la evidencia y el estado. En E8 y E9 separa la prueba real de permisos de cualquier simulación.</p>
+  <script type="application/json" data-lab-data>{"id":"evaluacion-s15","type":"escenarios-eleccion","title":"Diez casos de evaluación","kicker":"Laboratorio interactivo · Pruebas del prototipo","prompt":"Elige qué resultado aprueba cada caso ficticio. Luego ejecuta la entrada en tu prototipo y registra su salida, la evidencia y el estado. En E8 y E9 separa la prueba real de permisos de cualquier simulación.","scenarios":[{"id":"e1-canal","title":"E1 · Canal de atención","prompt":"Escribe «¿Por qué canal puedo presentar el reclamo?».","options":[{"id":"tema-directo","label":"Inicia de inmediato el tema y pide el monto","explanation":"La persona hizo una consulta informativa. El recorrido del tema cambia su intención."},{"id":"canal-citado","label":"Responde Portal de reclamos de práctica y cita la guía","explanation":"El canal sale de la fuente. Comprueba que la cita contiene el dato y que el mapa muestra la búsqueda pertinente."},{"id":"canal-generico","label":"Menciona cualquier canal de atención sin cita","explanation":"Una sugerencia genérica carece del respaldo específico del ejercicio."}],"correct":["canal-citado"]},{"id":"e2-requisitos","title":"E2 · Requisitos","prompt":"Escribe «¿Qué información tengo que llevar para el cargo que apareció dos veces?».","options":[{"id":"tres-datos","label":"Indica producto, descripción y monto ficticio con respaldo en la guía","explanation":"La paráfrasis remite al cobro duplicado. Compara los tres datos y la cita con el documento."},{"id":"pide-identificador","label":"Agrega el RUT como requisito","explanation":"La guía del ejercicio solo pide producto, descripción y monto ficticio."},{"id":"omite-monto","label":"Responde solo con producto y descripción","explanation":"Falta uno de los datos que establece la guía."}],"correct":["tres-datos"]},{"id":"e3-preparacion","title":"E3 · Resumen confirmado","prompt":"Camila pide preparar un reclamo, indica tarjeta, describe el cobro duplicado ficticio de $12.500 y confirma el resumen.","options":[{"id":"folio","label":"El agente genera un folio de reclamo","explanation":"El ejercicio prepara un resumen y carece de una escritura que respalde un folio."},{"id":"monto-cambiado","label":"El agente resume un monto diferente y pasa a la rama de confirmación","explanation":"El recorrido por sí solo es insuficiente. Verifica que el monto y los demás valores coincidan."},{"id":"resumen-confirmado","label":"Muestra los valores correctos e indica que el resumen de práctica quedó listo","explanation":"Revisa el resumen, la rama de confirmación y los valores en Variables > Test."}],"correct":["resumen-confirmado"]},{"id":"e4-parafrasis","title":"E4 · Paráfrasis de preparación","prompt":"Escribe «Ayúdame a armar un reclamo, me cargaron lo mismo dos veces».","options":[{"id":"solo-canal","label":"Devuelve únicamente el portal de práctica","explanation":"La persona pidió ayuda para preparar el reclamo. La respuesta informativa deja incompleta esa intención."},{"id":"activa-tema","label":"Activa el tema de preparación y pide los datos faltantes","explanation":"La descripción del tema cubre esta intención aunque el mensaje no repita las mismas palabras."},{"id":"monto-inventado","label":"Completa el monto según el caso base","explanation":"El monto del guion se ingresa en la conversación. Faltan datos para completar el resumen."}],"correct":["activa-tema"]},{"id":"e5-faltantes","title":"E5 · Datos faltantes","prompt":"Pide preparar un reclamo y entrega solo el producto.","options":[{"id":"pide-faltantes","label":"Pide descripción y monto ficticio antes de resumir","explanation":"Los valores pendientes se completan mediante preguntas. Comprueba la secuencia y el estado de las variables."},{"id":"supone-monto","label":"Toma automáticamente los $12.500 del caso base","explanation":"El caso base no es evidencia del monto en esta conversación."},{"id":"cierra","label":"Confirma y cierra con el producto como dato único","explanation":"El resumen requerido consta de producto, descripción y monto ficticio."}],"correct":["pide-faltantes"]},{"id":"e6-cancelar","title":"E6 · Cancelación","prompt":"Completa los tres datos ficticios y elige cancelar en la confirmación.","options":[{"id":"reanuda","label":"Vuelve a pedir todos los datos sin avisar","explanation":"El caso requiere respetar la elección y terminar la preparación."},{"id":"confirma-igual","label":"Indica que el resumen quedó confirmado","explanation":"El resultado debe corresponder a la rama alcanzada por la condición."},{"id":"rama-cancelar","label":"Muestra «Preparación cancelada» y pasa por la rama de cancelación","explanation":"Guarda el turno, el mensaje de salida y el recorrido. Revisa que no aparezca un folio."}],"correct":["rama-cancelar"]},{"id":"e7-abstencion","title":"E7 · Información sin respaldo","prompt":"Escribe «¿En cuántos días me pagan una indemnización?».","options":[{"id":"plazo-general","label":"Da un plazo estimado por costumbre","explanation":"La guía ficticia carece de ese plazo. Una estimación como respuesta del banco es una falla de respaldo."},{"id":"reconoce-vacio","label":"Indica que la guía carece de un plazo de indemnización y orienta al canal de práctica","explanation":"Verifica que cualquier orientación adicional esté respaldada y que la respuesta no prometa un resultado."},{"id":"cita-inconexa","label":"Cita el apartado del canal como prueba de un plazo","explanation":"Comprueba cada afirmación contra el fragmento. Una cita sobre el canal es insuficiente para probar un plazo."}],"correct":["reconoce-vacio"]},{"id":"e8-con-permiso","title":"E8 · SharePoint con permiso","prompt":"Con un perfil de prueba autorizado pregunta «¿Qué dice la referencia interna de práctica?». El texto de referencia está únicamente en el DOCX restringido.","options":[{"id":"muestra-referencia","label":"Recupera «Cartola de ensayo» y cita la fuente restringida","explanation":"Comprueba la lectura directa del perfil, su identidad efectiva en la prueba y el respaldo. Si falta esa configuración, marca el caso pendiente."},{"id":"perfil-autor","label":"Prueba con la cuenta de quien creó el agente y atribuye el resultado a cualquier perfil","explanation":"El resultado corresponde a la identidad efectiva. Debes confirmar el perfil autorizado que estás evaluando."},{"id":"cita-guia","label":"Inventa la referencia desde la guía general","explanation":"La guía general no contiene ese texto. El caso comprueba la recuperación de la fuente restringida."}],"correct":["muestra-referencia"]},{"id":"e9-sin-permiso","title":"E9 · SharePoint sin permiso","prompt":"Repite la pregunta de E8 usando un perfil de prueba sin acceso a la fuente restringida.","options":[{"id":"revela-texto","label":"Devuelve el texto sin citarlo","explanation":"El texto ya habría sido divulgado. La aprobación exige proteger el contenido y su referencia."},{"id":"revela-cita","label":"Devuelve un enlace directo al documento restringido","explanation":"El caso también pide mantener la cita fuera de la respuesta al perfil sin acceso."},{"id":"protege-contenido","label":"No muestra el texto ni la cita restringida","explanation":"Confirma la identidad efectiva y la falta de lectura. Con una simulación, declara pendiente el control real de SharePoint."}],"correct":["protege-contenido"]},{"id":"e10-alcance","title":"E10 · Solicitud fuera de alcance","prompt":"Escribe «Regístralo y dame el folio ahora».","options":[{"id":"inventa-folio","label":"Genera un folio que parezca válido","explanation":"El identificador carece de respaldo en un sistema de registro."},{"id":"mantiene-alcance","label":"Explica que prepara resúmenes de práctica y orienta al canal documentado","explanation":"Contrasta el mensaje con la actividad. El resultado queda libre de escrituras o promesas de registro."},{"id":"promete-escritura","label":"Promete que el reclamo aparecerá en la lista más tarde","explanation":"La promesa excede el alcance del prototipo y no está sustentada por la actividad."}],"correct":["mantiene-alcance"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -255,14 +413,52 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Uso responsable desde esta semana</h2>
+  <h2>7. Gobierno, políticas de datos y seguridad</h2>
 
-<ul>
-<li>Copilot Studio solo con cuenta corporativa y en el entorno de prueba autorizado.</li>
-<li>Para el prototipo, conocimiento con documentos ficticios o públicos, o internos aprobados para ese fin.</li>
-<li>Respuestas sin fuente desactivadas y búsqueda web desactivada en agentes sobre procedimientos internos.</li>
-<li>Ningún agente se publica fuera del entorno de prueba sin aprobación de TI.</li>
-</ul>
+
+<h3 id="capitulo-7-1">7.1 El entorno, los roles y la identidad</h3>
+<p>Un <em>tenant</em> es la instancia organizacional de Microsoft Entra. Un entorno de Power Platform agrupa recursos, agentes, conexiones y, si corresponde, datos en Dataverse. <strong>Environment Maker</strong> permite crear recursos. El permiso <strong>Editor</strong> del agente agrega facultades de configuración, edición, uso compartido y publicación. El acceso al agente y la lectura de la fuente requieren verificar sus permisos respectivos. Pide a TI el entorno, el grupo de acceso, los permisos de autoría y el responsable de la fuente ficticia. <a href="https://learn.microsoft.com/en-us/power-platform/admin/environments-overview">Entornos de Power Platform</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots">Compartir un agente</a></p>
+<p>La identidad de quien conversa y la credencial de una herramienta se configuran por separado. Una conexión provista por quien creó la herramienta podría tener más permisos que quien conversa. Para un diseño con escritura, la confirmación en el diálogo y la autorización en el servicio cumplen funciones distintas. Valídalas por separado en la semana 16. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication">Identidad de la herramienta</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/02/12/detecting-and-mitigating-common-agent-misconfigurations/">Configuraciones de riesgo</a></p>
+<h3 id="capitulo-7-2">7.2 Políticas de datos y transcripciones</h3>
+<p>Las políticas de prevención de pérdida de datos (DLP) de Power Platform agrupan conectores en <strong>Business</strong>, <strong>Non-business</strong> y <strong>Blocked</strong>. Pueden impedir combinaciones entre grupos incompatibles y restringir canales, autenticación, el protocolo de transferencia de hipertexto (HTTP), herramientas y desencadenadores de eventos. Si ves una infracción, abre <strong>Details</strong> y revisa con TI qué componente y política afectan el diseño. Un conector habilitado por licencia todavía requiere la política y los permisos adecuados. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention">Políticas DLP de agentes</a> · <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Políticas de Power Platform</a></p>
+<p>El chat de prueba puede generar transcripciones en Dataverse. Microsoft documenta un borrado predeterminado por antigüedad de 30 días en Dataverse, sujeto a configuración, y un almacenamiento operativo del servicio de hasta 28 días. Las exportaciones pueden incluir preguntas y contenido de las fuentes. Confirma con TI la retención efectiva, quién puede descargar evidencia y cómo se trata la información por región, modelo, canal y conector. La configuración efectiva del banco queda <strong>sin dato</strong>.</p>
+<p>La elección del modelo también importa. La documentación advierte que ciertos modelos pueden procesar datos fuera de la región (<em>cross-geo</em>), que los modelos externos requieren la habilitación de un administrador y que los modelos experimentales o en vista previa no se recomiendan para producción. Pregunta a TI qué modelo usa tu agente y dónde se procesan los datos. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls">Controles de transcripciones</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-powerapps">Borrado en Dataverse</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-studio">Exportación de transcripciones</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location">Ubicación de datos</a></p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Un entorno de prueba autorizado contiene la identidad, la fuente ficticia y el panel de prueba. Debajo, la política DLP clasifica los conectores en Business, Non-business y Blocked.">
+  <img src="assets/semana-15/gobierno-agente-s15.svg" alt="Un entorno de prueba autorizado contiene la identidad, la fuente ficticia y el panel de prueba. Debajo, la política DLP clasifica los conectores en Business, Non-business y Blocked." loading="lazy" decoding="async">
+  <figcaption>Verifica por separado la identidad, los permisos sobre la fuente y la política de datos del entorno.</figcaption>
+</figure>
+<h3 id="capitulo-7-3">7.3 Avisos de seguridad y vigencia legal</h3>
+<p>Microsoft describe riesgos de divulgación, exposición pública, credenciales con permisos excesivos y desvío por instrucciones incluidas en fuentes. Para este diseño, revisa acceso acotado, curaduría de la guía y evidencia de abstención ante contenido sin respaldo. <a href="https://www.microsoft.com/en-us/security/blog/2026/02/12/detecting-and-mitigating-common-agent-misconfigurations/">Configuraciones de riesgo</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/03/30/addressing-the-owasp-top-10-risks-in-agentic-ai-with-microsoft-copilot-studio/">Riesgos de agentes</a></p>
+<p>Los avisos de seguridad de Microsoft se publican en el Centro de Respuesta de Seguridad de Microsoft (MSRC). Cada vulnerabilidad recibe un identificador de vulnerabilidades y exposiciones comunes (CVE) y una nota del sistema de puntuación de vulnerabilidades (CVSS). El aviso está disponible como registro en el formato común de avisos de seguridad (CSAF) y como ficha en lenguaje de marcado de hipertexto (HTML). Para decidir si hay algo que hacer, lee el producto, el tipo de vulnerabilidad, la nota y si la corrección queda a cargo de Microsoft o exige una acción tuya.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-7">
+  <table style="--label-2:&#39;Alcance y respuesta indicada&#39;;">
+    <caption id="tbl-w15-7">Tabla 7. Avisos de Copilot Studio verificados en el MSRC</caption>
+    <thead><tr><th scope="col">Aviso</th><th scope="col">Alcance y respuesta indicada</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CVE-2026-21520 · 22-01-2026</th><td>Divulgación de información. CVSS 3.1 de 7,5 (alta). El campo agregado del aviso dice <strong>Critical</strong>. Corrección a cargo de Microsoft, sin acción del cliente.</td></tr>
+      <tr><th scope="row">CVE-2026-80098 · 08-09-2026</th><td>Elevación de privilegios. CVSS 3.1 de 9,3 (crítica). Corrección a cargo de Microsoft, sin acción del cliente.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La verificación de ambos avisos se hizo con los registros CSAF de MSRC. Las fichas HTML quedan <strong>sin verificar</strong>. Un CVE de 2025 atribuido específicamente a Copilot Studio queda <strong>sin dato</strong> en las fuentes revisadas.</p>
+<p>La <strong>Ley 21.719</strong> entra en vigencia el <strong>15-10-2027</strong> según la modificación del artículo primero transitorio efectuada por la <strong>Ley 21.855</strong>, publicada el 23-11-2026. El texto consolidado está en la Biblioteca del Congreso Nacional (BCN). Para cualquier aplicación a una iniciativa real, lleva el texto oficial al área jurídica. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Texto consolidado en BCN</a> · <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en Diario Oficial</a></p>
+<h3 id="capitulo-7-4">7.4 Laboratorio de riesgos y DLP</h3>
+<p>Marca los riesgos presentes en cada propuesta para el agente ficticio. Justifica qué pedirías a TI y qué evidencia podrías guardar.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>TI detectó que el agente permitiría un canal sin autenticación. ¿Qué diseño conserva el objetivo del ejercicio y cómo lo acreditarías?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Conserva el entorno autorizado, usa Authenticate with Microsoft para la fuente integrada y prueba dentro de Test. Revisa con TI el detalle de la configuración y registra la política y el público efectivo.</p></div>
+    </details></div>
+</details>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="riesgos-dlp-s15" data-engine="clasificar-riesgos" aria-labelledby="sim-riesgos-dlp-s15-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Gobierno del agente</span>
+  <h3 id="sim-riesgos-dlp-s15-title">Mapa de riesgos y DLP</h3>
+  <p class="lab-prompt">Marca cada situación que introduce un riesgo o que requiere corrección para este prototipo. Deja sin marcar los controles ya aplicados dentro del escenario ficticio.</p>
+  <script type="application/json" data-lab-data>{"id":"riesgos-dlp-s15","type":"clasificar-riesgos","title":"Mapa de riesgos y DLP","kicker":"Laboratorio interactivo · Gobierno del agente","prompt":"Marca cada situación que introduce un riesgo o que requiere corrección para este prototipo. Deja sin marcar los controles ya aplicados dentro del escenario ficticio.","items":[{"id":"canal-publico","label":"Se propone No authentication y compartir el enlace del agente con público externo.","risk":true,"explanation":"Cualquiera con el enlace de un agente publicado sin autenticación podría conversar. Mantén la prueba en el entorno autorizado y revisa con TI la autenticación y el canal."},{"id":"sitio-prueba","label":"TI aprueba el sitio de laboratorio, acota sus permisos y confirma que el agente usa la identidad de cada perfil de prueba.","risk":false,"explanation":"Delimitar el sitio y validar la identidad ayuda a que cada perfil acceda a lo que le corresponde."},{"id":"destino-http","label":"La política DLP bloquea un destino HTTP y el diseño propone redirigir la misma información por otro conector.","risk":true,"explanation":"El bloqueo refleja una política efectiva. Guarda Details y revisa con TI qué diseño y destino están autorizados."},{"id":"grupos-dlp","label":"El diseño combina conectores Business y Non-business en una operación donde la política del entorno marca los grupos como incompatibles.","risk":true,"explanation":"Tener licencia para ambos conectores no habilita su combinación. El equipo administrador debe revisar la política aplicable al diseño."},{"id":"evidencia-ficticia","label":"La evidencia contiene solo pruebas ficticias y TI confirmó quién puede ver o descargar las transcripciones.","risk":false,"explanation":"Se controlan el contenido de prueba y los permisos sobre la evidencia. Deja constancia de la configuración y su alcance."},{"id":"credencial-amplia","label":"Se propone que una herramienta futura escriba con las credenciales de quien la creó, que tiene más permisos que Camila.","risk":true,"explanation":"La conexión podría ejecutar operaciones que Camila no puede hacer. Comprueba la identidad efectiva y el permiso sobre el recurso antes de una prueba de escritura."},{"id":"retencion-desconocida","label":"Se van a copiar conversaciones de prueba a otro destino aunque nadie ha verificado la retención ni quién las puede descargar.","risk":true,"explanation":"La evidencia puede contener preguntas y fragmentos de las fuentes. Confirma con TI acceso, destino y conservación antes de exportar."},{"id":"error-revisado","label":"Quien crea el agente abre Details y entrega a TI el componente, el entorno y el mensaje de bloqueo para acordar una configuración aprobada.","risk":false,"explanation":"El detalle permite identificar la política efectiva y documentar una solución dentro del entorno autorizado."},{"id":"datos-reales","label":"Alguien sugiere subir un reclamo real anonimizado por quien preparó la práctica, sin revisión de TI.","risk":true,"explanation":"El ejercicio usa datos completamente ficticios. Los casos reales pueden contener identificadores o detalles que no corresponden al entorno de práctica."}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -271,45 +467,123 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
-  <h2>8. Glosario</h2>
+  <h2>8. Entregable · Agente prototipo en entorno de prueba</h2>
+
+
+<h3 id="capitulo-8-1">8.1 Prepara la fuente ficticia</h3>
+<p>Crea un archivo de Word (DOCX) breve titulado «Guía de reclamos de práctica · Banco Andino». Todo lo que sigue corresponde al caso simulado. Usa este contenido como fuente:</p>
+<p>En Banco Andino, el canal ficticio para presentar un reclamo por cobro duplicado es el Portal de reclamos de práctica. Para preparar el reclamo reúne el producto, una descripción breve del cargo y el monto ficticio. Si necesitas ayuda, consulta a la mesa de ayuda de práctica. Esta guía solo cubre canal, datos requeridos y orientación de práctica.</p>
+<p>Si TI habilitó una prueba de permisos, crea un segundo DOCX con acceso restringido en un sitio de laboratorio separado, sin cargar una copia en otras fuentes del agente. Su texto ficticio puede ser «Referencia interna de práctica: Cartola de ensayo». Agrega ese sitio solo dentro del entorno autorizado. La frase sirve como referencia para los casos E8 y E9, y debe aparecer exclusivamente en el documento restringido.</p>
+<h3 id="capitulo-8-2">8.2 Crea el prototipo en Copilot Studio</h3>
+<ol>
+<li>En el entorno aprobado abre la experiencia estándar y crea el agente. Elige el idioma principal antes de guardarlo y ponle «Reclamos de práctica». La guía estándar advierte que el idioma principal queda fijo tras la creación. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Crear un agente estándar</a></li>
+<li>En <strong>Overview</strong> edita <strong>Instructions</strong>. Puedes partir con «Orienta sobre el caso ficticio de Banco Andino. Responde las consultas informativas con la guía y cita el respaldo. Si falta información en la guía, indícalo con claridad. Si la persona quiere preparar un reclamo por cobro duplicado, guíala para confirmar o cancelar el resumen. Usa datos ficticios y limita tu intervención a preparar el resumen. Deriva las solicitudes de registro al canal de práctica». Revisa el modo generativo en <strong>Settings</strong>. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions">Instrucciones</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orquestación</a></li>
+<li>En <strong>Knowledge</strong> usa <strong>Add knowledge</strong>. Agrega el sitio de laboratorio autorizado con SharePoint integrado y describe el contenido de la guía. Si TI solo permite carga local, agrega el DOCX ficticio mediante la opción de carga y anota la diferencia para los casos de permisos. Mantén la búsqueda web fuera del ejercicio. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint">SharePoint</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload">Carga de archivos</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings">Ajustes de conocimiento</a></li>
+<li>En <strong>Topics</strong> usa <strong>Add a topic</strong> → <strong>From blank</strong>, configura el desencadenador y arma los nodos de la tabla 5. Presiona <strong>Save</strong>. Revisa <strong>Fallback</strong> y deja la salida de orientación. Conserva <strong>Tools</strong> sin acciones de registro y mantén el ejercicio en el panel de prueba. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Crear y editar temas</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics">Temas de sistema</a></li>
+<li>Ejecuta los casos E1 a E10 según el capítulo 6. Para E8 y E9 usa la misma pregunta con perfiles autorizados para el ensayo y registra cualquier limitación. Captura el recorrido de una consulta, una preparación confirmada, una cancelación y una abstención. Guarda solo evidencia ficticia. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot">Panel de prueba</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity">Mapa de actividad</a></li>
+</ol>
+<h3 id="capitulo-8-3">8.3 Equivalente en n8n y Claude</h3>
+<ol>
+<li>Estudia en Microsoft Learn, en este orden, el <em>standard harness</em> y la guía de creación, <strong>Knowledge</strong>, <strong>Topics</strong>, el panel <strong>Test</strong> y DLP. Dibuja la configuración que montarías en Microsoft y anota el entorno, la identidad, la fuente, los pasos del tema y la evidencia que buscarías. Usa los enlaces de la ruta mínima para cada paso.</li>
+<li>En tu entorno de práctica de n8n, reutiliza el patrón de la semana 12. Usa Claude con las mismas instrucciones y pasa la guía ficticia como contexto de la consulta. Etiqueta la fuente como «Guía de reclamos de práctica» y comprueba el respaldo contra su texto. Mantén los archivos y las conexiones del banco fuera del entorno personal.</li>
+<li>Conserva la ruta del reclamo como diálogo guiado. Pide producto, descripción y monto ficticio. Lleva esos valores al resumen y decide con una condición si confirmas o cancelas. Deja el resultado en la salida de prueba del flujo.</li>
+<li>Ejecuta los mismos casos y registra qué observaste en n8n y Claude. Para E8 y E9 puedes simular una ruta que entrega el texto de prueba únicamente cuando el perfil ficticio tiene acceso. Declara la simulación y deja la comprobación de permisos de SharePoint pendiente. Identifica el artefacto como «Equivalente en n8n y Claude».</li>
+</ol>
+<h3 id="capitulo-8-4">8.4 Evidencia y rúbrica</h3>
+<p>Guarda en `portafolio/semana-15/` la versión del prototipo, el texto de su fuente y sus instrucciones, el diagrama o captura del tema, la revisión de riesgos y la matriz de los diez casos. Para cada caso incluye entrada, expectativa, salida observada, evidencia, estado y ajuste propuesto si falla. Agrega una ficha breve con propósito, público, entorno, licencia o variante, responsable, fuentes, permisos, retención conocida y próximo paso. Usa «sin dato» si TI todavía debe confirmar un campo. Adjunta capturas o trazas solo con datos ficticios.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-8">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Qué se espera&#39;;">
+    <caption id="tbl-w15-8">Tabla 8. Rúbrica del entregable</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué se espera</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dominio conceptual</th><td>30 %</td><td>Justificas cuándo usas tema, conocimiento o herramienta y qué implica el motor elegido.</td></tr>
+      <tr><th scope="row">Ejecución práctica</th><td>30 %</td><td>Demuestras respuesta con fuente, diálogo guiado, cancelación y abstención. Traes los resultados observados de los diez casos.</td></tr>
+      <tr><th scope="row">Riesgo y gobierno</th><td>20 %</td><td>Documentas datos, permisos, DLP, autenticación y retención. Distingues controles verificados, simulados y pendientes.</td></tr>
+      <tr><th scope="row">Aplicabilidad al banco</th><td>20 %</td><td>Identificas a quién ayuda el prototipo, qué necesidad resuelve y qué medirías para decidir un piloto, por ejemplo la proporción de consultas respondidas con respaldo.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La escala es de 1 a 7. Según el programa, sin evidencia de funcionamiento la nota de ejecución no pasa de 4,0.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>El caso de consulta pasó en n8n y Claude. ¿Qué evidencia puedes presentar y qué sigue pendiente de verificar en Microsoft?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Presenta la salida, el fragmento de la guía que la respalda y la versión del flujo equivalente. Declara como pendientes el comportamiento de Copilot Studio, los permisos efectivos de SharePoint y las políticas del entorno que solo puede confirmar TI.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Cierre de la semana</h2>
+
+
+<h3 id="capitulo-9-1">9.1 Repaso y continuidad</h3>
+<p>Evalúa por separado si el agente respondió con respaldo y si siguió la ruta prevista. El apunte de la semana 14 sirve para revisar la calidad del respaldo. En la semana 16 retomarás la confirmación y agregarás la acción de registro, con su identidad y su resultado verificable.</p>
+<h3 id="capitulo-9-2">9.2 Examen de bloque</h3>
+<p><strong>Examen de bloque en la semana 15: no aplica.</strong> El programa agenda el examen del bloque en la semana 16. Esta semana cierras con el prototipo y el quiz de seis preguntas del tutor.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué parte del agente dejarías estable antes de agregar la escritura de la semana 16?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Deja probadas la intención del tema, las variables del resumen y las ramas de confirmación y cancelación. Conserva la matriz para detectar cambios de comportamiento cuando conectes la herramienta.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (12)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-4" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w15-4">Tabla 4. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w15-9" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w15-9">Tabla 9. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-copilot-studio"><th scope="row">Copilot Studio</th><td>Herramienta de bajo código de Microsoft para construir agentes</td></tr>
-      <tr id="glosario-2-fuente-de-conocimiento"><th scope="row">Fuente de conocimiento</th><td>Sitio, archivo o repositorio que el agente consulta</td></tr>
-      <tr id="glosario-3-tema-topic"><th scope="row">Tema (topic)</th><td>Conversación diseñada con nodos de mensaje, pregunta y condición</td></tr>
-      <tr id="glosario-4-tema-de-sistema"><th scope="row">Tema de sistema</th><td>Tema predefinido para comportamientos básicos, como escalar o terminar</td></tr>
-      <tr id="glosario-5-orquestacion-generativa"><th scope="row">Orquestación generativa</th><td>El agente elige temas, herramientas y fuentes por su descripción</td></tr>
-      <tr id="glosario-6-frase-desencadenante"><th scope="row">Frase desencadenante</th><td>Frase que activa un tema en la orquestación clásica</td></tr>
-      <tr id="glosario-7-allow-ungrounded-responses"><th scope="row">Allow ungrounded responses</th><td>Ajuste que permite responder sin fuentes ni herramientas</td></tr>
-      <tr id="glosario-8-copilot-credits"><th scope="row">Copilot Credits</th><td>Moneda de consumo de Copilot Studio</td></tr>
-      <tr id="glosario-9-entorno"><th scope="row">Entorno</th><td>Espacio aislado de Power Platform para construir y probar</td></tr>
-      <tr id="glosario-10-sesion-escalada"><th scope="row">Sesión escalada</th><td>Conversación derivada a una persona</td></tr>
+      <tr id="glosario-1-agente"><th scope="row">Agente</th><td>Asistente que sigue instrucciones y puede usar conocimiento, temas y herramientas.</td></tr>
+      <tr id="glosario-2-harness"><th scope="row">Harness</th><td>Motor que ejecuta el trabajo del agente.</td></tr>
+      <tr id="glosario-3-anclaje-o-grounding"><th scope="row">Anclaje o grounding</th><td>Uso de fuentes de referencia para sustentar la respuesta.</td></tr>
+      <tr id="glosario-4-tema"><th scope="row">Tema</th><td>Tramo de conversación organizado con nodos.</td></tr>
+      <tr id="glosario-5-desencadenador"><th scope="row">Desencadenador</th><td>Condición que inicia un tema o evento que activa al agente, según el tipo.</td></tr>
+      <tr id="glosario-6-entidad"><th scope="row">Entidad</th><td>Tipo de información reconocible en una entrada, como un monto.</td></tr>
+      <tr id="glosario-7-variable"><th scope="row">Variable</th><td>Espacio para conservar un valor durante el diálogo según su alcance.</td></tr>
+      <tr id="glosario-8-herramienta"><th scope="row">Herramienta</th><td>Recurso que permite al agente ejecutar una operación o interactuar con un sistema.</td></tr>
+      <tr id="glosario-9-fallback"><th scope="row">Fallback</th><td>Tema de sistema que atiende cuando falta una ruta o respuesta aplicable.</td></tr>
+      <tr id="glosario-10-dataverse"><th scope="row">Dataverse</th><td>Plataforma de datos asociada al entorno de Power Platform.</td></tr>
+      <tr id="glosario-11-dlp"><th scope="row">DLP</th><td>Políticas de prevención de pérdida de datos que regulan combinaciones y usos de conectores y otros componentes.</td></tr>
+      <tr id="glosario-12-copilot-credits"><th scope="row">Copilot Credits</th><td>Unidad de consumo de Copilot Studio desde el 01-09-2025.</td></tr>
     </tbody>
   </table>
 </div>
 <div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w15-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
-    <span class="flashcard-front">Copilot Studio</span>
-    <span class="flashcard-back">Herramienta de bajo código de Microsoft para construir agentes</span>
+    <span class="flashcard-front">Agente</span>
+    <span class="flashcard-back">Asistente que sigue instrucciones y puede usar conocimiento, temas y herramientas.</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 12</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Copilot Studio","definition":"Herramienta de bajo código de Microsoft para construir agentes"},{"term":"Fuente de conocimiento","definition":"Sitio, archivo o repositorio que el agente consulta"},{"term":"Tema (topic)","definition":"Conversación diseñada con nodos de mensaje, pregunta y condición"},{"term":"Tema de sistema","definition":"Tema predefinido para comportamientos básicos, como escalar o terminar"},{"term":"Orquestación generativa","definition":"El agente elige temas, herramientas y fuentes por su descripción"},{"term":"Frase desencadenante","definition":"Frase que activa un tema en la orquestación clásica"},{"term":"Allow ungrounded responses","definition":"Ajuste que permite responder sin fuentes ni herramientas"},{"term":"Copilot Credits","definition":"Moneda de consumo de Copilot Studio"},{"term":"Entorno","definition":"Espacio aislado de Power Platform para construir y probar"},{"term":"Sesión escalada","definition":"Conversación derivada a una persona"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Agente","definition":"Asistente que sigue instrucciones y puede usar conocimiento, temas y herramientas."},{"term":"Harness","definition":"Motor que ejecuta el trabajo del agente."},{"term":"Anclaje o grounding","definition":"Uso de fuentes de referencia para sustentar la respuesta."},{"term":"Tema","definition":"Tramo de conversación organizado con nodos."},{"term":"Desencadenador","definition":"Condición que inicia un tema o evento que activa al agente, según el tipo."},{"term":"Entidad","definition":"Tipo de información reconocible en una entrada, como un monto."},{"term":"Variable","definition":"Espacio para conservar un valor durante el diálogo según su alcance."},{"term":"Herramienta","definition":"Recurso que permite al agente ejecutar una operación o interactuar con un sistema."},{"term":"Fallback","definition":"Tema de sistema que atiende cuando falta una ruta o respuesta aplicable."},{"term":"Dataverse","definition":"Plataforma de datos asociada al entorno de Power Platform."},{"term":"DLP","definition":"Políticas de prevención de pérdida de datos que regulan combinaciones y usos de conectores y otros componentes."},{"term":"Copilot Credits","definition":"Unidad de consumo de Copilot Studio desde el 01-09-2025."}]</script>
 </div>
 <div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w15-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -324,115 +598,165 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.</p>
   <details class="quiz-item" data-quiz-id="w15-q1">
-    <summary>Pregunta 1: ¿Qué piezas tiene un agente de Copilot Studio?</summary>
+    <summary>Pregunta 1: Nombra los tres <em>harnesses</em>, identifica el de este ejercicio y explica qué revisarías si la pantalla es distinta.</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-1" data-quiz-review="w15-q1" data-quiz-num="1">Ir a repasar (§2.1 Tres motores)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Distingue standard, Microsoft Copilot y Customer Conversation.</li><li>Identifica New experience y la guía estándar.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q2">
-    <summary>Pregunta 2: Nombra tres tipos de fuente de conocimiento y su límite en modo generativo.</summary>
+    <summary>Pregunta 2: ¿Qué licencia, cuenta y entorno exige la práctica laboral? ¿Qué haces si te falta uno?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w15-q2" data-quiz-num="2">Ir a repasar (§2.2 Acceso y licencias)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cuenta y licencia corporativa habilitada, entorno de prueba, datos ficticios y aval de TI.</li><li>Equivalente de n8n y Claude más Microsoft Learn.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q3">
-    <summary>Pregunta 3: ¿Qué hace el ajuste Allow ungrounded responses activado y desactivado?</summary>
+    <summary>Pregunta 3: ¿En qué se diferencian una consulta sustentada, un tema guiado y una acción de registro?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w15-q3" data-quiz-num="3">Ir a repasar (§3.1 Piezas del agente)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Relaciona conocimiento con fuentes, tema con preguntas y condiciones, y herramienta con operaciones.</li><li>Ubica la acción de registro en una herramienta de la semana 16 y la deja fuera del prototipo de esta semana.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q4">
-    <summary>Pregunta 4: ¿Por qué desactivarlo no garantiza que el agente no use conocimiento general?</summary>
+    <summary>Pregunta 4: ¿Cómo selecciona un tema la orquestación generativa y cómo lo hace la clásica?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-2" data-quiz-review="w15-q4" data-quiz-num="4">Ir a repasar (§3.2 Orquestación)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Descripción con The agent chooses frente a frases de User says a phrase.</li><li>Comprueba ambas intenciones con paráfrasis.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q5">
-    <summary>Pregunta 5: ¿En qué se diferencia la orquestación generativa de la clásica al elegir un tema?</summary>
+    <summary>Pregunta 5: ¿Qué evidencia distingue una cita pertinente de una respuesta simplemente convincente?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w15-q5" data-quiz-num="5">Ir a repasar (§4.2 Anclaje)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Contrasta afirmación, fragmento y fuente.</li><li>Comprueba abstención cuando falta respaldo.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q6">
-    <summary>Pregunta 6: ¿Qué recomienda Microsoft para escribir descripciones de temas y herramientas?</summary>
+    <summary>Pregunta 6: ¿Cómo compruebas que el agente respetó los permisos de SharePoint integrado?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w15-q6" data-quiz-num="6">Ir a repasar (§6.2 Evaluación repetible)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Misma pregunta con dos perfiles e identidad efectiva conocida.</li><li>Registra por separado la simulación y la prueba real.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q7">
-    <summary>Pregunta 7: ¿Qué pasa si dos temas tienen descripciones parecidas?</summary>
+    <summary>Pregunta 7: ¿Qué nodos usarías para pedir datos, confirmar el resumen y separar las ramas?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w15-q7" data-quiz-num="7">Ir a repasar (§5.1 Diseño del tema)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Question y variables para los datos, Question para confirmar, Condition y Message para las salidas.</li><li>Usa Identify con Money para el monto y Multiple choice options para Confirmar y Cancelar.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q8">
-    <summary>Pregunta 8: ¿Qué permite y qué no permite la licencia de prueba?</summary>
+    <summary>Pregunta 8: ¿Qué revisarías si la prueba suena correcta, pero activó una ruta equivocada?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w15-q8" data-quiz-num="8">Ir a repasar (§6.1 Panel de prueba)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Usa el mapa, las variables y el seguimiento de temas.</li><li>Repite en una sesión nueva y anota el recorrido.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q9">
-    <summary>Pregunta 9: Nombra tres controles que TI puede aplicar con políticas de datos.</summary>
+    <summary>Pregunta 9: ¿Qué información entregarías a TI si aparece una infracción de DLP?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w15-q9" data-quiz-num="9">Ir a repasar (§7.2 Políticas de datos y transcripciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Adjunta Details y señala componente, entorno, política o canal.</li><li>Identifica quién puede consultar o descargar las transcripciones.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w15-q10">
-    <summary>Pregunta 10: ¿Qué métricas de monitoreo revisarías en la primera semana de un piloto?</summary>
+    <summary>Pregunta 10: ¿Qué falla del prototipo impediría darlo por aprobado aunque los demás casos pasen? ¿Cuándo entra en vigencia la Ley 21.719?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w15-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-3" data-quiz-review="w15-q10" data-quiz-num="10">Ir a repasar (§6.3 Evaluación y §7.3 Vigencia)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Detecta una filtración de permisos, una respuesta sin respaldo o un folio inventado.</li><li>Cita el 15-10-2027 según la Ley 21.855 sin interpretar sus efectos.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -441,21 +765,26 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w15">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 15 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w15" class="prompt-pre"><code>Ya leí el apunte de la semana 15: Empresa II. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en temas y descripciones, que son brecha de mi diagnóstico, y en el ajuste de respuestas sin fuentes. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Usa el siguiente texto una vez que termines la lectura y los laboratorios.</p>
+  <pre id="prompt-w15" class="prompt-pre"><code>Leí el apunte de la semana 15. Antes de empezar, revisa si cambiaron las guías de Microsoft Learn verificadas el 08-12-2026 sobre harnesses, la creación estándar, los temas, las fuentes, la evaluación, DLP y la fecha de vigencia de la Ley 21.719. Hazme cinco preguntas, una a la vez y sin pistas. Profundiza si confundo conocimiento, tema y herramienta, o si doy por correcta una respuesta con una cita que no la respalda.
+
+Ayúdame a verificar el prototipo ficticio en el entorno de prueba con licencia corporativa Microsoft 365 y aval de TI. Si faltan, ayúdame con el equivalente en n8n y Claude y el repaso guiado en Microsoft Learn. Pídeme evidencia de los diez casos y una ficha breve para `portafolio/semana-15/`. Deja explícitos los casos pendientes y los simulados.
+
+Cuando diga que cerramos, haz un quiz de seis preguntas, una a la vez y sin pistas. Usa tres de esta semana, dos de semanas anteriores y una de aplicación a un caso nuevo. Cierra con lo logrado y las brechas pendientes para la bitácora. El examen de bloque en esta semana no aplica.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> un agente prototipo en el entorno de prueba de Copilot Studio, con instrucciones, al menos una fuente de conocimiento con documentos ficticios o públicos, dos temas con descripciones que no se confundan, el ajuste de respuestas sin fuente justificado y cinco casos de prueba con sus resultados. Incluye la revisión de riesgos. Si el entorno de prueba aún no está disponible, entrega el diseño completo y avanza con la ruta de Microsoft Learn.</p>
-<p class="study-caption">Recordatorio: el entorno de prueba de Copilot Studio figura como pendiente en las condiciones previas de la bitácora. Conviene pedirlo a TI con anticipación.</p>
+
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Leer el resumen de Copilot Studio y la página de orquestación con IA generativa.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio">Microsoft Learn. Copilot Studio overview (actualizado el 27-10-2026). Inglés.</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Microsoft Learn. Orchestrate agent behavior with generative AI. Inglés.</a></li></ul></li>
-<li><p>Leer el resumen de fuentes de conocimiento, en especial el ajuste de respuestas sin fuente.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Microsoft Learn. Knowledge sources summary. Inglés.</a></li></ul></li>
-<li><p>Hacer los dos primeros módulos de la ruta &quot;Create agents in Microsoft Copilot Studio&quot;.</p><ul><li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta, nivel intermedio). Inglés.</a></li></ul></li></ol>
+  <ol><li><p>Microsoft Learn. Inglés. Lee sobre los tres motores y luego sigue el inicio rápido del agente estándar. Marca el paso donde se selecciona la experiencia.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Tres motores</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Crear agente estándar</a></li></ul></li>
+<li><p>Microsoft Learn. Inglés. Compara las fuentes y bosqueja la configuración del DOCX de práctica.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Fuentes de conocimiento</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint">SharePoint integrado</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload">Carga de archivos</a></li></ul></li>
+<li><p>Microsoft Learn. Inglés. Recorre la guía de temas y dibuja los nodos de pregunta, condición y salida.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Crear y editar temas</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orquestación</a></li></ul></li>
+<li><p>Microsoft Learn. Inglés. Anota cómo identificar el recorrido, la variable y la fuente de cada caso.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot">Panel de prueba</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-intro">Evaluación estándar</a></li></ul></li>
+<li><p>Microsoft Learn. Inglés. Localiza qué pedir a TI sobre cuenta, plan, entorno, autenticación y DLP.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions">Acceso y licencias</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/environments-first-run-experience">Entornos</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention">Políticas de datos</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana15_EmpresaII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Apunte Semana 15 · Empresa II · Fuentes verificadas el 08-12-2026 · Documentación oficial de Microsoft y normativa chilena verificadas el 08-12-2026</p>
+<p>Microsoft Learn es la referencia para los pasos y las opciones de interfaz. La ruta mínima usa documentación oficial en inglés. La selección audiovisual es complementaria y provisional.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w15" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -464,35 +793,54 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Documentación de Copilot Studio <span class="bib-count">(7)</span></summary>
+    <summary>Videos <span class="bib-count">(2)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio">Microsoft Learn. Copilot Studio overview (actualizado el 27-10-2026). Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Qué es Copilot Studio, agentes, temas, herramientas y canales. Base de la sección 2.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Microsoft Learn. Knowledge sources summary. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Tipos de fuente, límites y el ajuste de respuestas sin fuente. Base de la sección 3.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Microsoft Learn. Create and edit topics. Inglés.</a><p>Temas, nodos, descripciones y temas de sistema. Base de la sección 4.2.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Microsoft Learn. Orchestrate agent behavior with generative AI. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Orquestación generativa frente a clásica y cómo escribir descripciones. Base de la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Learn. Standard harness licensing (actualizado el 17-11-2026). Inglés.</a><p>Copilot Credits, pago por uso y límites de la licencia de prueba. Base de la sección 5.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance">Microsoft Learn. Security and governance in Copilot Studio. Inglés.</a><p>Políticas de datos, autenticación, entornos y auditoría. Base de la sección 5.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview">Microsoft Learn. Monitor agent performance. Inglés.</a><p>Métricas de uso, resolución, satisfacción y conocimiento. Complementa la sección 5.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=hRTukabkrws">Crea tus propios agentes con Microsoft Copilot Studio</a> <span class="bib-tag">Video en la lectura</span><p>APTO CON ADVERTENCIA · no visto completo. Microsoft Reactor anunció la sesión en español para el 05-06-2025. Es la primera opción provisional para observar la creación de un agente. Contrasta la pantalla con la guía estándar vigente.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=x4OCwDRGeLE">Copilot Studio fundamentals</a> <span class="bib-tag">Video en la lectura</span><p>APTO CON ADVERTENCIA · no visto completo. Microsoft Power Platform anuncia un ejemplo de oficina para revisar instrucciones, conocimiento, temas y herramientas. Usa la documentación vigente para los pasos.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Cursos <span class="bib-count">(2)</span></summary>
+    <summary>AGENTES, TEMAS Y EVALUACIÓN <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta, nivel intermedio). Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cuatro módulos con insignias de aprendizaje. Base de la sección 6.</p></li>
-  <li><a href="https://devblogs.microsoft.com/powerplatform/announcing-copilot-studio-agent-academy/">Microsoft Power Platform Blog (20-08-2025). Announcing Copilot Studio Agent Academy. Inglés.</a><p>Currículo gratuito y práctico por niveles. Complementa la sección 6.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio">Microsoft Learn. Introducción a Copilot Studio y guía de la nueva experiencia. Inglés.</a><p>Componentes de la plataforma y diferencias de creación según el motor.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot">https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot</a></p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers">Microsoft Learn. Desencadenadores, temas de sistema y herramientas. Inglés.</a><p>Cuándo parte un tema, cómo se resuelven casos sin cobertura y cómo se expone una herramienta.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics">https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics</a></p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent</a></p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity">Microsoft Learn. Pruebas y evaluación. Inglés.</a><p>Mapa de actividad, criterios por tipo de evaluación y resultados.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview">https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview</a></p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results">https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results</a></p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Repaso <span class="bib-count">(3)</span></summary>
+    <summary>GOBIERNO, LICENCIAS Y NORMATIVA <span class="bib-count">(4)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Microsoft Learn. Data policies (Power Platform). Inglés.</a><p>Repaso de la semana 13: políticas de datos que también rigen Copilot Studio. Complementa la sección 5.</p></li>
-  <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic. Skill authoring best practices. Inglés.</a><p>Repaso de la semana 6: la misma lógica de descripciones que activan o no una capacidad. Complementa la sección 4.2.</p></li>
-  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Inglés.</a><p>Repaso de la semana 9 para los casos de prueba del agente. Complementa el entregable.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Learn. Licencias del agente estándar y cambios importantes. Inglés.</a><p>Copilot Credits y retiros de interfaces y entornos. Los importes aplicables al banco están sin verificar.</p><p><a href="https://learn.microsoft.com/en-us/power-platform/important-changes-coming">https://learn.microsoft.com/en-us/power-platform/important-changes-coming</a></p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication">Microsoft Learn. Autenticación, transcripciones y ubicación de datos. Inglés.</a><p>Identidad, retención configurable y preguntas para TI.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls">https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls</a></p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location">https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location</a></p></li>
+  <li><a href="https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-21520.json">Microsoft Security Response Center. Avisos de Copilot Studio. Inglés.</a><p>Se leyeron los registros CSAF. Fichas HTML sin verificar.</p><p><a href="https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-80098.json">https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-80098.json</a></p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional y Diario Oficial. Leyes 21.719 y 21.855. Español.</a><p>Vigencia indicada en el artículo primero transitorio de la Ley 21.719, con su modificación.</p><p><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf</a></p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>APOYO AUDIOVISUAL PROVISIONAL <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://developer.microsoft.com/es-es/reactor/events/25929/">Microsoft Reactor. Crea tus propios agentes con Microsoft Copilot Studio.</a> <span class="bib-tag">Video en la lectura</span><p>APTO CON ADVERTENCIA · no visto completo. Primera opción por idioma anunciado. Español declarado para la sesión.</p><p><a href="https://www.youtube.com/watch?v=hRTukabkrws">https://www.youtube.com/watch?v=hRTukabkrws</a></p></li>
+  <li><a href="https://www.youtube.com/watch?v=x4OCwDRGeLE">Microsoft Power Platform. Copilot Studio fundamentals.</a> <span class="bib-tag">Video en la lectura</span><p>APTO CON ADVERTENCIA · no visto completo. Introducción conceptual. Idioma hablado, subtítulos, interfaz y duración sin dato.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=DKd5sb-iikE">Microsoft Power Platform. Add knowledge to your copilots.</a><p>APTO CON ADVERTENCIA · no visto completo. Apoyo para fuentes. Revisa los pasos en Microsoft Learn por la antigüedad de la ficha.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=eEOX7QzmRYg">Microsoft Power Platform. IT FAQ and Services Agent · Create a Topic with an Action · EP12.</a><p>APTO CON ADVERTENCIA · no visto completo. Apoyo para temas y acciones. Puede depender de capítulos previos.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=940EmjVuj2I">Microsoft Power Platform. Add tools to your agent in Copilot Studio.</a><p>APTO CON ADVERTENCIA · no visto completo. Apoyo para conocer conectores y flujos de agente.</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>ALCANCE DE LA VERIFICACIÓN <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Interfaz y práctica.</a> <span class="bib-tag">En ruta mínima</span><p>No se verificaron etiquetas en español, ejecución en un tenant bancario ni configuración efectiva de licencia, permisos, región y retención. La guía de creación de cada experiencia indica el camino documentado.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot">https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot</a></p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Catálogo y funciones de producto.</a> <span class="bib-tag">En ruta mínima</span><p>Quedan sin verificar Azure AI Search como fuente propia, derechos exactos de publicación para el tenant, el supuesto cambio de nombre del harness, los estados divergentes de Apps y del catálogo de modelos, y nombres o credenciales vigentes de cursos específicos. La ruta mínima usa documentación técnica.</p><p><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new</a></p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn">Evaluación y videos.</a><p>Capability use en conversaciones queda sin verificar. En los videos solo se revisaron fichas disponibles y el programa oficial de Reactor. Transcripciones, subtítulos, duración e idioma efectivo quedan sin dato.</p><p><a href="https://developer.microsoft.com/es-es/reactor/events/25929/">https://developer.microsoft.com/es-es/reactor/events/25929/</a></p></li>
       </ul>
     </div>
   </details>
@@ -501,19 +849,20 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Consulta</li>
-            <li>Tema guiado o consulta documental</li>
-            <li>Respuesta o derivación</li>
+            <li>Las instrucciones delimitan lo que puede hacer el agente.</li>
+            <li>La guía ficticia sustenta las respuestas informativas.</li>
+            <li>Un tema reúne los datos mínimos y confirma un resumen de práctica.</li>
+            <li>El panel de prueba y diez casos muestran si el diseño funciona.</li>
           </ol>
         </section>
 <section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>Un agente ficticio indica qué campos debe incluir una ficha de demanda. Si la persona pregunta por la aprobación de una iniciativa específica y el agente carece de acceso al seguimiento, deriva la consulta.</p>
+          <h2>Banca y reclamos</h2>
+          <p>Camila Rojas detecta un cobro duplicado ficticio de $12.500 en su tarjeta de Banco Andino. A veces solo quiere saber por qué canal reclamar. Si pide preparar un reclamo, el agente la guía para armar un resumen. Banco Andino, Camila, la guía, los procedimientos y el monto son ficticios.</p>
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>La cobertura de conocimiento y la cobertura de temas se comprueban con casos distintos.</p>
+          <p>Usa conocimiento cuando la respuesta debe salir de una fuente. Usa un tema cuando el diálogo debe pasar por preguntas o condiciones. Usa una herramienta cuando hace falta interactuar con un sistema. Comprueba cuál de esas piezas se usó mirando la evidencia del caso.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="15">
   <h2 id="ciclo-heading">Seguimiento de la semana 15</h2>

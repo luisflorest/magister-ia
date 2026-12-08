@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="s15-tema-title s15-tema-desc">
+  <title id="s15-tema-title">Recorrido del tema Preparar reclamo de práctica</title>
+  <desc id="s15-tema-desc">Las preguntas reúnen los datos ficticios. Tras revisar el resumen, Camila elige confirmar o cancelar. La condición determina el mensaje final.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 21px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 39px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="s15-tema-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="430" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 15 · TEMA DEL AGENTE</text>
+  <text x="44" y="103" class="heading">Preparar reclamo de práctica</text>
+
+  <path class="track" d="M 301 217 H 337" marker-end="url(#s15-tema-next)"/>
+  <path class="track" d="M 573 217 H 601 V 177 H 627" marker-end="url(#s15-tema-next)"/>
+  <path class="track" d="M 601 217 V 296 H 627" marker-end="url(#s15-tema-next)"/>
+
+  <rect x="44" y="156" width="252" height="122" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="64" y="196" class="label">Pide los datos</text>
+  <text x="64" y="225" class="sub">Producto, descripción</text>
+  <text x="64" y="249" class="sub">y monto ficticio</text>
+
+  <rect x="344" y="156" width="224" height="122" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="364" y="196" class="label">Muestra resumen</text>
+  <text x="364" y="226" class="sub">Camila confirma</text>
+  <text x="364" y="249" class="sub">o cancela</text>
+
+  <rect x="634" y="132" width="242" height="92" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="654" y="170" class="label">Confirma</text>
+  <text x="654" y="200" class="sub">Resumen listo</text>
+
+  <rect x="634" y="252" width="242" height="92" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="654" y="290" class="label">Cancela</text>
+  <text x="654" y="320" class="sub">Preparación cancelada</text>
+
+  <path d="M 44 370 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="400" class="sub">La condición selecciona el mensaje según la respuesta de Camila.</text>
+</svg>

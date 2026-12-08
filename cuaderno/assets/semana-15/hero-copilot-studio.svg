@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="s15-hero-title s15-hero-desc">
+  <title id="s15-hero-title">Copilot Studio · Agente de reclamos de práctica</title>
+  <desc id="s15-hero-desc">El agente de Banco Andino consulta la guía ficticia para responder o sigue un tema para preparar un reclamo. La evidencia de ambas rutas se recoge en el panel de prueba.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 43px Georgia, "Times New Roman", serif; }
+      .label { font-size: 25px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .track, .icon { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .track { stroke: #0d736f; }
+      .icon { stroke: #142236; }
+      .light { fill: #7de2d8; }
+      .light-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="s15-hero-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="55" class="kicker">SEMANA 15 · COPILOT STUDIO</text>
+  <text x="44" y="106" class="heading">Un agente en entorno de prueba</text>
+
+  <path class="track" d="M 268 264 H 304" marker-end="url(#s15-hero-next)"/>
+  <path class="track" d="M 529 264 H 557 V 203 H 594" marker-end="url(#s15-hero-next)"/>
+  <path class="track" d="M 557 264 V 328 H 594" marker-end="url(#s15-hero-next)"/>
+  <path class="track" d="M 420 329 V 394" marker-end="url(#s15-hero-next)"/>
+
+  <rect x="44" y="198" width="220" height="132" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <path class="icon" d="M 68 225 H 102 V 248 H 84 L 74 255 V 248 H 68 Z M 76 233 H 94 M 76 240 H 88"/>
+  <text x="64" y="288" class="label">Camila pregunta</text>
+  <text x="64" y="313" class="sub">Caso ficticio</text>
+
+  <rect x="310" y="198" width="216" height="132" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <path class="icon" d="M 338 226 H 358 L 368 236 L 358 246 H 338 L 328 236 Z M 345 236 H 352"/>
+  <text x="330" y="288" class="label">Agente</text>
+  <text x="330" y="313" class="sub">Sigue instrucciones</text>
+
+  <rect x="602" y="151" width="274" height="103" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <path class="icon" d="M 628 175 H 655 V 205 H 628 Z M 634 183 H 650 M 634 190 H 650 M 634 197 H 646"/>
+  <text x="669" y="190" class="label">Conocimiento</text>
+  <text x="669" y="219" class="sub">Cita la guía ficticia</text>
+
+  <rect x="602" y="276" width="274" height="103" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <path class="icon" d="M 628 300 H 655 V 312 H 628 Z M 641 312 V 325 M 631 325 H 651 M 631 325 V 331 M 651 325 V 331"/>
+  <text x="669" y="315" class="label">Tema</text>
+  <text x="669" y="344" class="sub">Guía el resumen</text>
+
+  <rect x="44" y="404" width="832" height="66" fill="#142236" rx="12"/>
+  <path d="M 67 436 L 74 443 L 87 430" fill="none" stroke="#7de2d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104" y="445" class="label light">Panel de prueba</text>
+  <text x="342" y="444" class="sub light-sub">Comprueba cita, recorrido y respuesta</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 522" role="img" aria-labelledby="s15-gob-title s15-gob-desc">
+  <title id="s15-gob-title">Controles del entorno de prueba</title>
+  <desc id="s15-gob-desc">Identidad corporativa, fuente ficticia y panel de prueba comparten un entorno autorizado. DLP clasifica conectores como Business, Non-business y Blocked.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 21px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .box { stroke-width: 2; }
+      .teal { fill: #09524e; }
+      .rust { fill: #8c3a12; }
+    </style>
+  </defs>
+  <rect width="920" height="522" fill="#f7f3eb" rx="16"/>
+  <text x="44" y="54" class="kicker">SEMANA 15 · GOBIERNO Y DLP</text>
+  <text x="44" y="105" class="heading">Entorno de prueba autorizado</text>
+
+  <rect x="44" y="134" width="832" height="346" rx="16" fill="#ebe4d6" stroke="#142236" class="box"/>
+  <rect x="66" y="158" width="248" height="109" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="82" y="199" class="label">Identidad</text>
+  <text x="82" y="231" class="sub">Cuenta corporativa</text>
+
+  <rect x="336" y="158" width="248" height="109" rx="12" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="352" y="199" class="label teal">Fuente ficticia</text>
+  <text x="352" y="231" class="sub">Permisos acotados</text>
+
+  <rect x="606" y="158" width="248" height="109" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="622" y="199" class="label">Panel de prueba</text>
+  <text x="622" y="231" class="sub">Evidencia y retención</text>
+
+  <rect x="66" y="283" width="788" height="175" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="84" y="319" class="kicker">CLASIFICACIÓN DE CONECTORES POR DLP</text>
+
+  <rect x="84" y="337" width="232" height="96" rx="10" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="100" y="376" class="label teal">Business</text>
+  <text x="100" y="406" class="sub">Grupo de negocio</text>
+
+  <rect x="344" y="337" width="232" height="96" rx="10" fill="#ebe4d6" stroke="#142236" class="box"/>
+  <text x="360" y="376" class="label">Non-business</text>
+  <text x="360" y="406" class="sub">Grupo separado</text>
+
+  <rect x="604" y="337" width="232" height="96" rx="10" fill="#fffaf6" stroke="#9e481a" class="box"/>
+  <text x="620" y="376" class="label rust">Blocked</text>
+  <text x="620" y="406" class="sub">Uso bloqueado</text>
+</svg>

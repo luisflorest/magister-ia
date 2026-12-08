@@ -1,0 +1,63 @@
+{
+  "id": "riesgos-dlp-s15",
+  "type": "clasificar-riesgos",
+  "title": "Mapa de riesgos y DLP",
+  "kicker": "Laboratorio interactivo · Gobierno del agente",
+  "prompt": "Marca cada situación que introduce un riesgo o que requiere corrección para este prototipo. Deja sin marcar los controles ya aplicados dentro del escenario ficticio.",
+  "items": [
+    {
+      "id": "canal-publico",
+      "label": "Se propone No authentication y compartir el enlace del agente con público externo.",
+      "risk": true,
+      "explanation": "Cualquiera con el enlace de un agente publicado sin autenticación podría conversar. Mantén la prueba en el entorno autorizado y revisa con TI la autenticación y el canal."
+    },
+    {
+      "id": "sitio-prueba",
+      "label": "TI aprueba el sitio de laboratorio, acota sus permisos y confirma que el agente usa la identidad de cada perfil de prueba.",
+      "risk": false,
+      "explanation": "Delimitar el sitio y validar la identidad ayuda a que cada perfil acceda a lo que le corresponde."
+    },
+    {
+      "id": "destino-http",
+      "label": "La política DLP bloquea un destino HTTP y el diseño propone redirigir la misma información por otro conector.",
+      "risk": true,
+      "explanation": "El bloqueo refleja una política efectiva. Guarda Details y revisa con TI qué diseño y destino están autorizados."
+    },
+    {
+      "id": "grupos-dlp",
+      "label": "El diseño combina conectores Business y Non-business en una operación donde la política del entorno marca los grupos como incompatibles.",
+      "risk": true,
+      "explanation": "Tener licencia para ambos conectores no habilita su combinación. El equipo administrador debe revisar la política aplicable al diseño."
+    },
+    {
+      "id": "evidencia-ficticia",
+      "label": "La evidencia contiene solo pruebas ficticias y TI confirmó quién puede ver o descargar las transcripciones.",
+      "risk": false,
+      "explanation": "Se controlan el contenido de prueba y los permisos sobre la evidencia. Deja constancia de la configuración y su alcance."
+    },
+    {
+      "id": "credencial-amplia",
+      "label": "Se propone que una herramienta futura escriba con las credenciales de quien la creó, que tiene más permisos que Camila.",
+      "risk": true,
+      "explanation": "La conexión podría ejecutar operaciones que Camila no puede hacer. Comprueba la identidad efectiva y el permiso sobre el recurso antes de una prueba de escritura."
+    },
+    {
+      "id": "retencion-desconocida",
+      "label": "Se van a copiar conversaciones de prueba a otro destino aunque nadie ha verificado la retención ni quién las puede descargar.",
+      "risk": true,
+      "explanation": "La evidencia puede contener preguntas y fragmentos de las fuentes. Confirma con TI acceso, destino y conservación antes de exportar."
+    },
+    {
+      "id": "error-revisado",
+      "label": "Quien crea el agente abre Details y entrega a TI el componente, el entorno y el mensaje de bloqueo para acordar una configuración aprobada.",
+      "risk": false,
+      "explanation": "El detalle permite identificar la política efectiva y documentar una solución dentro del entorno autorizado."
+    },
+    {
+      "id": "datos-reales",
+      "label": "Alguien sugiere subir un reclamo real anonimizado por quien preparó la práctica, sin revisión de TI.",
+      "risk": true,
+      "explanation": "El ejercicio usa datos completamente ficticios. Los casos reales pueden contener identificadores o detalles que no corresponden al entorno de práctica."
+    }
+  ]
+}
