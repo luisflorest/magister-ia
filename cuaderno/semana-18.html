@@ -20,12 +20,13 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Caso de negocio de una iniciativa con IA: valor, costos por uso, adopción, casos reales de banca y mercado laboral">
+  <meta name="description" content="Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada">
   <title>Caso de negocio, costos y adopción · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="18">
+<body data-page="semana" data-week="18" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,30 +66,44 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 18 · Estrategia</span>
-    <h1>Caso de negocio, costos y adopción</h1>
-    <p>Caso de negocio de una iniciativa con IA: valor, costos por uso, adopción, casos reales de banca y mercado laboral</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 18 · Estrategia</span>
+      <h1>Caso de negocio, costos y adopción</h1>
+      <p>Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 70 minutos de lectura</span>
+        <span class="hero-badge">08-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-18/hero-caso-negocio.svg" alt="El equipo de reclamos de Banco Andino evalúa un asistente de IA. La cascada de valor convierte la línea base en beneficios y estos en caja. Los costos por consulta se descomponen en tokens, licencias y gastos ocultos. La adopción sigue el modelo ADKAR." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w18">
+  <p><strong>Verificación del 08-12-2026</strong></p>
+  <p>Microsoft Cloud Adoption Framework «Plan for AI adoption» prioriza casos por valor y factibilidad, evalúa madurez y exige PoC con criterios de éxito. <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan">Plan for AI adoption</a>.</p>
+  <p>Microsoft CAF estrategia ata medidas de éxito a motivaciones de negocio, exige línea base, dueño y revisión periódica. <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy">Azure adoption strategy</a>.</p>
+  <p>AWS Reimagine report (24-09-2026): cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio; el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato. <a href="https://aws.amazon.com/blogs/enterprise-strategy/announcing-the-new-aws-reimagine-report-on-ai/">AWS Reimagine report</a>.</p>
+  <p>Brynjolfsson, Li y Raymond, QJE 140(2), 2025: +15 % productividad promedio en soporte (problemas resueltos/hora), mayor en menos experimentados. <a href="https://doi.org/10.1093/qje/qjae044">Generative AI at Work</a>.</p>
+  <p>Prosci ADKAR: Awareness, Desire, Knowledge, Ability, Reinforcement. <a href="https://www.prosci.com/methodology/adkar">ADKAR methodology</a>.</p>
+  <p>Ley 21.719: la versión consolidada de la BCN indica la entrada en vigencia el 15-10-2027 (modificada por la Ley 21.855, 23-11-2026). Confirma la fecha en la BCN antes de planificar. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Texto consolidado BCN</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">El potencial y la evidencia</a>
-      <a href="#capitulo-3">Casos reales de banca y servicios financieros</a>
-      <a href="#capitulo-4">El caso de negocio</a>
-      <a href="#capitulo-5">Adopción y trabajo</a>
-      <a href="#capitulo-6">Uso responsable desde esta semana</a>
-      <a href="#capitulo-7">Glosario</a>
+      <a href="#capitulo-2">Qué es un caso de negocio con IA</a>
+      <a href="#capitulo-3">Valor: línea base, beneficios y su conversión a caja</a>
+      <a href="#capitulo-4">Costos: por uso, licencias y costos ocultos</a>
+      <a href="#capitulo-5">Adopción: por qué se usa o no se usa</a>
+      <a href="#capitulo-6">Casos reales de banca y evidencia (solo lo verificado)</a>
+      <a href="#capitulo-7">Mercado laboral y regulación (exposición ≠ despido; Ley 21.719)</a>
+      <a href="#capitulo-8">Entregable · Caso de negocio de una página</a>
+      <a href="#capitulo-9">Cierre de la semana</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -106,20 +121,49 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Estrategia · Cierre (semanas 17 y 18) · Estudio previo a la sesión con el tutor</p>
+    <p class="study-meta">Apunte de estudio: Cierre I · Cierre del programa (semanas 18 a 20) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-costo-consulta-s18">Calculadora de costo por consulta</a></li>
+    <li><a href="#sim-decision-golnogo-s18">Escenarios go / no-go</a></li>
+  </ul>
+</nav>
 
-<p>Esta semana mira todo el programa desde tu rol: no cómo se construye una solución de IA, sino cómo se justifica, se prioriza y se adopta. Es la semana más cercana a tus fichas pre-FUID y comités de priorización, y prepara el caso de negocio del proyecto final.</p>
+<h3 id="capitulo-1-1">1.1 Qué cambia esta semana</h3>
+<p>En las semanas 14 a 16 construiste y probaste un agente prototipo en Copilot Studio con conocimiento, temas y el panel de prueba. Ahora das el paso que transforma el prototipo en una propuesta de inversión: armarás el <strong>caso de negocio</strong>. El caso de negocio responde a tres preguntas que la dirección exige antes de aprobar un piloto: ¿cuál es la línea base actual?, ¿qué beneficio operativo se espera y cómo se convierte en caja?, y ¿cuál es el costo total de propiedad por consulta, incluyendo licencias, tokens y costos ocultos? A eso se suma un plan de adopción medible con ADKAR (conciencia, deseo, conocimiento, capacidad y refuerzo) y un entregable de una página listo para una decisión go / no-go.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Construir un caso de negocio de una iniciativa con IA con beneficios medibles, costo total y riesgos.</li>
-<li>Estimar el costo por uso de una solución con IA y los costos que no aparecen en la factura del modelo.</li>
-<li>Usar casos reales de banca para separar evidencia de promesa.</li>
-<li>Explicar los efectos de la IA en el trabajo y cómo se gestiona la adopción.</li>
+<li>Estructurar un caso de negocio con línea base, beneficios, conversión a caja y costos totales.</li>
+<li>Dibujar la cascada de valor que une un indicador operativo con su impacto financiero.</li>
+<li>Calcular el costo por consulta como (tokens de entrada × precio entrada + tokens de salida × precio salida) / 1.000.000 más licencias y costos ocultos, usando parámetros ilustrativos ficticios.</li>
+<li>Clasificar supuestos en riesgos de valor, costo, adopción y regulación.</li>
+<li>Explicar por qué adopción se mide con ADKAR y no solo con «usuarios activos».</li>
 </ul></div>
-<p>Integra la semana 4 (medir tiempo total), la 9 (evaluación), la 14 (costos por token) y la 3 (gobierno y riesgos).</p>
+<h3 id="capitulo-1-2">1.2 Reglas del curso y de las fuentes</h3>
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Para práctica laboral usa únicamente la cuenta y la licencia corporativa con acceso a las herramientas de inteligencia artificial (IA) autorizadas, un entorno de prueba avalado por tecnologías de la información (TI) y datos ficticios. Pide a TI que confirme tus permisos y las fuentes habilitadas.</li>
+<li>Los precios por millón de tokens, el de Microsoft 365 Copilot y el de Copilot Studio cambian con frecuencia. En esta semana son parámetros ilustrativos ficticios; para un cálculo real, lee la página oficial del proveedor el día del cálculo.</li>
+<li>Costo por consulta = (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000. La caché y el procesamiento por lotes pueden cambiar el precio.</li>
+<li>Ley 21.719 de protección de datos personales: confirma su fecha de entrada en vigencia en la Biblioteca del Congreso Nacional (BCN).</li>
+<li>Exposición laboral no es pérdida de empleo: mide qué tareas podría asistir la IA, no cuántos puestos desaparecen.</li>
+</ul></div>
+<p>La fecha de verificación documental es el 08-12-2026. Los enlaces a Microsoft Learn y Amazon Web Services (AWS) remiten a documentación oficial en inglés; los rótulos de interfaz en español están <strong>sin verificar</strong>. Tu entorno puede variar por políticas de la organización.</p>
+<p>Tabla 1. Resultado y evidencia de la semana</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w18-1">Tabla 1. Cómo usar este apunte</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Estructurar caso de negocio</th><td>Completa la plantilla de una página con línea base, beneficios, caja, costos, adopción y criterio go / no-go.</td></tr>
+      <tr><th scope="row">Cascada de valor</th><td>Dibuja el diagrama que une indicador operativo, beneficio, conversión y impacto financiero.</td></tr>
+      <tr><th scope="row">Costo por consulta</th><td>Ejecuta el laboratorio `costo-consulta-s18` con parámetros ilustrativos y registra supuestos.</td></tr>
+      <tr><th scope="row">Clasificar supuestos</th><td>Ejecuta el laboratorio `supuestos-s18` y etiqueta cada suposición por tipo de riesgo.</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -128,24 +172,54 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. El potencial y la evidencia</h2>
+  <h2>2. Qué es un caso de negocio con IA</h2>
 
-<p>Las cifras de potencial son grandes y conviene leerlas como lo que son: estimaciones de lo que podría ocurrir, no resultados.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-1">
-  <table style="--label-2:&#39;Qué dice&#39;;">
-    <caption id="tbl-w18-1">Tabla 1. El potencial y la evidencia</caption>
-    <thead><tr><th scope="col">Fuente</th><th scope="col">Qué dice</th></tr></thead>
+
+<h3 id="capitulo-2-1">2.1 Más allá de la lista de costos</h3>
+<p>Un caso de negocio con IA generativa no es una hoja de costos de licencias y tokens. Es una <strong>comparación estructurada entre un escenario sin la solución y un escenario con ella</strong>, donde la diferencia neta (valor menos costo) sostiene la decisión. El Microsoft Cloud Adoption Framework (CAF) «Plan for AI (artificial intelligence) adoption» establece que los casos de uso deben priorizarse por <strong>valor y factibilidad</strong>, evaluar la <strong>madurez</strong> de la organización y ejecutar <strong>pruebas de concepto con criterios de éxito claros</strong>, documentando lecciones. El CAF estrategia añade que las <strong>medidas de éxito deben atarse a motivaciones de negocio</strong>, con <strong>línea base por medida, dueño y revisión periódica</strong>, y advierte: «no medir solo el costo: ponerlo junto al valor».</p>
+<p>En la práctica, muchas organizaciones caen en la trampa que describe el informe <strong>AWS Reimagine (24-09-2026)</strong>: cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba <strong>impacto de negocio asociado</strong>; el costo de <strong>decidir, financiar, gobernar y aprobar</strong> no baja aunque construir sea barato; y muchas organizaciones <strong>arreglan la IA en vez del proceso que la rodea</strong>. Un caso de negocio bien hecho evita esa trampa porque obliga a declarar la línea base, convertir el beneficio operativo en impacto financiero y confrontar el costo total de propiedad.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu área presenta un caso que solo lista licencias y tokens estimados. ¿Qué le falta para ser un caso de negocio?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Sin línea base no puedes aislar el efecto de la IA de otras variables (estacionalidad, cambios de proceso, rotación de personal). La línea base con período y fuente permite calcular el delta real y auditar la atribución.</p></div>
+    </details></div>
+</details>
+<h3 id="capitulo-2-2">2.2 Anatomía del caso de negocio de una página</h3>
+<p>El entregable de esta semana es un <strong>caso de negocio de una página</strong> con seis bloques:</p>
+<ol>
+<li><strong>Contexto y línea base</strong>: indicador operativo actual (p. ej., tiempo medio de resolución, consultas por ejecutivo, tasa de recontacto), período de medición y fuente.</li>
+<li><strong>Beneficio operativo esperado</strong>: cambio en el indicador (p. ej., –15 % tiempo de resolución, +15 % productividad en problemas resueltos/hora) con supuestos explícitos.</li>
+<li><strong>Conversión a caja</strong>: cómo el beneficio operativo se traduce a ahorro, ingreso o evitación de costo (p. ej., horas liberadas × costo hora, reducción de recontactos × costo por recontacto).</li>
+<li><strong>Costo total de propiedad (TCO) por consulta</strong>: tokens de entrada y salida, licencias por usuario/mes, infraestructura, gobernanza, cambio, validación y reentrenamiento. Usa <strong>parámetros ilustrativos ficticios</strong> y declara la fuente y fecha de cada precio.</li>
+<li><strong>Plan de adopción ADKAR</strong>: metas por dimensión (Conciencia, Deseo, Conocimiento, Capacidad, Refuerzo), hitos y dueños.</li>
+<li><strong>Criterio go / no-go</strong>: umbral de valor neto (p. ej., valor actual neto (VAN) &gt; 0 a 12 meses, tasa interna de retorno (TIR) &gt; coste de capital, o payback &lt; 6 meses) y supuestos que, si cambian, revierten la decisión.</li>
+</ol>
+<p>Tabla 2. Bloques del caso de negocio de una página</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-2">
+  <table style="--label-2:&#39;Qué incluye&#39;;--label-3:&#39;Ejemplo ilustrativo (Banco Andino)&#39;;">
+    <caption id="tbl-w18-2">Tabla 2. Qué es un caso de negocio con IA</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Qué incluye</th><th scope="col">Ejemplo ilustrativo (Banco Andino)</th></tr></thead>
     <tbody>
-      <tr><th scope="row">McKinsey (14-06-2023)</th><td>La IA generativa podría agregar entre USD 2,6 y 4,4 billones (millones de millones) anuales en 63 casos de uso. En banca, entre USD 200.000 y 340.000 millones al año, equivalentes a 2,8% a 4,7% de sus ingresos. Cuatro funciones concentran cerca del 75% del valor: atención de clientes, marketing y ventas, ingeniería de software e investigación y desarrollo</td></tr>
-      <tr><th scope="row">BIS, Informe Económico Anual (30-06-2024)</th><td>Oportunidades en procesos, cumplimiento, fraude, atención, conocimiento del cliente y crédito con datos alternativos. Riesgos: concentración en pocos proveedores de modelos, comportamiento de manada, ciberataques, sesgo y poca explicabilidad</td></tr>
-      <tr><th scope="row">Stanford AI Index 2026</th><td>Adopción de IA generativa más rápida que la de internet o el computador; incidentes de IA reportados en máximo histórico (362 en 2025)</td></tr>
+      <tr><th scope="row">Contexto y línea base</th><td>Indicador, período, fuente</td><td>40.000 consultas/mes, 12 min/consulta, recontacto 18 %, medido ene–mar 2026</td></tr>
+      <tr><th scope="row">Beneficio operativo</th><td>Cambio esperado, supuestos</td><td>–15 % tiempo (10,2 min), +15 % productividad (estudio Brynjolfsson et al. 2025)</td></tr>
+      <tr><th scope="row">Conversión a caja</th><td>Fórmula, parámetros, resultado</td><td>40.000 consultas × 1,8 min = 1.200 h/mes × $18.000/h = $21,6 MM/mes (ilustrativo)</td></tr>
+      <tr><th scope="row">TCO por consulta</th><td>Tokens, licencias, ocultos, total</td><td>Ver capítulo 4 y laboratorio `costo-consulta-s18`</td></tr>
+      <tr><th scope="row">Adopción ADKAR</th><td>Metas por dimensión, hitos, dueños</td><td>Conciencia 100 % mes 1, Deseo 80 % mes 2, Conocimiento 90 % mes 3, Capacidad 85 % mes 4, Refuerzo 95 % mes 6</td></tr>
+      <tr><th scope="row">Criterio go / no-go</th><td>Umbral, supuestos críticos</td><td>VAN &gt; 0 a 12 meses; si adopción Capacidad &lt; 70 % a mes 4 → no-go</td></tr>
     </tbody>
   </table>
 </div>
-<p>Las semanas 4 y 7 mostraron el contrapeso: en estudios controlados, los resultados dependen mucho de la tarea, y la percepción de ahorro suele ser mayor que el ahorro medido.</p>
+<h3 id="capitulo-2-3">2.3 El caso guía: Banco Andino</h3>
+<p>Banco Andino (ficticio) evalúa un asistente de IA generativa para su equipo de <strong>atención de reclamos</strong>: <strong>120 ejecutivos</strong>, <strong>40.000 consultas al mes</strong>. La ejecutiva ficticia <strong>Camila Rojas</strong> lidera la propuesta. La línea base actual: tiempo medio de resolución <strong>12 minutos</strong>, tasa de recontacto <strong>18 %</strong>, satisfacción declarada <strong>6,2 / 10</strong>. El asistente se concibe como <strong>copiloto del ejecutivo</strong>: sugiere respuesta, cita la guía de reclamos, calcula montos y prepara el resumen; el ejecutivo valida y envía. Todo número del caso es <strong>ilustrativo y rotulado como tal</strong>.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un proveedor cita el rango de McKinsey para banca en su presentación. ¿Qué le preguntarías para convertir esa cifra en algo útil para tu iniciativa?</p></div>
+  <div class="details-body"><p>¿Por qué el caso de negocio exige una línea base medida antes de la intervención?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Sin línea base no puedes aislar el efecto de la IA de otras variables (estacionalidad, cambios de proceso, rotación de personal). La línea base con período y fuente permite calcular el delta real y auditar la atribución.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
@@ -155,24 +229,85 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. Casos reales de banca y servicios financieros</h2>
+  <h2>3. Valor: línea base, beneficios y su conversión a caja</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-2">
-  <table style="--label-2:&#39;Qué hizo&#39;;--label-3:&#39;Qué enseña&#39;;">
-    <caption id="tbl-w18-2">Tabla 2. Casos reales de banca y servicios financieros</caption>
-    <thead><tr><th scope="col">Caso</th><th scope="col">Qué hizo</th><th scope="col">Qué enseña</th></tr></thead>
+
+<h3 id="capitulo-3-1">3.1 Línea base: qué medir y cómo</h3>
+<p>La línea base es la <strong>fotografía del indicador operativo antes de la intervención</strong>. Debe ser <strong>medible, fechada y trazable a su fuente</strong>. Para un equipo de reclamos, los indicadores típicos son:</p>
+<ul>
+<li><strong>Tiempo medio de resolución (TMR)</strong>: minutos desde que el ejecutivo abre la consulta hasta que la cierra.</li>
+<li><strong>Tasa de recontacto</strong>: porcentaje de clientes que vuelven a contactar por el mismo motivo en 5 días hábiles.</li>
+<li><strong>Productividad</strong>: consultas resueltas por hora por ejecutivo.</li>
+<li><strong>Calidad de respuesta</strong>: auditoría de una muestra contra lista de verificación (cumplimiento normativo, empatía, completitud).</li>
+</ul>
+<p>El Microsoft CAF estrategia exige <strong>línea base por medida, dueño y revisión periódica</strong>. En Banco Andino (ilustrativo), la línea base se midió en <strong>enero–marzo 2026</strong> sobre <strong>100 % de las consultas</strong> del equipo de reclamos, con datos del sistema de gestión de casos (fuente: inteligencia de negocios (BI) interno, dueña: Camila Rojas).</p>
+<p>Tabla 3. Ejemplo de línea base ilustrativa (Banco Andino)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-3">
+  <table style="--label-2:&#39;Valor&#39;;--label-3:&#39;Período&#39;;--label-4:&#39;Fuente&#39;;--label-5:&#39;Dueño&#39;;">
+    <caption id="tbl-w18-3">Tabla 3. Valor: línea base, beneficios y su conversión a caja</caption>
+    <thead><tr><th scope="col">Indicador</th><th scope="col">Valor</th><th scope="col">Período</th><th scope="col">Fuente</th><th scope="col">Dueño</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Morgan Stanley</th><td>Asistente interno que ayuda a asesores a buscar en la base de conocimiento de la firma; luego, resúmenes de reuniones. Más de 98% de los equipos de asesores lo usa, según OpenAI</td><td>Cada caso de uso pasó por evaluaciones con expertos antes de desplegarse, y una batería diaria de preguntas de regresión revisa debilidades y cumplimiento (semana 9)</td></tr>
-      <tr><th scope="row">Klarna, 2024</th><td>Su asistente atendió 2,3 millones de conversaciones en el primer mes, dos tercios del total, con resolución en menos de 2 minutos frente a 11; la empresa lo equiparó al trabajo de 700 agentes y estimó USD 40 millones de mejora de utilidad</td><td>Resultados muy visibles en volumen y velocidad</td></tr>
-      <tr><th scope="row">Klarna, 2025</th><td>Volvió a contratar atención humana para que siempre haya una persona disponible; su director ejecutivo reconoció que el costo pesó demasiado en la evaluación y bajó la calidad</td><td>Optimizar solo costo deteriora la experiencia; la calidad debe ser una métrica del caso de negocio</td></tr>
-      <tr><th scope="row">Índice Evident (octubre de 2026)</th><td>Ranking de madurez en IA de 50 grandes bancos, con JPMorganChase, Capital One y Royal Bank of Canada a la cabeza</td><td>La madurez se mide por talento, innovación, liderazgo y transparencia, no solo por herramientas</td></tr>
+      <tr><th scope="row">Tiempo medio de resolución</th><td>12,0 min</td><td>ene–mar 2026</td><td>Sistema de casos (BI)</td><td>Camila Rojas</td></tr>
+      <tr><th scope="row">Tasa de recontacto (5 días)</th><td>18,0 %</td><td>ene–mar 2026</td><td>Sistema de casos (BI)</td><td>Camila Rojas</td></tr>
+      <tr><th scope="row">Consultas resueltas / hora / ejecutivo</th><td>5,0</td><td>ene–mar 2026</td><td>Sistema de casos (BI)</td><td>Camila Rojas</td></tr>
+      <tr><th scope="row">Satisfacción declarada (escala 1–10)</th><td>6,2</td><td>ene–mar 2026</td><td>Encuesta post-interacción</td><td>Camila Rojas</td></tr>
     </tbody>
   </table>
 </div>
+<h3 id="capitulo-3-2">3.2 Beneficio operativo: qué dice la evidencia verificada</h3>
+<p>El beneficio operativo es el <strong>cambio esperado en el indicador</strong>. Solo puedes afirmar lo que la evidencia verificada soporta:</p>
+<ul>
+<li><strong>Brynjolfsson, Li y Raymond (Quarterly Journal of Economics (QJE) 2025)</strong>: <strong>+15 % de productividad promedio</strong> en soporte al cliente (problemas resueltos por hora), con efecto mayor en personas <strong>menos experimentadas</strong>. identificador de objeto digital (DOI) 10.1093/qje/qjae044 (arXiv 2304.11771).</li>
+<li><strong>Otros bancos</strong>: no se incluyen cifras de casos bancarios porque no se pudieron comprobar en su fuente el 08-12-2026.</li>
+<li><strong>AWS Reimagine (24-09-2026)</strong>: advierte que <strong>cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado</strong>. El beneficio operativo no se convierte solo en caja.</li>
+</ul>
+<p><strong>Lo que este apunte no afirma:</strong> cifras de otros bancos (JPMorgan, Morgan Stanley, Bank of America, Commonwealth Bank of Australia, bancos chilenos), de organismos (Foro Económico Mundial, Fondo Monetario Internacional (FMI), Organización para la Cooperación y el Desarrollo Económicos (OCDE), Banco Central) ni de otros estudios (Instituto Tecnológico de Massachusetts (MIT) NANDA (iniciativa citada, sin verificar), McKinsey, Noy y Zhang, Dell&#39;Acqua) porque no se pudieron verificar en sus fuentes el 08-12-2026.</p>
+<p>En Banco Andino (ilustrativo), el beneficio operativo esperado se ancla en la evidencia verificada:</p>
+<ul>
+<li><strong>Producto</strong>: +15 % en consultas resueltas/hora (Brynjolfsson et al. 2025) → de 5,0 a <strong>5,75 consultas/hora</strong>.</li>
+<li><strong>Tiempo</strong>: –15 % en tiempo medio de resolución (supuesto ilustrativo, de orden de magnitud similar al +15 % de productividad de Brynjolfsson et al.) → de 12,0 a <strong>10,2 min</strong>.</li>
+<li><strong>Recontacto</strong>: se hipotetiza –20 % (de 18 % a 14,4 %) por mayor calidad de la primera respuesta; <strong>supuesto no verificado, rotulado como tal</strong>.</li>
+</ul>
+<p>Tabla 4. Beneficio operativo esperado (ilustrativo, Banco Andino)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-4">
+  <table style="--label-2:&#39;Línea base&#39;;--label-3:&#39;Esperado&#39;;--label-4:&#39;Delta&#39;;--label-5:&#39;Fuente / Supuesto&#39;;">
+    <caption id="tbl-w18-4">Tabla 4. Valor: línea base, beneficios y su conversión a caja</caption>
+    <thead><tr><th scope="col">Indicador</th><th scope="col">Línea base</th><th scope="col">Esperado</th><th scope="col">Delta</th><th scope="col">Fuente / Supuesto</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Consultas resueltas / h / ejecutivo</th><td>5,00</td><td>5,75</td><td>+15 %</td><td>Brynjolfsson et al. 2025 (verificado)</td></tr>
+      <tr><th scope="row">Tiempo medio de resolución</th><td>12,0 min</td><td>10,2 min</td><td>–15 %</td><td>Supuesto ilustrativo</td></tr>
+      <tr><th scope="row">Tasa de recontacto (5 días)</th><td>18,0 %</td><td>14,4 %</td><td>–20 %</td><td>Supuesto ilustrativo (no verificado)</td></tr>
+      <tr><th scope="row">Satisfacción declarada</th><td>6,2</td><td>7,0</td><td>+0,8</td><td>Supuesto ilustrativo (no verificado)</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-3-3">3.3 Conversión a caja: de indicador a impacto financiero</h3>
+<p>La <strong>conversión a caja</strong> traduce el delta operacional a <strong>ahorro, ingreso o evitación de costo</strong> en moneda. Es el paso que el AWS Reimagine señala que muchas organizaciones no hacen. La fórmula genérica:</p>
+<p>&gt; <strong>Impacto financiero mensual = ΔIndicador × Volumen mensual × Valor unitario</strong></p>
+<p>Para Banco Andino (ilustrativo), dos vías de conversión:</p>
+<ol>
+<li><strong>Ahorro por tiempo liberado</strong>: se ahorran 12,0 – 10,2 = 1,8 min por consulta; 40.000 consultas × 1,8 min = 72.000 min = <strong>1.200 horas/mes</strong> (unas 10 horas por ejecutivo). A <strong>$18.000/hora cargada</strong> (ilustrativo) → <strong>$21,6 millones/mes</strong>.</li>
+<li><strong>Evitación de recontactos</strong>: 40.000 consultas/mes × (18,0 % – 14,4 %) = 1.440 recontactos evitados/mes. A <strong>$4.500/costo por recontacto</strong> (ilustrativo) → <strong>$6,48 millones/mes</strong>.</li>
+</ol>
+<p><strong>Total impacto financiero mensual ilustrativo: $21,6 + $6,48 = $28,08 millones/mes</strong>.</p>
+<p>&gt; <strong>Regla</strong>: cada parámetro monetario ($/hora, $/recontacto) es <strong>parámetro ilustrativo ficticio</strong>. Declara: «Supón $18.000/hora cargada y $4.500/recontacto; léelos en la contabilidad del banco el día del cálculo».</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Cascada de valor: línea base (12 min, 18 % recontacto) → beneficio operativo (–15 % tiempo, –20 % recontacto) → conversión (horas liberadas × $/h, recontactos evitados × $/recontacto) → impacto financiero mensual $28,08 MM (ilustrativo).">
+  <img src="assets/semana-18/cascada-valor-s18.svg" alt="Cascada de valor: línea base (12 min, 18 % recontacto) → beneficio operativo (–15 % tiempo, –20 % recontacto) → conversión (horas liberadas × $/h, recontactos evitados × $/recontacto) → impacto financiero mensual $28,08 MM (ilustrativo)." loading="lazy" decoding="async">
+  <figcaption>La cascada de valor une la línea base operativa con el impacto financiero mensual. Cada flecha lleva un supuesto explícito.</figcaption>
+</figure>
+<h3 id="capitulo-3-4">3.4 Cascada de valor: el diagrama que une todo</h3>
+<p>La <strong>cascada de valor</strong> es el diagrama que muestra el encadenamiento: <strong>línea base → beneficio operativo → conversión → impacto financiero</strong>. Cada escalón lleva su <strong>supuesto explícito</strong> y su <strong>fuente o etiqueta de «supuesto ilustrativo»</strong>. El diagrama obliga a visibilizar dónde hay evidencia verificada y dónde hay hipótesis.</p>
+<p>En el capítulo 8 (entregable) entregarás la cascada de valor de tu caso. El laboratorio `supuestos-s18` (capítulo 8) te pide clasificar cada supuesto por tipo de riesgo: <strong>valor, costo, adopción, regulación</strong>.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>¿Qué métricas habría incluido en el caso de negocio de Klarna para evitar el retroceso de 2025?</p></div>
+  <div class="details-body"><p>En la cascada de valor, ¿qué distingue un escalón con evidencia verificada de uno con supuesto ilustrativo?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>El escalón verificado cita una fuente primaria con fecha y URL (p. ej., Brynjolfsson et al. 2025). El supuesto ilustrativo lleva la etiqueta «supuesto ilustrativo» y no se presenta como hecho.</p></div>
+    </details></div>
 </details>
+<h3 id="capitulo-3-5">3.5 Ejercicio: tu cascada de valor</h3>
+<p>Construye la cascada de valor de tu caso (reclamos u otro). Entrega: (1) indicadores de línea base con período y fuente, (2) beneficio operativo por indicador con fuente o etiqueta «supuesto ilustrativo», (3) fórmula de conversión a caja con parámetros ilustrativos ficticios, (4) impacto financiero mensual y anual, (5) lista de supuestos clasificados por riesgo (valor, costo, adopción, regulación). Usa el archivo de datos `scripts/labs-engine/datos-s18/cascada-valor.csv` como plantilla.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -181,39 +316,130 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. El caso de negocio</h2>
+  <h2>4. Costos: por uso, licencias y costos ocultos</h2>
 
 
-<h3 id="capitulo-4-1">4.1 Estructura</h3>
-<ol>
-<li><strong>Problema y dolor medido.</strong> Situación actual con cifras: tiempo, volumen, errores, reclamos. Fuente y fecha de corte.</li>
-<li><strong>Solución y alternativas.</strong> Qué se propone y qué otras opciones se descartaron, incluida no usar IA (semana 2).</li>
-<li><strong>Beneficios.</strong> Medibles, con línea base y meta; distinguir ahorro de tiempo, calidad y experiencia del cliente.</li>
-<li><strong>Costo total.</strong> Desarrollo, operación y costos ocultos (sección 4.2).</li>
-<li><strong>Riesgos y controles.</strong> Datos, normativa, seguridad, dependencia de proveedor (semanas 3, 8, 13 y 15).</li>
-<li><strong>Plan de adopción.</strong> Piloto, capacitación, métricas de uso y criterios para escalar o detener.</li>
-<li><strong>Decisión pedida.</strong> Qué se pide al comité, con qué recursos y en qué plazo.</li>
-</ol>
-<h3 id="capitulo-4-2">4.2 Costo total, no solo tokens</h3>
-<p>El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-3">
-  <table style="--label-2:&#39;Ejemplos&#39;;">
-    <caption id="tbl-w18-3">Tabla 3. El caso de negocio</caption>
-    <thead><tr><th scope="col">Componente</th><th scope="col">Ejemplos</th></tr></thead>
+<h3 id="capitulo-4-1">4.1 Estructura del costo por consulta</h3>
+<p>El <strong>costo por consulta</strong> es la unidad económica que permite comparar el gasto marginal de la IA con el valor marginal que genera. La estructura básica, documentada conceptualmente en la especificación, es:</p>
+<p>&gt; <strong>Costo por consulta = (Tokens de entrada × Precio entrada + Tokens de salida × Precio salida) / 1.000.000 + Costo de licencia por consulta + Costos ocultos por consulta</strong></p>
+<p>Donde:</p>
+<ul>
+<li><strong>Tokens de entrada</strong>: prompt del sistema, instrucciones, contexto recuperado (guía, historial), pregunta del usuario.</li>
+<li><strong>Tokens de salida</strong>: respuesta generada por el modelo.</li>
+<li><strong>Precios</strong>: se expresan en <strong>dólares estadounidenses (USD) por millón de tokens</strong> (o moneda local). <strong>Deben leerse en la página del proveedor el día del cálculo</strong>. En este apunte se usan <strong>parámetros ilustrativos ficticios</strong> (p. ej., «supón $2,50 / M tokens entrada y $10,00 / M tokens salida»).</li>
+<li><strong>Caché y procesamiento por lotes</strong>: pueden reducir el precio efectivo (concepto, sin cifras).</li>
+<li><strong>Costo de licencia por consulta</strong>: cuota mensual por usuario (M365 Copilot, Copilot Studio, etc.) dividida por consultas esperadas por usuario/mes. <strong>Precio de licencia: parámetro ilustrativo ficticio; léelo en la página del proveedor el día del cálculo</strong>.</li>
+<li><strong>Costos ocultos por consulta</strong>: gobernanza, validación humana, reentrenamiento, cambio, monitoreo, prevención de pérdida de datos (DLP), seguridad, amortización de PoC.</li>
+</ul>
+<p>Tabla 5. Componentes del costo por consulta (conceptual)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-5">
+  <table style="--label-2:&#39;Qué incluye&#39;;--label-3:&#39;Cómo se expresa&#39;;">
+    <caption id="tbl-w18-5">Tabla 5. Costos: por uso, licencias y costos ocultos</caption>
+    <thead><tr><th scope="col">Componente</th><th scope="col">Qué incluye</th><th scope="col">Cómo se expresa</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Uso del modelo</th><td>Tokens o créditos (Copilot Credits, semana 15); crece con el volumen y el largo de los documentos</td></tr>
-      <tr><th scope="row">Licencias</th><td>Microsoft 365 Copilot, Power Automate premium, plataformas</td></tr>
-      <tr><th scope="row">Construcción</th><td>Horas de las células de canales, datos y seguridad</td></tr>
-      <tr><th scope="row">Evaluación y monitoreo</th><td>Casos de prueba, regresión, revisión humana de muestras (semana 9)</td></tr>
-      <tr><th scope="row">Gobierno y cumplimiento</th><td>Evaluación de impacto (Ley 21.719), revisiones de seguridad, auditoría</td></tr>
-      <tr><th scope="row">Adopción</th><td>Capacitación, gestión del cambio, soporte</td></tr>
-      <tr><th scope="row">Corrección de errores</th><td>Tiempo de las personas que revisan y corrigen lo que la IA hace mal (semana 4)</td></tr>
+      <tr><th scope="row">Tokens de entrada</th><td>Prompt sistema, instrucciones, contexto, pregunta</td><td>(tokens_entrada × precio_entrada) / 1.000.000</td></tr>
+      <tr><th scope="row">Tokens de salida</th><td>Respuesta generada</td><td>(tokens_salida × precio_salida) / 1.000.000</td></tr>
+      <tr><th scope="row">Licencia por consulta</th><td>Cuota mensual / consultas por usuario/mes</td><td>$/consulta (parámetro ilustrativo)</td></tr>
+      <tr><th scope="row">Costos ocultos</th><td>Gobernanza, validación, reentrenamiento, cambio, monitoreo, DLP, seguridad, amortización PoC</td><td>$/consulta (estimado, parámetro ilustrativo)</td></tr>
+      <tr><th scope="row">Total por consulta</th><td>Suma de lo anterior</td><td>$/consulta</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-4-2">4.2 Parámetros ilustrativos ficticios para Banco Andino</h3>
+<p>Para el caso guía (ilustrativo), se definen los siguientes <strong>parámetros ilustrativos ficticios</strong>. <strong>No son precios reales</strong>. Deben leerse en la página del proveedor el día del cálculo.</p>
+<p>Tabla 6. Parámetros ilustrativos ficticios (Banco Andino)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-6">
+  <table style="--label-2:&#39;Valor ilustrativo&#39;;--label-3:&#39;Nota&#39;;">
+    <caption id="tbl-w18-6">Tabla 6. Costos: por uso, licencias y costos ocultos</caption>
+    <thead><tr><th scope="col">Parámetro</th><th scope="col">Valor ilustrativo</th><th scope="col">Nota</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Precio entrada (USD / M tokens)</th><td>$2,50</td><td>Supón $2,50; léelo en la página del proveedor el día del cálculo</td></tr>
+      <tr><th scope="row">Precio salida (USD / M tokens)</th><td>$10,00</td><td>Supón $10,00; léelo en la página del proveedor el día del cálculo</td></tr>
+      <tr><th scope="row">Tokens de entrada por consulta</th><td>2.500</td><td>Promedio: prompt sistema (800) + contexto guía (1.200) + pregunta (500)</td></tr>
+      <tr><th scope="row">Tokens de salida por consulta</th><td>800</td><td>Respuesta promedio del copiloto</td></tr>
+      <tr><th scope="row">Licencia mensual por usuario (USD)</th><td>$30,00</td><td>Supón $30; léelo en la página del proveedor el día del cálculo</td></tr>
+      <tr><th scope="row">Consultas por usuario / mes</th><td>333,33</td><td>40.000 consultas / 120 ejecutivos</td></tr>
+      <tr><th scope="row">Costos ocultos por consulta (USD)</th><td>$0,015</td><td>Gobernanza, validación, reentrenamiento, cambio, DLP, seguridad (ilustrativo)</td></tr>
+      <tr><th scope="row">Tipo de cambio (pesos chilenos (CLP) / USD)</th><td>950</td><td>Supón 950; léelo en el BCN el día del cálculo</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Cálculo ilustrativo (USD/consulta):</p>
+<ul>
+<li>Tokens entrada: (2.500 × $2,50) / 1.000.000 = <strong>$0,00625</strong></li>
+<li>Tokens salida: (800 × $10,00) / 1.000.000 = <strong>$0,00800</strong></li>
+<li>Licencia por consulta: $30,00 / 333,33 = <strong>$0,09000</strong></li>
+<li>Costos ocultos: <strong>$0,01500</strong></li>
+<li>Total: $0,11925 / consulta ≈ $0,12 / consulta</li>
+</ul>
+<p>En CLP (ilustrativo): $0,11925 × 950 = <strong>$113,3 / consulta</strong>.</p>
+<p>&gt; <strong>Regla</strong>: cada vez que uses un número de precio, escribe «Supón $X; léelo en la página del proveedor el día del cálculo» o «Supón $Y; léelo en el BCN el día del cálculo».</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Desglose de costo por consulta: tokens entrada $0,00625, tokens salida $0,00800, licencia $0,09000, ocultos $0,01500, total $0,11925 (ilustrativo). Cada componente lleva su parámetro ilustrativo y la advertencia de leer el precio vigente.">
+  <img src="assets/semana-18/costos-por-consulta-s18.svg" alt="Desglose de costo por consulta: tokens entrada $0,00625, tokens salida $0,00800, licencia $0,09000, ocultos $0,01500, total $0,11925 (ilustrativo). Cada componente lleva su parámetro ilustrativo y la advertencia de leer el precio vigente." loading="lazy" decoding="async">
+  <figcaption>El costo por consulta suma tokens, licencia y costos ocultos. Todos los precios son parámetros ilustrativos ficticios; deben leerse en la fuente oficial el día del cálculo.</figcaption>
+</figure>
+<h3 id="capitulo-4-3">4.3 Costos ocultos: lo que el AWS Reimagine llama «costo de decidir, financiar, gobernar y aprobar»</h3>
+<p>El informe <strong>AWS Reimagine (24-09-2026)</strong> advierte: <strong>«el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato»</strong>. Esos son <strong>costos ocultos</strong> que no aparecen en la factura de tokens ni de licencias, pero que determinan el TCO real:</p>
+<ul>
+<li><strong>Gobernanza y comité de IA</strong>: tiempo de comité, revisión de riesgos, aprobaciones, auditoría.</li>
+<li><strong>Validación humana (human-in-the-loop)</strong>: tiempo de experto que revisa y aprueba respuestas antes de ir al cliente.</li>
+<li><strong>Reentrenamiento y actualización de conocimiento</strong>: curaduría de la guía, versionado, pruebas de regresión.</li>
+<li><strong>Gestión del cambio y adopción</strong>: capacitación, comunicaciones, soporte de piso, refuerzo ADKAR.</li>
+<li><strong>Monitoreo y observabilidad</strong>: dashboards, alertas, análisis de deriva, evaluaciones periódicas.</li>
+<li><strong>DLP, seguridad, privacidad</strong>: políticas, clasificación de datos, controles de acceso, retención.</li>
+<li><strong>Amortización de PoC y pilotos fallidos</strong>: costo de experimentos que no escalan.</li>
+</ul>
+<p>En Banco Andino (ilustrativo), se estima <strong>$0,015/consulta</strong> como parámetro ilustrativo ficticio que agrupa estos conceptos. <strong>No es un dato real</strong>; cada organización debe construir su propia estimación con su contabilidad y su oficina de proyectos.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué el costo de licencia por consulta depende del volumen de uso?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Con 167 consultas por ejecutivo (20.000 al mes), la licencia fija de $3.600 USD se reparte entre la mitad de las consultas: sube de $0,090 a $0,180 por consulta y el total a ~$0,209. El costo mensual ronda $3,98 MM CLP, el beneficio cae a ~$14,04 MM y el valor neto a ~+$10,06 MM CLP: el caso sigue siendo positivo, pero con menos margen. Por eso la adopción (ADKAR) es una variable económica y no solo una métrica de uso.</p></div>
+    </details></div>
+</details>
+<h3 id="capitulo-4-4">4.4 Laboratorio de costo por consulta</h3>
+<p>Ejecuta la calculadora con los parámetros de tu caso. Entradas: tokens entrada, tokens salida, precios entrada/salida (parámetros ilustrativos ficticios, con advertencia), licencia mensual por usuario, consultas por usuario/mes, costos ocultos por consulta, tipo de cambio. Salidas: costo por consulta en USD y CLP, desglose por componente, sensibilidad a ±20 % en tokens y precios. Usa el archivo `scripts/labs-engine/datos-s18/costo-consulta.csv` como plantilla. Registra todos los supuestos y sus fuentes (o etiqueta «parámetro ilustrativo ficticio»).</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="costo-consulta-s18" data-engine="mapeo-campos" aria-labelledby="sim-costo-consulta-s18-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Costos por uso</span>
+  <h3 id="sim-costo-consulta-s18-title">Costo por consulta del asistente (caso ficticio)</h3>
+  <p class="lab-prompt">Escribe en cada campo la expresión que corresponde usando las claves del cuadro ficticio. Todos los valores son ilustrativos: antes de un cálculo real, lee los precios vigentes en la página del proveedor el día del cálculo.</p>
+  <script type="application/json" data-lab-data>{"id":"costo-consulta-s18","type":"mapeo-campos","title":"Costo por consulta del asistente (caso ficticio)","kicker":"Laboratorio interactivo · Costos por uso","prompt":"Escribe en cada campo la expresión que corresponde usando las claves del cuadro ficticio. Todos los valores son ilustrativos: antes de un cálculo real, lee los precios vigentes en la página del proveedor el día del cálculo.","source":{"tokens_entrada_promedio":2500,"tokens_salida_promedio":800,"precio_entrada_por_millon_USD":2.5,"precio_salida_por_millon_USD":10,"consultas_por_mes":40000,"factor_cache":0.6,"revisiones_humanas_por_mes":4000,"minutos_por_revision":6,"costo_hora_ejecutivo_CLP":18000,"nota":"Todos los números son ficticios e ilustrativos."},"fields":[{"id":"costo-por-consulta-uso","label":"Costo de una consulta solo por tokens (entrada + salida), en USD ilustrativos.","hint":"(tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000","accepted":["(tokens_entrada_promedio * precio_entrada_por_millon_USD + tokens_salida_promedio * precio_salida_por_millon_USD) / 1000000","(2500 * 2.5 + 800 * 10) / 1000000"],"explanation":"Da 0,01425 USD por consulta (ilustrativo). La estructura es (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000; la caché y el procesamiento por lotes pueden cambiar el precio."},{"id":"costo-mensual-uso","label":"Costo mensual solo por uso de tokens, en USD ilustrativos.","accepted":["costo_por_consulta * consultas_por_mes","0.01425 * 40000","(tokens_entrada_promedio * precio_entrada_por_millon_USD + tokens_salida_promedio * precio_salida_por_millon_USD) / 1000000 * consultas_por_mes"],"explanation":"Da 570 USD al mes (ilustrativo): 0,01425 × 40.000 consultas. Multiplicas el costo por consulta por el volumen mensual."},{"id":"aplica-cache","label":"Escribe la clave que representa la reducción por caché de las entradas repetidas.","accepted":["factor_cache","0.6"],"explanation":"factor_cache (0,6 ilustrativo) indica la fracción de entradas que la caché puede descontar. La caché cambia el precio efectivo de los tokens de entrada; no es gratis ni automática."},{"id":"costo-revision-humana","label":"Costo mensual de la revisión humana, en CLP ilustrativos.","accepted":["revisiones_humanas_por_mes * minutos_por_revision / 60 * costo_hora_ejecutivo_CLP","4000 * 6 / 60 * 18000"],"explanation":"Da 7.200.000 CLP al mes (ilustrativo): 4.000 revisiones × 6 minutos = 400 horas × 18.000 CLP. La revisión humana es un costo oculto que no aparece en la factura del proveedor."},{"id":"costo-total-mensual","label":"Expresa el costo total mensual combinando uso de tokens (USD) y revisión humana (CLP), marcando cada moneda.","accepted":["570 USD + 7200000 CLP (ilustrativo)","costo_mensual_uso USD + costo_revision_humana CLP","570 USD de uso + 7.200.000 CLP de revisión"],"explanation":"Convierte a una sola moneda con el tipo de cambio del día antes de sumar. No mezcles monedas en una misma cifra (valores ilustrativos)."},{"id":"costo-por-consulta-total","label":"Costo total por consulta: divide el costo mensual total por las consultas del mes.","accepted":["costo_total_mensual / consultas_por_mes","(costo_mensual_uso + costo_revision_humana_convertido) / consultas_por_mes"],"explanation":"Convierte todo a una moneda, suma y divide entre 40.000 consultas. Así comparas el costo por consulta con el valor que entrega cada una (ilustrativo)."}]}</script>
+</section>
+
+<h3 id="capitulo-4-5">4.5 Costo total mensual y punto de quiebre</h3>
+<p>El <strong>costo total mensual</strong> = costo por consulta × consultas mensuales. Para Banco Andino (ilustrativo):</p>
+<ul>
+<li>40.000 consultas/mes × $0,11925/consulta = <strong>$4.770 USD/mes ≈ $4,53 MM CLP/mes</strong> (a 950 CLP/USD, ilustrativo).</li>
+</ul>
+<p>El <strong>punto de quiebre (break-even)</strong> compara el impacto financiero mensual (cap. 3) con el costo total mensual:</p>
+<ul>
+<li>Impacto financiero mensual (ilustrativo): <strong>$28,08 MM CLP/mes</strong></li>
+<li>Costo total mensual (ilustrativo): <strong>$4,53 MM CLP/mes</strong></li>
+<li>Valor neto mensual ilustrativo: +$23,55 MM CLP/mes</li>
+</ul>
+<p>&gt; <strong>Regla</strong>: ambos lados de la comparación usan <strong>parámetros ilustrativos ficticios</strong>. El caso de negocio real debe usar datos de la contabilidad del banco y precios vigentes del proveedor el día del cálculo.</p>
+<p>Tabla 7. Punto de quiebre ilustrativo (Banco Andino)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-7">
+  <table style="--label-2:&#39;Valor mensual (CLP, ilustrativo)&#39;;">
+    <caption id="tbl-w18-7">Tabla 7. Costos: por uso, licencias y costos ocultos</caption>
+    <thead><tr><th scope="col">Concepto</th><th scope="col">Valor mensual (CLP, ilustrativo)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Impacto financiero (cap. 3)</th><td>$28,08 MM</td></tr>
+      <tr><th scope="row">Costo total (esta sección)</th><td>$4,53 MM</td></tr>
+      <tr><th scope="row">Valor neto mensual</th><td>+$23,55 MM</td></tr>
+      <tr><th scope="row">Payback (meses)</th><td>Inmediato (mes 1)</td></tr>
+      <tr><th scope="row">VAN a 12 meses (tasa 10 % efectiva anual (EA))</th><td>~$268 MM (ilustrativo)</td></tr>
     </tbody>
   </table>
 </div>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>En una iniciativa de resúmenes de reclamos, ¿qué componente del costo crees que sería el mayor y por qué?</p></div>
+  <div class="details-body"><p>Si la adopción real es 50 % de la esperada (consultas por usuario cae a 167/mes), ¿qué pasa con el costo por consulta y el punto de quiebre?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Con 167 consultas por ejecutivo (20.000 al mes), la licencia fija de $3.600 USD se reparte entre la mitad de las consultas: sube de $0,090 a $0,180 por consulta y el total a ~$0,209. El costo mensual ronda $3,98 MM CLP, el beneficio cae a ~$14,04 MM y el valor neto a ~+$10,06 MM CLP: el caso sigue siendo positivo, pero con menos margen. Por eso la adopción (ADKAR) es una variable económica y no solo una métrica de uso.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
@@ -223,18 +449,85 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Adopción y trabajo</h2>
+  <h2>5. Adopción: por qué se usa o no se usa</h2>
 
 
-<h3 id="capitulo-5-1">5.1 Adopción</h3>
-<p>Una herramienta disponible no es una herramienta adoptada. El piloto del gobierno británico (semana 4) mostró que la utilidad variaba por profesión y que las personas con menos familiaridad con IA obtenían menos beneficio. El caso de Morgan Stanley muestra el camino contrario: evaluación previa, casos de uso concretos y uso medido.</p>
-<p>Para tu gerencia, esto se traduce en pilotos acotados, con usuarios que tengan un problema real, capacitación práctica (como tu curso de Copilot Chat para colegas) y métricas de uso y de calidad desde el día uno.</p>
-<h3 id="capitulo-5-2">5.2 Mercado laboral</h3>
-<p>El Foro Económico Mundial proyectó en enero de 2025 que entre 2025 y 2030 se crearían unos 170 millones de empleos y se desplazarían unos 92 millones, con un saldo neto de 78 millones; que cerca del 39% de las habilidades actuales cambiará; y que IA y datos es la habilidad de más rápido crecimiento. El Banco de Pagos Internacionales y el FMI advierten además que los efectos se distribuyen de forma desigual.</p>
-<p>Para un caso de negocio, la pregunta honesta no es solo cuántas horas se ahorran, sino qué harán las personas con ese tiempo y cómo se reconvierten las tareas. Es parte de los riesgos y del plan de adopción, y en comunicaciones internas se aborda con lenguaje inclusivo y cuidado.</p>
+<h3 id="capitulo-5-1">5.1 El modelo ADKAR y por qué «usuarios activos» no basta</h3>
+<p>La adopción de una herramienta de inteligencia artificial generativa (IAG) no se mide con la proporción de licencias asignadas ni con el recuento de «usuarios activos» en un panel de administración. Esas métricas cuentan accesos, no uso sostenido ni integración a la rutina de trabajo. El modelo <strong>ADKAR</strong> de Prosci —<strong>Awareness</strong> (conciencia), <strong>Desire</strong> (deseo), <strong>Knowledge</strong> (conocimiento), <strong>Ability</strong> (capacidad), <strong>Reinforcement</strong> (refuerzo)— da una estructura para medir la adopción como <strong>cambio de comportamiento</strong> y no como mera disponibilidad técnica. Cada dimensión tiene un hito observable y un dueño, y el avance en una no garantiza el avance en la siguiente.</p>
+<p>En el caso guía, Banco Andino (ficticio) define metas ilustrativas por dimensión ADKAR para el piloto del asistente de reclamos con 120 ejecutivos:</p>
+<p>Tabla 8. Metas ADKAR ilustrativas (Banco Andino, piloto 6 meses)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-8">
+  <table style="--label-2:&#39;Hito observable&#39;;--label-3:&#39;Meta&#39;;--label-4:&#39;Plazo&#39;;--label-5:&#39;Dueño&#39;;">
+    <caption id="tbl-w18-8">Tabla 8. Adopción: por qué se usa o no se usa</caption>
+    <thead><tr><th scope="col">Dimensión</th><th scope="col">Hito observable</th><th scope="col">Meta</th><th scope="col">Plazo</th><th scope="col">Dueño</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Conciencia (Awareness)</th><td>Porcentaje de ejecutivos que explican para qué sirve el asistente y cuál es el beneficio esperado</td><td>100 %</td><td>Mes 1</td><td>Camila Rojas / Comunicaciones</td></tr>
+      <tr><th scope="row">Deseo (Desire)</th><td>Porcentaje que declara intención de usarlo en su turno habitual</td><td>80 %</td><td>Mes 2</td><td>Jefes de equipo</td></tr>
+      <tr><th scope="row">Conocimiento (Knowledge)</th><td>Porcentaje que completa la capacitación práctica y aprueba la evaluación de casos</td><td>90 %</td><td>Mes 3</td><td>Capacitación / Camila Rojas</td></tr>
+      <tr><th scope="row">Capacidad (Ability)</th><td>Porcentaje que resuelve ≥ 80 % de sus consultas con apoyo del asistente sin escalar</td><td>85 %</td><td>Mes 4</td><td>Jefes de equipo / Calidad</td></tr>
+      <tr><th scope="row">Refuerzo (Reinforcement)</th><td>Porcentaje con métrica de uso en evaluación de desempeño y presupuesto aprobado para fase siguiente</td><td>95 %</td><td>Mes 6</td><td>Gerencia / Recursos Humanos</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>El avance se mide con encuestas breves, datos de uso del panel (consultas por ejecutivo/mes, tasa de abandono del asistente) y auditorías de calidad de respuesta. Si la <strong>Capacidad</strong> no llega al 70 % al mes 4, el criterio go / no-go (capítulo 8) dispara una revisión: o se rediseña el asistente, se refuerza la capacitación o se detiene el piloto. Esa regla convierte a ADKAR en una <strong>variable económica</strong>: como mostró el capítulo 4, si las consultas por usuario caen a la mitad, el costo de licencia por consulta se duplica y el valor neto se erosiona.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si tu iniciativa ahorra 20% del tiempo de un equipo del centro de contacto, ¿cómo lo presentarías en el caso de negocio?</p></div>
+  <div class="details-body"><p>Tu piloto reporta 90 % de «usuarios activos» al mes 2, pero la calidad de respuesta cae y los ejecutivos siguen escalando los casos complejos. ¿Qué dimensión ADKAR está fallando y qué evidencia pedirías?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Capacidad está en 55 % (meta 85 % mes 4). Pide: (1) análisis de raíz de escalamientos (¿falta de conocimiento del asistente?, ¿proceso roto?, ¿casos fuera de alcance?), (2) plan de acción con dueño y fecha, (3) reevaluación al mes 3,5. Si al mes 4 Capacidad &lt; 70 %, criterio go / no-go dice no-go o rediseño.</p></div>
+    </details></div>
+</details>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Embudo ADKAR: Conciencia 100 % mes 1 → Deseo 80 % mes 2 → Conocimiento 90 % mes 3 → Capacidad 85 % mes 4 → Refuerzo 95 % mes 6. Cada escalón muestra la caída natural si no hay intervención deliberada. Barras laterales indican dueño y evidencia de medición.">
+  <img src="assets/semana-18/adopcion-adkar-s18.svg" alt="Embudo ADKAR: Conciencia 100 % mes 1 → Deseo 80 % mes 2 → Conocimiento 90 % mes 3 → Capacidad 85 % mes 4 → Refuerzo 95 % mes 6. Cada escalón muestra la caída natural si no hay intervención deliberada. Barras laterales indican dueño y evidencia de medición." loading="lazy" decoding="async">
+  <figcaption>El modelo ADKAR transforma la adopción en hitos medibles con dueño y plazo. La caída entre Deseo y Capacidad es donde la mayoría de los pilotos pierden tracción.</figcaption>
+</figure>
+<h3 id="capitulo-5-2">5.2 Barreras frecuentes en banca y cómo abordarlas</h3>
+<p>La evidencia del informe <strong>AWS Reimagine (24-09-2026)</strong> identifica tres barreras que explican por qué cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado:</p>
+<ol>
+<li><strong>Arreglan la IA, no el proceso</strong>: el asistente acelera una tarea que el proceso no necesita o que podría eliminarse. En reclamos, si el asistente sugiere respuestas pero el ejecutivo debe copiar y pegar entre sistemas, el ganancia de tiempo se pierde en fricción operativa.</li>
+<li><strong>El costo de decidir, financiar, gobernar y aprobar no baja</strong>: comités de IA, validaciones legales, revisiones de seguridad y aprobaciones de presupuesto consumen tiempo de directivos y expertos. Esos costos ocultos (capítulo 4) no aparecen en la factura de tokens.</li>
+<li><strong>Falta de refuerzo organizacional</strong>: sin métrica en evaluación de desempeño, sin reconocimiento público de los primeros adoptantes y sin presupuesto visible para la siguiente fase, el uso decae tras la curiosidad inicial.</li>
+</ol>
+<p>En banca, se suman barreras específicas: <strong>regulación de datos</strong> (Ley 21.719, capítulo 7), <strong>políticas DLP</strong> que bloquean fuentes SharePoint, <strong>modelos con procesamiento cross-geo</strong> que requieren aval de TI, y <strong>cultura de cumplimiento</strong> que premia la ausencia de errores sobre la experimentación controlada. La respuesta no es «forzar el uso», sino <strong>rediseñar el proceso alrededor del asistente</strong> (eliminar el copiar-pegar, integrar la guía en el flujo, automatizar el resumen) y <strong>hacer visible el refuerzo</strong> (métrica en desempeño, caso de éxito interno comunicado, presupuesto fase 2 aprobado condicionalmente).</p>
+<p>Tabla 9. Barreras de adopción en banca y contramedidas ilustrativas</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-9">
+  <table style="--label-2:&#39;Señal de alerta&#39;;--label-3:&#39;Contramedida ilustrativa&#39;;">
+    <caption id="tbl-w18-9">Tabla 9. Adopción: por qué se usa o no se usa</caption>
+    <thead><tr><th scope="col">Barrera</th><th scope="col">Señal de alerta</th><th scope="col">Contramedida ilustrativa</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Proceso no rediseñado</th><td>Ejecutivo usa asistente pero tarda igual o más</td><td>Mapear el flujo end-to-end; integrar asistente en la consola del ejecutivo; eliminar pasos manuales</td></tr>
+      <tr><th scope="row">Gobernanza lenta</th><td>Comité de IA tarda &gt; 30 días en aprobar cambio de prompt</td><td>Definir «cambios menores» con aprobación delegada; guardar trazabilidad para auditoría</td></tr>
+      <tr><th scope="row">DLP bloquea fuente</th><td>SharePoint integrado no devuelve resultados en prueba</td><td>Revisar política DLP con TI; probar carga local de archivo ficticio como alternativa</td></tr>
+      <tr><th scope="row">Modelo cross-geo</th><td>TI rechaza modelo por procesamiento fuera de región</td><td>Seleccionar modelo con residencia de datos en región aprobada; documentar decisión</td></tr>
+      <tr><th scope="row">Refuerzo ausente</th><td>Uso cae &gt; 30 % tras mes 2</td><td>Incluir uso asistido en evaluación; publicar caso de éxito semanal; aprobar presupuesto fase 2</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-5-3">5.3 Medir la adopción en el piloto: indicadores y cadencia</h3>
+<p>Para que ADKAR sea operativa, cada dimensión necesita <strong>indicadores principales (leading)</strong> que anticipen el resultado e <strong>indicadores rezagados (lagging)</strong> que lo confirmen. La cadencia de medición debe coincidir con los hitos de la tabla 8.</p>
+<p>Tabla 10. Indicadores de adopción por dimensión ADKAR (ilustrativo)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-10">
+  <table style="--label-2:&#39;Indicador principal (semanal/quincenal)&#39;;--label-3:&#39;Indicador rezagado (mensual)&#39;;--label-4:&#39;Fuente&#39;;">
+    <caption id="tbl-w18-10">Tabla 10. Adopción: por qué se usa o no se usa</caption>
+    <thead><tr><th scope="col">Dimensión</th><th scope="col">Indicador principal (semanal/quincenal)</th><th scope="col">Indicador rezagado (mensual)</th><th scope="col">Fuente</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Conciencia</th><td>% ejecutivos que abren el asistente al menos 1 vez</td><td>% que explican propósito y beneficio en encuesta</td><td>Panel de uso + encuesta pulso</td></tr>
+      <tr><th scope="row">Deseo</th><td>% que inician una consulta asistida voluntariamente</td><td>% que declara intención de uso habitual</td><td>Panel de uso + encuesta pulso</td></tr>
+      <tr><th scope="row">Conocimiento</th><td>% que completa módulo de capacitación</td><td>% que aprueba evaluación práctica (casos E1–E10)</td><td>sistema de gestión del aprendizaje (LMS) + matriz de evaluación</td></tr>
+      <tr><th scope="row">Capacidad</th><td>Consultas asistidas / ejecutivo / semana</td><td>% consultas resueltas sin escalar; calidad ≥ 4/5</td><td>Panel de uso + auditoría calidad</td></tr>
+      <tr><th scope="row">Refuerzo</th><td>Casos de éxito publicados internamente</td><td>% con métrica en evaluación; presupuesto fase 2</td><td>Comunicaciones + Recursos Humanos / Finanzas</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La <strong>cadencia</strong> recomendada: revisión semanal de indicadores principales por jefes de equipo; revisión mensual de indicadores rezagados por Camila Rojas con gerencia; decisión go / no-go formal al mes 4 (Capacidad) y al mes 6 (Refuerzo). Los datos deben distinguir <strong>uso real</strong> (ejecutivo acepta sugerencia y envía) de <strong>uso pasivo</strong> (ejecutivo abre, lee, ignora y escribe manual). Solo el uso real mueve la aguja económica.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Al mes 3, el panel muestra 85 consultas asistidas por ejecutivo/semana, pero la auditoría de calidad revela que solo el 55 % de esas consultas se resolvió sin escalar. ¿Qué decides y qué pides?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Capacidad está en 55 % (meta 85 % mes 4). Pide: (1) análisis de raíz de escalamientos (¿falta de conocimiento del asistente?, ¿proceso roto?, ¿casos fuera de alcance?), (2) plan de acción con dueño y fecha, (3) reevaluación al mes 3,5. Si al mes 4 Capacidad &lt; 70 %, criterio go / no-go dice no-go o rediseño.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
@@ -244,14 +537,91 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Uso responsable desde esta semana</h2>
+  <h2>6. Casos reales de banca y evidencia (solo lo verificado)</h2>
 
+
+<h3 id="capitulo-6-1">6.1 Qué dice la evidencia verificada y qué no se puede afirmar</h3>
+<p>Este capítulo presenta solo las cifras y hallazgos que se pudieron verificar en su fuente el 08-12-2026. Las cifras de otros bancos, de organismos internacionales y de otros estudios no se pudieron verificar y no se usan como hecho aquí. Si las encuentras en otro documento, trátalas como «no verificadas» hasta abrir la fuente.</p>
+<p>La evidencia verificada para esta semana se reduce a dos fuentes. No se incluyen casos de bancos concretos: las cifras que se encontraron no se pudieron comprobar en su fuente el 08-12-2026 y no se usan como hecho.</p>
+<ol>
+<li><strong>Brynjolfsson, Li y Raymond (QJE 2025)</strong>: <strong>+15 % de productividad promedio</strong> en soporte al cliente (problemas resueltos por hora), con efecto mayor en personas <strong>menos experimentadas</strong>. DOI 10.1093/qje/qjae044 (arXiv 2304.11771).</li>
+<li><strong>AWS Reimagine Report on AI (24-09-2026)</strong>: <strong>cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado</strong>; <strong>el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato</strong>; <strong>muchas organizaciones arreglan la IA en vez del proceso que la rodea</strong>.</li>
+</ol>
+<p>Tabla 11. Evidencia verificada admitida en esta semana</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-11">
+  <table style="--label-2:&#39;Hallazgo verificado&#39;;--label-3:&#39;Fecha / Referencia&#39;;--label-4:&#39;Alcance&#39;;">
+    <caption id="tbl-w18-11">Tabla 11. Casos reales de banca y evidencia (solo lo verificado)</caption>
+    <thead><tr><th scope="col">Fuente</th><th scope="col">Hallazgo verificado</th><th scope="col">Fecha / Referencia</th><th scope="col">Alcance</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Brynjolfsson, Li, Raymond (QJE 2025)</th><td>+15 % productividad soporte (problemas resueltos/hora); mayor en menos experimentados</td><td>DOI 10.1093/qje/qjae044</td><td>Estudio académico, muestra de 5.179 agentes de una empresa de software</td></tr>
+      <tr><th scope="row">AWS Reimagine Report (2026)</th><td>~50 % entrevistas con ganancia eficiencia sin impacto negocio; costo gobernanza no baja; arreglan IA no proceso</td><td>24-09-2026, aws.amazon.com</td><td>Informe basado en entrevistas a líderes empresariales</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Qué no afirma este apunte:</strong> precios por token, precios de Microsoft 365 Copilot o de Copilot Studio, ni retornos de otros bancos. Si una presentación los cita, quien los use debe verificarlos en la fuente.</p>
+<h3 id="capitulo-6-2">6.2 Cómo leer una cifra de adopción declarada por un banco</h3>
+<p>Cuando un banco publica una cifra de adopción o de tiempo de respuesta, suele provenir de <strong>comunicados de la propia empresa</strong>, no de auditorías independientes ni de publicaciones académicas revisadas por pares. Eso no la invalida, pero exige leerla con las siguientes advertencias:</p>
 <ul>
-<li>Las cifras del caso de negocio llevan fuente y fecha de corte; las estimaciones se rotulan como tales.</li>
-<li>Los datos internos del banco solo se usan en herramientas corporativas autorizadas.</li>
-<li>Los beneficios incluyen calidad y experiencia, no solo costo.</li>
-<li>Los efectos en personas se presentan con cuidado y lenguaje inclusivo.</li>
+<li><strong>Acceso ≠ uso efectivo</strong>: «100 % con acceso» significa que la licencia está provista; «&gt;50 % uso semanal» indica frecuencia, no profundidad ni calidad del uso.</li>
+<li><strong>Alcance geográfico</strong>: una reducción medida en dos países no se extiende por defecto a otros mercados ni a otros canales.</li>
+<li><strong>Contexto de medición</strong>: los comunicados no detallan la línea base, el tamaño de muestra, el período de medición ni la definición de «tiempo de respuesta» (¿incluye espera en cola? ¿solo tiempo de gestión del agente? ¿medido en qué canal?).</li>
+<li><strong>Efecto Hawthorne y otros sesgos</strong>: la visibilidad de una iniciativa corporativa de IAG puede alterar el comportamiento de los agentes independientemente de la herramienta.</li>
 </ul>
+<p>Tabla 12. Preguntas de lectura crítica para una cifra bancaria declarada (ilustrativo)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-12">
+  <table style="--label-2:&#39;Por qué importa&#39;;--label-3:&#39;Dato que suele faltar en un comunicado&#39;;">
+    <caption id="tbl-w18-12">Tabla 12. Casos reales de banca y evidencia (solo lo verificado)</caption>
+    <thead><tr><th scope="col">Pregunta</th><th scope="col">Por qué importa</th><th scope="col">Dato que suele faltar en un comunicado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">¿Cuál era la línea base de tiempo de respuesta en el país medido?</th><td>Sin línea base no hay delta verificable</td><td>Suele no publicarse</td></tr>
+      <tr><th scope="row">¿Cómo se define «tiempo de respuesta»?</th><td>Comparabilidad con tu indicador (TMR)</td><td>Suele no publicarse</td></tr>
+      <tr><th scope="row">¿El 15 % es mediana, media o percentil 90?</th><td>La media oculta cola larga</td><td>Suele no publicarse</td></tr>
+      <tr><th scope="row">¿Hubo grupo de control sin asistente?</th><td>Aislar efecto IA de otras variables</td><td>Suele no publicarse</td></tr>
+      <tr><th scope="row">¿La muestra cubre todos los canales (voz, chat, email)?</th><td>El asistente puede no estar en todos</td><td>Suele no publicarse</td></tr>
+      <tr><th scope="row">¿Qué porcentaje de consultas fue asistido vs. automático?</th><td>Mezcla cambia la atribución</td><td>Suele no publicarse</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La <strong>conclusión operativa</strong> para tu caso de negocio: una cifra declarada por otro banco puede <strong>orientar</strong> un supuesto ilustrativo en tu cascada de valor (capítulo 3), pero <strong>no prueba</strong> que tu piloto logrará ese resultado; para eso necesitas tu propia línea base y tu propia medición.</p>
+<h3 id="capitulo-6-3">6.3 Qué mostró Brynjolfsson et al. y qué no mostró</h3>
+<p>El estudio de <strong>Brynjolfsson, Li y Raymond (2025)</strong> examinó el despliegue de un asistente de IAG para 5.179 agentes de soporte al cliente en una empresa de software (no banca). Hallazgos clave:</p>
+<ul>
+<li><strong>+15 % productividad promedio</strong> (problemas resueltos por hora).</li>
+<li><strong>Efecto mayor en agentes menos experimentados</strong> (los de menor tenure y menor desempeño previo cerraron la brecha con los mejores).</li>
+<li><strong>Mecanismo</strong>: el asistente difunde las prácticas de los mejores agentes (frases, pasos, enlaces a documentación) a toda la población.</li>
+<li><strong>No midió</strong>: satisfacción del cliente (índice de recomendación (NPS)/satisfacción del cliente (CSAT)), tasa de recontacto, calidad de respuesta auditada, retención de agentes, ni impacto financiero directo (ingreso, costo, VAN).</li>
+</ul>
+<p>Tabla 13. Lo que el estudio Brynjolfsson et al. 2025 midió y no midió</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-13">
+  <table style="--label-2:&#39;No midió (no afirmar como hecho)&#39;;">
+    <caption id="tbl-w18-13">Tabla 13. Casos reales de banca y evidencia (solo lo verificado)</caption>
+    <thead><tr><th scope="col">Midió</th><th scope="col">No midió (no afirmar como hecho)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Problemas resueltos / hora / agente (+15 % promedio)</th><td>Satisfacción del cliente (NPS, CSAT)</td></tr>
+      <tr><th scope="row">Reducción de brecha entre agentes novatos y expertos</th><td>Tasa de recontacto / resolución en primer contacto</td></tr>
+      <tr><th scope="row">Tiempo medio de gestión por ticket (implícito en productividad)</th><td>Calidad de respuesta auditada por experto</td></tr>
+      <tr><th scope="row">Adopción voluntaria del asistente (patrones de uso)</th><td>Retención de empleados / rotación</td></tr>
+      <tr><th scope="row"></th><td>Impacto financiero (ingreso, costo, VAN, retorno de la inversión (ROI))</td></tr>
+      <tr><th scope="row"></th><td>Efecto en banca específicamente (muestra: software)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La <strong>traslación a tu caso</strong>: el +15 % en productividad de soporte <strong>soporta</strong> el supuesto ilustrativo de +15 % en consultas resueltas/hora para Banco Andino (tabla 4, capítulo 3). Pero <strong>no garantiza</strong> que el mismo delta ocurra en reclamos bancarios, donde la regulación, la complejidad del producto y la sensibilidad del dato pueden cambiar la dinámica. Úsalo como <strong>ancla externa</strong> para calibrar tu supuesto, no como promesa de resultado.</p>
+<h3 id="capitulo-6-4">6.4 La advertencia del AWS Reimagine: eficiencia ≠ impacto de negocio</h3>
+<p>El informe <strong>AWS Reimagine (24-09-2026)</strong> es la contrapartida necesaria al entusiasmo por las ganancias de productividad. Tres hallazgos que deben estar en tu caso de negocio:</p>
+<ol>
+<li><strong>Brecha eficiencia–impacto</strong>: «cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado». Ahorrar minutos no equivale a ahorrar dinero si el proceso no redirige ese tiempo a mayor valor (más consultas, mejor calidad, venta cruzada, retención).</li>
+<li><strong>Costos de gobernanza inelásticos</strong>: «el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato». Comités, legal, seguridad, riesgo, compras, auditoría —esos costos fijos o escalones— no se diluyen con el precio del token.</li>
+<li><strong>Foco equivocado</strong>: «muchas organizaciones arreglan la IA en vez del proceso que la rodea». Optimizar el prompt o cambiar de modelo no arregla un flujo de trabajo roto, una integración ausente o una política DLP que bloquea la fuente.</li>
+</ol>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu caso de negocio muestra –15 % tiempo de resolución (eficiencia) y un VAN positivo (impacto). El director de riesgos pregunta: «¿Y si el tiempo liberado se va en validar las respuestas del asistente porque la auditoría exige doble chequeo?». ¿Qué respondes?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Esa validación humana es un costo oculto (cap. 4). Si el proceso exige doble chequeo, el ahorro de tiempo se anula o invierte. La respuesta honesta: «Ese escenario está en nuestros supuestos de riesgo (lab supuestos-s18). Si validación &gt; 5 min/consulta, el caso cambia de go a no-go. Por eso medimos Capacidad ADKAR con auditoría de calidad, no solo uso».</p></div>
+    </details></div>
+</details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -260,45 +630,254 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Glosario</h2>
+  <h2>7. Mercado laboral y regulación (exposición ≠ despido; Ley 21.719)</h2>
+
+
+<h3 id="capitulo-7-1">7.1 Exposición laboral: qué significa y qué no significa</h3>
+<p>La <strong>exposición laboral</strong> a la IAG es el <strong>grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA generativa</strong>. Es una medida de <strong>superposición técnica</strong> entre lo que el modelo hace bien (resumir, clasificar, redactar, codificar, extraer) y lo que el puesto requiere. <strong>No equivale a pérdida de empleo</strong>, ni a probabilidad de despido, ni a reducción neta de plantilla. La especificación lo establece como <strong>principio conceptual</strong>: «exposición laboral ≠ pérdida de empleo».</p>
+<p>La evidencia macroeconómica (Foro Económico Mundial (WEF), FMI, Organización Internacional del Trabajo (OIT), OCDE, Banco Central) <strong>no está verificada para esta semana</strong> y no se debe citar como hecho. Lo que sí se puede afirmar, con base en la literatura de economía del trabajo y la evidencia de Brynjolfsson et al. (2025), son principios generales:</p>
+<ul>
+<li><strong>Asistencia vs. sustitución</strong>: en soporte al cliente, la IAG asistió a los agentes; no los reemplazó. La productividad subió y la brecha entre novatos y expertos se redujo.</li>
+<li><strong>Reconfiguración de tareas</strong>: los puestos cambian de composición (menos redacción manual, más validación, más casos complejos, más empatía). La descripción del cargo evoluciona; el puesto persiste.</li>
+<li><strong>Efecto escala (Jevons)</strong>: si el costo marginal de resolver una consulta baja, la organización puede atender más consultas, abrir nuevos canales o mejorar el nivel de servicio sin reducir plantilla.</li>
+<li><strong>Nuevas tareas y roles</strong>: curaduría de conocimiento, diseño de prompts, evaluación de calidad, gobernanza de modelos, ética y cumplimiento —tareas que no existían o eran marginales— crean demanda de perfiles híbridos.</li>
+</ul>
+<p>Tabla 14. Principios de exposición laboral (conceptual, sin cifras macro no verificadas)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-14">
+  <table style="--label-2:&#39;Qué implica para el caso de negocio&#39;;">
+    <caption id="tbl-w18-14">Tabla 14. Mercado laboral y regulación (exposición ≠ despido; Ley 21.719)</caption>
+    <thead><tr><th scope="col">Principio</th><th scope="col">Qué implica para el caso de negocio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Exposición ≠ despido</th><td>No uses «reducción de equivalente a jornada completa (FTE)» como beneficio principal; usa «liberación de tiempo para mayor valor»</td></tr>
+      <tr><th scope="row">Asistencia prima sobre sustitución</th><td>El asistente es copiloto del ejecutivo; el ejecutivo valida y envía (caso guía)</td></tr>
+      <tr><th scope="row">Reconfiguración de tareas</th><td>Actualiza perfiles, descripciones de cargo y plan de capacitación (Conocimiento ADKAR)</td></tr>
+      <tr><th scope="row">Efecto escala (Jevons)</th><td>Modela escenarios: mismo volumen con menos tiempo vs. más volumen con mismo tiempo</td></tr>
+      <tr><th scope="row">Nuevas tareas y roles</th><td>Incluye en costos ocultos: curador de guía, evaluador de calidad, dueño de gobernanza</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>En Banco Andino (ilustrativo), el equipo de 120 ejecutivos <strong>no se reduce</strong> en el caso base. El beneficio operativo es <strong>+15 % productividad</strong> (más consultas resueltas/hora) y <strong>–15 % tiempo medio</strong> (mejor experiencia de cliente y ejecutivo). Si la demanda de reclamos crece 10 % anual, la capacidad liberada absorbe ese crecimiento sin contratar. Ese es el <strong>argumento de valor para la plantilla</strong>: «la IA nos ayuda a absorber crecimiento sin quemar a la gente», no «la IA nos permite echar gente».</p>
+<h3 id="capitulo-7-2">7.2 Ley 21.719: protección de datos personales y el caso de negocio</h3>
+<p>La <strong>Ley 21.719</strong> (ley chilena de protección de datos personales) introduce obligaciones que afectan directamente el diseño, la operación y el costo de un asistente de IAG que procesa datos de clientes: <strong>minimización, finalidad, consentimiento o base legal, derechos del titular (acceso, rectificación, supresión, portabilidad, oposición), responsabilidad demostrada (accountability), notificación de brechas, transferencias internacionales, y diseño con privacidad (privacy by design)</strong>.</p>
+<p><strong>Fecha de vigencia.</strong> La versión consolidada de la Biblioteca del Congreso Nacional (BCN), con la Ley 21.855 del 23-11-2026, indica el 15-10-2027. Es una fecha que ha cambiado por ley: confírmala en la BCN antes de fijar plazos del proyecto.</p>
+<p>Tabla 15. Obligaciones de la Ley 21.719 con impacto en el caso de negocio (ilustrativo)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-15">
+  <table style="--label-2:&#39;Impacto en asistente de reclamos&#39;;--label-3:&#39;Dónde se refleja en el caso&#39;;">
+    <caption id="tbl-w18-15">Tabla 15. Mercado laboral y regulación (exposición ≠ despido; Ley 21.719)</caption>
+    <thead><tr><th scope="col">Obligación</th><th scope="col">Impacto en asistente de reclamos</th><th scope="col">Dónde se refleja en el caso</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Minimización y finalidad</th><td>Solo datos necesarios para el reclamo; no usar datos para entrenar modelo sin base legal</td><td>Instrucciones del agente; gobernanza de datos (costos ocultos)</td></tr>
+      <tr><th scope="row">Derechos del titular</th><td>Cliente puede pedir acceso/supresión de sus datos en el asistente</td><td>Proceso de solicitud; costo de desarrollo y operación (costos ocultos)</td></tr>
+      <tr><th scope="row">Responsabilidad demostrada</th><td>Documentar decisiones, evaluaciones de impacto, medidas técnicas/organizativas</td><td>Comité de IA; registros; auditoría (costos ocultos)</td></tr>
+      <tr><th scope="row">Notificación de brechas</th><td>Plan de respuesta a incidente con plazos legales</td><td>Plan de continuidad; seguro cibernético (costos ocultos)</td></tr>
+      <tr><th scope="row">Transferencias internacionales</th><td>Si modelo procesa fuera de Chile, requiere salvaguardas o consentimiento</td><td>Selección de modelo/región; aval TI (cap. 5, barrera DLP)</td></tr>
+      <tr><th scope="row">Diseño con privacidad</th><td>Privacidad desde la arquitectura, no como parche</td><td>Arquitectura del asistente; revisión legal previa (costos ocultos)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Cada fila de la tabla 15 <strong>genera costos ocultos</strong> (capítulo 4) y <strong>supuestos de riesgo regulatorio</strong> (laboratorio `supuestos-s18`, capítulo 8). El caso de negocio que omite la Ley 21.719 subestima el TCO y expone a la organización a sanciones y daño reputacional.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>El asistente usa un modelo que, según la ficha del proveedor, puede procesar datos en Estados Unidos ¿Qué exige la Ley 21.719 y qué pides a TI antes de seguir?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>La Ley 21.719 regula transferencias internacionales de datos personales. Pide a TI: (1) confirmación de región de procesamiento efectiva, (2) cláusulas contractuales tipo o mecanismo de adecuación si hay transferencia, (3) evaluación de impacto de privacidad (EIP) documentada. Sin eso, el caso no pasa revisión legal.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Entregable · Caso de negocio de una página</h2>
+
+
+<h3 id="capitulo-8-1">8.1 Estructura y plantilla del entregable</h3>
+<p>El <strong>caso de negocio de una página</strong> es el artefacto que presenta la dirección para decidir go / no-go. Condensa los seis bloques del capítulo 2.2 en un formato que se lee en 3 minutos y se discute en 15. La plantilla ilustrativa para Banco Andino:</p>
+<p><strong>Caso de negocio · asistente de reclamos · Banco Andino (ilustrativo)</strong> <em>Versión 1.0 · 08-12-2026 · Dueña: Camila Rojas · Próxima revisión: mes 4 (go / no-go)</em></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-16">
+  <table style="--label-2:&#39;2. Beneficio operativo esperado (supuestos explícitos)&#39;;">
+    <caption id="tbl-w18-16">Tabla 16. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">1. Contexto y línea base (ene–mar 2026, BI interno)</th><th scope="col">2. Beneficio operativo esperado (supuestos explícitos)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">120 ejecutivos, 40.000 consultas/mes</th><td>–15 % TMR (12,0 → 10,2 min) — supuesto ilustrativo</td></tr>
+      <tr><th scope="row">TMR: 12,0 min</th><td>+15 % productividad (5,0 → 5,75 cons/h) — Brynjolfsson et al. 2025</td></tr>
+      <tr><th scope="row">Recontacto: 18,0 % (5 días)</th><td>–20 % recontacto (18 % → 14,4 %) — <strong>supuesto ilustrativo</strong></td></tr>
+      <tr><th scope="row">Satisfacción: 6,2 / 10</th><td>+0,8 satisfacción (6,2 → 7,0) — <strong>supuesto ilustrativo</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-17">
+  <table style="--label-2:&#39;4. TCO por consulta (parámetros ilustrativos)&#39;;">
+    <caption id="tbl-w18-17">Tabla 17. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">3. Conversión a caja (parámetros ilustrativos)</th><th scope="col">4. TCO por consulta (parámetros ilustrativos)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ahorro tiempo: 40.000 × 1,8 min = 1.200 h × $18.000/h = $21,6 MM/mes</th><td>Tokens entrada: $0,00625 (supón $2,50/M; leer proveedor)</td></tr>
+      <tr><th scope="row">Evitación recontactos: 40.000 × 3,6 % × $4.500 = $6,48 MM/mes</th><td>Tokens salida: $0,00800 (supón $10,00/M; leer proveedor)</td></tr>
+      <tr><th scope="row">Impacto financiero mensual: $28,08 MM CLP</th><td>Licencia/consulta: $0,09000 (supón $30/mes; leer proveedor)</td></tr>
+      <tr><th scope="row"></th><td>Costos ocultos: $0,01500 (gobernanza, validación, cambio, DLP)</td></tr>
+      <tr><th scope="row"></th><td>Total: $0,11925/consulta ≈ $113,3 CLP/consulta</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-18">
+  <table style="--label-2:&#39;6. Criterio Go / No-Go (umbrales numéricos)&#39;;">
+    <caption id="tbl-w18-18">Tabla 18. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">5. Plan ADKAR (hitos, dueños)</th><th scope="col">6. Criterio Go / No-Go (umbrales numéricos)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Conciencia 100 % mes 1 (Comunicaciones)</th><td><strong>Go si</strong>: VAN &gt; 0 a 12 meses (tasa 10 % EA) <strong>Y</strong> Capacidad ≥ 70 % mes 4</td></tr>
+      <tr><th scope="row">Deseo 80 % mes 2 (Jefes equipo)</th><td><strong>No-go si</strong>: Capacidad &lt; 70 % mes 4 <strong>O</strong> costo oculto validación &gt; $0,05/consulta</td></tr>
+      <tr><th scope="row">Conocimiento 90 % mes 3 (Capacitación)</th><td><strong>Ajustar si</strong>: adopción Deseo &lt; 60 % mes 2 → reforzar capacitación y comunicaciones</td></tr>
+      <tr><th scope="row">Capacidad 85 % mes 4 (Jefes / Calidad)</th><td>Supuestos críticos: validación humana, precio tokens, licencia, tasa recontacto</td></tr>
+      <tr><th scope="row">Refuerzo 95 % mes 6 (Gerencia / Recursos Humanos)</th><td>Revisión formal mes 4 y mes 6 con gerencia</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>&gt; <strong>Regla</strong>: todo número monetario y de precio es <strong>parámetro ilustrativo ficticio</strong>. La versión real usa contabilidad del banco y precios vigentes del proveedor el día del cálculo.</p>
+<h3 id="capitulo-8-2">8.2 Laboratorio de supuestos frágiles</h3>
+<p>El laboratorio `supuestos-s18` pide <strong>clasificar cada supuesto del caso de negocio por tipo de riesgo</strong> (valor, costo, adopción, regulación) y asignar <strong>probabilidad e impacto</strong> para priorizar la mitigación. Los supuestos del caso ilustrativo:</p>
+<p>Tabla 16. Clasificación de supuestos ilustrativos (Banco Andino)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-19">
+  <table style="--label-2:&#39;Tipo de riesgo&#39;;--label-3:&#39;Probabilidad&#39;;--label-4:&#39;Impacto&#39;;--label-5:&#39;Prioridad&#39;;--label-6:&#39;Mitigación ilustrativa&#39;;">
+    <caption id="tbl-w18-19">Tabla 19. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">Supuesto</th><th scope="col">Tipo de riesgo</th><th scope="col">Probabilidad</th><th scope="col">Impacto</th><th scope="col">Prioridad</th><th scope="col">Mitigación ilustrativa</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">–15 % TMR se materializa</th><td>Valor</td><td>Media</td><td>Alto</td><td>Alta</td><td>Medir TMR semanal; si mes 2 Δ &lt; –5 %, revisar prompt y proceso</td></tr>
+      <tr><th scope="row">+15 % productividad se materializa</th><td>Valor</td><td>Media</td><td>Alto</td><td>Alta</td><td>Auditar consultas resueltas/hora; comparar con línea base</td></tr>
+      <tr><th scope="row">–20 % recontacto se materializa</th><td>Valor</td><td>Baja</td><td>Medio</td><td>Media</td><td>Definir «recontacto» igual que línea base; medir mensual</td></tr>
+      <tr><th scope="row">Precio tokens: $2,50/$10,00 por M</th><td>Costo</td><td>Alta</td><td>Medio</td><td>Alta</td><td>Leer precio proveedor día cálculo; sensibilidad ±50 % en lab costo-consulta</td></tr>
+      <tr><th scope="row">Licencia: $30/usuario/mes</th><td>Costo</td><td>Alta</td><td>Alto</td><td>Alta</td><td>Confirmar con TI plan y cobertura; modelar escenario $45/$60</td></tr>
+      <tr><th scope="row">Costos ocultos: $0,015/consulta</th><td>Costo</td><td>Media</td><td>Medio</td><td>Media</td><td>Desglosar por componente; validar con Oficina de Proyectos</td></tr>
+      <tr><th scope="row">Capacidad ADKAR ≥ 85 % mes 4</th><td>Adopción</td><td>Media</td><td>Alto</td><td>Alta</td><td>Revisión quincenal; plan de acción si mes 3 &lt; 70 %</td></tr>
+      <tr><th scope="row">Validación humana ≤ 2 min/consulta</th><td>Costo / Regulatorio</td><td>Media</td><td>Alto</td><td>Alta</td><td>Definir regla de «validación ligera» para casos estándar; auditar muestra</td></tr>
+      <tr><th scope="row">Modelo procesa datos en región aprobada</th><td>Regulatorio</td><td>Baja</td><td>Muy alto</td><td>Crítica</td><td>Confirmar con TI antes de firmar; cláusulas contractuales si cross-geo</td></tr>
+      <tr><th scope="row">Ley 21.719 no exige cambios mayores</th><td>Regulatorio</td><td>Media</td><td>Alto</td><td>Alta</td><td>EIP temprana; involucrar Legal en diseño (no al final)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La <strong>prioridad</strong> combina probabilidad e impacto. Los supuestos <strong>críticos</strong> (región de procesamiento, validación humana, Capacidad ADKAR) tienen dueño explícito y fecha de verificación <strong>antes del go / no-go de mes 4</strong>.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="supuestos-s18" data-engine="clasificar-riesgos" aria-labelledby="sim-supuestos-s18-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Riesgos de supuestos</span>
+  <h3 id="sim-supuestos-s18-title">Supuestos frágiles del caso de negocio</h3>
+  <p class="lab-prompt">Marca cada supuesto que es frágil para el caso ficticio de Banco Andino. Deja sin marcar las prácticas que fortalecen el caso. Todo número del caso es ilustrativo.</p>
+  <script type="application/json" data-lab-data>{"id":"supuestos-s18","type":"clasificar-riesgos","title":"Supuestos frágiles del caso de negocio","kicker":"Laboratorio interactivo · Riesgos de supuestos","prompt":"Marca cada supuesto que es frágil para el caso ficticio de Banco Andino. Deja sin marcar las prácticas que fortalecen el caso. Todo número del caso es ilustrativo.","items":[{"id":"volumen-fijo","label":"Se asume que las 40.000 consultas al mes (ilustrativo) se mantendrán iguales todo el año sin estacionalidad.","risk":true,"explanation":"El volumen varía por campañas y estacionalidad. Una línea base por medida, con dueño y revisión periódica, evita anclarse a un número fijo."},{"id":"precio-vigente","label":"Se usa un precio por millón de tokens leído hoy y se proyecta sin volver a leer la página del proveedor.","risk":true,"explanation":"Los precios cambian. Los parámetros deben leerse en la página del proveedor el día del cálculo y rotularse como ilustrativos mientras tanto."},{"id":"adopcion-total","label":"Se supone que los 120 ejecutivos usarán el asistente cada semana desde el primer mes.","risk":true,"explanation":"La adopción sigue las etapas ADKAR y rara vez es inmediata. Proyecta curvas de adopción, no 100 % desde el día uno."},{"id":"ahorro-directo","label":"Se traduce cada hora ahorrada directamente a dinero sin descontar costos de uso, licencias ni revisión humana.","risk":true,"explanation":"El beneficio neto descuenta todos los costos. No midas solo el costo: ponlo junto al valor, y viceversa."},{"id":"sin-costo-decision","label":"Se ignora el costo de decidir, financiar, gobernar y aprobar el asistente.","risk":true,"explanation":"Aunque construir sea barato, decidir, financiar, gobernar y aprobar no lo es. Ese costo no baja y debe estar en el caso."},{"id":"linea-base","label":"Antes de activar el asistente se mide el tiempo promedio de resolución actual como línea base.","risk":false,"explanation":"Sin línea base no se puede calcular el ahorro. Medir el estado actual es la práctica correcta."},{"id":"prueba-con-criterios","label":"Se ejecuta una prueba de concepto con criterios de éxito claros antes de decidir el despliegue.","risk":false,"explanation":"Priorizar casos de uso por valor y factibilidad, con pruebas de concepto y criterios de éxito, reduce el riesgo de la decisión."},{"id":"rotulacion","label":"Cada cifra ficticia del ejercicio se rotula «ilustrativo» y se contrasta con datos reales antes de usarla en una decisión.","risk":false,"explanation":"Rotular los parámetros ficticios evita que se confundan con precios o resultados verificados."}]}</script>
+</section>
+
+<h3 id="capitulo-8-3">8.3 Laboratorio de escenarios go / no-go</h3>
+<p>El laboratorio `decision-golnogo-s18` construye <strong>tres escenarios</strong> (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es <strong>go / ajustar / no-go</strong> con condiciones.</p>
+<p>Tabla 17. Escenarios go / no-go ilustrativos (Banco Andino, VAN 12 meses, tasa 10 % EA)</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-20">
+  <table style="--label-2:&#39;Base (cap. 3–4)&#39;;--label-3:&#39;Optimista&#39;;--label-4:&#39;Pesimista&#39;;">
+    <caption id="tbl-w18-20">Tabla 20. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">Variable</th><th scope="col">Base (cap. 3–4)</th><th scope="col">Optimista</th><th scope="col">Pesimista</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Δ TMR</th><td>–15 %</td><td>–20 %</td><td>–5 %</td></tr>
+      <tr><th scope="row">Δ Productividad</th><td>+15 %</td><td>+25 %</td><td>+5 %</td></tr>
+      <tr><th scope="row">Δ Recontacto</th><td>–20 %</td><td>–30 %</td><td>0 %</td></tr>
+      <tr><th scope="row">Precio tokens (entrada/salida)</th><td>$2,50 / $10,00</td><td>$1,50 / $6,00</td><td>$5,00 / $20,00</td></tr>
+      <tr><th scope="row">Licencia mensual/usuario</th><td>$30</td><td>$25</td><td>$45</td></tr>
+      <tr><th scope="row">Costos ocultos/consulta</th><td>$0,015</td><td>$0,010</td><td>$0,030</td></tr>
+      <tr><th scope="row">Capacidad ADKAR mes 4</th><td>85 %</td><td>95 %</td><td>55 %</td></tr>
+      <tr><th scope="row">Impacto financiero mensual (MM CLP)</th><td>28,08</td><td>36,00</td><td>4,80</td></tr>
+      <tr><th scope="row">Costo total mensual (MM CLP)</th><td>4,53</td><td>3,20</td><td>9,10</td></tr>
+      <tr><th scope="row">Valor neto mensual (MM CLP)</th><td>+23,55</td><td>+32,80</td><td>–4,30</td></tr>
+      <tr><th scope="row">VAN 12 meses (MM CLP)</th><td>~268</td><td>~374</td><td>~–49</td></tr>
+      <tr><th scope="row">Payback</th><td>Mes 1</td><td>Mes 1</td><td>Nunca</td></tr>
+      <tr><th scope="row">Decisión</th><td>go</td><td>go</td><td>no-go</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Regla de decisión ilustrativa</strong>:</p>
+<ul>
+<li><strong>Go</strong>: VAN &gt; 0 <strong>Y</strong> Capacidad ≥ 70 % mes 4 <strong>Y</strong> costo validación ≤ $0,05/consulta.</li>
+<li><strong>Ajustar</strong>: VAN &gt; 0 pero Capacidad 50–69 % mes 4 → plan de recuperación 60 días, reevaluar mes 5,5.</li>
+<li><strong>No-go</strong>: VAN ≤ 0 <strong>O</strong> Capacidad &lt; 50 % mes 4 <strong>O</strong> costo validación &gt; $0,05/consulta sin plan de mitigación creíble.</li>
+</ul>
+<p>El laboratorio pide registrar <strong>qué supuestos mueven la aguja</strong> (análisis de sensibilidad) y <strong>qué evidencia se necesita</strong> para reducir la incertidumbre antes de la revisión de mes 4.</p>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="decision-golnogo-s18" data-engine="escenarios-eleccion" aria-labelledby="sim-decision-golnogo-s18-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Decisión del caso de negocio</span>
+  <h3 id="sim-decision-golnogo-s18-title">Cuatro escenarios go/no-go</h3>
+  <p class="lab-prompt">Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.</p>
+  <script type="application/json" data-lab-data>{"id":"decision-golnogo-s18","type":"escenarios-eleccion","title":"Cuatro escenarios go/no-go","kicker":"Laboratorio interactivo · Decisión del caso de negocio","prompt":"Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.","scenarios":[{"id":"esc-valor-positivo","title":"Escenario 1 · Valor neto positivo","prompt":"La prueba de concepto muestra que cada consulta resuelta con el asistente ahorra 8 minutos (ilustrativo) y el costo total por consulta, incluidos uso, licencia y revisión humana, es menor que ese ahorro valorizado. ¿Qué decide el comité?","options":[{"id":"go-piloto","label":"Go: despliegue piloto con 20 ejecutivos y criterios de éxito medidos","explanation":"El valor supera el costo y la incertidumbre restante se controla con un piloto acotado, línea base y revisión periódica."},{"id":"go-total","label":"Go: despliegue inmediato a los 120 ejecutivos","explanation":"La adopción no está probada. Saltar directo a todos ignora las etapas ADKAR y amplifica cualquier defecto."},{"id":"nogo-costo","label":"No-go porque cualquier costo de IA es inaceptable","explanation":"La regla no es «sin costo», sino «costo junto al valor». Un costo menor que el valor generado puede ser razonable."}],"correct":["go-piloto"]},{"id":"esc-volumen-bajo","title":"Escenario 2 · Volumen insuficiente","prompt":"El volumen real de consultas de reclamos baja a 5.000 al mes (ilustrativo). El costo fijo de licencias y gobernanza no baja. ¿Qué decide el comité?","options":[{"id":"nogo-recalcular","label":"No-go por ahora: recalcula el caso con el volumen real y reevalúa","explanation":"Con menos volumen, el ahorro no alcanza a cubrir el costo fijo. El caso debe rehacerse con la línea base real, no con el supuesto inicial."},{"id":"go-igual","label":"Go igualmente, porque la proyección inicial era positiva","explanation":"Decidir con un supuesto de volumen descartado por los datos reales es un error de caso de negocio."},{"id":"go-sin-licencia","label":"Go, pero sin pagar licencias para bajar el costo","explanation":"Usar herramientas fuera de la licencia corporativa vulnera la gobernanza y no es una opción válida."}],"correct":["nogo-recalcular"]},{"id":"esc-adopcion-baja","title":"Escenario 3 · Adopción estancada","prompt":"Tras dos meses, solo el 20 % de los ejecutivos usa el asistente cada semana (ilustrativo). Los usuarios activos sí ahorran tiempo. ¿Qué decide el comité?","options":[{"id":"refuerzo-adkar","label":"No abandona: aplica las etapas ADKAR pendientes (conocimiento, capacidad, refuerzo) y mide de nuevo","explanation":"La adopción baja se trabaja con las etapas ADKAR, no se declara fracaso. Mide causas antes de decidir."},{"id":"nogo-adopcion","label":"No-go definitivo porque la adopción no llegó al 100 %","explanation":"Ningún despliegue llega al 100 % de uso semanal. El criterio es el valor neto con adopción medida, no un porcentaje mágico."},{"id":"go-obligar","label":"Obliga a todos a usarlo sin cambiar nada","explanation":"Forzar el uso sin atender barreras no resuelve las causas de la baja adopción y puede generar rechazo."}],"correct":["refuerzo-adkar"]},{"id":"esc-costo-oculto","title":"Escenario 4 · Costo oculto dominante","prompt":"El costo por tokens es bajo (ilustrativo), pero la revisión humana de cada respuesta elevó el costo total por consulta por sobre el valor de la hora ahorrada. ¿Qué decide el comité?","options":[{"id":"nogo-ajustar","label":"No-go en la forma actual: rediseña el proceso para bajar la revisión humana o elige otro caso de uso","explanation":"Cuando el costo de gobernar supera el valor, conviene arreglar el proceso que rodea a la IA o elegir otro caso de uso priorizado por valor y factibilidad."},{"id":"go-barato","label":"Go porque construir y usar tokens es barato","explanation":"El costo de tokens barato no compensa si decidir, gobernar y revisar cuesta más que el valor generado."},{"id":"go-sin-revision","label":"Go y elimina la revisión humana para que cierre la cifra","explanation":"Quitar controles para que el número cierre es justo lo que el caso de negocio debe evitar."}],"correct":["nogo-ajustar"]}]}</script>
+</section>
+
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Cierre de la semana</h2>
+
+
+<h3 id="capitulo-9-1">9.1 Repaso y continuidad</h3>
+<p>Esta semana completaste la estructura del <strong>caso de negocio con IAG</strong>: línea base medida, beneficio operativo anclado en evidencia verificada (Brynjolfsson et al. 2025, AWS Reimagine 2026), conversión a caja con parámetros ilustrativos, costo total por consulta (tokens, licencias, costos ocultos), adopción medida con <strong>ADKAR</strong> (no «usuarios activos»), supuestos clasificados por riesgo y criterio <strong>go / no-go</strong> con umbrales numéricos. El entregable de una página (capítulo 8) es la síntesis que la dirección evalúa.</p>
+<p>La <strong>semana 19</strong> avanza al <strong>piloto controlado</strong>: selección de 10–15 ejecutivos, línea base individual, asistente configurado con guía curada, medición semanal de indicadores ADKAR y de impacto operativo, y revisión go / no-go a las 4 y 8 semanas con datos observados (no ilustrativos). Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los tres escenarios go / no-go.</p>
+<h3 id="capitulo-9-2">9.2 Examen de bloque</h3>
+<p><strong>Examen de bloque en la semana 19</strong>. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué supuestos de tu caso de negocio, si cambian, revierten la decisión de go a no-go? Nombra tres y di cómo los vas a verificar antes del mes 4.</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Ejemplos típicos: (1) Capacidad ADKAR &lt; 70 % mes 4 → verificación: auditoría quincenal de resolución asistida sin escalar; (2) costo validación humana &gt; $0,05/consulta → verificación: medir tiempo experto en muestra de 50 casos asistidos mes 2; (3) precio tokens 2× lo supuesto → verificación: leer precio proveedor día cálculo y recalcular sensibilidad en lab costo-consulta.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (13)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-4" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w18-4">Tabla 4. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-21" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w18-21">Tabla 21. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-caso-de-negocio"><th scope="row">Caso de negocio</th><td>Argumento estructurado para decidir una inversión</td></tr>
-      <tr id="glosario-2-linea-base"><th scope="row">Línea base</th><td>Medición de la situación actual antes de la iniciativa</td></tr>
-      <tr id="glosario-3-costo-total"><th scope="row">Costo total</th><td>Todos los costos de construir, operar, gobernar y adoptar una solución</td></tr>
-      <tr id="glosario-4-costo-por-uso"><th scope="row">Costo por uso</th><td>Costo variable que crece con el volumen de consultas</td></tr>
-      <tr id="glosario-5-piloto"><th scope="row">Piloto</th><td>Prueba acotada con usuarios reales para aprender antes de escalar</td></tr>
-      <tr id="glosario-6-criterio-de-escalamiento"><th scope="row">Criterio de escalamiento</th><td>Condición medible para ampliar o detener una iniciativa</td></tr>
-      <tr id="glosario-7-gestion-del-cambio"><th scope="row">Gestión del cambio</th><td>Acciones para que las personas adopten una nueva forma de trabajar</td></tr>
-      <tr id="glosario-8-concentracion-de-proveedores"><th scope="row">Concentración de proveedores</th><td>Dependencia de pocos proveedores de modelos</td></tr>
-      <tr id="glosario-9-madurez-en-ia"><th scope="row">Madurez en IA</th><td>Capacidad de una organización para usar IA de forma sistemática y responsable</td></tr>
-      <tr id="glosario-10-reconversion"><th scope="row">Reconversión</th><td>Desarrollo de nuevas habilidades para tareas que cambian</td></tr>
+      <tr id="glosario-1-caso-de-negocio"><th scope="row">Caso de negocio</th><td>Documento que justifica una inversión comparando sus costos totales con el valor esperado, usando una línea de base medible.</td></tr>
+      <tr id="glosario-2-linea-de-base"><th scope="row">Línea de base</th><td>Medición actual del indicador que se quiere mejorar (tiempo, costo, errores, NPS) antes de la intervención.</td></tr>
+      <tr id="glosario-3-valor-de-negocio"><th scope="row">Valor de negocio</th><td>Beneficio expresado en términos monetarios o de indicadores estratégicos atados a motivaciones de la organización.</td></tr>
+      <tr id="glosario-4-retorno-de-la-inversion-roi"><th scope="row">Retorno de la inversión (ROI)</th><td>(Valor neto del beneficio − Costo total de la iniciativa) / Costo total de la iniciativa, en un horizonte definido.</td></tr>
+      <tr id="glosario-5-costo-por-consulta"><th scope="row">Costo por consulta</th><td>(Tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000; varía con caché y procesamiento por lotes.</td></tr>
+      <tr id="glosario-6-costos-ocultos"><th scope="row">Costos ocultos</th><td>Gobernanza, aprobaciones, finanzas, seguridad, curaduría de conocimiento, gestión de cambios y medición continua.</td></tr>
+      <tr id="glosario-7-adopcion"><th scope="row">Adopción</th><td>Proporción de personas objetivo que usan la herramienta de forma sostenida y la integran a su rutina de trabajo.</td></tr>
+      <tr id="glosario-8-adkar"><th scope="row">ADKAR</th><td>Modelo de cambio con cinco hitos: Awareness (conciencia), Desire (deseo), Knowledge (conocimiento), Ability (capacidad), Reinforcement (refuerzo).</td></tr>
+      <tr id="glosario-9-exposicion-laboral"><th scope="row">Exposición laboral</th><td>Grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA; no equivale a pérdida de empleo.</td></tr>
+      <tr id="glosario-10-ley-21-719"><th scope="row">Ley 21.719</th><td>Ley chilena de protección de datos personales; su entrada en vigencia se consulta en la Biblioteca del Congreso Nacional (BCN).</td></tr>
+      <tr id="glosario-11-caso-guia-ficticio"><th scope="row">Caso guía (ficticio)</th><td>Escenario ilustrativo (Banco Andino, 120 ejecutivos, 40.000 consultas/mes) para aplicar la metodología sin datos reales.</td></tr>
+      <tr id="glosario-12-umbral-go-no-go"><th scope="row">Umbral Go / No-Go</th><td>Criterios numéricos predefinidos (ROI mínimo, adopción mínima, riesgo máximo) que deciden continuar, ajustar o detener.</td></tr>
+      <tr id="glosario-13-prueba-de-concepto-poc"><th scope="row">Prueba de concepto (PoC)</th><td>Ensayo acotado en entorno controlado con criterios de éxito claros y lecciones documentadas antes de escalar.</td></tr>
     </tbody>
   </table>
 </div>
 <div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w18-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
     <span class="flashcard-front">Caso de negocio</span>
-    <span class="flashcard-back">Argumento estructurado para decidir una inversión</span>
+    <span class="flashcard-back">Documento que justifica una inversión comparando sus costos totales con el valor esperado, usando una línea de base medible.</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 13</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Caso de negocio","definition":"Argumento estructurado para decidir una inversión"},{"term":"Línea base","definition":"Medición de la situación actual antes de la iniciativa"},{"term":"Costo total","definition":"Todos los costos de construir, operar, gobernar y adoptar una solución"},{"term":"Costo por uso","definition":"Costo variable que crece con el volumen de consultas"},{"term":"Piloto","definition":"Prueba acotada con usuarios reales para aprender antes de escalar"},{"term":"Criterio de escalamiento","definition":"Condición medible para ampliar o detener una iniciativa"},{"term":"Gestión del cambio","definition":"Acciones para que las personas adopten una nueva forma de trabajar"},{"term":"Concentración de proveedores","definition":"Dependencia de pocos proveedores de modelos"},{"term":"Madurez en IA","definition":"Capacidad de una organización para usar IA de forma sistemática y responsable"},{"term":"Reconversión","definition":"Desarrollo de nuevas habilidades para tareas que cambian"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Caso de negocio","definition":"Documento que justifica una inversión comparando sus costos totales con el valor esperado, usando una línea de base medible."},{"term":"Línea de base","definition":"Medición actual del indicador que se quiere mejorar (tiempo, costo, errores, NPS) antes de la intervención."},{"term":"Valor de negocio","definition":"Beneficio expresado en términos monetarios o de indicadores estratégicos atados a motivaciones de la organización."},{"term":"Retorno de la inversión (ROI)","definition":"(Valor neto del beneficio − Costo total de la iniciativa) / Costo total de la iniciativa, en un horizonte definido."},{"term":"Costo por consulta","definition":"(Tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000; varía con caché y procesamiento por lotes."},{"term":"Costos ocultos","definition":"Gobernanza, aprobaciones, finanzas, seguridad, curaduría de conocimiento, gestión de cambios y medición continua."},{"term":"Adopción","definition":"Proporción de personas objetivo que usan la herramienta de forma sostenida y la integran a su rutina de trabajo."},{"term":"ADKAR","definition":"Modelo de cambio con cinco hitos: Awareness (conciencia), Desire (deseo), Knowledge (conocimiento), Ability (capacidad), Reinforcement (refuerzo)."},{"term":"Exposición laboral","definition":"Grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA; no equivale a pérdida de empleo."},{"term":"Ley 21.719","definition":"Ley chilena de protección de datos personales; su entrada en vigencia se consulta en la Biblioteca del Congreso Nacional (BCN)."},{"term":"Caso guía (ficticio)","definition":"Escenario ilustrativo (Banco Andino, 120 ejecutivos, 40.000 consultas/mes) para aplicar la metodología sin datos reales."},{"term":"Umbral Go / No-Go","definition":"Criterios numéricos predefinidos (ROI mínimo, adopción mínima, riesgo máximo) que deciden continuar, ajustar o detener."},{"term":"Prueba de concepto (PoC)","definition":"Ensayo acotado en entorno controlado con criterios de éxito claros y lecciones documentadas antes de escalar."}]</script>
 </div>
 <div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -313,115 +892,165 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.</p>
   <details class="quiz-item" data-quiz-id="w18-q1">
-    <summary>Pregunta 1: ¿Qué estimó McKinsey para la banca y cómo debe leerse esa cifra?</summary>
+    <summary>Pregunta 1: ¿Qué diferencia a un caso de negocio de IA de una simple estimación de costos?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-1" data-quiz-review="w18-q1" data-quiz-num="1">Ir a repasar (§2.1 Qué es un caso de negocio)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Incluye línea de base, valor atado a motivaciones, dueño y revisión periódica.</li><li>Cita el principio «no medir solo el costo: ponerlo junto al valor» del Microsoft CAF.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q2">
-    <summary>Pregunta 2: Nombra dos oportunidades y dos riesgos de la IA en finanzas según el BIS.</summary>
+    <summary>Pregunta 2: ¿Cómo se construye la línea de base de un indicador y por qué es indispensable?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w18-q2" data-quiz-num="2">Ir a repasar (§3.1 Línea de base y beneficios)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Medición actual, fuente, frecuencia y dueño antes de la intervención.</li><li>Sin línea de base no hay delta observable ni atribución de valor.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q3">
-    <summary>Pregunta 3: ¿Qué hizo Morgan Stanley antes de desplegar su asistente?</summary>
+    <summary>Pregunta 3: Explica la estructura de costo por consulta y nombra dos factores que la modifican.</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w18-q3" data-quiz-num="3">Ir a repasar (§4.1 Costo por consulta)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>(Tokens entrada × precio entrada + tokens salida × precio salida) / 1.000.000.</li><li>Caché de prompt y procesamiento por lotes (batch) cambian el precio efectivo.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q4">
-    <summary>Pregunta 4: ¿Qué enseña el retroceso de Klarna en 2025?</summary>
+    <summary>Pregunta 4: ¿Qué son los costos ocultos y por qué suelen superar al costo por consulta en banca?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w18-q4" data-quiz-num="4">Ir a repasar (§4.2 Costos ocultos)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Gobernanza, aprobaciones, seguridad, curaduría, gestión de cambios, medición continua.</li><li>AWS Reimagine: el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q5">
-    <summary>Pregunta 5: Nombra los siete componentes de un caso de negocio.</summary>
+    <summary>Pregunta 5: Describe los cinco hitos de ADKAR y da un ejemplo de refuerzo en un piloto de IA.</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w18-q5" data-quiz-num="5">Ir a repasar (§5.1 ADKAR)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Awareness, Desire, Knowledge, Ability, Reinforcement.</li><li>Reconocimiento público, métricas de uso en evaluación de desempeño, presupuesto para siguiente fase.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q6">
-    <summary>Pregunta 6: ¿Por qué el costo del modelo suele ser la parte menor del costo total?</summary>
+    <summary>Pregunta 6: Según la evidencia verificada, ¿qué mostró el informe AWS Reimagine sobre eficiencia vs. impacto de negocio?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w18-q6" data-quiz-num="6">Ir a repasar (§6.1 Evidencia AWS Reimagine)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado.</li><li>Muchas organizaciones arreglan la IA en vez del proceso que la rodea.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q7">
-    <summary>Pregunta 7: ¿Qué costos ocultos agregarías a una iniciativa de IA en el banco?</summary>
+    <summary>Pregunta 7: Un banco declara una reducción de tiempo de respuesta en dos países. ¿Qué cuatro preguntas harías antes de usar esa cifra como supuesto en tu caso?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w18-q7" data-quiz-num="7">Ir a repasar (§6.2 Cifras declaradas)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Línea base, definición de la métrica, estadístico (media, mediana, percentil), grupo de control y alcance geográfico y de canal.</li><li>Una cifra declarada orienta un supuesto ilustrativo, pero no reemplaza tu propia medición.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q8">
-    <summary>Pregunta 8: ¿Qué condiciones favorecen la adopción, según los casos vistos?</summary>
+    <summary>Pregunta 8: ¿Qué establece el principio «exposición laboral ≠ pérdida de empleo» y qué fuentes no se deben citar como hecho?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-1" data-quiz-review="w18-q8" data-quiz-num="8">Ir a repasar (§7.1 Exposición vs. despido)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>La IA puede asistir tareas sin eliminar el puesto; WEF/FMI/OIT no son hechos verificados para esta semana.</li><li>Prohibido citar cifras de WEF, FMI, OCDE, Banco Central como hecho.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q9">
-    <summary>Pregunta 9: ¿Qué proyectó el Foro Económico Mundial sobre empleo y habilidades?</summary>
+    <summary>Pregunta 9: ¿Qué debe contener el entregable «Caso de negocio de una página» y cuáles son sus umbrales Go / No-Go?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-8-1" data-quiz-review="w18-q9" data-quiz-num="9">Ir a repasar (§8.1 Entregable una página)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Contexto, línea de base, supuestos clave, cálculo ilustrativo, ROI, riesgos, umbrales, dueño, próxima revisión.</li><li>Umbrales numéricos predefinidos: ROI mínimo, adopción mínima, riesgo máximo.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w18-q10">
-    <summary>Pregunta 10: ¿Cómo presentarías el ahorro de tiempo de un equipo sin perder de vista a las personas?</summary>
+    <summary>Pregunta 10: ¿Cuándo entra en vigencia la Ley 21.719 según la Ley 21.855 y dónde se consulta el texto consolidado?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w18-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w18-q10" data-quiz-num="10">Ir a repasar (§7.2 Ley 21.719)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>15-10-2027 según la versión consolidada de la BCN (Ley 21.855); confirmar en la BCN.</li><li>Texto consolidado en BCN: https://www.bcn.cl/leychile/navegar?idNorma=1209272</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -430,20 +1059,36 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w18">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 18 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w18" class="prompt-pre"><code>Ya leí el apunte de la semana 18: Estrategia. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en el costo total y en separar evidencia de promesa en los casos de banca. Termina con un caso aplicado a mi trabajo.</code></pre>
+
+  <pre id="prompt-w18" class="prompt-pre"><code>Actúa como tutor de la Semana 18 «Caso de negocio, costos y adopción». El estudiante ya leyó el apunte y trae su caso guía (Banco Andino, 120 ejecutivos, 40.000 consultas/mes) con supuestos ilustrativos. Tu objetivo: validar que sabe estructurar un caso de negocio de una página con línea de base, valor, costos (por consulta + ocultos), adopción (ADKAR), evidencia verificada (Microsoft CAF, AWS Reimagine, Brynjolfsson, Ley 21.719) y umbrales Go / No-Go. No des la respuesta; haz preguntas que lo lleven a:
+
+Distinguir línea de base de meta y atar el indicador a una motivación de negocio (CAF).
+
+Calcular costo por consulta con parámetros ilustrativos y listar al menos tres costos ocultos (AWS Reimagine).
+
+Explicar por qué +15 % productividad en soporte (Brynjolfsson) no garantiza impacto de negocio sin rediseño de proceso.
+
+Armar el mapa ADKAR del piloto e identificar un refuerzo concreto.
+
+Redactar el caso de negocio de una página y fijar umbrales numéricos Go / No-Go.
+
+Citar correctamente la vigencia de la Ley 21.719 (15-10-2027 según Ley 21.855, consultar BCN).
+
+Si la persona usa precios reales de modelos, de Microsoft 365 Copilot o de Copilot Studio, recuérdale que deben leerse en la página del proveedor el día del cálculo; en el apunte son parámetros ilustrativos ficticios («supón $X por millón de tokens»). Cierra acordando el próximo paso: pilotar con 10 ejecutivos, medir la línea de base y volver con datos observados.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> el caso de negocio de una iniciativa con IA, idealmente la del proyecto final, con la estructura de la sección 4.1: dolor medido con fuente y fecha, alternativas, beneficios con línea base y meta, costo total, riesgos y controles, plan de piloto y adopción, y decisión pedida. Las cifras que no tengas van como &quot;XX&quot; o &quot;por definir&quot;, nunca inventadas.</p>
+
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Leer la sección de banca del informe de McKinsey sobre el potencial de la IA generativa.</p><ul><li><a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier">McKinsey &amp; Company (14-06-2023). The economic potential of generative AI: the next productivity frontier. Inglés.</a></li></ul></li>
-<li><p>Leer el caso de Morgan Stanley y la nota de CX Dive sobre el cambio de Klarna en 2025.</p><ul><li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a></li><li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a></li></ul></li>
-<li><p>Leer, del capítulo III del Informe Económico Anual 2024 del BIS, la parte sobre el sector financiero.</p><ul><li><a href="https://www.bis.org/publ/arpdf/ar2024e3.htm">BIS (30-06-2024). Annual Economic Report 2024, capítulo III: Artificial intelligence and the economy: implications for central banks. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>Lee el marco de adopción y estrategia de Microsoft CAF para priorizar casos y definir medidas de éxito</p><ul><li>Microsoft CAF Plan for AI adoption <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan</a></li><li>Microsoft CAF Azure Adoption Strategy <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy</a></li></ul></li>
+<li><p>Revisa el AWS Reimagine Report on AI (24-09-2026) para la brecha eficiencia–impacto y los costos de gobernanza</p><ul><li>AWS Reimagine Report on AI <a href="https://aws.amazon.com/blogs/enterprise-strategy/announcing-the-new-aws-reimagine-report-on-ai/">https://aws.amazon.com/blogs/enterprise-strategy/announcing-the-new-aws-reimagine-report-on-ai/</a></li></ul></li>
+<li><p>Consulta el estudio de Brynjolfsson, Li y Raymond (QJE 2025) sobre productividad en soporte al cliente</p><ul><li>Generative AI at Work (arXiv) <a href="https://arxiv.org/abs/2304.11771">https://arxiv.org/abs/2304.11771</a></li></ul></li>
+<li><p>Repasa el modelo ADKAR de Prosci para diseñar la adopción</p><ul><li>Prosci ADKAR <a href="https://www.prosci.com/methodology/adkar">https://www.prosci.com/methodology/adkar</a></li></ul></li>
+<li><p>Consulta la Ley 21.719 y su fecha de entrada en vigencia (15-10-2027 según Ley 21.855) en la BCN</p><ul><li>Ley 21.719 texto consolidado BCN <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">https://www.bcn.cl/leychile/navegar?idNorma=1209272</a></li><li>Ley 21.855 Diario Oficial <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana18_Estrategia_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Apunte Semana 18 · Cierre I · Fuentes verificadas el 08-12-2026 · Documentación oficial de Microsoft, AWS, evidencia académica y normativa chilena verificadas el 08-12-2026</p>
+<p>Microsoft Learn y la documentación oficial de AWS son la referencia para los marcos de adopción y estrategia. El informe Reimagine de AWS (24-09-2026) y el estudio de Brynjolfsson, Li y Raymond (QJE 2025) aportan evidencia cuantitativa. La Ley 21.719 completa el corpus verificado. La selección audiovisual es complementaria y provisional.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w18" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -452,42 +1097,44 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Informes de potencial y riesgo <span class="bib-count">(4)</span></summary>
+    <summary>Marco de adopción y estrategia (Microsoft Cloud Adoption Framework) <span class="bib-count">(2)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier">McKinsey &amp; Company (14-06-2023). The economic potential of generative AI: the next productivity frontier. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Estimaciones por industria y función, incluida la banca. Base de la sección 2.</p></li>
-  <li><a href="https://www.bis.org/publ/arpdf/ar2024e3.htm">BIS (30-06-2024). Annual Economic Report 2024, capítulo III: Artificial intelligence and the economy: implications for central banks. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Oportunidades y riesgos de la IA en el sector financiero. Base de la sección 2.</p></li>
-  <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI. AI Index Report 2026. Inglés.</a><p>Datos sobre adopción, inversión, capacidades de agentes e incidentes. Complementa la sección 2.</p></li>
-  <li><a href="https://evidentinsights.com/ai-index">Evident. Evident AI Index for Banks (quinta edición, octubre de 2026). Inglés.</a><p>Ranking de madurez en IA de grandes bancos y su metodología. Complementa la sección 3.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan">Plan for AI adoption</a><p>Casos de uso priorizados por valor y factibilidad, evaluación de madurez, PoC con criterios de éxito, lecciones documentadas</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy">Azure adoption strategy</a><p>Medidas de éxito atadas a motivaciones de negocio, línea base por medida, dueño y revisión periódica; «no medir solo el costo: ponerlo junto al valor»</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Casos <span class="bib-count">(3)</span></summary>
+    <summary>Evidencia de impacto y costos de gobernanza (AWS Reimagine Report on AI) <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Asistente interno con evaluaciones y regresión diaria. Base de la sección 3.</p></li>
-  <li><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">Klarna (27-02-2024). Klarna AI assistant handles two-thirds of customer service chats in its first month. Inglés.</a><p>Las cifras del lanzamiento según la empresa. Base de la sección 3.</p></li>
-  <li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. El cambio de 2025 y la reflexión sobre costo y calidad. Base de la sección 3.</p></li>
+  <li><a href="https://aws.amazon.com/blogs/enterprise-strategy/announcing-the-new-aws-reimagine-report-on-ai/">Announcing the new AWS Reimagine Report on AI (24-09-2026)</a><p>Cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado; el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato; muchas organizaciones arreglan la IA en vez del proceso que la rodea</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Trabajo y productividad <span class="bib-count">(3)</span></summary>
+    <summary>Evidencia de productividad en soporte (Brynjolfsson, Li y Raymond) <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">World Economic Forum (7-01-2025). The Future of Jobs Report 2025. Inglés.</a><p>Proyecciones de empleos y habilidades 2025-2030. Base de la sección 5.2.</p></li>
-  <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321">Dell&#39;Acqua, F. et al. (2023). Navigating the Jagged Technological Frontier. SSRN 4573321. Inglés.</a><p>Repaso de la semana 4: el beneficio depende de la tarea. Complementa la sección 2.</p></li>
-  <li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html">Government Digital Service (2-06-2025). Microsoft 365 Copilot Experiment: Cross-Government Findings Report. Inglés.</a><p>Repaso de la semana 4: adopción y ahorro declarado. Complementa la sección 5.1.</p></li>
+  <li><a href="https://arxiv.org/abs/2304.11771">Generative AI at Work, Quarterly Journal of Economics 140(2), 2025, doi 10.1093/qje/qjae044</a><p>+15 % de productividad promedio en soporte al cliente (problemas resueltos por hora), mayor en personas menos experimentadas</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Costos <span class="bib-count">(2)</span></summary>
+    <summary>Modelo de adopción (Prosci) <span class="bib-count">(1)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic. Pricing. Claude Platform Docs. Inglés.</a><p>Repaso de la semana 14 para estimar costo por uso. Complementa la sección 4.2.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Learn. Standard harness licensing (Copilot Studio). Inglés.</a><p>Copilot Credits y modelos de pago para agentes corporativos. Complementa la sección 4.2.</p></li>
+  <li><a href="https://www.prosci.com/methodology/adkar">ADKAR methodology</a><p>Awareness, Desire, Knowledge, Ability, Reinforcement (conciencia, deseo, conocimiento, capacidad, refuerzo)</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Regulación chilena de datos personales <span class="bib-count">(2)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley 21.719 texto consolidado en Biblioteca del Congreso Nacional</a><p>Versión consolidada: indica vigencia el 15-10-2027; confirmar en la BCN</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en Diario Oficial (23-11-2026)</a><p>Modificó el artículo primero transitorio de la Ley 21.719</p></li>
       </ul>
     </div>
   </details>
@@ -496,20 +1143,21 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Línea base</li>
-            <li>Piloto</li>
-            <li>Costos y resultados</li>
-            <li>Decisión de continuidad</li>
+            <li>El caso de negocio une línea base, beneficios, conversión a caja y costos totales.</li>
+            <li>La cascada de valor muestra cómo un beneficio operativo llega a impacto financiero.</li>
+            <li>El costo por consulta desglosa tokens de entrada y salida, licencias y costos ocultos.</li>
+            <li>La adopción se mide con ADKAR: conciencia, deseo, conocimiento, capacidad y refuerzo.</li>
+            <li>El entregable es un caso de negocio de una página listo para decisión go / no-go.</li>
           </ol>
         </section>
 <section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>Una gerencia ficticia prueba un asistente para resumir solicitudes. Mide minutos totales, omisiones graves y proporción de resúmenes aceptados. El beneficio se calcula sobre casos válidos, incorporando la corrección.</p>
+          <h2>Banca y reclamos</h2>
+          <p>Banco Andino (ficticio) evalúa un asistente de IA generativa para su equipo de atención de reclamos: 120 ejecutivos, 40.000 consultas al mes. La ejecutiva ficticia Camila Rojas lidera la propuesta. Todo número del caso es ilustrativo y rotulado como tal.</p>
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>Declara los supuestos decisivos y prueba qué pasa con menor adopción, mayor costo o mayor carga de revisión.</p>
+          <p>Un caso de negocio no es una lista de costos: es valor menos costo, con línea base, supuestos explícitos y criterio de decisión. Mide la adopción con ADKAR, no solo con «usuarios activos». Consulta la fecha de entrada en vigencia de la Ley 21.719 en la Biblioteca del Congreso Nacional (BCN). Los precios de tokens y licencias son parámetros ilustrativos ficticios; léelos en la página del proveedor el día del cálculo.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="18">
   <h2 id="ciclo-heading">Seguimiento de la semana 18</h2>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "items": [
     {
       "type": "week",
@@ -7318,7 +7318,7 @@
       "week": "18",
       "weekTitle": "Estrategia",
       "title": "Caso de negocio, costos y adopción",
-      "snippet": "Caso de negocio de una iniciativa con IA: valor, costos por uso, adopción, casos reales de banca y mercado laboral · Caso de negocio, costos por uso, adopción, casos reales de banca, mercado laboral",
+      "snippet": "Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada · Caso de negocio, costos por uso, adopción, casos reales de banca, mercado laboral",
       "url": "semana-18.html"
     },
     {
@@ -7326,183 +7326,431 @@
       "week": "18",
       "weekTitle": "Estrategia",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana mira todo el programa desde tu rol: no cómo se construye una solución de IA, sino cómo se justifica, se prioriza y se adopta. Es la semana más cercana a tus fichas pre-FUID y comités de priorización, y prepara el caso de negocio del proyecto final.",
+      "snippet": "En las semanas 14 a 16 construiste y probaste un agente prototipo en Copilot Studio con conocimiento, temas y el panel de prueba. Ahora das el paso que transforma el prototipo en una propuesta de inversión: armarás el caso de negocio. El caso de negocio responde a tres preguntas que la dirección exige antes de aprobar un piloto: ¿cuál es la línea base actual?, ¿qué beneficio operativo se espera y cómo se convierte en caja?, y ¿cuál es el costo total de propiedad por consulta, incluyendo licencias, tokens y costos ocultos? A eso se suma un plan de adopción medible con ADKAR (conciencia, deseo, conocimiento, capacidad y refuerzo) y un entregable de una página listo para una decisión go / no-go.",
       "url": "semana-18.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "2. El potencial y la evidencia",
-      "snippet": "Las cifras de potencial son grandes y conviene leerlas como lo que son: estimaciones de lo que podría ocurrir, no resultados.",
+      "title": "1.1 Qué cambia esta semana",
+      "snippet": "En las semanas 14 a 16 construiste y probaste un agente prototipo en Copilot Studio con conocimiento, temas y el panel de prueba. Ahora das el paso que transforma el prototipo en una propuesta de inversión: armarás el caso de negocio. El caso de negocio responde a tres preguntas que la dirección exige antes de aprobar un piloto: ¿cuál es la línea base actual?, ¿qué beneficio operativo se espera y cómo se convierte en caja?, y ¿cuál es el costo total de propiedad por consulta, incluyendo licencias, tokens y costos ocultos? A eso se suma un plan de adopción medible con ADKAR (conciencia, deseo, conocimiento, capacidad y refuerzo) y un entregable de una página listo para una decisión go / no-go.",
+      "url": "semana-18.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "1.2 Reglas del curso y de las fuentes",
+      "snippet": "1. Cómo usar este apunte",
+      "url": "semana-18.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "2. Qué es un caso de negocio con IA",
+      "snippet": "Un caso de negocio con IA generativa no es una hoja de costos de licencias y tokens. Es una comparación estructurada entre un escenario sin la solución y un escenario con ella, donde la diferencia neta (valor menos costo) sostiene la decisión. El Microsoft Cloud Adoption Framework (CAF) «Plan for AI (artificial intelligence) adoption» establece que los casos de uso deben priorizarse por valor y factibilidad, evaluar la madurez de la organización y ejecutar pruebas de concepto con criterios de éxito claros, documentando lecciones. El CAF estrategia añade que las medidas de éxito deben atarse a motivaciones de negocio, con línea base por medida, dueño y revisión periódica, y advierte: «no medir solo el costo: ponerlo junto al valor».",
       "url": "semana-18.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "3. Casos reales de banca y servicios financieros",
-      "snippet": "Pregunta de control. ¿Qué métricas habría incluido en el caso de negocio de Klarna para evitar el retroceso de 2025?",
+      "title": "2.1 Más allá de la lista de costos",
+      "snippet": "Un caso de negocio con IA generativa no es una hoja de costos de licencias y tokens. Es una comparación estructurada entre un escenario sin la solución y un escenario con ella, donde la diferencia neta (valor menos costo) sostiene la decisión. El Microsoft Cloud Adoption Framework (CAF) «Plan for AI (artificial intelligence) adoption» establece que los casos de uso deben priorizarse por valor y factibilidad, evaluar la madurez de la organización y ejecutar pruebas de concepto con criterios de éxito claros, documentando lecciones. El CAF estrategia añade que las medidas de éxito deben atarse a motivaciones de negocio, con línea base por medida, dueño y revisión periódica, y advierte: «no medir solo el costo: ponerlo junto al valor».",
+      "url": "semana-18.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "2.2 Anatomía del caso de negocio de una página",
+      "snippet": "El entregable de esta semana es un caso de negocio de una página con seis bloques:",
+      "url": "semana-18.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "2.3 El caso guía: Banco Andino",
+      "snippet": "Banco Andino (ficticio) evalúa un asistente de IA generativa para su equipo de atención de reclamos: 120 ejecutivos, 40.000 consultas al mes. La ejecutiva ficticia Camila Rojas lidera la propuesta. La línea base actual: tiempo medio de resolución 12 minutos, tasa de recontacto 18 %, satisfacción declarada 6,2 / 10. El asistente se concibe como copiloto del ejecutivo: sugiere respuesta, cita la guía de reclamos, calcula montos y prepara el resumen; el ejecutivo valida y envía. Todo número del caso es ilustrativo y rotulado como tal.",
+      "url": "semana-18.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3. Valor: línea base, beneficios y su conversión a caja",
+      "snippet": "La línea base es la fotografía del indicador operativo antes de la intervención. Debe ser medible, fechada y trazable a su fuente. Para un equipo de reclamos, los indicadores típicos son:",
       "url": "semana-18.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "4. El caso de negocio",
-      "snippet": "El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:",
+      "title": "3.1 Línea base: qué medir y cómo",
+      "snippet": "La línea base es la fotografía del indicador operativo antes de la intervención. Debe ser medible, fechada y trazable a su fuente. Para un equipo de reclamos, los indicadores típicos son:",
+      "url": "semana-18.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3.2 Beneficio operativo: qué dice la evidencia verificada",
+      "snippet": "El beneficio operativo es el cambio esperado en el indicador. Solo puedes afirmar lo que la evidencia verificada soporta:",
+      "url": "semana-18.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3.3 Conversión a caja: de indicador a impacto financiero",
+      "snippet": "La conversión a caja traduce el delta operacional a ahorro, ingreso o evitación de costo en moneda. Es el paso que el AWS Reimagine señala que muchas organizaciones no hacen. La fórmula genérica:",
+      "url": "semana-18.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3.4 Cascada de valor: el diagrama que une todo",
+      "snippet": "La cascada de valor es el diagrama que muestra el encadenamiento: línea base → beneficio operativo → conversión → impacto financiero. Cada escalón lleva su supuesto explícito y su fuente o etiqueta de «supuesto ilustrativo». El diagrama obliga a visibilizar dónde hay evidencia verificada y dónde hay hipótesis.",
+      "url": "semana-18.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "3.5 Ejercicio: tu cascada de valor",
+      "snippet": "Construye la cascada de valor de tu caso (reclamos u otro). Entrega: (1) indicadores de línea base con período y fuente, (2) beneficio operativo por indicador con fuente o etiqueta «supuesto ilustrativo», (3) fórmula de conversión a caja con parámetros ilustrativos ficticios, (4) impacto financiero mensual y anual, (5) lista de supuestos clasificados por riesgo (valor, costo, adopción, regulación). Usa el archivo de datos `scripts/labs-engine/datos-s18/cascada-valor.csv` como plantilla.",
+      "url": "semana-18.html#capitulo-3-5"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4. Costos: por uso, licencias y costos ocultos",
+      "snippet": "El costo por consulta es la unidad económica que permite comparar el gasto marginal de la IA con el valor marginal que genera. La estructura básica, documentada conceptualmente en la especificación, es:",
       "url": "semana-18.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "4.1 Estructura",
-      "snippet": "Problema y dolor medido. Situación actual con cifras: tiempo, volumen, errores, reclamos. Fuente y fecha de corte.",
+      "title": "4.1 Estructura del costo por consulta",
+      "snippet": "El costo por consulta es la unidad económica que permite comparar el gasto marginal de la IA con el valor marginal que genera. La estructura básica, documentada conceptualmente en la especificación, es:",
       "url": "semana-18.html#capitulo-4-1"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "4.2 Costo total, no solo tokens",
-      "snippet": "El costo del modelo suele ser la parte menor. En la semana 14 viste que mil consultas diarias en un modelo pequeño cuestan menos de un dólar al día. Lo que pesa está en otro lado:",
+      "title": "4.2 Parámetros ilustrativos ficticios para Banco Andino",
+      "snippet": "Para el caso guía (ilustrativo), se definen los siguientes parámetros ilustrativos ficticios. No son precios reales. Deben leerse en la página del proveedor el día del cálculo.",
       "url": "semana-18.html#capitulo-4-2"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "5. Adopción y trabajo",
-      "snippet": "Una herramienta disponible no es una herramienta adoptada. El piloto del gobierno británico (semana 4) mostró que la utilidad variaba por profesión y que las personas con menos familiaridad con IA obtenían menos beneficio. El caso de Morgan Stanley muestra el camino contrario: evaluación previa, casos de uso concretos y uso medido.",
+      "title": "4.3 Costos ocultos: lo que el AWS Reimagine llama «costo de decidir, financiar, gobernar y aprobar»",
+      "snippet": "El informe AWS Reimagine (24-09-2026) advierte: «el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato». Esos son costos ocultos que no aparecen en la factura de tokens ni de licencias, pero que determinan el TCO real:",
+      "url": "semana-18.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4.4 Laboratorio de costo por consulta",
+      "snippet": "Ejecuta la calculadora con los parámetros de tu caso. Entradas: tokens entrada, tokens salida, precios entrada/salida (parámetros ilustrativos ficticios, con advertencia), licencia mensual por usuario, consultas por usuario/mes, costos ocultos por consulta, tipo de cambio. Salidas: costo por consulta en USD y CLP, desglose por componente, sensibilidad a ±20 % en tokens y precios. Usa el archivo `scripts/labs-engine/datos-s18/costo-consulta.csv` como plantilla. Registra todos los supuestos y sus fuentes (o etiqueta «parámetro ilustrativo ficticio»).",
+      "url": "semana-18.html#capitulo-4-4"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "4.5 Costo total mensual y punto de quiebre",
+      "snippet": "El costo total mensual = costo por consulta × consultas mensuales. Para Banco Andino (ilustrativo):",
+      "url": "semana-18.html#capitulo-4-5"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "5. Adopción: por qué se usa o no se usa",
+      "snippet": "La adopción de una herramienta de inteligencia artificial generativa (IAG) no se mide con la proporción de licencias asignadas ni con el recuento de «usuarios activos» en un panel de administración. Esas métricas cuentan accesos, no uso sostenido ni integración a la rutina de trabajo. El modelo ADKAR de Prosci —Awareness (conciencia), Desire (deseo), Knowledge (conocimiento), Ability (capacidad), Reinforcement (refuerzo)— da una estructura para medir la adopción como cambio de comportamiento y no como mera disponibilidad técnica. Cada dimensión tiene un hito observable y un dueño, y el avance en una no garantiza el avance en la siguiente.",
       "url": "semana-18.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "5.1 Adopción",
-      "snippet": "Una herramienta disponible no es una herramienta adoptada. El piloto del gobierno británico (semana 4) mostró que la utilidad variaba por profesión y que las personas con menos familiaridad con IA obtenían menos beneficio. El caso de Morgan Stanley muestra el camino contrario: evaluación previa, casos de uso concretos y uso medido.",
+      "title": "5.1 El modelo ADKAR y por qué «usuarios activos» no basta",
+      "snippet": "La adopción de una herramienta de inteligencia artificial generativa (IAG) no se mide con la proporción de licencias asignadas ni con el recuento de «usuarios activos» en un panel de administración. Esas métricas cuentan accesos, no uso sostenido ni integración a la rutina de trabajo. El modelo ADKAR de Prosci —Awareness (conciencia), Desire (deseo), Knowledge (conocimiento), Ability (capacidad), Reinforcement (refuerzo)— da una estructura para medir la adopción como cambio de comportamiento y no como mera disponibilidad técnica. Cada dimensión tiene un hito observable y un dueño, y el avance en una no garantiza el avance en la siguiente.",
       "url": "semana-18.html#capitulo-5-1"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "5.2 Mercado laboral",
-      "snippet": "El Foro Económico Mundial proyectó en enero de 2025 que entre 2025 y 2030 se crearían unos 170 millones de empleos y se desplazarían unos 92 millones, con un saldo neto de 78 millones; que cerca del 39% de las habilidades actuales cambiará; y que IA y datos es la habilidad de más rápido crecimiento. El Banco de Pagos Internacionales y el FMI advierten además que los efectos se distribuyen de forma desigual.",
+      "title": "5.2 Barreras frecuentes en banca y cómo abordarlas",
+      "snippet": "La evidencia del informe AWS Reimagine (24-09-2026) identifica tres barreras que explican por qué cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado:",
       "url": "semana-18.html#capitulo-5-2"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "title": "5.3 Medir la adopción en el piloto: indicadores y cadencia",
+      "snippet": "Para que ADKAR sea operativa, cada dimensión necesita indicadores principales (leading) que anticipen el resultado e indicadores rezagados (lagging) que lo confirmen. La cadencia de medición debe coincidir con los hitos de la tabla 8.",
+      "url": "semana-18.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "6. Casos reales de banca y evidencia (solo lo verificado)",
+      "snippet": "Este capítulo presenta solo las cifras y hallazgos que se pudieron verificar en su fuente el 08-12-2026. Las cifras de otros bancos, de organismos internacionales y de otros estudios no se pudieron verificar y no se usan como hecho aquí. Si las encuentras en otro documento, trátalas como «no verificadas» hasta abrir la fuente.",
       "url": "semana-18.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.1 Qué dice la evidencia verificada y qué no se puede afirmar",
+      "snippet": "Este capítulo presenta solo las cifras y hallazgos que se pudieron verificar en su fuente el 08-12-2026. Las cifras de otros bancos, de organismos internacionales y de otros estudios no se pudieron verificar y no se usan como hecho aquí. Si las encuentras en otro documento, trátalas como «no verificadas» hasta abrir la fuente.",
+      "url": "semana-18.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "6.2 Cómo leer una cifra de adopción declarada por un banco",
+      "snippet": "Cuando un banco publica una cifra de adopción o de tiempo de respuesta, suele provenir de comunicados de la propia empresa, no de auditorías independientes ni de publicaciones académicas revisadas por pares. Eso no la invalida, pero exige leerla con las siguientes advertencias:",
+      "url": "semana-18.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "6.3 Qué mostró Brynjolfsson et al. y qué no mostró",
+      "snippet": "El estudio de Brynjolfsson, Li y Raymond (2025) examinó el despliegue de un asistente de IAG para 5.179 agentes de soporte al cliente en una empresa de software (no banca). Hallazgos clave:",
+      "url": "semana-18.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "6.4 La advertencia del AWS Reimagine: eficiencia ≠ impacto de negocio",
+      "snippet": "El informe AWS Reimagine (24-09-2026) es la contrapartida necesaria al entusiasmo por las ganancias de productividad. Tres hallazgos que deben estar en tu caso de negocio:",
+      "url": "semana-18.html#capitulo-6-4"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "7. Mercado laboral y regulación (exposición ≠ despido; Ley 21.719)",
+      "snippet": "La exposición laboral a la IAG es el grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA generativa. Es una medida de superposición técnica entre lo que el modelo hace bien (resumir, clasificar, redactar, codificar, extraer) y lo que el puesto requiere. No equivale a pérdida de empleo, ni a probabilidad de despido, ni a reducción neta de plantilla. La especificación lo establece como principio conceptual: «exposición laboral ≠ pérdida de empleo».",
       "url": "semana-18.html#capitulo-7"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "7.1 Exposición laboral: qué significa y qué no significa",
+      "snippet": "La exposición laboral a la IAG es el grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA generativa. Es una medida de superposición técnica entre lo que el modelo hace bien (resumir, clasificar, redactar, codificar, extraer) y lo que el puesto requiere. No equivale a pérdida de empleo, ni a probabilidad de despido, ni a reducción neta de plantilla. La especificación lo establece como principio conceptual: «exposición laboral ≠ pérdida de empleo».",
+      "url": "semana-18.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "7.2 Ley 21.719: protección de datos personales y el caso de negocio",
+      "snippet": "La Ley 21.719 (ley chilena de protección de datos personales) introduce obligaciones que afectan directamente el diseño, la operación y el costo de un asistente de IAG que procesa datos de clientes: minimización, finalidad, consentimiento o base legal, derechos del titular (acceso, rectificación, supresión, portabilidad, oposición), responsabilidad demostrada (accountability), notificación de brechas, transferencias internacionales, y diseño con privacidad (privacy by design).",
+      "url": "semana-18.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "8. Entregable · Caso de negocio de una página",
+      "snippet": "El caso de negocio de una página es el artefacto que presenta la dirección para decidir go / no-go. Condensa los seis bloques del capítulo 2.2 en un formato que se lee en 3 minutos y se discute en 15. La plantilla ilustrativa para Banco Andino:",
+      "url": "semana-18.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "8.1 Estructura y plantilla del entregable",
+      "snippet": "El caso de negocio de una página es el artefacto que presenta la dirección para decidir go / no-go. Condensa los seis bloques del capítulo 2.2 en un formato que se lee en 3 minutos y se discute en 15. La plantilla ilustrativa para Banco Andino:",
+      "url": "semana-18.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "8.2 Laboratorio de supuestos frágiles",
+      "snippet": "El laboratorio `supuestos-s18` pide clasificar cada supuesto del caso de negocio por tipo de riesgo (valor, costo, adopción, regulación) y asignar probabilidad e impacto para priorizar la mitigación. Los supuestos del caso ilustrativo:",
+      "url": "semana-18.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "8.3 Laboratorio de escenarios go / no-go",
+      "snippet": "El laboratorio `decision-golnogo-s18` construye tres escenarios (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es go / ajustar / no-go con condiciones.",
+      "url": "semana-18.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "9. Cierre de la semana",
+      "snippet": "Esta semana completaste la estructura del caso de negocio con IAG: línea base medida, beneficio operativo anclado en evidencia verificada (Brynjolfsson et al. 2025, AWS Reimagine 2026), conversión a caja con parámetros ilustrativos, costo total por consulta (tokens, licencias, costos ocultos), adopción medida con ADKAR (no «usuarios activos»), supuestos clasificados por riesgo y criterio go / no-go con umbrales numéricos. El entregable de una página (capítulo 8) es la síntesis que la dirección evalúa.",
+      "url": "semana-18.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "9.1 Repaso y continuidad",
+      "snippet": "Esta semana completaste la estructura del caso de negocio con IAG: línea base medida, beneficio operativo anclado en evidencia verificada (Brynjolfsson et al. 2025, AWS Reimagine 2026), conversión a caja con parámetros ilustrativos, costo total por consulta (tokens, licencias, costos ocultos), adopción medida con ADKAR (no «usuarios activos»), supuestos clasificados por riesgo y criterio go / no-go con umbrales numéricos. El entregable de una página (capítulo 8) es la síntesis que la dirección evalúa.",
+      "url": "semana-18.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "9.2 Examen de bloque",
+      "snippet": "Examen de bloque en la semana 19. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.",
+      "url": "semana-18.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-18.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
       "title": "Caso de negocio",
-      "snippet": "Argumento estructurado para decidir una inversión",
+      "snippet": "Documento que justifica una inversión comparando sus costos totales con el valor esperado, usando una línea de base medible.",
       "url": "semana-18.html#glosario-1-caso-de-negocio"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Línea base",
-      "snippet": "Medición de la situación actual antes de la iniciativa",
-      "url": "semana-18.html#glosario-2-linea-base"
+      "title": "Línea de base",
+      "snippet": "Medición actual del indicador que se quiere mejorar (tiempo, costo, errores, NPS) antes de la intervención.",
+      "url": "semana-18.html#glosario-2-linea-de-base"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Costo total",
-      "snippet": "Todos los costos de construir, operar, gobernar y adoptar una solución",
-      "url": "semana-18.html#glosario-3-costo-total"
+      "title": "Valor de negocio",
+      "snippet": "Beneficio expresado en términos monetarios o de indicadores estratégicos atados a motivaciones de la organización.",
+      "url": "semana-18.html#glosario-3-valor-de-negocio"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Costo por uso",
-      "snippet": "Costo variable que crece con el volumen de consultas",
-      "url": "semana-18.html#glosario-4-costo-por-uso"
+      "title": "Retorno de la inversión (ROI)",
+      "snippet": "(Valor neto del beneficio − Costo total de la iniciativa) / Costo total de la iniciativa, en un horizonte definido.",
+      "url": "semana-18.html#glosario-4-retorno-de-la-inversion-roi"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Piloto",
-      "snippet": "Prueba acotada con usuarios reales para aprender antes de escalar",
-      "url": "semana-18.html#glosario-5-piloto"
+      "title": "Costo por consulta",
+      "snippet": "(Tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000; varía con caché y procesamiento por lotes.",
+      "url": "semana-18.html#glosario-5-costo-por-consulta"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Criterio de escalamiento",
-      "snippet": "Condición medible para ampliar o detener una iniciativa",
-      "url": "semana-18.html#glosario-6-criterio-de-escalamiento"
+      "title": "Costos ocultos",
+      "snippet": "Gobernanza, aprobaciones, finanzas, seguridad, curaduría de conocimiento, gestión de cambios y medición continua.",
+      "url": "semana-18.html#glosario-6-costos-ocultos"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Gestión del cambio",
-      "snippet": "Acciones para que las personas adopten una nueva forma de trabajar",
-      "url": "semana-18.html#glosario-7-gestion-del-cambio"
+      "title": "Adopción",
+      "snippet": "Proporción de personas objetivo que usan la herramienta de forma sostenida y la integran a su rutina de trabajo.",
+      "url": "semana-18.html#glosario-7-adopcion"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Concentración de proveedores",
-      "snippet": "Dependencia de pocos proveedores de modelos",
-      "url": "semana-18.html#glosario-8-concentracion-de-proveedores"
+      "title": "ADKAR",
+      "snippet": "Modelo de cambio con cinco hitos: Awareness (conciencia), Desire (deseo), Knowledge (conocimiento), Ability (capacidad), Reinforcement (refuerzo).",
+      "url": "semana-18.html#glosario-8-adkar"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Madurez en IA",
-      "snippet": "Capacidad de una organización para usar IA de forma sistemática y responsable",
-      "url": "semana-18.html#glosario-9-madurez-en-ia"
+      "title": "Exposición laboral",
+      "snippet": "Grado en que las tareas de un puesto pueden ser realizadas o asistidas por IA; no equivale a pérdida de empleo.",
+      "url": "semana-18.html#glosario-9-exposicion-laboral"
     },
     {
       "type": "glossary",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "Reconversión",
-      "snippet": "Desarrollo de nuevas habilidades para tareas que cambian",
-      "url": "semana-18.html#glosario-10-reconversion"
+      "title": "Ley 21.719",
+      "snippet": "Ley chilena de protección de datos personales; su entrada en vigencia se consulta en la Biblioteca del Congreso Nacional (BCN).",
+      "url": "semana-18.html#glosario-10-ley-21-719"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Caso guía (ficticio)",
+      "snippet": "Escenario ilustrativo (Banco Andino, 120 ejecutivos, 40.000 consultas/mes) para aplicar la metodología sin datos reales.",
+      "url": "semana-18.html#glosario-11-caso-guia-ficticio"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Umbral Go / No-Go",
+      "snippet": "Criterios numéricos predefinidos (ROI mínimo, adopción mínima, riesgo máximo) que deciden continuar, ajustar o detener.",
+      "url": "semana-18.html#glosario-12-umbral-go-no-go"
+    },
+    {
+      "type": "glossary",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Prueba de concepto (PoC)",
+      "snippet": "Ensayo acotado en entorno controlado con criterios de éxito claros y lecciones documentadas antes de escalar.",
+      "url": "semana-18.html#glosario-13-prueba-de-concepto-poc"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "8. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.",
       "url": "semana-18.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "18",
       "weekTitle": "Estrategia",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 18 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "12. Cómo usar este apunte con el tutor",
       "url": "semana-18.html#tutor"
     },
     {
@@ -7510,8 +7758,16 @@
       "week": "18",
       "weekTitle": "Estrategia",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Bibliografía y ruta de lectura",
       "url": "semana-18.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "18",
+      "weekTitle": "Estrategia",
+      "title": "Verificación de marcos, evidencia y normativa",
+      "snippet": "Microsoft Cloud Adoption Framework «Plan for AI adoption» prioriza casos por valor y factibilidad, evalúa madurez y exige PoC con criterios de éxito. Microsoft CAF estrategia ata medidas de éxito a motivaciones de negocio, exige línea base, dueño y revisión periódica. AWS Reimagine report (24-09-2026): cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio; el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato. Brynjolfsson, Li y Raymond, QJE 140(2), 2025: +15 % productividad promedio en soporte (problemas resueltos/hora), mayor en menos experimentados. Prosci ADKAR: Awareness, Desire, Knowledge, Ability, Reinforcement. Ley 21.719: la versión consolidada de la BCN indica la entrada en vigencia el 15-10-2027 (modificada por la Ley 21.855, 23-11-2026). Confirma la fecha en la BCN antes de planificar.",
+      "url": "semana-18.html#actualizacion-w18"
     },
     {
       "type": "week",

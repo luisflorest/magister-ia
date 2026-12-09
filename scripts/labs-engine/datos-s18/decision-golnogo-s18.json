@@ -1,0 +1,109 @@
+{
+  "id": "decision-golnogo-s18",
+  "type": "escenarios-eleccion",
+  "title": "Cuatro escenarios go/no-go",
+  "kicker": "Laboratorio interactivo · Decisión del caso de negocio",
+  "prompt": "Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.",
+  "scenarios": [
+    {
+      "id": "esc-valor-positivo",
+      "title": "Escenario 1 · Valor neto positivo",
+      "prompt": "La prueba de concepto muestra que cada consulta resuelta con el asistente ahorra 8 minutos (ilustrativo) y el costo total por consulta, incluidos uso, licencia y revisión humana, es menor que ese ahorro valorizado. ¿Qué decide el comité?",
+      "options": [
+        {
+          "id": "go-piloto",
+          "label": "Go: despliegue piloto con 20 ejecutivos y criterios de éxito medidos",
+          "explanation": "El valor supera el costo y la incertidumbre restante se controla con un piloto acotado, línea base y revisión periódica."
+        },
+        {
+          "id": "go-total",
+          "label": "Go: despliegue inmediato a los 120 ejecutivos",
+          "explanation": "La adopción no está probada. Saltar directo a todos ignora las etapas ADKAR y amplifica cualquier defecto."
+        },
+        {
+          "id": "nogo-costo",
+          "label": "No-go porque cualquier costo de IA es inaceptable",
+          "explanation": "La regla no es «sin costo», sino «costo junto al valor». Un costo menor que el valor generado puede ser razonable."
+        }
+      ],
+      "correct": [
+        "go-piloto"
+      ]
+    },
+    {
+      "id": "esc-volumen-bajo",
+      "title": "Escenario 2 · Volumen insuficiente",
+      "prompt": "El volumen real de consultas de reclamos baja a 5.000 al mes (ilustrativo). El costo fijo de licencias y gobernanza no baja. ¿Qué decide el comité?",
+      "options": [
+        {
+          "id": "nogo-recalcular",
+          "label": "No-go por ahora: recalcula el caso con el volumen real y reevalúa",
+          "explanation": "Con menos volumen, el ahorro no alcanza a cubrir el costo fijo. El caso debe rehacerse con la línea base real, no con el supuesto inicial."
+        },
+        {
+          "id": "go-igual",
+          "label": "Go igualmente, porque la proyección inicial era positiva",
+          "explanation": "Decidir con un supuesto de volumen descartado por los datos reales es un error de caso de negocio."
+        },
+        {
+          "id": "go-sin-licencia",
+          "label": "Go, pero sin pagar licencias para bajar el costo",
+          "explanation": "Usar herramientas fuera de la licencia corporativa vulnera la gobernanza y no es una opción válida."
+        }
+      ],
+      "correct": [
+        "nogo-recalcular"
+      ]
+    },
+    {
+      "id": "esc-adopcion-baja",
+      "title": "Escenario 3 · Adopción estancada",
+      "prompt": "Tras dos meses, solo el 20 % de los ejecutivos usa el asistente cada semana (ilustrativo). Los usuarios activos sí ahorran tiempo. ¿Qué decide el comité?",
+      "options": [
+        {
+          "id": "refuerzo-adkar",
+          "label": "No abandona: aplica las etapas ADKAR pendientes (conocimiento, capacidad, refuerzo) y mide de nuevo",
+          "explanation": "La adopción baja se trabaja con las etapas ADKAR, no se declara fracaso. Mide causas antes de decidir."
+        },
+        {
+          "id": "nogo-adopcion",
+          "label": "No-go definitivo porque la adopción no llegó al 100 %",
+          "explanation": "Ningún despliegue llega al 100 % de uso semanal. El criterio es el valor neto con adopción medida, no un porcentaje mágico."
+        },
+        {
+          "id": "go-obligar",
+          "label": "Obliga a todos a usarlo sin cambiar nada",
+          "explanation": "Forzar el uso sin atender barreras no resuelve las causas de la baja adopción y puede generar rechazo."
+        }
+      ],
+      "correct": [
+        "refuerzo-adkar"
+      ]
+    },
+    {
+      "id": "esc-costo-oculto",
+      "title": "Escenario 4 · Costo oculto dominante",
+      "prompt": "El costo por tokens es bajo (ilustrativo), pero la revisión humana de cada respuesta elevó el costo total por consulta por sobre el valor de la hora ahorrada. ¿Qué decide el comité?",
+      "options": [
+        {
+          "id": "nogo-ajustar",
+          "label": "No-go en la forma actual: rediseña el proceso para bajar la revisión humana o elige otro caso de uso",
+          "explanation": "Cuando el costo de gobernar supera el valor, conviene arreglar el proceso que rodea a la IA o elegir otro caso de uso priorizado por valor y factibilidad."
+        },
+        {
+          "id": "go-barato",
+          "label": "Go porque construir y usar tokens es barato",
+          "explanation": "El costo de tokens barato no compensa si decidir, gobernar y revisar cuesta más que el valor generado."
+        },
+        {
+          "id": "go-sin-revision",
+          "label": "Go y elimina la revisión humana para que cierre la cifra",
+          "explanation": "Quitar controles para que el número cierre es justo lo que el caso de negocio debe evitar."
+        }
+      ],
+      "correct": [
+        "nogo-ajustar"
+      ]
+    }
+  ]
+}

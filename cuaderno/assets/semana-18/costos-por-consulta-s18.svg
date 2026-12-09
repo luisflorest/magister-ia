@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="s18-costos-title s18-costos-desc">
+  <title id="s18-costos-title">Estructura del costo por consulta</title>
+  <desc id="s18-costos-desc">El costo por consulta suma tokens de entrada, tokens de salida, el efecto de la caché y la revisión humana. Los precios son parámetros ilustrativos que deben leerse en la página del proveedor el día del cálculo.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 21px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 39px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .teal { fill: #09524e; }
+      .rust { fill: #8c3a12; }
+      .light { fill: #7de2d8; }
+      .light-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="s18-costos-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="500" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 18 · COSTOS POR CONSULTA</text>
+  <text x="44" y="103" class="heading">Entrada + salida + caché + revisión</text>
+
+  <path class="track" d="M 224 220 H 256" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 224 300 H 256" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 460 220 H 492" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 460 300 H 492" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 676 260 H 708" marker-end="url(#s18-costos-next)"/>
+
+  <rect x="44" y="168" width="176" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="62" y="204" class="label teal">Tokens de entrada</text>
+  <text x="62" y="232" class="sub">2.500 prom. × $2,50/M</text>
+  <text x="62" y="256" class="sub">ilustrativos</text>
+
+  <rect x="44" y="248" width="176" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="62" y="284" class="label teal">Tokens de salida</text>
+  <text x="62" y="312" class="sub">800 prom. × $10/M</text>
+  <text x="62" y="336" class="sub">ilustrativos</text>
+
+  <rect x="262" y="168" width="194" height="104" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="280" y="204" class="label">Caché</text>
+  <text x="280" y="232" class="sub">factor 0,6 ilustrativo</text>
+  <text x="280" y="256" class="sub">reduce entrada repetida</text>
+
+  <rect x="262" y="248" width="194" height="104" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="280" y="284" class="label rust">Revisión humana</text>
+  <text x="280" y="312" class="sub">4.000 × 6 min/mes</text>
+  <text x="280" y="336" class="sub">costo oculto, ilustrativo</text>
+
+  <rect x="498" y="200" width="174" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="516" y="240" class="label">Suma</text>
+  <text x="516" y="268" class="sub">(entrada × precio +</text>
+  <text x="516" y="292" class="sub">salida × precio) / 1.000.000</text>
+
+  <rect x="714" y="200" width="162" height="120" rx="14" fill="#142236"/>
+  <text x="732" y="240" class="label light">Costo por</text>
+  <text x="732" y="266" class="label light">consulta</text>
+  <text x="732" y="294" class="sub light-sub">0,01425 USD</text>
+  <text x="732" y="314" class="sub light-sub">ilustrativo</text>
+
+  <path d="M 44 396 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="428" class="sub">Fórmula: (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000.</text>
+  <text x="44" y="458" class="sub">La caché y el procesamiento por lotes cambian el precio. Lee los precios vigentes en la página del proveedor el día del cálculo.</text>
+</svg>

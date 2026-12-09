@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-labelledby="s18-adkar-title s18-adkar-desc">
+  <title id="s18-adkar-title">Adopción con el modelo ADKAR</title>
+  <desc id="s18-adkar-desc">Las cinco etapas de ADKAR de Prosci: conciencia, deseo, conocimiento, capacidad y refuerzo. Cada etapa tiene una pregunta de diagnóstico para el equipo del caso ficticio.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 21px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 39px Georgia, "Times New Roman", serif; }
+      .etapa { font-size: 24px; }
+      .en { font-size: 16px; font-weight: 400; fill: #09524e; letter-spacing: .06em; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .num { font: 700 26px Georgia, "Times New Roman", serif; fill: #fffdf8; }
+    </style>
+    <marker id="s18-adkar-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 18 · ADOPCIÓN (PROSCI ADKAR)</text>
+  <text x="44" y="103" class="heading">Cinco etapas para que se use</text>
+
+  <path class="track" d="M 200 250 H 216" marker-end="url(#s18-adkar-next)"/>
+  <path class="track" d="M 368 250 H 384" marker-end="url(#s18-adkar-next)"/>
+  <path class="track" d="M 536 250 H 552" marker-end="url(#s18-adkar-next)"/>
+  <path class="track" d="M 704 250 H 720" marker-end="url(#s18-adkar-next)"/>
+
+  <circle cx="66" cy="250" r="18" fill="#0d736f"/>
+  <text x="58" y="259" class="num">1</text>
+  <rect x="44" y="286" width="150" height="118" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="60" y="322" class="etapa">Conciencia</text>
+  <text x="60" y="344" class="en">AWARENESS</text>
+  <text x="60" y="372" class="sub">¿Saben que existe</text>
+  <text x="60" y="394" class="sub">y para qué sirve?</text>
+
+  <circle cx="234" cy="250" r="18" fill="#0d736f"/>
+  <text x="226" y="259" class="num">2</text>
+  <rect x="212" y="286" width="150" height="118" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="228" y="322" class="etapa">Deseo</text>
+  <text x="228" y="344" class="en">DESIRE</text>
+  <text x="228" y="372" class="sub">¿Quieren usarlo</text>
+  <text x="228" y="394" class="sub">cada semana?</text>
+
+  <circle cx="402" cy="250" r="18" fill="#0d736f"/>
+  <text x="394" y="259" class="num">3</text>
+  <rect x="380" y="286" width="150" height="118" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="396" y="322" class="etapa">Conocimiento</text>
+  <text x="396" y="344" class="en">KNOWLEDGE</text>
+  <text x="396" y="372" class="sub">¿Saben cómo</text>
+  <text x="396" y="394" class="sub">operarlo?</text>
+
+  <circle cx="570" cy="250" r="18" fill="#0d736f"/>
+  <text x="562" y="259" class="num">4</text>
+  <rect x="548" y="286" width="150" height="118" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="564" y="322" class="etapa">Capacidad</text>
+  <text x="564" y="344" class="en">ABILITY</text>
+  <text x="564" y="372" class="sub">¿Pueden lograr</text>
+  <text x="564" y="394" class="sub">el resultado?</text>
+
+  <circle cx="738" cy="250" r="18" fill="#9e481a"/>
+  <text x="730" y="259" class="num">5</text>
+  <rect x="716" y="286" width="160" height="118" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="732" y="322" class="etapa">Refuerzo</text>
+  <text x="732" y="344" class="en">REINFORCEMENT</text>
+  <text x="732" y="372" class="sub">¿Se sostiene</text>
+  <text x="732" y="394" class="sub">en el tiempo?</text>
+
+  <path d="M 44 436 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="462" class="sub">Si una etapa falla, la adopción se estanca aunque la tecnología funcione. Mide el uso semanal real, no el acceso.</text>
+</svg>

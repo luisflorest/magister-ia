@@ -1,0 +1,216 @@
+{
+  "heroArt": {
+    "file": "hero-caso-negocio.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "El equipo de reclamos de Banco Andino evalúa un asistente de IA. La cascada de valor convierte la línea base en beneficios y estos en caja. Los costos por consulta se descomponen en tokens, licencias y gastos ocultos. La adopción sigue el modelo ADKAR."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "3.3": [
+      {
+        "type": "figure",
+        "file": "cascada-valor-s18",
+        "alt": "Cascada de valor: línea base (12 min, 18 % recontacto) → beneficio operativo (–15 % tiempo, –20 % recontacto) → conversión (horas liberadas × $/h, recontactos evitados × $/recontacto) → impacto financiero mensual $28,08 MM (ilustrativo).",
+        "caption": "La cascada de valor une la línea base operativa con el impacto financiero mensual. Cada flecha lleva un supuesto explícito."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "figure",
+        "file": "costos-por-consulta-s18",
+        "alt": "Desglose de costo por consulta: tokens entrada $0,00625, tokens salida $0,00800, licencia $0,09000, ocultos $0,01500, total $0,11925 (ilustrativo). Cada componente lleva su parámetro ilustrativo y la advertencia de leer el precio vigente.",
+        "caption": "El costo por consulta suma tokens, licencia y costos ocultos. Todos los precios son parámetros ilustrativos ficticios; deben leerse en la fuente oficial el día del cálculo."
+      }
+    ],
+    "4.4": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"costo-consulta-s18\" data-engine=\"mapeo-campos\" aria-labelledby=\"sim-costo-consulta-s18-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Costos por uso</span>\n  <h3 id=\"sim-costo-consulta-s18-title\">Costo por consulta del asistente (caso ficticio)</h3>\n  <p class=\"lab-prompt\">Escribe en cada campo la expresión que corresponde usando las claves del cuadro ficticio. Todos los valores son ilustrativos: antes de un cálculo real, lee los precios vigentes en la página del proveedor el día del cálculo.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"costo-consulta-s18\",\"type\":\"mapeo-campos\",\"title\":\"Costo por consulta del asistente (caso ficticio)\",\"kicker\":\"Laboratorio interactivo · Costos por uso\",\"prompt\":\"Escribe en cada campo la expresión que corresponde usando las claves del cuadro ficticio. Todos los valores son ilustrativos: antes de un cálculo real, lee los precios vigentes en la página del proveedor el día del cálculo.\",\"source\":{\"tokens_entrada_promedio\":2500,\"tokens_salida_promedio\":800,\"precio_entrada_por_millon_USD\":2.5,\"precio_salida_por_millon_USD\":10,\"consultas_por_mes\":40000,\"factor_cache\":0.6,\"revisiones_humanas_por_mes\":4000,\"minutos_por_revision\":6,\"costo_hora_ejecutivo_CLP\":18000,\"nota\":\"Todos los números son ficticios e ilustrativos.\"},\"fields\":[{\"id\":\"costo-por-consulta-uso\",\"label\":\"Costo de una consulta solo por tokens (entrada + salida), en USD ilustrativos.\",\"hint\":\"(tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000\",\"accepted\":[\"(tokens_entrada_promedio * precio_entrada_por_millon_USD + tokens_salida_promedio * precio_salida_por_millon_USD) / 1000000\",\"(2500 * 2.5 + 800 * 10) / 1000000\"],\"explanation\":\"Da 0,01425 USD por consulta (ilustrativo). La estructura es (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000; la caché y el procesamiento por lotes pueden cambiar el precio.\"},{\"id\":\"costo-mensual-uso\",\"label\":\"Costo mensual solo por uso de tokens, en USD ilustrativos.\",\"accepted\":[\"costo_por_consulta * consultas_por_mes\",\"0.01425 * 40000\",\"(tokens_entrada_promedio * precio_entrada_por_millon_USD + tokens_salida_promedio * precio_salida_por_millon_USD) / 1000000 * consultas_por_mes\"],\"explanation\":\"Da 570 USD al mes (ilustrativo): 0,01425 × 40.000 consultas. Multiplicas el costo por consulta por el volumen mensual.\"},{\"id\":\"aplica-cache\",\"label\":\"Escribe la clave que representa la reducción por caché de las entradas repetidas.\",\"accepted\":[\"factor_cache\",\"0.6\"],\"explanation\":\"factor_cache (0,6 ilustrativo) indica la fracción de entradas que la caché puede descontar. La caché cambia el precio efectivo de los tokens de entrada; no es gratis ni automática.\"},{\"id\":\"costo-revision-humana\",\"label\":\"Costo mensual de la revisión humana, en CLP ilustrativos.\",\"accepted\":[\"revisiones_humanas_por_mes * minutos_por_revision / 60 * costo_hora_ejecutivo_CLP\",\"4000 * 6 / 60 * 18000\"],\"explanation\":\"Da 7.200.000 CLP al mes (ilustrativo): 4.000 revisiones × 6 minutos = 400 horas × 18.000 CLP. La revisión humana es un costo oculto que no aparece en la factura del proveedor.\"},{\"id\":\"costo-total-mensual\",\"label\":\"Expresa el costo total mensual combinando uso de tokens (USD) y revisión humana (CLP), marcando cada moneda.\",\"accepted\":[\"570 USD + 7200000 CLP (ilustrativo)\",\"costo_mensual_uso USD + costo_revision_humana CLP\",\"570 USD de uso + 7.200.000 CLP de revisión\"],\"explanation\":\"Convierte a una sola moneda con el tipo de cambio del día antes de sumar. No mezcles monedas en una misma cifra (valores ilustrativos).\"},{\"id\":\"costo-por-consulta-total\",\"label\":\"Costo total por consulta: divide el costo mensual total por las consultas del mes.\",\"accepted\":[\"costo_total_mensual / consultas_por_mes\",\"(costo_mensual_uso + costo_revision_humana_convertido) / consultas_por_mes\"],\"explanation\":\"Convierte todo a una moneda, suma y divide entre 40.000 consultas. Así comparas el costo por consulta con el valor que entrega cada una (ilustrativo).\"}]}</script>\n</section>\n",
+        "headingId": "sim-costo-consulta-s18-title",
+        "label": "Calculadora de costo por consulta"
+      }
+    ],
+    "5.1": [
+      {
+        "type": "figure",
+        "file": "adopcion-adkar-s18",
+        "alt": "Embudo ADKAR: Conciencia 100 % mes 1 → Deseo 80 % mes 2 → Conocimiento 90 % mes 3 → Capacidad 85 % mes 4 → Refuerzo 95 % mes 6. Cada escalón muestra la caída natural si no hay intervención deliberada. Barras laterales indican dueño y evidencia de medición.",
+        "caption": "El modelo ADKAR transforma la adopción en hitos medibles con dueño y plazo. La caída entre Deseo y Capacidad es donde la mayoría de los pilotos pierden tracción."
+      }
+    ],
+    "8.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"supuestos-s18\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-supuestos-s18-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Riesgos de supuestos</span>\n  <h3 id=\"sim-supuestos-s18-title\">Supuestos frágiles del caso de negocio</h3>\n  <p class=\"lab-prompt\">Marca cada supuesto que es frágil para el caso ficticio de Banco Andino. Deja sin marcar las prácticas que fortalecen el caso. Todo número del caso es ilustrativo.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"supuestos-s18\",\"type\":\"clasificar-riesgos\",\"title\":\"Supuestos frágiles del caso de negocio\",\"kicker\":\"Laboratorio interactivo · Riesgos de supuestos\",\"prompt\":\"Marca cada supuesto que es frágil para el caso ficticio de Banco Andino. Deja sin marcar las prácticas que fortalecen el caso. Todo número del caso es ilustrativo.\",\"items\":[{\"id\":\"volumen-fijo\",\"label\":\"Se asume que las 40.000 consultas al mes (ilustrativo) se mantendrán iguales todo el año sin estacionalidad.\",\"risk\":true,\"explanation\":\"El volumen varía por campañas y estacionalidad. Una línea base por medida, con dueño y revisión periódica, evita anclarse a un número fijo.\"},{\"id\":\"precio-vigente\",\"label\":\"Se usa un precio por millón de tokens leído hoy y se proyecta sin volver a leer la página del proveedor.\",\"risk\":true,\"explanation\":\"Los precios cambian. Los parámetros deben leerse en la página del proveedor el día del cálculo y rotularse como ilustrativos mientras tanto.\"},{\"id\":\"adopcion-total\",\"label\":\"Se supone que los 120 ejecutivos usarán el asistente cada semana desde el primer mes.\",\"risk\":true,\"explanation\":\"La adopción sigue las etapas ADKAR y rara vez es inmediata. Proyecta curvas de adopción, no 100 % desde el día uno.\"},{\"id\":\"ahorro-directo\",\"label\":\"Se traduce cada hora ahorrada directamente a dinero sin descontar costos de uso, licencias ni revisión humana.\",\"risk\":true,\"explanation\":\"El beneficio neto descuenta todos los costos. No midas solo el costo: ponlo junto al valor, y viceversa.\"},{\"id\":\"sin-costo-decision\",\"label\":\"Se ignora el costo de decidir, financiar, gobernar y aprobar el asistente.\",\"risk\":true,\"explanation\":\"Aunque construir sea barato, decidir, financiar, gobernar y aprobar no lo es. Ese costo no baja y debe estar en el caso.\"},{\"id\":\"linea-base\",\"label\":\"Antes de activar el asistente se mide el tiempo promedio de resolución actual como línea base.\",\"risk\":false,\"explanation\":\"Sin línea base no se puede calcular el ahorro. Medir el estado actual es la práctica correcta.\"},{\"id\":\"prueba-con-criterios\",\"label\":\"Se ejecuta una prueba de concepto con criterios de éxito claros antes de decidir el despliegue.\",\"risk\":false,\"explanation\":\"Priorizar casos de uso por valor y factibilidad, con pruebas de concepto y criterios de éxito, reduce el riesgo de la decisión.\"},{\"id\":\"rotulacion\",\"label\":\"Cada cifra ficticia del ejercicio se rotula «ilustrativo» y se contrasta con datos reales antes de usarla en una decisión.\",\"risk\":false,\"explanation\":\"Rotular los parámetros ficticios evita que se confundan con precios o resultados verificados.\"}]}</script>\n</section>\n",
+        "headingId": "sim-supuestos-s18-title",
+        "label": "Supuestos frágiles"
+      }
+    ],
+    "8.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"decision-golnogo-s18\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-decision-golnogo-s18-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Decisión del caso de negocio</span>\n  <h3 id=\"sim-decision-golnogo-s18-title\">Cuatro escenarios go/no-go</h3>\n  <p class=\"lab-prompt\">Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"decision-golnogo-s18\",\"type\":\"escenarios-eleccion\",\"title\":\"Cuatro escenarios go/no-go\",\"kicker\":\"Laboratorio interactivo · Decisión del caso de negocio\",\"prompt\":\"Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.\",\"scenarios\":[{\"id\":\"esc-valor-positivo\",\"title\":\"Escenario 1 · Valor neto positivo\",\"prompt\":\"La prueba de concepto muestra que cada consulta resuelta con el asistente ahorra 8 minutos (ilustrativo) y el costo total por consulta, incluidos uso, licencia y revisión humana, es menor que ese ahorro valorizado. ¿Qué decide el comité?\",\"options\":[{\"id\":\"go-piloto\",\"label\":\"Go: despliegue piloto con 20 ejecutivos y criterios de éxito medidos\",\"explanation\":\"El valor supera el costo y la incertidumbre restante se controla con un piloto acotado, línea base y revisión periódica.\"},{\"id\":\"go-total\",\"label\":\"Go: despliegue inmediato a los 120 ejecutivos\",\"explanation\":\"La adopción no está probada. Saltar directo a todos ignora las etapas ADKAR y amplifica cualquier defecto.\"},{\"id\":\"nogo-costo\",\"label\":\"No-go porque cualquier costo de IA es inaceptable\",\"explanation\":\"La regla no es «sin costo», sino «costo junto al valor». Un costo menor que el valor generado puede ser razonable.\"}],\"correct\":[\"go-piloto\"]},{\"id\":\"esc-volumen-bajo\",\"title\":\"Escenario 2 · Volumen insuficiente\",\"prompt\":\"El volumen real de consultas de reclamos baja a 5.000 al mes (ilustrativo). El costo fijo de licencias y gobernanza no baja. ¿Qué decide el comité?\",\"options\":[{\"id\":\"nogo-recalcular\",\"label\":\"No-go por ahora: recalcula el caso con el volumen real y reevalúa\",\"explanation\":\"Con menos volumen, el ahorro no alcanza a cubrir el costo fijo. El caso debe rehacerse con la línea base real, no con el supuesto inicial.\"},{\"id\":\"go-igual\",\"label\":\"Go igualmente, porque la proyección inicial era positiva\",\"explanation\":\"Decidir con un supuesto de volumen descartado por los datos reales es un error de caso de negocio.\"},{\"id\":\"go-sin-licencia\",\"label\":\"Go, pero sin pagar licencias para bajar el costo\",\"explanation\":\"Usar herramientas fuera de la licencia corporativa vulnera la gobernanza y no es una opción válida.\"}],\"correct\":[\"nogo-recalcular\"]},{\"id\":\"esc-adopcion-baja\",\"title\":\"Escenario 3 · Adopción estancada\",\"prompt\":\"Tras dos meses, solo el 20 % de los ejecutivos usa el asistente cada semana (ilustrativo). Los usuarios activos sí ahorran tiempo. ¿Qué decide el comité?\",\"options\":[{\"id\":\"refuerzo-adkar\",\"label\":\"No abandona: aplica las etapas ADKAR pendientes (conocimiento, capacidad, refuerzo) y mide de nuevo\",\"explanation\":\"La adopción baja se trabaja con las etapas ADKAR, no se declara fracaso. Mide causas antes de decidir.\"},{\"id\":\"nogo-adopcion\",\"label\":\"No-go definitivo porque la adopción no llegó al 100 %\",\"explanation\":\"Ningún despliegue llega al 100 % de uso semanal. El criterio es el valor neto con adopción medida, no un porcentaje mágico.\"},{\"id\":\"go-obligar\",\"label\":\"Obliga a todos a usarlo sin cambiar nada\",\"explanation\":\"Forzar el uso sin atender barreras no resuelve las causas de la baja adopción y puede generar rechazo.\"}],\"correct\":[\"refuerzo-adkar\"]},{\"id\":\"esc-costo-oculto\",\"title\":\"Escenario 4 · Costo oculto dominante\",\"prompt\":\"El costo por tokens es bajo (ilustrativo), pero la revisión humana de cada respuesta elevó el costo total por consulta por sobre el valor de la hora ahorrada. ¿Qué decide el comité?\",\"options\":[{\"id\":\"nogo-ajustar\",\"label\":\"No-go en la forma actual: rediseña el proceso para bajar la revisión humana o elige otro caso de uso\",\"explanation\":\"Cuando el costo de gobernar supera el valor, conviene arreglar el proceso que rodea a la IA o elegir otro caso de uso priorizado por valor y factibilidad.\"},{\"id\":\"go-barato\",\"label\":\"Go porque construir y usar tokens es barato\",\"explanation\":\"El costo de tokens barato no compensa si decidir, gobernar y revisar cuesta más que el valor generado.\"},{\"id\":\"go-sin-revision\",\"label\":\"Go y elimina la revisión humana para que cierre la cifra\",\"explanation\":\"Quitar controles para que el número cierre es justo lo que el caso de negocio debe evitar.\"}],\"correct\":[\"nogo-ajustar\"]}]}</script>\n</section>\n",
+        "headingId": "sim-decision-golnogo-s18-title",
+        "label": "Escenarios go / no-go"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Sin línea base no puedes aislar el efecto de la IA de otras variables (estacionalidad, cambios de proceso, rotación de personal). La línea base con período y fuente permite calcular el delta real y auditar la atribución.",
+    "3": "El escalón verificado cita una fuente primaria con fecha y URL (p. ej., Brynjolfsson et al. 2025). El supuesto ilustrativo lleva la etiqueta «supuesto ilustrativo» y no se presenta como hecho.",
+    "4": "Con 167 consultas por ejecutivo (20.000 al mes), la licencia fija de $3.600 USD se reparte entre la mitad de las consultas: sube de $0,090 a $0,180 por consulta y el total a ~$0,209. El costo mensual ronda $3,98 MM CLP, el beneficio cae a ~$14,04 MM y el valor neto a ~+$10,06 MM CLP: el caso sigue siendo positivo, pero con menos margen. Por eso la adopción (ADKAR) es una variable económica y no solo una métrica de uso.",
+    "5": "Capacidad está en 55 % (meta 85 % mes 4). Pide: (1) análisis de raíz de escalamientos (¿falta de conocimiento del asistente?, ¿proceso roto?, ¿casos fuera de alcance?), (2) plan de acción con dueño y fecha, (3) reevaluación al mes 3,5. Si al mes 4 Capacidad < 70 %, criterio go / no-go dice no-go o rediseño.",
+    "6": "Esa validación humana es un costo oculto (cap. 4). Si el proceso exige doble chequeo, el ahorro de tiempo se anula o invierte. La respuesta honesta: «Ese escenario está en nuestros supuestos de riesgo (lab supuestos-s18). Si validación > 5 min/consulta, el caso cambia de go a no-go. Por eso medimos Capacidad ADKAR con auditoría de calidad, no solo uso».",
+    "7": "La Ley 21.719 regula transferencias internacionales de datos personales. Pide a TI: (1) confirmación de región de procesamiento efectiva, (2) cláusulas contractuales tipo o mecanismo de adecuación si hay transferencia, (3) evaluación de impacto de privacidad (EIP) documentada. Sin eso, el caso no pasa revisión legal.",
+    "9": "Ejemplos típicos: (1) Capacidad ADKAR < 70 % mes 4 → verificación: auditoría quincenal de resolución asistida sin escalar; (2) costo validación humana > $0,05/consulta → verificación: medir tiempo experto en muestra de 50 casos asistidos mes 2; (3) precio tokens 2× lo supuesto → verificación: leer precio proveedor día cálculo y recalcular sensibilidad en lab costo-consulta."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Qué es un caso de negocio",
+      "criteria": [
+        "Incluye línea de base, valor atado a motivaciones, dueño y revisión periódica.",
+        "Cita el principio «no medir solo el costo: ponerlo junto al valor» del Microsoft CAF."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Línea de base y beneficios",
+      "criteria": [
+        "Medición actual, fuente, frecuencia y dueño antes de la intervención.",
+        "Sin línea de base no hay delta observable ni atribución de valor."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Costo por consulta",
+      "criteria": [
+        "(Tokens entrada × precio entrada + tokens salida × precio salida) / 1.000.000.",
+        "Caché de prompt y procesamiento por lotes (batch) cambian el precio efectivo."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Costos ocultos",
+      "criteria": [
+        "Gobernanza, aprobaciones, seguridad, curaduría, gestión de cambios, medición continua.",
+        "AWS Reimagine: el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 ADKAR",
+      "criteria": [
+        "Awareness, Desire, Knowledge, Ability, Reinforcement.",
+        "Reconocimiento público, métricas de uso en evaluación de desempeño, presupuesto para siguiente fase."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Evidencia AWS Reimagine",
+      "criteria": [
+        "Cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio asociado.",
+        "Muchas organizaciones arreglan la IA en vez del proceso que la rodea."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Cifras declaradas",
+      "criteria": [
+        "Línea base, definición de la métrica, estadístico (media, mediana, percentil), grupo de control y alcance geográfico y de canal.",
+        "Una cifra declarada orienta un supuesto ilustrativo, pero no reemplaza tu propia medición."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Exposición vs. despido",
+      "criteria": [
+        "La IA puede asistir tareas sin eliminar el puesto; WEF/FMI/OIT no son hechos verificados para esta semana.",
+        "Prohibido citar cifras de WEF, FMI, OCDE, Banco Central como hecho."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-8-1",
+      "label": "§8.1 Entregable una página",
+      "criteria": [
+        "Contexto, línea de base, supuestos clave, cálculo ilustrativo, ROI, riesgos, umbrales, dueño, próxima revisión.",
+        "Umbrales numéricos predefinidos: ROI mínimo, adopción mínima, riesgo máximo."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 Ley 21.719",
+      "criteria": [
+        "15-10-2027 según la versión consolidada de la BCN (Ley 21.855); confirmar en la BCN.",
+        "Texto consolidado en BCN: https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+      ]
+    }
+  },
+  "verifiedDate": "08-12-2026",
+  "bibliographyIntro": "Microsoft Learn y la documentación oficial de AWS son la referencia para los marcos de adopción y estrategia. El informe Reimagine de AWS (24-09-2026) y el estudio de Brynjolfsson, Li y Raymond (QJE 2025) aportan evidencia cuantitativa. La Ley 21.719 completa el corpus verificado. La selección audiovisual es complementaria y provisional.",
+  "bibliographySourceSuffix": "Documentación oficial de Microsoft, AWS, evidencia académica y normativa chilena verificadas el 08-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w18",
+    "title": "Verificación de marcos, evidencia y normativa",
+    "dateLabel": "Verificación del 08-12-2026",
+    "paragraphs": [
+      {
+        "text": "Microsoft Cloud Adoption Framework «Plan for AI adoption» prioriza casos por valor y factibilidad, evalúa madurez y exige PoC con criterios de éxito.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan",
+          "label": "Plan for AI adoption"
+        }
+      },
+      {
+        "text": "Microsoft CAF estrategia ata medidas de éxito a motivaciones de negocio, exige línea base, dueño y revisión periódica.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy",
+          "label": "Azure adoption strategy"
+        }
+      },
+      {
+        "text": "AWS Reimagine report (24-09-2026): cerca de la mitad de las entrevistas con ganancias de eficiencia no mostraba impacto de negocio; el costo de decidir, financiar, gobernar y aprobar no baja aunque construir sea barato.",
+        "source": {
+          "url": "https://aws.amazon.com/blogs/enterprise-strategy/announcing-the-new-aws-reimagine-report-on-ai/",
+          "label": "AWS Reimagine report"
+        }
+      },
+      {
+        "text": "Brynjolfsson, Li y Raymond, QJE 140(2), 2025: +15 % productividad promedio en soporte (problemas resueltos/hora), mayor en menos experimentados.",
+        "source": {
+          "url": "https://doi.org/10.1093/qje/qjae044",
+          "label": "Generative AI at Work"
+        }
+      },
+      {
+        "text": "Prosci ADKAR: Awareness, Desire, Knowledge, Ability, Reinforcement.",
+        "source": {
+          "url": "https://www.prosci.com/methodology/adkar",
+          "label": "ADKAR methodology"
+        }
+      },
+      {
+        "text": "Ley 21.719: la versión consolidada de la BCN indica la entrada en vigencia el 15-10-2027 (modificada por la Ley 21.855, 23-11-2026). Confirma la fecha en la BCN antes de planificar.",
+        "source": {
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+          "label": "Texto consolidado BCN"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-costo-consulta-s18",
+      "Calculadora de costo por consulta"
+    ],
+    [
+      "sim-decision-golnogo-s18",
+      "Escenarios go / no-go"
+    ]
+  ]
+}
