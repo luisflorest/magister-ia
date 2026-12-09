@@ -1,0 +1,164 @@
+{
+  "heroArt": {
+    "file": "hero-marketing-prototipado.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "El ejercicio parte con la segmentación ficticia, sigue con el mensaje y la página de campaña en Lovable, y termina con una evaluación asistida por inteligencia artificial, una revisión normativa y una decisión."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "3.2": [
+      {
+        "type": "figure",
+        "file": "s17-lovable-vs-replit",
+        "alt": "Lovable Free asigna cinco créditos diarios de construcción con tope de treinta al mes por espacio. Replit cerró Starter para nuevos usuarios en noviembre de 2026 y ofrece a quienes sean elegibles una prueba de Core de tres días.",
+        "caption": "Condiciones que definen si puedes hacer el ejercicio con una cuenta personal nueva. En Lovable Free, desde el 08-10-2026, la publicación es solo por invitación (hasta 10 personas)."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"s17-segmentacion-rfm\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-s17-segmentacion-rfm-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Segmentación RFM</span>\n  <h3 id=\"sim-s17-segmentacion-rfm-title\">Asigna segmentos RFM en Banco Ejemplo</h3>\n  <p class=\"lab-prompt\">Calcula R, F y M con las 12 fichas ficticias de Banco Ejemplo. R (días desde la última interacción) vale 3 hasta 15, 2 entre 16 y 60, y 1 sobre 60. F (transacciones en seis meses) vale 3 desde 15, 2 entre 8 y 14, y 1 hasta 7. M (saldo promedio en pesos chilenos) vale 3 desde $1.000.000, 2 entre $300.000 y $999.999, y 1 bajo $300.000. Une los puntajes en ese orden. Aplica esta regla del ejercicio: 333 es «Alto valor y alta actividad»; si R o F vale 1, elige «Bajo vínculo y en riesgo»; para las demás fichas, elige «Valor medio, activo». Selecciona un segmento por cliente y usa «Revisar respuestas» para comparar con la solución.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"s17-segmentacion-rfm\",\"type\":\"escenarios-eleccion\",\"title\":\"Asigna segmentos RFM en Banco Ejemplo\",\"kicker\":\"Laboratorio interactivo · Segmentación RFM\",\"prompt\":\"Calcula R, F y M con las 12 fichas ficticias de Banco Ejemplo. R (días desde la última interacción) vale 3 hasta 15, 2 entre 16 y 60, y 1 sobre 60. F (transacciones en seis meses) vale 3 desde 15, 2 entre 8 y 14, y 1 hasta 7. M (saldo promedio en pesos chilenos) vale 3 desde $1.000.000, 2 entre $300.000 y $999.999, y 1 bajo $300.000. Une los puntajes en ese orden. Aplica esta regla del ejercicio: 333 es «Alto valor y alta actividad»; si R o F vale 1, elige «Bajo vínculo y en riesgo»; para las demás fichas, elige «Valor medio, activo». Selecciona un segmento por cliente y usa «Revisar respuestas» para comparar con la solución.\",\"scenarios\":[{\"id\":\"c001\",\"title\":\"C001\",\"prompt\":\"Recencia: 12 días. Frecuencia: 18 transacciones en seis meses. Saldo promedio: $1.200.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"}],\"correct\":[\"alto\"]},{\"id\":\"c002\",\"title\":\"C002\",\"prompt\":\"Recencia: 45 días. Frecuencia: 9 transacciones en seis meses. Saldo promedio: $450.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"}],\"correct\":[\"medio\"]},{\"id\":\"c003\",\"title\":\"C003\",\"prompt\":\"Recencia: 5 días. Frecuencia: 30 transacciones en seis meses. Saldo promedio: $8.500.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"}],\"correct\":[\"alto\"]},{\"id\":\"c004\",\"title\":\"C004\",\"prompt\":\"Recencia: 90 días. Frecuencia: 6 transacciones en seis meses. Saldo promedio: $300.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 112. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 112. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 112. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"}],\"correct\":[\"riesgo\"]},{\"id\":\"c005\",\"title\":\"C005\",\"prompt\":\"Recencia: 20 días. Frecuencia: 14 transacciones en seis meses. Saldo promedio: $700.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"}],\"correct\":[\"medio\"]},{\"id\":\"c006\",\"title\":\"C006\",\"prompt\":\"Recencia: 150 días. Frecuencia: 4 transacciones en seis meses. Saldo promedio: $150.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"}],\"correct\":[\"riesgo\"]},{\"id\":\"c007\",\"title\":\"C007\",\"prompt\":\"Recencia: 60 días. Frecuencia: 7 transacciones en seis meses. Saldo promedio: $250.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 211. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 211. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 211. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"}],\"correct\":[\"riesgo\"]},{\"id\":\"c008\",\"title\":\"C008\",\"prompt\":\"Recencia: 10 días. Frecuencia: 22 transacciones en seis meses. Saldo promedio: $4.200.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 333. Segmento: Alto valor y alta actividad. Las tres dimensiones alcanzan el puntaje máximo.\"}],\"correct\":[\"alto\"]},{\"id\":\"c009\",\"title\":\"C009\",\"prompt\":\"Recencia: 200 días. Frecuencia: 3 transacciones en seis meses. Saldo promedio: $80.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 111. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"}],\"correct\":[\"riesgo\"]},{\"id\":\"c010\",\"title\":\"C010\",\"prompt\":\"Recencia: 30 días. Frecuencia: 11 transacciones en seis meses. Saldo promedio: $600.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 222. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"}],\"correct\":[\"medio\"]},{\"id\":\"c011\",\"title\":\"C011\",\"prompt\":\"Recencia: 75 días. Frecuencia: 8 transacciones en seis meses. Saldo promedio: $350.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 122. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 122. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 122. Segmento: Bajo vínculo y en riesgo. La recencia o la frecuencia queda en el tramo de 1 punto.\"}],\"correct\":[\"riesgo\"]},{\"id\":\"c012\",\"title\":\"C012\",\"prompt\":\"Recencia: 15 días. Frecuencia: 16 transacciones en seis meses. Saldo promedio: $900.000.\",\"options\":[{\"id\":\"alto\",\"label\":\"Alto valor y alta actividad\",\"explanation\":\"RFM 332. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"medio\",\"label\":\"Valor medio, activo\",\"explanation\":\"RFM 332. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"},{\"id\":\"riesgo\",\"label\":\"Bajo vínculo y en riesgo\",\"explanation\":\"RFM 332. Segmento: Valor medio, activo. La recencia y la frecuencia tienen al menos 2 puntos, y el saldo queda en el tramo medio.\"}],\"correct\":[\"medio\"]}]}</script>\n</section>\n",
+        "headingId": "sim-s17-segmentacion-rfm-title",
+        "label": "Asigna segmentos RFM en Banco Ejemplo"
+      },
+      {
+        "type": "figure",
+        "file": "s17-rfm-segmentos",
+        "alt": "Esquema RFM: recencia, frecuencia y valor monetario puntúan de 1 a 3 cada ficha ficticia, y los tres puntajes se unen en un código que define el segmento.",
+        "caption": "Cómo se arma el puntaje RFM del conjunto ficticio de 12 fichas."
+      }
+    ],
+    "6.1": [
+      {
+        "type": "figure",
+        "file": "s17-flujo-campana",
+        "alt": "Flujo de seis pasos: segmentar con datos ficticios, redactar la campaña, prototipar la página, evaluarla con una rúbrica, revisar normativa y datos, y decidir.",
+        "caption": "Del segmento a la decisión. El modelo revisa el borrador y la revisión humana comprueba los hallazgos y las restricciones."
+      }
+    ],
+    "8.1": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"s17-efecto-incremental\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-s17-efecto-incremental-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Efecto incremental y costo</span>\n  <h3 id=\"sim-s17-efecto-incremental-title\">Calcula el efecto incremental de una campaña ficticia</h3>\n  <p class=\"lab-prompt\">Banco Ejemplo probó una campaña ficticia de cuenta de ahorro con asignación aleatoria de 800 personas ficticias: 400 en el grupo tratado, que vio la campaña, y 400 en el grupo de control, que no la vio. En el tratado hubo 36 cuentas abiertas y en el control, 20. La campaña costó $1.200.000 ficticios. Calcula a mano cada valor, elige la opción y usa «Revisar respuestas» para comparar.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"s17-efecto-incremental\",\"type\":\"escenarios-eleccion\",\"title\":\"Calcula el efecto incremental de una campaña ficticia\",\"kicker\":\"Laboratorio interactivo · Efecto incremental y costo\",\"prompt\":\"Banco Ejemplo probó una campaña ficticia de cuenta de ahorro con asignación aleatoria de 800 personas ficticias: 400 en el grupo tratado, que vio la campaña, y 400 en el grupo de control, que no la vio. En el tratado hubo 36 cuentas abiertas y en el control, 20. La campaña costó $1.200.000 ficticios. Calcula a mano cada valor, elige la opción y usa «Revisar respuestas» para comparar.\",\"scenarios\":[{\"id\":\"tasa-tratado\",\"title\":\"Tasa de conversión del grupo tratado\",\"prompt\":\"36 cuentas abiertas entre 400 personas del grupo tratado. ¿Cuál es la tasa de conversión?\",\"options\":[{\"id\":\"a\",\"label\":\"5,0 %\",\"explanation\":\"Ese valor es la tasa del grupo de control (20 de 400), no la del tratado.\"},{\"id\":\"b\",\"label\":\"9,0 %\",\"explanation\":\"36 dividido por 400 es 0,09, es decir, 9,0 %.\"},{\"id\":\"c\",\"label\":\"4,5 %\",\"explanation\":\"Resulta de dividir 36 por 800, que mezcla a los dos grupos. El denominador correcto es el grupo tratado: 400.\"}],\"correct\":[\"b\"]},{\"id\":\"uplift-abs\",\"title\":\"Efecto incremental absoluto\",\"prompt\":\"La tasa del grupo de control es 5,0 % (20 de 400) y la del tratado es 9,0 %. ¿Cuál es el efecto incremental absoluto?\",\"options\":[{\"id\":\"a\",\"label\":\"4,0 puntos porcentuales\",\"explanation\":\"9,0 % menos 5,0 % da 4,0 puntos porcentuales.\"},{\"id\":\"b\",\"label\":\"80 %\",\"explanation\":\"El 80 % es el efecto relativo (4,0 dividido por 5,0), no el absoluto.\"},{\"id\":\"c\",\"label\":\"16 cuentas\",\"explanation\":\"Las 16 cuentas son las conversiones incrementales, no la diferencia de tasas.\"}],\"correct\":[\"a\"]},{\"id\":\"uplift-rel\",\"title\":\"Efecto incremental relativo\",\"prompt\":\"Con 4,0 puntos porcentuales de efecto absoluto y 5,0 % en el control, ¿cuál es el efecto relativo?\",\"options\":[{\"id\":\"a\",\"label\":\"80 %\",\"explanation\":\"4,0 dividido por 5,0 es 0,8, es decir, 80 % sobre la tasa del control.\"},{\"id\":\"b\",\"label\":\"44 %\",\"explanation\":\"Ese valor aparece al dividir 4,0 por 9,0, que toma como base la tasa del tratado. La base correcta es la tasa del control.\"},{\"id\":\"c\",\"label\":\"4,0 %\",\"explanation\":\"Confunde puntos porcentuales con porcentaje relativo.\"}],\"correct\":[\"a\"]},{\"id\":\"costo-incremental\",\"title\":\"Costo por conversión incremental\",\"prompt\":\"El efecto absoluto equivale a 16 cuentas incrementales entre las 400 personas tratadas (4,0 % de 400). La campaña costó $1.200.000 ficticios. ¿Cuánto cuesta cada conversión incremental?\",\"options\":[{\"id\":\"a\",\"label\":\"$33.333 por cuenta\",\"explanation\":\"Es el costo dividido por las 36 cuentas del grupo tratado. Incluye cuentas que habrían llegado sin campaña.\"},{\"id\":\"b\",\"label\":\"$75.000 por cuenta\",\"explanation\":\"$1.200.000 dividido por 16 cuentas incrementales da $75.000.\"},{\"id\":\"c\",\"label\":\"$3.000 por persona alcanzada\",\"explanation\":\"Es el costo dividido por las 400 personas tratadas. Es un costo por persona, no por conversión incremental.\"}],\"correct\":[\"b\"]},{\"id\":\"conclusion\",\"title\":\"Qué puedes afirmar\",\"prompt\":\"El diseño asignó las 800 personas al azar y usó el mismo período para ambos grupos. ¿Qué conclusión es la más prudente?\",\"options\":[{\"id\":\"a\",\"label\":\"La campaña causó 16 cuentas más en este ensayo ficticio; antes de ampliarla, conviene repetirla y medir el reclamo y la retención.\",\"explanation\":\"La aleatorización permite atribuir la diferencia a la campaña dentro de este ensayo. Una sola prueba pequeña pide cautela antes de generalizar.\"},{\"id\":\"b\",\"label\":\"Las 36 cuentas del grupo tratado se deben a la campaña.\",\"explanation\":\"En el control también hubo 20 cuentas sin campaña. Solo la diferencia puede atribuirse a ella.\"},{\"id\":\"c\",\"label\":\"Con un modelo de lenguaje como evaluador ya no necesitas grupo de control.\",\"explanation\":\"Un modelo de lenguaje revisa textos, pero no sustituye la medición del efecto de una campaña.\"}],\"correct\":[\"a\"]}]}</script>\n</section>\n",
+        "headingId": "sim-s17-efecto-incremental-title",
+        "label": "Calcula el efecto incremental de una campaña ficticia"
+      }
+    ],
+    "9.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"s17-landing-checklist\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-s17-landing-checklist-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Checklist de Lovable</span>\n  <h3 id=\"sim-s17-landing-checklist-title\">Revisa la landing de campaña de Banco Ejemplo</h3>\n  <p class=\"lab-prompt\">Revisa estos hallazgos simulados de una campaña ficticia de cuenta de ahorro. Marca los que requieren corrección o una prueba adicional antes de compartir la landing. Deja sin marcar los que ya cumplen y usa «Revisar respuestas» para comparar tu checklist.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"s17-landing-checklist\",\"type\":\"clasificar-riesgos\",\"title\":\"Revisa la landing de campaña de Banco Ejemplo\",\"kicker\":\"Laboratorio interactivo · Checklist de Lovable\",\"prompt\":\"Revisa estos hallazgos simulados de una campaña ficticia de cuenta de ahorro. Marca los que requieren corrección o una prueba adicional antes de compartir la landing. Deja sin marcar los que ya cumplen y usa «Revisar respuestas» para comparar tu checklist.\",\"items\":[{\"id\":\"creditos\",\"label\":\"El equipo cuenta con usar mañana los créditos diarios de construcción que le sobren hoy en el plan Free.\",\"risk\":true,\"explanation\":\"Revisa el saldo en Workspace settings → Plans & credit usage. Free asigna 5 créditos de construcción al día con tope de 30 usados por mes calendario y espacio de trabajo. El saldo diario se repone a las 00:00 UTC y los créditos no usados caducan.\"},{\"id\":\"publicacion\",\"label\":\"El enlace publicado abre en una ventana privada sin iniciar sesión. Solo deberían poder abrirlo las personas invitadas.\",\"risk\":true,\"explanation\":\"En Publish, elige Invite only en Who can view your site? Antes de compartir el enlace, comprueba que una persona invitada pueda abrirlo con su sesión iniciada y que la ventana privada sin sesión quede fuera.\"},{\"id\":\"entrenamiento\",\"label\":\"El equipo quiere excluir sus aportes futuros del entrenamiento y da por hecho que Invite only activa esa exclusión.\",\"risk\":true,\"explanation\":\"En Free, Lovable puede usar contenido del proyecto, como prompts, adjuntos y código, para entrenar modelos. Cada persona puede desactivar Use my Lovable content for model training en Account settings → Preferences → AI model training. El cambio aplica a sus aportes futuros.\"},{\"id\":\"datos-ficticios\",\"label\":\"El prompt, los adjuntos, el código y el formulario usan solo contenido ficticio de Banco Ejemplo. El selector ofrece opciones de prueba predefinidas.\",\"risk\":false,\"explanation\":\"Mantén el ejercicio con datos ficticios. Excluye información de clientes, RUT, números de cuenta, credenciales y material interno de cada parte del proyecto.\"},{\"id\":\"formulario\",\"label\":\"Al enviar el formulario aparece la confirmación y al recargar se limpia el selector. Esa fue la única prueba de que el envío funciona sin guardar datos.\",\"risk\":true,\"explanation\":\"Prueba el envío vacío y luego uno con una opción ficticia. Comprueba que se limpie la selección y aparezca la confirmación. En Network, limpia el registro tras cargar la página y verifica que el envío no inicie solicitudes. En Application/Storage, revisa que los valores no queden guardados en el navegador. El formulario debe usar solo memoria temporal.\"},{\"id\":\"publicidad\",\"label\":\"El encabezado promete «Rentabilidad garantizada» para la cuenta de ahorro sin respaldo para esa afirmación.\",\"risk\":true,\"explanation\":\"Usa un texto como «Simula tu interés en una cuenta de ahorro» e identifica la página como una campaña ficticia. El artículo 28 de la Ley 19.496 sanciona inducir a error o engaño sobre características y condiciones relevantes. Revisa que las afirmaciones tengan respaldo y que las condiciones y costos aplicables estén claros.\"},{\"id\":\"movil-enlaces\",\"label\":\"En la vista previa móvil y de escritorio, el botón «Probar el formulario» lleva al selector, los enlaces abren sus destinos y puedes llegar al selector y al botón de envío con el teclado.\",\"risk\":false,\"explanation\":\"Estas pruebas comprueban el recorrido desde la llamada a la acción hasta el formulario, el destino de los enlaces y el acceso a los controles con teclado.\"}]}</script>\n</section>\n",
+        "headingId": "sim-s17-landing-checklist-title"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Revisa Who can view your site? en Publish, elige Invite only y repite la prueba con y sin sesión. La preferencia de entrenamiento se cambia en los ajustes de tu cuenta y se aplica a los aportes futuros.",
+    "3": "La aplicación gratis por 30 días corresponde a cuentas que ya tienen Starter. Desde noviembre de 2026, una cuenta nueva elegible puede acceder a la prueba de Core por 3 días. Revisa qué plan aparece en tu cuenta.",
+    "4": "Con el mismo saldo, el componente M es igual. La ficha con más días desde la última interacción puede bajar de tramo en R. La rentabilidad queda sin dato mientras solo tengas saldo y actividad.",
+    "5": "Registra cada indicador con su publicación, fecha, período y alcance. ABIF excluye filiales y sucursales extranjeras y ajusta montos por unidad de fomento. La conciliación exacta entre series queda sin dato.",
+    "6": "Si el texto A consigue más clics que el texto B, ¿qué datos del embudo y del diseño experimental necesitas antes de afirmar que produjo más aperturas?",
+    "7": "¿Qué evidencia guardarías para demostrar que corregiste una promesa y que el formulario simulado no transmite ni conserva los valores ingresados?",
+    "8": "Si el grupo tratado tuvo 36 cuentas y el de control 20, ¿por qué el costo por cuenta incremental no se calcula dividiendo el gasto por 36?",
+    "9": "Cuando presentes el prototipo, ¿qué evidencia mostrarías de una decisión basada en datos, de una corrección sugerida por el modelo y de un control que probaste por tu cuenta?"
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-9-2",
+      "label": "§8.2 Qué guardar como evidencia",
+      "criteria": [
+        "Describe el recorrido base, el envío vacío y con una opción de prueba, y el uso en móvil y con teclado.",
+        "Pide revisión de solicitudes de red y almacenamiento, además de registrar el resultado de cada prueba."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-3",
+      "label": "§3.3 Qué usar esta semana",
+      "criteria": [
+        "Distingue el acceso disponible para una cuenta nueva y comprueba el plan o cupo de construcción.",
+        "Usa la vista previa antes de compartir y verifica el acceso con una sesión que no esté autorizada si publicas por invitación."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Recencia, frecuencia y valor monetario",
+      "criteria": [
+        "Aplica los umbrales de la práctica a 12 días de recencia, 18 transacciones y $1.200.000 de saldo promedio ficticio.",
+        "Describe el nivel de actividad y el saldo observado, y explica qué antecedentes faltan para inferir rentabilidad."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Dos lecturas de octubre de 2026",
+      "criteria": [
+        "Identifica la fuente y el período, y explica qué te ayuda a preguntar el dato para el segmento.",
+        "Revisa cobertura, unidades y definición antes de comparar las cifras, y distingue el dato agregado de la evidencia sobre las personas del caso."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Del alcance a la conversión",
+      "criteria": [
+        "Identifica la apertura como métrica primaria y el clic como dato de diagnóstico.",
+        "Propone revisar la página, los pasos del formulario y la coherencia de la promesa con las condiciones, y pide numeradores, denominadores y período."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Costos, efecto incremental y prueba A/B",
+      "criteria": [
+        "Da el numerador y el denominador de cada cálculo y explica cuándo la conversión equivale a adquirir un cliente nuevo.",
+        "Declara costos incluidos, ventana y atribución, y consigna «sin dato» cuando un insumo indispensable falta."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Costos, efecto incremental y prueba A/B",
+      "criteria": [
+        "Distingue una comparación descriptiva de una prueba con control y asignación aleatoria, e indica el límite de las doce filas.",
+        "Resta la tasa de control de la tasa tratada y divide esa diferencia por la tasa de control para calcular el efecto relativo cuando la tasa de control es mayor que cero."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-3",
+      "label": "§6.3 Un modelo de lenguaje como evaluador",
+      "criteria": [
+        "Repite con el orden cambiado y compara con la rúbrica y una revisión humana.",
+        "Busca la cita en la pieza, documenta si falta respaldo y corrige o descarta el juicio según la evidencia."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-1",
+      "label": "§7.1 Publicidad y conducta de mercado",
+      "criteria": [
+        "Relaciona el artículo 28 de la Ley 19.496 con la promesa y distingue la guía de conducta de mercado de la normativa.",
+        "Ubica la Ley 19.628 en el tratamiento de datos y señala la entrada en vigencia de la Ley 21.719 el 15-10-2027, fijada por la Ley 21.855."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-7-3",
+      "label": "§7.3 Riesgos al usar inteligencia artificial",
+      "criteria": [
+        "Revisa la variable, comprueba su efecto por subgrupo y documenta la decisión.",
+        "Comprueba la licencia o reemplaza el recurso y guarda la evidencia junto con el registro de riesgos."
+      ]
+    }
+  },
+  "verifiedDate": "09-12-2026",
+  "bibliographyIntro": "Documentación de producto, publicaciones de mercado chilenas y referencias normativas. Los hechos provienen de la revisión documental del 08-12-2026. Cada cifra de mercado conserva su período y su fuente.",
+  "tutorReplacements": [],
+  "visualJump": [
+    [
+      "sim-s17-segmentacion-rfm-title",
+      "Asigna segmentos en Banco Ejemplo"
+    ],
+    [
+      "sim-s17-landing-checklist-title",
+      "Revisa la landing de campaña de Banco Ejemplo"
+    ]
+  ]
+}

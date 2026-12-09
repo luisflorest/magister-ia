@@ -7621,8 +7621,8 @@
       "type": "week",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Lovable o Replit y análisis de campañas",
-      "snippet": "Prototipos con Lovable o Replit, y marketing con IA: segmentación, análisis de mercado y clientes sintéticos con sus límites · Lovable o Replit. Marketing con IA: segmentación y análisis de mercado",
+      "title": "Prototipado y marketing",
+      "snippet": "De la segmentación y el análisis de mercado al prototipo de una campaña evaluada con inteligencia artificial · Lovable o Replit. Marketing con IA: segmentación y análisis de mercado",
       "url": "semana-17.html"
     },
     {
@@ -7630,159 +7630,479 @@
       "week": "17",
       "weekTitle": "Prototipado y marketing",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana junta dos cosas que usas o usarás en tu trabajo: construir rápido un prototipo que se pueda mostrar en un comité, y usar IA para segmentar, analizar el mercado y probar ideas de campaña. Lo segundo conecta directo con tu Oráculo de campañas y tus estudios con clientes sintéticos, que aquí se someten a la evidencia sobre sus límites.",
+      "snippet": "El entregable es el prototipo de una campaña evaluada con inteligencia artificial (IA). Para Banco Ejemplo, vas a diseñar una página de aterrizaje (landing), la página a la que llegaría una persona desde la campaña. Antes de construirla, vas a elegir un segmento con una regla explícita, escribir el mensaje y definir qué resultado medirías. Después vas a probar el recorrido y evaluar el mensaje con una rúbrica, de modo que puedas mostrar qué cambiarías y con qué evidencia.",
       "url": "semana-17.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "2. Prototipar con Lovable o Replit",
-      "snippet": "Lovable y Replit son plataformas donde describes una aplicación en lenguaje natural y un agente la construye: interfaz, base de datos, autenticación y publicación. Son agentes de programación (semana 7) empaquetados para personas que no programan.",
+      "title": "1.1 Qué vas a entregar",
+      "snippet": "El entregable es el prototipo de una campaña evaluada con inteligencia artificial (IA). Para Banco Ejemplo, vas a diseñar una página de aterrizaje (landing), la página a la que llegaría una persona desde la campaña. Antes de construirla, vas a elegir un segmento con una regla explícita, escribir el mensaje y definir qué resultado medirías. Después vas a probar el recorrido y evaluar el mensaje con una rúbrica, de modo que puedas mostrar qué cambiarías y con qué evidencia.",
+      "url": "semana-17.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "1.2 Ruta y tiempos",
+      "snippet": "Tabla 1. Ruta de estudio y práctica (unas 5 horas)",
+      "url": "semana-17.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2. Prototipar con Lovable",
+      "snippet": "Lovable toma instrucciones escritas en lenguaje natural y genera una aplicación web que puedes previsualizar, editar y publicar. Puede generar la interfaz y agregar lógica del lado del servidor, bases de datos, inicio de sesión e integraciones. El proyecto reúne el código, la vista previa, el chat y el historial de versiones. El espacio de trabajo reúne los proyectos que comparten un plan y sus créditos. Para Banco Ejemplo basta una página con textos, un botón y un formulario que simula el envío en el navegador. Consulta la documentación de bienvenida de Lovable.",
       "url": "semana-17.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "2.1 La lección de seguridad",
-      "snippet": "En 2025 se publicó una vulnerabilidad (CVE-2025-48757) en aplicaciones generadas con Lovable: muchas bases de datos conectadas no tenían bien configuradas las reglas de acceso por registro, y cualquiera podía consultar sus tablas sin iniciar sesión. Un investigador encontró 303 puntos expuestos en 170 proyectos, con correos, teléfonos y claves de API. El primer escáner de Lovable solo revisaba si existía una regla, no si funcionaba.",
+      "title": "2.1 Del encargo a la página",
+      "snippet": "Lovable toma instrucciones escritas en lenguaje natural y genera una aplicación web que puedes previsualizar, editar y publicar. Puede generar la interfaz y agregar lógica del lado del servidor, bases de datos, inicio de sesión e integraciones. El proyecto reúne el código, la vista previa, el chat y el historial de versiones. El espacio de trabajo reúne los proyectos que comparten un plan y sus créditos. Para Banco Ejemplo basta una página con textos, un botón y un formulario que simula el envío en el navegador. Consulta la documentación de bienvenida de Lovable.",
       "url": "semana-17.html#capitulo-2-1"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "3. Segmentación con IA",
-      "snippet": "Hay dos formas muy distintas de \"segmentar con IA\", y confundirlas es un error frecuente:",
+      "title": "2.2 Build, Plan y Chat",
+      "snippet": "Tabla 2. Modos del editor de Lovable",
+      "url": "semana-17.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2.3 Plan Free y créditos de construcción",
+      "snippet": "Free asigna 5 créditos diarios de construcción, con un tope de 30 créditos usados por mes calendario y por espacio de trabajo. Puedes partir sin tarjeta. La cuota diaria se repone a las 00:00 del tiempo universal coordinado (UTC) y el saldo diario sin usar caduca. Si llegas al tope mensual, la asignación vuelve el primer día del mes siguiente a las 00:00 UTC.",
+      "url": "semana-17.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2.4 Publicación y acceso",
+      "snippet": "Desde el 08-10-2026, Lovable ofrece Invite only en Free y Pro. En esos planes, Public es el ajuste inicial del sitio y permite el acceso a cualquiera que tenga el enlace. Invite only permite invitar hasta 10 personas por proyecto y requiere iniciar sesión en Lovable. Quienes tienen acceso directo al proyecto, además de sus dueños y los del espacio de trabajo, también pueden abrirlo según la guía de acceso al sitio.",
+      "url": "semana-17.html#capitulo-2-4"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "2.5 Datos, entrenamiento y seguridad",
+      "snippet": "En Free y Pro, Lovable puede usar instrucciones, adjuntos, código, otros contenidos del proyecto y datos de uso para entrenar modelos. Si quieres excluir tus aportes futuros, abre Account settings → Preferences, donde el apartado de entrenamiento de modelos de Artificial Intelligence (AI) aparece como `AI model training`, y desactiva Use my Lovable content for model training. El ajuste es personal, opera hacia adelante y el servicio sigue procesando tus instrucciones para responder. Los espacios Business y Enterprise excluyen sus datos por defecto según su acuerdo de tratamiento y contrato. Consulta la guía de entrenamiento y privacidad de Lovable.",
+      "url": "semana-17.html#capitulo-2-5"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "3. Lovable o Replit",
+      "snippet": "Replit Agent convierte instrucciones en lenguaje natural en aplicaciones y otros proyectos. Puede configurar el entorno, generar la aplicación, probar cambios y corregir errores. Entre sus salidas están las aplicaciones web y móviles, los tableros y los prototipos en Design Canvas. La guía de Replit distingue Free Mode, sujeto al cupo del plan, y las opciones pagadas Auto, Power y Max. Para pedir planificación puedes escribir la instrucción o usar /plan. En Free Mode, planificar también consume cupo. Consulta la documentación de Agent y la guía de precios y planes de Replit.",
       "url": "semana-17.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "4. Clientes sintéticos: promesa y límites",
-      "snippet": "Simular clientes con un LLM permite explorar reacciones a una oferta en minutos. La investigación muestra que funciona en parte:",
+      "title": "3.1 Qué ofrece Replit Agent",
+      "snippet": "Replit Agent convierte instrucciones en lenguaje natural en aplicaciones y otros proyectos. Puede configurar el entorno, generar la aplicación, probar cambios y corregir errores. Entre sus salidas están las aplicaciones web y móviles, los tableros y los prototipos en Design Canvas. La guía de Replit distingue Free Mode, sujeto al cupo del plan, y las opciones pagadas Auto, Power y Max. Para pedir planificación puedes escribir la instrucción o usar /plan. En Free Mode, planificar también consume cupo. Consulta la documentación de Agent y la guía de precios y planes de Replit.",
+      "url": "semana-17.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "3.2 Qué cambió para una cuenta nueva",
+      "snippet": "En noviembre de 2026, Replit cerró Starter a nuevos usuarios. Si ya tienes Starter, conservas el plan. Si te registras ahora y cumples las condiciones, Replit ofrece una prueba de Core por 3 días. El día exacto del cierre y las condiciones según la cuenta quedan sin dato.",
+      "url": "semana-17.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "3.3 Qué usar esta semana",
+      "snippet": "Para la página ficticia de Banco Ejemplo, parte con Lovable Free. Así puedes planificar con una cuota de construcción conocida, hacer la práctica en vista previa y usar invitaciones si necesitas publicar. Replit te sirve para explorar un proyecto si ya tienes Starter o si tu cuenta es elegible para la prueba de Core y te sirven sus condiciones. Para cualquiera de las dos herramientas, conserva el mismo alcance de práctica y usa una cuenta propia con datos ficticios.",
+      "url": "semana-17.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "4. Marketing con IA: segmentación",
+      "snippet": "Segmentar es formar grupos con criterios explícitos para decidir a quién le puede servir una campaña y cómo llegar a ese grupo. La inteligencia artificial (IA) generativa puede ayudarte a proponer hipótesis, resumir hallazgos y redactar mensajes. Tú eliges las variables, compruebas los cálculos y revisas si la segmentación se justifica. La documentación de Microsoft Learn sobre segmentos de Customer Insights distingue atributos demográficos, transaccionales y conductuales. La guía de audiencias de Google Analytics muestra condiciones basadas en eventos, ventanas temporales y exclusiones.",
       "url": "semana-17.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "5. Evaluar una campaña con IA, con método",
-      "snippet": "Pregunta de control. En una campaña de abono de sueldo, ¿qué paso del método se salta con más frecuencia y qué riesgo trae saltárselo?",
+      "title": "4.1 Describe a la audiencia y define una conducta",
+      "snippet": "Segmentar es formar grupos con criterios explícitos para decidir a quién le puede servir una campaña y cómo llegar a ese grupo. La inteligencia artificial (IA) generativa puede ayudarte a proponer hipótesis, resumir hallazgos y redactar mensajes. Tú eliges las variables, compruebas los cálculos y revisas si la segmentación se justifica. La documentación de Microsoft Learn sobre segmentos de Customer Insights distingue atributos demográficos, transaccionales y conductuales. La guía de audiencias de Google Analytics muestra condiciones basadas en eventos, ventanas temporales y exclusiones.",
+      "url": "semana-17.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "4.2 Recencia, frecuencia y valor monetario",
+      "snippet": "La recencia, frecuencia y valor monetario (RFM) permite ordenar registros con tres puntajes. Recencia responde cuántos días pasaron desde la última interacción. Frecuencia cuenta interacciones dentro de una ventana. Valor monetario usa una variable como el saldo o el margen promedio, según la pregunta de negocio. Esta semana usarás saldo promedio como aproximación didáctica. La pauta es una heurística y debes guardar sus umbrales junto con el resultado.",
+      "url": "semana-17.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "4.3 Clusters y elección del segmento",
+      "snippet": "Los clusters son grupos estadísticos que surgen a partir de la similitud entre registros en las variables que elegiste. Para explorarlos, limpia los datos, pon en escalas comparables las variables numéricas y revisa qué caracteriza a cada grupo. El método de las k medias requiere elegir cuántos grupos buscar. El agrupamiento jerárquico permite explorar cómo se van formando. Después valida si los grupos se pueden explicar en términos de negocio y si se sostienen fuera de la muestra. Las 12 fichas de Banco Ejemplo sirven para practicar una regla y dejan la validación estadística como sin dato.",
+      "url": "semana-17.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "5. Análisis de mercado con datos públicos chilenos",
+      "snippet": "Para justificar la campaña, elige un dato que ayude a explicar tu hipótesis y registra el período, la fecha de publicación, la unidad y la población cubierta. Los datos agregados permiten describir el contexto. La caracterización del segmento del ejercicio sale de las fichas ficticias.",
       "url": "semana-17.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "title": "5.1 Qué pregunta responde cada fuente",
+      "snippet": "Para justificar la campaña, elige un dato que ayude a explicar tu hipótesis y registra el período, la fecha de publicación, la unidad y la población cubierta. Los datos agregados permiten describir el contexto. La caracterización del segmento del ejercicio sale de las fichas ficticias.",
+      "url": "semana-17.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "5.2 CMF y ABIF, dos lecturas de octubre de 2026",
+      "snippet": "Tabla 7. Colocaciones y riesgo publicados para octubre de 2026",
+      "url": "semana-17.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "5.3 Ingreso, población y estabilidad",
+      "snippet": "En la Encuesta Suplementaria de Ingresos 2025, publicada el 14-07-2026, el INE informó un ingreso laboral promedio de $962.945 y una mediana de $680.000. La mediana indica que la mitad de las personas ocupadas percibió ese monto o menos. Si quieres describir el centro de la distribución, usa la mediana e identifica a las personas ocupadas como la población de referencia. El ingreso de tu segmento ficticio depende de sus propias fichas.",
+      "url": "semana-17.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "5.4 Del dato a la decisión",
+      "snippet": "Escribe el fundamento de campaña en tres pasos. Primero registra un dato con su fuente y período. Después explica qué hipótesis te ayuda a formular. Por último, señala cómo probarías esa hipótesis. Por ejemplo, puedes usar la mediana de ingresos laborales como contexto, proponer un mensaje claro sobre cómo funciona el ahorro y probar si las personas entienden la acción sugerida. La comprensión del mensaje se mide con una prueba y queda sin dato hasta observarla.",
+      "url": "semana-17.html#capitulo-5-4"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "6. Evaluar una campaña con IA",
+      "snippet": "La inteligencia artificial (IA) te ayuda a revisar el mensaje antes de mostrarlo. Para medir el resultado de una campaña necesitas definir qué acción cuenta como éxito, quién entra en el cálculo y durante qué período vas a observarla. En Banco Ejemplo, la página permite simular interés por una cuenta de ahorro. Completar ese formulario demuestra que funciona el recorrido del prototipo. En el diseño de campaña, abrir una cuenta y hacer la primera transacción son eventos distintos y se medirían por separado.",
       "url": "semana-17.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.1 Del alcance a la conversión",
+      "snippet": "La inteligencia artificial (IA) te ayuda a revisar el mensaje antes de mostrarlo. Para medir el resultado de una campaña necesitas definir qué acción cuenta como éxito, quién entra en el cálculo y durante qué período vas a observarla. En Banco Ejemplo, la página permite simular interés por una cuenta de ahorro. Completar ese formulario demuestra que funciona el recorrido del prototipo. En el diseño de campaña, abrir una cuenta y hacer la primera transacción son eventos distintos y se medirían por separado.",
+      "url": "semana-17.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "6.2 Costos, efecto incremental y prueba A/B",
+      "snippet": "En este ejercicio, el costo de adquisición de clientes (CAC) es el costo total de la campaña dividido por los clientes nuevos atribuidos. El costo por acción (CPA) divide ese costo por las conversiones atribuidas según el evento que hayas definido. Si la conversión es completar un formulario, el cálculo te da el costo por formulario completo. Declara si sumaste medios, agencia, producción y tecnología. Registra también cómo atribuiste los resultados y distingue los canales pagado, orgánico, directo y de referidos. Si faltan el costo o un denominador utilizable, consigna qué dato falta y deja el resultado como «sin dato».",
+      "url": "semana-17.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "6.3 Un modelo de lenguaje como evaluador",
+      "snippet": "Usa un modelo de lenguaje grande (LLM) para revisar dos borradores con las mismas instrucciones. Dale el segmento ficticio, el objetivo, las condiciones permitidas y la rúbrica. Pídele que puntúe de 1 a 5 la claridad, la veracidad, el tono, la ausencia de promesas engañosas, la adecuación al segmento y el respeto de las restricciones. Por cada puntaje, exige la frase de la pieza que lo explica. Guarda la versión del texto evaluado para que otra persona pueda reproducir la revisión.",
+      "url": "semana-17.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "7. Normativa y riesgos",
+      "snippet": "El artículo 28 de la Ley 19.496, recogido por el Servicio Nacional del Consumidor (SERNAC), aborda mensajes publicitarios que inducen a error o engaño sobre aspectos como las características relevantes, el precio, las tarifas, la forma de pago, el costo del crédito o la garantía. El texto refundido de la ley se fijó mediante el Decreto con Fuerza de Ley N.º 3, publicado el 31-05-2021. Para revisar la pieza del ejercicio, subraya la promesa principal y contrástala con las condiciones que se muestran en la misma página. Usa el ejemplo ficticio «Simula tu interés en una cuenta de ahorro» y revisa que la confirmación también describa una simulación.",
       "url": "semana-17.html#capitulo-7"
     },
     {
-      "type": "glossary",
+      "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Prototipo",
-      "snippet": "Versión mínima para aprender y mostrar una idea, no para producción",
-      "url": "semana-17.html#glosario-1-prototipo"
+      "title": "7.1 Publicidad y conducta de mercado",
+      "snippet": "El artículo 28 de la Ley 19.496, recogido por el Servicio Nacional del Consumidor (SERNAC), aborda mensajes publicitarios que inducen a error o engaño sobre aspectos como las características relevantes, el precio, las tarifas, la forma de pago, el costo del crédito o la garantía. El texto refundido de la ley se fijó mediante el Decreto con Fuerza de Ley N.º 3, publicado el 31-05-2021. Para revisar la pieza del ejercicio, subraya la promesa principal y contrástala con las condiciones que se muestran en la misma página. Usa el ejemplo ficticio «Simula tu interés en una cuenta de ahorro» y revisa que la confirmación también describa una simulación.",
+      "url": "semana-17.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "7.2 Datos personales y vigencia",
+      "snippet": "El artículo 4 de la Ley 19.628 se refiere a la autorización legal o al consentimiento expreso para el tratamiento de datos, y contempla excepciones. Entre las reglas de autorización, el artículo indica que debe informarse la finalidad y la posible comunicación al público, que la autorización debe constar por escrito y que puede revocarse sin efecto retroactivo.",
+      "url": "semana-17.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "7.3 Riesgos al usar inteligencia artificial",
+      "snippet": "El Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST) describe riesgos de la inteligencia artificial (IA) generativa como el sesgo dañino, la confabulación y la exposición de datos. En una campaña, revisa el segmento, la pieza, los recursos visuales y los permisos de la herramienta. La revisión debe dejar una prueba o una acción concreta por riesgo.",
+      "url": "semana-17.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "8. Laboratorio guiado: de la medición a la decisión",
+      "snippet": "Este laboratorio junta lo que viste en los capítulos 4 a 7. Parte de un ensayo ficticio de Banco Ejemplo: 800 personas ficticias repartidas al azar en un grupo tratado y un grupo de control, con el mismo período para ambos. En el tratado hubo 36 cuentas abiertas de 400 personas y en el control, 20 de 400. La campaña costó $1.200.000 ficticios.",
+      "url": "semana-17.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "8.1 Calcula el efecto de una campaña ficticia",
+      "snippet": "Este laboratorio junta lo que viste en los capítulos 4 a 7. Parte de un ensayo ficticio de Banco Ejemplo: 800 personas ficticias repartidas al azar en un grupo tratado y un grupo de control, con el mismo período para ambos. En el tratado hubo 36 cuentas abiertas de 400 personas y en el control, 20 de 400. La campaña costó $1.200.000 ficticios.",
+      "url": "semana-17.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "8.2 De la cifra a la decisión",
+      "snippet": "Con los cálculos hechos, escribe una decisión de tres líneas: qué observaste, qué puedes afirmar con este diseño y qué medirías antes de ampliar la campaña. Una sola prueba pequeña pide cautela. Revisa también el reclamo, la retención y las restricciones normativas del capítulo 7 antes de proponer escalar. Si en tu ejercicio real no hay grupo de control, registra la cifra como diferencia observada y no como efecto de la campaña.",
+      "url": "semana-17.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "9. El entregable: prototipo de una campaña evaluada con IA",
+      "snippet": "Prepara una campaña de cuenta de ahorro para Banco Ejemplo. Trabaja con tu cuenta personal, en la vista previa de la herramienta elegida, y con los doce registros ficticios del ejercicio de segmentación. El objetivo es entregar un prototipo navegable y una decisión de revisión respaldada por evidencia. Si el caso ya está armado en Lovable, usa esa versión como punto de partida para dedicar el tiempo a revisar la campaña y el formulario.",
+      "url": "semana-17.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "9.1 Encuadre y agenda de 90 minutos",
+      "snippet": "Prepara una campaña de cuenta de ahorro para Banco Ejemplo. Trabaja con tu cuenta personal, en la vista previa de la herramienta elegida, y con los doce registros ficticios del ejercicio de segmentación. El objetivo es entregar un prototipo navegable y una decisión de revisión respaldada por evidencia. Si el caso ya está armado en Lovable, usa esa versión como punto de partida para dedicar el tiempo a revisar la campaña y el formulario.",
+      "url": "semana-17.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "9.2 Qué guardar como evidencia",
+      "snippet": "Segmentación y ficha de campaña. Entrega el segmento, la necesidad, el fundamento de mercado, una frase de promesa, la condición que debe verse en la pieza, el canal, la métrica primaria, el control y la duración. Registra el costo estimado, el costo de adquisición de clientes (CAC) objetivo, el efecto incremental mínimo aceptable y el riesgo principal con su medida de mitigación. Marca como supuestos las cifras del escenario simulado. Si un valor falta, escribe «sin dato» y deja la fórmula con sus insumos.",
+      "url": "semana-17.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "9.3 Rúbrica del programa",
+      "snippet": "El modelo puntúa las piezas de 1 a 5. Para el entregable completo usa la rúbrica del programa, de 1 a 7. Evalúa la aplicabilidad como ejercicio de caso: describe la necesidad y el beneficio esperado con Banco Ejemplo, y plantea una métrica y una ruta de validación usando solo información ficticia. Sin evidencia de funcionamiento, la nota de ejecución práctica no pasa de 4,0.",
+      "url": "semana-17.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-17.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Lovable / Replit",
-      "snippet": "Plataformas donde un agente construye aplicaciones a partir de descripciones",
-      "url": "semana-17.html#glosario-2-lovable-replit"
+      "title": "Activación",
+      "snippet": "Primera acción que muestra uso del producto después de la apertura, como la primera transacción.",
+      "url": "semana-17.html#glosario-1-activacion"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Reglas de acceso por registro (RLS)",
-      "snippet": "Reglas de la base de datos que limitan quién ve cada fila",
-      "url": "semana-17.html#glosario-3-reglas-de-acceso-por-registro-rls"
+      "title": "Atribución",
+      "snippet": "Regla con la que asignas una conversión a una campaña o canal. Por sí sola describe a qué canal se asignó el resultado.",
+      "url": "semana-17.html#glosario-2-atribucion"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Clustering",
-      "snippet": "Agrupamiento no supervisado de ejemplos por similitud",
-      "url": "semana-17.html#glosario-4-clustering"
+      "title": "Costo de adquisición de clientes (CAC)",
+      "snippet": "Costo total de campaña dividido por los clientes nuevos atribuidos. Debes declarar los costos incluidos.",
+      "url": "semana-17.html#glosario-3-costo-de-adquisicion-de-clientes-cac"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Segmentación",
-      "snippet": "División de clientes en grupos con necesidades o conductas parecidas",
-      "url": "semana-17.html#glosario-5-segmentacion"
+      "title": "Costo por acción (CPA)",
+      "snippet": "Costo total de campaña dividido por las conversiones atribuidas al evento definido.",
+      "url": "semana-17.html#glosario-4-costo-por-accion-cpa"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Cliente sintético",
-      "snippet": "Persona simulada por un LLM para explorar reacciones",
-      "url": "semana-17.html#glosario-6-cliente-sintetico"
+      "title": "Tasa de clics (CTR)",
+      "snippet": "Proporción de impresiones que generan un clic.",
+      "url": "semana-17.html#glosario-5-tasa-de-clics-ctr"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Fidelidad algorítmica",
-      "snippet": "Capacidad de un modelo de reproducir respuestas de subgrupos reales",
-      "url": "semana-17.html#glosario-7-fidelidad-algoritmica"
+      "title": "Segmentación demográfica",
+      "snippet": "Agrupación por atributos descriptivos, como edad o comuna.",
+      "url": "semana-17.html#glosario-6-segmentacion-demografica"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Silicon sample",
-      "snippet": "Muestra de respuestas generadas por un modelo en vez de personas",
-      "url": "semana-17.html#glosario-8-silicon-sample"
+      "title": "Segmentación conductual",
+      "snippet": "Agrupación a partir de eventos observables, como uso de la aplicación o transacciones.",
+      "url": "semana-17.html#glosario-7-segmentacion-conductual"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Recencia, frecuencia y valor monetario (RFM)",
+      "snippet": "Heurística que puntúa cuánto tiempo pasó desde la última actividad, cuántas veces ocurrió y qué valor se observó.",
+      "url": "semana-17.html#glosario-8-recencia-frecuencia-y-valor-monetario-rfm"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Clúster",
+      "snippet": "Grupo que resulta de aplicar un método estadístico a variables seleccionadas.",
+      "url": "semana-17.html#glosario-9-cluster"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Página de campaña (landing)",
+      "snippet": "Página a la que llega la persona desde una pieza y donde puede realizar la acción propuesta.",
+      "url": "semana-17.html#glosario-10-pagina-de-campana-landing"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Embudo (funnel)",
+      "snippet": "Secuencia de etapas que permite observar dónde avanzan las personas y dónde dejan el recorrido.",
+      "url": "semana-17.html#glosario-11-embudo-funnel"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Conversión",
+      "snippet": "Acción que definiste como resultado de campaña, como una apertura o un contacto calificado.",
+      "url": "semana-17.html#glosario-12-conversion"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
       "title": "Prueba A/B",
-      "snippet": "Experimento que compara dos versiones con clientes reales asignados al azar",
-      "url": "semana-17.html#glosario-9-prueba-a-b"
+      "snippet": "Comparación de dos variantes con asignación aleatoria y una regla de decisión definida antes de comenzar.",
+      "url": "semana-17.html#glosario-13-prueba-a-b"
     },
     {
       "type": "glossary",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "Elaboración de perfiles",
-      "snippet": "Tratamiento automatizado para evaluar o predecir aspectos de una persona",
-      "url": "semana-17.html#glosario-10-elaboracion-de-perfiles"
+      "title": "Grupo de control",
+      "snippet": "Grupo de referencia que permite comparar la tasa observada con la del grupo tratado.",
+      "url": "semana-17.html#glosario-14-grupo-de-control"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Efecto incremental (uplift)",
+      "snippet": "Diferencia entre la tasa de conversión del grupo tratado y la del control. Su versión relativa divide esa diferencia por la tasa del control.",
+      "url": "semana-17.html#glosario-15-efecto-incremental-uplift"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Modelo de lenguaje grande (LLM)",
+      "snippet": "Modelo que puede generar textos y aplicar una rúbrica a un borrador. Sus juicios requieren revisión.",
+      "url": "semana-17.html#glosario-16-modelo-de-lenguaje-grande-llm"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Confabulación",
+      "snippet": "Producción de contenido falso o erróneo que parece seguro, como una cifra o una cita inventada.",
+      "url": "semana-17.html#glosario-17-confabulacion"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Perfilamiento",
+      "snippet": "Tratamiento automatizado de datos para evaluar o predecir aspectos de una persona, como preferencias o comportamiento.",
+      "url": "semana-17.html#glosario-18-perfilamiento"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Variable sustituta (proxy)",
+      "snippet": "Variable usada en lugar de otra. Puede reproducir una exclusión si se relaciona con una característica sensible o con vulnerabilidad.",
+      "url": "semana-17.html#glosario-19-variable-sustituta-proxy"
+    },
+    {
+      "type": "glossary",
+      "week": "17",
+      "weekTitle": "Prototipado y marketing",
+      "title": "Minimización de datos",
+      "snippet": "Uso de los datos indispensables para la finalidad declarada.",
+      "url": "semana-17.html#glosario-20-minimizacion-de-datos"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "8. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde primero sin mirar las secciones. Cuando revises la guía de cada pregunta, marca qué parte puedes explicar con tu prototipo o con un registro de prueba.",
       "url": "semana-17.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "17",
       "weekTitle": "Prototipado y marketing",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 17 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Lleva la ficha de Banco Ejemplo, la planilla de métricas, las dos versiones del mensaje y el registro de pruebas. Pídele al tutor que elija una conclusión que parezca firme y te haga defenderla con los datos del ejercicio. Después, pídele que cambie el objetivo de apertura a activación o que retire el grupo de control. Explica qué evidencia conservarías y qué resultados quedarían pendientes.",
       "url": "semana-17.html#tutor"
     },
     {
@@ -7790,7 +8110,7 @@
       "week": "17",
       "weekTitle": "Prototipado y marketing",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Revisión documental de las fuentes de la semana el 08-12-2026. Verificación de la fecha de vigencia en el Diario Oficial el 09-12-2026. Los dos enlaces legales tienen respuesta 200 en el registro previo de comprobación del cuaderno. Para las demás referencias, el enlace queda pendiente de comprobar con curl.",
       "url": "semana-17.html#fuentes"
     },
     {

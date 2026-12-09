@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 542" role="img" aria-labelledby="t-rfm-s17 d-rfm-s17" xml:lang="es-CL">
+  <title id="t-rfm-s17">Segmentación RFM con datos ficticios</title>
+  <desc id="d-rfm-s17">Regla didáctica para 12 registros ficticios. La tabla muestra los cortes de recencia, frecuencia y monto para los puntajes 3, 2 y 1. Se juntan los tres puntajes en orden R, F y M. Ejemplos del conjunto: 333, alto valor y alta actividad; 112, bajo vínculo y en riesgo; 222, valor medio, activo.</desc>
+  <style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; }
+    .heading { font: 700 38px Georgia, "Times New Roman", serif; }
+    .label { font-size: 22px; font-weight: 700; }
+    .sub { font-size: 18px; fill: #3b4e63; }
+    .score { font-size: 20px; font-weight: 700; fill: #09524e; }
+    .rule { stroke: #d5cfc2; }
+  </style>
+  <rect width="680" height="542" rx="16" fill="#f7f3eb"/>
+  <text class="heading" x="36" y="69">Segmentación RFM</text>
+  <text class="sub" x="36" y="99">Regla didáctica para 12 registros ficticios</text>
+
+  <rect x="36" y="122" width="608" height="220" rx="12" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <path class="rule" d="M36 162H644 M36 222H644 M36 282H644 M250 122V342 M366 122V342 M528 122V342"/>
+  <g text-anchor="middle">
+    <text class="score" x="308" y="149">3 puntos</text>
+    <text class="score" x="447" y="149">2 puntos</text>
+    <text class="score" x="586" y="149">1 punto</text>
+    <text class="sub" x="308" y="198">≤15 días</text>
+    <text class="sub" x="447" y="198">16–60 días</text>
+    <text class="sub" x="586" y="198">&gt;60 días</text>
+    <text class="sub" x="308" y="258">≥15</text>
+    <text class="sub" x="447" y="258">8–14</text>
+    <text class="sub" x="586" y="258">≤7</text>
+    <text class="sub" x="308" y="318">≥$1.000.000</text>
+    <text class="sub" x="447" y="318">$300.000–$999.999</text>
+    <text class="sub" x="586" y="318">&lt;$300.000</text>
+  </g>
+  <text class="label" x="52" y="188">Recencia (R)</text>
+  <text class="sub" x="52" y="211">Última interacción</text>
+  <text class="label" x="52" y="248">Frecuencia (F)</text>
+  <text class="sub" x="52" y="271">Transacciones en 6 meses</text>
+  <text class="label" x="52" y="308">Monto (M)</text>
+  <text class="sub" x="52" y="331">Saldo promedio en CLP</text>
+
+  <rect x="36" y="364" width="608" height="146" rx="12" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text class="label" x="52" y="397">Junta los puntajes en orden R, F y M</text>
+  <text class="score" x="52" y="427">333</text>
+  <text class="sub" x="105" y="427">Alto valor y alta actividad</text>
+  <text class="score" x="52" y="458">112</text>
+  <text class="sub" x="105" y="458">Bajo vínculo y en riesgo</text>
+  <text class="score" x="52" y="489">222</text>
+  <text class="sub" x="105" y="489">Valor medio, activo</text>
+</svg>

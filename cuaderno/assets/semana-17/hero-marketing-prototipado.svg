@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="t-h17 d-h17" xml:lang="es-CL">
+  <title id="t-h17">Prototipado y marketing</title>
+  <desc id="d-h17">El flujo parte con la segmentación de datos ficticios, sigue con la redacción del mensaje y el prototipo de una página de campaña en Lovable, y termina con la evaluación con IA y la revisión de riesgos.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3eb; }
+      .start { fill: #d8f0eb; stroke: #0d736f; }
+      .card { fill: #fffdf8; stroke: #142236; }
+      .warning { fill: #fffaf6; stroke: #9e481a; }
+      .start, .card, .warning { stroke-width: 2; }
+      .bar { fill: #142236; }
+      .track, .icon { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .track { stroke: #0d736f; }
+      .icon { stroke: #142236; }
+      text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; fill: #142236; }
+      .kicker { font-size: 24px; letter-spacing: 0.08em; fill: #09524e; }
+      .heading { font: 700 44px Georgia, "Times New Roman", serif; }
+      .label { font-size: 28px; }
+      .sub { font-size: 20px; font-weight: 400; fill: #3b4e63; }
+      .on-teal { fill: #09524e; }
+      .on-warm { fill: #8c3a12; }
+      .on-dark { fill: #7de2d8; }
+      .on-dark-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="next-h17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="512" rx="16"/>
+  <text class="kicker" x="44" y="56">SEMANA 17</text>
+  <text class="heading" x="44" y="106">Prototipado y marketing</text>
+
+  <path class="track" d="M288 220H332" marker-end="url(#next-h17)"/>
+  <path class="track" d="M584 220H628" marker-end="url(#next-h17)"/>
+  <path class="track" d="M756 298V354" marker-end="url(#next-h17)"/>
+  <rect class="start" x="44" y="142" width="240" height="154" rx="14"/>
+  <rect class="card" x="340" y="142" width="240" height="154" rx="14"/>
+  <rect class="warning" x="636" y="142" width="240" height="154" rx="14"/>
+  <path class="icon" d="M142 166H186L170 185V201L158 207V185Z"/>
+  <path class="icon" d="M438 166H482V195H455L445 204V195H438Z M448 177H472 M448 185H466"/>
+  <rect class="icon" x="732" y="164" width="48" height="44" rx="6"/>
+  <path class="icon" d="M733 178H779 M742 188H770 M742 197H760"/>
+  <text class="label on-teal" x="164" y="246" text-anchor="middle">Segmentar</text>
+  <text class="sub" x="164" y="280" text-anchor="middle">con datos ficticios</text>
+  <text class="label" x="460" y="246" text-anchor="middle">Redactar</text>
+  <text class="sub" x="460" y="280" text-anchor="middle">el mensaje</text>
+  <text class="label on-warm" x="756" y="246" text-anchor="middle">Prototipar</text>
+  <text class="sub" x="756" y="280" text-anchor="middle">la página en Lovable</text>
+
+  <rect class="bar" x="44" y="360" width="832" height="116" rx="14"/>
+  <text class="label on-dark" x="756" y="411" text-anchor="middle">Evaluar</text>
+  <text class="sub on-dark-sub" x="756" y="443" text-anchor="middle">con IA y una rúbrica</text>
+  <path d="M612 418H548 M558 408L548 418L558 428" fill="none" stroke="#7de2d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label on-dark" x="304" y="411" text-anchor="middle">Revisar riesgos</text>
+  <text class="sub on-dark-sub" x="304" y="443" text-anchor="middle">normativa y tratamiento de datos</text>
+</svg>
