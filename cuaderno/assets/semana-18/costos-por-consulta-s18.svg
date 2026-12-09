@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="s18-costos-title s18-costos-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" role="img" aria-labelledby="s18-costos-title s18-costos-desc">
   <title id="s18-costos-title">Estructura del costo por consulta</title>
   <desc id="s18-costos-desc">El costo por consulta suma tokens de entrada, tokens de salida, el efecto de la caché y la revisión humana. Los precios son parámetros ilustrativos que deben leerse en la página del proveedor el día del cálculo.</desc>
   <defs>
@@ -18,48 +18,48 @@
       <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
     </marker>
   </defs>
-  <rect width="920" height="500" rx="16" fill="#f7f3eb"/>
+  <rect width="920" height="580" rx="16" fill="#f7f3eb"/>
   <text x="44" y="54" class="kicker">SEMANA 18 · COSTOS POR CONSULTA</text>
   <text x="44" y="103" class="heading">Entrada + salida + caché + revisión</text>
 
-  <path class="track" d="M 224 220 H 256" marker-end="url(#s18-costos-next)"/>
-  <path class="track" d="M 224 300 H 256" marker-end="url(#s18-costos-next)"/>
-  <path class="track" d="M 460 220 H 492" marker-end="url(#s18-costos-next)"/>
-  <path class="track" d="M 460 300 H 492" marker-end="url(#s18-costos-next)"/>
-  <path class="track" d="M 676 260 H 708" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 288 184 H 310" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 288 312 H 310" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 544 184 H 566" marker-end="url(#s18-costos-next)"/>
+  <path class="track" d="M 544 312 H 566" marker-end="url(#s18-costos-next)"/>
 
-  <rect x="44" y="168" width="176" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
-  <text x="62" y="204" class="label teal">Tokens de entrada</text>
-  <text x="62" y="232" class="sub">2.500 prom. × $2,50/M</text>
-  <text x="62" y="256" class="sub">ilustrativos</text>
+  <rect x="44" y="132" width="240" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="62" y="168" class="label teal">Tokens de entrada</text>
+  <text x="62" y="196" class="sub">2.500 prom. × $2,50/M</text>
+  <text x="62" y="220" class="sub">ilustrativos</text>
 
-  <rect x="44" y="248" width="176" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
-  <text x="62" y="284" class="label teal">Tokens de salida</text>
-  <text x="62" y="312" class="sub">800 prom. × $10/M</text>
-  <text x="62" y="336" class="sub">ilustrativos</text>
+  <rect x="44" y="260" width="240" height="104" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="62" y="296" class="label teal">Tokens de salida</text>
+  <text x="62" y="324" class="sub">800 prom. × $10/M</text>
+  <text x="62" y="348" class="sub">ilustrativos</text>
 
-  <rect x="262" y="168" width="194" height="104" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
-  <text x="280" y="204" class="label">Caché</text>
-  <text x="280" y="232" class="sub">factor 0,6 ilustrativo</text>
-  <text x="280" y="256" class="sub">reduce entrada repetida</text>
+  <rect x="314" y="132" width="226" height="104" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="332" y="168" class="label">Caché</text>
+  <text x="332" y="196" class="sub">factor 0,6 ilustrativo</text>
+  <text x="332" y="220" class="sub">reduce entrada repetida</text>
 
-  <rect x="262" y="248" width="194" height="104" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
-  <text x="280" y="284" class="label rust">Revisión humana</text>
-  <text x="280" y="312" class="sub">4.000 × 6 min/mes</text>
-  <text x="280" y="336" class="sub">costo oculto, ilustrativo</text>
+  <rect x="314" y="260" width="226" height="104" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="332" y="296" class="label rust">Revisión humana</text>
+  <text x="332" y="324" class="sub">4.000 × 6 min/mes</text>
+  <text x="332" y="348" class="sub">costo oculto, ilustrativo</text>
 
-  <rect x="498" y="200" width="174" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
-  <text x="516" y="240" class="label">Suma</text>
-  <text x="516" y="268" class="sub">(entrada × precio +</text>
-  <text x="516" y="292" class="sub">salida × precio) / 1.000.000</text>
+  <rect x="570" y="150" width="306" height="196" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="590" y="192" class="label">Suma</text>
+  <text x="590" y="226" class="sub">(entrada × precio +</text>
+  <text x="590" y="252" class="sub">salida × precio)</text>
+  <text x="590" y="278" class="sub">/ 1.000.000</text>
 
-  <rect x="714" y="200" width="162" height="120" rx="14" fill="#142236"/>
-  <text x="732" y="240" class="label light">Costo por</text>
-  <text x="732" y="266" class="label light">consulta</text>
-  <text x="732" y="294" class="sub light-sub">0,01425 USD</text>
-  <text x="732" y="314" class="sub light-sub">ilustrativo</text>
+  <path class="track" d="M 723 350 V 396" marker-end="url(#s18-costos-next)"/>
 
-  <path d="M 44 396 H 876" stroke="#d5cfc2" stroke-width="2"/>
-  <text x="44" y="428" class="sub">Fórmula: (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000.</text>
-  <text x="44" y="458" class="sub">La caché y el procesamiento por lotes cambian el precio. Lee los precios vigentes en la página del proveedor el día del cálculo.</text>
+  <rect x="44" y="406" width="832" height="76" rx="14" fill="#142236"/>
+  <text x="64" y="438" class="label" style="fill:#7de2d8;">Costo por consulta</text>
+  <text x="64" y="466" class="sub" style="fill:#d8f0eb;">0,01425 USD, cifra ilustrativa</text>
+
+  <path d="M 44 504 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="532" class="sub">Fórmula: (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000.</text>
+  <text x="44" y="558" class="sub">La caché y el procesamiento por lotes cambian el precio: lee los precios vigentes del proveedor.</text>
 </svg>

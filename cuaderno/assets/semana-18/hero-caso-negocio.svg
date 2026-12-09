@@ -21,36 +21,39 @@
   <text x="44" y="55" class="kicker">SEMANA 18 · CASO DE NEGOCIO CON IA</text>
   <text x="44" y="106" class="heading">¿Vale la pena el asistente?</text>
 
-  <path class="track" d="M 252 200 H 284" marker-end="url(#s18-hero-next)"/>
-  <path class="track" d="M 452 200 H 484" marker-end="url(#s18-hero-next)"/>
-  <path class="track" d="M 652 200 H 684" marker-end="url(#s18-hero-next)"/>
+  <path class="track" d="M 256 195 H 286" marker-end="url(#s18-hero-next)"/>
+  <path class="track" d="M 462 195 H 492" marker-end="url(#s18-hero-next)"/>
+  <path class="track" d="M 666 195 H 696" marker-end="url(#s18-hero-next)"/>
 
-  <rect x="44" y="140" width="204" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
-  <text x="62" y="180" class="label">Banco Andino</text>
-  <text x="62" y="208" class="sub">Caso ficticio</text>
-  <text x="62" y="232" class="sub">120 ejecutivos ·</text>
-  <text x="62" y="254" class="sub">40.000 consultas/mes</text>
+  <rect x="44" y="130" width="210" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="62" y="170" class="label">Banco Andino</text>
+  <text x="62" y="200" class="sub">Caso ficticio</text>
+  <text x="62" y="224" class="sub">120 ejecutivos</text>
+  <text x="62" y="248" class="sub">40.000 consultas/mes</text>
 
-  <rect x="290" y="140" width="158" height="120" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
-  <text x="308" y="180" class="label">Línea base</text>
-  <text x="308" y="208" class="sub">Tiempo actual</text>
-  <text x="308" y="232" class="sub">por consulta</text>
+  <rect x="290" y="130" width="170" height="130" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="308" y="170" class="label">Línea base</text>
+  <text x="308" y="200" class="sub">Tiempo actual</text>
+  <text x="308" y="224" class="sub">por consulta</text>
 
-  <rect x="490" y="140" width="158" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
-  <text x="508" y="180" class="label">Valor</text>
-  <text x="508" y="208" class="sub">Horas ahorradas</text>
-  <text x="508" y="232" class="sub">convertidas a caja</text>
+  <rect x="494" y="130" width="170" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="512" y="170" class="label">Valor</text>
+  <text x="512" y="200" class="sub">Horas ahorradas</text>
+  <text x="512" y="224" class="sub">convertidas</text>
+  <text x="512" y="248" class="sub">a caja</text>
 
-  <rect x="690" y="140" width="186" height="120" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
-  <text x="708" y="180" class="label rust">Decisión</text>
-  <text x="708" y="208" class="sub">Go / no-go con</text>
-  <text x="708" y="232" class="sub">costos incluidos</text>
+  <rect x="698" y="130" width="178" height="130" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="716" y="170" class="label rust">Decisión</text>
+  <text x="716" y="200" class="sub">Go / no-go con</text>
+  <text x="716" y="224" class="sub">costos incluidos</text>
 
-  <rect x="44" y="300" width="832" height="76" rx="12" fill="#ebe4d6" stroke="#142236" stroke-width="2"/>
-  <text x="64" y="334" class="label">Costo por consulta</text>
-  <text x="64" y="362" class="sub">(entrada + salida + caché + revisión humana) · fórmula ilustrativa</text>
-  <text x="560" y="334" class="label">Costo mensual</text>
-  <text x="560" y="362" class="sub">uso × volumen + licencias + ocultos</text>
+  <rect x="44" y="286" width="832" height="100" rx="12" fill="#ebe4d6" stroke="#142236" stroke-width="2"/>
+  <text x="64" y="318" class="label">Costo por consulta</text>
+  <text x="64" y="344" class="sub">entrada + salida + caché + revisión</text>
+  <text x="64" y="368" class="sub">humana · fórmula ilustrativa</text>
+  <text x="500" y="318" class="label">Costo mensual</text>
+  <text x="500" y="344" class="sub">uso × volumen + licencias</text>
+  <text x="500" y="368" class="sub">+ costos ocultos</text>
 
   <rect x="44" y="404" width="832" height="66" fill="#142236" rx="12"/>
   <path d="M 67 436 L 74 443 L 87 430" fill="none" stroke="#7de2d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
