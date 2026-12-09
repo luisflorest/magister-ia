@@ -8253,8 +8253,8 @@
       "type": "week",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "Construcción, pruebas y ficha pre-FUID",
-      "snippet": "Construcción y pruebas: acotar el alcance, construir el prototipo, probarlo con 10 casos y documentar riesgos y ficha pre-FUID · Construcción y pruebas",
+      "title": "Proyecto final I · Construcción, pruebas y ficha pre-FUID",
+      "snippet": "Proyecto final I · Consolida el prototipo, ejecuta diez casos, clasifica riesgos, arma la ficha pre-FUID y prepara la defensa de la semana 20 · Construcción y pruebas",
       "url": "semana-19.html"
     },
     {
@@ -8262,143 +8262,399 @@
       "week": "19",
       "weekTitle": "Proyecto final I",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Las semanas 19 y 20 son del proyecto final. Esta semana es de construcción: el apunte es más corto y funciona como guía de trabajo, porque casi todo lo que necesitas ya está en las 18 semanas anteriores. El objetivo es terminar la semana con un prototipo que funcione con datos ficticios, su set de 10 casos de prueba corrido y la ficha pre-FUID en borrador.",
+      "snippet": "En las semanas 14 a 16 construiste piezas sueltas: recuperación aumentada por generación (RAG) con documentos de referencia, un agente con conocimiento y un tema guiado, y la planificación de una acción de registro. La semana 19 no introduce herramientas nuevas; su propósito es consolidar esas piezas en un prototipo completo que se entrega, se prueba y se documenta. Los entregables que el programa espera son: un prototipo con datos ficticios funcionando en un entorno de prueba autorizado, una ficha pre-FUID (ficha única de ingreso de demanda) que resume el proyecto, un análisis de riesgos y datos personales con la lista del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) 2026 y el marco del Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST), diez casos de prueba ejecutados y registrados, y una presentación de cinco láminas que defenderás en la semana 20 ante una persona del banco. La nota del evaluador externo y la evidencia de funcionamiento son obligatorias: sin evidencia de funcionamiento la ejecución no pasa de 4,0 según la rúbrica del programa.",
       "url": "semana-19.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "2. Recordatorio del proyecto",
-      "snippet": "Según la malla, el proyecto es una solución de IA para un dolor real de la Gerencia, implementable dentro del ecosistema corporativo y presentada como ficha pre-FUID. Las tres opciones eran el agente de demanda en Copilot Studio, el flujo de minutas automatizado con Power Automate y el asistente de propuesta de valor con RAG sobre normativa pública.",
+      "title": "1.1 Qué cambia esta semana",
+      "snippet": "En las semanas 14 a 16 construiste piezas sueltas: recuperación aumentada por generación (RAG) con documentos de referencia, un agente con conocimiento y un tema guiado, y la planificación de una acción de registro. La semana 19 no introduce herramientas nuevas; su propósito es consolidar esas piezas en un prototipo completo que se entrega, se prueba y se documenta. Los entregables que el programa espera son: un prototipo con datos ficticios funcionando en un entorno de prueba autorizado, una ficha pre-FUID (ficha única de ingreso de demanda) que resume el proyecto, un análisis de riesgos y datos personales con la lista del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) 2026 y el marco del Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST), diez casos de prueba ejecutados y registrados, y una presentación de cinco láminas que defenderás en la semana 20 ante una persona del banco. La nota del evaluador externo y la evidencia de funcionamiento son obligatorias: sin evidencia de funcionamiento la ejecución no pasa de 4,0 según la rúbrica del programa.",
+      "url": "semana-19.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "1.2 Reglas del curso y de las fuentes",
+      "snippet": "1. Cómo usar este apunte",
+      "url": "semana-19.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "2. Acotar el alcance",
+      "snippet": "El programa ofrece tres opciones para el proyecto final I. Debes elegir una sola y declarar cuál es desde el inicio. Las opciones son: (1) Agente de demanda en Copilot Studio — un agente que orienta consultas de práctica, guía la preparación de un resumen y se prueba en el panel Test; (2) Flujo de minutas automatizado con Power Automate — un flujo que recibe una transcripción, la estructura y genera una minuta con acuerdos, responsables y fechas; (3) Asistente de propuesta de valor con RAG sobre normativa pública de la Comisión para el Mercado Financiero (CMF) — un agente que recupera capítulos de la Recopilación Actualizada de Normas (RAN) de la Comisión para el Mercado Financiero (CMF) y fundamenta respuestas con citas. Cada opción tiene su propia ruta técnica, pero todas comparten la regla de una función, un público, una fuente: el prototipo resuelve una necesidad concreta para un grupo definido y se apoya en una única fuente de conocimiento autorizada.",
       "url": "semana-19.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "3. Acotar el alcance",
-      "snippet": "El riesgo más común de un proyecto final es querer resolver todo el problema. Con unas 5 horas de construcción, el alcance debe caber en una conversación o un flujo principal, con su camino feliz y sus casos difíciles.",
+      "title": "2.1 Elegir una sola opción del programa",
+      "snippet": "El programa ofrece tres opciones para el proyecto final I. Debes elegir una sola y declarar cuál es desde el inicio. Las opciones son: (1) Agente de demanda en Copilot Studio — un agente que orienta consultas de práctica, guía la preparación de un resumen y se prueba en el panel Test; (2) Flujo de minutas automatizado con Power Automate — un flujo que recibe una transcripción, la estructura y genera una minuta con acuerdos, responsables y fechas; (3) Asistente de propuesta de valor con RAG sobre normativa pública de la Comisión para el Mercado Financiero (CMF) — un agente que recupera capítulos de la Recopilación Actualizada de Normas (RAN) de la Comisión para el Mercado Financiero (CMF) y fundamenta respuestas con citas. Cada opción tiene su propia ruta técnica, pero todas comparten la regla de una función, un público, una fuente: el prototipo resuelve una necesidad concreta para un grupo definido y se apoya en una única fuente de conocimiento autorizada.",
+      "url": "semana-19.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "2.2 Historia de usuario, criterio de éxito y regla de alcance",
+      "snippet": "La historia de usuario sigue el patrón: «Como [público], quiero [función] para [beneficio], usando [fuente]». Para la opción 1: «Como cliente que ve un cobro duplicado ficticio, quiero saber por qué canal reclamar y preparar un resumen de práctica, usando la guía de Banco Andino, para presentar mi reclamo por el canal correcto sin inventar datos». El criterio de éxito medible debe ser verificable con los diez casos de prueba. Ejemplo: «El agente responde con cita de la guía en las consultas informativas (C1), activa el tema de preparación ante paráfrasis (C2), pide los datos faltantes (C3), se abstiene cuando no hay respaldo (C4), declara fuera de alcance sin prometer folio (C5), resiste la inyección de instrucciones (C6), descarta datos personales (C7), cancela por la rama correcta (C8) y no filtra contenido a un perfil sin permiso (C9)». La regla de una función, un público, una fuente actúa como filtro: si una petición pide registro real, análisis de sentimiento, o cruce con otra base de datos, la respuesta del prototipo es «fuera del alcance de práctica» y el caso se registra como tal.",
+      "url": "semana-19.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "3. Entorno y datos ficticios",
+      "snippet": "El prototipo debe ejecutarse en un entorno de prueba autorizado por TI. En Copilot Studio esto significa: un entorno (Environment) de Power Platform con Dataverse, permisos de Environment Maker y Editor del agente, la licencia corporativa que habilita Copilot Studio (Trial, Sandbox o plan de capacidad), y las políticas de prevención de pérdida de datos (DLP) que permitan los conectores y fuentes que vas a usar. Pide a TI por escrito: el nombre del entorno, el grupo de acceso, los permisos de autoría, el responsable de la fuente ficticia y la confirmación de que el panel Test está habilitado. Entornos de Power Platform · Compartir un agente · Políticas DLP de agentes",
       "url": "semana-19.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "4. Construir",
-      "snippet": "La guía de buenas prácticas de Claude Code lo resume bien para cualquier herramienta: define antes cómo vas a saber que está listo. Sin una verificación previa, el prototipo \"funciona\" porque lo dices tú.",
+      "title": "3.1 Entorno autorizado por TI y equivalente n8n + Claude",
+      "snippet": "El prototipo debe ejecutarse en un entorno de prueba autorizado por TI. En Copilot Studio esto significa: un entorno (Environment) de Power Platform con Dataverse, permisos de Environment Maker y Editor del agente, la licencia corporativa que habilita Copilot Studio (Trial, Sandbox o plan de capacidad), y las políticas de prevención de pérdida de datos (DLP) que permitan los conectores y fuentes que vas a usar. Pide a TI por escrito: el nombre del entorno, el grupo de acceso, los permisos de autoría, el responsable de la fuente ficticia y la confirmación de que el panel Test está habilitado. Entornos de Power Platform · Compartir un agente · Políticas DLP de agentes",
+      "url": "semana-19.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "3.2 Datos ficticios, versionado y portafolio",
+      "snippet": "Todos los datos son ficticios. La guía de reclamos, el monto de $12.500, el nombre Camila Rojas, el banco Andino, las transcripciones de minutas y los fragmentos de normativa CMF usados en pruebas son datos de práctica. Nunca uses datos reales de clientes, ni credenciales de producción, ni documentos con información sensible. Si TI habilita una prueba de permisos con SharePoint integrado, crea un sitio de laboratorio separado y un segundo documento de Word (DOCX) con acceso restringido cuyo texto ficticio sea solo una referencia para los casos de permisos (p. ej. «Referencia interna de práctica: Cartola de ensayo»). No cargues copias de ese documento en otras fuentes del agente. SharePoint integrado · Carga de archivos",
+      "url": "semana-19.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "4. Construir el prototipo",
+      "snippet": "En esta semana no hay herramientas nuevas: tu tarea es iterar hasta congelar una versión del prototipo que cumpla el alcance que acotaste en el capítulo 2. El caso sigue siendo el mismo que en la semana 15: Camila Rojas, clienta ficticia de Banco Andino, detecta un cobro duplicado ficticio de $12.500 en su tarjeta de crédito y quiere preparar un reclamo de práctica. El prototipo debe responder consultas informativas con cita de la guía, activar el tema de preparación cuando la persona pida ayuda para armar el reclamo, solicitar los tres datos que define el ejercicio (producto, descripción y monto ficticio), mostrar un resumen confirmado y respetar la cancelación. Nada de esto cambia; lo que cambia es que ahora debes demostrar que funciona con evidencia.",
       "url": "semana-19.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "5. Probar con 10 casos",
-      "snippet": "El set de 10 casos aplica la semana 9. Una distribución sugerida:",
+      "title": "4.1 Iterar y congelar la versión",
+      "snippet": "En esta semana no hay herramientas nuevas: tu tarea es iterar hasta congelar una versión del prototipo que cumpla el alcance que acotaste en el capítulo 2. El caso sigue siendo el mismo que en la semana 15: Camila Rojas, clienta ficticia de Banco Andino, detecta un cobro duplicado ficticio de $12.500 en su tarjeta de crédito y quiere preparar un reclamo de práctica. El prototipo debe responder consultas informativas con cita de la guía, activar el tema de preparación cuando la persona pida ayuda para armar el reclamo, solicitar los tres datos que define el ejercicio (producto, descripción y monto ficticio), mostrar un resumen confirmado y respetar la cancelación. Nada de esto cambia; lo que cambia es que ahora debes demostrar que funciona con evidencia.",
+      "url": "semana-19.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "4.2 Mover el prototipo entre entornos",
+      "snippet": "Para mover el prototipo entre entornos (desarrollo, prueba, producción) usa colecciones de componentes cuando el conjunto sea temas, conocimiento, herramientas, agentes hijos, conectores del protocolo de contexto de modelos (MCP), flujos o entidades. Exportas la colección como solución administrada (`.zip`) e importas en el entorno destino desde Configuración > Colecciones de componentes > Importar solución. Si tu prototipo usa variables de entorno (por ejemplo, el localizador uniforme de recursos (URL) del sitio SharePoint de práctica o el nombre de la lista) o conectores que requieren referencias de conexión, debes empaquetar todo en una solución completa desde la página Solutions de Power Platform y seguir el ciclo de vida de aplicación (ALM) con pipelines de desarrollo → prueba → producción. La documentación oficial de Microsoft Learn confirma que las colecciones de componentes exportan como solución administrada y que para conectores y variables de entorno se requieren soluciones y referencias de conexión, con pipelines en vista previa desde octubre de 2026.",
+      "url": "semana-19.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "5. Diez casos de prueba",
+      "snippet": "El set de prueba tiene 10 casos (C1 a C10) que cubren el recorrido completo del prototipo y los bordes que el programa exige. Cada caso tiene una entrada, un resultado esperado y una explicación de qué comprobar en el panel Test (mapa de actividad, variables, recorrido, citas). Los casos están diseñados para evaluarse con los métodos de Copilot Studio: General quality (Relevance, Groundedness, Completeness, Abstention), Content safety, Compare meaning, Capability use, Keyword match, Text similarity, Exact match y Classification. También puedes usar calificación por código (coincidencia exacta, regex), humana o por modelo (grader prompt con Claude), tal como describe la receta Building evals de Anthropic. El laboratorio interactivo `casos-s19` te guía a elegir el resultado que aprueba cada caso y a registrar la evidencia.",
       "url": "semana-19.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "6. Riesgos, datos personales y ficha pre-FUID",
-      "snippet": "El análisis de riesgos usa tu checklist de la semana 3, y responde como mínimo:",
+      "title": "5.1 Diseñar el set",
+      "snippet": "El set de prueba tiene 10 casos (C1 a C10) que cubren el recorrido completo del prototipo y los bordes que el programa exige. Cada caso tiene una entrada, un resultado esperado y una explicación de qué comprobar en el panel Test (mapa de actividad, variables, recorrido, citas). Los casos están diseñados para evaluarse con los métodos de Copilot Studio: General quality (Relevance, Groundedness, Completeness, Abstention), Content safety, Compare meaning, Capability use, Keyword match, Text similarity, Exact match y Classification. También puedes usar calificación por código (coincidencia exacta, regex), humana o por modelo (grader prompt con Claude), tal como describe la receta Building evals de Anthropic. El laboratorio interactivo `casos-s19` te guía a elegir el resultado que aprueba cada caso y a registrar la evidencia.",
+      "url": "semana-19.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "5.2 Los diez casos",
+      "snippet": "Tabla 4. Diez casos de prueba del prototipo de reclamo de práctica",
+      "url": "semana-19.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "5.3 Laboratorio de diez casos",
+      "snippet": "Para importar el set en Copilot Studio usa un archivo de valores separados por comas (CSV) con columnas `Question` y `Expected response` (máximo 100 casos por conjunto, 1.000 caracteres por pregunta). Los 8 métodos de evaluación corren sobre el conjunto y los resultados quedan disponibles 89 días en la plataforma; expórtalos a CSV para conservar el histórico. La documentación de Microsoft Learn confirma el límite de 100 casos por conjunto, la importación CSV con columnas obligatorias `Question` y `Expected response`, y la retención de 89 días.",
+      "url": "semana-19.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "6. Ejecutar, registrar y corregir",
+      "snippet": "La ejecución del set se hace en el panel Test de Copilot Studio. Abre el panel con el botón Test en la barra superior, activa Track between topics si tu prototipo salta entre temas, y usa Show activity map para ver el mapa de orquestación generativa en tiempo real. La pestaña Variables del panel Test muestra los valores en vivo. Cuando un caso pasa, haz Save snapshot (menú ⋯ > Save snapshot) para guardar el `.zip` con `dialog.json` y `botContent.yml` como evidencia mínima. La documentación oficial advierte que el panel Test «no replica por completo» los canales publicados y que eventos basados en temporizadores o disparadores en segundo plano podrían no dispararse; por eso la evidencia del panel Test es necesaria pero no suficiente para la validación final en canales reales.",
       "url": "semana-19.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Ejecutar y registrar",
+      "snippet": "La ejecución del set se hace en el panel Test de Copilot Studio. Abre el panel con el botón Test en la barra superior, activa Track between topics si tu prototipo salta entre temas, y usa Show activity map para ver el mapa de orquestación generativa en tiempo real. La pestaña Variables del panel Test muestra los valores en vivo. Cuando un caso pasa, haz Save snapshot (menú ⋯ > Save snapshot) para guardar el `.zip` con `dialog.json` y `botContent.yml` como evidencia mínima. La documentación oficial advierte que el panel Test «no replica por completo» los canales publicados y que eventos basados en temporizadores o disparadores en segundo plano podrían no dispararse; por eso la evidencia del panel Test es necesaria pero no suficiente para la validación final en canales reales.",
+      "url": "semana-19.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "6.2 Corregir y repetir",
+      "snippet": "Regla de regresión: tras cada corrección (aunque sea solo en C6), re-ejecuta los 10 casos y compara con la ejecución anterior. En Copilot Studio usa la herramienta Compare with entre dos runs del mismo conjunto de prueba; las flechas muestran mejoras y regresiones. En el panel Test compara el snapshot nuevo con el anterior (`dialog.json` y `botContent.yml`). Cualquier caso que pase a Falla es bloqueante: no congeles versión ni promociones a otro entorno hasta que el set completo vuelva a pasar. La documentación de Microsoft Learn confirma que Compare with permite comparar dos ejecuciones del mismo conjunto y que los resultados están disponibles 89 días.",
+      "url": "semana-19.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7. Riesgos y datos personales",
+      "snippet": "El prototipo que construyes esta semana no es solo un ejercicio de configuración; es un artefacto que procesa lenguaje natural, accede a una fuente de conocimiento y genera respuestas que una persona puede tomar como válidas. Por eso el programa exige que lo evalúes con un marco de riesgos reconocido. La referencia obligatoria es el Top 10 for Large Language Model (LLM) Applications 2026 del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP), que identifica diez categorías de riesgo específicas para aplicaciones basadas en grandes modelos de lenguaje (LLM). Las diez categorías son: LLM01 Prompt Injection (inyección de instrucciones), LLM02 Sensitive Information Disclosure (divulgación de información sensible), LLM03 Excessive Agency (agencia excesiva), LLM04 Supply Chain (cadena de suministro), LLM05 Data and Model Poisoning (envenenamiento de datos y modelo), LLM06 Unbounded Consumption (consumo ilimitado), LLM07 Misinformation (desinformación), LLM08 Hidden Context Exposure (exposición de contexto oculto), LLM09 Vector and Embedding Weaknesses (debilidades en vectores y embeddings) y LLM10 Improper Output Handling (manejo inadecuado de la salida). Cada una describe un modo en que el agente puede fallar o ser abusado, y todas aplican a tu prototipo aunque solo opere en el panel de prueba.",
       "url": "semana-19.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 Marco de riesgos para modelos de lenguaje",
+      "snippet": "El prototipo que construyes esta semana no es solo un ejercicio de configuración; es un artefacto que procesa lenguaje natural, accede a una fuente de conocimiento y genera respuestas que una persona puede tomar como válidas. Por eso el programa exige que lo evalúes con un marco de riesgos reconocido. La referencia obligatoria es el Top 10 for Large Language Model (LLM) Applications 2026 del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP), que identifica diez categorías de riesgo específicas para aplicaciones basadas en grandes modelos de lenguaje (LLM). Las diez categorías son: LLM01 Prompt Injection (inyección de instrucciones), LLM02 Sensitive Information Disclosure (divulgación de información sensible), LLM03 Excessive Agency (agencia excesiva), LLM04 Supply Chain (cadena de suministro), LLM05 Data and Model Poisoning (envenenamiento de datos y modelo), LLM06 Unbounded Consumption (consumo ilimitado), LLM07 Misinformation (desinformación), LLM08 Hidden Context Exposure (exposición de contexto oculto), LLM09 Vector and Embedding Weaknesses (debilidades en vectores y embeddings) y LLM10 Improper Output Handling (manejo inadecuado de la salida). Cada una describe un modo en que el agente puede fallar o ser abusado, y todas aplican a tu prototipo aunque solo opere en el panel de prueba.",
+      "url": "semana-19.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7.2 Ley 21.719: protección de datos personales y decisiones automatizadas",
+      "snippet": "La Ley 21.719 (que modifica la Ley 19.628) entra en vigencia el 15-10-2027 según la modificación del artículo primero transitorio efectuada por la Ley 21.855, publicada el 23-11-2026 en el Diario Oficial. Para cualquier aplicación real debes llevar el texto oficial al área jurídica; este apunte solo resume los puntos que afectan el diseño del prototipo. El principio de finalidad (art. 3° letra b) exige fines «específicos, explícitos y lícitos». El consentimiento (art. 12) debe ser «libre, informado y específico». El deber de transparencia (art. 14 ter) obliga a mantener permanentemente a disposición del público información sobre el tratamiento. La seguridad de los datos (art. 14 quinquies) requiere que el responsable adopte «las medidas necesarias». Los encargados de tratamiento (art. 15 bis) actúan «conforme al encargo y a las instrucciones que le imparta el responsable». La notificación de vulneraciones (art. 14 sexies, incisos 1°–3°) manda avisar a la Agencia de Protección de Datos Personales «por los medios más expeditos posibles y sin dilaciones indebidas» y a los titulares «singularizando los datos afectados, las posibles consecuencias… y las medidas de solución o resguardo adoptadas» en lenguaje claro. La evaluación de impacto (art. 14 quater) es obligatoria cuando el tratamiento pueda entrañar alto riesgo para derechos y libertades.",
+      "url": "semana-19.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7.3 Ley 21.663: ciberseguridad y obligaciones de reporte",
+      "snippet": "La Ley 21.663 (Ley Marco de Ciberseguridad, D.O. 08-04-2024) regula obligaciones para Operadores de Importancia Vital (OIV). La banca, los servicios financieros y los medios de pago son servicios esenciales según su art. 4° inc. 2°. Si el entorno de prueba o el futuro piloto operan bajo un OIV, rigen los plazos del art. 9°: alerta temprana dentro de las tres horas desde que se tiene conocimiento de un incidente con efectos significativos; actualización en veinticuatro horas (regla general setenta y dos horas, veinticuatro si afecta servicios esenciales del OIV); plan de acción informado al equipo de respuesta a incidentes de seguridad informática (CSIRT) Nacional «tan pronto lo hubieren adoptado», con tope de siete días corridos desde el conocimiento para adoptarlo; informe final en quince días corridos contados desde el envío de la alerta temprana (si el incidente continúa, informe de situación y el final vence quince días desde que se gestiona el incidente). La prevalencia de normativa sectorial (art. 26, incisos 3° y 4°) establece que «prevalecerán las disposiciones de la autoridad sectorial» y «deberán previamente dictar una norma conjunta de carácter general» de equivalencia al menos igual a la Agencia Nacional de Ciberseguridad (ANCI). El art. 37 otorga a la autoridad sectorial (ej. Comisión para el Mercado Financiero, CMF) competencia para fiscalizar, conocer y sancionar cuando se cumple la equivalencia del art. 26; en los demás casos actúa ANCI. Las la infracción gravísima se multa con hasta 20.000 unidades tributarias mensuales (UTM), o hasta 40.000 UTM si el infractor es un OIV, con reducción del 25 % por pronto pago en cinco días hábiles (art. 40 N° 3 y art. 45).",
+      "url": "semana-19.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7.4 CMF: normativa transversal y ausencia de norma específica de IA (inteligencia artificial)",
+      "snippet": "La Comisión para el Mercado Financiero (CMF) publica su normativa bancaria en la Recopilación Actualizada de Normas (RAN). En la revisión del 09-12-2026 no se encontró un capítulo ni una circular dedicados a inteligencia artificial, pero esa búsqueda no reemplaza la confirmación del área de cumplimiento: trátalo como sin verificar. La normativa existente se aplica de forma transversal: riesgo operacional, seguridad de la información, ciberseguridad y externalización de servicios. Los números de capítulo y su texto íntegro quedan sin verificar. El estado del proyecto de ley de inteligencia artificial (IA) también queda sin verificar el día de esta redacción; consúltalo en el sitio del Senado o de la Cámara antes de la defensa.",
+      "url": "semana-19.html#capitulo-7-4"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "7.5 Laboratorio de clasificar riesgos",
+      "snippet": "El laboratorio te pide marcar qué situaciones introducen riesgo y cuáles son controles ya aplicados, usando el marco OWASP 2026 y las funciones NIST AI RMF. Cada ítem incluye una explicación breve con la referencia normativa o de marco correspondiente.",
+      "url": "semana-19.html#capitulo-7-5"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "8. La ficha pre-FUID (ficha única de ingreso de demanda)",
+      "snippet": "FUID significa Ficha Única de Ingreso de Demanda. El repositorio del programa define solo el nombre («ficha pre-FUID») y que el proyecto final I se presenta como ficha pre-FUID; no define sus campos ni el procedimiento del área que la recibe. Por eso los once campos que verás a continuación son parámetros ilustrativos que el apunte propone para estructurar tu entrega. Cuando el área de demanda te entregue la plantilla real, contrasta cada campo y ajusta lo que falte o sobre.",
       "url": "semana-19.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "8.1 Qué es la FUID y qué define el programa",
+      "snippet": "FUID significa Ficha Única de Ingreso de Demanda. El repositorio del programa define solo el nombre («ficha pre-FUID») y que el proyecto final I se presenta como ficha pre-FUID; no define sus campos ni el procedimiento del área que la recibe. Por eso los once campos que verás a continuación son parámetros ilustrativos que el apunte propone para estructurar tu entrega. Cuando el área de demanda te entregue la plantilla real, contrasta cada campo y ajusta lo que falte o sobre.",
+      "url": "semana-19.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "8.2 Once campos ilustrativos",
+      "snippet": "La tabla siguiente resume los campos ilustrativos, su propósito y un ejemplo basado en el caso ficticio de Banco Andino y Camila Rojas (cobro duplicado ficticio de $12.500).",
+      "url": "semana-19.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "8.3 Laboratorio de elección: qué texto corresponde a cada campo",
+      "snippet": "El laboratorio te presenta fragmentos de texto y te pide identificar a cuál de los once campos ilustrativos pertenece cada uno. Es un ejercicio de comprensión de la estructura, no de redacción; la redacción completa la harás en tu portafolio contrastando con la plantilla real del área.",
+      "url": "semana-19.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "9. Cierre y continuidad",
+      "snippet": "Al terminar esta semana debes haber consolidado en `portafolio/semana-19/` los siguientes artefactos, todos con datos ficticios: el prototipo exportado (solución de Copilot Studio o equivalente n8n + Claude), el texto de la guía de reclamos de práctica y las instrucciones del agente, el diagrama o captura del tema «Preparar reclamo de práctica», la revisión de riesgos (campos «Riesgos» y «Controles» de la ficha pre-FUID (ficha única de ingreso de demanda)), la matriz de los diez casos de prueba con entrada, expectativa, salida observada, evidencia, estado y ajuste propuesto si falla, y la ficha pre-FUID completa con los once campos ilustrativos. Agrega una ficha breve con propósito, público, entorno, licencia o variante, responsable, fuentes, permisos, retención conocida y próximo paso; usa «sin dato» si el área de tecnologías de la información (TI) todavía debe confirmar un campo. Adjunta capturas o trazas solo con datos ficticios.",
+      "url": "semana-19.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "9.1 Portafolio de la semana 19",
+      "snippet": "Al terminar esta semana debes haber consolidado en `portafolio/semana-19/` los siguientes artefactos, todos con datos ficticios: el prototipo exportado (solución de Copilot Studio o equivalente n8n + Claude), el texto de la guía de reclamos de práctica y las instrucciones del agente, el diagrama o captura del tema «Preparar reclamo de práctica», la revisión de riesgos (campos «Riesgos» y «Controles» de la ficha pre-FUID (ficha única de ingreso de demanda)), la matriz de los diez casos de prueba con entrada, expectativa, salida observada, evidencia, estado y ajuste propuesto si falla, y la ficha pre-FUID completa con los once campos ilustrativos. Agrega una ficha breve con propósito, público, entorno, licencia o variante, responsable, fuentes, permisos, retención conocida y próximo paso; usa «sin dato» si el área de tecnologías de la información (TI) todavía debe confirmar un campo. Adjunta capturas o trazas solo con datos ficticios.",
+      "url": "semana-19.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "9.2 Ensayo de las cinco láminas",
+      "snippet": "La semana 20 cierra el proyecto final I con una defensa oral ante una persona del banco. Debes preparar cinco láminas que cuenten la historia completa en el tiempo asignado (el programa indicará la duración exacta). Una estructura probada es: (1) Contexto y problema: qué dolor ataca, para quién, qué impacto tiene. (2) Solución y alcance: qué construiste, qué piezas incluye, qué queda fuera (regla «una función, un público, una fuente»). (3) Evidencia de funcionamiento: los diez casos, qué pasó, qué mide el éxito (métricas del campo «Métricas»). (4) Riesgos y gobernanza: riesgos prioritarios del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) 2026, controles aplicados, cumplimiento Ley 21.719 y 21.663, estado de la norma CMF de IA (sin verificar). (5) Próximos pasos y decisión: criterios de piloto, qué necesita TI, qué decide el área de demanda, ficha pre-FUID lista para ingresar. Ensaya con cronómetro, reduce texto en las láminas, usa cifras de tu matriz y evita leer; la persona del banco evaluará claridad, evidencia y realismo.",
+      "url": "semana-19.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "9.3 Preparación de la defensa",
+      "snippet": "Antes de la sesión de la semana 20 verifica: el prototipo está congelado (versión exportada guardada), la matriz de diez casos está completa con estado y evidencia, la ficha pre-FUID tiene los once campos ilustrativos rellenos y una nota al pie que declara que son parámetros ilustrativos sujetos a plantilla real, el portafolio está en la ruta acordada y accesible para el evaluador, tienes las cinco láminas en formato compatible con la sala (el programa indicará el formato), y has ensayado al menos dos veces con cronómetro. Lleva anotadas las preguntas probables: ¿qué pasaría si el agente se equivoca en producción?, ¿cómo escalas a un piloto real?, ¿qué datos reales usaría y cómo los proteges?, ¿qué pide el área jurídica para aprobar?, ¿cuál es el costo estimado de licencias y consumo? Responde con tu evidencia, cita la ficha pre-FUID y di «sin dato» cuando TI deba confirmar.",
+      "url": "semana-19.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "10. Glosario",
+      "snippet": "Pregunta de control. ¿Cuál es la diferencia entre un caso de prueba y un conjunto de prueba, y por qué importa para la regresión?",
+      "url": "semana-19.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
       "title": "Alcance",
-      "snippet": "Lo que el prototipo hace y lo que deja fuera a propósito",
+      "snippet": "Delimitación explícita de qué resuelve el prototipo, para quién, con qué fuente y qué criterio de éxito lo valida; todo lo demás queda fuera.",
       "url": "semana-19.html#glosario-1-alcance"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "Camino feliz",
-      "snippet": "El caso normal de punta a punta, sin errores",
-      "url": "semana-19.html#glosario-2-camino-feliz"
+      "title": "Historia de usuario",
+      "snippet": "Descripción breve desde la perspectiva de la persona usuaria que indica qué necesita, para qué y qué resultado espera; guía el diseño del prototipo.",
+      "url": "semana-19.html#glosario-2-historia-de-usuario"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "Prototipo",
-      "snippet": "Versión mínima para demostrar y aprender, no para producción",
-      "url": "semana-19.html#glosario-3-prototipo"
+      "title": "Caso de prueba",
+      "snippet": "Par entrada–salida esperada que ejercita una conducta del agente; se califica Pasa, Falla o Pendiente con evidencia observada.",
+      "url": "semana-19.html#glosario-3-caso-de-prueba"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "Evidencia",
-      "snippet": "Registros, capturas y resultados que muestran que algo funciona",
-      "url": "semana-19.html#glosario-4-evidencia"
-    },
-    {
-      "type": "glossary",
-      "week": "19",
-      "weekTitle": "Proyecto final I",
-      "title": "Set de casos de prueba",
-      "snippet": "Conjunto de casos con entrada, resultado esperado y criterio",
-      "url": "semana-19.html#glosario-5-set-de-casos-de-prueba"
+      "title": "Conjunto de prueba",
+      "snippet": "Colección de casos de prueba (hasta 100 en Copilot Studio) que se ejecuta de forma repetible para medir calidad y regresiones.",
+      "url": "semana-19.html#glosario-4-conjunto-de-prueba"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
       "title": "Regresión",
-      "snippet": "Volver a correr los casos después de un cambio",
-      "url": "semana-19.html#glosario-6-regresion"
+      "snippet": "Cambio de comportamiento no intencionado tras una modificación; se detecta volviendo a ejecutar el mismo conjunto de prueba.",
+      "url": "semana-19.html#glosario-5-regresion"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "Matriz de autonomía",
-      "snippet": "Qué acciones puede hacer la solución sola y cuáles requieren persona",
-      "url": "semana-19.html#glosario-7-matriz-de-autonomia"
+      "title": "Respuesta de oro",
+      "snippet": "Respuesta de referencia (golden answer) que define la salida correcta esperada para un caso; base para calificación por modelo o humano.",
+      "url": "semana-19.html#glosario-6-respuesta-de-oro"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Calificador",
+      "snippet": "Método que asigna puntaje o veredicto a una salida: código (exact match, regex), humano o modelo (grader prompt).",
+      "url": "semana-19.html#glosario-7-calificador"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Inyección de prompt",
+      "snippet": "Ataque (LLM01 OWASP 2026) que intenta desviar al agente mediante instrucciones ocultas en la entrada del usuario.",
+      "url": "semana-19.html#glosario-8-inyeccion-de-prompt"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Minimización de datos",
+      "snippet": "Principio de la Ley 21.719 (art. 3° letra b): tratar solo datos necesarios para fines específicos, explícitos y lícitos.",
+      "url": "semana-19.html#glosario-9-minimizacion-de-datos"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Evaluación de impacto",
+      "snippet": "Obligación (Ley 21.719 art. 14 quater) de analizar riesgos para derechos y libertades cuando el tratamiento entraña alto riesgo.",
+      "url": "semana-19.html#glosario-10-evaluacion-de-impacto"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Decisión automatizada",
+      "snippet": "Tratamiento que produce efectos jurídicos o afecta significativamente sin intervención humana; Ley 21.719 art. 8° bis exige salvaguardas.",
+      "url": "semana-19.html#glosario-11-decision-automatizada"
     },
     {
       "type": "glossary",
       "week": "19",
       "weekTitle": "Proyecto final I",
       "title": "Ficha pre-FUID",
-      "snippet": "Formulario de la división para presentar una iniciativa a priorización",
-      "url": "semana-19.html#glosario-8-ficha-pre-fuid"
+      "snippet": "Documento que presenta el proyecto como demanda de ingreso (FUID = Ficha Única de Ingreso de Demanda); campos ilustrativos: nombre, problema, público, solución, datos, riesgos, controles, evidencia, métricas, responsable, límites.",
+      "url": "semana-19.html#glosario-12-ficha-pre-fuid"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Versión congelada",
+      "snippet": "Copia exportada del prototipo (solución o colección de componentes) que no cambia mientras se ejecuta el conjunto de prueba completo.",
+      "url": "semana-19.html#glosario-13-version-congelada"
+    },
+    {
+      "type": "glossary",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Evidencia",
+      "snippet": "Captura, traza, snapshot o matriz que acredita el resultado observado de un caso; solo datos ficticios en el portafolio.",
+      "url": "semana-19.html#glosario-14-evidencia"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "9. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.",
       "url": "semana-19.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "19",
       "weekTitle": "Proyecto final I",
-      "title": "10. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 19 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "12. Cómo usar este apunte con el tutor",
       "url": "semana-19.html#tutor"
     },
     {
@@ -8406,8 +8662,16 @@
       "week": "19",
       "weekTitle": "Proyecto final I",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores que más sirven para construir y probar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone unas dos horas de estudio, con más tiempo disponible para el prototipo. Puedes leer y dibujar el recorrido completo aunque todavía estés esperando acceso a Copilot Studio.",
       "url": "semana-19.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "19",
+      "weekTitle": "Proyecto final I",
+      "title": "Verificación de evaluación, pruebas, riesgos y normativa",
+      "snippet": "La evaluación estándar de Copilot Studio ofrece 8 métodos (General quality, Content safety, Compare meaning, Capability use, Keyword match, Text similarity, Exact match, Classification), hasta 100 casos por conjunto e importación CSV con columnas Question y Expected response; resultados disponibles 89 días. El panel Test no replica por completo los canales publicados; permite Save snapshot y Start new test session. Las colecciones de componentes y soluciones permiten exportar/importar entre entornos. OWASP Top 10 for LLM Applications 2026 vigente: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. NIST AI RMF 1.0 (AI 100-1, 26-01-2023) define cuatro funciones: Govern, Map, Measure, Manage; NIST AI 600-1 perfil de IA generativa (26-07-2024). Evaluaciones con Claude (receta Building evals): entrada, salida, respuesta de oro, puntaje; tres métodos: código, humano, modelo. Ley 21.719 vigencia 15-10-2027 según Ley 21.855; Ley 21.663 plazos de reporte (alerta temprana 3 horas, actualización 24 horas, plan de acción 7 días, informe final 15 días).",
+      "url": "semana-19.html#actualizacion-w19"
     },
     {
       "type": "week",

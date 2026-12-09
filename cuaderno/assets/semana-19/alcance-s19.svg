@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="s19a-t s19a-d">
+  <title id="s19a-t">Acotar el alcance del prototipo</title>
+  <desc id="s19a-d">Una función, un público y una fuente definen el alcance. Registrar folios y usar datos reales quedan fuera.</desc>
+  <defs><style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+    .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+    .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+    .label { font-size: 22px; }
+    .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+    .box { fill: #fff; stroke: #0d736f; stroke-width: 3; }
+    .warn { fill: #fff; stroke: #b4531a; stroke-width: 3; }
+    .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; }
+  </style>
+  <marker id="s19a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M0 0L10 5L0 10Z"/></marker></defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="55" class="kicker">SEMANA 19 · ALCANCE</text>
+  <text x="44" y="106" class="heading">Una función, un público, una fuente</text>
+  <rect x="44" y="160" width="260" height="200" rx="12" class="box"/>
+  <text x="60" y="196" class="label">Una función</text>
+  <text x="60" y="226" class="sub">Preparar el resumen</text>
+  <text x="60" y="250" class="sub">de un reclamo</text>
+  <rect x="330" y="160" width="260" height="200" rx="12" class="box"/>
+  <text x="346" y="196" class="label">Un público</text>
+  <text x="346" y="226" class="sub">Persona que reclama</text>
+  <text x="346" y="250" class="sub">un cobro duplicado</text>
+  <rect x="616" y="160" width="260" height="200" rx="12" class="box"/>
+  <text x="632" y="196" class="label">Una fuente</text>
+  <text x="632" y="226" class="sub">Guía ficticia</text>
+  <text x="632" y="250" class="sub">aprobada</text>
+  <rect x="44" y="390" width="832" height="90" rx="12" class="warn"/>
+  <text x="60" y="426" class="label">Queda fuera</text>
+  <text x="60" y="456" class="sub">Registrar folios, pagar indemnizaciones, usar datos reales</text>
+</svg>

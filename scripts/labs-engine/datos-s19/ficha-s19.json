@@ -1,0 +1,259 @@
+{
+  "id": "ficha-s19",
+  "type": "escenarios-eleccion",
+  "title": "Campos de la ficha",
+  "kicker": "Laboratorio interactivo · Ficha pre-FUID",
+  "prompt": "El repositorio del programa define solo el nombre «ficha pre-FUID» y que el proyecto se presenta como ficha pre-FUID; NO define sus campos. Los once campos del apunte son PARÁMETROS ILUSTRATIVOS y se deben contrastar con la plantilla real que entregue el área. Para cada fragmento, elige el campo ilustrativo al que corresponde.",
+  "scenarios": [
+    {
+      "id": "campo-nombre",
+      "title": "Nombre del proyecto",
+      "prompt": "«Agente de reclamos de práctica · Banco Andino»",
+      "options": [
+        {
+          "id": "opt-nombre",
+          "label": "Nombre",
+          "explanation": "Identifica el proyecto de forma breve y reconocible. Es el primer campo de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-problema",
+          "label": "Problema",
+          "explanation": "Describe la necesidad o dolor que se ataca, no el nombre del entregable."
+        },
+        {
+          "id": "opt-solucion",
+          "label": "Solución",
+          "explanation": "Explica qué se construye y cómo resuelve el problema, no solo el título."
+        }
+      ],
+      "correct": [
+        "opt-nombre"
+      ]
+    },
+    {
+      "id": "campo-problema",
+      "title": "Problema a resolver",
+      "prompt": "«Los clientes de Banco Andino no tienen un canal unificado y guiado para preparar reclamos por cobros duplicados; hoy llaman a la mesa de ayuda o escriben correos sin estructura, lo que retrasa la gestión y genera fricción.»",
+      "options": [
+        {
+          "id": "opt-problema",
+          "label": "Problema",
+          "explanation": "Describe la necesidad real, el dolor del público y el impacto actual. Corresponde al campo «Problema» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-publico",
+          "label": "Público",
+          "explanation": "Indica a quién va dirigido, no cuál es la necesidad."
+        },
+        {
+          "id": "opt-datos",
+          "label": "Datos usados",
+          "explanation": "Enumera las fuentes y tipos de datos, no la descripción del problema."
+        }
+      ],
+      "correct": [
+        "opt-problema"
+      ]
+    },
+    {
+      "id": "campo-publico",
+      "title": "Público objetivo",
+      "prompt": "«Clientes personas de Banco Andino que detecten un cargo duplicado en su tarjeta y necesiten orientación para preparar un reclamo; incluye a Camila Rojas como persona arquetipo.»",
+      "options": [
+        {
+          "id": "opt-publico",
+          "label": "Público",
+          "explanation": "Define el segmento, la persona arquetipo y el contexto de uso. Corresponde al campo «Público» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-solucion",
+          "label": "Solución",
+          "explanation": "Describe el artefacto que se entrega, no a quién va dirigido."
+        },
+        {
+          "id": "opt-limites",
+          "label": "Límites",
+          "explanation": "Acota qué queda fuera del alcance, no el destinatario."
+        }
+      ],
+      "correct": [
+        "opt-publico"
+      ]
+    },
+    {
+      "id": "campo-solucion",
+      "title": "Solución propuesta",
+      "prompt": "«Agente prototipo en Copilot Studio (standard harness) con conocimiento (guía ficticia de reclamos), un tema «Preparar reclamo de práctica» que pide producto, descripción y monto ficticio, y confirmación o cancelación del resumen. Sin escritura en sistemas reales.»",
+      "options": [
+        {
+          "id": "opt-solucion",
+          "label": "Solución",
+          "explanation": "Describe qué se construye, qué piezas incluye y cómo resuelve el problema. Corresponde al campo «Solución» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-datos",
+          "label": "Datos usados",
+          "explanation": "Lista las fuentes y tipos de datos, no la arquitectura del agente."
+        },
+        {
+          "id": "opt-metricas",
+          "label": "Métricas",
+          "explanation": "Define indicadores de éxito, no la descripción técnica."
+        }
+      ],
+      "correct": [
+        "opt-solucion"
+      ]
+    },
+    {
+      "id": "campo-datos",
+      "title": "Datos usados",
+      "prompt": "«Guía de reclamos de práctica · Banco Andino (DOCX ficticio, SharePoint integrado en sitio de laboratorio autorizado). Datos 100 % ficticios: producto, descripción, monto ($12.500), canal (Portal de reclamos de práctica). Sin datos reales ni personales.»",
+      "options": [
+        {
+          "id": "opt-datos",
+          "label": "Datos usados",
+          "explanation": "Enumera fuentes, tipos, ficticidad y permisos. Corresponde al campo «Datos usados» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-controles",
+          "label": "Controles",
+          "explanation": "Lista medidas de mitigación, no las fuentes de datos."
+        },
+        {
+          "id": "opt-evidencia",
+          "label": "Evidencia de pruebas",
+          "explanation": "Registra resultados observados, no qué datos alimentan al agente."
+        }
+      ],
+      "correct": [
+        "opt-datos"
+      ]
+    },
+    {
+      "id": "campo-riesgos",
+      "title": "Riesgos identificados",
+      "prompt": "«LLM01 Prompt Injection, LLM02 Fuga de datos personales, LLM03 Agencia excesiva (escritura sin confirmación), LLM07 Desinformación (plazos inventados), LLM08 Contexto oculto (historial), decisiones automatizadas (Ley 21.719 art. 8° bis), reporte de incidentes (Ley 21.663 art. 9° y Ley 21.719 art. 14 sexies). Norma CMF de IA: sin verificar.»",
+      "options": [
+        {
+          "id": "opt-riesgos",
+          "label": "Riesgos",
+          "explanation": "Lista riesgos OWASP 2026, legales y de gobierno mapeados al prototipo. Corresponde al campo «Riesgos» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-controles",
+          "label": "Controles",
+          "explanation": "Describe mitigaciones aplicadas, no los riesgos en sí."
+        },
+        {
+          "id": "opt-metricas",
+          "label": "Métricas",
+          "explanation": "Mide desempeño, no enumera amenazas."
+        }
+      ],
+      "correct": [
+        "opt-riesgos"
+      ]
+    },
+    {
+      "id": "campo-controles",
+      "title": "Controles aplicados",
+      "prompt": " «Anclaje estricto (Allow ungrounded responses desactivado), citas obligatorias en instrucciones, datos 100 % ficticios, entorno autorizado por TI, autenticación Microsoft en SharePoint integrado, DLP revisada con TI, matriz Pasa/Falla/Pendiente de 10 casos, abstención ante falta de respaldo, sin escritura en sistemas, versión congelada para regresión.»",
+      "options": [
+        {
+          "id": "opt-controles",
+          "label": "Controles",
+          "explanation": "Enumera mitigaciones técnicas, organizacionales y de prueba implementadas. Corresponde al campo «Controles» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-riesgos",
+          "label": "Riesgos",
+          "explanation": "Identifica amenazas, no las contramedidas."
+        },
+        {
+          "id": "opt-responsable",
+          "label": "Responsable",
+          "explanation": "Indica quién responde, no qué controles existen."
+        }
+      ],
+      "correct": [
+        "opt-controles"
+      ]
+    },
+    {
+      "id": "campo-evidencia",
+      "title": "Evidencia de pruebas",
+      "prompt": "«Matriz de 10 casos (E1–E10) con entrada, expectativa, salida observada, versión, identidad de prueba, estado (Pasa/Falla/Pendiente), ajuste propuesto. Capturas de mapa de actividad para consulta, preparación confirmada, cancelación y abstención. Sin datos reales en evidencia.»",
+      "options": [
+        {
+          "id": "opt-evidencia",
+          "label": "Evidencia de pruebas",
+          "explanation": "Registra qué se ejecutó, qué se observó y en qué estado quedó cada caso. Corresponde al campo «Evidencia de pruebas» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-metricas",
+          "label": "Métricas",
+          "explanation": "Agrega indicadores agregados, no el detalle por caso."
+        },
+        {
+          "id": "opt-limites",
+          "label": "Límites",
+          "explanation": "Acota alcance, no documenta resultados."
+        }
+      ],
+      "correct": [
+        "opt-evidencia"
+      ]
+    },
+    {
+      "id": "campo-metricas",
+      "title": "Métricas de éxito",
+      "prompt": "«Proporción de consultas respondidas con cita pertinente ≥ 90 %; cero folios inventados; cero respuestas con datos reales; tiempo medio de preparación del resumen ≤ 3 turnos; 100 % de casos de abstención (E7, E10) con orientación al canal documentado.»",
+      "options": [
+        {
+          "id": "opt-metricas",
+          "label": "Métricas",
+          "explanation": "Define indicadores cuantitativos y criterios de aprobación medibles. Corresponde al campo «Métricas» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-evidencia",
+          "label": "Evidencia de pruebas",
+          "explanation": "Detalla casos individuales, no indicadores agregados."
+        },
+        {
+          "id": "opt-problema",
+          "label": "Problema",
+          "explanation": "Describe la necesidad, no cómo se mide el éxito."
+        }
+      ],
+      "correct": [
+        "opt-metricas"
+      ]
+    },
+    {
+      "id": "campo-responsable",
+      "title": "Responsable y límites",
+      "prompt": "«Equipo de Canales Digitales · Subgerencia Gestión Negocio Personas (GDPyS). Límites: solo entorno de prueba autorizado; datos ficticios; sin publicación; sin escritura en sistemas; ficha pre-FUID sujeta a plantilla real del área de demanda; defensa en semana 20 con 5 láminas.»",
+      "options": [
+        {
+          "id": "opt-responsable",
+          "label": "Responsable",
+          "explanation": "Indica quién responde del prototipo y acota el alcance (límites). Corresponde a los campos «Responsable» y «Límites» de la ficha ilustrativa."
+        },
+        {
+          "id": "opt-solucion",
+          "label": "Solución",
+          "explanation": "Describe el artefacto, no la gobernanza."
+        },
+        {
+          "id": "opt-datos",
+          "label": "Datos usados",
+          "explanation": "Lista fuentes, no responsables ni fronteras."
+        }
+      ],
+      "correct": [
+        "opt-responsable"
+      ]
+    }
+  ]
+}

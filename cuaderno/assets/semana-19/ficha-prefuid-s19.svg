@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="s19f-t s19f-d">
+  <title id="s19f-t">Campos ilustrativos de la ficha pre-FUID</title>
+  <desc id="s19f-d">Seis grupos: identificación, alcance, solución, pruebas, riesgos y decisión. Son campos ilustrativos.</desc>
+  <defs><style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+    .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+    .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+    .label { font-size: 22px; }
+    .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+    .box { fill: #fff; stroke: #0d736f; stroke-width: 3; }
+    .warn { fill: #fff; stroke: #b4531a; stroke-width: 3; }
+    .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; }
+  </style>
+  <marker id="s19f-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M0 0L10 5L0 10Z"/></marker></defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="55" class="kicker">SEMANA 19 · FICHA</text>
+  <text x="44" y="106" class="heading">Campos ilustrativos de la ficha</text>
+  <rect x="44" y="150" width="260" height="140" rx="12" class="box"/>
+  <text x="60" y="186" class="label">Identificación</text>
+  <text x="60" y="216" class="sub">Nombre y propósito</text>
+  <text x="60" y="240" class="sub">Responsable</text>
+  <rect x="332" y="150" width="260" height="140" rx="12" class="box"/>
+  <text x="348" y="186" class="label">Alcance</text>
+  <text x="348" y="216" class="sub">Problema y público</text>
+  <text x="348" y="240" class="sub">Qué queda fuera</text>
+  <rect x="620" y="150" width="260" height="140" rx="12" class="box"/>
+  <text x="636" y="186" class="label">Solución</text>
+  <text x="636" y="216" class="sub">Qué hace el prototipo</text>
+  <text x="636" y="240" class="sub">Datos y fuente</text>
+  <rect x="44" y="320" width="260" height="140" rx="12" class="box"/>
+  <text x="60" y="356" class="label">Pruebas</text>
+  <text x="60" y="386" class="sub">Resultado de los 10 casos</text>
+  <text x="60" y="410" class="sub">Versión probada</text>
+  <rect x="332" y="320" width="260" height="140" rx="12" class="warn"/>
+  <text x="348" y="356" class="label">Riesgos</text>
+  <text x="348" y="386" class="sub">Riesgos y controles</text>
+  <text x="348" y="410" class="sub">Datos personales</text>
+  <rect x="620" y="320" width="260" height="140" rx="12" class="box"/>
+  <text x="636" y="356" class="label">Decisión</text>
+  <text x="636" y="386" class="sub">Límites y supuestos</text>
+  <text x="636" y="410" class="sub">Próximo paso</text>
+  <text x="44" y="495" class="sub">Campos ilustrativos: contrástalos con la plantilla real del área.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="s19c-t s19c-d">
+  <title id="s19c-t">Ciclo de construcción y pruebas</title>
+  <desc id="s19c-d">Construir, congelar una versión, ejecutar los diez casos y corregir un cambio a la vez; después se repite el set completo.</desc>
+  <defs><style>
+    text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+    .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+    .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+    .label { font-size: 22px; }
+    .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+    .box { fill: #fff; stroke: #0d736f; stroke-width: 3; }
+    .warn { fill: #fff; stroke: #b4531a; stroke-width: 3; }
+    .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; }
+  </style>
+  <marker id="s19c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M0 0L10 5L0 10Z"/></marker></defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="55" class="kicker">SEMANA 19 · PRUEBAS</text>
+  <text x="44" y="106" class="heading">Construir, probar, corregir, repetir</text>
+  <rect x="44" y="170" width="190" height="130" rx="12" class="box"/>
+  <text x="60" y="206" class="label">Construir</text>
+  <text x="60" y="236" class="sub">instrucciones,</text>
+  <text x="60" y="260" class="sub">fuente y flujo</text>
+  <rect x="258" y="170" width="190" height="130" rx="12" class="box"/>
+  <text x="274" y="206" class="label">Congelar</text>
+  <text x="274" y="236" class="sub">una versión</text>
+  <text x="274" y="260" class="sub">con nombre</text>
+  <rect x="472" y="170" width="190" height="130" rx="12" class="box"/>
+  <text x="488" y="206" class="label">Ejecutar</text>
+  <text x="488" y="236" class="sub">los 10 casos</text>
+  <text x="488" y="260" class="sub">en Test</text>
+  <rect x="686" y="170" width="190" height="130" rx="12" class="box"/>
+  <text x="702" y="206" class="label">Corregir</text>
+  <text x="702" y="236" class="sub">un cambio</text>
+  <text x="702" y="260" class="sub">a la vez</text>
+  <path class="track" d="M 234 235 H 258" marker-end="url(#s19c-a)"/>
+  <path class="track" d="M 448 235 H 472" marker-end="url(#s19c-a)"/>
+  <path class="track" d="M 662 235 H 686" marker-end="url(#s19c-a)"/>
+  <path class="track" d="M 781 300 V 400 H 139 V 330" marker-end="url(#s19c-a)"/>
+  <text x="300" y="440" class="label">Tras corregir, repite el set completo</text>
+</svg>
