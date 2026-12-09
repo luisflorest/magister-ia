@@ -41129,10 +41129,10 @@
   "14": {
     "title": "Empresa I · API de Claude con Python y RAG",
     "subtitle": "Consulta de normativa chilena con fuentes trazables, recuperación de fragmentos y evaluación de respuestas",
-    "wordTitle": "Apunte de estudio de la semana 14 · Empresa I",
+    "wordTitle": "Apunte de estudio: Empresa I",
     "info": {
       "FECHA": "08-12-2026",
-      "BLOQUE": "Empresa I",
+      "BLOQUE": "Empresa (semanas 14 a 16)",
       "LECTURA": "Unos 80 minutos",
       "USO": "Estudio previo a la sesión con el tutor"
     },
@@ -62678,7 +62678,7 @@
     "wordTitle": "Apunte de estudio: Prototipado y marketing",
     "info": {
       "FECHA": "09-12-2026",
-      "BLOQUE": "Cierre (semanas 17 y 18)",
+      "BLOQUE": "Estrategia y proyecto final (semanas 17 a 20)",
       "LECTURA": "Unos 80 minutos",
       "USO": "Estudio previo a la sesión con el tutor"
     },
@@ -70036,17 +70036,17 @@
   },
   "18": {
     "title": "Caso de negocio, costos y adopción",
-    "subtitle": "Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada",
-    "wordTitle": "Apunte de estudio: Cierre I",
+    "subtitle": "Estrategia · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada",
+    "wordTitle": "Apunte de estudio: Estrategia",
     "info": {
       "FECHA": "08-12-2026",
-      "BLOQUE": "Cierre del programa (semanas 18 a 20)",
+      "BLOQUE": "Estrategia y proyecto final (semanas 17 a 20)",
       "LECTURA": "Unos 70 minutos",
       "USO": "Estudio previo a la sesión con el tutor"
     },
     "date": "08-12-2026",
     "bibliography": {
-      "source": "Apunte Semana 18 · Cierre I · Fuentes verificadas el 08-12-2026",
+      "source": "Apunte Semana 18 · Estrategia · Fuentes verificadas el 08-12-2026",
       "routeTitle": "Ruta mínima de la semana (unas 2 horas)",
       "route": [
         [
@@ -80048,17 +80048,24 @@
           },
           {
             "kind": "p",
-            "text": "El laboratorio `decision-golnogo-s18` construye tres escenarios (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es go / ajustar / no-go con condiciones.",
+            "text": "La Tabla 17 compara tres escenarios (base, optimista y pesimista) que varían los supuestos de mayor prioridad y calculan el VAN a 12 meses y el payback de cada uno. Después, el laboratorio `decision-golnogo-s18` presenta cuatro situaciones ficticias de Banco Andino (valor neto positivo, volumen insuficiente, adopción estancada y costo oculto dominante) y te pide elegir la decisión correcta en cada una. La decisión no es binaria; es go / ajustar / no-go con condiciones.",
             "runs": [
               {
-                "text": "El laboratorio `decision-golnogo-s18` construye "
+                "text": "La Tabla 17 compara "
               },
               {
                 "text": "tres escenarios",
                 "bold": true
               },
               {
-                "text": " (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es "
+                "text": " (base, optimista y pesimista) que varían los supuestos de mayor prioridad y calculan el VAN a 12 meses y el payback de cada uno. Después, el laboratorio `decision-golnogo-s18` presenta "
+              },
+              {
+                "text": "cuatro situaciones",
+                "bold": true
+              },
+              {
+                "text": " ficticias de Banco Andino (valor neto positivo, volumen insuficiente, adopción estancada y costo oculto dominante) y te pide elegir la decisión correcta en cada una. La decisión no es binaria; es "
               },
               {
                 "text": "go / ajustar / no-go",
@@ -81127,6 +81134,301 @@
                 "text": " para reducir la incertidumbre antes de la revisión de mes 4."
               }
             ]
+          },
+          {
+            "kind": "p",
+            "text": "8.4 Cómo se evalúa este entregable",
+            "runs": [
+              {
+                "text": "8.4 Cómo se evalúa este entregable"
+              }
+            ],
+            "style": "Heading2"
+          },
+          {
+            "kind": "p",
+            "text": "El caso de negocio se califica con la rúbrica del programa, en escala de 1 a 7, igual que los demás entregables. Como es un entregable de caso, los cuatro criterios aplican.",
+            "runs": [
+              {
+                "text": "El caso de negocio se califica con la "
+              },
+              {
+                "text": "rúbrica del programa",
+                "bold": true
+              },
+              {
+                "text": ", en escala de 1 a 7, igual que los demás entregables. Como es un entregable de caso, los cuatro criterios aplican."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Tabla 18. Rúbrica del programa aplicada al caso de negocio",
+            "runs": [
+              {
+                "text": "Tabla 18. Rúbrica del programa aplicada al caso de negocio",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Criterio",
+                        "runs": [
+                          {
+                            "text": "Criterio"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Peso",
+                        "runs": [
+                          {
+                            "text": "Peso"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Qué mira el evaluador en esta semana",
+                        "runs": [
+                          {
+                            "text": "Qué mira el evaluador en esta semana"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Dominio conceptual",
+                        "runs": [
+                          {
+                            "text": "Dominio conceptual"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "30%",
+                        "runs": [
+                          {
+                            "text": "30%"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Explica por qué el ahorro se convierte en caja y dónde falla la cascada de valor",
+                        "runs": [
+                          {
+                            "text": "Explica por qué el ahorro se convierte en caja y dónde falla la cascada de valor"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Ejecución práctica",
+                        "runs": [
+                          {
+                            "text": "Ejecución práctica"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "30%",
+                        "runs": [
+                          {
+                            "text": "30%"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "La calculadora de costo y los escenarios funcionan, con supuestos rotulados como ilustrativos",
+                        "runs": [
+                          {
+                            "text": "La calculadora de costo y los escenarios funcionan, con supuestos rotulados como ilustrativos"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Riesgo y gobierno",
+                        "runs": [
+                          {
+                            "text": "Riesgo y gobierno"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "20%",
+                        "runs": [
+                          {
+                            "text": "20%"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Clasifica los supuestos por riesgo y nombra controles para la adopción y los datos",
+                        "runs": [
+                          {
+                            "text": "Clasifica los supuestos por riesgo y nombra controles para la adopción y los datos"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Aplicabilidad al banco",
+                        "runs": [
+                          {
+                            "text": "Aplicabilidad al banco"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "20%",
+                        "runs": [
+                          {
+                            "text": "20%"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Dolor real, beneficiario claro y umbrales go / no-go con métrica",
+                        "runs": [
+                          {
+                            "text": "Dolor real, beneficiario claro y umbrales go / no-go con métrica"
+                          }
+                        ],
+                        "style": "TableText"
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Para aprobar necesitas nota 5,0, puesta por el evaluador externo. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0.",
+            "runs": [
+              {
+                "text": "Para aprobar necesitas nota 5,0, puesta por el evaluador externo. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0."
+              }
+            ]
           }
         ]
       },
@@ -81175,7 +81477,7 @@
           },
           {
             "kind": "p",
-            "text": "La semana 19 avanza al piloto controlado: selección de 10–15 ejecutivos, línea base individual, asistente configurado con guía curada, medición semanal de indicadores ADKAR y de impacto operativo, y revisión go / no-go a las 4 y 8 semanas con datos observados (no ilustrativos). Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los tres escenarios go / no-go.",
+            "text": "La semana 19 inicia el proyecto final: construyes el prototipo, lo pruebas con diez casos y completas la ficha previa de la iniciativa, con el caso de negocio de esta semana como punto de partida. Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los escenarios go / no-go (tres en la tabla y cuatro situaciones en el laboratorio).",
             "runs": [
               {
                 "text": "La "
@@ -81185,37 +81487,30 @@
                 "bold": true
               },
               {
-                "text": " avanza al "
-              },
-              {
-                "text": "piloto controlado",
-                "bold": true
-              },
-              {
-                "text": ": selección de 10–15 ejecutivos, línea base individual, asistente configurado con guía curada, medición semanal de indicadores ADKAR y de impacto operativo, y revisión go / no-go a las 4 y 8 semanas con datos observados (no ilustrativos). Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los tres escenarios go / no-go."
+                "text": " inicia el proyecto final: construyes el prototipo, lo pruebas con diez casos y completas la ficha previa de la iniciativa, con el caso de negocio de esta semana como punto de partida. Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los escenarios go / no-go (tres en la tabla y cuatro situaciones en el laboratorio)."
               }
             ]
           },
           {
             "kind": "p",
-            "text": "9.2 Examen de bloque",
+            "text": "9.2 Cierre de la semana",
             "runs": [
               {
-                "text": "9.2 Examen de bloque"
+                "text": "9.2 Cierre de la semana"
               }
             ],
             "style": "Heading2"
           },
           {
             "kind": "p",
-            "text": "Examen de bloque en la semana 19. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.",
+            "text": "Esta semana no hay examen de bloque. Los exámenes de bloque son en las semanas 4, 9, 13 y 16, y el examen final en la semana 20. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.",
             "runs": [
               {
-                "text": "Examen de bloque en la semana 19",
+                "text": "Esta semana no hay examen de bloque.",
                 "bold": true
               },
               {
-                "text": ". Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`."
+                "text": " Los exámenes de bloque son en las semanas 4, 9, 13 y 16, y el examen final en la semana 20. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`."
               }
             ]
           },
@@ -82173,7 +82468,7 @@
     "wordTitle": "Apunte de estudio: Proyecto final I",
     "info": {
       "FECHA": "09-12-2026",
-      "BLOQUE": "Proyecto final (semanas 19 y 20)",
+      "BLOQUE": "Estrategia y proyecto final (semanas 17 a 20)",
       "LECTURA": "Unos 60 minutos",
       "USO": "Estudio previo a la sesión con el tutor"
     },
@@ -82209,7 +82504,7 @@
         ],
         [
           "https://www.bcn.cl/leychile/navegar?idNorma=1209272 Ley 21.719",
-          "https://www.bcn.cl/leychile/navegar?idNorma=1170587 Ley 21.663"
+          "https://www.bcn.cl/leychile/navegar?idNorma=1202434 Ley 21.663"
         ],
         [
           "https://www.cmfchile.cl/portal/normativa/624/w4-propertyvalue-49163.html RAN CMF"
@@ -82292,7 +82587,7 @@
             [
               "Biblioteca del Congreso Nacional. Ley 21.663 (Ley Marco Ciberseguridad, D.O. 08-04-2024): alerta 3 h, actualización 24 h, plan 7 días, informe final 15 días, banca servicio esencial, multas OIV 40.000 unidades tributarias mensuales, art. 26 prevalencia sectorial CMF. Español.",
               "Texto oficial.",
-              "https://www.bcn.cl/leychile/navegar?idNorma=1170587"
+              "https://www.bcn.cl/leychile/navegar?idNorma=1202434"
             ],
             [
               "CMF. RAN (Recopilación Actualizada de Normas): normativa bancaria transversal. Español.",
@@ -82320,16 +82615,16 @@
             ],
             [
               "NIST y Anthropic.",
-              "Contenido detallado sub-categorías AI RMF 1.0, estado revisión White House AI Action Plan, PDF directo AI 600-1, páginas oficiales Anthropic /test-and-evaluate/* dan 404, métricas predefinidas, UI evals, CI/CD nativo no documentados.",
+              "Contenido detallado sub-categorías AI RMF 1.0, estado revisión White House AI Action Plan, PDF directo AI 600-1, métricas predefinidas, UI evals y CI/CD nativo no documentados en las páginas consultadas.",
               "https://www.nist.gov/itl/ai-risk-management-framework",
-              "https://platform.claude.com/docs/en/test-and-evaluate"
+              "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
             ],
             [
               "Normativa chilena.",
               "Texto íntegro Ley 21.855 (solo art. único N° 2 y transitorias), reglamento e instructivos Agencia, norma conjunta CMF–ANCI (art. 26 Ley 21.663) no publicada, estado del proyecto de ley de IA y proyectos que modifican la Ley 21.663.",
               "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
               "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
-              "https://www.bcn.cl/leychile/navegar?idNorma=1170587"
+              "https://www.bcn.cl/leychile/navegar?idNorma=1202434"
             ]
           ]
         }
@@ -87305,14 +87600,14 @@
                       },
                       {
                         "kind": "p",
-                        "text": "Examen de bloque en la semana 19: no aplica. El programa agenda el examen del bloque en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa.",
+                        "text": "Examen de bloque en la semana 19: no aplica. El programa agenda el examen final en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa.",
                         "runs": [
                           {
                             "text": "Examen de bloque en la semana 19: no aplica.",
                             "bold": true
                           },
                           {
-                            "text": " El programa agenda el examen del bloque en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa."
+                            "text": " El programa agenda el examen final en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa."
                           }
                         ]
                       }
@@ -88329,7 +88624,7 @@
     "wordTitle": "Apunte de estudio: Proyecto final II",
     "info": {
       "FECHA": "09-12-2026",
-      "BLOQUE": "Proyecto final (semanas 19 y 20)",
+      "BLOQUE": "Estrategia y proyecto final (semanas 17 a 20)",
       "LECTURA": "Unos 60 minutos",
       "USO": "Estudio previo a la sesión con el tutor"
     },

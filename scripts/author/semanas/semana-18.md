@@ -1,12 +1,12 @@
 ---
 title: "Caso de negocio, costos y adopción"
-subtitle: "Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada"
-wordTitle: "Apunte de estudio: Cierre I"
+subtitle: "Estrategia · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada"
+wordTitle: "Apunte de estudio: Estrategia"
 date: "08-12-2026"
 verifiedDate: "08-12-2026"
 info:
   FECHA: "08-12-2026"
-  BLOQUE: "Cierre del programa (semanas 18 a 20)"
+  BLOQUE: "Estrategia y proyecto final (semanas 17 a 20)"
   LECTURA: "Unos 70 minutos"
   USO: "Estudio previo a la sesión con el tutor"
 heroArt:
@@ -17,7 +17,7 @@ heroArt:
 labScripts:
   - labs/engine.js
 bibliography:
-  source: "Apunte Semana 18 · Cierre I · Fuentes verificadas el 08-12-2026"
+  source: "Apunte Semana 18 · Estrategia · Fuentes verificadas el 08-12-2026"
   routeTitle: "Ruta mínima de la semana (unas 2 horas)"
   intro: "Microsoft Learn y la documentación oficial de AWS son la referencia para los marcos de adopción y estrategia. El informe Reimagine de AWS (24-09-2026) y el estudio de Brynjolfsson, Li y Raymond (QJE 2025) aportan evidencia cuantitativa. La Ley 21.719 completa el corpus verificado. La selección audiovisual es complementaria y provisional."
   sourceSuffix: "Documentación oficial de Microsoft, AWS, evidencia académica y normativa chilena verificadas el 08-12-2026"
@@ -48,8 +48,8 @@ Un caso de negocio no es una lista de costos: es valor menos costo, con línea b
 - Ley 21.719: la versión consolidada de la BCN indica la entrada en vigencia el 15-10-2027 (modificada por la Ley 21.855, 23-11-2026). Confirma la fecha en la BCN antes de planificar. | Texto consolidado BCN | https://www.bcn.cl/leychile/navegar?idNorma=1209272
 :::
 
-:::salto anchor="sim-costo-consulta-s18" label="Calculadora de costo por consulta"
-:::salto anchor="sim-decision-golnogo-s18" label="Escenarios go / no-go"
+:::salto anchor="sim-costo-consulta-s18-title" label="Calculadora de costo por consulta"
+:::salto anchor="sim-decision-golnogo-s18-title" label="Escenarios go / no-go"
 
 # 1. Cómo usar este apunte
 
@@ -564,7 +564,7 @@ La **prioridad** combina probabilidad e impacto. Los supuestos **críticos** (re
 
 ## 8.3 Laboratorio de escenarios go / no-go
 
-El laboratorio `decision-golnogo-s18` construye **tres escenarios** (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es **go / ajustar / no-go** con condiciones.
+La Tabla 17 compara **tres escenarios** (base, optimista y pesimista) que varían los supuestos de mayor prioridad y calculan el VAN a 12 meses y el payback de cada uno. Después, el laboratorio `decision-golnogo-s18` presenta **cuatro situaciones** ficticias de Banco Andino (valor neto positivo, volumen insuficiente, adopción estancada y costo oculto dominante) y te pide elegir la decisión correcta en cada una. La decisión no es binaria; es **go / ajustar / no-go** con condiciones.
 
 :::lab id="decision-golnogo-s18" label="Escenarios go / no-go"
 
@@ -593,17 +593,32 @@ El laboratorio `decision-golnogo-s18` construye **tres escenarios** (base, optim
 
 El laboratorio pide registrar **qué supuestos mueven la aguja** (análisis de sensibilidad) y **qué evidencia se necesita** para reducir la incertidumbre antes de la revisión de mes 4.
 
+## 8.4 Cómo se evalúa este entregable
+
+El caso de negocio se califica con la **rúbrica del programa**, en escala de 1 a 7, igual que los demás entregables. Como es un entregable de caso, los cuatro criterios aplican.
+
+**Tabla 18. Rúbrica del programa aplicada al caso de negocio**
+
+| Criterio | Peso | Qué mira el evaluador en esta semana |
+| --- | --- | --- |
+| Dominio conceptual | 30% | Explica por qué el ahorro se convierte en caja y dónde falla la cascada de valor |
+| Ejecución práctica | 30% | La calculadora de costo y los escenarios funcionan, con supuestos rotulados como ilustrativos |
+| Riesgo y gobierno | 20% | Clasifica los supuestos por riesgo y nombra controles para la adopción y los datos |
+| Aplicabilidad al banco | 20% | Dolor real, beneficiario claro y umbrales go / no-go con métrica |
+
+Para aprobar necesitas nota 5,0, puesta por el evaluador externo. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0.
+
 # 9. Cierre de la semana
 
 ## 9.1 Repaso y continuidad
 
 Esta semana completaste la estructura del **caso de negocio con IAG**: línea base medida, beneficio operativo anclado en evidencia verificada (Brynjolfsson et al. 2025, AWS Reimagine 2026), conversión a caja con parámetros ilustrativos, costo total por consulta (tokens, licencias, costos ocultos), adopción medida con **ADKAR** (no «usuarios activos»), supuestos clasificados por riesgo y criterio **go / no-go** con umbrales numéricos. El entregable de una página (capítulo 8) es la síntesis que la dirección evalúa.
 
-La **semana 19** avanza al **piloto controlado**: selección de 10–15 ejecutivos, línea base individual, asistente configurado con guía curada, medición semanal de indicadores ADKAR y de impacto operativo, y revisión go / no-go a las 4 y 8 semanas con datos observados (no ilustrativos). Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los tres escenarios go / no-go.
+La **semana 19** inicia el proyecto final: construyes el prototipo, lo pruebas con diez casos y completas la ficha previa de la iniciativa, con el caso de negocio de esta semana como punto de partida. Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los escenarios go / no-go (tres en la tabla y cuatro situaciones en el laboratorio).
 
-## 9.2 Examen de bloque
+## 9.2 Cierre de la semana
 
-**Examen de bloque en la semana 19**. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.
+**Esta semana no hay examen de bloque.** Los exámenes de bloque son en las semanas 4, 9, 13 y 16, y el examen final en la semana 20. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.
 
 **Pregunta de control.** ¿Qué supuestos de tu caso de negocio, si cambian, revierten la decisión de go a no-go? Nombra tres y di cómo los vas a verificar antes del mes 4.
 

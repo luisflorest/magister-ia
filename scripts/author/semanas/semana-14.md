@@ -1,12 +1,12 @@
 ---
 title: "Empresa I · API de Claude con Python y RAG"
 subtitle: "Consulta de normativa chilena con fuentes trazables, recuperación de fragmentos y evaluación de respuestas"
-wordTitle: "Apunte de estudio de la semana 14 · Empresa I"
+wordTitle: "Apunte de estudio: Empresa I"
 date: "08-12-2026"
 verifiedDate: "08-12-2026"
 info:
   FECHA: "08-12-2026"
-  BLOQUE: "Empresa I"
+  BLOQUE: "Empresa (semanas 14 a 16)"
   LECTURA: "Unos 80 minutos"
   USO: "Estudio previo a la sesión con el tutor"
 heroArt:

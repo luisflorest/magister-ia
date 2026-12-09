@@ -6,7 +6,7 @@ date: "09-12-2026"
 verifiedDate: "09-12-2026"
 info:
   FECHA: "09-12-2026"
-  BLOQUE: "Proyecto final (semanas 19 y 20)"
+  BLOQUE: "Estrategia y proyecto final (semanas 17 a 20)"
   LECTURA: "Unos 60 minutos"
   USO: "Estudio previo a la sesión con el tutor"
 heroArt:
@@ -330,7 +330,7 @@ Al terminar esta semana debes haber consolidado en `portafolio/semana-19/` los s
 La semana 20 cierra el proyecto final I con una defensa oral ante una persona del banco. Debes preparar **cinco láminas** que cuenten la historia completa en el tiempo asignado (el programa indicará la duración exacta). Una estructura probada es: (1) **Contexto y problema**: qué dolor ataca, para quién, qué impacto tiene. (2) **Solución y alcance**: qué construiste, qué piezas incluye, qué queda fuera (regla «una función, un público, una fuente»). (3) **Evidencia de funcionamiento**: los diez casos, qué pasó, qué mide el éxito (métricas del campo «Métricas»). (4) **Riesgos y gobernanza**: riesgos prioritarios del Proyecto Abierto de Seguridad de Aplicaciones Web (OWASP) 2026, controles aplicados, cumplimiento Ley 21.719 y 21.663, estado de la norma CMF de IA (sin verificar). (5) **Próximos pasos y decisión**: criterios de piloto, qué necesita TI, qué decide el área de demanda, ficha pre-FUID lista para ingresar. Ensaya con cronómetro, reduce texto en las láminas, usa cifras de tu matriz y evita leer; la persona del banco evaluará claridad, evidencia y realismo.
 
 :::aviso Examen de bloque
-**Examen de bloque en la semana 19: no aplica.** El programa agenda el examen del bloque en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa.
+**Examen de bloque en la semana 19: no aplica.** El programa agenda el examen final en la semana 20. Esta semana cierras con el portafolio, la ficha pre-FUID y el ensayo de la defensa.
 :::
 
 ## 9.3 Preparación de la defensa
@@ -421,7 +421,7 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - OWASP. Inglés. Top 10 LLM 2026: lee los 10 riesgos y sus mitigaciones. | https://genai.owasp.org/top-10-for-llm-applications-2026/ OWASP 2026
 - NIST. Inglés. AI RMF 1.0 (4 funciones) y AI 600-1 (perfil IA generativa). | https://www.nist.gov/itl/ai-risk-management-framework AI RMF | https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ Core | https://doi.org/10.6028/NIST.AI.600-1 AI 600-1
 - Anthropic Cookbook. Inglés. Building evals: 4 partes, 3 métodos grading, principios de diseño. | https://platform.claude.com/cookbook/misc-building-evals Building evals
-- Normativa chilena. Español. Ley 21.719 (vigencia, decisiones automatizadas, evaluación impacto) y Ley 21.663 (plazos reporte, banca esencial). | https://www.bcn.cl/leychile/navegar?idNorma=1209272 Ley 21.719 | https://www.bcn.cl/leychile/navegar?idNorma=1170587 Ley 21.663
+- Normativa chilena. Español. Ley 21.719 (vigencia, decisiones automatizadas, evaluación impacto) y Ley 21.663 (plazos reporte, banca esencial). | https://www.bcn.cl/leychile/navegar?idNorma=1209272 Ley 21.719 | https://www.bcn.cl/leychile/navegar?idNorma=1202434 Ley 21.663
 - CMF y proyecto IA. Español. RAN CMF (sin norma de IA verificada); el estado del proyecto de ley de IA queda sin verificar. | https://www.cmfchile.cl/portal/normativa/624/w4-propertyvalue-49163.html RAN CMF
 :::
 
@@ -439,14 +439,14 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Anthropic Cookbook. Building evals (03-03-2024): entrada, salida, respuesta de oro, score; code/human/model grading. Inglés. | Principios: evals específicos, distribución realista, validar grader, automatizar grading. | https://platform.claude.com/cookbook/misc-building-evals
 - Biblioteca del Congreso Nacional. Ley 21.719 consolidada (vigencia 15-10-2027 por Ley 21.855 art. único N° 2): principios, decisiones automatizadas art. 8° bis, evaluación de impacto. Español. | Texto oficial consolidado. | https://www.bcn.cl/leychile/navegar?idNorma=1209272
 - Diario Oficial. Ley 21.855 (23-11-2026): modifica vigencia Ley 21.719 a 15-10-2027. Español. | PDF oficial. | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf
-- Biblioteca del Congreso Nacional. Ley 21.663 (Ley Marco Ciberseguridad, D.O. 08-04-2024): alerta 3 h, actualización 24 h, plan 7 días, informe final 15 días, banca servicio esencial, multas OIV 40.000 unidades tributarias mensuales, art. 26 prevalencia sectorial CMF. Español. | Texto oficial. | https://www.bcn.cl/leychile/navegar?idNorma=1170587
+- Biblioteca del Congreso Nacional. Ley 21.663 (Ley Marco Ciberseguridad, D.O. 08-04-2024): alerta 3 h, actualización 24 h, plan 7 días, informe final 15 días, banca servicio esencial, multas OIV 40.000 unidades tributarias mensuales, art. 26 prevalencia sectorial CMF. Español. | Texto oficial. | https://www.bcn.cl/leychile/navegar?idNorma=1202434
 - CMF. RAN (Recopilación Actualizada de Normas): normativa bancaria transversal. Español. | Norma CMF específica de IA: sin verificar (no se encontró el 09-12-2026); números de capítulo sin verificar. | https://www.cmfchile.cl/portal/normativa/624/w4-propertyvalue-49163.html
 :::
 
 :::fuentes ALCANCE DE LA VERIFICACIÓN
 - Interfaz y práctica Copilot Studio. | No se verificaron etiquetas en español, ejecución en tenant bancario, configuración efectiva de licencia, permisos, región, retención, conexión Azure AI Search, tarifas Copilot Credits, detalles harness Microsoft Copilot / Customer Conversation, requisitos publicación Teams/M365 Copilot, residencia de datos para BancoEstado. | https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot | https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot | https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio | https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new
 - Evaluación y OWASP. | Capability use en conversaciones queda sin verificar. Traducción oficial ES de OWASP 2026 no disponible (solo 2025). Fecha exacta publicación OWASP 2026 sin dato claro (banner menciona 12/9/2026). | https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-multi-turn | https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/
-- NIST y Anthropic. | Contenido detallado sub-categorías AI RMF 1.0, estado revisión White House AI Action Plan, PDF directo AI 600-1, páginas oficiales Anthropic /test-and-evaluate/* dan 404, métricas predefinidas, UI evals, CI/CD nativo no documentados. | https://www.nist.gov/itl/ai-risk-management-framework | https://platform.claude.com/docs/en/test-and-evaluate
-- Normativa chilena. | Texto íntegro Ley 21.855 (solo art. único N° 2 y transitorias), reglamento e instructivos Agencia, norma conjunta CMF–ANCI (art. 26 Ley 21.663) no publicada, estado del proyecto de ley de IA y proyectos que modifican la Ley 21.663. | https://www.bcn.cl/leychile/navegar?idNorma=1209272 | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf | https://www.bcn.cl/leychile/navegar?idNorma=1170587
+- NIST y Anthropic. | Contenido detallado sub-categorías AI RMF 1.0, estado revisión White House AI Action Plan, PDF directo AI 600-1, métricas predefinidas, UI evals y CI/CD nativo no documentados en las páginas consultadas. | https://www.nist.gov/itl/ai-risk-management-framework | https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+- Normativa chilena. | Texto íntegro Ley 21.855 (solo art. único N° 2 y transitorias), reglamento e instructivos Agencia, norma conjunta CMF–ANCI (art. 26 Ley 21.663) no publicada, estado del proyecto de ley de IA y proyectos que modifican la Ley 21.663. | https://www.bcn.cl/leychile/navegar?idNorma=1209272 | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf | https://www.bcn.cl/leychile/navegar?idNorma=1202434
 :::
 

@@ -20,7 +20,7 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada">
+  <meta name="description" content="Estrategia · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada">
   <title>Caso de negocio, costos y adopción · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
@@ -71,7 +71,7 @@
     <div class="lesson-hero-copy">
       <span class="eyebrow">Semana 18 · Estrategia</span>
       <h1>Caso de negocio, costos y adopción</h1>
-      <p>Cierre I · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada</p>
+      <p>Estrategia · Estructura el caso de negocio, calcula costos por consulta y diseña la adopción con evidencia verificada</p>
       <div class="hero-badges">
         <span class="week-badge badge-complete">Apunte completo</span>
         <span class="hero-badge">Unos 70 minutos de lectura</span>
@@ -123,13 +123,13 @@
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
       <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
-    <p class="study-meta">Apunte de estudio: Cierre I · Cierre del programa (semanas 18 a 20) · Estudio previo a la sesión con el tutor</p>
+    <p class="study-meta">Apunte de estudio: Estrategia · Estrategia y proyecto final (semanas 17 a 20) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
 <nav aria-label="Esquemas y laboratorios de la semana">
   <ul class="viz-jump" role="list">
-    <li><a href="#sim-costo-consulta-s18">Calculadora de costo por consulta</a></li>
-    <li><a href="#sim-decision-golnogo-s18">Escenarios go / no-go</a></li>
+    <li><a href="#sim-costo-consulta-s18-title">Calculadora de costo por consulta</a></li>
+    <li><a href="#sim-decision-golnogo-s18-title">Escenarios go / no-go</a></li>
   </ul>
 </nav>
 
@@ -767,7 +767,7 @@
 </section>
 
 <h3 id="capitulo-8-3">8.3 Laboratorio de escenarios go / no-go</h3>
-<p>El laboratorio `decision-golnogo-s18` construye <strong>tres escenarios</strong> (base, optimista, pesimista) variando los supuestos de mayor prioridad y calcula el VAN a 12 meses y el payback para cada uno. La decisión no es binaria; es <strong>go / ajustar / no-go</strong> con condiciones.</p>
+<p>La Tabla 17 compara <strong>tres escenarios</strong> (base, optimista y pesimista) que varían los supuestos de mayor prioridad y calculan el VAN a 12 meses y el payback de cada uno. Después, el laboratorio `decision-golnogo-s18` presenta <strong>cuatro situaciones</strong> ficticias de Banco Andino (valor neto positivo, volumen insuficiente, adopción estancada y costo oculto dominante) y te pide elegir la decisión correcta en cada una. La decisión no es binaria; es <strong>go / ajustar / no-go</strong> con condiciones.</p>
 <p>Tabla 17. Escenarios go / no-go ilustrativos (Banco Andino, VAN 12 meses, tasa 10 % EA)</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-20">
   <table style="--label-2:&#39;Base (cap. 3–4)&#39;;--label-3:&#39;Optimista&#39;;--label-4:&#39;Pesimista&#39;;">
@@ -804,6 +804,22 @@
   <script type="application/json" data-lab-data>{"id":"decision-golnogo-s18","type":"escenarios-eleccion","title":"Cuatro escenarios go/no-go","kicker":"Laboratorio interactivo · Decisión del caso de negocio","prompt":"Elige la decisión correcta en cada escenario ficticio de Banco Andino. Todos los números son ilustrativos.","scenarios":[{"id":"esc-valor-positivo","title":"Escenario 1 · Valor neto positivo","prompt":"La prueba de concepto muestra que cada consulta resuelta con el asistente ahorra 8 minutos (ilustrativo) y el costo total por consulta, incluidos uso, licencia y revisión humana, es menor que ese ahorro valorizado. ¿Qué decide el comité?","options":[{"id":"go-piloto","label":"Go: despliegue piloto con 20 ejecutivos y criterios de éxito medidos","explanation":"El valor supera el costo y la incertidumbre restante se controla con un piloto acotado, línea base y revisión periódica."},{"id":"go-total","label":"Go: despliegue inmediato a los 120 ejecutivos","explanation":"La adopción no está probada. Saltar directo a todos ignora las etapas ADKAR y amplifica cualquier defecto."},{"id":"nogo-costo","label":"No-go porque cualquier costo de IA es inaceptable","explanation":"La regla no es «sin costo», sino «costo junto al valor». Un costo menor que el valor generado puede ser razonable."}],"correct":["go-piloto"]},{"id":"esc-volumen-bajo","title":"Escenario 2 · Volumen insuficiente","prompt":"El volumen real de consultas de reclamos baja a 5.000 al mes (ilustrativo). El costo fijo de licencias y gobernanza no baja. ¿Qué decide el comité?","options":[{"id":"nogo-recalcular","label":"No-go por ahora: recalcula el caso con el volumen real y reevalúa","explanation":"Con menos volumen, el ahorro no alcanza a cubrir el costo fijo. El caso debe rehacerse con la línea base real, no con el supuesto inicial."},{"id":"go-igual","label":"Go igualmente, porque la proyección inicial era positiva","explanation":"Decidir con un supuesto de volumen descartado por los datos reales es un error de caso de negocio."},{"id":"go-sin-licencia","label":"Go, pero sin pagar licencias para bajar el costo","explanation":"Usar herramientas fuera de la licencia corporativa vulnera la gobernanza y no es una opción válida."}],"correct":["nogo-recalcular"]},{"id":"esc-adopcion-baja","title":"Escenario 3 · Adopción estancada","prompt":"Tras dos meses, solo el 20 % de los ejecutivos usa el asistente cada semana (ilustrativo). Los usuarios activos sí ahorran tiempo. ¿Qué decide el comité?","options":[{"id":"refuerzo-adkar","label":"No abandona: aplica las etapas ADKAR pendientes (conocimiento, capacidad, refuerzo) y mide de nuevo","explanation":"La adopción baja se trabaja con las etapas ADKAR, no se declara fracaso. Mide causas antes de decidir."},{"id":"nogo-adopcion","label":"No-go definitivo porque la adopción no llegó al 100 %","explanation":"Ningún despliegue llega al 100 % de uso semanal. El criterio es el valor neto con adopción medida, no un porcentaje mágico."},{"id":"go-obligar","label":"Obliga a todos a usarlo sin cambiar nada","explanation":"Forzar el uso sin atender barreras no resuelve las causas de la baja adopción y puede generar rechazo."}],"correct":["refuerzo-adkar"]},{"id":"esc-costo-oculto","title":"Escenario 4 · Costo oculto dominante","prompt":"El costo por tokens es bajo (ilustrativo), pero la revisión humana de cada respuesta elevó el costo total por consulta por sobre el valor de la hora ahorrada. ¿Qué decide el comité?","options":[{"id":"nogo-ajustar","label":"No-go en la forma actual: rediseña el proceso para bajar la revisión humana o elige otro caso de uso","explanation":"Cuando el costo de gobernar supera el valor, conviene arreglar el proceso que rodea a la IA o elegir otro caso de uso priorizado por valor y factibilidad."},{"id":"go-barato","label":"Go porque construir y usar tokens es barato","explanation":"El costo de tokens barato no compensa si decidir, gobernar y revisar cuesta más que el valor generado."},{"id":"go-sin-revision","label":"Go y elimina la revisión humana para que cierre la cifra","explanation":"Quitar controles para que el número cierre es justo lo que el caso de negocio debe evitar."}],"correct":["nogo-ajustar"]}]}</script>
 </section>
 
+<h3 id="capitulo-8-4">8.4 Cómo se evalúa este entregable</h3>
+<p>El caso de negocio se califica con la <strong>rúbrica del programa</strong>, en escala de 1 a 7, igual que los demás entregables. Como es un entregable de caso, los cuatro criterios aplican.</p>
+<p>Tabla 18. Rúbrica del programa aplicada al caso de negocio</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-21">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Qué mira el evaluador en esta semana&#39;;">
+    <caption id="tbl-w18-21">Tabla 21. Entregable · Caso de negocio de una página</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué mira el evaluador en esta semana</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dominio conceptual</th><td>30%</td><td>Explica por qué el ahorro se convierte en caja y dónde falla la cascada de valor</td></tr>
+      <tr><th scope="row">Ejecución práctica</th><td>30%</td><td>La calculadora de costo y los escenarios funcionan, con supuestos rotulados como ilustrativos</td></tr>
+      <tr><th scope="row">Riesgo y gobierno</th><td>20%</td><td>Clasifica los supuestos por riesgo y nombra controles para la adopción y los datos</td></tr>
+      <tr><th scope="row">Aplicabilidad al banco</th><td>20%</td><td>Dolor real, beneficiario claro y umbrales go / no-go con métrica</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Para aprobar necesitas nota 5,0, puesta por el evaluador externo. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w18-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -817,9 +833,9 @@
 
 <h3 id="capitulo-9-1">9.1 Repaso y continuidad</h3>
 <p>Esta semana completaste la estructura del <strong>caso de negocio con IAG</strong>: línea base medida, beneficio operativo anclado en evidencia verificada (Brynjolfsson et al. 2025, AWS Reimagine 2026), conversión a caja con parámetros ilustrativos, costo total por consulta (tokens, licencias, costos ocultos), adopción medida con <strong>ADKAR</strong> (no «usuarios activos»), supuestos clasificados por riesgo y criterio <strong>go / no-go</strong> con umbrales numéricos. El entregable de una página (capítulo 8) es la síntesis que la dirección evalúa.</p>
-<p>La <strong>semana 19</strong> avanza al <strong>piloto controlado</strong>: selección de 10–15 ejecutivos, línea base individual, asistente configurado con guía curada, medición semanal de indicadores ADKAR y de impacto operativo, y revisión go / no-go a las 4 y 8 semanas con datos observados (no ilustrativos). Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los tres escenarios go / no-go.</p>
-<h3 id="capitulo-9-2">9.2 Examen de bloque</h3>
-<p><strong>Examen de bloque en la semana 19</strong>. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.</p>
+<p>La <strong>semana 19</strong> inicia el proyecto final: construyes el prototipo, lo pruebas con diez casos y completas la ficha previa de la iniciativa, con el caso de negocio de esta semana como punto de partida. Lleva a la sesión con el tutor: (1) tu caso de negocio de una página, (2) la cascada de valor con supuestos etiquetados, (3) la calculadora de costo por consulta con sensibilidad, (4) el mapa ADKAR con dueños y hitos, (5) la lista de supuestos frágiles priorizados, y (6) los escenarios go / no-go (tres en la tabla y cuatro situaciones en el laboratorio).</p>
+<h3 id="capitulo-9-2">9.2 Cierre de la semana</h3>
+<p><strong>Esta semana no hay examen de bloque.</strong> Los exámenes de bloque son en las semanas 4, 9, 13 y 16, y el examen final en la semana 20. Esta semana cierras con el caso de negocio de una página y el quiz de seis preguntas del tutor. Prepara la evidencia del laboratorio `costo-consulta-s18`, `supuestos-s18` y `decision-golnogo-s18`.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
   <div class="details-body"><p>¿Qué supuestos de tu caso de negocio, si cambian, revierten la decisión de go a no-go? Nombra tres y di cómo los vas a verificar antes del mes 4.</p>
@@ -842,9 +858,9 @@
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (13)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-21" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w18-22" data-glossary-table>
   <table style="--label-2:&#39;Definición&#39;;">
-    <caption id="tbl-w18-21">Tabla 21. Glosario</caption>
+    <caption id="tbl-w18-22">Tabla 22. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
       <tr id="glosario-1-caso-de-negocio"><th scope="row">Caso de negocio</th><td>Documento que justifica una inversión comparando sus costos totales con el valor esperado, usando una línea de base medible.</td></tr>
@@ -1087,7 +1103,7 @@ Si la persona usa precios reales de modelos, de Microsoft 365 Copilot o de Copil
 <li><p>Repasa el modelo ADKAR de Prosci para diseñar la adopción</p><ul><li>Prosci ADKAR <a href="https://www.prosci.com/methodology/adkar">https://www.prosci.com/methodology/adkar</a></li></ul></li>
 <li><p>Consulta la Ley 21.719 y su fecha de entrada en vigencia (15-10-2027 según Ley 21.855) en la BCN</p><ul><li>Ley 21.719 texto consolidado BCN <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">https://www.bcn.cl/leychile/navegar?idNorma=1209272</a></li><li>Ley 21.855 Diario Oficial <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf</a></li></ul></li></ol>
 </div>
-<p class="study-source">Apunte Semana 18 · Cierre I · Fuentes verificadas el 08-12-2026 · Documentación oficial de Microsoft, AWS, evidencia académica y normativa chilena verificadas el 08-12-2026</p>
+<p class="study-source">Apunte Semana 18 · Estrategia · Fuentes verificadas el 08-12-2026 · Documentación oficial de Microsoft, AWS, evidencia académica y normativa chilena verificadas el 08-12-2026</p>
 <p>Microsoft Learn y la documentación oficial de AWS son la referencia para los marcos de adopción y estrategia. El informe Reimagine de AWS (24-09-2026) y el estudio de Brynjolfsson, Li y Raymond (QJE 2025) aportan evidencia cuantitativa. La Ley 21.719 completa el corpus verificado. La selección audiovisual es complementaria y provisional.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w18" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">

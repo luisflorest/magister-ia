@@ -6,7 +6,7 @@ date: "09-12-2026"
 verifiedDate: "09-12-2026"
 info:
   FECHA: "09-12-2026"
-  BLOQUE: "Proyecto final (semanas 19 y 20)"
+  BLOQUE: "Estrategia y proyecto final (semanas 17 a 20)"
   LECTURA: "Unos 60 minutos"
   USO: "Estudio previo a la sesión con el tutor"
 heroArt:
