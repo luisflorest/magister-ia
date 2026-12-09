@@ -1,0 +1,75 @@
+{
+  "id": "gobierno-flujos-s16",
+  "type": "clasificar-riesgos",
+  "title": "Riesgos y controles del flujo",
+  "kicker": "Laboratorio interactivo · Gobierno de flujos",
+  "prompt": "Marca cada situación que introduce un riesgo o requiere corrección en el flujo ficticio de Banco Andino. Deja sin marcar los controles que ya están aplicados dentro del escenario.",
+  "items": [
+    {
+      "id": "dlp-mixto",
+      "label": "El diseño combina un conector Business con uno Non-business en la misma operación, y la política del entorno los separa.",
+      "risk": true,
+      "explanation": "Tener licencia para ambos no habilita combinarlos. El flujo debe usar conectores del mismo grupo o TI debe revisar la política aplicable al diseño."
+    },
+    {
+      "id": "http-dinamico",
+      "label": "TI autorizó destinos HTTP estáticos, pero el flujo arma la URL en ejecución desde una variable.",
+      "risk": true,
+      "explanation": "El filtro de destinos evalúa URLs estáticas. Las construidas en ejecución quedan fuera de esa evaluación y deben revisarse con TI antes de usarlas."
+    },
+    {
+      "id": "sitio-acotado",
+      "label": "TI aprueba el sitio de práctica, acota sus permisos y confirma la identidad efectiva de cada perfil de prueba.",
+      "risk": false,
+      "explanation": "Delimitar el sitio y validar la identidad reduce el alcance de la conexión. Deja constancia de la configuración y de quién puede ver la evidencia."
+    },
+    {
+      "id": "sin-cobertura",
+      "label": "Se activa un entorno administrado con solo conectores estándar y nadie confirma la cobertura premium ni el pago por uso.",
+      "risk": true,
+      "explanation": "El uso activo en un entorno administrado exige cobertura elegible, aunque el flujo use solo conectores estándar. TI debe revisar los derechos del flujo."
+    },
+    {
+      "id": "conexiones-directas",
+      "label": "Un flujo creado fuera de la solución se importa a producción conservando sus conexiones directas.",
+      "risk": true,
+      "explanation": "Al agregarlo desde fuera, inicialmente conserva conexiones directas. La migración a referencias de conexión queda pendiente y debe resolverse antes del despliegue."
+    },
+    {
+      "id": "auditoria",
+      "label": "Quien revisa la auditoría en Purview tiene el rol Audit Logs y documenta creador, cambios y permisos.",
+      "risk": false,
+      "explanation": "La auditoría de Purview permite revisar quién creó, editó o cambió permisos del flujo. Es un control, no un riesgo."
+    },
+    {
+      "id": "inventario-owner",
+      "label": "El inventario muestra como Owner a quien creó el flujo, aunque el dueño actual cambió hace semanas.",
+      "risk": true,
+      "explanation": "La columna Owner no se actualiza cuando cambia el dueño. Confirma la persona responsable actual y el respaldo operativo antes de apoyarte en el inventario."
+    },
+    {
+      "id": "inactividad",
+      "label": "El flujo acumula 90 días sin dispararse y nadie revisa el aviso que llega 30 días antes.",
+      "risk": true,
+      "explanation": "El servicio puede apagar un flujo tras 90 días sin desencadenarse. El aviso previo existe para revisar si el flujo sigue siendo necesario."
+    },
+    {
+      "id": "evidencia",
+      "label": "La evidencia del historial se captura antes de 28 días y se registra quién puede verla o descargarla.",
+      "risk": false,
+      "explanation": "La retención de ejecuciones ronda los 28 a 30 días según la superficie. Capturar antes y controlar el acceso protege la evidencia de prueba."
+    },
+    {
+      "id": "compartir-sin-regla",
+      "label": "El equipo comparte el flujo de agente con un grupo sin revisar la regla de uso compartido del entorno.",
+      "risk": true,
+      "explanation": "Managed Environments puede habilitar o impedir nuevas comparticiones. Revisa la regla vigente antes de compartir un flujo de agente."
+    },
+    {
+      "id": "ppr-confirmado",
+      "label": "TI confirma las 250.000 solicitudes por tenant cada 24 horas para flujos invocados por un agente con paquete de Copilot Studio.",
+      "risk": false,
+      "explanation": "Ese cupo está documentado para flujos de nube invocados por un agente con al menos un paquete de Copilot Studio. Confirmar el consumo con TI es un control."
+    }
+  ]
+}

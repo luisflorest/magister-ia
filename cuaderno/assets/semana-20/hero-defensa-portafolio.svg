@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="s20-hero-title s20-hero-desc">
+  <title id="s20-hero-title">Semana 20 · Defensa, evidencia y portafolio</title>
+  <desc id="s20-hero-desc">El prototipo, la evidencia y los riesgos se reúnen en una defensa de cinco láminas ante una persona del banco. El examen final y el portafolio completan el cierre, que revisa un evaluador externo.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 20px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 22px; }
+      .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .light { fill: #7de2d8; }
+      .light-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="s20-hero-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/></marker>
+  </defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="55" class="kicker">SEMANA 20 · PROYECTO FINAL II</text>
+  <text x="44" y="106" class="heading">Defender con evidencia</text>
+  <path class="track" d="M 268 250 H 306" marker-end="url(#s20-hero-next)"/>
+  <path class="track" d="M 574 250 H 612" marker-end="url(#s20-hero-next)"/>
+  <rect x="44" y="180" width="224" height="140" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="60" y="220" class="label">Prototipo</text>
+  <text x="60" y="248" class="sub">Diez casos de</text>
+  <text x="60" y="272" class="sub">prueba y riesgos</text>
+  <rect x="312" y="180" width="262" height="140" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="328" y="220" class="label">Defensa</text>
+  <text x="328" y="248" class="sub">Cinco láminas ante</text>
+  <text x="328" y="272" class="sub">una persona del banco</text>
+  <rect x="618" y="180" width="258" height="140" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="634" y="220" class="label">Evaluador</text>
+  <text x="634" y="248" class="sub">Otro modelo, con</text>
+  <text x="634" y="272" class="sub">la rúbrica del programa</text>
+  <rect x="44" y="372" width="832" height="96" fill="#142236" rx="12"/>
+  <text x="68" y="410" class="label light">Examen final y portafolio</text>
+  <text x="68" y="442" class="sub light-sub">Veinte semanas reunidas, solo con datos ficticios</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="s20-port-title s20-port-desc">
+  <title id="s20-port-title">Revisión del portafolio antes de compartirlo</title>
+  <desc id="s20-port-desc">Una carpeta de portafolio pasa por una revisión con cuatro preguntas: datos reales, claves o tokens, nombres de personas y metadatos. Solo la versión limpia llega al evaluador externo.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 20px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 22px; }
+      .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .light { fill: #7de2d8; }
+      .light-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="s20-port-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/></marker>
+  </defs>
+  <rect width="920" height="460" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="52" class="kicker">SEMANA 20 · EL PORTAFOLIO</text>
+  <text x="44" y="100" class="heading">Revisar antes de compartir</text>
+  <rect x="44" y="150" width="200" height="120" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="60" y="190" class="label">Carpeta</text>
+  <text x="60" y="218" class="sub">Veinte semanas</text>
+  <text x="60" y="242" class="sub">de evidencia</text>
+  <path class="track" d="M 244 210 H 280" marker-end="url(#s20-port-next)"/>
+  <rect x="284" y="140" width="356" height="190" rx="14" fill="#fffaf6" stroke="#9e481a" stroke-width="2"/>
+  <text x="302" y="176" class="label">Cuatro preguntas</text>
+  <text x="302" y="210" class="sub" style="font-size:18px">1. ¿Hay datos reales?</text>
+  <text x="302" y="240" class="sub" style="font-size:18px">2. ¿Hay claves y tokens?</text>
+  <text x="302" y="270" class="sub" style="font-size:18px">3. ¿Hay nombres de personas?</text>
+  <text x="302" y="300" class="sub" style="font-size:18px">4. ¿Hay metadatos?</text>
+  <path class="track" d="M 640 235 H 676" marker-end="url(#s20-port-next)"/>
+  <rect x="680" y="150" width="196" height="120" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <text x="696" y="190" class="label">Evaluador</text>
+  <text x="696" y="218" class="sub">Solo la versión</text>
+  <text x="696" y="242" class="sub">limpia</text>
+  <rect x="44" y="360" width="832" height="70" fill="#142236" rx="12"/>
+  <text x="68" y="404" class="label light">Solo datos ficticios o públicos</text>
+</svg>

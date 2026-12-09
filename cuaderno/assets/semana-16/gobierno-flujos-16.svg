@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" role="img" aria-labelledby="s16-gob-title s16-gob-desc">
+  <title id="s16-gob-title">Gobierno de flujos para acciones de agente en Banco Andino</title>
+  <desc id="s16-gob-desc">Entorno autorizado con DLP, conexiones supervisadas, copropietarios y solución empaquetada. La acción del agente vive en un flujo cloud dentro de la solución, con versionado, ALM y pruebas en entorno de prueba antes de promover a producción.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .sub-sm { font-size: 16px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .box { stroke-width: 2; }
+    </style>
+    <marker id="s16-gob-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="580" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 16 · GOBIERNO DE FLUJOS</text>
+  <text x="44" y="104" class="heading">Entorno, solución y DLP para acciones de agente</text>
+
+  <rect x="44" y="128" width="832" height="420" rx="16" fill="#ebe4d6" stroke="#142236" class="box"/>
+  <text x="64" y="162" class="kicker">ENTORNO AUTORIZADO (Banco Andino)</text>
+
+  <path class="track" d="M 220 234 H 250" marker-end="url(#s16-gob-next)"/>
+  <path class="track" d="M 452 234 H 482" marker-end="url(#s16-gob-next)"/>
+  <path class="track" d="M 684 234 H 654" marker-end="url(#s16-gob-next)"/>
+
+  <rect x="64" y="190" width="156" height="120" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <circle cx="142" cy="224" r="20" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <path d="M 132 224 L 139 231 L 153 217" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="284" class="label" text-anchor="middle">Conexiones</text>
+  <text x="72" y="310" class="sub-sm" text-anchor="middle">SharePoint, Dataverse</text>
+
+  <rect x="258" y="190" width="194" height="120" rx="12" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="278" y="230" class="label" style="fill:#09524e;">Flujo acción</text>
+  <text x="278" y="260" class="sub">Try / Catch + Respond</text>
+  <text x="278" y="286" class="sub-sm">versión en solución</text>
+
+  <rect x="490" y="190" width="194" height="120" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <circle cx="587" cy="224" r="18" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <path d="M 574 237 A 13 9 0 0 1 600 237" fill="none" stroke="#0d736f" stroke-width="3" stroke-linecap="round"/>
+  <text x="500" y="284" class="label" text-anchor="middle">Copropietarios</text>
+  <text x="500" y="310" class="sub-sm" text-anchor="middle">Equipo de práctica</text>
+
+  <path class="track" d="M 355 310 V 340" marker-end="url(#s16-gob-next)"/>
+  <rect x="64" y="348" width="704" height="180" rx="12" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="84" y="384" class="kicker">SOLUCIÓN Y ALM (Application Lifecycle Management)</text>
+
+  <rect x="84" y="402" width="210" height="110" rx="10" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="104" y="436" class="label" style="fill:#09524e;">Solución gestionada</text>
+  <text x="104" y="464" class="sub">Flujo + conexión + agente</text>
+  <text x="104" y="488" class="sub-sm">versión 1.0.x</text>
+
+  <rect x="324" y="402" width="210" height="110" rx="10" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="344" y="436" class="label">Entorno de prueba</text>
+  <text x="344" y="464" class="sub">Panel de prueba agente</text>
+  <text x="344" y="488" class="sub-sm">valida contrato</text>
+
+  <rect x="564" y="402" width="210" height="110" rx="10" fill="#fffaf6" stroke="#9e481a" class="box"/>
+  <text x="584" y="436" class="label" style="fill:#8c3a12;">Promoción a producción</text>
+  <text x="584" y="464" class="sub">Exportar / Importar</text>
+  <text x="584" y="488" class="sub-sm">sin conexión activa</text>
+
+  <path d="M 44 548 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="574" class="sub">DLP: conectores Business (SharePoint, Dataverse) permitidos; Non-business aislados; Blocked prohibidos. Confirmar con TI qué conectores quedan habilitados.</text>
+</svg>

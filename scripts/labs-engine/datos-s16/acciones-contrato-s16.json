@@ -1,0 +1,184 @@
+{
+  "id": "acciones-contrato-s16",
+  "type": "escenarios-eleccion",
+  "title": "Componentes del contrato agente-flujo",
+  "kicker": "Laboratorio interactivo · Contrato agente-flujo",
+  "prompt": "Clasifica cada pieza del flujo ficticio de Banco Andino. Distingue el disparador, las entradas, los pasos, la respuesta, la confirmación y la identidad.",
+  "scenarios": [
+    {
+      "id": "disparador",
+      "title": "El flujo se inicia",
+      "prompt": "La plantilla declara «When an agent calls the flow» como primer nodo del flujo.",
+      "options": [
+        {
+          "id": "disparador",
+          "label": "Disparador",
+          "explanation": "Ese nodo es el desencadenador que recibe la llamada del agente y define qué entradas llegan al flujo."
+        },
+        {
+          "id": "paso",
+          "label": "Paso del flujo",
+          "explanation": "Un paso ejecuta una acción dentro del flujo. El primer nodo que inicia la ejecución es el disparador."
+        },
+        {
+          "id": "salida",
+          "label": "Salida",
+          "explanation": "Las salidas se declaran en la acción de respuesta, no en el nodo que inicia el flujo."
+        }
+      ],
+      "correct": [
+        "disparador"
+      ]
+    },
+    {
+      "id": "entradas",
+      "title": "Datos que llegan",
+      "prompt": "Se agregan codigo, titulo y detalle como Text con «Add an input» en el desencadenador.",
+      "options": [
+        {
+          "id": "entradas",
+          "label": "Parámetros de entrada",
+          "explanation": "Cada valor agregado al desencadenador es una entrada que el agente debe completar antes de invocar el flujo."
+        },
+        {
+          "id": "responder",
+          "label": "Respond to the agent",
+          "explanation": "La acción de respuesta devuelve valores al agente. No declara los datos que recibe el flujo."
+        },
+        {
+          "id": "identidad",
+          "label": "Identidad",
+          "explanation": "La identidad corresponde a la conexión que usa cada conector, no a la declaración de entradas."
+        }
+      ],
+      "correct": [
+        "entradas"
+      ]
+    },
+    {
+      "id": "pasos",
+      "title": "Validación interna",
+      "prompt": "Una Condition revisa que los tres campos vengan con valor antes de tocar SharePoint.",
+      "options": [
+        {
+          "id": "disparador",
+          "label": "Disparador",
+          "explanation": "El disparador solo inicia la ejecución y recibe las entradas. La comparación ocurre después."
+        },
+        {
+          "id": "pasos",
+          "label": "Pasos del flujo",
+          "explanation": "La condición y la escritura son pasos que el flujo ejecuta en orden después de recibir la llamada."
+        },
+        {
+          "id": "salida",
+          "label": "Salida",
+          "explanation": "Las salidas son valores declarados para devolver al agente. La validación es trabajo interno del flujo."
+        }
+      ],
+      "correct": [
+        "pasos"
+      ]
+    },
+    {
+      "id": "responder",
+      "title": "Retorno al agente",
+      "prompt": "La acción «Respond to the agent» entrega estado, mensaje y folio antes del plazo síncrono de 100 segundos.",
+      "options": [
+        {
+          "id": "entradas",
+          "label": "Parámetros de entrada",
+          "explanation": "Las entradas viajan del agente al flujo. Aquí el flujo está devolviendo valores al agente."
+        },
+        {
+          "id": "responder",
+          "label": "Respond to the agent",
+          "explanation": "Es la acción de retorno del flujo. Debe llegar dentro del plazo de 100 segundos y con «Asynchronous response = Off»."
+        },
+        {
+          "id": "salida",
+          "label": "Salida",
+          "explanation": "Estado, mensaje y folio son las salidas declaradas; la acción que las devuelve es Respond to the agent."
+        }
+      ],
+      "correct": [
+        "responder"
+      ]
+    },
+    {
+      "id": "salida",
+      "title": "Qué devuelve",
+      "prompt": "El contrato fija estado, mensaje y folio como texto en todas las ramas del flujo.",
+      "options": [
+        {
+          "id": "salida",
+          "label": "Salida",
+          "explanation": "Esos tres valores son las salidas declaradas. Cada rama, incluida la de error, debe devolverlos con el mismo nombre y tipo."
+        },
+        {
+          "id": "confirmacion",
+          "label": "Confirmación humana",
+          "explanation": "La confirmación pide aprobación antes de ejecutar. No define los valores que el flujo devuelve."
+        },
+        {
+          "id": "pasos",
+          "label": "Pasos del flujo",
+          "explanation": "Los pasos producen los valores. La declaración de lo que se devuelve al agente es la salida."
+        }
+      ],
+      "correct": [
+        "salida"
+      ]
+    },
+    {
+      "id": "confirmacion",
+      "title": "Antes de escribir",
+      "prompt": "En Details se activa «Ask the end user before running» para que la persona confirme la escritura.",
+      "options": [
+        {
+          "id": "confirmacion",
+          "label": "Confirmación humana",
+          "explanation": "La opción parte en No y pide aceptación antes de ejecutar. Se recomienda en ámbitos sensibles o regulados."
+        },
+        {
+          "id": "identidad",
+          "label": "Identidad",
+          "explanation": "La identidad define permisos efectivos sobre el recurso. No reemplaza la confirmación de la persona."
+        },
+        {
+          "id": "disparador",
+          "label": "Disparador",
+          "explanation": "El disparador inicia el flujo cuando el agente lo invoca, ya sea tras una confirmación o sin ella."
+        }
+      ],
+      "correct": [
+        "confirmacion"
+      ]
+    },
+    {
+      "id": "identidad",
+      "title": "Quién escribe",
+      "prompt": "La conexión de SharePoint define los permisos con los que se crea la fila en la lista de prueba.",
+      "options": [
+        {
+          "id": "identidad",
+          "label": "Identidad de la conexión",
+          "explanation": "Cada conector actúa con los permisos de su conexión. Una conexión fija puede escribir más de lo que la persona del chat podría."
+        },
+        {
+          "id": "salida",
+          "label": "Salida",
+          "explanation": "El folio devuelto no otorga permisos. La escritura depende de la conexión usada por el conector."
+        },
+        {
+          "id": "pasos",
+          "label": "Pasos del flujo",
+          "explanation": "La acción Create item es un paso, pero el permiso efectivo lo determina la identidad de la conexión."
+        }
+      ],
+      "correct": [
+        "identidad"
+      ]
+    }
+  ]
+}

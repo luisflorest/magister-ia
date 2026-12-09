@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="s20-def-title s20-def-desc">
+  <title id="s20-def-title">Las cinco láminas de la defensa</title>
+  <desc id="s20-def-desc">Las cinco láminas de la defensa, con su tiempo: dolor, solución y demostración, evidencia, riesgos y camino de implementación. Cada una sostiene un criterio de la rúbrica.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 20px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 22px; }
+      .sub { font-size: 17px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .light { fill: #7de2d8; }
+      .light-sub { fill: #d8f0eb; }
+    </style>
+    <marker id="s20-def-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/></marker>
+  </defs>
+  <rect width="920" height="430" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="52" class="kicker">SEMANA 20 · LA DEFENSA</text>
+  <text x="44" y="100" class="heading">Cinco láminas, diez minutos</text>
+  <rect x="44" y="140" width="152" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="56" y="184" class="label" style="font-size:20px">1 Dolor</text>
+  <text x="56" y="214" class="sub">1 minuto</text>
+  <text x="56" y="244" class="sub" style="font-size:16px">Aplicabilidad</text>
+  <path class="track" d="M 196 205 H 212" marker-end="url(#s20-def-next)"/>
+  <rect x="212" y="140" width="152" height="130" rx="14" fill="#d8f0eb" stroke="#142236" stroke-width="2"/>
+  <text x="224" y="184" class="label" style="font-size:20px">2 Demo</text>
+  <text x="224" y="214" class="sub">3 minutos</text>
+  <text x="224" y="244" class="sub" style="font-size:16px">Ejecución</text>
+  <path class="track" d="M 364 205 H 380" marker-end="url(#s20-def-next)"/>
+  <rect x="380" y="140" width="152" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="392" y="184" class="label" style="font-size:20px">3 Evidencia</text>
+  <text x="392" y="214" class="sub">2 minutos</text>
+  <text x="392" y="244" class="sub" style="font-size:16px">Ejecución</text>
+  <path class="track" d="M 532 205 H 548" marker-end="url(#s20-def-next)"/>
+  <rect x="548" y="140" width="152" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="560" y="184" class="label" style="font-size:20px">4 Riesgos</text>
+  <text x="560" y="214" class="sub">2 minutos</text>
+  <text x="560" y="244" class="sub" style="font-size:16px">Riesgo y gobierno</text>
+  <path class="track" d="M 700 205 H 716" marker-end="url(#s20-def-next)"/>
+  <rect x="716" y="140" width="152" height="130" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <text x="728" y="184" class="label" style="font-size:20px">5 Camino</text>
+  <text x="728" y="214" class="sub">2 minutos</text>
+  <text x="728" y="244" class="sub" style="font-size:16px">Aplicabilidad</text>
+  <rect x="44" y="310" width="832" height="96" fill="#142236" rx="12"/>
+  <text x="68" y="350" class="label light">Después, diez minutos de preguntas</text>
+  <text x="68" y="382" class="sub light-sub">Valor, evidencia, riesgo, datos y continuidad. Plan B para la demo</text>
+</svg>

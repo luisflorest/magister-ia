@@ -1,0 +1,198 @@
+{
+  "heroArt": {
+    "file": "hero-defensa-portafolio.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "El prototipo, la evidencia y los riesgos se reúnen en una defensa de cinco láminas ante una persona del banco. El examen final y el portafolio completan el cierre, que revisa un evaluador externo."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.2": [
+      {
+        "type": "figure",
+        "file": "ruta-programa-s20",
+        "alt": "Cinco bloques de semanas llevan de los fundamentos al proyecto final. Debajo, los entregables de la semana 20 son la defensa, el examen final y el portafolio, evaluados con la rúbrica del programa.",
+        "caption": "El cierre reúne los cinco bloques en una defensa, un examen y un portafolio."
+      }
+    ],
+    "3.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"examen-final-s20\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-examen-final-s20-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Preguntas integradoras</span>\n  <h3 id=\"sim-examen-final-s20-title\">Examen final escrito</h3>\n  <p class=\"lab-prompt\">Elige la respuesta mejor sustentada en cada situación ficticia del Banco Andino. Lee también la explicación de las alternativas que descartes.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"examen-final-s20\",\"type\":\"escenarios-eleccion\",\"title\":\"Examen final escrito\",\"kicker\":\"Laboratorio interactivo · Preguntas integradoras\",\"prompt\":\"Elige la respuesta mejor sustentada en cada situación ficticia del Banco Andino. Lee también la explicación de las alternativas que descartes.\",\"scenarios\":[{\"id\":\"p1-cita\",\"title\":\"P1 · Cita sin respaldo\",\"prompt\":\"Un asistente de preguntas sobre fichas responde con un plazo y cita un documento que no menciona ese plazo. ¿Qué haces?\",\"options\":[{\"id\":\"ajustar-tono\",\"label\":\"Cambia las instrucciones para que suene más seguro\",\"explanation\":\"Un tono más firme no corrige una afirmación sin respaldo. Agrava el problema.\"},{\"id\":\"abstencion\",\"label\":\"Compara la afirmación con el fragmento citado y exige que el asistente se abstenga si la fuente no lo dice\",\"explanation\":\"Es la respuesta mejor sustentada: el control es el respaldo y la abstención cuando falta.\"},{\"id\":\"quitar-cita\",\"label\":\"Quita las citas para que no se note la diferencia\",\"explanation\":\"Ocultar la cita elimina la evidencia que permite revisar la respuesta.\"}],\"correct\":[\"abstencion\"]},{\"id\":\"p2-duplicado\",\"title\":\"P2 · Registro duplicado\",\"prompt\":\"Un flujo registró dos veces la misma solicitud ficticia después de un reintento. ¿Cómo lo investigas y lo evitas?\",\"options\":[{\"id\":\"historial-id\",\"label\":\"Revisa el historial de ejecuciones, usa un identificador del destino y diseña la escritura para que repetirla no duplique\",\"explanation\":\"Une automatización y diseño idempotente: se investiga con evidencia y se previene en el diseño.\"},{\"id\":\"quitar-reintento\",\"label\":\"Desactiva todos los reintentos para siempre\",\"explanation\":\"Elimina el síntoma, pero un error temporal ya no se recupera. El diseño debe tolerar el reintento.\"},{\"id\":\"borrar-manual\",\"label\":\"Borra el duplicado a mano cada semana\",\"explanation\":\"Es un parche manual que no corrige la causa.\"}],\"correct\":[\"historial-id\"]},{\"id\":\"p3-identidad\",\"title\":\"P3 · Identidad y permisos\",\"prompt\":\"Una persona sin acceso a una fuente conversa con un agente cuya conexión sí tiene acceso. ¿Cuál es el riesgo y cómo lo pruebas?\",\"options\":[{\"id\":\"solo-chat\",\"label\":\"No hay riesgo porque la persona solo conversa\",\"explanation\":\"La conexión puede entregar contenido que la persona no debería ver.\"},{\"id\":\"dos-perfiles\",\"label\":\"El agente puede revelar contenido que la persona no puede leer. Pruébalo con dos perfiles, uno autorizado y otro sin acceso\",\"explanation\":\"Distingue la identidad de quien conversa de la que lee, y lo verifica con evidencia.\"},{\"id\":\"mas-permisos\",\"label\":\"Dale a todos los perfiles el mismo acceso para evitar diferencias\",\"explanation\":\"Ampliar permisos aumenta el riesgo en lugar de controlarlo.\"}],\"correct\":[\"dos-perfiles\"]},{\"id\":\"p4-medicion\",\"title\":\"P4 · Medir el asistente\",\"prompt\":\"Una jefatura pide demostrar que el asistente funciona. ¿Qué presentas?\",\"options\":[{\"id\":\"casos-matriz\",\"label\":\"Diez casos con resultado esperado y observado, con los que fallaron y lo que aprendiste\",\"explanation\":\"La evidencia repetible y honesta sostiene la ejecución y permite mejorar.\"},{\"id\":\"opinion\",\"label\":\"La opinión de tres colegas que lo probaron\",\"explanation\":\"Una opinión sin casos ni resultados no se puede repetir ni revisar.\"},{\"id\":\"solo-exitos\",\"label\":\"Solo los casos que pasaron\",\"explanation\":\"Ocultar fallas debilita la credibilidad y el aprendizaje.\"}],\"correct\":[\"casos-matriz\"]},{\"id\":\"p5-costo\",\"title\":\"P5 · Costo del piloto\",\"prompt\":\"El costo por uso se duplicó con el mismo número de usuarios. ¿Qué hipótesis revisas primero?\",\"options\":[{\"id\":\"usuarios\",\"label\":\"Los usuarios se duplicaron sin avisar\",\"explanation\":\"El enunciado dice que el número de usuarios no cambió.\"},{\"id\":\"volumen-reintentos\",\"label\":\"El volumen de acciones, el tamaño de las entradas, el modelo elegido y los reintentos\",\"explanation\":\"Son las variables que cambian el costo por uso con los mismos usuarios.\"},{\"id\":\"ignorar\",\"label\":\"Es normal que suba y no se revisa\",\"explanation\":\"Un cambio así necesita explicación antes de fijar un presupuesto.\"}],\"correct\":[\"volumen-reintentos\"]},{\"id\":\"p6-datos-reales\",\"title\":\"P6 · Datos reales\",\"prompt\":\"Una colega pide probar tu prototipo con minutas reales desde su computador personal. ¿Qué respondes?\",\"options\":[{\"id\":\"aceptar\",\"label\":\"Aceptas si ella promete cuidar los archivos\",\"explanation\":\"La regla del programa no depende de promesas: no hay datos reales en herramientas personales.\"},{\"id\":\"negar-proponer\",\"label\":\"Lo rechazas, propones datos ficticios y derivas cualquier prueba real al entorno corporativo con autorización\",\"explanation\":\"Cumple la regla del programa y ofrece una alternativa útil.\"},{\"id\":\"anonimizar\",\"label\":\"Los pruebas después de borrarles los nombres\",\"explanation\":\"Quitar nombres no garantiza que dejen de ser datos del banco ni reemplaza la autorización.\"}],\"correct\":[\"negar-proponer\"]}]}</script>\n</section>\n",
+        "headingId": "sim-examen-final-s20-title",
+        "label": "Examen final escrito"
+      }
+    ],
+    "4.2": [
+      {
+        "type": "figure",
+        "file": "defensa-cinco-laminas-s20",
+        "alt": "Las cinco láminas de la defensa, con su tiempo: dolor, solución y demostración, evidencia, riesgos y camino de implementación. Cada una sostiene un criterio de la rúbrica.",
+        "caption": "Diez minutos de exposición, cinco ideas y un criterio por lámina."
+      }
+    ],
+    "5.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"defensa-s20\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-defensa-s20-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Valentina Soto pregunta</span>\n  <h3 id=\"sim-defensa-s20-title\">Preguntas de la defensa</h3>\n  <p class=\"lab-prompt\">Valentina Soto, jefatura ficticia del Banco Andino, escucha tu defensa. Elige la respuesta que más ayuda a tu evaluación y luego ensaya la tuya en voz alta.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"defensa-s20\",\"type\":\"escenarios-eleccion\",\"title\":\"Preguntas de la defensa\",\"kicker\":\"Laboratorio interactivo · Valentina Soto pregunta\",\"prompt\":\"Valentina Soto, jefatura ficticia del Banco Andino, escucha tu defensa. Elige la respuesta que más ayuda a tu evaluación y luego ensaya la tuya en voz alta.\",\"scenarios\":[{\"id\":\"d1-valor\",\"title\":\"D1 · Valor\",\"prompt\":\"¿Qué problema resuelve tu asistente y para quién?\",\"options\":[{\"id\":\"generico\",\"label\":\"Ayuda a que el trabajo sea más eficiente\",\"explanation\":\"Es una frase genérica, sin dolor ni beneficiario.\"},{\"id\":\"dolor-concreto\",\"label\":\"Las jefaturas pierden tiempo buscando cómo presentar una ficha. El asistente responde con la guía aprobada, y la métrica es la proporción de consultas respondidas con respaldo\",\"explanation\":\"Nombra el dolor, el beneficiario y la métrica.\"},{\"id\":\"tecnologia\",\"label\":\"Usa un modelo de lenguaje muy avanzado\",\"explanation\":\"Describe la tecnología y no el problema.\"}],\"correct\":[\"dolor-concreto\"]},{\"id\":\"d2-evidencia\",\"title\":\"D2 · Evidencia\",\"prompt\":\"¿Cómo sabes que funciona?\",\"options\":[{\"id\":\"lo-probe\",\"label\":\"Lo probé varias veces y respondió bien\",\"explanation\":\"Sin casos ni resultados, la afirmación no se puede revisar.\"},{\"id\":\"diez-casos\",\"label\":\"Pasaron ocho de diez casos. Fallaron una paráfrasis y una cancelación, y ya sé por qué\",\"explanation\":\"Muestra resultados observados, fallas y aprendizaje.\"},{\"id\":\"todo-pasa\",\"label\":\"Pasaron todos, no hay nada que mejorar\",\"explanation\":\"Un resultado perfecto sin casos límite hace dudar de la prueba.\"}],\"correct\":[\"diez-casos\"]},{\"id\":\"d3-riesgo\",\"title\":\"D3 · Riesgo\",\"prompt\":\"¿Qué pasa si el asistente se equivoca o alguien intenta engañarlo?\",\"options\":[{\"id\":\"seguro\",\"label\":\"Es seguro porque usa un modelo confiable\",\"explanation\":\"Una afirmación general no se puede verificar.\"},{\"id\":\"control-caso\",\"label\":\"Respondo solo con fuente citada y me abstengo si falta respaldo. Lo verifiqué en el caso E7. Falta probar los permisos reales, que confirma TI\",\"explanation\":\"Une riesgo, control, caso de prueba y pendiente con responsable.\"},{\"id\":\"no-aplica\",\"label\":\"Con datos ficticios no hay riesgos\",\"explanation\":\"Los riesgos del diseño existen aunque los datos sean ficticios.\"}],\"correct\":[\"control-caso\"]},{\"id\":\"d4-datos\",\"title\":\"D4 · Datos personales\",\"prompt\":\"¿Qué datos personales toca tu prototipo?\",\"options\":[{\"id\":\"ninguno\",\"label\":\"Ninguno, así que no hace falta revisar nada\",\"explanation\":\"Una versión real sí podría tocarlos. La pregunta busca ese análisis.\"},{\"id\":\"ficticios-real\",\"label\":\"Probé con datos ficticios. Una versión real tocaría datos de clientes, y su uso lo deben autorizar cumplimiento, seguridad y TI\",\"explanation\":\"Declara con qué se probó, qué cambiaría y quién autoriza.\"},{\"id\":\"cumple-ley\",\"label\":\"Cumple la Ley 21.719\",\"explanation\":\"No verificaste esa afirmación, y la ley entra en vigencia el 15-10-2027.\"}],\"correct\":[\"ficticios-real\"]},{\"id\":\"d5-no-se\",\"title\":\"D5 · No sé\",\"prompt\":\"¿Cuántas consultas al mes soportaría el servicio?\",\"options\":[{\"id\":\"inventar\",\"label\":\"Unas diez mil sin problema\",\"explanation\":\"Una cifra inventada daña la credibilidad.\"},{\"id\":\"no-medi\",\"label\":\"No lo medí. Lo mediría con una muestra de consultas revisadas y pediría a TI los límites del entorno\",\"explanation\":\"Reconoce el vacío, propone cómo medirlo y nombra a quien confirma.\"},{\"id\":\"evitar\",\"label\":\"Eso no corresponde a mi proyecto\",\"explanation\":\"Evadir la pregunta transmite desconocimiento.\"}],\"correct\":[\"no-medi\"]},{\"id\":\"d6-piloto\",\"title\":\"D6 · Continuidad\",\"prompt\":\"¿Qué haría falta para un piloto?\",\"options\":[{\"id\":\"todo\",\"label\":\"Reemplazar el proceso actual por completo\",\"explanation\":\"Es demasiado amplio para un primer paso.\"},{\"id\":\"piloto-acotado\",\"label\":\"Un piloto acotado con un grupo pequeño, la métrica de respuestas con respaldo, responsables de TI y cumplimiento, y criterios para decidir seguir\",\"explanation\":\"Propone un paso acotado con responsables y criterios.\"},{\"id\":\"nada\",\"label\":\"Nada, ya está listo\",\"explanation\":\"No está probado con datos ni permisos reales.\"}],\"correct\":[\"piloto-acotado\"]}]}</script>\n</section>\n",
+        "headingId": "sim-defensa-s20-title",
+        "label": "Preguntas de la defensa"
+      }
+    ],
+    "7.2": [
+      {
+        "type": "figure",
+        "file": "portafolio-higiene-s20",
+        "alt": "Una carpeta de portafolio pasa por una revisión con cuatro preguntas: datos reales, claves o tokens, nombres de personas y metadatos. Solo la versión limpia llega al evaluador externo.",
+        "caption": "Revisa la carpeta como un extraño antes de compartirla."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"portafolio-s20\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-portafolio-s20-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Antes de compartir</span>\n  <h3 id=\"sim-portafolio-s20-title\">Higiene del portafolio</h3>\n  <p class=\"lab-prompt\">Marca los elementos que debes corregir antes de compartir tu portafolio con el evaluador externo.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"portafolio-s20\",\"type\":\"clasificar-riesgos\",\"title\":\"Higiene del portafolio\",\"kicker\":\"Laboratorio interactivo · Antes de compartir\",\"prompt\":\"Marca los elementos que debes corregir antes de compartir tu portafolio con el evaluador externo.\",\"items\":[{\"id\":\"captura-correo\",\"label\":\"Una captura de pantalla con una dirección de correo real en la esquina.\",\"risk\":true,\"explanation\":\"Aunque no sea parte del ejercicio, es un dato personal. Recórtala o reemplázala.\"},{\"id\":\"minuta-ficticia\",\"label\":\"La minuta de prueba con nombres inventados.\",\"risk\":false,\"explanation\":\"Es un dato ficticio. Es el tipo de material que el portafolio debe contener.\"},{\"id\":\"token-flujo\",\"label\":\"La exportación de un flujo con una clave de acceso en un parámetro.\",\"risk\":true,\"explanation\":\"Las claves y los tokens no se comparten. Quítalos, revoca la clave y vuelve a exportar.\"},{\"id\":\"matriz-casos\",\"label\":\"La matriz de diez casos con salidas observadas y estados.\",\"risk\":false,\"explanation\":\"Es evidencia necesaria y no contiene datos reales.\"},{\"id\":\"metadatos-autor\",\"label\":\"Un documento con el nombre y el equipo del autor en las propiedades del archivo.\",\"risk\":true,\"explanation\":\"Los metadatos pueden revelar datos que no quieres compartir. Límpialos.\"},{\"id\":\"nota-evaluador\",\"label\":\"La nota del evaluador externo con la evidencia que citó.\",\"risk\":false,\"explanation\":\"Forma parte del portafolio según el programa.\"},{\"id\":\"export-chat-real\",\"label\":\"Una conversación con el tutor donde pegaste una minuta real del banco.\",\"risk\":true,\"explanation\":\"Nunca se usan datos reales del banco en herramientas personales. Elimina la conversación y avisa a quien corresponda.\"},{\"id\":\"plan-b\",\"label\":\"La grabación corta de la demostración, con datos ficticios.\",\"risk\":false,\"explanation\":\"Es el plan B y prueba el funcionamiento sin exponer datos.\"},{\"id\":\"url-interna\",\"label\":\"Una captura que muestra la dirección de un sistema interno del banco.\",\"risk\":true,\"explanation\":\"Revela información interna. Ocúltala o reemplázala por un ejemplo ficticio.\"},{\"id\":\"indice\",\"label\":\"Un índice breve que enlaza las veinte carpetas.\",\"risk\":false,\"explanation\":\"Ayuda a quien abre el portafolio por primera vez y no añade riesgo.\"}]}</script>\n</section>\n",
+        "headingId": "sim-portafolio-s20-title",
+        "label": "Higiene del portafolio"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "Los cinco deben estar listos. Los diez casos de prueba y la evidencia de que el prototipo funciona definen el máximo de la nota de ejecución, que sin evidencia no pasa de 4,0.",
+    "3": "Porque el programa evalúa si puedes explicar por qué funciona, sus límites y qué harías si falla. Una respuesta convincente sin razón ni evidencia equivale a repetir una definición.",
+    "4": "Reconoce la falla en una frase, muestra la captura o la grabación del plan B con datos ficticios y continúa con la evidencia de los diez casos. No improvises ni intentes reparar en vivo con datos reales.",
+    "5": "Mostrar el caso de prueba y el control. La afirmación general no se puede revisar. El caso con su resultado observado sí, y deja claro qué falta.",
+    "6": "Porque son vocabularios para ordenar riesgos, no certificados. Lo que sostiene la seguridad es el control que aplicaste, el caso de prueba que lo verifica y lo que declaras pendiente.",
+    "7": "Porque un modelo puede preferir sus propias salidas o su estilo y no tiene contexto independiente. El evaluador externo, con otra herramienta, sin contexto y con la rúbrica, reduce ese sesgo, aunque no lo elimina.",
+    "8": "La captura o grabación del plan B con fecha, la salida observada de cada caso y la versión del prototipo. La nota de ejecución depende de que el evaluador vea evidencia, no de tu descripción.",
+    "9": "Repetir sus diez casos cada cierto tiempo, comparar con los resultados guardados en el portafolio y registrar los cambios de herramienta, licencia o norma que afecten el diseño."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Cinco bloques",
+      "criteria": [
+        "Menciona control, datos y evidencia al hacer que un sistema trabaje por ti.",
+        "Aplica la pregunta a tu proyecto con un ejemplo concreto."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-2-2",
+      "label": "§2.2 La rúbrica",
+      "criteria": [
+        "Nombra dominio conceptual, ejecución, riesgo y aplicabilidad con sus pesos.",
+        "Recuerda que sin evidencia la ejecución no pasa de 4,0 y que se aprueba con 5,0."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-2-3",
+      "label": "§2.3 El proyecto final",
+      "criteria": [
+        "Lista prototipo, ficha pre-FUID, riesgos, diez casos y cinco láminas.",
+        "Distingue lo construido en la semana 19 de lo que se cierra ahora."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Qué mide el examen",
+      "criteria": [
+        "Explica por qué funciona algo, sus límites y qué harías ante un caso nuevo.",
+        "Reconoce que el formato exacto lo confirma el tutor."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-2",
+      "label": "§4.2 Cinco láminas",
+      "criteria": [
+        "Enumera dolor, solución, evidencia, riesgos y camino de implementación.",
+        "Asocia cada lámina con aplicabilidad, ejecución, gobierno o dominio."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 Demostración y plan B",
+      "criteria": [
+        "Reconoces la falla, muestras la captura y sigues con la evidencia.",
+        "No improvisas con datos reales."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-5-2",
+      "label": "§5.2 Cuando no sabes",
+      "criteria": [
+        "Dices qué no tienes y cómo lo conseguirías, o a qué área corresponde.",
+        "No inventas cifras ni afirmas cumplimiento de normas sin verificar."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-6-2",
+      "label": "§6.2 Riesgos y datos personales",
+      "criteria": [
+        "Riesgo, control, estado y pendiente, con un caso de prueba que lo respalde.",
+        "Cita OWASP o NIST como vocabulario, no como certificación."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-7-2",
+      "label": "§7.2 Higiene",
+      "criteria": [
+        "Datos reales, nombres, claves, tokens y metadatos.",
+        "Solo datos ficticios o públicos y nada interno del banco."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-7-3",
+      "label": "§7.3 Evaluación externa",
+      "criteria": [
+        "Sesgos de posición, longitud y autopreferencia documentados en la literatura.",
+        "Pide evidencia citada, contrasta si dudas y trata el resultado como segunda opinión."
+      ]
+    }
+  },
+  "verifiedDate": "09-12-2026",
+  "bibliographyIntro": "La semana 20 reutiliza lo que el programa ya fijó: la rúbrica, el proyecto final y los exámenes de bloque. Las fuentes externas sirven para sostener la defensa y para decidir qué estudiar después. Los cursos de Anthropic Academy están en inglés.",
+  "bibliographySourceSuffix": "Fuentes oficiales y primarias verificadas el 09-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-w20",
+    "title": "Verificación de la semana 20",
+    "dateLabel": "Verificación del 09-12-2026",
+    "paragraphs": [
+      {
+        "text": "La Ley 21.855 fijó el 15-10-2027 como fecha de vigencia de la Ley 21.719, según el artículo primero transitorio.",
+        "source": {
+          "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf",
+          "label": "Ley 21.855 en el Diario Oficial"
+        }
+      },
+      {
+        "text": "Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés.",
+        "source": {
+          "url": "https://anthropic.skilljar.com/claude-101",
+          "label": "Claude 101"
+        }
+      },
+      {
+        "text": "Microsoft Learn mantiene activas las certificaciones Azure AI Fundamentals y Power Platform Fundamentals, y la credencial práctica «Build an agent in Microsoft Copilot Studio».",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/",
+          "label": "Credencial de Copilot Studio"
+        }
+      }
+    ]
+  },
+  "visualJump": [
+    [
+      "sim-examen-final-s20-title",
+      "Examen final escrito"
+    ],
+    [
+      "sim-defensa-s20-title",
+      "Preguntas de la defensa"
+    ],
+    [
+      "sim-portafolio-s20-title",
+      "Higiene del portafolio"
+    ]
+  ]
+}

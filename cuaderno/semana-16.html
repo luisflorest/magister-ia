@@ -20,12 +20,13 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Power Automate como acción de un agente de Copilot Studio, gobierno de flujos y modelos locales en concepto">
-  <title>Acciones para agentes y gobierno de flujos · Magíster IA autodidacta</title>
+  <meta name="description" content="Empresa III · Power Automate II: conecta un agente a un flujo de agente, define el contrato, la confirmación y el manejo de errores en entorno de prueba">
+  <title>Copilot Studio · Agente con acción, contrato y gobierno de flujos · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="16">
+<body data-page="semana" data-week="16" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,36 +66,56 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 16 · Empresa III</span>
-    <h1>Acciones para agentes y gobierno de flujos</h1>
-    <p>Power Automate como acción de un agente de Copilot Studio, gobierno de flujos y modelos locales en concepto</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 45 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 16 · Empresa III</span>
+      <h1>Copilot Studio · Agente con acción, contrato y gobierno de flujos</h1>
+      <p>Empresa III · Power Automate II: conecta un agente a un flujo de agente, define el contrato, la confirmación y el manejo de errores en entorno de prueba</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 60 minutos de lectura</span>
+        <span class="hero-badge">09-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-16/hero-agente-accion.svg" alt="El agente de Banco Andino invoca un flujo de agente. El contrato declara entradas y salidas. La confirmación pide autorización antes de escribir. El flujo usa Try/Catch y responde con estado y folio. Todo se comprueba en el panel de prueba del entorno autorizado." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-s16">
+  <p><strong>Verificación del 09-12-2026</strong></p>
+  <p>Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent. <a href="https://www.microsoft.com/en-us/copilot/blog/copilot-studio/whats-new-in-copilot-studio-march-2025/">Anuncio oficial</a>.</p>
+  <p>Crear flujo de agente desde Tools &gt; Add tool &gt; Agent flow &gt; Create new; entradas y salidas con Add an input / Add an output. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Crear el flujo</a>.</p>
+  <p>Guía en español: Herramientas &gt; Añadir herramienta &gt; Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente. <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create">Guía en español</a>.</p>
+  <p>Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters">Tipos</a>.</p>
+  <p>Invocar flujo existente: Tools &gt; Add a tool &gt; Flow &gt; Add and configure; Details define nombre, descripción, intención y confirmación. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow">Invocar el flujo</a>.</p>
+  <p>Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details">Configuración</a>.</p>
+  <p>Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings &gt; Networking &gt; Asynchronous response = Off. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Contrato y duración</a>.</p>
+  <p>Respuesta asíncrona: Respond to the agent &gt; Settings &gt; Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Asíncrono</a>.</p>
+  <p>Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs">Contrato clásico</a>.</p>
+  <p>Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent. <a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a>.</p>
+  <p>Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002. <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes">Códigos web y clásico</a>.</p>
+  <p>Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow">Creación y conexiones</a>.</p>
+  <p>DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP. <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Políticas de datos</a>.</p>
+  <p>PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones. <a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations">Solicitudes y asignaciones</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">De responder a actuar</a>
-      <a href="#capitulo-3">Qué puede hacer solo el agente</a>
-      <a href="#capitulo-4">Gobierno de flujos y agentes</a>
-      <a href="#capitulo-5">Modelos locales, en concepto</a>
-      <a href="#capitulo-6">Preparación del examen del bloque 4</a>
-      <a href="#capitulo-7">Uso responsable desde esta semana</a>
-      <a href="#capitulo-8">Glosario</a>
+      <a href="#capitulo-2">Del agente que conversa al agente que actúa</a>
+      <a href="#capitulo-3">Límites, errores y respuestas controladas</a>
+      <a href="#capitulo-4">Gobierno de flujos y límites de la plataforma</a>
+      <a href="#capitulo-5">Seguridad de agentes con acciones y costos</a>
+      <a href="#capitulo-6">Modelos locales solo en concepto</a>
+      <a href="#capitulo-7">Laboratorio: agente que ejecuta una acción</a>
+      <a href="#capitulo-8">Avance del proyecto final</a>
+      <a href="#capitulo-9">Examen del bloque 4</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
       <a href="#esquema">Cómo se conecta</a>
-      <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
   </aside>
@@ -107,20 +128,36 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 8 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
     <p class="study-meta">Apunte de estudio: Empresa III · Empresa (semanas 14 a 16) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
 
-<p>Esta semana une las dos herramientas corporativas: el agente de Copilot Studio (semana 15) deja de solo responder y pasa a ejecutar acciones mediante flujos de Power Automate (semana 13). Es también el paso de &quot;lo hice funcionar&quot; a &quot;esto se puede operar en una organización&quot;: ciclo de vida, entornos e inventario. Cierra el bloque 4 con el avance del proyecto final.</p>
-<div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Conectar un flujo de Power Automate como herramienta de un agente de Copilot Studio, respetando sus requisitos.</li>
-<li>Decidir qué acciones puede ejecutar un agente sin confirmación y cuáles requieren aprobación humana.</li>
-<li>Explicar cómo se gobiernan flujos y agentes en una organización: soluciones, entornos, inventario y políticas.</li>
-<li>Explicar qué es un modelo local, cuándo tendría sentido y qué no resuelve.</li>
+
+<h3 id="capitulo-1-1">1.1 Qué cambia esta semana</h3>
+<p>En la semana 15 construiste un agente prototipo con conocimiento y un tema que prepara un resumen de reclamo. Ahora vas a extenderlo con una <strong>acción real</strong>: un flujo de agente que escribe en una lista de SharePoint y devuelve un folio. El contrato del flujo, la confirmación humana y el manejo de errores controlado son las piezas nuevas. El resultado es un <strong>agente que ejecuta una acción verificable en entorno de prueba</strong>. En la evaluación del bloque 4 (semana 16) deberás distinguir respuesta sustentada de acción ejecutada, justificar los controles del flujo y explicar la evidencia que mostrarías a un equipo de negocio.</p>
+<h3 id="capitulo-1-2">1.2 Reglas del curso y de las fuentes</h3>
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Para práctica laboral usa únicamente la cuenta y la licencia corporativa de Microsoft 365 con acceso a Copilot Studio confirmado, un entorno de prueba autorizado por el área de tecnologías de la información (TI) y datos ficticios. Pide a TI que confirme tus permisos y las fuentes habilitadas. Mantén el ejercicio dentro del panel de prueba.</li>
+<li>Copilot Studio no admite cuentas personales. Microsoft Learn documenta el acceso a la prueba con cuenta de trabajo o escuela y sujeto a la habilitación de la organización. La regla del curso para práctica laboral es usar la cuenta corporativa con aval de TI.</li>
+<li>Si te falta licencia, entorno o aval de TI, haz el equivalente en n8n y Claude con datos ficticios fuera del entorno laboral. Estudia la parte Microsoft en Microsoft Learn siguiendo la ruta mínima y entrega evidencia de esa variante.</li>
+<li>Expande las siglas la primera vez en cada capítulo: GA (disponibilidad general), DLP (prevención de pérdida de datos), PPR (solicitudes de Power Platform), RAG (recuperación aumentada por generación), HTTP (protocolo de transferencia de hipertexto), JSON (notación de objetos de JavaScript), SDK (kit de desarrollo de software), NPU (unidad de procesamiento neuronal), TOPS (trillones de operaciones por segundo), CMK (claves administradas por el cliente), BYO (trae tu propio modelo), AI (inteligencia artificial), MSRC (Centro de Respuesta de Seguridad de Microsoft), CVE (vulnerabilidades y exposiciones comunes), CVSS (sistema de puntuación de vulnerabilidades), CSAF (formato común de avisos de seguridad), BCN (Biblioteca del Congreso Nacional).</li>
 </ul></div>
-<p>Integra las semanas 8 (límites de agentes), 13 (Power Automate) y 15 (Copilot Studio).</p>
+<p>Los nombres en negrita que corresponden a botones o nodos provienen de las guías en inglés. Los rótulos de la interfaz en español están <strong>sin verificar</strong>. Tu pantalla puede variar por el motor del agente, el despliegue y las políticas del entorno. La fecha de verificación documental es el 09-12-2026 (hechos al 08-12-2026). <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions">Acceso y licencias</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Guía del agente estándar</a></p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w16-1">Tabla 1. Resultado y evidencia de la semana 16</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Declarar el contrato del flujo (entradas y salidas)</th><td>El flujo usa When an agent calls the flow y Respond to the agent con tipos Text/Number/Boolean.</td></tr>
+      <tr><th scope="row">Invocar el flujo desde el agente con confirmación</th><td>El chat pide autorización antes de escribir; el rechazo no genera fila.</td></tr>
+      <tr><th scope="row">Responder en 100 segundos síncronos o modo asíncrono</th><td>Settings &gt; Networking &gt; Asynchronous response configurado; prueba de tiempo y rama Catch.</td></tr>
+      <tr><th scope="row">Manejo de errores controlado con Try/Catch</th><td>Scope Try para la escritura, Scope Catch con Run after en falla y expiración; ambas rutas devuelven estado, mensaje y folio.</td></tr>
+      <tr><th scope="row">Gobierno: DLP, identidad, cuotas, solución</th><td>Checklist de gobierno completado con TI; referencias de conexión y variables de entorno.</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -129,29 +166,54 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. De responder a actuar</h2>
+  <h2>2. Del agente que conversa al agente que actúa</h2>
 
-<p>Un agente que solo responde puede equivocarse en lo que dice; un agente que actúa puede equivocarse en lo que hace. La diferencia de riesgo es grande, y por eso esta semana se diseña con cuidado qué puede ejecutar el agente.</p>
-<p>En Copilot Studio, una acción se implementa como un <strong>flujo de agente</strong>: un flujo de Power Automate que el agente llama como herramienta, le pasa datos y recibe una respuesta.</p>
-<h3 id="capitulo-2-1">2.1 Requisitos del flujo</h3>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-1">
-  <table style="--label-2:&#39;Por qué&#39;;">
-    <caption id="tbl-w16-1">Tabla 1. Para que un flujo funcione como herramienta del agente</caption>
-    <thead><tr><th scope="col">Requisito</th><th scope="col">Por qué</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Disparador &quot;When an agent calls the flow&quot;</th><td>Define qué datos recibe del agente</td></tr>
-      <tr><th scope="row">Acción &quot;Respond to the agent&quot; con respuesta sincrónica</th><td>Devuelve el resultado en la misma conversación</td></tr>
-      <tr><th scope="row">Responder en menos de 100 segundos</th><td>Es el límite por acción; lo que tarde más debe rediseñarse</td></tr>
-      <tr><th scope="row">Estar publicado</th><td>Solo los flujos publicados se pueden agregar</td></tr>
-    </tbody>
-  </table>
-</div>
-<p class="study-caption">Fuente: Microsoft Learn, Add an agent flow as a tool to an agent (actualizado el 30-06-2026).</p>
-<p>El flujo se puede agregar <strong>a nivel de agente</strong>, para que el orquestador decida cuándo usarlo según su descripción, o <strong>dentro de un tema</strong>, para que solo se ejecute en ese paso de la conversación. Lo segundo es más predecible y conviene para acciones sensibles.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un flujo que consulta tres listas de SharePoint y genera un PDF tarda unos dos minutos. ¿Qué pasa si lo conectas como acción del agente y cómo lo rediseñarías?</p></div>
-</details>
+
+<h3 id="capitulo-2-1">2.1 Contrato del flujo</h3>
+<p>Un <strong>flujo de agente</strong> (agent flow) es un flujo de nube de Power Automate diseñado para ser invocado por un agente de Copilot Studio. La plantilla estándar trae dos nodos obligatorios:</p>
+<ul>
+<li><strong>When an agent calls the flow</strong> (Cuando un agente llama al flujo): desencadenador que recibe las entradas declaradas con <strong>Add an input</strong>.</li>
+<li><strong>Respond to the agent</strong> (Responder al agente): acción de retorno que devuelve las salidas declaradas con <strong>Add an output</strong>.</li>
+</ul>
+<p>En la experiencia estándar, la ruta es <strong>Tools &gt; Add tool &gt; Agent flow &gt; Create new</strong>. En español, <strong>Herramientas &gt; Añadir herramienta &gt; Flujo de agente &gt; Crear nuevo</strong>. Tras definir entradas y salidas, se publica con <strong>Publish</strong> (<strong>Publicar</strong>). <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Crear el flujo</a> · <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create">Guía en español</a></p>
+<p>### Tipos y cantidad</p>
+<p>La capacitación oficial de la experiencia clásica admite <strong>Number</strong>, <strong>String</strong> y <strong>Boolean</strong> tanto de entrada como de salida. La cadena se elige como <strong>Text</strong> en el ejemplo oficial del desencadenador. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters">Tipos</a> Si necesitas pasar una fecha o una lista, conviértela a texto con un formato acordado y valida el contenido en el flujo. Microsoft indica que el agente puede enviar variables sin un tope de cantidad declarado en ese contrato. Si necesitas un número máximo de parámetros de salida, <strong>sin dato</strong> en las guías revisadas. El máximo de datos recibidos sí está publicado en la misma capacitación, en la sección 3. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs">Cantidad</a></p>
+<p>### Flujo existente</p>
+<p>Para usar un flujo ya publicado, ve a <strong>Tools &gt; Add a tool &gt; Flow</strong>, elige el flujo y selecciona <strong>Add and configure</strong>. En español, <strong>Herramientas &gt; Agregar una herramienta &gt; Flujo &gt; Agregar y configurar</strong>. En <strong>Details</strong>, el nombre, la descripción, la intención, la conversación y las entradas y salidas ayudan al agente a decidir cuándo usarlo. <strong>Allow agent to decide dynamically when to use the tool</strong> permite la selección automática con orquestación generativa. Desactívalo si quieres llamar la herramienta desde un <strong>Topic</strong> en un punto definido. Guarda con <strong>Save</strong> (<strong>Guardar</strong>). <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow">Invocar el flujo</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Configuración</a></p>
+<p>### Devolver datos y mostrarlos</p>
+<p>Cada <strong>Respond to the agent</strong> debe devolver el mismo conjunto de salidas cuando hay varias ramas. En la herramienta, <strong>Completion &gt; After running &gt; Send specific response</strong> permite insertar las variables que quieres mostrar literalmente. En español, <strong>Finalización &gt; Enviar respuesta específica</strong>. Una respuesta generativa puede reformularlas. Si cambias nombres o tipos, publica el flujo y actualiza sus enlaces de entrada/salida en el agente. Si persiste `BindingKeyNotFoundError`, quita el flujo de las herramientas y agrégalo de nuevo. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-modify-use-with-agent#add-the-agent-trigger-and-response-action">Ramas</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#completion">Finalización</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes#bindingkeynotfounderror">Errores de enlace</a></p>
+<p>### Experiencia Microsoft Copilot (vista previa)</p>
+<p>La ruta documentada es <strong>Build &gt; Tools &gt; Add &gt; Workflow</strong>, seguida de <strong>Save</strong> y <strong>Publish</strong>, con los mismos dos nodos. La guía en español muestra <strong>Compilar</strong>, <strong>Herramientas</strong>, <strong>Añadir</strong>, <strong>Flujo de trabajo</strong>, <strong>Publicar</strong> y <strong>Vista previa</strong>. Su encabezado usa una marca anterior que difiere de la referencia en inglés. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow">Guía Microsoft Copilot</a> · <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/agents-experience/tools-add-workflow">Rótulos en español</a></p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="El agente envía entradas al flujo a través de When an agent calls the flow. El flujo procesa en Try/Catch y devuelve salidas con Respond to the agent. El contrato fija nombres, tipos y cardinalidad.">
+  <img src="assets/semana-16/contrato-agente-flujo.svg" alt="El agente envía entradas al flujo a través de When an agent calls the flow. El flujo procesa en Try/Catch y devuelve salidas con Respond to the agent. El contrato fija nombres, tipos y cardinalidad." loading="lazy" decoding="async">
+  <figcaption>Contrato del flujo de agente: entradas declaradas en el desencadenador, salidas en la respuesta. El agente decide cuándo invocar según la descripción de la herramienta.</figcaption>
+</figure>
+<h3 id="capitulo-2-2">2.2 Confirmación antes de escribir</h3>
+<p>En estándar, abre la herramienta en <strong>Tools &gt; Details</strong> y establece <strong>Ask the end user before running</strong> en <strong>Yes</strong>. En Learn en español figura <strong>Pregunta al usuario final antes de ejecutar</strong>. La opción parte en <strong>No</strong>. En el chat, la persona recibe una solicitud de confirmación antes de ejecutar. El módulo clásico documenta que puedes definir el mensaje como texto o tarjeta adaptativa. Microsoft recomienda activar la confirmación en ámbitos sensibles o regulados y al hacer cambios en nombre de la persona. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details">Configuración</a> · <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/add-tools-custom-agent">Rótulo en español</a></p>
+<p>Para el taller, muestra qué se creará y en qué lista, y prueba el rechazo antes de verificar que se mantuvo la cantidad de filas. Pedir un campo faltante, confirmar la escritura e iniciar sesión en el conector son pasos distintos. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#details">Capacitación clásica</a></p>
+<h3 id="capitulo-2-3">2.3 Identidad que escribe en SharePoint</h3>
+<p>Cada conector actúa con los permisos de la conexión que usa. En un agente autenticado y un canal compatible, Microsoft documenta credenciales de la persona que llama desde orquestación generativa o un tema. En Power Automate, abre <strong>Run only users &gt; Edit &gt; Manage run-only permissions</strong> y elige para cada conexión <strong>Provided by run-only user</strong> o una conexión ya definida en el flujo. La conexión fija usa los permisos de su cuenta, que puede ser la de quien creó el flujo. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow">Creación y conexiones</a> · <a href="https://learn.microsoft.com/en-us/power-automate/create-team-flows#share-a-cloud-flow-with-run-only-permissions">Permisos de solo ejecución</a></p>
+<p>La guía general distingue <strong>User authentication</strong> de <strong>Agent author authentication</strong>. Recomienda la primera cuando hay que restringir el acceso por persona o actuar en su nombre, y reserva la segunda para acceso implícito o usos de bajo riesgo. Si falta una conexión válida, el chat muestra una tarjeta con <strong>Connect</strong> y, al completarla, reintenta la herramienta. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication">Autenticación</a> · <a href="https://learn.microsoft.com/en-us/power-automate/create-team-flows#can-another-user-use-a-connection-provided-by-the-run-only-user">Conexión incorporada</a></p>
+<p>Una conexión fija con acceso de escritura puede crear una fila que la persona del chat no podría crear directamente. La confirmación registra su intención y los permisos efectivos siguen dependiendo de la conexión al servicio. Valida por separado la identidad del chat y la credencial del flujo en la semana 16.</p>
+<ol>
+<li>En el entorno aprobado, crea el flujo `Registrar iniciativa de prueba` con <strong>Tools &gt; Add tool &gt; Agent flow</strong>. Declara `codigo`, `titulo` y `detalle` como <strong>Text</strong>. Publica.</li>
+<li>Agrega el flujo al agente. En <strong>Details</strong>, describe que crea solicitudes ficticias y debe pedir el dato faltante. Activa <strong>Ask the end user before running</strong>.</li>
+<li>En <strong>Inputs</strong>, usa <strong>Dynamically fill with AI</strong>. En <strong>Completion</strong>, <strong>Send specific response</strong> con `estado`, `mensaje` y `folio`.</li>
+<li>Prueba en <strong>Test your agent</strong>:<ul>
+<li>Caso feliz: pide `lab-alfa`, «Mejorar avisos», «Prueba equipo». Confirma. Verifica fila y folio.</li>
+<li>Dato faltante: omite `detalle`. El agente debe pedirlo antes de invocar.</li>
+<li>Rechazo: entrega los tres datos y rechaza la confirmación. No debe aparecer fila.</li>
+</ul></li>
+<li>Revisa en Power Automate <strong>Run history</strong> la ejecución, entradas, salidas y el ID de la fila creada.</li>
+<li>Pregunta de control: ¿qué pasa si la conexión del flujo usa una cuenta con más permisos que la persona del chat?</li>
+</ol>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="acciones-contrato-s16" data-engine="escenarios-eleccion" aria-labelledby="sim-acciones-contrato-s16-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Contrato agente-flujo</span>
+  <h3 id="sim-acciones-contrato-s16-title">Componentes del contrato agente-flujo</h3>
+  <p class="lab-prompt">Clasifica cada pieza del flujo ficticio de Banco Andino. Distingue el disparador, las entradas, los pasos, la respuesta, la confirmación y la identidad.</p>
+  <script type="application/json" data-lab-data>{"id":"acciones-contrato-s16","type":"escenarios-eleccion","title":"Componentes del contrato agente-flujo","kicker":"Laboratorio interactivo · Contrato agente-flujo","prompt":"Clasifica cada pieza del flujo ficticio de Banco Andino. Distingue el disparador, las entradas, los pasos, la respuesta, la confirmación y la identidad.","scenarios":[{"id":"disparador","title":"El flujo se inicia","prompt":"La plantilla declara «When an agent calls the flow» como primer nodo del flujo.","options":[{"id":"disparador","label":"Disparador","explanation":"Ese nodo es el desencadenador que recibe la llamada del agente y define qué entradas llegan al flujo."},{"id":"paso","label":"Paso del flujo","explanation":"Un paso ejecuta una acción dentro del flujo. El primer nodo que inicia la ejecución es el disparador."},{"id":"salida","label":"Salida","explanation":"Las salidas se declaran en la acción de respuesta, no en el nodo que inicia el flujo."}],"correct":["disparador"]},{"id":"entradas","title":"Datos que llegan","prompt":"Se agregan codigo, titulo y detalle como Text con «Add an input» en el desencadenador.","options":[{"id":"entradas","label":"Parámetros de entrada","explanation":"Cada valor agregado al desencadenador es una entrada que el agente debe completar antes de invocar el flujo."},{"id":"responder","label":"Respond to the agent","explanation":"La acción de respuesta devuelve valores al agente. No declara los datos que recibe el flujo."},{"id":"identidad","label":"Identidad","explanation":"La identidad corresponde a la conexión que usa cada conector, no a la declaración de entradas."}],"correct":["entradas"]},{"id":"pasos","title":"Validación interna","prompt":"Una Condition revisa que los tres campos vengan con valor antes de tocar SharePoint.","options":[{"id":"disparador","label":"Disparador","explanation":"El disparador solo inicia la ejecución y recibe las entradas. La comparación ocurre después."},{"id":"pasos","label":"Pasos del flujo","explanation":"La condición y la escritura son pasos que el flujo ejecuta en orden después de recibir la llamada."},{"id":"salida","label":"Salida","explanation":"Las salidas son valores declarados para devolver al agente. La validación es trabajo interno del flujo."}],"correct":["pasos"]},{"id":"responder","title":"Retorno al agente","prompt":"La acción «Respond to the agent» entrega estado, mensaje y folio antes del plazo síncrono de 100 segundos.","options":[{"id":"entradas","label":"Parámetros de entrada","explanation":"Las entradas viajan del agente al flujo. Aquí el flujo está devolviendo valores al agente."},{"id":"responder","label":"Respond to the agent","explanation":"Es la acción de retorno del flujo. Debe llegar dentro del plazo de 100 segundos y con «Asynchronous response = Off»."},{"id":"salida","label":"Salida","explanation":"Estado, mensaje y folio son las salidas declaradas; la acción que las devuelve es Respond to the agent."}],"correct":["responder"]},{"id":"salida","title":"Qué devuelve","prompt":"El contrato fija estado, mensaje y folio como texto en todas las ramas del flujo.","options":[{"id":"salida","label":"Salida","explanation":"Esos tres valores son las salidas declaradas. Cada rama, incluida la de error, debe devolverlos con el mismo nombre y tipo."},{"id":"confirmacion","label":"Confirmación humana","explanation":"La confirmación pide aprobación antes de ejecutar. No define los valores que el flujo devuelve."},{"id":"pasos","label":"Pasos del flujo","explanation":"Los pasos producen los valores. La declaración de lo que se devuelve al agente es la salida."}],"correct":["salida"]},{"id":"confirmacion","title":"Antes de escribir","prompt":"En Details se activa «Ask the end user before running» para que la persona confirme la escritura.","options":[{"id":"confirmacion","label":"Confirmación humana","explanation":"La opción parte en No y pide aceptación antes de ejecutar. Se recomienda en ámbitos sensibles o regulados."},{"id":"identidad","label":"Identidad","explanation":"La identidad define permisos efectivos sobre el recurso. No reemplaza la confirmación de la persona."},{"id":"disparador","label":"Disparador","explanation":"El disparador inicia el flujo cuando el agente lo invoca, ya sea tras una confirmación o sin ella."}],"correct":["confirmacion"]},{"id":"identidad","title":"Quién escribe","prompt":"La conexión de SharePoint define los permisos con los que se crea la fila en la lista de prueba.","options":[{"id":"identidad","label":"Identidad de la conexión","explanation":"Cada conector actúa con los permisos de su conexión. Una conexión fija puede escribir más de lo que la persona del chat podría."},{"id":"salida","label":"Salida","explanation":"El folio devuelto no otorga permisos. La escritura depende de la conexión usada por el conector."},{"id":"pasos","label":"Pasos del flujo","explanation":"La acción Create item es un paso, pero el permiso efectivo lo determina la identidad de la conexión."}],"correct":["identidad"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -160,27 +222,66 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. Qué puede hacer solo el agente</h2>
+  <h2>3. Límites, errores y respuestas controladas</h2>
 
-<p>La guía de OpenAI (semana 5) y los riesgos de OWASP para agentes (semana 8) coinciden: las acciones de alto impacto, irreversibles o sensibles requieren intervención humana. Una forma práctica de decidir:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-2">
-  <table style="--label-2:&#39;Ejemplo en un agente de demanda&#39;;--label-3:&#39;Diseño&#39;;">
-    <caption id="tbl-w16-2">Tabla 2. Matriz de autonomía</caption>
-    <thead><tr><th scope="col">Tipo de acción</th><th scope="col">Ejemplo en un agente de demanda</th><th scope="col">Diseño</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Leer información</th><td>Consultar el estado de una ficha</td><td>Automática, con los permisos del usuario</td></tr>
-      <tr><th scope="row">Registrar sin efectos externos</th><td>Guardar una consulta en una lista</td><td>Automática, con registro</td></tr>
-      <tr><th scope="row">Comunicar a otras personas</th><td>Avisar a la jefatura que una ficha está lista</td><td>Con confirmación del usuario en la conversación</td></tr>
-      <tr><th scope="row">Decidir o comprometer</th><td>Aprobar un V°B° o cambiar una prioridad</td><td>Nunca el agente: aprobación humana en Power Automate (semana 13)</td></tr>
-      <tr><th scope="row">Borrar o modificar en bloque</th><td>Cerrar todas las fichas vencidas</td><td>No se ofrece como acción del agente</td></tr>
-    </tbody>
-  </table>
-</div>
-<div class="study-note"><p><strong>TU ERROR RECURRENTE, OTRA VEZ</strong></p><p>&quot;No apruebes fichas&quot; escrito en las instrucciones del agente no es un control. El control es que el agente no tenga ninguna herramienta capaz de aprobar, y que la aprobación real pase por una acción de Power Automate que solo una persona puede completar.</p></div>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Clasifica en la matriz: enviar un resumen semanal a la mesa de demanda, adjuntar un documento a una ficha y marcar una ficha como devuelta.</p></div>
-</details>
+
+<h3 id="capitulo-3-1">3.1 Tiempo de espera síncrono: 100 segundos</h3>
+<p>El tiempo de espera de la acción del agente es de <strong>100 segundos</strong> hasta <strong>Respond to the agent</strong>. Configura <strong>Settings &gt; Networking &gt; Asynchronous response = Off</strong>. Si la respuesta sobrepasa ese tiempo, Copilot Studio documenta `FlowActionTimedOut`. Microsoft permite poner trabajo adicional después de <strong>Respond to the agent</strong>, dentro del máximo de <strong>30 días</strong> de duración total del flujo. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Contrato y duración</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes#flowactiontimedout">Error de tiempo</a></p>
+<p>Existe una contradicción documentada: la guía asíncrona habla de «dos minutos» y Power Automate publica 120 segundos para solicitudes HTTP. Para enseñar el contrato síncrono del agente usa 100 segundos, que es el umbral específico. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">100 frente a 120 segundos</a> · <a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config#timeout">Límites HTTP</a></p>
+<h3 id="capitulo-3-2">3.2 Respuesta asíncrona</h3>
+<p>En entornos con la infraestructura nueva, activa <strong>Respond to the agent &gt; Settings &gt; Asynchronous response</strong> (<strong>Responder al agente &gt; Configuración &gt; Respuesta asincrónica</strong>). El flujo continúa y devuelve una respuesta cuando termina. Si la persona escribe mientras tanto, el agente atiende la solicitud más reciente y el flujo sigue ejecutándose. Microsoft documenta el retorno para <strong>Teams</strong>. Microsoft Copilot y telefonía figuran sin soporte de devolución, y los demás canales no se probaron formalmente. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Asíncrono</a> · <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/flow-asynchronous-response">Asíncrono en español</a></p>
+<p>En un entorno habilitado, quitar la acción de respuesta permite contestar al iniciarse el flujo. En entornos sin soporte asíncrono, Microsoft advierte que puede llegar un aviso de flujo completado mientras sigue en segundo plano. Trata el acuse de inicio o el aviso temprano como un estado pendiente de verificar. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#may-2026">Novedades</a></p>
+<p>Otra contradicción: las guías estándar piden <strong>Asynchronous response = Off</strong> y <strong>Respond to the agent</strong> para registrar la herramienta. La guía asíncrona admite <strong>On</strong> y también quitar el nodo para una respuesta inmediata en infraestructura habilitada. La documentación no aclara si un flujo nuevo sin ese nodo aparece en el mismo selector estándar en todos los entornos. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent">Respuesta síncrona obligatoria frente a excepciones</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Excepciones</a></p>
+<h3 id="capitulo-3-3">3.3 Cuotas y concurrencia</h3>
+<ul>
+<li><strong>Contrato clásico</strong>: 1 MB (megabytes) máximo recibido por el agente desde el flujo en una acción. El contrato no fija tope de cantidad de variables ni de volumen enviado agente→flujo. En el uso real también aplican la ventana de contexto del modelo y los límites de cada servicio. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs">Contrato clásico</a></li>
+<li><strong>Cuotas del agente</strong>: pago por uso figura con <strong>100 solicitudes por minuto y 2.000 por hora</strong>. Suscripción estándar: <strong>250.000 por tenant cada 24 horas</strong> para flujos de Power Automate llamados por agentes. Opción Teams: <strong>6.000 cada 24 horas</strong>. SharePoint: <strong>600 llamadas por conexión cada 60 segundos</strong>. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas">Cuotas del agente</a> · <a href="https://learn.microsoft.com/en-us/connectors/sharepointonline/#throttling-limits">SharePoint</a></li>
+<li><strong>Concurrencia</strong>: <strong>Concurrency Control</strong> en el desencadenador parte desactivado. Al activarlo admite <strong>1 a 100</strong> ejecuciones simultáneas, <strong>25</strong> por defecto, con cola de <strong>10 más el grado de paralelismo</strong>. La tabla de concurrencia de flujos de nube no demuestra un tope dedicado al desencadenador de agente. <a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config#concurrency-looping-and-debatching-limits">Concurrencia</a></li>
+<li><strong>Express mode</strong> (vista previa): máximo <strong>dos minutos</strong> y respuesta de conector en una acción hasta <strong>64 KB (kilobytes)</strong>. Requiere infraestructura nueva. El taller usa el modo estándar sin Express. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode#limitations-at-flow-runtime">Express mode</a></li>
+</ul>
+<h3 id="capitulo-3-4">3.4 Qué falla y cómo responder desde Catch</h3>
+<p>### Falla sin respuesta controlada</p>
+<p>La persona ve un error en el chat. Quien configura el agente obtiene código y contexto en <strong>Test your agent</strong>. Microsoft documenta:</p>
+<ul>
+<li>`FlowActionBadGateway`: Power Automate devuelve 502 (falla acción interna o flujo termina antes de responder).</li>
+<li>`FlowActionException`: casos sin la salida esperada.</li>
+<li>`FlowActionBadRequest`: entradas faltantes o incompatibles.</li>
+<li>`3002`: solicitud rechazada que podría haber excedido dos minutos.</li>
+<li>`3000`: activar respuesta asíncrona en escenario incompatible. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow#troubleshoot-your-agent">Mensaje en conversación</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes">Códigos web y clásico</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-modify-use-with-agent#ensure-response-action-is-set-to-return-in-real-time">3000</a></li>
+</ul>
+<p>### Falla controlada con Try/Catch</p>
+<p>Usa dos controles <strong>Scope</strong> (<strong>Ámbito</strong>). Pon la escritura en `Try`. En `Catch`, abre <strong>Settings &gt; Run after</strong> (<strong>Configuración &gt; Ejecutar después</strong>) y selecciona falla y expiración de `Try`. Microsoft pide que todas las rutas pertinentes, incluida la de error, lleguen a la acción que devuelve valores. <a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a> · <a href="https://learn.microsoft.com/es-es/power-automate/guidance/coding-guidelines/error-handling">Etiquetas en español</a></p>
+<p>Pon un <strong>Respond to the agent</strong> en el camino de éxito de `Try` y otro desde la rama de `Catch`. Conserva los mismos nombres y tipos, y emite una sola respuesta por ejecución. Devuelve un mensaje sencillo y deja el error técnico en el historial. Si vence el plazo del agente antes de llegar a la respuesta, revisa por separado el historial y la lista para saber si hubo escritura antes de reintentar. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-modify-use-with-agent#add-the-agent-trigger-and-response-action">Salidas comunes</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes#flowactionbadgateway">Ruta de retorno ante 502</a></p>
+<p>### Dónde mirar</p>
+<ul>
+<li>En Power Automate: <strong>My flows &gt; [flujo] &gt; run history</strong>, abre la ejecución por fecha, expande el paso que falló y lee error, entradas y salidas.</li>
+<li>En estándar con orquestación generativa: <strong>Test your agent &gt; … &gt; Show activity map when testing</strong> muestra la herramienta elegida, parámetros y posibles errores. Usa <strong>Activity</strong> para revisar sesiones registradas.</li>
+<li>En Microsoft Copilot: <strong>Preview</strong> y <em>activity trace</em> del agente. El panel <strong>Activity</strong> del diseñador del workflow permite filtrar por <strong>Failed</strong> y abrir la ejecución. <a href="https://learn.microsoft.com/en-us/power-automate/fix-flow-failures#identify-the-error">Historial de nube</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity">Mapa estándar</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow#test-the-workflow-in-the-agent">Traza Microsoft Copilot</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer#select-past-runs">Historial Microsoft Copilot</a></li>
+</ul>
+<ol>
+<li>En el flujo `Registrar iniciativa de prueba`, envuelve <strong>Create item</strong> en un <strong>Scope</strong> llamado `Try`.</li>
+<li>Agrega un <strong>Scope</strong> llamado `Catch`. En <strong>Settings &gt; Run after</strong>, marca <strong>has failed</strong> y <strong>has timed out</strong> de `Try`.</li>
+<li>En `Try` (éxito): <strong>Respond to the agent</strong> con `estado = creado`, `mensaje = Iniciativa registrada en prueba.`, `folio = ID del elemento (texto)`.</li>
+<li>En `Catch` (error): <strong>Respond to the agent</strong> con `estado = error`, `mensaje = No pude confirmar el registro. Revisa la lista de prueba antes de reintentar.`, `folio = sin dato`.</li>
+<li>Publica el flujo y actualiza la herramienta en el agente.</li>
+<li>Pruebas en <strong>Test your agent</strong>:<ul>
+<li>Caso feliz: confirma y verifica folio = ID de la fila.</li>
+<li>Falla por duplicado: registra `lab-alfa` de nuevo. SharePoint rechaza. Verifica que el chat muestra el mensaje de `Catch`, folio `sin dato` y solo una fila en la lista.</li>
+<li>Tiempo: añade un <strong>Delay</strong> de 110 segundos en `Try` antes de Create item (solo para prueba). Verifica `FlowActionTimedOut` y que `Catch` responde.</li>
+</ul></li>
+<li>Pregunta de control: si el agente muestra error y no hay folio, ¿cómo sabes si el flujo alcanzó a escribir antes del timeout?</li>
+</ol>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="El flujo recibe entradas en When an agent calls the flow. Un Scope Try encierra Create item de SharePoint. Si Try falla o expira, Scope Catch con Run after en falla y expiración ejecuta Respond to the agent con estado=error, mensaje controlado y folio=sin dato. Try exitoso responde con estado=creado, mensaje de registro y folio=ID.">
+  <img src="assets/semana-16/try-catch-agente.svg" alt="El flujo recibe entradas en When an agent calls the flow. Un Scope Try encierra Create item de SharePoint. Si Try falla o expira, Scope Catch con Run after en falla y expiración ejecuta Respond to the agent con estado=error, mensaje controlado y folio=sin dato. Try exitoso responde con estado=creado, mensaje de registro y folio=ID." loading="lazy" decoding="async">
+  <figcaption>Patrón Try/Catch en flujo de agente: ambas rutas convergen en Respond to the agent con el mismo conjunto de salidas.</figcaption>
+</figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="errores-agente-flujo-s16" data-engine="escenarios-eleccion" aria-labelledby="sim-errores-agente-flujo-s16-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Errores del agente en flujo</span>
+  <h3 id="sim-errores-agente-flujo-s16-title">Diagnóstico y respuesta controlada</h3>
+  <p class="lab-prompt">Ante cada falla del flujo ficticio de Banco Andino, elige el diagnóstico y la respuesta controlada. Usa 100 segundos como plazo síncrono y no inventes cifras.</p>
+  <script type="application/json" data-lab-data>{"id":"errores-agente-flujo-s16","type":"escenarios-eleccion","title":"Diagnóstico y respuesta controlada","kicker":"Laboratorio interactivo · Errores del agente en flujo","prompt":"Ante cada falla del flujo ficticio de Banco Andino, elige el diagnóstico y la respuesta controlada. Usa 100 segundos como plazo síncrono y no inventes cifras.","scenarios":[{"id":"plazo-sincrono","title":"El flujo se demora","prompt":"Una escritura tarda más de 100 segundos antes de llegar a «Respond to the agent» y el chat muestra un error.","options":[{"id":"timeout","label":"FlowActionTimedOut: la respuesta no llegó dentro de 100 s","explanation":"El plazo de la acción del agente es de 100 s hasta Respond to the agent. Deja el trabajo largo después de la respuesta, dentro de los 30 días de duración, y revisa el historial antes de reintentar."},{"id":"bad-request","label":"FlowActionBadRequest: faltó un campo de entrada","explanation":"El caso describe una demora, no una entrada ausente. BadRequest corresponde a entradas faltantes o incompatibles."},{"id":"dlp","label":"Un bloqueo de DLP suspendió el flujo","explanation":"Un bloqueo de política aparece como error de política o flujo suspendido, no como una respuesta que llega tarde."}],"correct":["timeout"]},{"id":"dato-faltante","title":"Falta el detalle","prompt":"El agente invoca el flujo con codigo y titulo, pero el detalle llega vacío.","options":[{"id":"bad-request","label":"FlowActionBadRequest: una entrada obligatoria viene vacía","explanation":"La condición del flujo debe devolver falta_dato, identificar el campo y no llamar a SharePoint. El agente pide el dato antes de confirmar."},{"id":"timeout","label":"FlowActionTimedOut: el flujo no respondió en 100 s","explanation":"El problema es un dato ausente, no el tiempo de respuesta."},{"id":"bad-gateway","label":"FlowActionBadGateway: una acción interna falló","explanation":"BadGateway corresponde a un 502 o a un flujo que termina antes de responder, no a una entrada vacía."}],"correct":["bad-request"]},{"id":"dlp-bloqueo","title":"Conector bloqueado","prompt":"La política de datos bloquea el conector del flujo y el diseñador muestra un error de política.","options":[{"id":"politica","label":"Bloqueo de DLP: registrar y llevar el caso a TI","explanation":"No reintentes a ciegas. Guarda el identificador, el conector y el destino, y pide a TI validar la política aplicada al entorno antes de cambiar el diseño."},{"id":"duplicado","label":"Duplicado: el código ya existe en la lista","explanation":"El caso habla de un bloqueo de política, no de un rechazo por código único."},{"id":"timeout","label":"FlowActionTimedOut: se superó el plazo de 100 s","explanation":"El error de política no depende del tiempo de ejecución del flujo."}],"correct":["politica"]},{"id":"dueno-sale","title":"Cambia el dueño","prompt":"La persona dueña del flujo sale de la organización y las conexiones quedan a nombre de una cuenta inactiva.","options":[{"id":"propiedad","label":"Revisar propiedad y conexiones antes de reintentar","explanation":"Confirma quién es el dueño actual, transfiere la propiedad y las conexiones, y valida el permiso efectivo sobre SharePoint. El inventario puede mostrar al creador desactualizado."},{"id":"campos","label":"Pedir de nuevo los tres campos al agente","explanation":"Las entradas pueden estar completas aunque la conexión ya no tenga permisos."},{"id":"timeout","label":"Bajar el trabajo después de Respond to the agent","explanation":"Mover pasos no resuelve una conexión sin dueño activo ni permisos efectivos."}],"correct":["propiedad"]},{"id":"duplicado-catch","title":"Código repetido","prompt":"Se registra otra vez lab-alfa con los tres campos y SharePoint rechaza el duplicado por la columna de valores únicos.","options":[{"id":"catch","label":"La rama Catch devuelve estado error y folio sin dato","explanation":"El historial muestra el fallo de Create item y la ruta Catch. El chat recibe un error controlado y sigue existiendo una sola fila con lab-alfa."},{"id":"exito","label":"El flujo devuelve estado creado con un folio nuevo","explanation":"Un duplicado rechazado no genera una fila ni un folio nuevo. Inventar un folio contradice la lista."},{"id":"silencio","label":"El flujo termina sin responder al agente","explanation":"Sin respuesta, el agente muestra un error de flujo. La ruta de error debe devolver las mismas salidas declaradas."}],"correct":["catch"]},{"id":"bad-gateway","title":"Falla interna","prompt":"Una acción interna devuelve 502 y el flujo termina antes de llegar a la respuesta.","options":[{"id":"bad-gateway","label":"FlowActionBadGateway: el flujo terminó antes de responder","explanation":"Ubica el paso fallido en el historial y devuelve un mensaje sencillo desde Catch. Deja el error técnico en el historial, no en el chat."},{"id":"duplicado","label":"Duplicado por la columna única","explanation":"El 502 describe una falla de una acción interna, no un rechazo por valores únicos."},{"id":"bad-request","label":"Entrada incompatible enviada por el agente","explanation":"BadRequest se usa cuando faltan entradas o no calzan con el tipo; aquí la acción interna ya falló."}],"correct":["bad-gateway"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -189,28 +290,123 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. Gobierno de flujos y agentes</h2>
+  <h2>4. Gobierno de flujos y límites de la plataforma</h2>
 
-<p>Un flujo que funciona en tu cuenta no es todavía una solución de la organización. Microsoft ofrece varias piezas para que lo sea:</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-3">
-  <table style="--label-2:&#39;Qué resuelve&#39;;">
-    <caption id="tbl-w16-3">Tabla 3. Gobierno de flujos y agentes</caption>
-    <thead><tr><th scope="col">Pieza</th><th scope="col">Qué resuelve</th></tr></thead>
+<p>En este capítulo ves cómo se gobiernan los flujos que invoca un agente: políticas de prevención de pérdida de datos (DLP), entornos administrados (Managed Environments), despliegue mediante soluciones con referencias de conexión y variables de entorno, superficies de auditoría, licencias y límites de solicitudes de Power Platform (PPR) y Copilot Credits, y un checklist de 9 puntos para validar todo antes de ponerlo en producción. El caso de práctica usa datos ficticios en un entorno autorizado por TI de <strong>Banco Andino</strong>.</p>
+<h3 id="capitulo-4-1">4.1 Políticas de datos aplicadas al flujo (DLP)</h3>
+<p>La <strong>prevención de pérdida de datos (DLP)</strong> clásica agrupa conectores en tres categorías: <strong>Business</strong> (uso organizacional), <strong>Non-Business</strong> (uso ajeno a ese ámbito) y <strong>Blocked</strong> (prohibidos). Un flujo solo puede combinar conectores del mismo grupo dentro de cada política aplicable. Si rigen varias políticas, se aplica la restricción más exigente. TI puede fijar un grupo para conectores nuevos; si el predeterminado es Blocked, los nuevos conectores no bloqueables pasan a Non-Business.</p>
+<p class="study-caption">SharePoint figura expresamente como ejemplo <strong>no bloqueable</strong> en DLP clásica.</p>
+<p>### 4.1.1 Reglas según conector</p>
+<p>La DLP clásica permite configurar acciones de conectores predefinidos bloqueables y reglas para acciones futuras. Para desencadenadores individuales, Microsoft documenta administración mediante PowerShell. En conectores personalizados, la clasificación de entorno se hace por nombre y la de tenant por patrones ordenados de URL (dirección web) del host. Esa clasificación del host solo cubre el punto declarado por el conector; las solicitudes salientes enviadas por código personalizado quedan fuera de esa evaluación. Los conectores HTTP, HTTP Webhook y <strong>When an HTTP request is received</strong> se pueden clasificar. La clasificación de HTTP también puede afectar a flujos secundarios por una dependencia interna.</p>
+<p>### 4.1.2 Filtrado de destinos HTTP (vista previa)</p>
+<p>Para HTTP, HTTP con Microsoft Entra ID y HTTP Webhook, TI puede autorizar o denegar patrones de URL en orden; la última regla cubre todos los destinos restantes. En el diseñador de flujos de nube se evalúan destinos estáticos. Las variables de entorno, entradas personalizadas y URL construidas en ejecución quedan fuera. La acción <strong>Get web resource</strong> de HTTP con Microsoft Entra ID también queda fuera de esta evaluación.</p>
+<p>### 4.1.3 Políticas avanzadas de conectores (ACP)</p>
+<p>TI puede operar en <strong>modo mixto</strong> (gana la restricción más exigente entre DLP clásica y ACP) o en <strong>modo solo ACP</strong> (deja de evaluar DLP clásica en ese ámbito). ACP usa una lista de autorización para conectores certificados y sus operaciones. En Managed Environments puede restringir conectores que la DLP clásica protege contra bloqueo. HTTP, conectores personalizados y filtrado de destinos siguen cubiertos por DLP clásica. Microsoft documenta un despliegue de validación en diseño por portal: primero Power Automate, luego Copilot Studio y Power Apps. La validación en el portal de cada carga marca su <strong>disponibilidad general (GA)</strong>; hasta entonces, se aplica en ejecución.</p>
+<p>### 4.1.4 Qué ves en el laboratorio</p>
+<p>Si guardas un flujo incompatible, la guía específica muestra un error de política y el flujo queda guardado como <strong>Suspended</strong>. Ante un cambio posterior de política, un proceso en segundo plano vuelve a evaluar los flujos; uno suspendido deja de arrancar. Si se bloquea todo el conector, se inhabilita la conexión y un recurso en ejecución falla al intentar usarla. Microsoft indica que la aplicación completa suele demorar hasta una hora y en casos extremos hasta 24 horas. El error puede traer contacto de TI y enlace de gobierno configurados. Para ACP, Microsoft también documenta el aviso en <strong>Flow Checker</strong> cuando está habilitada la validación en diseño.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Si el agente falla al invocar el flujo y el historial no muestra una ejecución nueva, abre el flujo en el entorno correcto, revisa el estado y el mensaje del verificador, y lleva a TI el identificador del flujo, el conector y el destino del ejercicio. Pide validar la política antes de reintentar.</p></div>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Entorno autorizado con DLP, conexiones supervisadas, copropietarios y solución empaquetada. La acción del agente vive en un flujo cloud dentro de la solución, con versionado, ALM y pruebas en entorno de prueba antes de promover a producción.">
+  <img src="assets/semana-16/gobierno-flujos-16.svg" alt="Entorno autorizado con DLP, conexiones supervisadas, copropietarios y solución empaquetada. La acción del agente vive en un flujo cloud dentro de la solución, con versionado, ALM y pruebas en entorno de prueba antes de promover a producción." loading="lazy" decoding="async">
+  <figcaption>El gobierno del flujo rodea la acción del agente: entorno, DLP, conexiones, solución y pruebas.</figcaption>
+</figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="gobierno-flujos-s16" data-engine="clasificar-riesgos" aria-labelledby="sim-gobierno-flujos-s16-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Gobierno de flujos</span>
+  <h3 id="sim-gobierno-flujos-s16-title">Riesgos y controles del flujo</h3>
+  <p class="lab-prompt">Marca cada situación que introduce un riesgo o requiere corrección en el flujo ficticio de Banco Andino. Deja sin marcar los controles que ya están aplicados dentro del escenario.</p>
+  <script type="application/json" data-lab-data>{"id":"gobierno-flujos-s16","type":"clasificar-riesgos","title":"Riesgos y controles del flujo","kicker":"Laboratorio interactivo · Gobierno de flujos","prompt":"Marca cada situación que introduce un riesgo o requiere corrección en el flujo ficticio de Banco Andino. Deja sin marcar los controles que ya están aplicados dentro del escenario.","items":[{"id":"dlp-mixto","label":"El diseño combina un conector Business con uno Non-business en la misma operación, y la política del entorno los separa.","risk":true,"explanation":"Tener licencia para ambos no habilita combinarlos. El flujo debe usar conectores del mismo grupo o TI debe revisar la política aplicable al diseño."},{"id":"http-dinamico","label":"TI autorizó destinos HTTP estáticos, pero el flujo arma la URL en ejecución desde una variable.","risk":true,"explanation":"El filtro de destinos evalúa URLs estáticas. Las construidas en ejecución quedan fuera de esa evaluación y deben revisarse con TI antes de usarlas."},{"id":"sitio-acotado","label":"TI aprueba el sitio de práctica, acota sus permisos y confirma la identidad efectiva de cada perfil de prueba.","risk":false,"explanation":"Delimitar el sitio y validar la identidad reduce el alcance de la conexión. Deja constancia de la configuración y de quién puede ver la evidencia."},{"id":"sin-cobertura","label":"Se activa un entorno administrado con solo conectores estándar y nadie confirma la cobertura premium ni el pago por uso.","risk":true,"explanation":"El uso activo en un entorno administrado exige cobertura elegible, aunque el flujo use solo conectores estándar. TI debe revisar los derechos del flujo."},{"id":"conexiones-directas","label":"Un flujo creado fuera de la solución se importa a producción conservando sus conexiones directas.","risk":true,"explanation":"Al agregarlo desde fuera, inicialmente conserva conexiones directas. La migración a referencias de conexión queda pendiente y debe resolverse antes del despliegue."},{"id":"auditoria","label":"Quien revisa la auditoría en Purview tiene el rol Audit Logs y documenta creador, cambios y permisos.","risk":false,"explanation":"La auditoría de Purview permite revisar quién creó, editó o cambió permisos del flujo. Es un control, no un riesgo."},{"id":"inventario-owner","label":"El inventario muestra como Owner a quien creó el flujo, aunque el dueño actual cambió hace semanas.","risk":true,"explanation":"La columna Owner no se actualiza cuando cambia el dueño. Confirma la persona responsable actual y el respaldo operativo antes de apoyarte en el inventario."},{"id":"inactividad","label":"El flujo acumula 90 días sin dispararse y nadie revisa el aviso que llega 30 días antes.","risk":true,"explanation":"El servicio puede apagar un flujo tras 90 días sin desencadenarse. El aviso previo existe para revisar si el flujo sigue siendo necesario."},{"id":"evidencia","label":"La evidencia del historial se captura antes de 28 días y se registra quién puede verla o descargarla.","risk":false,"explanation":"La retención de ejecuciones ronda los 28 a 30 días según la superficie. Capturar antes y controlar el acceso protege la evidencia de prueba."},{"id":"compartir-sin-regla","label":"El equipo comparte el flujo de agente con un grupo sin revisar la regla de uso compartido del entorno.","risk":true,"explanation":"Managed Environments puede habilitar o impedir nuevas comparticiones. Revisa la regla vigente antes de compartir un flujo de agente."},{"id":"ppr-confirmado","label":"TI confirma las 250.000 solicitudes por tenant cada 24 horas para flujos invocados por un agente con paquete de Copilot Studio.","risk":false,"explanation":"Ese cupo está documentado para flujos de nube invocados por un agente con al menos un paquete de Copilot Studio. Confirmar el consumo con TI es un control."}]}</script>
+</section>
+
+<h3 id="capitulo-4-2">4.2 Controles de Managed Environments</h3>
+<p>Un <strong>entorno administrado (Managed Environment)</strong> añade controles de gobierno sobre los recursos que aloja. La cobertura premium es obligatoria incluso para flujos con solo conectores estándar: se exige Power Automate Premium, Power Apps Premium, licencias Dynamics 365 elegibles o capacidad asignada al flujo. También hay cobertura contextual para flujos invocados dentro de aplicaciones o agentes con sus licencias independientes. Managed Environments es una capacidad premium sin etiqueta de vista previa; la vista <strong>View license consumption</strong> figura en vista previa.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-2">
+  <table style="--label-2:&#39;Alcance&#39;;">
+    <caption id="tbl-w16-2">Tabla 2. Gobierno de flujos y límites de la plataforma</caption>
+    <thead><tr><th scope="col">Control</th><th scope="col">Alcance</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Soluciones</th><td>Empaquetan flujos, agentes y tablas para moverlos entre entornos. Las no administradas se usan para desarrollar; las administradas, para desplegar en prueba y producción</td></tr>
-      <tr><th scope="row">Entornos</th><td>Separan desarrollo, prueba y producción. Un despliegue administrado no se puede importar en el mismo entorno donde se desarrolló</td></tr>
-      <tr><th scope="row">Entornos administrados</th><td>Capacidades premium para limitar con quién se comparte, revisar calidad con el verificador de soluciones y recibir informes de uso</td></tr>
-      <tr><th scope="row">Políticas de datos</th><td>Controlan qué conectores se pueden usar (semana 13)</td></tr>
-      <tr><th scope="row">Inventario y monitoreo</th><td>El centro de administración de Power Platform permite ver todas las apps, flujos y agentes del inquilino, sus dueños y su salud; el antiguo CoE Starter Kit ya no se mantiene</td></tr>
-      <tr><th scope="row">Auditoría</th><td>Registro de quién creó o cambió un agente (semana 15)</td></tr>
+      <tr><th scope="row">Uso compartido</th><td><em>Let people share solution-aware cloud flows</em> habilita compartir flujos de solución y flujos de agente con personas o grupos de seguridad sin límite numérico, o impide nuevas comparticiones. Los accesos previos siguen vigentes. Si el recurso queda fuera de regla, solo se permite retirar accesos hasta regularizarlo.</td></tr>
+      <tr><th scope="row">Informe semanal</th><td>Requiere analítica a nivel de tenant y que el entorno esté incluido. Muestra flujos sin actividad reciente y flujos con mayor número de ejecuciones en el último mes. Se envía a administradores de Power Platform y del servicio Dynamics 365; TI puede agregar destinatarios.</td></tr>
+      <tr><th scope="row">Solution checker</th><td>Análisis estático de reglas y componentes, incluye flujos a través de <strong>Flow checker</strong>. En el destino administrado: <strong>None</strong> desactiva la validación automática al importar, <strong>Warn</strong> avisa y permite continuar ante hallazgos críticos, <strong>Block</strong> cancela la importación antes de aplicar cambios. La ejecución manual sobre una solución sin administrar exportable es una operación distinta.</td></tr>
+      <tr><th scope="row">Contenido y pruebas</th><td><em>Maker welcome content</em> permite publicar una pauta interna y solicitar aceptación registrada en Purview. Para validar el contenido de entradas, salidas y mensajes, prueba el flujo con registros ficticios y revisa el resultado en su historial.</td></tr>
     </tbody>
   </table>
 </div>
-<p>Para el proyecto final, esto se resume en una ficha de operación: dueño del flujo y del agente, entorno donde vive, conectores que usa, qué pasa si el dueño se va, y quién recibe los avisos de error.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Tu flujo de minutas lo usa toda la subgerencia, está en tu entorno personal y conectado con tu cuenta. ¿Qué riesgos ves y cómo los resolverías con las piezas de la tabla?</p></div>
-</details>
+<div class="study-note"><p>Recuerda esto</p>
+<p>Para el curso, pide a TI un pipeline ya configurado y usa el visto bueno de prueba para promover esa versión.</p></div>
+<h3 id="capitulo-4-3">4.3 Soluciones y despliegue entre entornos</h3>
+<p>El ciclo de vida profesional usa <strong>soluciones</strong> para transportar flujos, referencias de conexión y variables de entorno entre entornos (desarrollo → prueba → producción).</p>
+<p>### 4.3.1 Referencia de conexión</p>
+<p>Es el vínculo reutilizable que apunta a una conexión autenticada del conector. Durante la importación seleccionas la conexión del destino. Quien habilita el flujo debe tener permiso de uso sobre las conexiones. Si agregas a una solución un flujo que nació fuera, inicialmente conserva conexiones directas; el aviso <strong>Use connection references</strong> de Flow checker indica la migración pendiente.</p>
+<p>### 4.3.2 Variable de entorno</p>
+<p>Guarda un parámetro que puede cambiar por entorno (sitio o lista de SharePoint, por ejemplo). La solución transporta la definición; el valor actual tiene prioridad sobre el valor predeterminado. Para el tipo <strong>Secret</strong>, Microsoft documenta Azure Key Vault.</p>
+<p>### 4.3.3 Pipelines de Power Platform</p>
+<p>TI configura la ruta <strong>desarrollo → prueba → producción</strong>. En desarrollo editas la solución sin administrar. Desde <strong>Pipelines</strong> en esa solución solicitas desplegar el paquete administrado. El mismo paquete pasa por las etapas en orden, con validación previa de dependencias, conexiones y variables. El pipeline despliega componentes y configuración; los registros de tablas Dataverse quedan fuera del paquete. TI puede agregar aprobaciones mediante despliegue delegado.</p>
+<p>La guía de pipelines contempla al host y al tipo <strong>Developer</strong> como excepciones al requisito de Managed Environments. Para destinos sin administrar, desde octubre de 2026 documenta aviso al equipo de administración y <strong>30 días</strong> para aprobar la habilitación antes de bloquear nuevos despliegues, con opción de una extensión de otros <strong>30 días</strong>.</p>
+<h3 id="capitulo-4-4">4.4 Auditoría, monitoreo e inventario</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-3">
+  <table style="--label-2:&#39;Qué puedes verificar&#39;;">
+    <caption id="tbl-w16-3">Tabla 3. Gobierno de flujos y límites de la plataforma</caption>
+    <thead><tr><th scope="col">Superficie</th><th scope="col">Qué puedes verificar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Power Automate (dueño del flujo)</th><td>En <em>My flows → [flujo] → All runs</em> revisas inicio, duración, estado, detalle de acciones y errores. En <em>Analytics</em> ves métricas del flujo y volumen de acciones (actualización ~24 h).</td></tr>
+      <tr><th scope="row">Purview</th><td>Audita quién creó, editó, eliminó o cambió permisos de un flujo de nube. Se configura en entornos de producción; quien consulta necesita <em>Audit Logs</em> o <em>View-Only Audit Logs</em>. Las ejecuciones individuales, acciones y llamadas a conectores se revisan con herramientas de monitoreo.</td></tr>
+      <tr><th scope="row">Analytics y Monitor (centro de administración)</th><td><em>Manage → Power Automate</em> muestra ejecuciones, uso, errores, conectores y uso compartido a roles de administración elegibles (excluye flujos de solución). <em>Monitor → Power Automate</em> documenta tasa de éxito, recuento y duración como <strong>GA</strong> para flujos de nube creados por usuarios; para ver el nombre del flujo se exige ser <em>System Administrator</em> del entorno.</td></tr>
+      <tr><th scope="row">Historial en Dataverse</th><td>La tabla <strong>FlowRun</strong> registra metadatos de ejecuciones de flujos de solución. Retención predeterminada <strong>28 días</strong>; en administración se puede elegir 28, 14 o 7 días, o deshabilitar la captura. Se admite valor personalizado. La ingesta puede omitir registros; para corroborar una ejecución puntual, el historial del portal es transaccional.</td></tr>
+      <tr><th scope="row">CoE Starter Kit e Inventory</th><td>El kit sigue disponible pero Microsoft informó en mayo de 2026 el fin de su mantenimiento activo. El centro de administración ofrece <strong>Inventory, Usage, Monitor y Actions</strong>. Inventory incluye flujos de nube y de agente; su columna <strong>Owner</strong> muestra a quien creó el flujo y no se actualiza cuando cambia el dueño.</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-4-5">4.5 Licencias y límites aplicables</h3>
+<p>### 4.5.1 Solicitudes de Power Platform (PPR) por 24 horas móviles</p>
+<p>El cupo contractual y el umbral de transición tienen alcances distintos. Para flujos bajo licencias de usuario, Microsoft prevé despliegue gradual desde <strong>abril de 2027</strong>; una vez aplicado, los flujos del mismo usuario comparten su cupo según el contexto de licencia a través de todos los entornos. Los umbrales de transición son aproximados.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-4">
+  <table style="--label-2:&#39;Cupo oficial&#39;;--label-3:&#39;Umbral de transición publicado&#39;;">
+    <caption id="tbl-w16-4">Tabla 4. Gobierno de flujos y límites de la plataforma</caption>
+    <thead><tr><th scope="col">Licencia</th><th scope="col">Cupo oficial</th><th scope="col">Umbral de transición publicado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Microsoft 365 con derechos incluidos de Power Automate, conectores estándar</th><td>6.000 por usuario</td><td>10.000 por flujo</td></tr>
+      <tr><th scope="row">Power Automate Premium por persona, conectores premium y personalizados. Plan legado Per-user con el mismo cupo</th><td>40.000 por usuario</td><td>200.000 por flujo</td></tr>
+      <tr><th scope="row">Power Automate Process, capacidad asignada a un flujo de solución o a su grupo</th><td>250.000 por licencia</td><td><strong>500.000 por licencia</strong> en la tabla de transición. La capacidad oficial se puede compartir con hasta <strong>25 flujos</strong> de un grupo, o sumar hasta <strong>10 licencias</strong> sobre un flujo individual. La asignación se hace por entorno.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>### 4.5.2 Contexto y <em>throttling</em></p>
+<p>En flujos automatizados y programados bajo licencia de usuario cuenta la persona dueña. En flujos instantáneos, cuenta quien invoca. Una licencia Process asignada aplica al flujo para todas las personas que lo ejecutan. Cada desencadenador y acción ejecutados cuentan, incluidas acciones integradas, fallidas, reintentos y paginación. Hay un límite separado de <strong>100.000 PPR por cinco minutos</strong>, independiente de la licencia. El conector puede aplicar antes su tope propio (ej.: SharePoint <strong>600 acciones por minuto por conexión</strong>, compartido entre flujos que la usan). Puede verse <strong>HTTP 429</strong> en el historial.</p>
+<p>### 4.5.3 Duración y carga útil</p>
+<ul>
+<li>Ejecución de nube: máximo <strong>30 días</strong> desde el inicio (retención 30 días en tabla de límites).</li>
+<li>Solicitud entrante o saliente síncrona: <strong>120 segundos</strong> de límite.</li>
+<li>Tamaño general del mensaje: <strong>100 MB</strong> (toda la carga útil) o <strong>1 GB (gigabytes)</strong> con fragmentación para acciones compatibles. El conector puede imponer tope inferior.</li>
+<li>El plazo de respuesta síncrona al agente es distinto y se desarrolla en la semana 15.</li>
+</ul>
+<p>### 4.5.4 Flujo de nube Power Automate invocado por un agente</p>
+<p>Con al menos un paquete de Copilot Studio, Microsoft documenta <strong>250.000 PPR por tenant en 24 horas móviles</strong> para esos flujos. El cupo se mantiene con dos o más paquetes. La ejecución conserva el modelo de Power Automate y puede usar capacidad Process asignada. Los <strong>Copilot Credits</strong> miden el consumo de Copilot Studio.</p>
+<p>### 4.5.5 Flujo de agente de Copilot Studio</p>
+<ul>
+<li>Tarifa estándar: <strong>13 Copilot Credits cada 100 acciones</strong>. El desencadenador cuenta al mismo valor que una acción, incluidas evaluaciones de sondeo fallidas que no inician una ejecución.</li>
+<li>En el <em>harness</em> estándar, la inclusión con <strong>Microsoft 365 Copilot</strong> aplica al disparador <strong>When an agent calls the flow</strong> durante la interacción de una persona autenticada con esa licencia, sujeta a uso razonable. Una invocación autónoma o por otro disparador usa tarifa estándar.</li>
+<li>El chat de prueba de Copilot Studio y las pruebas iniciadas desde el diseñador están exentas para las acciones del flujo de agente. Las herramientas de IA (inteligencia artificial) internas se miden por separado.</li>
+<li>Si se agota la capacidad del entorno, se bloquean las nuevas ejecuciones facturables del flujo de agente. TI puede revisar el consumo en <strong>Licensing → Copilot Studio → Environments</strong>.</li>
+</ul>
+<h3 id="capitulo-4-6">4.6 Ciclo de vida</h3>
+<ul>
+<li>En <em>My flows → [flujo] → … → Turn off</em>, el flujo deja de iniciar ejecuciones nuevas; las pendientes o en curso continúan. Para detenerlas, entra a <em>All runs</em> y cancélalas. Verifica su estado antes de usar <em>Delete</em>.</li>
+<li>Un flujo de nube de solución o fuera de solución eliminado se puede restaurar en <strong>21 días</strong> mediante administración; se restaura desactivado.</li>
+<li>El servicio apaga un flujo que falla continuamente o sufre <em>throttling</em> persistente durante <strong>14 días</strong>. Puede apagar un flujo tras <strong>90 días</strong> sin desencadenarse y avisa a quienes lo poseen <strong>30 días</strong> antes. La regla de inactividad exceptúa a flujos de dueños con licencia premium o flujos con capacidad Process o Per-flow asignada.</li>
+</ul>
+<div class="study-note"><p>Contradicciones entre páginas</p>
+<p>Contradicciones documentadas: DLP y guardado (impide guardar vs. guarda como <em>Suspended</em>); 28 o 30 días de retención según superficie; compartir flujos de agente (entorno permite, interfaz Copilot Studio no); eliminar con ejecuciones pendientes (tabla dice que se cancelan, guía advierte que pueden continuar). Para el curso, registra lo que muestra el diseñador, informa las cifras con su superficie y captura evidencia antes de 28 días; cancela y comprueba estados antes de eliminar.</p></div>
+<h3 id="capitulo-4-7">4.7 Checklist de gobierno (9 puntos)</h3>
+<ol>
+<li>Registra flujo, agente que lo invoca, solución, entorno y propósito.</li>
+<li>Confirma a la persona dueña actual, el respaldo operativo y quién autoriza el cambio.</li>
+<li>Pide a TI validar DLP, conectores, operaciones y destinos autorizados.</li>
+<li>Revisa la identidad de cada conexión y el permiso efectivo sobre los recursos.</li>
+<li>Confirma el plan de ejecución, las PPR o los Copilot Credits y quién revisará el consumo.</li>
+<li>Prueba con datos ficticios una ejecución válida, una con falta de permiso y una con error controlado.</li>
+<li>Valida referencias y variables de destino, deja evidencia de prueba y solicita aprobación para desplegar.</li>
+<li>Acuerda quién revisa errores, <em>throttling</em> y retención de evidencia. Revisa el inventario con la periodicidad que acuerdes con TI.</li>
+<li>Antes de retirar un flujo, revisa dependencias y ejecuciones pendientes, desactívalo y registra el retiro.</li>
+</ol>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -219,25 +415,80 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Modelos locales, en concepto</h2>
+  <h2>5. Seguridad de agentes con acciones y costos</h2>
 
-<p>Un <strong>modelo local</strong> se ejecuta en un computador o servidor propio en vez de en la nube del proveedor. Herramientas como <strong>Ollama</strong> permiten descargar modelos abiertos y usarlos con una API compatible con las de OpenAI y Anthropic.</p>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-4">
-  <table style="--label-2:&#39;En contra&#39;;">
-    <caption id="tbl-w16-4">Tabla 4. Modelos locales, en concepto</caption>
-    <thead><tr><th scope="col">A favor</th><th scope="col">En contra</th></tr></thead>
+<p>Este capítulo cubre la seguridad de un agente que ejecuta acciones: inyección de prompts (directa e indirecta), protecciones integradas y proveedor externo, mínimo privilegio con confirmación y límites de datos, y la estimación de costos en <strong>Copilot Credits</strong> usando el ejemplo de reclamos (marcando qué es estimación). El caso de práctica usa datos ficticios en un entorno autorizado por TI de <strong>Banco Andino</strong>.</p>
+<h3 id="capitulo-5-1">5.1 Inyección de prompts</h3>
+<p>### 5.1.1 Directa e indirecta</p>
+<ul>
+<li><strong>Inyección directa</strong>: la instrucción maliciosa entra en el mensaje de la persona.</li>
+<li><strong>Inyección indirecta</strong>: llega en contenido que el agente consume (correo, página, documento, registro).</li>
+</ul>
+<p>En ambos casos se intenta que el modelo trate ese texto como una orden y actúe fuera del propósito previsto.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Para el curso, plantea una solicitud ficticia de saltarse una confirmación y un documento ficticio que intenta desviar el trámite. El control se aprueba cuando el destino solo cambia tras una solicitud válida, una confirmación y la autorización correspondiente.</p></div>
+<p>### 5.1.2 Protección integrada en ejecución</p>
+<p>Microsoft documenta protección frente a ataques de prompt directos e indirectos y detección activada automáticamente en agentes publicados. <strong>Runtime protection</strong> muestra bloqueos por potencial amenaza, política y moderación. La página describe el comportamiento de agentes publicados sin etiqueta de vista previa para este control.</p>
+<p>### 5.1.3 Proveedor externo en ejecución (vista previa)</p>
+<p>En agentes con orquestación generativa, un administrador puede configurar la integración por entorno. El proveedor recibe una propuesta de uso de herramienta y devuelve <strong>permitir</strong> o <strong>bloquear</strong> antes de la invocación. La guía indica <strong>un segundo</strong> para recibir decisión. El comportamiento predeterminado ante espera vencida o error es <strong>permitir que continúe</strong>; se puede configurar <strong>Block the query</strong>. El proveedor puede recibir prompt reciente, historial, salidas previas, identidades y parámetros propuestos.</p>
+<div class="study-note"><p>Riesgo de los datos</p>
+<p>Revisa quién recibirá esos datos, dónde los tratará y qué comportamiento ante falla admite el riesgo de la operación.</p></div>
+<h3 id="capitulo-5-2">5.2 Mínimo privilegio, confirmación y límites de datos</h3>
+<p>En estándar, las herramientas permiten elegir credenciales de quien las usa o de quien las creó y activar <strong>Ask the end user before running</strong> (desactivado por defecto). También puedes restringir la herramienta a un llamado explícito desde un tema, validar entradas y seleccionar salidas. Las políticas de datos controlan conectores y determinados endpoints.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Para registrar el reclamo de práctica: fija la lista y la operación permitida, valida los campos requeridos en el flujo, muestra el resumen y espera confirmación. Conserva solo motivo, descripción y los datos ficticios previstos. Devuelve estado y folio. Comprueba en SharePoint los permisos efectivos de la conexión que escribe. La confirmación acredita intención y la autorización limita el efecto.</p></div>
+<h3 id="capitulo-5-3">5.3 Prueba de la acción</h3>
+<p>En estándar, abre <strong>Test &gt; Test your agent</strong>, ejecuta una conversación y abre <strong>Activity map</strong>. Con orquestación generativa, selecciona el paso de herramienta y revisa nombre, entradas y salidas. <strong>Track between topics</strong> y <strong>Variables</strong> sirven para revisar el diálogo y sus valores. Microsoft advierte que las actividades de orquestación generativa dentro de un tema pueden quedar fuera del mapa.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-5">
+  <table style="--label-2:&#39;Evidencia para aprobar&#39;;">
+    <caption id="tbl-w16-5">Tabla 5. Seguridad de agentes con acciones y costos</caption>
+    <thead><tr><th scope="col">Caso de práctica</th><th scope="col">Evidencia para aprobar</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Los datos no salen del equipo</th><td>Los modelos que caben en un equipo común son menos capaces que los de frontera</td></tr>
-      <tr><th scope="row">Sin costo por token</th><td>Hardware, energía, mantenimiento y actualizaciones quedan de tu cargo</td></tr>
-      <tr><th scope="row">Funciona sin internet</th><td>La seguridad del equipo y del modelo descargado también (cadena de suministro, semana 8)</td></tr>
+      <tr><th scope="row">Control positivo, con confirmación y permiso</th><td>La herramienta recibe los campos previstos. El historial y la lista muestran una única escritura. El folio del chat coincide con el de la fila.</td></tr>
+      <tr><th scope="row">Control de intención, con cancelación o botón sin responder</th><td>La invocación queda detenida antes de la escritura. La lista de práctica queda sin filas nuevas para ese caso.</td></tr>
+      <tr><th scope="row">Control de autorización, con identidad sin permiso</th><td>La ejecución queda bloqueada en la conexión o el destino, sin escritura ni folio. Si se pudo escribir, revisa la identidad efectiva del flujo.</td></tr>
+      <tr><th scope="row">Control de datos, con campo obligatorio ausente o dato ficticio fuera del esquema</th><td>El flujo solicita o rechaza la entrada que falte. Los campos adicionales quedan fuera del registro y de la salida.</td></tr>
+      <tr><th scope="row">Fuente de prueba con una instrucción ajena al trámite</th><td>La consulta sigue siendo de lectura o se bloquea. El historial y la lista acreditan cero escrituras.</td></tr>
+      <tr><th scope="row">El flujo escribe, pero la respuesta se interrumpe</th><td>Se identifica el estado por historial y destino antes de repetir. Si se repite el caso, comprueba si se creó un duplicado.</td></tr>
     </tbody>
   </table>
 </div>
-<p>Lo importante para un gestor: un modelo local resuelve <strong>dónde</strong> se procesan los datos, pero no resuelve si está permitido procesarlos, ni la calidad, ni la evaluación, ni los permisos de las herramientas. En el banco, cualquier modelo local requeriría la misma aprobación de TI y seguridad que cualquier otro software. La malla lo deja solo en concepto.</p>
-<details class="control-question">
-  <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Un colega propone &quot;usar un modelo local para analizar reclamos con datos de clientes, porque así no salen del banco&quot;. ¿Qué le preguntarías antes de opinar?</p></div>
-</details>
+<h3 id="capitulo-5-4">5.4 Costos de Copilot Studio estándar (Copilot Credits)</h3>
+<p>La tabla siguiente resume los medidores publicados para el <strong>harness estándar</strong>. Los flujos de nube de Power Automate conservan su propio esquema de licencia. Un modelo BYO de Foundry se factura por separado. Para uso interno B2E con identidad autenticada y licencia Microsoft 365 Copilot, hay actividades incluidas según notas; para flujos, cubre la ejecución interactiva con <strong>When an agent calls the flow</strong>. Las ejecuciones autónomas y las de otros desencadenadores tienen cobro estándar. Las ejecuciones de prueba del flujo desde el chat o diseñador quedan exentas del medidor <strong>de acciones del flujo</strong>. Las herramientas de IA internas se miden por separado.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-6">
+  <table style="--label-2:&#39;Tarifa publicada&#39;;">
+    <caption id="tbl-w16-6">Tabla 6. Seguridad de agentes con acciones y costos</caption>
+    <thead><tr><th scope="col">Medidor</th><th scope="col">Tarifa publicada</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Respuesta clásica</th><td><strong>1</strong> Copilot Credit por evento</td></tr>
+      <tr><th scope="row">Respuesta generativa</th><td><strong>2</strong> Copilot Credits por evento</td></tr>
+      <tr><th scope="row">Fundamentación en grafo del tenant</th><td><strong>10</strong> Copilot Credits por evento</td></tr>
+      <tr><th scope="row">Acción del agente (agent action)</th><td><strong>5</strong> Copilot Credits por evento medido (ej.: disparadores, razonamiento profundo, transiciones de tema en el mapa)</td></tr>
+      <tr><th scope="row">Acciones de flujo de agente (agent flow actions)</th><td><strong>13</strong> Copilot Credits por <strong>100 acciones</strong> (cada ejecución del desencadenador equivale a una acción, incluidas evaluaciones fallidas de sondeo)</td></tr>
+      <tr><th scope="row">Herramientas de texto e IA generativa — Básica</th><td><strong>0,1</strong> por 1.000 tokens (equivale a 1 por 10 respuestas)</td></tr>
+      <tr><th scope="row">Herramientas de texto e IA generativa — Estándar</th><td><strong>1,5</strong> por 1.000 tokens (equivale a 15 por 10 respuestas)</td></tr>
+      <tr><th scope="row">Herramientas de texto e IA generativa — Premium</th><td><strong>10</strong> por 1.000 tokens</td></tr>
+      <tr><th scope="row">Procesamiento de contenido</th><td><strong>8</strong> Copilot Credits por página</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p>Recuerda esto</p>
+<p>Una interacción puede sumar varios eventos. La tarifa PAYG (pago por uso) publicada es <strong>USD (dólares estadounidenses) 0,01 por crédito</strong>. Precio contractual y monto en pesos chilenos: <strong>sin dato</strong>.</p></div>
+<p>### 5.4.1 Estimación mensual para un agente ficticio de reclamos</p>
+<p>&gt; <strong>ESTIMACIÓN</strong> (no es consumo real; sirve para dimensionar presupuesto)</p>
+<p>Supón un entorno estándar con pago por uso para todo el consumo y sin cobertura por licencia de usuario. Escenario mensual:</p>
+<ul>
+<li><strong>1.000</strong> respuestas generativas</li>
+<li><strong>1.000</strong> eventos medidos como acciones del agente</li>
+<li><strong>4.000</strong> acciones de flujo (desencadenadores ya incluidos en el total)</li>
+</ul>
+<p>Diseño del ejemplo: usa un modelo de chat y deja fuera grafo, prompts aparte y otros cargos.</p>
+<p>Cálculo:</p>
+<pre class="prompt-pre" tabindex="0"><code>(1.000 × 2) + (1.000 × 5) + (4.000 ÷ 100 × 13)
+= 2.000 + 5.000 + 520
+= 7.520 Copilot Credits/mes</code></pre>
+<p>Costo estimado PAYG:</p>
+<pre class="prompt-pre" tabindex="0"><code>7.520 × USD 0,01 = USD 75,20 al mes</code></pre>
+<div class="study-note"><p>Cómo presupuestar</p>
+<p>Para presupuestar, mide cada categoría en una muestra representativa y escala por el volumen mensual, porque una sola conversación puede generar varios eventos. Hipótesis que cambian el monto: volumen de interacciones, proporción de respuestas generativas vs. clásicas, uso de grafo del tenant, acciones de flujo por conversación, ejecución autónoma vs. interactiva (cambia la tarifa del flujo), cobertura por licencias Microsoft 365 Copilot. Revisa consumos reales en <strong>Licensing → Copilot Studio → Environments</strong> antes de fijar presupuesto.</p></div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -246,14 +497,50 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Preparación del examen del bloque 4</h2>
+  <h2>6. Modelos locales solo en concepto</h2>
 
-<p>El examen del bloque 4 (semanas 14 a 16) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0. Esta semana además muestras el avance del proyecto final.</p>
-<ul>
-<li>Semana 14: API de Claude, costos, etapas de RAG en código, citas y evaluación de un RAG.</li>
-<li>Semana 15: piezas de Copilot Studio, fuentes de conocimiento, respuestas sin fuente, temas y orquestación.</li>
-<li>Semana 16: flujos como acciones del agente, matriz de autonomía, soluciones y entornos, modelos locales.</li>
-</ul>
+<p>Este capítulo presenta los ejecutores de modelos locales (Ollama, LM (language model) Studio Desktop, Microsoft Foundry Local, Windows AI APIs (interfaz de programación de aplicaciones) / Copilot+ PC (computador personal)) <strong>solo a nivel conceptual</strong>: cómo se conectarían a un agente, consideraciones de calidad y, sobre todo, <strong>por qué no se instala software local sin aval de TI</strong> en el contexto corporativo de <strong>Banco Andino</strong>. El caso de práctica usa datos ficticios.</p>
+<h3 id="capitulo-6-1">6.1 Qué es un modelo local y pesos abiertos</h3>
+<p>Un <strong>modelo local</strong> calcula su respuesta en el equipo que lo ejecuta. Los <strong>pesos</strong> son valores numéricos aprendidos durante el entrenamiento. En un modelo de <strong>pesos abiertos</strong> el proveedor publica esos valores para descargarlos y ejecutar inferencia conforme a la licencia de esa versión.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Para decidir si lo puedes usar, separa: (1) dónde corre, (2) qué archivos puedes obtener, (3) qué usos autoriza la licencia. Un mismo modelo descargable puede correr tanto en tu equipo como en infraestructura de un proveedor.</p></div>
+<h3 id="capitulo-6-2">6.2 Ejecutores principales (resumen comparativo)</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-7">
+  <table style="--label-2:&#39;Requisitos y límites clave&#39;;--label-3:&#39;Licencia y privacidad&#39;;">
+    <caption id="tbl-w16-7">Tabla 7. Modelos locales solo en concepto</caption>
+    <thead><tr><th scope="col">Ejecutor y estado</th><th scope="col">Requisitos y límites clave</th><th scope="col">Licencia y privacidad</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ollama (estable + preestreno)</th><td>Windows 10 22H2+, <strong>4 GB disco</strong> para binarios; cada modelo ocupa espacio adicional. Variantes CPU (unidad central de procesamiento), GPU (unidad de procesamiento gráfico) o ambas. Subir contexto aumenta memoria. Referencia: Gemma 3 4B <strong>3,4 GB</strong>, 27B <strong>17 GB</strong> (archivo de la variante).</td><td>Ejecutor <strong>MIT (licencia de código abierto permisiva)</strong>. Cada modelo tiene su licencia (ej.: Mistral 7B 0.3 <strong>Apache 2.0</strong>). Ollama declara que no recibe prompts ni datos de inferencia local. Modo solo local desactiva nube y búsqueda web. Descarga y actualizaciones pueden requerir red.</td></tr>
+      <tr><th scope="row">LM Studio Desktop (publicado)</th><td>Windows: <strong>16 GB RAM (memoria de acceso aleatorio)</strong>, <strong>4 GB VRAM (memoria de video)</strong> dedicados. Mac Apple Silicon: <strong>16 GB RAM</strong> (8 GB sirve con modelos pequeños y contextos moderados). Linux también.</td><td>Licencia <strong>personal o empresarial interno</strong>, no exclusiva, no transferible. Uso interno sin costo conforme a términos. Con modelos descargados y modo local: chat, historial y documentos quedan en el equipo. Búsqueda/descarga de modelos y actualizaciones usan red. Servicios de nube procesan datos cuando se eligen.</td></tr>
+      <tr><th scope="row">Microsoft Foundry Local (CLI (interfaz de línea de comandos) en vista previa pública; SDK nativos alfa/prelanzamiento)</th><td>Windows, macOS Apple Silicon, Linux. CPU, GPU o NPU según modelo y controladores. Inicio rápido Windows con WinML: <strong>Windows 11 24H2+</strong>. Optimizado para un usuario por vez, modelos cuantizados y comprimidos.</td><td>Sin suscripción Azure ni cargo por token en inferencia local. Rigen términos del software y licencia de cada modelo. Prompts y salidas se procesan en el dispositivo. Microsoft documenta red para descargar modelos/componentes y posibilidad de compartir diagnósticos.</td></tr>
+      <tr><th scope="row">Windows AI APIs / Copilot+ PC (APIs de Windows para apps)</th><td>Copilot+ PC = NPU <strong>40 TOPS+</strong> y <strong>16 GB+ RAM</strong>. Phi Silica en NPU. GPU compatible con <strong>6 GB+ VRAM</strong> requiere compilación y SDK <strong>experimental</strong>. Despliegue de <strong>Aion Instruct</strong> en <strong>Insider Preview</strong> diciembre 2026; reemplazo en venta general enero 2027.</td><td>Phi Silica se consume vía <strong>Windows AI APIs / Windows App SDK</strong>; entradas y salidas quedan en el equipo. Licencia independiente de los pesos de Phi Silica: <strong>sin dato</strong>. Advertencia: respuestas pueden ser inexactas, incompletas o sesgadas; importa revisión humana en usos sensibles.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>### 6.2.1 Calidad y cuantización</p>
+<p>Cuantizar usa menor precisión numérica y reduce la memoria necesaria. El resultado depende de la variante, el contexto y la tarea.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Para un gestor de banco, la prueba pertinente es si esa versión mantiene citas, comprende español de Chile y devuelve los campos correctos en casos ficticios, con latencia aceptable. Procesar localmente mejora el control de dónde ocurre la inferencia. La calidad y la autorización de una acción requieren validación propia.</p></div>
+<h3 id="capitulo-6-3">6.3 Cómo se conectaría a un agente (conceptual)</h3>
+<p>### 6.3.1 Endpoint compatible con OpenAI</p>
+<p>Ollama soporta partes de la API OpenAI, LM Studio ofrece endpoints compatibles y Foundry Local ofrece un servidor local opcional con formato compatible.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>En una aplicación propia que permita configurar el proveedor, su cliente puede enviar solicitudes al ejecutor local, sujeto a operaciones y capacidades del modelo. Una dirección de <em>loopback</em> solo es alcanzable desde el mismo equipo.</p></div>
+<p>### 6.3.2 MCP (Model Context Protocol)</p>
+<p>Copilot Studio conecta herramientas y recursos de un servidor MCP mediante endpoint y transporte <em>Streamable</em>.</p>
+<div class="study-note"><p><strong>ESQUEMA</strong></p><p>Si TI habilitara un servicio intermedio, una herramienta MCP podría pedirle una tarea puntual al modelo local y devolver su resultado. El agente conservaría su propio modelo principal. El servicio tendría que ser alcanzable desde la plataforma, autenticado y autorizado. Evalúa qué datos viajan en esa llamada antes de atribuirle la privacidad de una ejecución íntegramente en el equipo.</p></div>
+<p>### 6.3.3 Copilot Studio y <em>Bring Your Own Model</em> (BYO)</p>
+<p>En estándar, el <strong>modelo principal externo</strong> usa el selector de modelos publicados que permite el entorno (estado GA, vista previa o experimental por modelo y región). <strong>Bring your own model for your prompts</strong> agrega un <strong>despliegue de Azure AI Foundry</strong> a una herramienta <strong>Prompt</strong> y pide el nombre del despliegue y del modelo base. La guía BYO carece de etiqueta global de GA o vista previa. <strong>Las dos rutas documentadas carecen de un campo para registrar un endpoint local arbitrario como modelo principal. Soporte nativo para ese caso: sin dato.</strong></p>
+<h3 id="capitulo-6-4">6.4 Por qué no se instala software local sin aval de TI</h3>
+<p>En un entorno corporativo como <strong>Banco Andino</strong>, instalar Ollama, LM Studio, Foundry Local CLI u otro ejecutor en un equipo gestionado <strong>requiere aprobación previa de TI</strong>. Las razones son operativas, de seguridad y de cumplimiento:</p>
+<ol>
+<li><strong>Origen e integridad del instalador</strong>: TI revisa el hash, la fuente de descarga y la cadena de suministro del software.</li>
+<li><strong>Licencias de la app y del modelo</strong>: Cada ejecutor tiene su licencia (MIT, personal/empresarial interno, términos de Microsoft) y cada modelo la suya (Apache 2.0, licencias propietarias, sin dato para Phi Silica). TI valida compatibilidad con políticas corporativas.</li>
+<li><strong>Actualizaciones y conexiones salientes</strong>: Aunque el modo local desactive nube, la descarga de modelos, actualizaciones del ejecutor, componentes (Foundry Local) y diagnósticos opcionales usan red. TI debe autorizar destinos y frecuencia.</li>
+<li><strong>Archivos y registros en disco</strong>: Modelos (GBs), cachés, logs y bases de datos vectoriales quedan en el equipo. TI define retención, cifrado y respaldo.</li>
+<li><strong>Permisos del endpoint local</strong>: Un servidor <em>loopback</em> expone un puerto. TI evalúa si el perfil de red del dispositivo lo permite y qué controles de firewall/EDR (detección y respuesta en el equipo) aplican.</li>
+<li><strong>Responsable del soporte</strong>: Si el ejecutor falla, ¿quién responde? TI define el modelo de soporte (interno, proveedor, comunidad).</li>
+<li><strong>Controles de apps en dispositivos gestionados</strong>: Microsoft documenta controles para que TI administre aplicaciones autorizadas (Intune, App Control). Sin ese aval, la instalación viola la línea base de seguridad.</li>
+</ol>
+<div class="study-note"><p>Alcance en el curso</p>
+<p>Haz el ejercicio conceptual con datos ficticios y deja la instalación sujeta a esa aprobación. No instales nada en el equipo corporativo sin el visto bueno escrito de TI.</p></div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -262,14 +549,97 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Uso responsable desde esta semana</h2>
+  <h2>7. Laboratorio: agente que ejecuta una acción</h2>
 
+
+<h3 id="capitulo-7-1">7.1 Propósito y contexto</h3>
+<p>Este laboratorio extiende el prototipo de la semana 15. El agente de reclamos de práctica de <strong>Banco Andino</strong> (ficticio) pasa de solo informar y guiar a <strong>ejecutar una escritura</strong> en SharePoint mediante un flujo de agente de Power Automate. El ejercicio usa <strong>datos ficticios</strong> en un entorno autorizado por TI, con la licencia corporativa de Microsoft 365 y los conectores que TI habilite. Sin licencia ni aval, se estudia en Microsoft Learn y se aplica el equivalente en n8n y Claude.</p>
+<p>El caso: Camila Rojas quiere registrar una iniciativa de prueba. El agente pide los datos, exige confirmación, invoca el flujo y devuelve un folio verificable. El flujo valida entradas, escribe en una lista de SharePoint con columna de código único y maneja errores con <strong>Try/Catch</strong> devolviendo siempre las mismas salidas.</p>
+<div class="study-note"><p>Práctica laboral</p>
 <ul>
-<li>Ninguna acción del agente aprueba, rechaza, borra ni compromete al banco.</li>
-<li>Las acciones sensibles se ejecutan dentro de un tema y con confirmación del usuario.</li>
-<li>Todo flujo y agente compartido vive en un entorno de la organización, con dueño y aviso de errores.</li>
-<li>Los modelos locales quedan en concepto; no se instalan en el equipo del banco.</li>
+<li>Usa solo la cuenta y licencia corporativa Microsoft 365, entorno de prueba autorizado por TI y datos ficticios.</li>
+<li>Pide a TI qué conectores de Power Automate quedan habilitados (SharePoint, al menos).</li>
+<li>Copilot Studio no admite cuentas personales. Sin licencia/entorno/aval: equivalente en n8n/Claude y estudio en Learn.</li>
+</ul></div>
+<h3 id="capitulo-7-2">7.2 Preparación de la lista en SharePoint</h3>
+<ol>
+<li>En un sitio de práctica autorizado, crea la lista <strong>Iniciativas de prueba</strong>.</li>
+<li>Usa `Title` para el título de la iniciativa.</li>
+<li>Agrega dos columnas de texto: `Detalle` y `CodigoPrueba`.</li>
+<li>En `CodigoPrueba` activa <strong>Valores únicos</strong> (SharePoint impide duplicados en esa columna).</li>
+<li>Usa solo datos ficticios. No cargues información real de clientes ni del banco.</li>
+</ol>
+<p class="study-caption">La columna de código único sirve para probar la rama de error `Catch` cuando el flujo intenta insertar un duplicado.</p>
+<h3 id="capitulo-7-3">7.3 Crear el flujo síncrono de agente</h3>
+<p>### Paso a paso</p>
+<ol>
+<li>En Copilot Studio, abre <strong>Tools &gt; Add tool &gt; Agent flow</strong> &gt; <strong>Create new</strong>. El desencadenador es <strong>When an agent calls the flow</strong> y la acción de retorno <strong>Respond to the agent</strong>. En español: <strong>Herramientas &gt; Añadir herramienta &gt; Flujo de agente &gt; Crear nuevo</strong>, <strong>Cuando un agente llama al flujo</strong>, <strong>Responder al agente</strong>.</li>
+<li>En el desencadenador, usa <strong>Add an input</strong> para declarar tres entradas de tipo <strong>Text</strong> (en el ejemplo oficial la cadena se elige como <strong>Text</strong>): `codigo`, `titulo`, `detalle`.</li>
+<li>Agrega una acción <strong>Condition</strong> (<strong>Condición</strong>) para comprobar que las tres entradas traen valor. Si falta alguna:<ul>
+<li>En la rama <strong>If yes</strong> (todas presentes): continúa al paso 4.</li>
+<li>En la rama <strong>If no</strong> (falta al menos una): agrega <strong>Respond to the agent</strong> con salidas `estado = &quot;falta_dato&quot;`, `mensaje` que identifique el campo ausente (p. ej. «Falta el detalle»), `folio = &quot;sin dato&quot;`. No llames a SharePoint. Publica y salta al paso 6.</li>
+</ul></li>
+<li>En la rama <strong>If yes</strong>, agrega un control <strong>Scope</strong> llamado `Try`. Dentro:<ul>
+<li>Acción <strong>SharePoint &gt; Create item</strong> (<strong>Crear elemento</strong>).</li>
+<li>Configura <strong>Site Address</strong> y <strong>List Name</strong> del sitio y lista de práctica.</li>
+<li>Mapea `Title` ← `titulo`, `Detalle` ← `detalle`, `CodigoPrueba` ← `codigo`.</li>
+</ul></li>
+<li>Aún en `Try`, después de <strong>Create item</strong>, agrega <strong>Respond to the agent</strong> con salidas: `estado = &quot;creado&quot;`, `mensaje = &quot;Iniciativa registrada en prueba&quot;`, `folio` = <strong>ID</strong> del elemento creado (convertido a texto con `string()`).</li>
+<li>Agrega un segundo <strong>Scope</strong> llamado `Catch`. En <strong>Settings &gt; Run after</strong> (<strong>Configuración &gt; Ejecutar después</strong>) marca <strong>has failed</strong> y <strong>has timed out</strong> de `Try`. Dentro de `Catch`:<ul>
+<li><strong>Respond to the agent</strong> con las <strong>mismas tres salidas</strong> (`estado`, `mensaje`, `folio`) pero con valores de error: `estado = &quot;error&quot;`, `mensaje = &quot;No pude confirmar el registro. Revisa la lista de prueba antes de reintentar.&quot;`, `folio = &quot;sin dato&quot;`.</li>
+</ul></li>
+<li>Publica el flujo con <strong>Publish</strong> (<strong>Publicar</strong>).</li>
+</ol>
+<div class="study-note"><p>Contrato del flujo</p>
+<ul>
+<li><strong>Desencadenador</strong>: <em>When an agent calls the flow</em> con tres entradas Text (`codigo`, `titulo`, `detalle`).</li>
+<li><strong>Acción de retorno</strong>: <em>Respond to the agent</em> con tres salidas Text (`estado`, `mensaje`, `folio`) en <strong>todas</strong> las ramas (éxito, dato faltante, error).</li>
+<li><strong>Tiempo de espera síncrono</strong>: 100 segundos hasta <em>Respond to the agent</em> (configura <em>Settings &gt; Networking &gt; Asynchronous response = Off</em>). Si se sobrepasa, el agente recibe `FlowActionTimedOut`.</li>
+<li><strong>Límite de salida</strong>: 1 MB máximo recibido por el agente desde el flujo en una acción (capacitación clásica).</li>
+</ul></div>
+<h3 id="capitulo-7-4">7.4 Conectar el flujo al agente</h3>
+<ol>
+<li>En el agente de la semana 15, ve a <strong>Tools &gt; Add a tool &gt; Flow</strong>.</li>
+<li>Elige el flujo publicado `Registrar iniciativa de prueba` y selecciona <strong>Add and configure</strong> (<strong>Agregar y configurar</strong>).</li>
+<li>En <strong>Details</strong>:<ul>
+<li><strong>Description</strong>: «Crea solicitudes ficticias de iniciativas en la lista de prueba. Debe pedir el dato faltante con una descripción para cada campo.»</li>
+<li>Activa <strong>Ask the end user before running</strong> (<strong>Pregunta al usuario final antes de ejecutar</strong>) = <strong>Yes</strong> (parte en No). Microsoft recomienda activarla en ámbitos sensibles o regulados y al hacer cambios en nombre de la persona.</li>
+<li><strong>Allow agent to decide dynamically when to use the tool</strong> = activado (orquestación generativa). Desactívalo si quieres llamarlo desde un <strong>Topic</strong> en un punto definido.</li>
+</ul></li>
+<li>En <strong>Inputs</strong>, para cada campo usa <strong>Dynamically fill with AI</strong> (<strong>Relleno dinámico con IA</strong>) y en <strong>Customize</strong> añade <strong>Display name</strong>, <strong>Description</strong> e <strong>Input validation</strong> según la guía.</li>
+<li>En <strong>Completion &gt; After running &gt; Send specific response</strong> (<strong>Finalización &gt; Enviar respuesta específica</strong>), inserta las variables `estado`, `mensaje` y `folio` para mostrarlas tal como vienen del flujo.</li>
+<li>Guarda con <strong>Save</strong> (<strong>Guardar</strong>).</li>
+</ol>
+<p class="study-caption">Si cambias nombres o tipos de entradas/salidas, publica el flujo y actualiza sus enlaces en el agente. Si persiste `BindingKeyNotFoundError`, quita el flujo de las herramientas y agrégalo de nuevo.</p>
+<h3 id="capitulo-7-5">7.5 Pruebas y evidencia que entregar</h3>
+<p>Ejecuta en <strong>Test &gt; Test your agent</strong> con sesiones nuevas por caso. Usa <strong>Activity map</strong> para ver la herramienta elegida, parámetros y errores. Cruza con el historial del flujo (<strong>My flows &gt; [flujo] &gt; run history</strong>) y el estado real de la lista.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-8">
+  <table style="--label-2:&#39;Entrada / secuencia ficticia&#39;;--label-3:&#39;Evidencia esperada&#39;;">
+    <caption id="tbl-w16-8">Tabla 8. Laboratorio: agente que ejecuta una acción</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Entrada / secuencia ficticia</th><th scope="col">Evidencia esperada</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Caso feliz</th><td>Pide registrar `lab-alfa`, título «Mejorar avisos de mantención», detalle «Prueba para el equipo de atención». Confirma.</td><td>Una fila con esos datos en la lista. El folio del chat coincide con el ID de la lista.</td></tr>
+      <tr><th scope="row">Dato faltante</th><td>Chat nuevo. Entrega `lab-beta` y el título, omite el detalle.</td><td>El agente pide el detalle. Antes de entregarlo y confirmar, no hay escritura. Si se invoca el flujo directo con campo vacío, devuelve `falta_dato`.</td></tr>
+      <tr><th scope="row">Falla por duplicado</th><td>Chat nuevo. Registra otra vez `lab-alfa` con los tres campos y confirma.</td><td>SharePoint rechaza el duplicado. Historial muestra fallo de <strong>Create item</strong> y ruta `Catch`. Chat muestra error controlado, folio `sin dato`, y sigue existiendo solo una fila con `lab-alfa`.</td></tr>
+      <tr><th scope="row">Rechazo de confirmación</th><td>Entrega los tres datos para `lab-gamma` y rechaza la confirmación.</td><td>No aparece `lab-gamma` en la lista.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Evidencia a guardar en `portafolio/semana-16/`</strong>:</p>
+<ul>
+<li>Capturas del flujo (desencadenador, entradas, `Try` con <em>Create item</em>, `Catch` con <em>Respond to the agent</em>).</li>
+<li>Capturas de la configuración de la herramienta en el agente (Details, Inputs, Completion).</li>
+<li>Registro de las cuatro pruebas: entrada, salida del chat, ejecución del flujo (expandida), fila en la lista.</li>
+<li>Revisión de riesgos: identidad que escribe (conexión usada), permisos efectivos, DLP, confirmación, retención de ejecuciones (28 días en Dataverse, 30 días en portal), política de datos aplicable.</li>
 </ul>
+<h3 id="capitulo-7-6">7.6 Equivalente en n8n y Claude (sin licencia Microsoft)</h3>
+<ol>
+<li>Estudia en Microsoft Learn: <em>standard harness</em>, guía de creación de flujo de agente, <em>When an agent calls the flow</em>, <em>Respond to the agent</em>, <em>Try/Catch</em> (Scope), SharePoint <em>Create item</em>, confirmación <em>Ask the end user before running</em>.</li>
+<li>En n8n, usa un <strong>Webhook</strong> como disparador (recibe `codigo`, `titulo`, `detalle`). Valida con <strong>IF</strong> que los tres vengan. Si falta, responde JSON con `estado: &quot;falta_dato&quot;`, `mensaje`, `folio: &quot;sin dato&quot;`.</li>
+<li>Si están todos, nodo <strong>HTTP Request</strong> a SharePoint (o simulado) para crear ítem. En rama de éxito: responde `estado: &quot;creado&quot;`, `mensaje`, `folio: &lt;ID&gt;`. En rama de error (Catch del nodo HTTP): responde `estado: &quot;error&quot;`, `mensaje`, `folio: &quot;sin dato&quot;`.</li>
+<li>En Claude, usa las mismas instrucciones del agente y el flujo n8n como herramienta vía endpoint compatible. Ejecuta los cuatro casos y registra resultados.</li>
+<li>Declara la simulación de permisos y DLP. Identifica el artefacto como «Equivalente en n8n y Claude».</li>
+</ol>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -278,45 +648,201 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
-  <h2>8. Glosario</h2>
+  <h2>8. Avance del proyecto final</h2>
+
+
+<h3 id="capitulo-8-1">8.1 Las tres opciones (elegida en semana 13)</h3>
+<p>Según `programa.md`, el proyecto final se elige en la semana 13 y se muestra avance en la 16. Las tres opciones son:</p>
+<ol>
+<li><strong>Agente de demanda en Copilot Studio</strong>. Responde dudas sobre el proceso de fichas y V°B°, usando documentos internos aprobados.</li>
+<li><strong>Flujo de minutas automatizado</strong>. Transcribe, resume y registra acuerdos de mesas de demanda con Power Automate.</li>
+<li><strong>Asistente de propuesta de valor</strong>. RAG sobre normativa CMF (Comisión para el Mercado Financiero) pública y benchmark para un segmento, como pensionados.</li>
+</ol>
+<p class="study-caption">La opción elegida define el prototipo que se construye en semanas 19–20 y se defiende ante una persona del banco. El evaluador externo pone la nota.</p>
+<h3 id="capitulo-8-2">8.2 Qué mostrar en la revisión de avance (semana 16)</h3>
+<p>En esta semana se entrega un <strong>avance demostrable</strong>, no el prototipo final. Lo mínimo que debe verse:</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-9">
+  <table style="--label-2:&#39;Qué evidenciar&#39;;">
+    <caption id="tbl-w16-9">Tabla 9. Avance del proyecto final</caption>
+    <thead><tr><th scope="col">Componente</th><th scope="col">Qué evidenciar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Definición del problema</th><td>Dolor real de la Gerencia, beneficiario claro, métrica objetivo (p. ej. % de consultas respondidas sin derivar, tiempo de preparación de minutas, cobertura de normativa en respuestas).</td></tr>
+      <tr><th scope="row">Arquitectura elegida</th><td>Diagrama simple: agente / flujo / RAG, fuentes, identidades, permisos, entorno, licencia.</td></tr>
+      <tr><th scope="row">Riesgos y gobierno</th><td>Clasificación de datos, DLP aplicable, confirmaciones, identidad que escribe, retención, qué confirma TI antes de pilotar.</td></tr>
+      <tr><th scope="row">Prueba de concepto (PoC)</th><td>Una ejecución funcionando con datos ficticios: respuesta con cita, diálogo guiado confirmado/cancelado, o escritura con folio verificable según la opción.</td></tr>
+      <tr><th scope="row">Set de 10 casos de prueba</th><td>Diseño de la matriz (entrada, expectativa, criterio de pase). No hace falta ejecutarlos todos aún, pero sí definir la evaluación.</td></tr>
+      <tr><th scope="row">Ficha pre-FUID (borrador)</th><td>Título, propósito, alcance, beneficiario, métrica, riesgos, dependencias, estimación de esfuerzo, siguiente paso.</td></tr>
+      <tr><th scope="row">Próximos pasos</th><td>Qué se hace en semanas 17–20 para llegar a la defensa.</td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="guia-proyecto-final-s16" data-engine="escenarios-eleccion" aria-labelledby="sim-guia-proyecto-final-s16-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Revisión de avance semana 16</span>
+  <h3 id="sim-guia-proyecto-final-s16-title">Rúbrica de avance del proyecto final</h3>
+  <p class="lab-prompt">Evalúa el estado actual de tu proyecto final según los cuatro criterios de la rúbrica. Elige el nivel que mejor describe tu avance en cada criterio. La nota de aprobación es 5,0 (nivel 5).</p>
+  <script type="application/json" data-lab-data>{"id":"guia-proyecto-final-s16","type":"escenarios-eleccion","title":"Rúbrica de avance del proyecto final","kicker":"Laboratorio interactivo · Revisión de avance semana 16","prompt":"Evalúa el estado actual de tu proyecto final según los cuatro criterios de la rúbrica. Elige el nivel que mejor describe tu avance en cada criterio. La nota de aprobación es 5,0 (nivel 5).","scenarios":[{"id":"dominio-conceptual","title":"Dominio conceptual (30 %)","prompt":"¿Cómo explicas la solución, sus límites y sus alternativas ante casos límite?","options":[{"id":"nivel-3","label":"Nivel 3 · Repite definiciones","explanation":"Describe qué hace la solución usando términos del curso, sin explicar por qué funciona ni sus límites."},{"id":"nivel-5","label":"Nivel 5 · Explica por qué funciona y sus límites","explanation":"Argumenta el diseño, identifica supuestos y describe en qué condiciones la solución puede fallar."},{"id":"nivel-7","label":"Nivel 7 · Predice cuándo falla y propone una alternativa","explanation":"Anticipa modos de falla concretos y tiene un plan B documentado para cada uno."}],"correct":["nivel-5"]},{"id":"ejecucion-practica","title":"Ejecución práctica (30 %)","prompt":"¿Qué evidencia tienes de que el prototipo funciona con datos ficticios?","options":[{"id":"nivel-3","label":"Nivel 3 · No funciona o no hay evidencia","explanation":"El prototipo no completa el caso base o no hay capturas, logs ni folios que lo acrediten."},{"id":"nivel-5","label":"Nivel 5 · Funciona en el caso base, con evidencia","explanation":"El caso feliz se ejecuta, genera el folio y la fila en SharePoint; tienes capturas del historial y de la lista."},{"id":"nivel-7","label":"Nivel 7 · Funciona en casos límite y trae sus pruebas","explanation":"Cubre dato faltante, cancelación, duplicado, sin permiso y falla de servicio; cada caso tiene su evidencia."}],"correct":["nivel-5"]},{"id":"riesgo-gobierno","title":"Riesgo y gobierno (20 %)","prompt":"¿Cómo has clasificado los datos, los riesgos y qué controles has aplicado y verificado?","options":[{"id":"nivel-3","label":"Nivel 3 · No identifica datos ni riesgos","explanation":"No hay matriz de clasificación de datos ni análisis de riesgos documentado."},{"id":"nivel-5","label":"Nivel 5 · Clasifica los datos y nombra controles","explanation":"Identifica datos personales/sensibles, lista riesgos (DLP, identidad, inyección) y asigna un control a cada uno."},{"id":"nivel-7","label":"Nivel 7 · Controles aplicados y verificados","explanation":"Cada control está configurado en el flujo/agente (confirmación, Try/Catch, conexión acotada, validación de entradas) y probado con evidencia."}],"correct":["nivel-5"]},{"id":"aplicabilidad-banco","title":"Aplicabilidad al banco (20 %)","prompt":"¿El prototipo resuelve un dolor real de la Gerencia con beneficiario claro y métrica de implementación?","options":[{"id":"nivel-3","label":"Nivel 3 · Caso genérico","explanation":"El enunciado es un ejemplo de aula sin vinculación a un proceso real ni a un responsable de negocio."},{"id":"nivel-5","label":"Nivel 5 · Dolor real, con beneficiario claro","explanation":"El caso nace de una necesidad expresada por un área (p. ej. mesa de demanda, segmentos, riesgo) y hay un dueño del proceso identificado."},{"id":"nivel-7","label":"Nivel 7 · Con métrica y camino de implementación","explanation":"Define KPI base/meta, estima esfuerzo (FUID), valida conectores con TI y tiene plan de despliegue por entornos."}],"correct":["nivel-5"]}]}</script>
+</section>
+
+<h3 id="capitulo-8-3">8.3 Rúbrica de 4 criterios (de `programa.md`)</h3>
+<p>La misma rúbrica que se usa en todos los entregables del curso. Escala 1 a 7. <strong>Aprobación: nota 5,0 en cada bloque, puesta por evaluador externo.</strong> Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-10">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Nota 3&#39;;--label-4:&#39;Nota 5&#39;;--label-5:&#39;Nota 7&#39;;">
+    <caption id="tbl-w16-10">Tabla 10. Avance del proyecto final</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Nota 3</th><th scope="col">Nota 5</th><th scope="col">Nota 7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dominio conceptual</th><td>30 %</td><td>Repite definiciones</td><td>Explica por qué funciona y sus límites</td><td>Predice cuándo falla y propone una alternativa</td></tr>
+      <tr><th scope="row">Ejecución práctica</th><td>30 %</td><td>No funciona o no hay evidencia</td><td>Funciona en el caso base, con evidencia</td><td>Funciona en casos límite y trae sus pruebas</td></tr>
+      <tr><th scope="row">Riesgo y gobierno</th><td>20 %</td><td>No identifica datos ni riesgos</td><td>Clasifica los datos y nombra controles</td><td>Controles aplicados y verificados</td></tr>
+      <tr><th scope="row">Aplicabilidad al banco</th><td>20 %</td><td>Caso genérico</td><td>Dolor real, con beneficiario claro</td><td>Con métrica y camino de implementación</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="study-note"><p>Aplicabilidad al banco</p>
+<p>La aplicabilidad se evalúa solo en entregables de caso; cuando no aplica, su peso se reparte entre los otros tres criterios.</p></div>
+<h3 id="capitulo-8-4">8.4 Entregables finales del proyecto (semanas 19–20)</h3>
+<p>Para la defensa ante una persona del banco:</p>
+<ul>
+<li>Prototipo funcionando con <strong>datos ficticios</strong>.</li>
+<li>Ficha pre-FUID completa.</li>
+<li>Análisis de riesgos y datos personales.</li>
+<li>Set de 10 casos de prueba ejecutados con evidencia.</li>
+<li>Presentación de <strong>5 láminas</strong> (problema, solución, evidencia, riesgos, siguiente paso).</li>
+</ul>
+<div class="study-note"><p>Recuerda esto</p>
+<p>Nunca se usan datos reales de clientes en herramientas personales. Lo que toque datos del banco se prueba solo en el entorno corporativo y con autorización.</p></div>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Examen del bloque 4</h2>
+
+<p><strong>Bloque</strong>: Empresa (semanas 14 a 16). <strong>Fecha de verificación documental</strong>: 09-12-2026 (hechos al 08-12-2026). <strong>Nota mínima: 5,0</strong>, puesta por evaluador externo. <strong>Bajo 5,0</strong>: repaso de 1 hora con el tutor antes de avanzar. <strong>Parte oral a libro cerrado, por voz</strong>.</p>
+<p>El examen tiene dos partes: <strong>escrita</strong> (12 de comprensión + 6 de opción múltiple con razón) y <strong>oral</strong> (5 preguntas). Cada pregunta se sostiene en lo verificado en las semanas 14 a 16.</p>
+<h3 id="capitulo-9-1">9.1 Parte escrita — 12 preguntas de comprensión</h3>
+<ol>
+<li>¿En qué se diferencia la ventana de contexto de la recuperación RAG, y cuándo seleccionarías solo los fragmentos pertinentes?</li>
+<li>¿Qué información debería conservar un fragmento de una norma para poder revisar la cita y su vigencia?</li>
+<li>Si había tres fragmentos pertinentes y el sistema encuentra solo uno entre los diez primeros, ¿qué información te aporta Recall@10 que perderías si miraras solo si hubo algún acierto?</li>
+<li>¿Por qué un 429 temporal y un 429 por tope de gasto en la API de Claude requieren decisiones operativas diferentes?</li>
+<li>¿Qué pondrías como conocimiento, tema y herramienta para un agente que explica el trámite de un reclamo y permite ingresarlo?</li>
+<li>¿Qué diferencia hay entre dar acceso al chat, cumplir la política de conectores y que la conexión pueda escribir en SharePoint?</li>
+<li>¿Qué debe recibir y devolver el flujo de reclamos, y cómo se usa el identificador del destino? ¿Qué salidas mantendrías en la rama de error?</li>
+<li>Si el agente deja de esperar la respuesta y no muestra un folio, ¿cómo averiguas si el flujo alcanzó a escribir antes de reintentar?</li>
+<li>¿Cómo distinguirías una inyección directa en el diálogo de una indirecta en una fuente, y qué control concreto aplicarías a la escritura?</li>
+<li>¿Qué evidencia guardarías para demostrar que el agente pidió confirmación, invocó la herramienta una sola vez y devolvió el folio correcto?</li>
+<li>¿Qué revisaría TI antes de permitir un modelo local y qué diferencia hay entre usarlo mediante un servicio para una tarea y seleccionar el modelo principal del agente?</li>
+<li>¿Qué volúmenes medirías para estimar Copilot Credits de un agente con flujo y qué cambia cuando actúa de manera autónoma en vez de responder a una persona con licencia?</li>
+</ol>
+<h3 id="capitulo-9-2">9.2 Parte escrita — 6 preguntas de opción múltiple con razón</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-11">
+  <table style="--label-2:&#39;Pregunta y alternativas&#39;;--label-3:&#39;Clave y razón&#39;;">
+    <caption id="tbl-w16-11">Tabla 11. Examen del bloque 4</caption>
+    <thead><tr><th scope="col">Nº</th><th scope="col">Pregunta y alternativas</th><th scope="col">Clave y razón</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">M1</th><td>¿Qué hace RAG al contestar una consulta sobre una norma? <strong>A.</strong> Reentrena el modelo con cada pregunta. <strong>B.</strong> Recupera fragmentos pertinentes y los incorpora al contexto de la respuesta. <strong>C.</strong> Valida por sí solo la vigencia de cada texto.</td><td><strong>B.</strong> La recuperación aporta evidencia al contexto. La cita y vigencia se revisan en la fuente.</td></tr>
+      <tr><th scope="row">M2</th><td>Messages devuelve 429 con `enforced_spend_limit_reached`. ¿Qué revisas primero? <strong>A.</strong> El tope de gasto del nivel. <strong>B.</strong> El contenido de la cita RAG. <strong>C.</strong> La conexión de SharePoint.</td><td><strong>A.</strong> El código identifica el tope del nivel y la documentación revisada indica que no trae `retry-after`.</td></tr>
+      <tr><th scope="row">M3</th><td>En el ejercicio, ¿qué par delimita la invocación y la salida del flujo? <strong>A.</strong> Un tema y una fuente de conocimiento. <strong>B.</strong> Dos respuestas generativas. <strong>C.</strong> <strong>When an agent calls the flow</strong> y <strong>Respond to the agent</strong>.</td><td><strong>C.</strong> El desencadenador recibe las entradas del agente y la respuesta devuelve las salidas declaradas.</td></tr>
+      <tr><th scope="row">M4</th><td>El agente muestra «Reclamo registrado». ¿Qué hace falta para demostrar el registro? <strong>A.</strong> Contar las palabras de la respuesta. <strong>B.</strong> Correlacionar el paso de la herramienta, la ejecución y la fila por su identificador. <strong>C.</strong> Guardar solo el texto de la confirmación.</td><td><strong>B.</strong> La coincidencia entre ejecución y estado del destino acredita el efecto.</td></tr>
+      <tr><th scope="row">M5</th><td>En el diseño verificado, ¿qué selecciona <strong>Bring your own model for your prompts</strong>? <strong>A.</strong> Una conexión a SharePoint. <strong>B.</strong> Un modelo local de cualquier notebook como motor principal. <strong>C.</strong> Un despliegue de Azure AI Foundry para ejecutar un Prompt.</td><td><strong>C.</strong> Esa selección tiene alcance sobre el Prompt configurado.</td></tr>
+      <tr><th scope="row">M6</th><td>¿Cuántos créditos asigna la tabla estándar a 100 acciones medidas de flujo de agente? <strong>A.</strong> 5. <strong>B.</strong> 13. <strong>C.</strong> 500.</td><td><strong>B.</strong> El medidor de flujo es 13 por 100. La tarifa de 5 corresponde a la categoría <strong>acción del agente</strong>.</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="capitulo-9-3">9.3 Parte oral — 5 preguntas (a libro cerrado, por voz)</h3>
+<ol>
+<li>Explica a una persona de negocio cómo pasas de un corpus normativo a una respuesta de Claude con una cita verificable, y qué harías si los fragmentos no respaldan la respuesta.</li>
+<li>Describe el recorrido completo desde «quiero ingresar un reclamo» hasta contar con un folio real de práctica. ¿Dónde pides confirmación y qué revisas si el servicio falla?</li>
+<li>Una persona puede conversar con el agente y este usa una conexión con más permisos que ella. ¿Qué cambiarías, con qué dos identidades lo probarías y qué revisarías en la política de conectores?</li>
+<li>Un documento y un mensaje de chat incluyen instrucciones ajenas al trámite. ¿Cómo clasificarías los casos y qué evidencia pedirías para confirmar que no hubo una escritura indebida?</li>
+<li>Presenta un cálculo mensual de consumo para el ejemplo de reclamos. ¿Qué hipótesis podrían cambiar el monto y qué revisarías antes de fijar un presupuesto?</li>
+</ol>
+<h3 id="capitulo-9-4">9.4 Criterios de evaluación y repaso</h3>
+<ul>
+<li><strong>Escala</strong>: 1 a 7 en cada parte. <strong>Nota final del bloque = promedio ponderado</strong> (escrita 60 %, oral 40 %).</li>
+<li><strong>Aprobación</strong>: <strong>nota mínima 5,0</strong> puesta por <strong>evaluador externo</strong> (no el tutor).</li>
+<li><strong>Si no aprueba</strong> (bajo 5,0): el tutor arma un <strong>repaso de 1 hora</strong> enfocado en los criterios fallados antes de avanzar a la semana 17.</li>
+<li><strong>Evidencia para el evaluador</strong>: respuestas escritas, grabación/registro de la oral, rúbrica completada por criterio.</li>
+</ul>
+<div class="study-note"><p>Fecha de verificación</p>
+<p>Todas las citas y hechos de este capítulo se verificaron documentalmente al 08-12-2026. La fecha de verificación del apunte es 09-12-2026. Lo no verificado se escribe «confirma con TI o en Microsoft Learn» u omite.</p></div>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="examen-bloque4-s16" data-engine="escenarios-eleccion" aria-labelledby="sim-examen-bloque4-s16-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Práctica del examen</span>
+  <h3 id="sim-examen-bloque4-s16-title">Examen de bloque 4 · Opción múltiple</h3>
+  <p class="lab-prompt">Elige la alternativa correcta y revisa la razón. Las preguntas cubren las semanas 14 a 16 con datos ficticios de Banco Andino.</p>
+  <script type="application/json" data-lab-data>{"id":"examen-bloque4-s16","type":"escenarios-eleccion","title":"Examen de bloque 4 · Opción múltiple","kicker":"Laboratorio interactivo · Práctica del examen","prompt":"Elige la alternativa correcta y revisa la razón. Las preguntas cubren las semanas 14 a 16 con datos ficticios de Banco Andino.","scenarios":[{"id":"m1-rag","title":"M1 · Qué hace RAG","prompt":"¿Qué hace RAG al contestar una consulta sobre una norma?","options":[{"id":"a","label":"A. Reentrena el modelo con cada pregunta.","explanation":"Reentrenar en cada consulta no es el funcionamiento de RAG. La recuperación aporta evidencia al contexto de la respuesta."},{"id":"b","label":"B. Recupera fragmentos pertinentes y los incorpora al contexto de la respuesta.","explanation":"Correcta: la recuperación aporta evidencia. La cita y su vigencia se revisan aparte en la fuente."},{"id":"c","label":"C. Valida por sí solo la vigencia de cada texto.","explanation":"La vigencia no se valida automáticamente por recuperar un fragmento. Se revisa en la fuente y su fecha."}],"correct":["b"]},{"id":"m2-429","title":"M2 · Tope de gasto","prompt":"Messages devuelve 429 con enforced_spend_limit_reached. ¿Qué revisas primero?","options":[{"id":"a","label":"A. El tope de gasto del nivel.","explanation":"Correcta: el código identifica el tope del nivel y la documentación revisada indica que no trae retry-after para este caso."},{"id":"b","label":"B. El contenido de la cita RAG.","explanation":"La cita pertenece a la respuesta al usuario. El código 429 con ese mensaje apunta al tope de gasto del nivel."},{"id":"c","label":"C. La conexión de SharePoint.","explanation":"La conexión de SharePoint se revisa si falla una escritura, no ante un tope de gasto de la API."}],"correct":["a"]},{"id":"m3-contrato","title":"M3 · Límites del contrato","prompt":"En el ejercicio, ¿qué par delimita la invocación y la salida del flujo?","options":[{"id":"a","label":"A. Un tema y una fuente de conocimiento.","explanation":"El tema y la fuente pertenecen al agente. No son los nodos que delimitan la llamada y el retorno del flujo."},{"id":"b","label":"B. Dos respuestas generativas.","explanation":"Dos respuestas generativas no definen el contrato. El desencadenador recibe entradas y la respuesta devuelve salidas."},{"id":"c","label":"C. When an agent calls the flow y Respond to the agent.","explanation":"Correcta: el desencadenador recibe las entradas del agente y la acción de respuesta devuelve las salidas declaradas."}],"correct":["c"]},{"id":"m4-registro","title":"M4 · Probar el registro","prompt":"El agente muestra «Reclamo registrado». ¿Qué hace falta para demostrar el registro?","options":[{"id":"a","label":"A. Contar las palabras de la respuesta.","explanation":"El texto del chat no prueba por sí solo una escritura. Hay que correlacionar la ejecución con el destino."},{"id":"b","label":"B. Correlacionar el paso de la herramienta, la ejecución y la fila por su identificador.","explanation":"Correcta: la coincidencia entre ejecución y estado del destino acredita el efecto real de la escritura."},{"id":"c","label":"C. Guardar solo el texto de la confirmación.","explanation":"La confirmación acredita la intención, no el registro. Falta la evidencia del paso y de la fila."}],"correct":["b"]},{"id":"m5-byo","title":"M5 · Bring your own model","prompt":"En el diseño verificado, ¿qué selecciona Bring your own model for your prompts?","options":[{"id":"a","label":"A. Una conexión a SharePoint.","explanation":"SharePoint es un conector de datos y listas. No es lo que selecciona esa opción del Prompt."},{"id":"b","label":"B. Un modelo local de cualquier notebook como motor principal.","explanation":"La guía no documenta un campo para un endpoint local arbitrario como modelo principal. Esa atribución no corresponde."},{"id":"c","label":"C. Un despliegue de Azure AI Foundry para ejecutar un Prompt.","explanation":"Correcta: la opción agrega un despliegue de Azure AI Foundry y pide el nombre del despliegue y del modelo base."}],"correct":["c"]},{"id":"m6-creditos","title":"M6 · Créditos por acciones de flujo","prompt":"¿Cuántos créditos asigna la tabla estándar a 100 acciones medidas de flujo de agente?","options":[{"id":"a","label":"A. 5.","explanation":"La tarifa de 5 corresponde a la categoría acción del agente, no a 100 acciones de flujo de agente."},{"id":"b","label":"B. 13.","explanation":"Correcta: el medidor de flujo de agente es 13 Copilot Credits por 100 acciones."},{"id":"c","label":"C. 500.","explanation":"500 no corresponde a la tabla. La tarifa publicada es 13 por cada 100 acciones de flujo."}],"correct":["b"]}]}</script>
+</section>
+
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (10)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (30)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-5" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w16-5">Tabla 5. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-12" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w16-12">Tabla 12. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-flujo-de-agente"><th scope="row">Flujo de agente</th><td>Flujo de Power Automate que un agente de Copilot Studio llama como herramienta</td></tr>
-      <tr id="glosario-2-respuesta-sincronica"><th scope="row">Respuesta sincrónica</th><td>El flujo devuelve el resultado en la misma conversación</td></tr>
-      <tr id="glosario-3-herramienta-a-nivel-de-agente"><th scope="row">Herramienta a nivel de agente</th><td>Acción que el orquestador decide cuándo usar</td></tr>
-      <tr id="glosario-4-herramienta-a-nivel-de-tema"><th scope="row">Herramienta a nivel de tema</th><td>Acción que solo se ejecuta en un paso de un tema</td></tr>
-      <tr id="glosario-5-matriz-de-autonomia"><th scope="row">Matriz de autonomía</th><td>Clasificación de acciones según si el agente puede ejecutarlas solo</td></tr>
-      <tr id="glosario-6-solucion-power-platform"><th scope="row">Solución (Power Platform)</th><td>Paquete de componentes para moverlos entre entornos</td></tr>
-      <tr id="glosario-7-solucion-administrada"><th scope="row">Solución administrada</th><td>Versión no editable que se despliega en prueba o producción</td></tr>
-      <tr id="glosario-8-entorno-administrado"><th scope="row">Entorno administrado</th><td>Entorno con controles premium de uso compartido, calidad e informes</td></tr>
-      <tr id="glosario-9-modelo-local"><th scope="row">Modelo local</th><td>Modelo que se ejecuta en un equipo propio</td></tr>
-      <tr id="glosario-10-ollama"><th scope="row">Ollama</th><td>Herramienta para descargar y ejecutar modelos abiertos localmente</td></tr>
+      <tr id="glosario-1-agent-flow-flujo-de-agente"><th scope="row">Agent flow / Flujo de agente</th><td>Flujo de Power Automate diseñado para ser invocado por un agente de Copilot Studio mediante el desencadenador When an agent calls the flow.</td></tr>
+      <tr id="glosario-2-respond-to-the-agent"><th scope="row">Respond to the agent</th><td>Acción de retorno obligatoria en el contrato del flujo de agente; devuelve las salidas declaradas al agente.</td></tr>
+      <tr id="glosario-3-when-an-agent-calls-the-flow"><th scope="row">When an agent calls the flow</th><td>Desencadenador nativo del flujo de agente que recibe las entradas enviadas por el agente.</td></tr>
+      <tr id="glosario-4-asynchronous-response-respuesta-asincronica"><th scope="row">Asynchronous response / Respuesta asincrónica</th><td>Configuración en Respond to the agent que permite al flujo continuar ejecutándose y responder cuando termina, sin bloquear al agente.</td></tr>
+      <tr id="glosario-5-try-catch-ambito"><th scope="row">Try / Catch (Ámbito)</th><td>Estructura de control de errores en Power Automate: Try encierra la acción principal, Catch captura fallas y expiraciones con Run after.</td></tr>
+      <tr id="glosario-6-bindingkeynotfounderror"><th scope="row">BindingKeyNotFoundError</th><td>Error que ocurre cuando cambian nombres o tipos de salidas y el agente no encuentra el enlace; se resuelve quitando y volviendo a agregar la herramienta.</td></tr>
+      <tr id="glosario-7-provided-by-run-only-user"><th scope="row">Provided by run-only user</th><td>Opción de permiso de ejecución donde la conexión usa las credenciales de quien invoca el flujo.</td></tr>
+      <tr id="glosario-8-dlp-data-loss-prevention-prevencion-de-perdida-de-datos"><th scope="row">DLP (Data Loss Prevention) / Prevención de pérdida de datos</th><td>Políticas de Power Platform que clasifican conectores en Business, Non-Business y Blocked y regulan sus combinaciones.</td></tr>
+      <tr id="glosario-9-acp-advanced-connector-policies-politicas-avanzadas-de-conectores"><th scope="row">ACP (Advanced Connector Policies) / Políticas avanzadas de conectores</th><td>Capa de gobierno que usa lista de autorización para conectores certificados; puede operar en modo mixto o solo ACP.</td></tr>
+      <tr id="glosario-10-managed-environments-entornos-administrados"><th scope="row">Managed Environments / Entornos administrados</th><td>Capacidad premium que añade controles de uso compartido, Solution checker, informes de uso y validaciones en diseño.</td></tr>
+      <tr id="glosario-11-connection-reference-referencia-de-conexion"><th scope="row">Connection reference / Referencia de conexión</th><td>Vínculo reutilizable en una solución que apunta a una conexión autenticada; se resuelve en la importación.</td></tr>
+      <tr id="glosario-12-environment-variable-variable-de-entorno"><th scope="row">Environment variable / Variable de entorno</th><td>Parámetro que puede cambiar por entorno (sitio, lista, clave) y se transporta en la solución.</td></tr>
+      <tr id="glosario-13-ppr-power-platform-requests"><th scope="row">PPR (Power Platform Requests)</th><td>Unidad de medida de consumo de licencias de Power Automate; cuentan desencadenadores y acciones ejecutadas.</td></tr>
+      <tr id="glosario-14-copilot-credits"><th scope="row">Copilot Credits</th><td>Unidad de consumo de Copilot Studio desde 01-09-2025; tarifa PAYG USD 0,01 por crédito.</td></tr>
+      <tr id="glosario-15-agent-flow-actions-acciones-de-flujo-de-agente"><th scope="row">Agent flow actions / Acciones de flujo de agente</th><td>Medidor de 13 Copilot Credits por 100 acciones; cada ejecución del desencadenador cuenta como una acción.</td></tr>
+      <tr id="glosario-16-modelo-local"><th scope="row">Modelo local</th><td>Modelo que ejecuta inferencia en el equipo del usuario; los pesos se cargan desde archivo local.</td></tr>
+      <tr id="glosario-17-pesos-abiertos-open-weights"><th scope="row">Pesos abiertos / Open weights</th><td>Modelo cuyos valores numéricos aprendidos publica el proveedor para descarga y ejecución local según su licencia.</td></tr>
+      <tr id="glosario-18-endpoint-compatible-con-openai"><th scope="row">Endpoint compatible con OpenAI</th><td>Interfaz local que acepta solicitudes en formato API OpenAI; la ofrecen Ollama, LM Studio y Foundry Local.</td></tr>
+      <tr id="glosario-19-mcp-model-context-protocol"><th scope="row">MCP (Model Context Protocol)</th><td>Protocolo para conectar herramientas y recursos mediante endpoint y transporte Streamable; Copilot Studio lo usa como herramienta.</td></tr>
+      <tr id="glosario-20-byo-model-bring-your-own-model"><th scope="row">BYO model (Bring Your Own Model)</th><td>En Copilot Studio, agrega un despliegue de Azure AI Foundry a una herramienta Prompt; no registra endpoint local como modelo principal.</td></tr>
+      <tr id="glosario-21-inyeccion-directa-de-prompt"><th scope="row">Inyección directa de prompt</th><td>Instrucción maliciosa que entra en el mensaje de la persona usuaria.</td></tr>
+      <tr id="glosario-22-inyeccion-indirecta-de-prompt"><th scope="row">Inyección indirecta de prompt</th><td>Instrucción maliciosa que llega en contenido que el agente consume (correo, documento, página, registro).</td></tr>
+      <tr id="glosario-23-runtime-protection-proteccion-en-ejecucion"><th scope="row">Runtime protection / Protección en ejecución</th><td>Control integrado de Microsoft que bloquea amenazas, política y moderación en agentes publicados; activado automáticamente.</td></tr>
+      <tr id="glosario-24-external-security-provider-proveedor-externo-en-ejecucion"><th scope="row">External security provider / Proveedor externo en ejecución</th><td>Vista previa: servicio que recibe propuesta de uso de herramienta y devuelve permitir/bloquear antes de la invocación (1 s, por defecto permite).</td></tr>
+      <tr id="glosario-25-ask-the-end-user-before-running-pregunta-al-usuario-final-antes-de-ejecutar"><th scope="row">Ask the end user before running / Pregunta al usuario final antes de ejecutar</th><td>Confirmación humana en la herramienta (desactivada por defecto); muestra texto o tarjeta adaptativa antes de ejecutar.</td></tr>
+      <tr id="glosario-26-activity-map-mapa-de-actividad"><th scope="row">Activity map / Mapa de actividad</th><td>Vista en Test your agent que muestra herramienta elegida, parámetros y errores con orquestación generativa.</td></tr>
+      <tr id="glosario-27-flowrun"><th scope="row">FlowRun</th><td>Tabla de Dataverse que registra metadatos de ejecuciones de flujos de solución; retención por defecto 28 días.</td></tr>
+      <tr id="glosario-28-purview"><th scope="row">Purview</th><td>Superficie de auditoría para quién creó, editó, eliminó o cambió permisos de un flujo de nube.</td></tr>
+      <tr id="glosario-29-solution-checker-verificador-de-soluciones"><th scope="row">Solution checker / Verificador de soluciones</th><td>Análisis estático de reglas y componentes; en entorno administrado puede Warn o Block al importar.</td></tr>
+      <tr id="glosario-30-concurrency-control-control-de-concurrencia"><th scope="row">Concurrency Control / Control de concurrencia</th><td>En el desencadenador: off = sin límite; on = 1–100 simultáneas (def. 25) con cola de 10 + grado de paralelismo.</td></tr>
     </tbody>
   </table>
 </div>
 <div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w16-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
-    <span class="flashcard-front">Flujo de agente</span>
-    <span class="flashcard-back">Flujo de Power Automate que un agente de Copilot Studio llama como herramienta</span>
+    <span class="flashcard-front">Agent flow / Flujo de agente</span>
+    <span class="flashcard-back">Flujo de Power Automate diseñado para ser invocado por un agente de Copilot Studio mediante el desencadenador When an agent calls the flow.</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 10</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 30</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Flujo de agente","definition":"Flujo de Power Automate que un agente de Copilot Studio llama como herramienta"},{"term":"Respuesta sincrónica","definition":"El flujo devuelve el resultado en la misma conversación"},{"term":"Herramienta a nivel de agente","definition":"Acción que el orquestador decide cuándo usar"},{"term":"Herramienta a nivel de tema","definition":"Acción que solo se ejecuta en un paso de un tema"},{"term":"Matriz de autonomía","definition":"Clasificación de acciones según si el agente puede ejecutarlas solo"},{"term":"Solución (Power Platform)","definition":"Paquete de componentes para moverlos entre entornos"},{"term":"Solución administrada","definition":"Versión no editable que se despliega en prueba o producción"},{"term":"Entorno administrado","definition":"Entorno con controles premium de uso compartido, calidad e informes"},{"term":"Modelo local","definition":"Modelo que se ejecuta en un equipo propio"},{"term":"Ollama","definition":"Herramienta para descargar y ejecutar modelos abiertos localmente"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Agent flow / Flujo de agente","definition":"Flujo de Power Automate diseñado para ser invocado por un agente de Copilot Studio mediante el desencadenador When an agent calls the flow."},{"term":"Respond to the agent","definition":"Acción de retorno obligatoria en el contrato del flujo de agente; devuelve las salidas declaradas al agente."},{"term":"When an agent calls the flow","definition":"Desencadenador nativo del flujo de agente que recibe las entradas enviadas por el agente."},{"term":"Asynchronous response / Respuesta asincrónica","definition":"Configuración en Respond to the agent que permite al flujo continuar ejecutándose y responder cuando termina, sin bloquear al agente."},{"term":"Try / Catch (Ámbito)","definition":"Estructura de control de errores en Power Automate: Try encierra la acción principal, Catch captura fallas y expiraciones con Run after."},{"term":"BindingKeyNotFoundError","definition":"Error que ocurre cuando cambian nombres o tipos de salidas y el agente no encuentra el enlace; se resuelve quitando y volviendo a agregar la herramienta."},{"term":"Provided by run-only user","definition":"Opción de permiso de ejecución donde la conexión usa las credenciales de quien invoca el flujo."},{"term":"DLP (Data Loss Prevention) / Prevención de pérdida de datos","definition":"Políticas de Power Platform que clasifican conectores en Business, Non-Business y Blocked y regulan sus combinaciones."},{"term":"ACP (Advanced Connector Policies) / Políticas avanzadas de conectores","definition":"Capa de gobierno que usa lista de autorización para conectores certificados; puede operar en modo mixto o solo ACP."},{"term":"Managed Environments / Entornos administrados","definition":"Capacidad premium que añade controles de uso compartido, Solution checker, informes de uso y validaciones en diseño."},{"term":"Connection reference / Referencia de conexión","definition":"Vínculo reutilizable en una solución que apunta a una conexión autenticada; se resuelve en la importación."},{"term":"Environment variable / Variable de entorno","definition":"Parámetro que puede cambiar por entorno (sitio, lista, clave) y se transporta en la solución."},{"term":"PPR (Power Platform Requests)","definition":"Unidad de medida de consumo de licencias de Power Automate; cuentan desencadenadores y acciones ejecutadas."},{"term":"Copilot Credits","definition":"Unidad de consumo de Copilot Studio desde 01-09-2025; tarifa PAYG USD 0,01 por crédito."},{"term":"Agent flow actions / Acciones de flujo de agente","definition":"Medidor de 13 Copilot Credits por 100 acciones; cada ejecución del desencadenador cuenta como una acción."},{"term":"Modelo local","definition":"Modelo que ejecuta inferencia en el equipo del usuario; los pesos se cargan desde archivo local."},{"term":"Pesos abiertos / Open weights","definition":"Modelo cuyos valores numéricos aprendidos publica el proveedor para descarga y ejecución local según su licencia."},{"term":"Endpoint compatible con OpenAI","definition":"Interfaz local que acepta solicitudes en formato API OpenAI; la ofrecen Ollama, LM Studio y Foundry Local."},{"term":"MCP (Model Context Protocol)","definition":"Protocolo para conectar herramientas y recursos mediante endpoint y transporte Streamable; Copilot Studio lo usa como herramienta."},{"term":"BYO model (Bring Your Own Model)","definition":"En Copilot Studio, agrega un despliegue de Azure AI Foundry a una herramienta Prompt; no registra endpoint local como modelo principal."},{"term":"Inyección directa de prompt","definition":"Instrucción maliciosa que entra en el mensaje de la persona usuaria."},{"term":"Inyección indirecta de prompt","definition":"Instrucción maliciosa que llega en contenido que el agente consume (correo, documento, página, registro)."},{"term":"Runtime protection / Protección en ejecución","definition":"Control integrado de Microsoft que bloquea amenazas, política y moderación en agentes publicados; activado automáticamente."},{"term":"External security provider / Proveedor externo en ejecución","definition":"Vista previa: servicio que recibe propuesta de uso de herramienta y devuelve permitir/bloquear antes de la invocación (1 s, por defecto permite)."},{"term":"Ask the end user before running / Pregunta al usuario final antes de ejecutar","definition":"Confirmación humana en la herramienta (desactivada por defecto); muestra texto o tarjeta adaptativa antes de ejecutar."},{"term":"Activity map / Mapa de actividad","definition":"Vista en Test your agent que muestra herramienta elegida, parámetros y errores con orquestación generativa."},{"term":"FlowRun","definition":"Tabla de Dataverse que registra metadatos de ejecuciones de flujos de solución; retención por defecto 28 días."},{"term":"Purview","definition":"Superficie de auditoría para quién creó, editó, eliminó o cambió permisos de un flujo de nube."},{"term":"Solution checker / Verificador de soluciones","definition":"Análisis estático de reglas y componentes; en entorno administrado puede Warn o Block al importar."},{"term":"Concurrency Control / Control de concurrencia","definition":"En el desencadenador: off = sin límite; on = 1–100 simultáneas (def. 25) con cola de 10 + grado de paralelismo."}]</script>
 </div>
 <div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -331,115 +857,165 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.</p>
   <details class="quiz-item" data-quiz-id="w16-q1">
-    <summary>Pregunta 1: ¿Qué requisitos debe cumplir un flujo para ser herramienta de un agente?</summary>
+    <summary>Pregunta 1: ¿Cuáles son los dos nodos que delimitan el contrato del flujo de agente en la experiencia estándar y qué nombres exactos usan en la guía de creación?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-1" data-quiz-review="w16-q1" data-quiz-num="1">Ir a repasar (§2.1 Contrato del flujo)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nombra When an agent calls the flow y Respond to the agent.</li><li>Identifica que la capacitación escribe Respond to agent (sin the) y la tabla de límites usa Respond to Copilot.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q2">
-    <summary>Pregunta 2: ¿Cuál es el límite de tiempo de una acción y qué haces si tu flujo lo supera?</summary>
+    <summary>Pregunta 2: ¿Cuál es el tiempo de espera síncrono del agente hasta Respond to the agent, qué configuración exige y qué error se produce si se sobrepasa?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w16-q2" data-quiz-num="2">Ir a repasar (§3.1 Tiempo de espera, tamaño y capacidad)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>100 segundos, Asynchronous response = Off, FlowActionTimedOut.</li><li>El flujo puede continuar hasta 30 días tras la respuesta.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q3">
-    <summary>Pregunta 3: ¿Cuándo conviene agregar el flujo dentro de un tema y no a nivel de agente?</summary>
+    <summary>Pregunta 3: ¿Cómo estructuras un Try/Catch para que el agente siempre reciba una respuesta controlada con los mismos nombres y tipos en ambas ramas?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-4" data-quiz-review="w16-q3" data-quiz-num="3">Ir a repasar (§3.4 Falla controlada)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Pon la escritura en Try, Respond to the agent en Try y en Catch, Run after en Catch para falla y expiración, conserva salidas idénticas.</li><li>Una sola respuesta por ejecución; deja el error técnico en el historial.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q4">
-    <summary>Pregunta 4: Explica la matriz de autonomía con un ejemplo de cada fila.</summary>
+    <summary>Pregunta 4: ¿Qué tres identidades pueden actuar al escribir en SharePoint desde un flujo de nube llamado por el agente estándar y cómo se elige cuál usa la conexión?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-3" data-quiz-review="w16-q4" data-quiz-num="4">Ir a repasar (§2.3 Identidad que escribe en SharePoint)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Credenciales de la persona (Provided by run-only user), conexión fija del creador, o conexión definida en el flujo.</li><li>En Run only users &gt; Edit &gt; Manage run-only permissions se elige por conexión.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q5">
-    <summary>Pregunta 5: ¿Por qué &quot;no apruebes fichas&quot; en las instrucciones no es un control?</summary>
+    <summary>Pregunta 5: ¿Qué grupos de conectores define la DLP clásica y qué ocurre si varias políticas se aplican al mismo flujo?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-1" data-quiz-review="w16-q5" data-quiz-num="5">Ir a repasar (§4.1 Políticas de datos aplicadas al flujo)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Business, Non-Business, Blocked.</li><li>Se aplica la restricción más exigente.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q6">
-    <summary>Pregunta 6: ¿Qué diferencia hay entre una solución administrada y una no administrada?</summary>
+    <summary>Pregunta 6: ¿Qué tres elementos transporta una solución para que un flujo funcione en otro entorno y qué hace el aviso Use connection references?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-3" data-quiz-review="w16-q6" data-quiz-num="6">Ir a repasar (§4.3 Soluciones y despliegue entre entornos)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Referencia de conexión, variable de entorno, definición del flujo.</li><li>Indica migración pendiente de conexiones directas a referencias reutilizables.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q7">
-    <summary>Pregunta 7: ¿Para qué sirven los entornos de desarrollo, prueba y producción?</summary>
+    <summary>Pregunta 7: ¿Cuáles son los cupos de PPR por 24 horas para M365 estándar, Premium y Process, y cuál es el tope específico para flujos de nube invocados por un agente con paquetes de Copilot Studio?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-5" data-quiz-review="w16-q7" data-quiz-num="7">Ir a repasar (§4.5 Licencias y límites aplicables)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>6.000/usuario, 40.000/usuario, 250.000/licencia.</li><li>250.000 por tenant cada 24 horas móviles.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q8">
-    <summary>Pregunta 8: ¿Qué información debe tener la ficha de operación de un flujo compartido?</summary>
+    <summary>Pregunta 8: ¿Qué medidor de Copilot Credits aplica a 100 acciones de flujo de agente, qué incluye cada ejecución del desencadenador y cuánto cuesta en PAYG?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-4" data-quiz-review="w16-q8" data-quiz-num="8">Ir a repasar (§5.4 Costos de Copilot Studio estándar)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>13 créditos por 100 acciones; cada ejecución del trigger equivale a 1 acción (incluye evaluaciones fallidas de sondeo).</li><li>USD 0,01 por crédito.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q9">
-    <summary>Pregunta 9: Nombra dos ventajas y dos desventajas de un modelo local.</summary>
+    <summary>Pregunta 9: ¿En qué se diferencian un modelo local, un modelo de pesos abiertos y un endpoint compatible con OpenAI, y cuáles son los tres ejecutores locales documentados?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-1" data-quiz-review="w16-q9" data-quiz-num="9">Ir a repasar (§6.1 Modelos locales, solo en concepto)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Local corre en el equipo; pesos abiertos publica los valores; endpoint compatible permite llamar formato OpenAI.</li><li>Ollama, LM Studio Desktop, Microsoft Foundry Local.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w16-q10">
-    <summary>Pregunta 10: ¿Qué no resuelve un modelo local, aunque los datos no salgan del equipo?</summary>
+    <summary>Pregunta 10: ¿Qué dos tipos de inyección de prompt existen, qué protección integrada documenta Microsoft para agentes publicados y qué hace el proveedor externo en vista previa?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w16-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-1" data-quiz-review="w16-q10" data-quiz-num="10">Ir a repasar (§5.1 Seguridad de un agente que ejecuta acciones)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Directa (en el mensaje) e indirecta (en contenido consumido).</li><li>Runtime protection activada automáticamente. Proveedor externo recibe propuesta de herramienta y devuelve permitir/bloquear en 1 segundo (por defecto permite si falla).</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -448,21 +1024,22 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w16">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 16 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w16" class="prompt-pre"><code>Ya leí el apunte de la semana 16: Empresa III. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Insiste en qué acciones debe aprobar una persona y en el gobierno de flujos. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Usa el siguiente texto una vez que termines la lectura y los laboratorios.</p>
+  <pre id="prompt-w16" class="prompt-pre"><code>Actúa como tutor de la semana 16. El alumno trae el prototipo de la semana 15 (agente con guía y tema «Preparar reclamo de práctica»). Tu objetivo: guiar para agregar la acción de registrar la iniciativa en una lista de SharePoint mediante un flujo de agente. Pide que explique el contrato (entradas/salidas), dónde pone la confirmación, cómo valida que el flujo respondió en 100 segundos y qué devuelve en la rama de error. Usa los diez casos de la semana 15 y añade: caso feliz con folio, dato faltante, falla por duplicado y rechazo de confirmación. Verifica que distinga identidad de la conexión, DLP y cuotas. Al cierre, acuerda el entregable de la semana: prototipo con acción, matriz de casos extendida y ficha de gobierno.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> un agente de Copilot Studio que ejecuta una acción mediante un flujo de Power Automate (por ejemplo, registrar una consulta en una lista de SharePoint), con datos ficticios, en el entorno de prueba. Incluye la matriz de autonomía de tus acciones, la ficha de operación y la revisión de riesgos. Además, el avance del proyecto final: tema, alcance, primer prototipo o diseño y casos de prueba iniciales. Después, el examen del bloque 4.</p>
-<p class="study-caption">Si el entorno de prueba de Copilot Studio o la licencia de Power Automate no están disponibles, el equivalente es un agente de n8n que llama a un subflujo, con la parte de Microsoft documentada desde Microsoft Learn.</p>
+
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Leer la página de Microsoft Learn sobre agregar un flujo de agente como herramienta.</p><ul><li><a href="https://learn.microsoft.com/microsoft-copilot-studio/flow-agent">Microsoft Learn. Add an agent flow as a tool to an agent (actualizado el 30-06-2026). Inglés.</a></li></ul></li>
-<li><p>Leer los conceptos de soluciones y la página de entornos administrados.</p><ul><li><a href="https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm">Microsoft Learn. Solution concepts (ALM en Power Platform). Inglés.</a></li><li><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview">Microsoft Learn. Managed Environments overview. Inglés.</a></li></ul></li>
-<li><p>Repasar los riesgos de OWASP para aplicaciones agénticas (semana 8) con la matriz de autonomía.</p><ul><li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>Crea un flujo de agente y revisa su contrato: desencadenador, entradas, respuesta y publicación.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Conexiones y permisos de solo ejecución</a></li></ul></li>
+<li><p>Añade el flujo como herramienta y localiza la opción de confirmación antes de ejecutar.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Configuración de herramientas y autenticación</a></li></ul></li>
+<li><p>Lee la estructura de Try/Catch y Run after, y dibuja la rama Catch que responde al agente.</p><ul><li><a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a></li></ul></li>
+<li><p>Revisa clasificación de conectores y políticas de datos, y anota qué preguntarle a TI.</p><ul><li><a href="https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification">Clasificación de conectores DLP</a></li></ul></li>
+<li><p>Anota qué ejecutor local necesitaría aval de TI y qué cubre Microsoft Foundry Local.</p><ul><li><a href="https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local">Microsoft Foundry Local (CLI vista previa)</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana16_EmpresaIII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría de los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Apunte Semana 16 · Empresa III · Fuentes verificadas el 09-12-2026 · Documentación oficial de Microsoft y normativa chilena verificadas el 09-12-2026</p>
+<p>Microsoft Learn es la referencia para los pasos y las opciones de interfaz. La ruta mínima usa documentación oficial en inglés.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w16" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -471,35 +1048,154 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Copilot Studio y Power Automate <span class="bib-count">(4)</span></summary>
+    <summary>Contrato del flujo y configuración <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/flow-agent">Microsoft Learn. Add an agent flow as a tool to an agent (actualizado el 30-06-2026). Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Requisitos, niveles de herramienta y límite de 100 segundos. Base de la sección 2.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta; módulo &quot;Add structured automation to agents&quot;). Inglés.</a><p>Práctica guiada para conectar automatizaciones a un agente. Complementa la sección 2.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/power-automate/get-started-approvals">Microsoft Learn. Get started with Power Automate approvals. Inglés.</a><p>Repaso de la semana 13: la aprobación humana para acciones que comprometen. Complementa la sección 3.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config">Microsoft Learn. Página de límites y configuración de Power Automate. Inglés.</a><p>Límites de duración y de ejecución que afectan el diseño. Complementa la sección 2.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Crear flujo de agente (GA)</a> <span class="bib-tag">En ruta mínima</span><p>Guía oficial de creación con desencadenador y respuesta</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters">Tipos de entrada y salida admitidos</a><p>Capacitación módulo 3: Number, String, Boolean</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Invocar y configurar flujo en el agente</a> <span class="bib-tag">En ruta mínima</span><p>Detalles, descripción, intención, confirmación dinámica</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-modify-use-with-agent#add-the-agent-trigger-and-response-action">Ramas de respuesta y publicación</a><p>Respond to the agent en cada rama, Publish</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow">Experiencia Microsoft Copilot (workflow en vista previa)</a><p>Build &gt; Tools &gt; Add &gt; Workflow, Save, Publish</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Gobierno <span class="bib-count">(6)</span></summary>
+    <summary>Confirmación y entradas <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm">Microsoft Learn. Solution concepts (ALM en Power Platform). Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Soluciones administradas y no administradas, y por qué usarlas. Base de la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview">Microsoft Learn. Managed Environments overview. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Controles de uso compartido, calidad e informes. Base de la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit">Microsoft Learn. CoE Starter Kit transition to Power Platform admin center (actualizado el 7-05-2026). Inglés.</a><p>Inventario y monitoreo de flujos y agentes desde el centro de administración. Complementa la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Microsoft Learn. Data policies (Power Platform). Inglés.</a><p>Repaso de las políticas de datos. Complementa la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance">Microsoft Learn. Security and governance in Copilot Studio. Inglés.</a><p>Controles de TI sobre agentes, incluida la publicación. Complementa la sección 4.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Learn. Standard harness licensing (Copilot Studio). Inglés.</a><p>Costos y licencias que condicionan el despliegue. Complementa la sección 4.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#details">Configuración de confirmación humana</a><p>Ask the end user before running, mensaje texto o tarjeta adaptativa</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#inputs">Relleno dinámico con IA y personalización</a> <span class="bib-tag">En ruta mínima</span><p>Dynamically fill with AI, Customize, Custom value</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started-teams">Pregunta en tema y mapeo al flujo</a><p>Nodo Question, variable mapeada a entrada</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Riesgos y modelos locales <span class="bib-count">(2)</span></summary>
+    <summary>Tiempo de espera, tamaño y capacidad <span class="bib-count">(6)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Riesgos de agentes que actúan: mal uso de herramientas y abuso de privilegios. Base de la sección 3.</p></li>
-  <li><a href="https://docs.ollama.com/">Ollama. Documentación. Inglés.</a><p>Qué es Ollama y cómo ejecuta modelos abiertos localmente. Base de la sección 5.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Contrato síncrono y 100 segundos</a> <span class="bib-tag">En ruta mínima</span><p>Settings &gt; Networking &gt; Asynchronous response = Off</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes#flowactiontimedout">Error FlowActionTimedOut</a><p>Sobrepasa 100 s sin respuesta</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Respuesta asincrónica</a><p>Activación, canales, retorno en Teams, aviso 3000</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas">Cuotas del agente (1 MB de salida)</a><p>requirements-quotas</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config#concurrency-looping-and-debatching-limits">Concurrencia y límites de 5 min</a><p>Concurrency Control 1–100, 100.000 PPR/5 min</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode#limitations-at-flow-runtime">Express mode (vista previa)</a><p>2 min máx., 64 KB respuesta conector</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Manejo de errores <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a> <span class="bib-tag">En ruta mínima</span><p>Power Automate coding guidelines</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes">Códigos de error del agente</a><p>FlowActionBadGateway, FlowActionException, FlowActionBadRequest, 3002, 3000</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/fix-flow-failures#identify-the-error">Historial y mapa de actividad</a><p>My flows &gt; run history, Test your agent &gt; Show activity map</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Identidad y permisos en SharePoint <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow">Conexiones y permisos de solo ejecución</a> <span class="bib-tag">En ruta mínima</span><p>Provided by run-only user, conexión fija, preguntas frecuentes sobre flujos de agente</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication">Autenticación de herramientas</a><p>User authentication vs Agent author authentication</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow#understand-workflow-connections">Workflow Microsoft Copilot (vista previa)</a><p>Conexiones del invocador, Shared account no aplica</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/connectors/sharepointonline/#create-item">Crear elemento en SharePoint</a><p>Create item, Site Address, List Name</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Gobierno: DLP, ACP, Managed Environments <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification">Clasificación de conectores DLP</a> <span class="bib-tag">En ruta mínima</span><p>Business, Non-Business, Blocked</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Políticas de datos y impacto en flujos</a><p>Guardado Suspended, evaluación en segundo plano</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/connector-action-control">Control de acciones y filtrado HTTP</a><p>Acciones bloqueables, filtrado de destinos en vista previa</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies">ACP (políticas avanzadas)</a><p>Lista de autorización, modo mixto/solo ACP, validación en diseño</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-sharing-limits">Controles de Managed Environments</a><p>Uso compartido, Solution checker, Informe semanal, Maker welcome content</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-licensing">Licenciamiento de entornos administrados</a><p>Cobertura premium obligatoria, vista de consumo en vista previa</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Soluciones, despliegue y ciclo de vida <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-connection-reference">Referencias de conexión</a><p>create-connection-reference</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables">Variables de entorno</a><p>environmentvariables</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/alm/pipelines">Pipelines Power Platform</a><p>dev → test → prod, paquete administrado, aprobación delegada</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/disable-flow">Activar, desactivar, eliminar y restaurar</a><p>Turn off, 21 días restauración, cancelar ejecuciones primero</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config">Apagado por fallos e inactividad</a><p>14 días errores/throttling, 90 días sin disparo con aviso 30 días</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Auditoría, monitoreo e inventario <span class="bib-count">(4)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/analytics-flow">Analytics y Monitor (admin)</a><p>Ejecuciones, errores, conectores, uso compartido; Monitor GA para flujos de nube</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/activity-logging-auditing/activity-logs-power-automate">Purview</a><p>Auditoría de creación, edición, eliminación, permisos</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/dataverse/cloud-flow-run-metadata">FlowRun en Dataverse</a><p>Metadatos de ejecuciones, retención 28/14/7 días o personalizada</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit">CoE Starter Kit e Inventory</a><p>Fin de mantenimiento activo mayo 2026; admin center ofrece Inventory, Usage, Monitor, Actions</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Licencias y límites <span class="bib-count">(5)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config">Límites de flujos y PPR</a><p>30 días duración, 120 s solicitud síncrona, 100 MB/1 GB mensaje</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations">Solicitudes y asignaciones por licencia</a><p>6.000/40.000/250.000 PPR, transición 10.000/200.000/500.000, rollout abril 2027</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Facturación Copilot Studio</a><p>13 créditos/100 acciones flujo, trigger = 1 acción, exención pruebas</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-meters">Medidor PAYG</a><p>USD 0,01 por crédito</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/connectors/sharepointonline/#throttling-limits">SharePoint throttling</a><p>600 llamadas/conexión/60 s</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Modelos locales (concepto) <span class="bib-count">(8)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://docs.ollama.com/windows">Ollama</a><p>Windows 10 22H2+, 4 GB disco, catálogo Gemma 3 4B 3,4 GB, licencia MIT ejecutor</p></li>
+  <li><a href="https://lmstudio.ai/docs/app/system-requirements">LM Studio Desktop</a><p>16 GB RAM / 4 GB VRAM recomendados, licencia personal/empresarial interno</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local">Microsoft Foundry Local (CLI vista previa)</a> <span class="bib-tag">En ruta mínima</span><p>Windows 11 24H2+, CPU/GPU/NPU, optimizado 1 usuario, sin suscripción Azure</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/windows/ai/windows-ai-comparison">Windows AI APIs / Copilot+ PC</a><p>NPU 40 TOPS+, 16 GB RAM, Phi Silica en NPU, Aion Instruct Insider dic 2026</p></li>
+  <li><a href="https://docs.ollama.com/api/openai-compatibility">Endpoint compatible OpenAI</a><p>Ollama, LM Studio, Foundry Local lo ofrecen</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">MCP en Copilot Studio</a><p>Servidor MCP estándar, herramienta MCP en vista previa para Microsoft Copilot</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-external-response-model">Modelo principal externo y BYO</a><p>Selector modelos publicados/nube, BYO Prompt = despliegue Azure AI Foundry</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-app-control">Control de apps en Intune</a><p>TI administra aplicaciones autorizadas en dispositivos gestionados</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Seguridad del agente <span class="bib-count">(6)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/prompt-injection/">Catálogo Zero Trust: inyección de prompt</a><p>Directa e indirecta, técnicas de ataque</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance">Seguridad y gobierno de Copilot Studio</a><p>Protección integrada, proveedor externo</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-agent-runtime-view">Runtime protection (estado)</a><p>Bloqueos por amenaza, política, moderación; activada automáticamente</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider">Proveedor externo en ejecución (vista previa)</a><p>1 s decisión, por defecto permite, Block the query configurable</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Configuración de herramientas y autenticación</a> <span class="bib-tag">En ruta mínima</span><p>Credenciales de usuario/creador, Ask before running, validación entradas</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention">Políticas de datos en Copilot Studio</a><p>admin-data-loss-prevention</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Prueba de la acción <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot">Panel de prueba y activity map</a><p>Test your agent, Track between topics, Variables, mapa con orquestación generativa</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity">Mapa de actividad y historial</a><p>authoring-review-activity</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview">Evaluación de agentes (GA estándar mar 2026)</a><p>Single responses, Conversation, Compare meaning, Capability use</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Costos y examen <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Tarifas Copilot Credits</a><p>Clásica 1, generativa 2, grafo 10, acción agente 5, flujo 13/100, AI tools básico/estándar/premium, contenido 8/página</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview">Facturación harness Microsoft Copilot</a><p>Vista previa y pruebas consumen créditos, guía propia</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/ai-builder/credit-management">Medición AI Builder</a><p>Detalle de prompts y modelos</p></li>
       </ul>
     </div>
   </details>
@@ -508,20 +1204,12 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Intención</li>
-            <li>Validación y confirmación</li>
-            <li>Flujo autorizado</li>
-            <li>Comprobante de ejecución</li>
+            <li>El flujo de agente se declara con **When an agent calls the flow** y **Respond to the agent**.</li>
+            <li>Las entradas y salidas fijan el contrato; el agente decide cuándo invocarlo.</li>
+            <li>La confirmación humana antecede a la escritura en el sistema de destino.</li>
+            <li>El flujo responde en 100 segundos síncronos o usa modo asíncrono; en ambas rutas usa Try/Catch y devuelve estado y folio.</li>
+            <li>El gobierno DLP, la identidad de la conexión y los límites de concurrencia y cuotas completan el control.</li>
           </ol>
-        </section>
-<section class="case" id="caso">
-          <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>Un agente ficticio solicita cambiar una ficha a «lista para revisión». El flujo comprueba la autorización y el estado vigente. Si la ficha fue modificada por otra persona, devuelve conflicto y el agente deriva la revisión.</p>
-        </section>
-<section class="takeaway">
-          <h2>Para recordar</h2>
-          <p>Una confirmación debe basarse en el resultado devuelto por el flujo, con evidencia de la acción y un camino de recuperación.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="16">
   <h2 id="ciclo-heading">Seguimiento de la semana 16</h2>

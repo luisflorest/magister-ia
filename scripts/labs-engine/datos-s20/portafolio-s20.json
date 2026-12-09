@@ -1,0 +1,69 @@
+{
+  "id": "portafolio-s20",
+  "type": "clasificar-riesgos",
+  "title": "Higiene del portafolio",
+  "kicker": "Laboratorio interactivo · Antes de compartir",
+  "prompt": "Marca los elementos que debes corregir antes de compartir tu portafolio con el evaluador externo.",
+  "items": [
+    {
+      "id": "captura-correo",
+      "label": "Una captura de pantalla con una dirección de correo real en la esquina.",
+      "risk": true,
+      "explanation": "Aunque no sea parte del ejercicio, es un dato personal. Recórtala o reemplázala."
+    },
+    {
+      "id": "minuta-ficticia",
+      "label": "La minuta de prueba con nombres inventados.",
+      "risk": false,
+      "explanation": "Es un dato ficticio. Es el tipo de material que el portafolio debe contener."
+    },
+    {
+      "id": "token-flujo",
+      "label": "La exportación de un flujo con una clave de acceso en un parámetro.",
+      "risk": true,
+      "explanation": "Las claves y los tokens no se comparten. Quítalos, revoca la clave y vuelve a exportar."
+    },
+    {
+      "id": "matriz-casos",
+      "label": "La matriz de diez casos con salidas observadas y estados.",
+      "risk": false,
+      "explanation": "Es evidencia necesaria y no contiene datos reales."
+    },
+    {
+      "id": "metadatos-autor",
+      "label": "Un documento con el nombre y el equipo del autor en las propiedades del archivo.",
+      "risk": true,
+      "explanation": "Los metadatos pueden revelar datos que no quieres compartir. Límpialos."
+    },
+    {
+      "id": "nota-evaluador",
+      "label": "La nota del evaluador externo con la evidencia que citó.",
+      "risk": false,
+      "explanation": "Forma parte del portafolio según el programa."
+    },
+    {
+      "id": "export-chat-real",
+      "label": "Una conversación con el tutor donde pegaste una minuta real del banco.",
+      "risk": true,
+      "explanation": "Nunca se usan datos reales del banco en herramientas personales. Elimina la conversación y avisa a quien corresponda."
+    },
+    {
+      "id": "plan-b",
+      "label": "La grabación corta de la demostración, con datos ficticios.",
+      "risk": false,
+      "explanation": "Es el plan B y prueba el funcionamiento sin exponer datos."
+    },
+    {
+      "id": "url-interna",
+      "label": "Una captura que muestra la dirección de un sistema interno del banco.",
+      "risk": true,
+      "explanation": "Revela información interna. Ocúltala o reemplázala por un ejemplo ficticio."
+    },
+    {
+      "id": "indice",
+      "label": "Un índice breve que enlaza las veinte carpetas.",
+      "risk": false,
+      "explanation": "Ayuda a quien abre el portafolio por primera vez y no añade riesgo."
+    }
+  ]
+}

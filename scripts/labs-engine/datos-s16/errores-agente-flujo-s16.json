@@ -1,0 +1,159 @@
+{
+  "id": "errores-agente-flujo-s16",
+  "type": "escenarios-eleccion",
+  "title": "Diagnóstico y respuesta controlada",
+  "kicker": "Laboratorio interactivo · Errores del agente en flujo",
+  "prompt": "Ante cada falla del flujo ficticio de Banco Andino, elige el diagnóstico y la respuesta controlada. Usa 100 segundos como plazo síncrono y no inventes cifras.",
+  "scenarios": [
+    {
+      "id": "plazo-sincrono",
+      "title": "El flujo se demora",
+      "prompt": "Una escritura tarda más de 100 segundos antes de llegar a «Respond to the agent» y el chat muestra un error.",
+      "options": [
+        {
+          "id": "timeout",
+          "label": "FlowActionTimedOut: la respuesta no llegó dentro de 100 s",
+          "explanation": "El plazo de la acción del agente es de 100 s hasta Respond to the agent. Deja el trabajo largo después de la respuesta, dentro de los 30 días de duración, y revisa el historial antes de reintentar."
+        },
+        {
+          "id": "bad-request",
+          "label": "FlowActionBadRequest: faltó un campo de entrada",
+          "explanation": "El caso describe una demora, no una entrada ausente. BadRequest corresponde a entradas faltantes o incompatibles."
+        },
+        {
+          "id": "dlp",
+          "label": "Un bloqueo de DLP suspendió el flujo",
+          "explanation": "Un bloqueo de política aparece como error de política o flujo suspendido, no como una respuesta que llega tarde."
+        }
+      ],
+      "correct": [
+        "timeout"
+      ]
+    },
+    {
+      "id": "dato-faltante",
+      "title": "Falta el detalle",
+      "prompt": "El agente invoca el flujo con codigo y titulo, pero el detalle llega vacío.",
+      "options": [
+        {
+          "id": "bad-request",
+          "label": "FlowActionBadRequest: una entrada obligatoria viene vacía",
+          "explanation": "La condición del flujo debe devolver falta_dato, identificar el campo y no llamar a SharePoint. El agente pide el dato antes de confirmar."
+        },
+        {
+          "id": "timeout",
+          "label": "FlowActionTimedOut: el flujo no respondió en 100 s",
+          "explanation": "El problema es un dato ausente, no el tiempo de respuesta."
+        },
+        {
+          "id": "bad-gateway",
+          "label": "FlowActionBadGateway: una acción interna falló",
+          "explanation": "BadGateway corresponde a un 502 o a un flujo que termina antes de responder, no a una entrada vacía."
+        }
+      ],
+      "correct": [
+        "bad-request"
+      ]
+    },
+    {
+      "id": "dlp-bloqueo",
+      "title": "Conector bloqueado",
+      "prompt": "La política de datos bloquea el conector del flujo y el diseñador muestra un error de política.",
+      "options": [
+        {
+          "id": "politica",
+          "label": "Bloqueo de DLP: registrar y llevar el caso a TI",
+          "explanation": "No reintentes a ciegas. Guarda el identificador, el conector y el destino, y pide a TI validar la política aplicada al entorno antes de cambiar el diseño."
+        },
+        {
+          "id": "duplicado",
+          "label": "Duplicado: el código ya existe en la lista",
+          "explanation": "El caso habla de un bloqueo de política, no de un rechazo por código único."
+        },
+        {
+          "id": "timeout",
+          "label": "FlowActionTimedOut: se superó el plazo de 100 s",
+          "explanation": "El error de política no depende del tiempo de ejecución del flujo."
+        }
+      ],
+      "correct": [
+        "politica"
+      ]
+    },
+    {
+      "id": "dueno-sale",
+      "title": "Cambia el dueño",
+      "prompt": "La persona dueña del flujo sale de la organización y las conexiones quedan a nombre de una cuenta inactiva.",
+      "options": [
+        {
+          "id": "propiedad",
+          "label": "Revisar propiedad y conexiones antes de reintentar",
+          "explanation": "Confirma quién es el dueño actual, transfiere la propiedad y las conexiones, y valida el permiso efectivo sobre SharePoint. El inventario puede mostrar al creador desactualizado."
+        },
+        {
+          "id": "campos",
+          "label": "Pedir de nuevo los tres campos al agente",
+          "explanation": "Las entradas pueden estar completas aunque la conexión ya no tenga permisos."
+        },
+        {
+          "id": "timeout",
+          "label": "Bajar el trabajo después de Respond to the agent",
+          "explanation": "Mover pasos no resuelve una conexión sin dueño activo ni permisos efectivos."
+        }
+      ],
+      "correct": [
+        "propiedad"
+      ]
+    },
+    {
+      "id": "duplicado-catch",
+      "title": "Código repetido",
+      "prompt": "Se registra otra vez lab-alfa con los tres campos y SharePoint rechaza el duplicado por la columna de valores únicos.",
+      "options": [
+        {
+          "id": "catch",
+          "label": "La rama Catch devuelve estado error y folio sin dato",
+          "explanation": "El historial muestra el fallo de Create item y la ruta Catch. El chat recibe un error controlado y sigue existiendo una sola fila con lab-alfa."
+        },
+        {
+          "id": "exito",
+          "label": "El flujo devuelve estado creado con un folio nuevo",
+          "explanation": "Un duplicado rechazado no genera una fila ni un folio nuevo. Inventar un folio contradice la lista."
+        },
+        {
+          "id": "silencio",
+          "label": "El flujo termina sin responder al agente",
+          "explanation": "Sin respuesta, el agente muestra un error de flujo. La ruta de error debe devolver las mismas salidas declaradas."
+        }
+      ],
+      "correct": [
+        "catch"
+      ]
+    },
+    {
+      "id": "bad-gateway",
+      "title": "Falla interna",
+      "prompt": "Una acción interna devuelve 502 y el flujo termina antes de llegar a la respuesta.",
+      "options": [
+        {
+          "id": "bad-gateway",
+          "label": "FlowActionBadGateway: el flujo terminó antes de responder",
+          "explanation": "Ubica el paso fallido en el historial y devuelve un mensaje sencillo desde Catch. Deja el error técnico en el historial, no en el chat."
+        },
+        {
+          "id": "duplicado",
+          "label": "Duplicado por la columna única",
+          "explanation": "El 502 describe una falla de una acción interna, no un rechazo por valores únicos."
+        },
+        {
+          "id": "bad-request",
+          "label": "Entrada incompatible enviada por el agente",
+          "explanation": "BadRequest se usa cuando faltan entradas o no calzan con el tipo; aquí la acción interna ya falló."
+        }
+      ],
+      "correct": [
+        "bad-gateway"
+      ]
+    }
+  ]
+}

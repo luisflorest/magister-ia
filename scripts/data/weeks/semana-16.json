@@ -1,0 +1,269 @@
+{
+  "heroArt": {
+    "file": "hero-agente-accion.svg",
+    "width": 920,
+    "height": 512,
+    "alt": "El agente de Banco Andino invoca un flujo de agente. El contrato declara entradas y salidas. La confirmación pide autorización antes de escribir. El flujo usa Try/Catch y responde con estado y folio. Todo se comprueba en el panel de prueba del entorno autorizado."
+  },
+  "labScripts": [
+    "labs/engine.js"
+  ],
+  "visuals": {},
+  "supplements": {
+    "2.1": [
+      {
+        "type": "figure",
+        "file": "contrato-agente-flujo",
+        "alt": "El agente envía entradas al flujo a través de When an agent calls the flow. El flujo procesa en Try/Catch y devuelve salidas con Respond to the agent. El contrato fija nombres, tipos y cardinalidad.",
+        "caption": "Contrato del flujo de agente: entradas declaradas en el desencadenador, salidas en la respuesta. El agente decide cuándo invocar según la descripción de la herramienta."
+      }
+    ],
+    "2.3": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"acciones-contrato-s16\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-acciones-contrato-s16-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Contrato agente-flujo</span>\n  <h3 id=\"sim-acciones-contrato-s16-title\">Componentes del contrato agente-flujo</h3>\n  <p class=\"lab-prompt\">Clasifica cada pieza del flujo ficticio de Banco Andino. Distingue el disparador, las entradas, los pasos, la respuesta, la confirmación y la identidad.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"acciones-contrato-s16\",\"type\":\"escenarios-eleccion\",\"title\":\"Componentes del contrato agente-flujo\",\"kicker\":\"Laboratorio interactivo · Contrato agente-flujo\",\"prompt\":\"Clasifica cada pieza del flujo ficticio de Banco Andino. Distingue el disparador, las entradas, los pasos, la respuesta, la confirmación y la identidad.\",\"scenarios\":[{\"id\":\"disparador\",\"title\":\"El flujo se inicia\",\"prompt\":\"La plantilla declara «When an agent calls the flow» como primer nodo del flujo.\",\"options\":[{\"id\":\"disparador\",\"label\":\"Disparador\",\"explanation\":\"Ese nodo es el desencadenador que recibe la llamada del agente y define qué entradas llegan al flujo.\"},{\"id\":\"paso\",\"label\":\"Paso del flujo\",\"explanation\":\"Un paso ejecuta una acción dentro del flujo. El primer nodo que inicia la ejecución es el disparador.\"},{\"id\":\"salida\",\"label\":\"Salida\",\"explanation\":\"Las salidas se declaran en la acción de respuesta, no en el nodo que inicia el flujo.\"}],\"correct\":[\"disparador\"]},{\"id\":\"entradas\",\"title\":\"Datos que llegan\",\"prompt\":\"Se agregan codigo, titulo y detalle como Text con «Add an input» en el desencadenador.\",\"options\":[{\"id\":\"entradas\",\"label\":\"Parámetros de entrada\",\"explanation\":\"Cada valor agregado al desencadenador es una entrada que el agente debe completar antes de invocar el flujo.\"},{\"id\":\"responder\",\"label\":\"Respond to the agent\",\"explanation\":\"La acción de respuesta devuelve valores al agente. No declara los datos que recibe el flujo.\"},{\"id\":\"identidad\",\"label\":\"Identidad\",\"explanation\":\"La identidad corresponde a la conexión que usa cada conector, no a la declaración de entradas.\"}],\"correct\":[\"entradas\"]},{\"id\":\"pasos\",\"title\":\"Validación interna\",\"prompt\":\"Una Condition revisa que los tres campos vengan con valor antes de tocar SharePoint.\",\"options\":[{\"id\":\"disparador\",\"label\":\"Disparador\",\"explanation\":\"El disparador solo inicia la ejecución y recibe las entradas. La comparación ocurre después.\"},{\"id\":\"pasos\",\"label\":\"Pasos del flujo\",\"explanation\":\"La condición y la escritura son pasos que el flujo ejecuta en orden después de recibir la llamada.\"},{\"id\":\"salida\",\"label\":\"Salida\",\"explanation\":\"Las salidas son valores declarados para devolver al agente. La validación es trabajo interno del flujo.\"}],\"correct\":[\"pasos\"]},{\"id\":\"responder\",\"title\":\"Retorno al agente\",\"prompt\":\"La acción «Respond to the agent» entrega estado, mensaje y folio antes del plazo síncrono de 100 segundos.\",\"options\":[{\"id\":\"entradas\",\"label\":\"Parámetros de entrada\",\"explanation\":\"Las entradas viajan del agente al flujo. Aquí el flujo está devolviendo valores al agente.\"},{\"id\":\"responder\",\"label\":\"Respond to the agent\",\"explanation\":\"Es la acción de retorno del flujo. Debe llegar dentro del plazo de 100 segundos y con «Asynchronous response = Off».\"},{\"id\":\"salida\",\"label\":\"Salida\",\"explanation\":\"Estado, mensaje y folio son las salidas declaradas; la acción que las devuelve es Respond to the agent.\"}],\"correct\":[\"responder\"]},{\"id\":\"salida\",\"title\":\"Qué devuelve\",\"prompt\":\"El contrato fija estado, mensaje y folio como texto en todas las ramas del flujo.\",\"options\":[{\"id\":\"salida\",\"label\":\"Salida\",\"explanation\":\"Esos tres valores son las salidas declaradas. Cada rama, incluida la de error, debe devolverlos con el mismo nombre y tipo.\"},{\"id\":\"confirmacion\",\"label\":\"Confirmación humana\",\"explanation\":\"La confirmación pide aprobación antes de ejecutar. No define los valores que el flujo devuelve.\"},{\"id\":\"pasos\",\"label\":\"Pasos del flujo\",\"explanation\":\"Los pasos producen los valores. La declaración de lo que se devuelve al agente es la salida.\"}],\"correct\":[\"salida\"]},{\"id\":\"confirmacion\",\"title\":\"Antes de escribir\",\"prompt\":\"En Details se activa «Ask the end user before running» para que la persona confirme la escritura.\",\"options\":[{\"id\":\"confirmacion\",\"label\":\"Confirmación humana\",\"explanation\":\"La opción parte en No y pide aceptación antes de ejecutar. Se recomienda en ámbitos sensibles o regulados.\"},{\"id\":\"identidad\",\"label\":\"Identidad\",\"explanation\":\"La identidad define permisos efectivos sobre el recurso. No reemplaza la confirmación de la persona.\"},{\"id\":\"disparador\",\"label\":\"Disparador\",\"explanation\":\"El disparador inicia el flujo cuando el agente lo invoca, ya sea tras una confirmación o sin ella.\"}],\"correct\":[\"confirmacion\"]},{\"id\":\"identidad\",\"title\":\"Quién escribe\",\"prompt\":\"La conexión de SharePoint define los permisos con los que se crea la fila en la lista de prueba.\",\"options\":[{\"id\":\"identidad\",\"label\":\"Identidad de la conexión\",\"explanation\":\"Cada conector actúa con los permisos de su conexión. Una conexión fija puede escribir más de lo que la persona del chat podría.\"},{\"id\":\"salida\",\"label\":\"Salida\",\"explanation\":\"El folio devuelto no otorga permisos. La escritura depende de la conexión usada por el conector.\"},{\"id\":\"pasos\",\"label\":\"Pasos del flujo\",\"explanation\":\"La acción Create item es un paso, pero el permiso efectivo lo determina la identidad de la conexión.\"}],\"correct\":[\"identidad\"]}]}</script>\n</section>\n",
+        "headingId": "sim-acciones-contrato-s16-title",
+        "label": "Contrato, confirmación e identidad"
+      }
+    ],
+    "3.4": [
+      {
+        "type": "figure",
+        "file": "try-catch-agente",
+        "alt": "El flujo recibe entradas en When an agent calls the flow. Un Scope Try encierra Create item de SharePoint. Si Try falla o expira, Scope Catch con Run after en falla y expiración ejecuta Respond to the agent con estado=error, mensaje controlado y folio=sin dato. Try exitoso responde con estado=creado, mensaje de registro y folio=ID.",
+        "caption": "Patrón Try/Catch en flujo de agente: ambas rutas convergen en Respond to the agent con el mismo conjunto de salidas."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"errores-agente-flujo-s16\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-errores-agente-flujo-s16-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Errores del agente en flujo</span>\n  <h3 id=\"sim-errores-agente-flujo-s16-title\">Diagnóstico y respuesta controlada</h3>\n  <p class=\"lab-prompt\">Ante cada falla del flujo ficticio de Banco Andino, elige el diagnóstico y la respuesta controlada. Usa 100 segundos como plazo síncrono y no inventes cifras.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"errores-agente-flujo-s16\",\"type\":\"escenarios-eleccion\",\"title\":\"Diagnóstico y respuesta controlada\",\"kicker\":\"Laboratorio interactivo · Errores del agente en flujo\",\"prompt\":\"Ante cada falla del flujo ficticio de Banco Andino, elige el diagnóstico y la respuesta controlada. Usa 100 segundos como plazo síncrono y no inventes cifras.\",\"scenarios\":[{\"id\":\"plazo-sincrono\",\"title\":\"El flujo se demora\",\"prompt\":\"Una escritura tarda más de 100 segundos antes de llegar a «Respond to the agent» y el chat muestra un error.\",\"options\":[{\"id\":\"timeout\",\"label\":\"FlowActionTimedOut: la respuesta no llegó dentro de 100 s\",\"explanation\":\"El plazo de la acción del agente es de 100 s hasta Respond to the agent. Deja el trabajo largo después de la respuesta, dentro de los 30 días de duración, y revisa el historial antes de reintentar.\"},{\"id\":\"bad-request\",\"label\":\"FlowActionBadRequest: faltó un campo de entrada\",\"explanation\":\"El caso describe una demora, no una entrada ausente. BadRequest corresponde a entradas faltantes o incompatibles.\"},{\"id\":\"dlp\",\"label\":\"Un bloqueo de DLP suspendió el flujo\",\"explanation\":\"Un bloqueo de política aparece como error de política o flujo suspendido, no como una respuesta que llega tarde.\"}],\"correct\":[\"timeout\"]},{\"id\":\"dato-faltante\",\"title\":\"Falta el detalle\",\"prompt\":\"El agente invoca el flujo con codigo y titulo, pero el detalle llega vacío.\",\"options\":[{\"id\":\"bad-request\",\"label\":\"FlowActionBadRequest: una entrada obligatoria viene vacía\",\"explanation\":\"La condición del flujo debe devolver falta_dato, identificar el campo y no llamar a SharePoint. El agente pide el dato antes de confirmar.\"},{\"id\":\"timeout\",\"label\":\"FlowActionTimedOut: el flujo no respondió en 100 s\",\"explanation\":\"El problema es un dato ausente, no el tiempo de respuesta.\"},{\"id\":\"bad-gateway\",\"label\":\"FlowActionBadGateway: una acción interna falló\",\"explanation\":\"BadGateway corresponde a un 502 o a un flujo que termina antes de responder, no a una entrada vacía.\"}],\"correct\":[\"bad-request\"]},{\"id\":\"dlp-bloqueo\",\"title\":\"Conector bloqueado\",\"prompt\":\"La política de datos bloquea el conector del flujo y el diseñador muestra un error de política.\",\"options\":[{\"id\":\"politica\",\"label\":\"Bloqueo de DLP: registrar y llevar el caso a TI\",\"explanation\":\"No reintentes a ciegas. Guarda el identificador, el conector y el destino, y pide a TI validar la política aplicada al entorno antes de cambiar el diseño.\"},{\"id\":\"duplicado\",\"label\":\"Duplicado: el código ya existe en la lista\",\"explanation\":\"El caso habla de un bloqueo de política, no de un rechazo por código único.\"},{\"id\":\"timeout\",\"label\":\"FlowActionTimedOut: se superó el plazo de 100 s\",\"explanation\":\"El error de política no depende del tiempo de ejecución del flujo.\"}],\"correct\":[\"politica\"]},{\"id\":\"dueno-sale\",\"title\":\"Cambia el dueño\",\"prompt\":\"La persona dueña del flujo sale de la organización y las conexiones quedan a nombre de una cuenta inactiva.\",\"options\":[{\"id\":\"propiedad\",\"label\":\"Revisar propiedad y conexiones antes de reintentar\",\"explanation\":\"Confirma quién es el dueño actual, transfiere la propiedad y las conexiones, y valida el permiso efectivo sobre SharePoint. El inventario puede mostrar al creador desactualizado.\"},{\"id\":\"campos\",\"label\":\"Pedir de nuevo los tres campos al agente\",\"explanation\":\"Las entradas pueden estar completas aunque la conexión ya no tenga permisos.\"},{\"id\":\"timeout\",\"label\":\"Bajar el trabajo después de Respond to the agent\",\"explanation\":\"Mover pasos no resuelve una conexión sin dueño activo ni permisos efectivos.\"}],\"correct\":[\"propiedad\"]},{\"id\":\"duplicado-catch\",\"title\":\"Código repetido\",\"prompt\":\"Se registra otra vez lab-alfa con los tres campos y SharePoint rechaza el duplicado por la columna de valores únicos.\",\"options\":[{\"id\":\"catch\",\"label\":\"La rama Catch devuelve estado error y folio sin dato\",\"explanation\":\"El historial muestra el fallo de Create item y la ruta Catch. El chat recibe un error controlado y sigue existiendo una sola fila con lab-alfa.\"},{\"id\":\"exito\",\"label\":\"El flujo devuelve estado creado con un folio nuevo\",\"explanation\":\"Un duplicado rechazado no genera una fila ni un folio nuevo. Inventar un folio contradice la lista.\"},{\"id\":\"silencio\",\"label\":\"El flujo termina sin responder al agente\",\"explanation\":\"Sin respuesta, el agente muestra un error de flujo. La ruta de error debe devolver las mismas salidas declaradas.\"}],\"correct\":[\"catch\"]},{\"id\":\"bad-gateway\",\"title\":\"Falla interna\",\"prompt\":\"Una acción interna devuelve 502 y el flujo termina antes de llegar a la respuesta.\",\"options\":[{\"id\":\"bad-gateway\",\"label\":\"FlowActionBadGateway: el flujo terminó antes de responder\",\"explanation\":\"Ubica el paso fallido en el historial y devuelve un mensaje sencillo desde Catch. Deja el error técnico en el historial, no en el chat.\"},{\"id\":\"duplicado\",\"label\":\"Duplicado por la columna única\",\"explanation\":\"El 502 describe una falla de una acción interna, no un rechazo por valores únicos.\"},{\"id\":\"bad-request\",\"label\":\"Entrada incompatible enviada por el agente\",\"explanation\":\"BadRequest se usa cuando faltan entradas o no calzan con el tipo; aquí la acción interna ya falló.\"}],\"correct\":[\"bad-gateway\"]}]}</script>\n</section>\n",
+        "headingId": "sim-errores-agente-flujo-s16-title",
+        "label": "Límites, asíncrono y Try/Catch"
+      }
+    ],
+    "4.1": [
+      {
+        "type": "figure",
+        "file": "gobierno-flujos-16",
+        "alt": "Entorno autorizado con DLP, conexiones supervisadas, copropietarios y solución empaquetada. La acción del agente vive en un flujo cloud dentro de la solución, con versionado, ALM y pruebas en entorno de prueba antes de promover a producción.",
+        "caption": "El gobierno del flujo rodea la acción del agente: entorno, DLP, conexiones, solución y pruebas."
+      },
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"gobierno-flujos-s16\" data-engine=\"clasificar-riesgos\" aria-labelledby=\"sim-gobierno-flujos-s16-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Gobierno de flujos</span>\n  <h3 id=\"sim-gobierno-flujos-s16-title\">Riesgos y controles del flujo</h3>\n  <p class=\"lab-prompt\">Marca cada situación que introduce un riesgo o requiere corrección en el flujo ficticio de Banco Andino. Deja sin marcar los controles que ya están aplicados dentro del escenario.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"gobierno-flujos-s16\",\"type\":\"clasificar-riesgos\",\"title\":\"Riesgos y controles del flujo\",\"kicker\":\"Laboratorio interactivo · Gobierno de flujos\",\"prompt\":\"Marca cada situación que introduce un riesgo o requiere corrección en el flujo ficticio de Banco Andino. Deja sin marcar los controles que ya están aplicados dentro del escenario.\",\"items\":[{\"id\":\"dlp-mixto\",\"label\":\"El diseño combina un conector Business con uno Non-business en la misma operación, y la política del entorno los separa.\",\"risk\":true,\"explanation\":\"Tener licencia para ambos no habilita combinarlos. El flujo debe usar conectores del mismo grupo o TI debe revisar la política aplicable al diseño.\"},{\"id\":\"http-dinamico\",\"label\":\"TI autorizó destinos HTTP estáticos, pero el flujo arma la URL en ejecución desde una variable.\",\"risk\":true,\"explanation\":\"El filtro de destinos evalúa URLs estáticas. Las construidas en ejecución quedan fuera de esa evaluación y deben revisarse con TI antes de usarlas.\"},{\"id\":\"sitio-acotado\",\"label\":\"TI aprueba el sitio de práctica, acota sus permisos y confirma la identidad efectiva de cada perfil de prueba.\",\"risk\":false,\"explanation\":\"Delimitar el sitio y validar la identidad reduce el alcance de la conexión. Deja constancia de la configuración y de quién puede ver la evidencia.\"},{\"id\":\"sin-cobertura\",\"label\":\"Se activa un entorno administrado con solo conectores estándar y nadie confirma la cobertura premium ni el pago por uso.\",\"risk\":true,\"explanation\":\"El uso activo en un entorno administrado exige cobertura elegible, aunque el flujo use solo conectores estándar. TI debe revisar los derechos del flujo.\"},{\"id\":\"conexiones-directas\",\"label\":\"Un flujo creado fuera de la solución se importa a producción conservando sus conexiones directas.\",\"risk\":true,\"explanation\":\"Al agregarlo desde fuera, inicialmente conserva conexiones directas. La migración a referencias de conexión queda pendiente y debe resolverse antes del despliegue.\"},{\"id\":\"auditoria\",\"label\":\"Quien revisa la auditoría en Purview tiene el rol Audit Logs y documenta creador, cambios y permisos.\",\"risk\":false,\"explanation\":\"La auditoría de Purview permite revisar quién creó, editó o cambió permisos del flujo. Es un control, no un riesgo.\"},{\"id\":\"inventario-owner\",\"label\":\"El inventario muestra como Owner a quien creó el flujo, aunque el dueño actual cambió hace semanas.\",\"risk\":true,\"explanation\":\"La columna Owner no se actualiza cuando cambia el dueño. Confirma la persona responsable actual y el respaldo operativo antes de apoyarte en el inventario.\"},{\"id\":\"inactividad\",\"label\":\"El flujo acumula 90 días sin dispararse y nadie revisa el aviso que llega 30 días antes.\",\"risk\":true,\"explanation\":\"El servicio puede apagar un flujo tras 90 días sin desencadenarse. El aviso previo existe para revisar si el flujo sigue siendo necesario.\"},{\"id\":\"evidencia\",\"label\":\"La evidencia del historial se captura antes de 28 días y se registra quién puede verla o descargarla.\",\"risk\":false,\"explanation\":\"La retención de ejecuciones ronda los 28 a 30 días según la superficie. Capturar antes y controlar el acceso protege la evidencia de prueba.\"},{\"id\":\"compartir-sin-regla\",\"label\":\"El equipo comparte el flujo de agente con un grupo sin revisar la regla de uso compartido del entorno.\",\"risk\":true,\"explanation\":\"Managed Environments puede habilitar o impedir nuevas comparticiones. Revisa la regla vigente antes de compartir un flujo de agente.\"},{\"id\":\"ppr-confirmado\",\"label\":\"TI confirma las 250.000 solicitudes por tenant cada 24 horas para flujos invocados por un agente con paquete de Copilot Studio.\",\"risk\":false,\"explanation\":\"Ese cupo está documentado para flujos de nube invocados por un agente con al menos un paquete de Copilot Studio. Confirmar el consumo con TI es un control.\"}]}</script>\n</section>\n",
+        "headingId": "sim-gobierno-flujos-s16-title"
+      }
+    ],
+    "8.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"guia-proyecto-final-s16\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-guia-proyecto-final-s16-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Revisión de avance semana 16</span>\n  <h3 id=\"sim-guia-proyecto-final-s16-title\">Rúbrica de avance del proyecto final</h3>\n  <p class=\"lab-prompt\">Evalúa el estado actual de tu proyecto final según los cuatro criterios de la rúbrica. Elige el nivel que mejor describe tu avance en cada criterio. La nota de aprobación es 5,0 (nivel 5).</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"guia-proyecto-final-s16\",\"type\":\"escenarios-eleccion\",\"title\":\"Rúbrica de avance del proyecto final\",\"kicker\":\"Laboratorio interactivo · Revisión de avance semana 16\",\"prompt\":\"Evalúa el estado actual de tu proyecto final según los cuatro criterios de la rúbrica. Elige el nivel que mejor describe tu avance en cada criterio. La nota de aprobación es 5,0 (nivel 5).\",\"scenarios\":[{\"id\":\"dominio-conceptual\",\"title\":\"Dominio conceptual (30 %)\",\"prompt\":\"¿Cómo explicas la solución, sus límites y sus alternativas ante casos límite?\",\"options\":[{\"id\":\"nivel-3\",\"label\":\"Nivel 3 · Repite definiciones\",\"explanation\":\"Describe qué hace la solución usando términos del curso, sin explicar por qué funciona ni sus límites.\"},{\"id\":\"nivel-5\",\"label\":\"Nivel 5 · Explica por qué funciona y sus límites\",\"explanation\":\"Argumenta el diseño, identifica supuestos y describe en qué condiciones la solución puede fallar.\"},{\"id\":\"nivel-7\",\"label\":\"Nivel 7 · Predice cuándo falla y propone una alternativa\",\"explanation\":\"Anticipa modos de falla concretos y tiene un plan B documentado para cada uno.\"}],\"correct\":[\"nivel-5\"]},{\"id\":\"ejecucion-practica\",\"title\":\"Ejecución práctica (30 %)\",\"prompt\":\"¿Qué evidencia tienes de que el prototipo funciona con datos ficticios?\",\"options\":[{\"id\":\"nivel-3\",\"label\":\"Nivel 3 · No funciona o no hay evidencia\",\"explanation\":\"El prototipo no completa el caso base o no hay capturas, logs ni folios que lo acrediten.\"},{\"id\":\"nivel-5\",\"label\":\"Nivel 5 · Funciona en el caso base, con evidencia\",\"explanation\":\"El caso feliz se ejecuta, genera el folio y la fila en SharePoint; tienes capturas del historial y de la lista.\"},{\"id\":\"nivel-7\",\"label\":\"Nivel 7 · Funciona en casos límite y trae sus pruebas\",\"explanation\":\"Cubre dato faltante, cancelación, duplicado, sin permiso y falla de servicio; cada caso tiene su evidencia.\"}],\"correct\":[\"nivel-5\"]},{\"id\":\"riesgo-gobierno\",\"title\":\"Riesgo y gobierno (20 %)\",\"prompt\":\"¿Cómo has clasificado los datos, los riesgos y qué controles has aplicado y verificado?\",\"options\":[{\"id\":\"nivel-3\",\"label\":\"Nivel 3 · No identifica datos ni riesgos\",\"explanation\":\"No hay matriz de clasificación de datos ni análisis de riesgos documentado.\"},{\"id\":\"nivel-5\",\"label\":\"Nivel 5 · Clasifica los datos y nombra controles\",\"explanation\":\"Identifica datos personales/sensibles, lista riesgos (DLP, identidad, inyección) y asigna un control a cada uno.\"},{\"id\":\"nivel-7\",\"label\":\"Nivel 7 · Controles aplicados y verificados\",\"explanation\":\"Cada control está configurado en el flujo/agente (confirmación, Try/Catch, conexión acotada, validación de entradas) y probado con evidencia.\"}],\"correct\":[\"nivel-5\"]},{\"id\":\"aplicabilidad-banco\",\"title\":\"Aplicabilidad al banco (20 %)\",\"prompt\":\"¿El prototipo resuelve un dolor real de la Gerencia con beneficiario claro y métrica de implementación?\",\"options\":[{\"id\":\"nivel-3\",\"label\":\"Nivel 3 · Caso genérico\",\"explanation\":\"El enunciado es un ejemplo de aula sin vinculación a un proceso real ni a un responsable de negocio.\"},{\"id\":\"nivel-5\",\"label\":\"Nivel 5 · Dolor real, con beneficiario claro\",\"explanation\":\"El caso nace de una necesidad expresada por un área (p. ej. mesa de demanda, segmentos, riesgo) y hay un dueño del proceso identificado.\"},{\"id\":\"nivel-7\",\"label\":\"Nivel 7 · Con métrica y camino de implementación\",\"explanation\":\"Define KPI base/meta, estima esfuerzo (FUID), valida conectores con TI y tiene plan de despliegue por entornos.\"}],\"correct\":[\"nivel-5\"]}]}</script>\n</section>\n",
+        "headingId": "sim-guia-proyecto-final-s16-title",
+        "label": "Guía proyecto final S16"
+      }
+    ],
+    "9.4": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-nosnippet data-tts-skip=\"true\" data-sim=\"examen-bloque4-s16\" data-engine=\"escenarios-eleccion\" aria-labelledby=\"sim-examen-bloque4-s16-title\" style=\"min-width:0; overflow-wrap:anywhere;\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Práctica del examen</span>\n  <h3 id=\"sim-examen-bloque4-s16-title\">Examen de bloque 4 · Opción múltiple</h3>\n  <p class=\"lab-prompt\">Elige la alternativa correcta y revisa la razón. Las preguntas cubren las semanas 14 a 16 con datos ficticios de Banco Andino.</p>\n  <script type=\"application/json\" data-lab-data>{\"id\":\"examen-bloque4-s16\",\"type\":\"escenarios-eleccion\",\"title\":\"Examen de bloque 4 · Opción múltiple\",\"kicker\":\"Laboratorio interactivo · Práctica del examen\",\"prompt\":\"Elige la alternativa correcta y revisa la razón. Las preguntas cubren las semanas 14 a 16 con datos ficticios de Banco Andino.\",\"scenarios\":[{\"id\":\"m1-rag\",\"title\":\"M1 · Qué hace RAG\",\"prompt\":\"¿Qué hace RAG al contestar una consulta sobre una norma?\",\"options\":[{\"id\":\"a\",\"label\":\"A. Reentrena el modelo con cada pregunta.\",\"explanation\":\"Reentrenar en cada consulta no es el funcionamiento de RAG. La recuperación aporta evidencia al contexto de la respuesta.\"},{\"id\":\"b\",\"label\":\"B. Recupera fragmentos pertinentes y los incorpora al contexto de la respuesta.\",\"explanation\":\"Correcta: la recuperación aporta evidencia. La cita y su vigencia se revisan aparte en la fuente.\"},{\"id\":\"c\",\"label\":\"C. Valida por sí solo la vigencia de cada texto.\",\"explanation\":\"La vigencia no se valida automáticamente por recuperar un fragmento. Se revisa en la fuente y su fecha.\"}],\"correct\":[\"b\"]},{\"id\":\"m2-429\",\"title\":\"M2 · Tope de gasto\",\"prompt\":\"Messages devuelve 429 con enforced_spend_limit_reached. ¿Qué revisas primero?\",\"options\":[{\"id\":\"a\",\"label\":\"A. El tope de gasto del nivel.\",\"explanation\":\"Correcta: el código identifica el tope del nivel y la documentación revisada indica que no trae retry-after para este caso.\"},{\"id\":\"b\",\"label\":\"B. El contenido de la cita RAG.\",\"explanation\":\"La cita pertenece a la respuesta al usuario. El código 429 con ese mensaje apunta al tope de gasto del nivel.\"},{\"id\":\"c\",\"label\":\"C. La conexión de SharePoint.\",\"explanation\":\"La conexión de SharePoint se revisa si falla una escritura, no ante un tope de gasto de la API.\"}],\"correct\":[\"a\"]},{\"id\":\"m3-contrato\",\"title\":\"M3 · Límites del contrato\",\"prompt\":\"En el ejercicio, ¿qué par delimita la invocación y la salida del flujo?\",\"options\":[{\"id\":\"a\",\"label\":\"A. Un tema y una fuente de conocimiento.\",\"explanation\":\"El tema y la fuente pertenecen al agente. No son los nodos que delimitan la llamada y el retorno del flujo.\"},{\"id\":\"b\",\"label\":\"B. Dos respuestas generativas.\",\"explanation\":\"Dos respuestas generativas no definen el contrato. El desencadenador recibe entradas y la respuesta devuelve salidas.\"},{\"id\":\"c\",\"label\":\"C. When an agent calls the flow y Respond to the agent.\",\"explanation\":\"Correcta: el desencadenador recibe las entradas del agente y la acción de respuesta devuelve las salidas declaradas.\"}],\"correct\":[\"c\"]},{\"id\":\"m4-registro\",\"title\":\"M4 · Probar el registro\",\"prompt\":\"El agente muestra «Reclamo registrado». ¿Qué hace falta para demostrar el registro?\",\"options\":[{\"id\":\"a\",\"label\":\"A. Contar las palabras de la respuesta.\",\"explanation\":\"El texto del chat no prueba por sí solo una escritura. Hay que correlacionar la ejecución con el destino.\"},{\"id\":\"b\",\"label\":\"B. Correlacionar el paso de la herramienta, la ejecución y la fila por su identificador.\",\"explanation\":\"Correcta: la coincidencia entre ejecución y estado del destino acredita el efecto real de la escritura.\"},{\"id\":\"c\",\"label\":\"C. Guardar solo el texto de la confirmación.\",\"explanation\":\"La confirmación acredita la intención, no el registro. Falta la evidencia del paso y de la fila.\"}],\"correct\":[\"b\"]},{\"id\":\"m5-byo\",\"title\":\"M5 · Bring your own model\",\"prompt\":\"En el diseño verificado, ¿qué selecciona Bring your own model for your prompts?\",\"options\":[{\"id\":\"a\",\"label\":\"A. Una conexión a SharePoint.\",\"explanation\":\"SharePoint es un conector de datos y listas. No es lo que selecciona esa opción del Prompt.\"},{\"id\":\"b\",\"label\":\"B. Un modelo local de cualquier notebook como motor principal.\",\"explanation\":\"La guía no documenta un campo para un endpoint local arbitrario como modelo principal. Esa atribución no corresponde.\"},{\"id\":\"c\",\"label\":\"C. Un despliegue de Azure AI Foundry para ejecutar un Prompt.\",\"explanation\":\"Correcta: la opción agrega un despliegue de Azure AI Foundry y pide el nombre del despliegue y del modelo base.\"}],\"correct\":[\"c\"]},{\"id\":\"m6-creditos\",\"title\":\"M6 · Créditos por acciones de flujo\",\"prompt\":\"¿Cuántos créditos asigna la tabla estándar a 100 acciones medidas de flujo de agente?\",\"options\":[{\"id\":\"a\",\"label\":\"A. 5.\",\"explanation\":\"La tarifa de 5 corresponde a la categoría acción del agente, no a 100 acciones de flujo de agente.\"},{\"id\":\"b\",\"label\":\"B. 13.\",\"explanation\":\"Correcta: el medidor de flujo de agente es 13 Copilot Credits por 100 acciones.\"},{\"id\":\"c\",\"label\":\"C. 500.\",\"explanation\":\"500 no corresponde a la tabla. La tarifa publicada es 13 por cada 100 acciones de flujo.\"}],\"correct\":[\"b\"]}]}</script>\n</section>\n",
+        "headingId": "sim-examen-bloque4-s16-title",
+        "label": "Examen bloque 4"
+      }
+    ]
+  },
+  "controlHints": {
+    "2": "La confirmación acredita intención; la conexión fija define el permiso efectivo. Prueba con Provided by run-only user y con conexión fija, y registra la diferencia en la lista de práctica.",
+    "3": "Revisa **Run history** en Power Automate: si Create item aparece como Successful, la fila existe aunque el agente haya agotado su espera. Correlaciona por ID antes de reintentar.",
+    "5": "Usa una sesión nueva por caso. Cruza el paso visible con el historial del flujo y el estado de la lista de práctica. Prueba también en el canal de laboratorio publicado y con las identidades de prueba que correspondan."
+  },
+  "quizGuides": {
+    "1": {
+      "anchor": "capitulo-2-1",
+      "label": "§2.1 Contrato del flujo",
+      "criteria": [
+        "Nombra When an agent calls the flow y Respond to the agent.",
+        "Identifica que la capacitación escribe Respond to agent (sin the) y la tabla de límites usa Respond to Copilot."
+      ]
+    },
+    "2": {
+      "anchor": "capitulo-3-1",
+      "label": "§3.1 Tiempo de espera, tamaño y capacidad",
+      "criteria": [
+        "100 segundos, Asynchronous response = Off, FlowActionTimedOut.",
+        "El flujo puede continuar hasta 30 días tras la respuesta."
+      ]
+    },
+    "3": {
+      "anchor": "capitulo-3-4",
+      "label": "§3.4 Falla controlada",
+      "criteria": [
+        "Pon la escritura en Try, Respond to the agent en Try y en Catch, Run after en Catch para falla y expiración, conserva salidas idénticas.",
+        "Una sola respuesta por ejecución; deja el error técnico en el historial."
+      ]
+    },
+    "4": {
+      "anchor": "capitulo-2-3",
+      "label": "§2.3 Identidad que escribe en SharePoint",
+      "criteria": [
+        "Credenciales de la persona (Provided by run-only user), conexión fija del creador, o conexión definida en el flujo.",
+        "En Run only users > Edit > Manage run-only permissions se elige por conexión."
+      ]
+    },
+    "5": {
+      "anchor": "capitulo-4-1",
+      "label": "§4.1 Políticas de datos aplicadas al flujo",
+      "criteria": [
+        "Business, Non-Business, Blocked.",
+        "Se aplica la restricción más exigente."
+      ]
+    },
+    "6": {
+      "anchor": "capitulo-4-3",
+      "label": "§4.3 Soluciones y despliegue entre entornos",
+      "criteria": [
+        "Referencia de conexión, variable de entorno, definición del flujo.",
+        "Indica migración pendiente de conexiones directas a referencias reutilizables."
+      ]
+    },
+    "7": {
+      "anchor": "capitulo-4-5",
+      "label": "§4.5 Licencias y límites aplicables",
+      "criteria": [
+        "6.000/usuario, 40.000/usuario, 250.000/licencia.",
+        "250.000 por tenant cada 24 horas móviles."
+      ]
+    },
+    "8": {
+      "anchor": "capitulo-5-4",
+      "label": "§5.4 Costos de Copilot Studio estándar",
+      "criteria": [
+        "13 créditos por 100 acciones; cada ejecución del trigger equivale a 1 acción (incluye evaluaciones fallidas de sondeo).",
+        "USD 0,01 por crédito."
+      ]
+    },
+    "9": {
+      "anchor": "capitulo-6-1",
+      "label": "§6.1 Modelos locales, solo en concepto",
+      "criteria": [
+        "Local corre en el equipo; pesos abiertos publica los valores; endpoint compatible permite llamar formato OpenAI.",
+        "Ollama, LM Studio Desktop, Microsoft Foundry Local."
+      ]
+    },
+    "10": {
+      "anchor": "capitulo-5-1",
+      "label": "§5.1 Seguridad de un agente que ejecuta acciones",
+      "criteria": [
+        "Directa (en el mensaje) e indirecta (en contenido consumido).",
+        "Runtime protection activada automáticamente. Proveedor externo recibe propuesta de herramienta y devuelve permitir/bloquear en 1 segundo (por defecto permite si falla)."
+      ]
+    }
+  },
+  "verifiedDate": "09-12-2026",
+  "bibliographyIntro": "Microsoft Learn es la referencia para los pasos y las opciones de interfaz. La ruta mínima usa documentación oficial en inglés.",
+  "bibliographySourceSuffix": "Documentación oficial de Microsoft y normativa chilena verificadas el 09-12-2026",
+  "tutorReplacements": [],
+  "update": {
+    "id": "actualizacion-s16",
+    "title": "Verificación de flujos de agente y gobierno",
+    "dateLabel": "Verificación del 09-12-2026",
+    "paragraphs": [
+      {
+        "text": "Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent.",
+        "source": {
+          "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/whats-new-in-copilot-studio-march-2025/",
+          "label": "Anuncio oficial"
+        }
+      },
+      {
+        "text": "Crear flujo de agente desde Tools > Add tool > Agent flow > Create new; entradas y salidas con Add an input / Add an output.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create",
+          "label": "Crear el flujo"
+        }
+      },
+      {
+        "text": "Guía en español: Herramientas > Añadir herramienta > Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente.",
+        "source": {
+          "url": "https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create",
+          "label": "Guía en español"
+        }
+      },
+      {
+        "text": "Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters",
+          "label": "Tipos"
+        }
+      },
+      {
+        "text": "Invocar flujo existente: Tools > Add a tool > Flow > Add and configure; Details define nombre, descripción, intención y confirmación.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow",
+          "label": "Invocar el flujo"
+        }
+      },
+      {
+        "text": "Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details",
+          "label": "Configuración"
+        }
+      },
+      {
+        "text": "Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings > Networking > Asynchronous response = Off.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create",
+          "label": "Contrato y duración"
+        }
+      },
+      {
+        "text": "Respuesta asíncrona: Respond to the agent > Settings > Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response",
+          "label": "Asíncrono"
+        }
+      },
+      {
+        "text": "Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs",
+          "label": "Contrato clásico"
+        }
+      },
+      {
+        "text": "Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling",
+          "label": "Try/Catch y Run after"
+        }
+      },
+      {
+        "text": "Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes",
+          "label": "Códigos web y clásico"
+        }
+      },
+      {
+        "text": "Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow",
+          "label": "Creación y conexiones"
+        }
+      },
+      {
+        "text": "DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+          "label": "Políticas de datos"
+        }
+      },
+      {
+        "text": "PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones.",
+        "source": {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations",
+          "label": "Solicitudes y asignaciones"
+        }
+      }
+    ]
+  }
+}

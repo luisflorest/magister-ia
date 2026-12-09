@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" role="img" aria-labelledby="s16-cont-title s16-cont-desc">
+  <title id="s16-cont-title">Contrato entre agente y acción (flujo de Power Automate)</title>
+  <desc id="s16-cont-desc">El agente llama a la acción con entradas tipadas (parámetros). El flujo ejecuta la lógica y devuelve salidas tipadas. El contrato define nombres, tipos y obligatoriedad para que la invocación sea predecible.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 22px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 40px Georgia, "Times New Roman", serif; }
+      .label { font-size: 24px; }
+      .sub { font-size: 18px; font-weight: 400; fill: #3b4e63; }
+      .code { font-family: "Cascadia Code", "Consolas", monospace; font-size: 16px; fill: #142236; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .box { stroke-width: 2; }
+    </style>
+    <marker id="s16-cont-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="540" rx="16" fill="#f7f3eb"/>
+  <text x="44" y="54" class="kicker">SEMANA 16 · CONTRATO AGENTE-FLUJO</text>
+  <text x="44" y="104" class="heading">Entradas y salidas tipadas</text>
+
+  <path class="track" d="M 300 280 H 340" marker-end="url(#s16-cont-next)"/>
+  <path class="track" d="M 580 280 H 620" marker-end="url(#s16-cont-next)"/>
+
+  <rect x="44" y="150" width="256" height="340" rx="14" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="64" y="190" class="label">Agente (Copilot Studio)</text>
+  <text x="64" y="220" class="sub">Llama a la acción</text>
+
+  <rect x="64" y="240" width="216" height="230" rx="10" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="74" y="276" class="label" style="fill:#09524e;">Entradas (parámetros)</text>
+  <text x="74" y="310" class="code">nombreProducto: string</text>
+  <text x="74" y="338" class="code">descripcion: string</text>
+  <text x="74" y="366" class="code">monto: number (requerido)</text>
+  <text x="74" y="394" class="code">rutCliente: string</text>
+  <text x="74" y="422" class="code">idSesion: string</text>
+
+  <rect x="348" y="150" width="232" height="340" rx="14" fill="#d8f0eb" stroke="#0d736f" class="box"/>
+  <text x="368" y="190" class="label" style="fill:#09524e;">Acción (flujo cloud)</text>
+  <text x="368" y="220" class="sub">Ejecuta y responde</text>
+
+  <rect x="358" y="240" width="212" height="230" rx="10" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="368" y="276" class="label">Lógica del flujo</text>
+  <text x="368" y="310" class="code">Get items (SharePoint)</text>
+  <text x="368" y="338" class="code">Filter Query</text>
+  <text x="368" y="366" class="code">Select / Compose</text>
+  <text x="368" y="394" class="code">Respond to agent</text>
+
+  <rect x="632" y="150" width="244" height="340" rx="14" fill="#fffdf8" stroke="#142236" class="box"/>
+  <text x="652" y="190" class="label">Salidas (respuesta)</text>
+  <text x="652" y="220" class="sub">Devuelve al agente</text>
+
+  <rect x="642" y="240" width="224" height="230" rx="10" fill="#fffaf6" stroke="#9e481a" class="box"/>
+  <text x="652" y="276" class="label" style="fill:#8c3a12;">Salidas tipadas</text>
+  <text x="652" y="310" class="code">resultado: string</text>
+  <text x="652" y="338" class="code">items: array</text>
+  <text x="652" y="366" class="code">exito: boolean</text>
+  <text x="652" y="394" class="code">mensajeError: string?</text>
+
+  <path d="M 44 488 H 876" stroke="#d5cfc2" stroke-width="2"/>
+  <text x="44" y="518" class="sub">El contrato obliga al flujo a usar "Respond to the agent" y al agente a pasar parámetros válidos.</text>
+</svg>

@@ -1,0 +1,159 @@
+{
+  "id": "examen-final-s20",
+  "type": "escenarios-eleccion",
+  "title": "Examen final escrito",
+  "kicker": "Laboratorio interactivo · Preguntas integradoras",
+  "prompt": "Elige la respuesta mejor sustentada en cada situación ficticia del Banco Andino. Lee también la explicación de las alternativas que descartes.",
+  "scenarios": [
+    {
+      "id": "p1-cita",
+      "title": "P1 · Cita sin respaldo",
+      "prompt": "Un asistente de preguntas sobre fichas responde con un plazo y cita un documento que no menciona ese plazo. ¿Qué haces?",
+      "options": [
+        {
+          "id": "ajustar-tono",
+          "label": "Cambia las instrucciones para que suene más seguro",
+          "explanation": "Un tono más firme no corrige una afirmación sin respaldo. Agrava el problema."
+        },
+        {
+          "id": "abstencion",
+          "label": "Compara la afirmación con el fragmento citado y exige que el asistente se abstenga si la fuente no lo dice",
+          "explanation": "Es la respuesta mejor sustentada: el control es el respaldo y la abstención cuando falta."
+        },
+        {
+          "id": "quitar-cita",
+          "label": "Quita las citas para que no se note la diferencia",
+          "explanation": "Ocultar la cita elimina la evidencia que permite revisar la respuesta."
+        }
+      ],
+      "correct": [
+        "abstencion"
+      ]
+    },
+    {
+      "id": "p2-duplicado",
+      "title": "P2 · Registro duplicado",
+      "prompt": "Un flujo registró dos veces la misma solicitud ficticia después de un reintento. ¿Cómo lo investigas y lo evitas?",
+      "options": [
+        {
+          "id": "historial-id",
+          "label": "Revisa el historial de ejecuciones, usa un identificador del destino y diseña la escritura para que repetirla no duplique",
+          "explanation": "Une automatización y diseño idempotente: se investiga con evidencia y se previene en el diseño."
+        },
+        {
+          "id": "quitar-reintento",
+          "label": "Desactiva todos los reintentos para siempre",
+          "explanation": "Elimina el síntoma, pero un error temporal ya no se recupera. El diseño debe tolerar el reintento."
+        },
+        {
+          "id": "borrar-manual",
+          "label": "Borra el duplicado a mano cada semana",
+          "explanation": "Es un parche manual que no corrige la causa."
+        }
+      ],
+      "correct": [
+        "historial-id"
+      ]
+    },
+    {
+      "id": "p3-identidad",
+      "title": "P3 · Identidad y permisos",
+      "prompt": "Una persona sin acceso a una fuente conversa con un agente cuya conexión sí tiene acceso. ¿Cuál es el riesgo y cómo lo pruebas?",
+      "options": [
+        {
+          "id": "solo-chat",
+          "label": "No hay riesgo porque la persona solo conversa",
+          "explanation": "La conexión puede entregar contenido que la persona no debería ver."
+        },
+        {
+          "id": "dos-perfiles",
+          "label": "El agente puede revelar contenido que la persona no puede leer. Pruébalo con dos perfiles, uno autorizado y otro sin acceso",
+          "explanation": "Distingue la identidad de quien conversa de la que lee, y lo verifica con evidencia."
+        },
+        {
+          "id": "mas-permisos",
+          "label": "Dale a todos los perfiles el mismo acceso para evitar diferencias",
+          "explanation": "Ampliar permisos aumenta el riesgo en lugar de controlarlo."
+        }
+      ],
+      "correct": [
+        "dos-perfiles"
+      ]
+    },
+    {
+      "id": "p4-medicion",
+      "title": "P4 · Medir el asistente",
+      "prompt": "Una jefatura pide demostrar que el asistente funciona. ¿Qué presentas?",
+      "options": [
+        {
+          "id": "casos-matriz",
+          "label": "Diez casos con resultado esperado y observado, con los que fallaron y lo que aprendiste",
+          "explanation": "La evidencia repetible y honesta sostiene la ejecución y permite mejorar."
+        },
+        {
+          "id": "opinion",
+          "label": "La opinión de tres colegas que lo probaron",
+          "explanation": "Una opinión sin casos ni resultados no se puede repetir ni revisar."
+        },
+        {
+          "id": "solo-exitos",
+          "label": "Solo los casos que pasaron",
+          "explanation": "Ocultar fallas debilita la credibilidad y el aprendizaje."
+        }
+      ],
+      "correct": [
+        "casos-matriz"
+      ]
+    },
+    {
+      "id": "p5-costo",
+      "title": "P5 · Costo del piloto",
+      "prompt": "El costo por uso se duplicó con el mismo número de usuarios. ¿Qué hipótesis revisas primero?",
+      "options": [
+        {
+          "id": "usuarios",
+          "label": "Los usuarios se duplicaron sin avisar",
+          "explanation": "El enunciado dice que el número de usuarios no cambió."
+        },
+        {
+          "id": "volumen-reintentos",
+          "label": "El volumen de acciones, el tamaño de las entradas, el modelo elegido y los reintentos",
+          "explanation": "Son las variables que cambian el costo por uso con los mismos usuarios."
+        },
+        {
+          "id": "ignorar",
+          "label": "Es normal que suba y no se revisa",
+          "explanation": "Un cambio así necesita explicación antes de fijar un presupuesto."
+        }
+      ],
+      "correct": [
+        "volumen-reintentos"
+      ]
+    },
+    {
+      "id": "p6-datos-reales",
+      "title": "P6 · Datos reales",
+      "prompt": "Una colega pide probar tu prototipo con minutas reales desde su computador personal. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "aceptar",
+          "label": "Aceptas si ella promete cuidar los archivos",
+          "explanation": "La regla del programa no depende de promesas: no hay datos reales en herramientas personales."
+        },
+        {
+          "id": "negar-proponer",
+          "label": "Lo rechazas, propones datos ficticios y derivas cualquier prueba real al entorno corporativo con autorización",
+          "explanation": "Cumple la regla del programa y ofrece una alternativa útil."
+        },
+        {
+          "id": "anonimizar",
+          "label": "Los pruebas después de borrarles los nombres",
+          "explanation": "Quitar nombres no garantiza que dejen de ser datos del banco ni reemplaza la autorización."
+        }
+      ],
+      "correct": [
+        "negar-proponer"
+      ]
+    }
+  ]
+}

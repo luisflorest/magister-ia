@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="512" viewBox="0 0 920 512" role="img" aria-labelledby="s16-hero-title s16-hero-desc">
+  <title id="s16-hero-title">Agente de Copilot Studio ejecutando una acción en Banco Andino</title>
+  <desc id="s16-hero-desc">Camila pregunta al agente, que invoca una acción para consultar una lista de SharePoint de Banco Andino. El flujo devuelve el resultado y el agente responde con los datos.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", system-ui, sans-serif; fill: #142236; font-weight: 700; }
+      .kicker { font-size: 18px; letter-spacing: .08em; fill: #09524e; }
+      .heading { font: 700 34px Georgia, "Times New Roman", serif; }
+      .label { font-size: 22px; }
+      .sub { font-size: 16px; font-weight: 400; fill: #3b4e63; }
+      .track { fill: none; stroke: #0d736f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .icon { fill: none; stroke: #142236; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="s16-hero-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#0d736f" d="M 0 0 L 10 5 L 0 10 Z"/>
+    </marker>
+  </defs>
+  <rect width="920" height="512" rx="16" fill="#f7f3eb"/>
+  <text x="30" y="44" class="kicker">SEMANA 16 · AGENTE CON ACCIÓN</text>
+  <text x="30" y="92" class="heading">Copilot Studio ejecuta una acción</text>
+  <text x="30" y="132" class="heading">sobre SharePoint</text>
+  <path class="track" d="M 220 236 H 254" marker-end="url(#s16-hero-next)"/>
+  <path class="track" d="M 448 236 H 482" marker-end="url(#s16-hero-next)"/>
+  <path class="track" d="M 676 236 H 710" marker-end="url(#s16-hero-next)"/>
+  <rect x="30" y="170" width="190" height="132" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <g transform="translate(-14 -50)"><path class="icon" d="M 78 250 H 120 V 275 H 92 L 78 288 V 275 H 68 Z M 86 258 H 110 M 86 268 H 102"/></g>
+  <text x="48" y="260" class="label">Camila pregunta</text>
+  <text x="48" y="288" class="sub">Panel de prueba</text>
+  <rect x="258" y="170" width="190" height="132" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <g transform="translate(-80 -50)"><path class="icon" d="M 366 250 H 394 L 406 260 L 394 270 H 366 L 354 260 Z M 373 260 H 387"/></g>
+  <text x="276" y="260" class="label">Agente</text>
+  <text x="276" y="288" class="sub">Invoca la acción</text>
+  <rect x="486" y="170" width="190" height="132" rx="14" fill="#fffdf8" stroke="#142236" stroke-width="2"/>
+  <g transform="translate(-142 -50)"><path class="icon" d="M 656 250 H 684 V 280 H 656 Z M 662 258 H 678 M 662 268 H 678 M 662 278 H 674"/></g>
+  <text x="504" y="260" class="label">Acción (flujo)</text>
+  <text x="504" y="288" class="sub">Consulta lista</text>
+  <rect x="714" y="170" width="190" height="132" rx="14" fill="#d8f0eb" stroke="#0d736f" stroke-width="2"/>
+  <g transform="translate(-204 -20)"><path class="icon" d="M 946 220 H 982 V 255 H 946 Z M 952 228 H 976 M 952 238 H 976 M 952 248 H 970"/></g>
+  <text x="732" y="260" class="label">SharePoint</text>
+  <text x="732" y="288" class="sub">Lista Banco Andino</text>
+
+  <rect x="30" y="360" width="860" height="84" rx="12" fill="#142236"/>
+  <path d="M 52 402 L 59 409 L 72 396" fill="none" stroke="#7de2d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="408" class="label" style="fill:#7de2d8;">Respuesta del agente</text>
+  <text x="330" y="408" class="sub" style="fill:#d8f0eb;">Con datos de la lista ficticia y cita de la fuente</text>
+</svg>

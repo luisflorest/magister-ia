@@ -1,0 +1,159 @@
+{
+  "id": "defensa-s20",
+  "type": "escenarios-eleccion",
+  "title": "Preguntas de la defensa",
+  "kicker": "Laboratorio interactivo · Valentina Soto pregunta",
+  "prompt": "Valentina Soto, jefatura ficticia del Banco Andino, escucha tu defensa. Elige la respuesta que más ayuda a tu evaluación y luego ensaya la tuya en voz alta.",
+  "scenarios": [
+    {
+      "id": "d1-valor",
+      "title": "D1 · Valor",
+      "prompt": "¿Qué problema resuelve tu asistente y para quién?",
+      "options": [
+        {
+          "id": "generico",
+          "label": "Ayuda a que el trabajo sea más eficiente",
+          "explanation": "Es una frase genérica, sin dolor ni beneficiario."
+        },
+        {
+          "id": "dolor-concreto",
+          "label": "Las jefaturas pierden tiempo buscando cómo presentar una ficha. El asistente responde con la guía aprobada, y la métrica es la proporción de consultas respondidas con respaldo",
+          "explanation": "Nombra el dolor, el beneficiario y la métrica."
+        },
+        {
+          "id": "tecnologia",
+          "label": "Usa un modelo de lenguaje muy avanzado",
+          "explanation": "Describe la tecnología y no el problema."
+        }
+      ],
+      "correct": [
+        "dolor-concreto"
+      ]
+    },
+    {
+      "id": "d2-evidencia",
+      "title": "D2 · Evidencia",
+      "prompt": "¿Cómo sabes que funciona?",
+      "options": [
+        {
+          "id": "lo-probe",
+          "label": "Lo probé varias veces y respondió bien",
+          "explanation": "Sin casos ni resultados, la afirmación no se puede revisar."
+        },
+        {
+          "id": "diez-casos",
+          "label": "Pasaron ocho de diez casos. Fallaron una paráfrasis y una cancelación, y ya sé por qué",
+          "explanation": "Muestra resultados observados, fallas y aprendizaje."
+        },
+        {
+          "id": "todo-pasa",
+          "label": "Pasaron todos, no hay nada que mejorar",
+          "explanation": "Un resultado perfecto sin casos límite hace dudar de la prueba."
+        }
+      ],
+      "correct": [
+        "diez-casos"
+      ]
+    },
+    {
+      "id": "d3-riesgo",
+      "title": "D3 · Riesgo",
+      "prompt": "¿Qué pasa si el asistente se equivoca o alguien intenta engañarlo?",
+      "options": [
+        {
+          "id": "seguro",
+          "label": "Es seguro porque usa un modelo confiable",
+          "explanation": "Una afirmación general no se puede verificar."
+        },
+        {
+          "id": "control-caso",
+          "label": "Respondo solo con fuente citada y me abstengo si falta respaldo. Lo verifiqué en el caso E7. Falta probar los permisos reales, que confirma TI",
+          "explanation": "Une riesgo, control, caso de prueba y pendiente con responsable."
+        },
+        {
+          "id": "no-aplica",
+          "label": "Con datos ficticios no hay riesgos",
+          "explanation": "Los riesgos del diseño existen aunque los datos sean ficticios."
+        }
+      ],
+      "correct": [
+        "control-caso"
+      ]
+    },
+    {
+      "id": "d4-datos",
+      "title": "D4 · Datos personales",
+      "prompt": "¿Qué datos personales toca tu prototipo?",
+      "options": [
+        {
+          "id": "ninguno",
+          "label": "Ninguno, así que no hace falta revisar nada",
+          "explanation": "Una versión real sí podría tocarlos. La pregunta busca ese análisis."
+        },
+        {
+          "id": "ficticios-real",
+          "label": "Probé con datos ficticios. Una versión real tocaría datos de clientes, y su uso lo deben autorizar cumplimiento, seguridad y TI",
+          "explanation": "Declara con qué se probó, qué cambiaría y quién autoriza."
+        },
+        {
+          "id": "cumple-ley",
+          "label": "Cumple la Ley 21.719",
+          "explanation": "No verificaste esa afirmación, y la ley entra en vigencia el 15-10-2027."
+        }
+      ],
+      "correct": [
+        "ficticios-real"
+      ]
+    },
+    {
+      "id": "d5-no-se",
+      "title": "D5 · No sé",
+      "prompt": "¿Cuántas consultas al mes soportaría el servicio?",
+      "options": [
+        {
+          "id": "inventar",
+          "label": "Unas diez mil sin problema",
+          "explanation": "Una cifra inventada daña la credibilidad."
+        },
+        {
+          "id": "no-medi",
+          "label": "No lo medí. Lo mediría con una muestra de consultas revisadas y pediría a TI los límites del entorno",
+          "explanation": "Reconoce el vacío, propone cómo medirlo y nombra a quien confirma."
+        },
+        {
+          "id": "evitar",
+          "label": "Eso no corresponde a mi proyecto",
+          "explanation": "Evadir la pregunta transmite desconocimiento."
+        }
+      ],
+      "correct": [
+        "no-medi"
+      ]
+    },
+    {
+      "id": "d6-piloto",
+      "title": "D6 · Continuidad",
+      "prompt": "¿Qué haría falta para un piloto?",
+      "options": [
+        {
+          "id": "todo",
+          "label": "Reemplazar el proceso actual por completo",
+          "explanation": "Es demasiado amplio para un primer paso."
+        },
+        {
+          "id": "piloto-acotado",
+          "label": "Un piloto acotado con un grupo pequeño, la métrica de respuestas con respaldo, responsables de TI y cumplimiento, y criterios para decidir seguir",
+          "explanation": "Propone un paso acotado con responsables y criterios."
+        },
+        {
+          "id": "nada",
+          "label": "Nada, ya está listo",
+          "explanation": "No está probado con datos ni permisos reales."
+        }
+      ],
+      "correct": [
+        "piloto-acotado"
+      ]
+    }
+  ]
+}

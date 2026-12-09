@@ -6957,8 +6957,8 @@
       "type": "week",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Acciones para agentes y gobierno de flujos",
-      "snippet": "Power Automate como acción de un agente de Copilot Studio, gobierno de flujos y modelos locales en concepto · Power Automate II: acciones para el agente de Copilot Studio, gobierno de flujos. Modelos locales solo en concepto",
+      "title": "Copilot Studio · Agente con acción, contrato y gobierno de flujos",
+      "snippet": "Empresa III · Power Automate II: conecta un agente a un flujo de agente, define el contrato, la confirmación y el manejo de errores en entorno de prueba · Power Automate II: acciones para el agente de Copilot Studio, gobierno de flujos. Modelos locales solo en concepto",
       "url": "semana-16.html"
     },
     {
@@ -6966,167 +6966,639 @@
       "week": "16",
       "weekTitle": "Empresa III",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Esta semana une las dos herramientas corporativas: el agente de Copilot Studio (semana 15) deja de solo responder y pasa a ejecutar acciones mediante flujos de Power Automate (semana 13). Es también el paso de \"lo hice funcionar\" a \"esto se puede operar en una organización\": ciclo de vida, entornos e inventario. Cierra el bloque 4 con el avance del proyecto final.",
+      "snippet": "En la semana 15 construiste un agente prototipo con conocimiento y un tema que prepara un resumen de reclamo. Ahora vas a extenderlo con una acción real: un flujo de agente que escribe en una lista de SharePoint y devuelve un folio. El contrato del flujo, la confirmación humana y el manejo de errores controlado son las piezas nuevas. El resultado es un agente que ejecuta una acción verificable en entorno de prueba. En la evaluación del bloque 4 (semana 16) deberás distinguir respuesta sustentada de acción ejecutada, justificar los controles del flujo y explicar la evidencia que mostrarías a un equipo de negocio.",
       "url": "semana-16.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "2. De responder a actuar",
-      "snippet": "Un agente que solo responde puede equivocarse en lo que dice; un agente que actúa puede equivocarse en lo que hace. La diferencia de riesgo es grande, y por eso esta semana se diseña con cuidado qué puede ejecutar el agente.",
+      "title": "1.1 Qué cambia esta semana",
+      "snippet": "En la semana 15 construiste un agente prototipo con conocimiento y un tema que prepara un resumen de reclamo. Ahora vas a extenderlo con una acción real: un flujo de agente que escribe en una lista de SharePoint y devuelve un folio. El contrato del flujo, la confirmación humana y el manejo de errores controlado son las piezas nuevas. El resultado es un agente que ejecuta una acción verificable en entorno de prueba. En la evaluación del bloque 4 (semana 16) deberás distinguir respuesta sustentada de acción ejecutada, justificar los controles del flujo y explicar la evidencia que mostrarías a un equipo de negocio.",
+      "url": "semana-16.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "1.2 Reglas del curso y de las fuentes",
+      "snippet": "1. Cómo usar este apunte",
+      "url": "semana-16.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "2. Del agente que conversa al agente que actúa",
+      "snippet": "Un flujo de agente (agent flow) es un flujo de nube de Power Automate diseñado para ser invocado por un agente de Copilot Studio. La plantilla estándar trae dos nodos obligatorios:",
       "url": "semana-16.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "2.1 Requisitos del flujo",
-      "snippet": "Tabla 1. Para que un flujo funcione como herramienta del agente",
+      "title": "2.1 Contrato del flujo",
+      "snippet": "Un flujo de agente (agent flow) es un flujo de nube de Power Automate diseñado para ser invocado por un agente de Copilot Studio. La plantilla estándar trae dos nodos obligatorios:",
       "url": "semana-16.html#capitulo-2-1"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "3. Qué puede hacer solo el agente",
-      "snippet": "La guía de OpenAI (semana 5) y los riesgos de OWASP para agentes (semana 8) coinciden: las acciones de alto impacto, irreversibles o sensibles requieren intervención humana. Una forma práctica de decidir:",
+      "title": "2.2 Confirmación antes de escribir",
+      "snippet": "En estándar, abre la herramienta en Tools > Details y establece Ask the end user before running en Yes. En Learn en español figura Pregunta al usuario final antes de ejecutar. La opción parte en No. En el chat, la persona recibe una solicitud de confirmación antes de ejecutar. El módulo clásico documenta que puedes definir el mensaje como texto o tarjeta adaptativa. Microsoft recomienda activar la confirmación en ámbitos sensibles o regulados y al hacer cambios en nombre de la persona. Configuración · Rótulo en español",
+      "url": "semana-16.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "2.3 Identidad que escribe en SharePoint",
+      "snippet": "Cada conector actúa con los permisos de la conexión que usa. En un agente autenticado y un canal compatible, Microsoft documenta credenciales de la persona que llama desde orquestación generativa o un tema. En Power Automate, abre Run only users > Edit > Manage run-only permissions y elige para cada conexión Provided by run-only user o una conexión ya definida en el flujo. La conexión fija usa los permisos de su cuenta, que puede ser la de quien creó el flujo. Creación y conexiones · Permisos de solo ejecución",
+      "url": "semana-16.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "3. Límites, errores y respuestas controladas",
+      "snippet": "El tiempo de espera de la acción del agente es de 100 segundos hasta Respond to the agent. Configura Settings > Networking > Asynchronous response = Off. Si la respuesta sobrepasa ese tiempo, Copilot Studio documenta `FlowActionTimedOut`. Microsoft permite poner trabajo adicional después de Respond to the agent, dentro del máximo de 30 días de duración total del flujo. Contrato y duración · Error de tiempo",
       "url": "semana-16.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "4. Gobierno de flujos y agentes",
-      "snippet": "Un flujo que funciona en tu cuenta no es todavía una solución de la organización. Microsoft ofrece varias piezas para que lo sea:",
+      "title": "3.1 Tiempo de espera síncrono: 100 segundos",
+      "snippet": "El tiempo de espera de la acción del agente es de 100 segundos hasta Respond to the agent. Configura Settings > Networking > Asynchronous response = Off. Si la respuesta sobrepasa ese tiempo, Copilot Studio documenta `FlowActionTimedOut`. Microsoft permite poner trabajo adicional después de Respond to the agent, dentro del máximo de 30 días de duración total del flujo. Contrato y duración · Error de tiempo",
+      "url": "semana-16.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "3.2 Respuesta asíncrona",
+      "snippet": "En entornos con la infraestructura nueva, activa Respond to the agent > Settings > Asynchronous response (Responder al agente > Configuración > Respuesta asincrónica). El flujo continúa y devuelve una respuesta cuando termina. Si la persona escribe mientras tanto, el agente atiende la solicitud más reciente y el flujo sigue ejecutándose. Microsoft documenta el retorno para Teams. Microsoft Copilot y telefonía figuran sin soporte de devolución, y los demás canales no se probaron formalmente. Asíncrono · Asíncrono en español",
+      "url": "semana-16.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "3.3 Cuotas y concurrencia",
+      "snippet": "Contrato clásico: 1 MB (megabytes) máximo recibido por el agente desde el flujo en una acción. El contrato no fija tope de cantidad de variables ni de volumen enviado agente→flujo. En el uso real también aplican la ventana de contexto del modelo y los límites de cada servicio. Contrato clásico",
+      "url": "semana-16.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "3.4 Qué falla y cómo responder desde Catch",
+      "snippet": "### Falla sin respuesta controlada",
+      "url": "semana-16.html#capitulo-3-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4. Gobierno de flujos y límites de la plataforma",
+      "snippet": "En este capítulo ves cómo se gobiernan los flujos que invoca un agente: políticas de prevención de pérdida de datos (DLP), entornos administrados (Managed Environments), despliegue mediante soluciones con referencias de conexión y variables de entorno, superficies de auditoría, licencias y límites de solicitudes de Power Platform (PPR) y Copilot Credits, y un checklist de 9 puntos para validar todo antes de ponerlo en producción. El caso de práctica usa datos ficticios en un entorno autorizado por TI de Banco Andino.",
       "url": "semana-16.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "5. Modelos locales, en concepto",
-      "snippet": "Un modelo local se ejecuta en un computador o servidor propio en vez de en la nube del proveedor. Herramientas como Ollama permiten descargar modelos abiertos y usarlos con una API compatible con las de OpenAI y Anthropic.",
+      "title": "4.1 Políticas de datos aplicadas al flujo (DLP)",
+      "snippet": "La prevención de pérdida de datos (DLP) clásica agrupa conectores en tres categorías: Business (uso organizacional), Non-Business (uso ajeno a ese ámbito) y Blocked (prohibidos). Un flujo solo puede combinar conectores del mismo grupo dentro de cada política aplicable. Si rigen varias políticas, se aplica la restricción más exigente. TI puede fijar un grupo para conectores nuevos; si el predeterminado es Blocked, los nuevos conectores no bloqueables pasan a Non-Business.",
+      "url": "semana-16.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.2 Controles de Managed Environments",
+      "snippet": "Un entorno administrado (Managed Environment) añade controles de gobierno sobre los recursos que aloja. La cobertura premium es obligatoria incluso para flujos con solo conectores estándar: se exige Power Automate Premium, Power Apps Premium, licencias Dynamics 365 elegibles o capacidad asignada al flujo. También hay cobertura contextual para flujos invocados dentro de aplicaciones o agentes con sus licencias independientes. Managed Environments es una capacidad premium sin etiqueta de vista previa; la vista View license consumption figura en vista previa.",
+      "url": "semana-16.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.3 Soluciones y despliegue entre entornos",
+      "snippet": "El ciclo de vida profesional usa soluciones para transportar flujos, referencias de conexión y variables de entorno entre entornos (desarrollo → prueba → producción).",
+      "url": "semana-16.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.4 Auditoría, monitoreo e inventario",
+      "snippet": "4. Gobierno de flujos y límites de la plataforma",
+      "url": "semana-16.html#capitulo-4-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.5 Licencias y límites aplicables",
+      "snippet": "### 4.5.1 Solicitudes de Power Platform (PPR) por 24 horas móviles",
+      "url": "semana-16.html#capitulo-4-5"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.6 Ciclo de vida",
+      "snippet": "En My flows → [flujo] → … → Turn off, el flujo deja de iniciar ejecuciones nuevas; las pendientes o en curso continúan. Para detenerlas, entra a All runs y cancélalas. Verifica su estado antes de usar Delete.",
+      "url": "semana-16.html#capitulo-4-6"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "4.7 Checklist de gobierno (9 puntos)",
+      "snippet": "Registra flujo, agente que lo invoca, solución, entorno y propósito.",
+      "url": "semana-16.html#capitulo-4-7"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "5. Seguridad de agentes con acciones y costos",
+      "snippet": "Este capítulo cubre la seguridad de un agente que ejecuta acciones: inyección de prompts (directa e indirecta), protecciones integradas y proveedor externo, mínimo privilegio con confirmación y límites de datos, y la estimación de costos en Copilot Credits usando el ejemplo de reclamos (marcando qué es estimación). El caso de práctica usa datos ficticios en un entorno autorizado por TI de Banco Andino.",
       "url": "semana-16.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "6. Preparación del examen del bloque 4",
-      "snippet": "El examen del bloque 4 (semanas 14 a 16) lo toma el evaluador externo, con parte oral a libro cerrado por voz y aprobación con nota 5,0. Esta semana además muestras el avance del proyecto final.",
+      "title": "5.1 Inyección de prompts",
+      "snippet": "### 5.1.1 Directa e indirecta",
+      "url": "semana-16.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "5.2 Mínimo privilegio, confirmación y límites de datos",
+      "snippet": "En estándar, las herramientas permiten elegir credenciales de quien las usa o de quien las creó y activar Ask the end user before running (desactivado por defecto). También puedes restringir la herramienta a un llamado explícito desde un tema, validar entradas y seleccionar salidas. Las políticas de datos controlan conectores y determinados endpoints.",
+      "url": "semana-16.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "5.3 Prueba de la acción",
+      "snippet": "En estándar, abre Test > Test your agent, ejecuta una conversación y abre Activity map. Con orquestación generativa, selecciona el paso de herramienta y revisa nombre, entradas y salidas. Track between topics y Variables sirven para revisar el diálogo y sus valores. Microsoft advierte que las actividades de orquestación generativa dentro de un tema pueden quedar fuera del mapa.",
+      "url": "semana-16.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "5.4 Costos de Copilot Studio estándar (Copilot Credits)",
+      "snippet": "La tabla siguiente resume los medidores publicados para el harness estándar. Los flujos de nube de Power Automate conservan su propio esquema de licencia. Un modelo BYO de Foundry se factura por separado. Para uso interno B2E con identidad autenticada y licencia Microsoft 365 Copilot, hay actividades incluidas según notas; para flujos, cubre la ejecución interactiva con When an agent calls the flow. Las ejecuciones autónomas y las de otros desencadenadores tienen cobro estándar. Las ejecuciones de prueba del flujo desde el chat o diseñador quedan exentas del medidor de acciones del flujo. Las herramientas de IA internas se miden por separado.",
+      "url": "semana-16.html#capitulo-5-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "6. Modelos locales solo en concepto",
+      "snippet": "Este capítulo presenta los ejecutores de modelos locales (Ollama, LM (language model) Studio Desktop, Microsoft Foundry Local, Windows AI APIs (interfaz de programación de aplicaciones) / Copilot+ PC (computador personal)) solo a nivel conceptual: cómo se conectarían a un agente, consideraciones de calidad y, sobre todo, por qué no se instala software local sin aval de TI en el contexto corporativo de Banco Andino. El caso de práctica usa datos ficticios.",
       "url": "semana-16.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "7. Uso responsable desde esta semana",
-      "snippet": "7. Uso responsable desde esta semana",
+      "title": "6.1 Qué es un modelo local y pesos abiertos",
+      "snippet": "Un modelo local calcula su respuesta en el equipo que lo ejecuta. Los pesos son valores numéricos aprendidos durante el entrenamiento. En un modelo de pesos abiertos el proveedor publica esos valores para descargarlos y ejecutar inferencia conforme a la licencia de esa versión.",
+      "url": "semana-16.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "6.2 Ejecutores principales (resumen comparativo)",
+      "snippet": "6. Modelos locales solo en concepto",
+      "url": "semana-16.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "6.3 Cómo se conectaría a un agente (conceptual)",
+      "snippet": "### 6.3.1 Endpoint compatible con OpenAI",
+      "url": "semana-16.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "6.4 Por qué no se instala software local sin aval de TI",
+      "snippet": "En un entorno corporativo como Banco Andino, instalar Ollama, LM Studio, Foundry Local CLI u otro ejecutor en un equipo gestionado requiere aprobación previa de TI. Las razones son operativas, de seguridad y de cumplimiento:",
+      "url": "semana-16.html#capitulo-6-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7. Laboratorio: agente que ejecuta una acción",
+      "snippet": "Este laboratorio extiende el prototipo de la semana 15. El agente de reclamos de práctica de Banco Andino (ficticio) pasa de solo informar y guiar a ejecutar una escritura en SharePoint mediante un flujo de agente de Power Automate. El ejercicio usa datos ficticios en un entorno autorizado por TI, con la licencia corporativa de Microsoft 365 y los conectores que TI habilite. Sin licencia ni aval, se estudia en Microsoft Learn y se aplica el equivalente en n8n y Claude.",
       "url": "semana-16.html#capitulo-7"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "8. Glosario",
-      "snippet": "8. Glosario",
+      "title": "7.1 Propósito y contexto",
+      "snippet": "Este laboratorio extiende el prototipo de la semana 15. El agente de reclamos de práctica de Banco Andino (ficticio) pasa de solo informar y guiar a ejecutar una escritura en SharePoint mediante un flujo de agente de Power Automate. El ejercicio usa datos ficticios en un entorno autorizado por TI, con la licencia corporativa de Microsoft 365 y los conectores que TI habilite. Sin licencia ni aval, se estudia en Microsoft Learn y se aplica el equivalente en n8n y Claude.",
+      "url": "semana-16.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7.2 Preparación de la lista en SharePoint",
+      "snippet": "En un sitio de práctica autorizado, crea la lista Iniciativas de prueba.",
+      "url": "semana-16.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7.3 Crear el flujo síncrono de agente",
+      "snippet": "### Paso a paso",
+      "url": "semana-16.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7.4 Conectar el flujo al agente",
+      "snippet": "En el agente de la semana 15, ve a Tools > Add a tool > Flow.",
+      "url": "semana-16.html#capitulo-7-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7.5 Pruebas y evidencia que entregar",
+      "snippet": "Ejecuta en Test > Test your agent con sesiones nuevas por caso. Usa Activity map para ver la herramienta elegida, parámetros y errores. Cruza con el historial del flujo (My flows > [flujo] > run history) y el estado real de la lista.",
+      "url": "semana-16.html#capitulo-7-5"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "7.6 Equivalente en n8n y Claude (sin licencia Microsoft)",
+      "snippet": "Estudia en Microsoft Learn: standard harness, guía de creación de flujo de agente, When an agent calls the flow, Respond to the agent, Try/Catch (Scope), SharePoint Create item, confirmación Ask the end user before running.",
+      "url": "semana-16.html#capitulo-7-6"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "8. Avance del proyecto final",
+      "snippet": "Según `programa.md`, el proyecto final se elige en la semana 13 y se muestra avance en la 16. Las tres opciones son:",
       "url": "semana-16.html#capitulo-8"
     },
     {
-      "type": "glossary",
+      "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Flujo de agente",
-      "snippet": "Flujo de Power Automate que un agente de Copilot Studio llama como herramienta",
-      "url": "semana-16.html#glosario-1-flujo-de-agente"
+      "title": "8.1 Las tres opciones (elegida en semana 13)",
+      "snippet": "Según `programa.md`, el proyecto final se elige en la semana 13 y se muestra avance en la 16. Las tres opciones son:",
+      "url": "semana-16.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "8.2 Qué mostrar en la revisión de avance (semana 16)",
+      "snippet": "En esta semana se entrega un avance demostrable, no el prototipo final. Lo mínimo que debe verse:",
+      "url": "semana-16.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "8.3 Rúbrica de 4 criterios (de `programa.md`)",
+      "snippet": "La misma rúbrica que se usa en todos los entregables del curso. Escala 1 a 7. Aprobación: nota 5,0 en cada bloque, puesta por evaluador externo. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0.",
+      "url": "semana-16.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "8.4 Entregables finales del proyecto (semanas 19–20)",
+      "snippet": "Para la defensa ante una persona del banco:",
+      "url": "semana-16.html#capitulo-8-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9. Examen del bloque 4",
+      "snippet": "Bloque: Empresa (semanas 14 a 16). Fecha de verificación documental: 09-12-2026 (hechos al 08-12-2026). Nota mínima: 5,0, puesta por evaluador externo. Bajo 5,0: repaso de 1 hora con el tutor antes de avanzar. Parte oral a libro cerrado, por voz.",
+      "url": "semana-16.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9.1 Parte escrita — 12 preguntas de comprensión",
+      "snippet": "¿En qué se diferencia la ventana de contexto de la recuperación RAG, y cuándo seleccionarías solo los fragmentos pertinentes?",
+      "url": "semana-16.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9.2 Parte escrita — 6 preguntas de opción múltiple con razón",
+      "snippet": "9. Examen del bloque 4",
+      "url": "semana-16.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9.3 Parte oral — 5 preguntas (a libro cerrado, por voz)",
+      "snippet": "Explica a una persona de negocio cómo pasas de un corpus normativo a una respuesta de Claude con una cita verificable, y qué harías si los fragmentos no respaldan la respuesta.",
+      "url": "semana-16.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "9.4 Criterios de evaluación y repaso",
+      "snippet": "Escala: 1 a 7 en cada parte. Nota final del bloque = promedio ponderado (escrita 60 %, oral 40 %).",
+      "url": "semana-16.html#capitulo-9-4"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-16.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Respuesta sincrónica",
-      "snippet": "El flujo devuelve el resultado en la misma conversación",
-      "url": "semana-16.html#glosario-2-respuesta-sincronica"
+      "title": "Agent flow / Flujo de agente",
+      "snippet": "Flujo de Power Automate diseñado para ser invocado por un agente de Copilot Studio mediante el desencadenador When an agent calls the flow.",
+      "url": "semana-16.html#glosario-1-agent-flow-flujo-de-agente"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Herramienta a nivel de agente",
-      "snippet": "Acción que el orquestador decide cuándo usar",
-      "url": "semana-16.html#glosario-3-herramienta-a-nivel-de-agente"
+      "title": "Respond to the agent",
+      "snippet": "Acción de retorno obligatoria en el contrato del flujo de agente; devuelve las salidas declaradas al agente.",
+      "url": "semana-16.html#glosario-2-respond-to-the-agent"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Herramienta a nivel de tema",
-      "snippet": "Acción que solo se ejecuta en un paso de un tema",
-      "url": "semana-16.html#glosario-4-herramienta-a-nivel-de-tema"
+      "title": "When an agent calls the flow",
+      "snippet": "Desencadenador nativo del flujo de agente que recibe las entradas enviadas por el agente.",
+      "url": "semana-16.html#glosario-3-when-an-agent-calls-the-flow"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Matriz de autonomía",
-      "snippet": "Clasificación de acciones según si el agente puede ejecutarlas solo",
-      "url": "semana-16.html#glosario-5-matriz-de-autonomia"
+      "title": "Asynchronous response / Respuesta asincrónica",
+      "snippet": "Configuración en Respond to the agent que permite al flujo continuar ejecutándose y responder cuando termina, sin bloquear al agente.",
+      "url": "semana-16.html#glosario-4-asynchronous-response-respuesta-asincronica"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Solución (Power Platform)",
-      "snippet": "Paquete de componentes para moverlos entre entornos",
-      "url": "semana-16.html#glosario-6-solucion-power-platform"
+      "title": "Try / Catch (Ámbito)",
+      "snippet": "Estructura de control de errores en Power Automate: Try encierra la acción principal, Catch captura fallas y expiraciones con Run after.",
+      "url": "semana-16.html#glosario-5-try-catch-ambito"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Solución administrada",
-      "snippet": "Versión no editable que se despliega en prueba o producción",
-      "url": "semana-16.html#glosario-7-solucion-administrada"
+      "title": "BindingKeyNotFoundError",
+      "snippet": "Error que ocurre cuando cambian nombres o tipos de salidas y el agente no encuentra el enlace; se resuelve quitando y volviendo a agregar la herramienta.",
+      "url": "semana-16.html#glosario-6-bindingkeynotfounderror"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Entorno administrado",
-      "snippet": "Entorno con controles premium de uso compartido, calidad e informes",
-      "url": "semana-16.html#glosario-8-entorno-administrado"
+      "title": "Provided by run-only user",
+      "snippet": "Opción de permiso de ejecución donde la conexión usa las credenciales de quien invoca el flujo.",
+      "url": "semana-16.html#glosario-7-provided-by-run-only-user"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "DLP (Data Loss Prevention) / Prevención de pérdida de datos",
+      "snippet": "Políticas de Power Platform que clasifican conectores en Business, Non-Business y Blocked y regulan sus combinaciones.",
+      "url": "semana-16.html#glosario-8-dlp-data-loss-prevention-prevencion-de-perdida-de-datos"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "ACP (Advanced Connector Policies) / Políticas avanzadas de conectores",
+      "snippet": "Capa de gobierno que usa lista de autorización para conectores certificados; puede operar en modo mixto o solo ACP.",
+      "url": "semana-16.html#glosario-9-acp-advanced-connector-policies-politicas-avanzadas-de-conectores"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Managed Environments / Entornos administrados",
+      "snippet": "Capacidad premium que añade controles de uso compartido, Solution checker, informes de uso y validaciones en diseño.",
+      "url": "semana-16.html#glosario-10-managed-environments-entornos-administrados"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Connection reference / Referencia de conexión",
+      "snippet": "Vínculo reutilizable en una solución que apunta a una conexión autenticada; se resuelve en la importación.",
+      "url": "semana-16.html#glosario-11-connection-reference-referencia-de-conexion"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Environment variable / Variable de entorno",
+      "snippet": "Parámetro que puede cambiar por entorno (sitio, lista, clave) y se transporta en la solución.",
+      "url": "semana-16.html#glosario-12-environment-variable-variable-de-entorno"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "PPR (Power Platform Requests)",
+      "snippet": "Unidad de medida de consumo de licencias de Power Automate; cuentan desencadenadores y acciones ejecutadas.",
+      "url": "semana-16.html#glosario-13-ppr-power-platform-requests"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Copilot Credits",
+      "snippet": "Unidad de consumo de Copilot Studio desde 01-09-2025; tarifa PAYG USD 0,01 por crédito.",
+      "url": "semana-16.html#glosario-14-copilot-credits"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Agent flow actions / Acciones de flujo de agente",
+      "snippet": "Medidor de 13 Copilot Credits por 100 acciones; cada ejecución del desencadenador cuenta como una acción.",
+      "url": "semana-16.html#glosario-15-agent-flow-actions-acciones-de-flujo-de-agente"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
       "title": "Modelo local",
-      "snippet": "Modelo que se ejecuta en un equipo propio",
-      "url": "semana-16.html#glosario-9-modelo-local"
+      "snippet": "Modelo que ejecuta inferencia en el equipo del usuario; los pesos se cargan desde archivo local.",
+      "url": "semana-16.html#glosario-16-modelo-local"
     },
     {
       "type": "glossary",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "Ollama",
-      "snippet": "Herramienta para descargar y ejecutar modelos abiertos localmente",
-      "url": "semana-16.html#glosario-10-ollama"
+      "title": "Pesos abiertos / Open weights",
+      "snippet": "Modelo cuyos valores numéricos aprendidos publica el proveedor para descarga y ejecución local según su licencia.",
+      "url": "semana-16.html#glosario-17-pesos-abiertos-open-weights"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Endpoint compatible con OpenAI",
+      "snippet": "Interfaz local que acepta solicitudes en formato API OpenAI; la ofrecen Ollama, LM Studio y Foundry Local.",
+      "url": "semana-16.html#glosario-18-endpoint-compatible-con-openai"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "MCP (Model Context Protocol)",
+      "snippet": "Protocolo para conectar herramientas y recursos mediante endpoint y transporte Streamable; Copilot Studio lo usa como herramienta.",
+      "url": "semana-16.html#glosario-19-mcp-model-context-protocol"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "BYO model (Bring Your Own Model)",
+      "snippet": "En Copilot Studio, agrega un despliegue de Azure AI Foundry a una herramienta Prompt; no registra endpoint local como modelo principal.",
+      "url": "semana-16.html#glosario-20-byo-model-bring-your-own-model"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Inyección directa de prompt",
+      "snippet": "Instrucción maliciosa que entra en el mensaje de la persona usuaria.",
+      "url": "semana-16.html#glosario-21-inyeccion-directa-de-prompt"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Inyección indirecta de prompt",
+      "snippet": "Instrucción maliciosa que llega en contenido que el agente consume (correo, documento, página, registro).",
+      "url": "semana-16.html#glosario-22-inyeccion-indirecta-de-prompt"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Runtime protection / Protección en ejecución",
+      "snippet": "Control integrado de Microsoft que bloquea amenazas, política y moderación en agentes publicados; activado automáticamente.",
+      "url": "semana-16.html#glosario-23-runtime-protection-proteccion-en-ejecucion"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "External security provider / Proveedor externo en ejecución",
+      "snippet": "Vista previa: servicio que recibe propuesta de uso de herramienta y devuelve permitir/bloquear antes de la invocación (1 s, por defecto permite).",
+      "url": "semana-16.html#glosario-24-external-security-provider-proveedor-externo-en-ejecucion"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Ask the end user before running / Pregunta al usuario final antes de ejecutar",
+      "snippet": "Confirmación humana en la herramienta (desactivada por defecto); muestra texto o tarjeta adaptativa antes de ejecutar.",
+      "url": "semana-16.html#glosario-25-ask-the-end-user-before-running-pregunta-al-usuario-final-antes-de-ejecutar"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Activity map / Mapa de actividad",
+      "snippet": "Vista en Test your agent que muestra herramienta elegida, parámetros y errores con orquestación generativa.",
+      "url": "semana-16.html#glosario-26-activity-map-mapa-de-actividad"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "FlowRun",
+      "snippet": "Tabla de Dataverse que registra metadatos de ejecuciones de flujos de solución; retención por defecto 28 días.",
+      "url": "semana-16.html#glosario-27-flowrun"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Purview",
+      "snippet": "Superficie de auditoría para quién creó, editó, eliminó o cambió permisos de un flujo de nube.",
+      "url": "semana-16.html#glosario-28-purview"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Solution checker / Verificador de soluciones",
+      "snippet": "Análisis estático de reglas y componentes; en entorno administrado puede Warn o Block al importar.",
+      "url": "semana-16.html#glosario-29-solution-checker-verificador-de-soluciones"
+    },
+    {
+      "type": "glossary",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Concurrency Control / Control de concurrencia",
+      "snippet": "En el desencadenador: off = sin límite; on = 1–100 simultáneas (def. 25) con cola de 10 + grado de paralelismo.",
+      "url": "semana-16.html#glosario-30-concurrency-control-control-de-concurrencia"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "9. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde primero con tus palabras. Luego usa la guía para comprobar qué te faltó.",
       "url": "semana-16.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "16",
       "weekTitle": "Empresa III",
-      "title": "10. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 16 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Usa el siguiente texto una vez que termines la lectura y los laboratorios.",
       "url": "semana-16.html#tutor"
     },
     {
@@ -7134,8 +7606,16 @@
       "week": "16",
       "weekTitle": "Empresa III",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. La mayoría de los recursos son de Microsoft Learn, en inglés; casi todos tienen versión en español desde el selector de idioma. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "El 08-12-2026 es la fecha de verificación documental. La ruta mínima propone unas dos horas de estudio, con más tiempo disponible para el prototipo. Microsoft Learn es la referencia para los pasos, los límites y las opciones de interfaz; la documentación oficial está en inglés.",
       "url": "semana-16.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Verificación de flujos de agente y gobierno",
+      "snippet": "Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent. Crear flujo de agente desde Tools > Add tool > Agent flow > Create new; entradas y salidas con Add an input / Add an output. Guía en español: Herramientas > Añadir herramienta > Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente. Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial. Invocar flujo existente: Tools > Add a tool > Flow > Add and configure; Details define nombre, descripción, intención y confirmación. Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto. Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings > Networking > Asynchronous response = Off. Respuesta asíncrona: Respond to the agent > Settings > Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada. Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción. Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent. Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002. Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint. DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP. PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones.",
+      "url": "semana-16.html#actualizacion-s16"
     },
     {
       "type": "week",
@@ -7934,7 +8414,7 @@
       "week": "20",
       "weekTitle": "Proyecto final II",
       "title": "Defensa, evidencia y portafolio",
-      "snippet": "Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa · Defensa ante una persona, examen final oral y escrito",
+      "snippet": "Proyecto final II · Defiende tu prototipo ante una persona del banco, rinde el examen final oral y escrito, ordena el portafolio y cierra el programa · Defensa ante una persona, examen final oral y escrito",
       "url": "semana-20.html"
     },
     {
@@ -7942,135 +8422,439 @@
       "week": "20",
       "weekTitle": "Proyecto final II",
       "title": "1. Cómo usar este apunte",
-      "snippet": "Última semana. Tres cosas: defender el proyecto ante una persona del banco, rendir el examen final oral y escrito con el evaluador externo, y cerrar el portafolio. Como la semana 19, este apunte es una guía de trabajo y de repaso.",
+      "snippet": "Hasta la semana 19 construiste. Esta semana demuestras. El programa define el cierre como la defensa del proyecto ante una persona del banco, un examen final oral y escrito, y un portafolio. No hay una herramienta nueva que aprender. Hay una tarea distinta: convertir veinte semanas de práctica en evidencia que otra persona pueda revisar y en una explicación que resista preguntas.",
       "url": "semana-20.html#capitulo-1"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "2. La presentación de 5 láminas",
-      "snippet": "Usa tu skill de PPT corporativo. Las cifras que no tengas validadas van como \"XX\" y se dice en voz alta. La demostración se hace con datos ficticios y con un plan B (capturas o video) por si falla la conexión.",
+      "title": "1.1 Qué cambia esta semana",
+      "snippet": "Hasta la semana 19 construiste. Esta semana demuestras. El programa define el cierre como la defensa del proyecto ante una persona del banco, un examen final oral y escrito, y un portafolio. No hay una herramienta nueva que aprender. Hay una tarea distinta: convertir veinte semanas de práctica en evidencia que otra persona pueda revisar y en una explicación que resista preguntas.",
+      "url": "semana-20.html#capitulo-1-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "1.2 Reglas del programa",
+      "snippet": "1. Cómo usar este apunte",
+      "url": "semana-20.html#capitulo-1-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "2. El programa completo en una vista",
+      "snippet": "Las veinte semanas se pueden leer como cinco bloques. Fundamentos y gobierno (semanas 1 a 4) enseñan cómo funciona un modelo de lenguaje, qué datos se pueden usar y cómo se usa un asistente con criterio. Agentes y evaluación (semanas 5 a 9) enseñan a darle herramientas y memoria a un modelo y a medir si responde bien. Automatización (semanas 10 a 13) muestra cómo conectar sistemas con Make, n8n y Power Automate sin perder control. Empresa (semanas 14 a 16) lleva eso a la interfaz de programación de aplicaciones (API) de Claude, la recuperación aumentada por generación (RAG) y Copilot Studio con acciones. Estrategia y proyecto final (semanas 17 a 20) piden construir, justificar y defender.",
       "url": "semana-20.html#capitulo-2"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "3. Preguntas probables del comité",
-      "snippet": "Si no sabes algo, dilo y propón cómo lo averiguarías. En la rúbrica del programa, \"predecir cuándo falla y proponer una alternativa\" es el nivel más alto de dominio conceptual.",
+      "title": "2.1 Cinco bloques y una pregunta de fondo",
+      "snippet": "Las veinte semanas se pueden leer como cinco bloques. Fundamentos y gobierno (semanas 1 a 4) enseñan cómo funciona un modelo de lenguaje, qué datos se pueden usar y cómo se usa un asistente con criterio. Agentes y evaluación (semanas 5 a 9) enseñan a darle herramientas y memoria a un modelo y a medir si responde bien. Automatización (semanas 10 a 13) muestra cómo conectar sistemas con Make, n8n y Power Automate sin perder control. Empresa (semanas 14 a 16) lleva eso a la interfaz de programación de aplicaciones (API) de Claude, la recuperación aumentada por generación (RAG) y Copilot Studio con acciones. Estrategia y proyecto final (semanas 17 a 20) piden construir, justificar y defender.",
+      "url": "semana-20.html#capitulo-2-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "2.2 La rúbrica que ya conoces",
+      "snippet": "No hay criterios nuevos. La evaluación usa la misma rúbrica de todos los entregables, en escala de 1 a 7.",
+      "url": "semana-20.html#capitulo-2-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "2.3 Qué entrega el proyecto final",
+      "snippet": "El programa lista cinco entregables: un prototipo funcionando con datos ficticios, una ficha pre-FUID (Ficha Única de Ingreso de Demanda), un análisis de riesgos y de datos personales, un conjunto de 10 casos de prueba y una presentación de cinco láminas. Los tres primeros se construyeron en la semana 19 y los dos últimos se terminan y se usan esta semana. El tema salió de las tres opciones del programa: el agente de demanda en Copilot Studio, el flujo de minutas con Power Automate o el asistente de propuesta de valor con RAG sobre normativa pública.",
+      "url": "semana-20.html#capitulo-2-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "3. El examen final escrito",
+      "snippet": "El programa pide un examen final oral y escrito, y lo trata como cierre de los exámenes de bloque de las semanas 4, 9, 13 y 16. Mide lo mismo que esos exámenes: no la memoria de pantallas, sino la capacidad de explicar por qué algo funciona, cuáles son sus límites y qué harías ante un caso nuevo. La diferencia es el alcance. Ahora entra todo el programa y se evalúa si puedes conectar bloques distintos en una misma respuesta.",
       "url": "semana-20.html#capitulo-3"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "4. Repaso para el examen final",
-      "snippet": "Formato: parte oral a libro cerrado por voz y parte escrita, con el evaluador externo en un chat separado y sin contexto. El examen final suma la defensa del proyecto ante una persona del banco.",
+      "title": "3.1 Qué mide y cómo prepararte",
+      "snippet": "El programa pide un examen final oral y escrito, y lo trata como cierre de los exámenes de bloque de las semanas 4, 9, 13 y 16. Mide lo mismo que esos exámenes: no la memoria de pantallas, sino la capacidad de explicar por qué algo funciona, cuáles son sus límites y qué harías ante un caso nuevo. La diferencia es el alcance. Ahora entra todo el programa y se evalúa si puedes conectar bloques distintos en una misma respuesta.",
+      "url": "semana-20.html#capitulo-3-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "3.2 Preguntas integradoras: ejemplos de práctica",
+      "snippet": "Las siguientes preguntas muestran el tipo de razonamiento que se espera. No son las del examen. Cada una une al menos dos bloques.",
+      "url": "semana-20.html#capitulo-3-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "3.3 Laboratorio del examen final",
+      "snippet": "El laboratorio reúne seis situaciones que mezclan bloques. Elige la respuesta mejor sustentada y lee la explicación de cada alternativa, también de las que descartes.",
+      "url": "semana-20.html#capitulo-3-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "4. La defensa ante una persona del banco",
+      "snippet": "La defensa es una presentación breve de tu proyecto ante una persona del banco, seguida de preguntas. No es una demostración técnica para especialistas ni una venta. Esa persona quiere decidir si el problema es real, si la solución se entiende, si los riesgos están controlados y si vale la pena un siguiente paso. Por eso conviene hablar el idioma de su trabajo y reservar el detalle técnico para cuando lo pida.",
       "url": "semana-20.html#capitulo-4"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "5. Portafolio y cierre",
-      "snippet": "Pregunta de control. Si tuvieras que elegir una sola cosa del programa para llevar a tu equipo el próximo mes, ¿cuál sería y cómo medirías su impacto?",
+      "title": "4.1 Qué es y qué se evalúa",
+      "snippet": "La defensa es una presentación breve de tu proyecto ante una persona del banco, seguida de preguntas. No es una demostración técnica para especialistas ni una venta. Esa persona quiere decidir si el problema es real, si la solución se entiende, si los riesgos están controlados y si vale la pena un siguiente paso. Por eso conviene hablar el idioma de su trabajo y reservar el detalle técnico para cuando lo pida.",
+      "url": "semana-20.html#capitulo-4-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "4.2 Cinco láminas y un reloj",
+      "snippet": "El programa exige una presentación de cinco láminas. Como propuesta, dura unos diez minutos y deja otros diez para preguntas. Una lámina por idea evita llenar la pantalla de texto.",
+      "url": "semana-20.html#capitulo-4-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "4.3 La demostración y el plan B",
+      "snippet": "La demostración es el momento de mayor riesgo, porque depende de una conexión, un entorno y una herramienta. Prepárala con tres reglas. Usa un caso ficticio que ya probaste y que tiene un resultado claro. Ensaya el recorrido completo al menos tres veces, midiendo el tiempo. Y prepara un plan B: capturas de pantalla o una grabación corta con datos ficticios, guardadas en la misma carpeta que la presentación.",
+      "url": "semana-20.html#capitulo-4-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "5. Preguntas difíciles y cómo responderlas",
+      "snippet": "Las preguntas de una persona del banco suelen caer en seis familias. Conviene tener una respuesta corta preparada para cada una.",
       "url": "semana-20.html#capitulo-5"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "6. Uso responsable desde esta semana",
-      "snippet": "6. Uso responsable desde esta semana",
+      "title": "5.1 Seis familias de preguntas",
+      "snippet": "Las preguntas de una persona del banco suelen caer en seis familias. Conviene tener una respuesta corta preparada para cada una.",
+      "url": "semana-20.html#capitulo-5-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "5.2 Cuando no sabes o no puedes demostrarlo",
+      "snippet": "Habrá preguntas que no sepas contestar. Hay tres respuestas honestas y útiles. Si no tienes el dato, di que no lo tienes y cómo lo conseguirías: «No lo medí. Lo mediría con una muestra de cincuenta consultas revisadas por una persona». Si el dato depende de otra área, nómbrala: tecnologías de la información (TI), seguridad o cumplimiento. Y si la pregunta pide algo que el prototipo no hace, dilo sin rodeos y explica qué cambiaría para que lo hiciera.",
+      "url": "semana-20.html#capitulo-5-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "5.3 Laboratorio de la defensa",
+      "snippet": "El laboratorio presenta seis preguntas difíciles de Valentina Soto, la jefatura ficticia del caso. Elige la respuesta que más ayuda a tu defensa. Después ensaya en voz alta la tuya con tu propio proyecto.",
+      "url": "semana-20.html#capitulo-5-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "6. Evidencia y riesgo que sostienen la defensa",
+      "snippet": "Los diez casos de prueba son la columna de tu defensa. Cada caso tiene una entrada ficticia, un resultado esperado, la salida observada, la evidencia, el estado y, si falló, el ajuste que propones. La matriz debe mezclar casos del camino feliz con casos límite: una consulta sin respaldo, un dato faltante, una instrucción ajena al trámite y una petición fuera del alcance. Un conjunto en que todo pasa a la primera suele indicar que se probó poco.",
       "url": "semana-20.html#capitulo-6"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "7. Glosario",
-      "snippet": "7. Glosario",
+      "title": "6.1 Los diez casos y su matriz",
+      "snippet": "Los diez casos de prueba son la columna de tu defensa. Cada caso tiene una entrada ficticia, un resultado esperado, la salida observada, la evidencia, el estado y, si falló, el ajuste que propones. La matriz debe mezclar casos del camino feliz con casos límite: una consulta sin respaldo, un dato faltante, una instrucción ajena al trámite y una petición fuera del alcance. Un conjunto en que todo pasa a la primera suele indicar que se probó poco.",
+      "url": "semana-20.html#capitulo-6-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "6.2 Riesgos y datos personales",
+      "snippet": "El análisis de riesgos responde tres preguntas: qué datos toca el prototipo, qué puede salir mal y qué control lo reduce. En la defensa basta con mostrar los tres o cuatro riesgos principales de tu caso, cada uno con su control y su estado. Estos marcos públicos ayudan a ordenar la conversación, siempre que no afirmes más de lo que verificaste.",
+      "url": "semana-20.html#capitulo-6-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "6.3 La ficha pre-FUID y lo que falta",
+      "snippet": "La ficha pre-FUID que armaste en la semana 19 resume la iniciativa como la presentaría un área ante el banco. Los campos de la ficha oficial pertenecen al banco y no se reproducen aquí. En la defensa usa tu ficha como guion de la lámina 5: dolor, beneficiario, solución, datos, riesgos, métrica y siguiente paso. Si la ficha y las láminas dicen cosas distintas, quien escucha lo notará primero.",
+      "url": "semana-20.html#capitulo-6-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "7. El portafolio",
+      "snippet": "El portafolio es la memoria verificable de tu aprendizaje. El programa lo organiza en una carpeta por semana, de `semana-01` a `semana-20`, y pide que cada una guarde cuatro elementos: el entregable, la evidencia de que funciona (capturas, exportación del flujo o un enlace a un video corto), la revisión de riesgos y la nota con las observaciones del evaluador externo.",
       "url": "semana-20.html#capitulo-7"
     },
     {
-      "type": "glossary",
+      "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Título-conclusión",
-      "snippet": "Título de lámina que dice la idea principal, no el tema",
-      "url": "semana-20.html#glosario-1-titulo-conclusion"
+      "title": "7.1 Una carpeta por semana",
+      "snippet": "El portafolio es la memoria verificable de tu aprendizaje. El programa lo organiza en una carpeta por semana, de `semana-01` a `semana-20`, y pide que cada una guarde cuatro elementos: el entregable, la evidencia de que funciona (capturas, exportación del flujo o un enlace a un video corto), la revisión de riesgos y la nota con las observaciones del evaluador externo.",
+      "url": "semana-20.html#capitulo-7-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "7.2 Higiene antes de compartir",
+      "snippet": "Un portafolio se comparte: con el tutor, con el evaluador externo, quizá con una jefatura. Antes de hacerlo, revísalo como si lo abriera un extraño. Busca datos reales, nombres de personas, direcciones de correo, claves o tokens en capturas, exportaciones de flujos y archivos de prueba. Revisa también los metadatos de los documentos y los historiales de conversación con el tutor. La regla del programa es simple: solo datos ficticios o públicos, y nada interno del banco.",
+      "url": "semana-20.html#capitulo-7-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "7.3 La evaluación externa y sus sesgos",
+      "snippet": "El programa pide que la nota la ponga un evaluador externo: un chat nuevo, fuera de los proyectos, en una herramienta distinta de la que se usó como tutor esa semana, con la rúbrica y sin contexto previo. Hay una razón técnica. Zheng y sus colegas (2023) mostraron que un modelo usado como juez puede favorecer la posición en que aparece una respuesta, las respuestas más largas y las que se parecen a su propio estilo. Panickssery y su equipo (2024) reportaron que los modelos evaluadores pueden reconocer sus propias generaciones y tienden a preferirlas. Por eso conviene separar a quien enseña de quien califica.",
+      "url": "semana-20.html#capitulo-7-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "8. Entregable · Defensa, examen final y portafolio",
+      "snippet": "Esta semana entregas tres cosas: la presentación de cinco láminas con su defensa, el examen final escrito y oral, y el portafolio completo con su índice. La nota la pone el evaluador externo con la rúbrica del capítulo 2. Guarda en `portafolio/semana-20/` la presentación, el plan B de la demostración, las respuestas del examen escrito, las observaciones de la defensa y la evaluación recibida.",
+      "url": "semana-20.html#capitulo-8"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "8.1 Qué entregas",
+      "snippet": "Esta semana entregas tres cosas: la presentación de cinco láminas con su defensa, el examen final escrito y oral, y el portafolio completo con su índice. La nota la pone el evaluador externo con la rúbrica del capítulo 2. Guarda en `portafolio/semana-20/` la presentación, el plan B de la demostración, las respuestas del examen escrito, las observaciones de la defensa y la evaluación recibida.",
+      "url": "semana-20.html#capitulo-8-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "8.2 Rúbrica y evidencia",
+      "snippet": "Tabla 9. Qué se espera en cada criterio",
+      "url": "semana-20.html#capitulo-8-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "8.3 Cómo pedir la evaluación",
+      "snippet": "Abre un chat nuevo, fuera de los proyectos, con una herramienta distinta de la que usaste como tutor. Pega el prompt del evaluador del programa (`tutor/prompt-evaluador.md`), la rúbrica y la consigna del proyecto final, y adjunta la presentación, la matriz de los diez casos, el análisis de riesgos y la ficha pre-FUID, todo con datos ficticios. Pide notas por criterio con evidencia citada. Guarda la respuesta completa en el portafolio.",
+      "url": "semana-20.html#capitulo-8-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "9. Cierre del programa",
+      "snippet": "Con la defensa, el examen y el portafolio termina el programa. Antes de rendir, haz un repaso de una hora: la tabla 2 de memoria, los diez casos de tu proyecto, los tres riesgos que más te costó controlar y las preguntas que más te cuesta contestar. El examen final cubre las veinte semanas. Si el repaso muestra una brecha, ciérrala con el tutor antes de la defensa y no después.",
+      "url": "semana-20.html#capitulo-9"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "9.1 Repaso final y examen",
+      "snippet": "Con la defensa, el examen y el portafolio termina el programa. Antes de rendir, haz un repaso de una hora: la tabla 2 de memoria, los diez casos de tu proyecto, los tres riesgos que más te costó controlar y las preguntas que más te cuesta contestar. El examen final cubre las veinte semanas. Si el repaso muestra una brecha, ciérrala con el tutor antes de la defensa y no después.",
+      "url": "semana-20.html#capitulo-9-1"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "9.2 Qué estudiar después",
+      "snippet": "El programa es un diplomado aplicado y no entrega un título. Para respaldar lo aprendido en un currículum, hay cursos gratuitos con certificado de finalización en Anthropic Academy, todos en inglés a la fecha de verificación: Claude 101, AI Fluency: Framework & Foundations, Claude Code in Action, Building with the Claude API, Introduction to Model Context Protocol e Introduction to agent skills. El curso de fluidez en inteligencia artificial (IA) enseña las cuatro competencias del marco de Dakan y Feller: delegar, describir, discernir y ser diligente. Sirve como lenguaje común para evaluar tu propio trabajo con IA.",
+      "url": "semana-20.html#capitulo-9-2"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "9.3 Mantener lo aprendido",
+      "snippet": "Las herramientas cambian cada mes, y también las licencias, los precios y las normas. Un hábito simple sostiene lo aprendido: una vez al mes, elige un flujo o agente de tu portafolio, repite sus diez casos y anota qué cambió. Revisa antes de cada uso el estado de las normas que citaste, como la fecha de vigencia de la Ley 21.719, y las páginas oficiales de las herramientas. Y sigue usando una regla de las veinte semanas: el modelo propone, tú verificas, y lo que toca datos del banco se prueba solo en el entorno corporativo y con autorización.",
+      "url": "semana-20.html#capitulo-9-3"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "10. Glosario",
+      "snippet": "10. Glosario",
+      "url": "semana-20.html#capitulo-10"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Demostración",
-      "snippet": "Uso en vivo del prototipo frente a la audiencia",
-      "url": "semana-20.html#glosario-2-demostracion"
+      "title": "defensa",
+      "snippet": "Presentación del proyecto final ante una persona del banco, con preguntas, evaluada con la rúbrica del programa",
+      "url": "semana-20.html#glosario-1-defensa"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Plan B",
-      "snippet": "Capturas o video por si la demostración falla",
-      "url": "semana-20.html#glosario-3-plan-b"
+      "title": "examen final",
+      "snippet": "Prueba escrita y oral que cierra el programa y reúne los contenidos de las veinte semanas",
+      "url": "semana-20.html#glosario-2-examen-final"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Rúbrica",
-      "snippet": "Pauta con la que el evaluador califica",
+      "title": "portafolio",
+      "snippet": "Conjunto de carpetas semanales con entregable, evidencia, revisión de riesgos y evaluación",
+      "url": "semana-20.html#glosario-3-portafolio"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "rúbrica",
+      "snippet": "Tabla de criterios con peso y descriptores por nota, en escala de 1 a 7",
       "url": "semana-20.html#glosario-4-rubrica"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Portafolio",
-      "snippet": "Conjunto de entregables y evidencias del programa",
-      "url": "semana-20.html#glosario-5-portafolio"
+      "title": "evaluador externo",
+      "snippet": "Chat nuevo, con otro modelo y sin contexto, que pone la nota con la rúbrica",
+      "url": "semana-20.html#glosario-5-evaluador-externo"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Piloto",
-      "snippet": "Prueba acotada con usuarios reales antes de escalar",
-      "url": "semana-20.html#glosario-6-piloto"
+      "title": "ficha pre-FUID",
+      "snippet": "Resumen de la iniciativa, previo a la Ficha Única de Ingreso de Demanda del banco",
+      "url": "semana-20.html#glosario-6-ficha-pre-fuid"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Brecha",
-      "snippet": "Tema del diagnóstico que no estaba logrado al inicio",
-      "url": "semana-20.html#glosario-7-brecha"
+      "title": "caso de prueba",
+      "snippet": "Entrada ficticia con resultado esperado, salida observada, evidencia y estado",
+      "url": "semana-20.html#glosario-7-caso-de-prueba"
     },
     {
       "type": "glossary",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "Defensa",
-      "snippet": "Presentación y respuesta a preguntas sobre el proyecto",
-      "url": "semana-20.html#glosario-8-defensa"
+      "title": "plan B",
+      "snippet": "Respaldo de la demostración, como capturas o una grabación con datos ficticios",
+      "url": "semana-20.html#glosario-8-plan-b"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "control verificado, simulado y pendiente",
+      "snippet": "Estados con que se declara un control: con evidencia, probado en una variante o por confirmar",
+      "url": "semana-20.html#glosario-9-control-verificado-simulado-y-pendiente"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "dato ficticio",
+      "snippet": "Dato inventado o público que permite probar sin exponer personas reales",
+      "url": "semana-20.html#glosario-10-dato-ficticio"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "inyección de instrucciones (prompt injection)",
+      "snippet": "Texto ajeno que intenta desviar al modelo de su tarea",
+      "url": "semana-20.html#glosario-11-inyeccion-de-instrucciones-prompt-injection"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "acción excesiva (excessive agency)",
+      "snippet": "Riesgo de que el sistema tenga más permisos de los que necesita",
+      "url": "semana-20.html#glosario-12-accion-excesiva-excessive-agency"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "NIST AI RMF",
+      "snippet": "Marco del Instituto Nacional de Estándares y Tecnología de Estados Unidos para gestionar riesgos de IA",
+      "url": "semana-20.html#glosario-13-nist-ai-rmf"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "LLM como juez",
+      "snippet": "Uso de un modelo de lenguaje para evaluar respuestas, con sesgos documentados",
+      "url": "semana-20.html#glosario-14-llm-como-juez"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "autopreferencia",
+      "snippet": "Tendencia de un modelo evaluador a preferir sus propias generaciones",
+      "url": "semana-20.html#glosario-15-autopreferencia"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Ley 21.719",
+      "snippet": "Ley de protección de datos personales, con vigencia el 15-10-2027 según la Ley 21.855",
+      "url": "semana-20.html#glosario-16-ley-21-719"
+    },
+    {
+      "type": "glossary",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "certificado de finalización",
+      "snippet": "Constancia gratuita que entrega Anthropic Academy al terminar un curso",
+      "url": "semana-20.html#glosario-17-certificado-de-finalizacion"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "8. Autoevaluación",
-      "snippet": "Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
+      "title": "11. Autoevaluación",
+      "snippet": "Responde sin mirar el apunte, idealmente en voz alta, y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.",
       "url": "semana-20.html#autoevaluacion"
     },
     {
       "type": "chapter",
       "week": "20",
       "weekTitle": "Proyecto final II",
-      "title": "9. Cómo usar este apunte con el tutor",
-      "snippet": "Después de leer, abre el chat de la semana 20 en el proyecto y usa este prompt:",
+      "title": "12. Cómo usar este apunte con el tutor",
+      "snippet": "Usa el siguiente texto una vez que termines la lectura y los laboratorios.",
       "url": "semana-20.html#tutor"
     },
     {
@@ -8078,8 +8862,16 @@
       "week": "20",
       "weekTitle": "Proyecto final II",
       "title": "Bibliografía y ruta de lectura",
-      "snippet": "Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores más útiles para defender el proyecto y repasar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.",
+      "snippet": "Alcance de la verificación: la rúbrica, el proyecto final y la regla de aprobación salen del programa propio del curso, y el formato exacto del examen final no está fijado allí. No se verificó la página oficial de ISO/IEC 42001, el estado del proyecto de ley de IA ni las normas de la Comisión para el Mercado Financiero aplicables. Confírmalos con cumplimiento. Quedan sin dato el precio de los exámenes de Microsoft y los idiomas de sus credenciales.",
       "url": "semana-20.html#fuentes"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Verificación de la semana 20",
+      "snippet": "La Ley 21.855 fijó el 15-10-2027 como fecha de vigencia de la Ley 21.719, según el artículo primero transitorio. Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés. Microsoft Learn mantiene activas las certificaciones Azure AI Fundamentals y Power Platform Fundamentals, y la credencial práctica «Build an agent in Microsoft Copilot Studio».",
+      "url": "semana-20.html#actualizacion-w20"
     }
   ]
 }

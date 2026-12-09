@@ -20,12 +20,13 @@
       }
     } catch {}
   </script>
-  <meta name="description" content="Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa">
+  <meta name="description" content="Proyecto final II · Defiende tu prototipo ante una persona del banco, rinde el examen final oral y escrito, ordena el portafolio y cierra el programa">
   <title>Defensa, evidencia y portafolio · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="labs/engine.js" defer></script>
 </head>
-<body data-page="semana" data-week="20">
+<body data-page="semana" data-week="20" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
@@ -65,30 +66,41 @@
   </header>
   <main id="contenido">
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Semana 20 · Proyecto final II</span>
-    <h1>Defensa, evidencia y portafolio</h1>
-    <p>Defensa ante una persona del banco, examen final oral y escrito, portafolio y cierre del programa</p>
-<div class="hero-badges">
-  <span class="week-badge badge-prelim">Versión preliminar</span>
-  <span class="hero-badge">Unos 30 minutos de lectura</span>
-  <span class="hero-badge">22-11-2026</span>
-</div>
+<header class="lesson-hero-editorial">
+  <div class="wrap lesson-hero-grid">
+    <div class="lesson-hero-copy">
+      <span class="eyebrow">Semana 20 · Proyecto final II</span>
+      <h1>Defensa, evidencia y portafolio</h1>
+      <p>Proyecto final II · Defiende tu prototipo ante una persona del banco, rinde el examen final oral y escrito, ordena el portafolio y cierra el programa</p>
+      <div class="hero-badges">
+        <span class="week-badge badge-complete">Apunte completo</span>
+        <span class="hero-badge">Unos 60 minutos de lectura</span>
+        <span class="hero-badge">09-12-2026</span>
+      </div>
+    </div>
+    <figure class="hero-art"><img src="assets/semana-20/hero-defensa-portafolio.svg" alt="El prototipo, la evidencia y los riesgos se reúnen en una defensa de cinco láminas ante una persona del banco. El examen final y el portafolio completan el cierre, que revisa un evaluador externo." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="prelim-banner" role="note"><p><strong>VERSIÓN PRELIMINAR</strong></p><p>Este apunte se generó por adelantado el 22-11-2026, junto con los de las semanas 4 a 20. Las herramientas, precios y normas que menciona se verificaron ese día, pero cambian seguido. Antes de partir la semana, el tutor reverifica las fuentes y lo ajusta a las brechas que muestre la bitácora en ese momento.</p></div></div>
+<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w20">
+  <p><strong>Verificación del 09-12-2026</strong></p>
+  <p>La Ley 21.855 fijó el 15-10-2027 como fecha de vigencia de la Ley 21.719, según el artículo primero transitorio. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Ley 21.855 en el Diario Oficial</a>.</p>
+  <p>Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés. <a href="https://anthropic.skilljar.com/claude-101">Claude 101</a>.</p>
+  <p>Microsoft Learn mantiene activas las certificaciones Azure AI Fundamentals y Power Platform Fundamentals, y la credencial práctica «Build an agent in Microsoft Copilot Studio». <a href="https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/">Credencial de Copilot Studio</a>.</p>
+</div></div>
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
       <a href="#capitulo-1">Cómo usar este apunte</a>
-      <a href="#capitulo-2">La presentación de 5 láminas</a>
-      <a href="#capitulo-3">Preguntas probables del comité</a>
-      <a href="#capitulo-4">Repaso para el examen final</a>
-      <a href="#capitulo-5">Portafolio y cierre</a>
-      <a href="#capitulo-6">Uso responsable desde esta semana</a>
-      <a href="#capitulo-7">Glosario</a>
+      <a href="#capitulo-2">El programa completo en una vista</a>
+      <a href="#capitulo-3">El examen final escrito</a>
+      <a href="#capitulo-4">La defensa ante una persona del banco</a>
+      <a href="#capitulo-5">Preguntas difíciles y cómo responderlas</a>
+      <a href="#capitulo-6">Evidencia y riesgo que sostienen la defensa</a>
+      <a href="#capitulo-7">El portafolio</a>
+      <a href="#capitulo-8">Entregable · Defensa, examen final y portafolio</a>
+      <a href="#capitulo-9">Cierre del programa</a>
+      <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
@@ -106,20 +118,48 @@
         <button type="button" class="comfort-btn" data-font-scale-btn="lg" aria-pressed="false" aria-label="Texto grande">A+</button>
       </div>
       <button type="button" class="comfort-btn" id="focus-mode-toggle" aria-pressed="false">Modo foco</button>
-      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 7 secciones leídas</span>
+      <span class="comfort-progress" id="chapter-read-summary" role="status" aria-live="polite">0 de 10 secciones leídas</span>
     </div>
     <p class="study-meta">Apunte de estudio: Proyecto final II · Proyecto final (semanas 19 y 20) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
+<nav aria-label="Esquemas y laboratorios de la semana">
+  <ul class="viz-jump" role="list">
+    <li><a href="#sim-examen-final-s20-title">Examen final escrito</a></li>
+    <li><a href="#sim-defensa-s20-title">Preguntas de la defensa</a></li>
+    <li><a href="#sim-portafolio-s20-title">Higiene del portafolio</a></li>
+  </ul>
+</nav>
 
-<p>Última semana. Tres cosas: defender el proyecto ante una persona del banco, rendir el examen final oral y escrito con el evaluador externo, y cerrar el portafolio. Como la semana 19, este apunte es una guía de trabajo y de repaso.</p>
+<h3 id="capitulo-1-1">1.1 Qué cambia esta semana</h3>
+<p>Hasta la semana 19 construiste. Esta semana demuestras. El programa define el cierre como la defensa del proyecto ante una persona del banco, un examen final oral y escrito, y un portafolio. No hay una herramienta nueva que aprender. Hay una tarea distinta: convertir veinte semanas de práctica en evidencia que otra persona pueda revisar y en una explicación que resista preguntas.</p>
+<p>La lectura toma unos 60 minutos. El capítulo 2 resume el programa completo y la rúbrica. El 3 explica el examen final escrito. El 4 y el 5 preparan la defensa y sus preguntas difíciles. El 6 revisa la evidencia y los riesgos que debes poder sostener. El 7 ordena el portafolio. El 8 define el entregable de la semana y el 9 cierra el programa.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
-<li>Presentar el proyecto en 5 láminas con una conclusión clara y evidencia verificable.</li>
-<li>Responder las preguntas probables de un comité sobre valor, riesgos, datos y escalamiento.</li>
-<li>Repasar los conceptos clave de los cuatro bloques para el examen final.</li>
-<li>Cerrar el portafolio y la bitácora, y definir los próximos pasos después del programa.</li>
+<li>Explicar en voz alta qué aprendiste en cada bloque, sin mirar el apunte.</li>
+<li>Defender el proyecto final en cinco láminas, con una demostración de datos ficticios y un plan B.</li>
+<li>Responder preguntas de una persona del banco sobre valor, evidencia, riesgo, datos personales y continuidad.</li>
+<li>Entregar un portafolio ordenado, sin datos reales y con la evidencia de cada semana.</li>
+<li>Entender cómo se evalúa tu trabajo y qué estudiar después del programa.</li>
 </ul></div>
-<p>Esta semana no cubre brechas nuevas: repasa todas las de la bitácora y deja registrado cuáles quedaron logradas y cuáles siguen abiertas.</p>
+<h3 id="capitulo-1-2">1.2 Reglas del programa</h3>
+<div class="study-note"><p><strong>ANTES DE EMPEZAR</strong></p><ul>
+<li>Nunca uses datos reales de clientes en herramientas personales. Lo que toque datos del banco se prueba solo en el entorno corporativo y con autorización.</li>
+<li>La demostración y el portafolio usan datos ficticios o públicos. No lleves a la defensa nada que identifique a una persona real.</li>
+<li>La nota la pone un evaluador externo, en un chat nuevo y con una herramienta distinta de la que usaste como tutor esa semana. Tú no calificas tu propio trabajo.</li>
+</ul></div>
+<p>El programa no fija el número de preguntas del examen final, su duración ni cómo se reparte entre la parte escrita y la oral. En este apunte esos datos aparecen como <strong>propuesta de estudio</strong>, para que ensayes. Antes de rendir, pregunta al tutor cuál es la regla vigente y anótala. Las fechas y cifras externas se verificaron el 09-12-2026.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-1">
+  <table style="--label-2:&#39;Cómo lo compruebas&#39;;">
+    <caption id="tbl-w20-1">Tabla 1. Resultado y evidencia de la semana</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Cómo lo compruebas</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rendir el examen final escrito</th><td>Respondes las preguntas integradoras con una razón, sin mirar el apunte.</td></tr>
+      <tr><th scope="row">Defender el proyecto</th><td>Presentas cinco láminas, haces la demostración y respondes preguntas.</td></tr>
+      <tr><th scope="row">Sostener la evidencia</th><td>Muestras los diez casos de prueba, el análisis de riesgos y la ficha pre-FUID (Ficha Única de Ingreso de Demanda).</td></tr>
+      <tr><th scope="row">Entregar el portafolio</th><td>Una carpeta por semana, con entregable, evidencia, riesgos y nota del evaluador.</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-1" data-chapter-anchor="capitulo-1" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -128,25 +168,55 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
-  <h2>2. La presentación de 5 láminas</h2>
+  <h2>2. El programa completo en una vista</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-1">
-  <table style="--label-2:&#39;Contenido&#39;;--label-3:&#39;Título de ejemplo (conclusión, no rótulo)&#39;;">
-    <caption id="tbl-w20-1">Tabla 1. Estructura sugerida</caption>
-    <thead><tr><th scope="col">Lámina</th><th scope="col">Contenido</th><th scope="col">Título de ejemplo (conclusión, no rótulo)</th></tr></thead>
+
+<h3 id="capitulo-2-1">2.1 Cinco bloques y una pregunta de fondo</h3>
+<p>Las veinte semanas se pueden leer como cinco bloques. Fundamentos y gobierno (semanas 1 a 4) enseñan cómo funciona un modelo de lenguaje, qué datos se pueden usar y cómo se usa un asistente con criterio. Agentes y evaluación (semanas 5 a 9) enseñan a darle herramientas y memoria a un modelo y a medir si responde bien. Automatización (semanas 10 a 13) muestra cómo conectar sistemas con Make, n8n y Power Automate sin perder control. Empresa (semanas 14 a 16) lleva eso a la interfaz de programación de aplicaciones (API) de Claude, la recuperación aumentada por generación (RAG) y Copilot Studio con acciones. Estrategia y proyecto final (semanas 17 a 20) piden construir, justificar y defender.</p>
+<p>Una misma pregunta atraviesa todos los bloques: <strong>¿cómo hago que un sistema de inteligencia artificial (IA) trabaje por mí sin perder control sobre lo que hace, con qué datos y con qué evidencia?</strong> La defensa final es esa pregunta contestada para un caso concreto.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-2">
+  <table style="--label-2:&#39;Semanas&#39;;--label-3:&#39;Qué debes poder explicar en voz alta&#39;;">
+    <caption id="tbl-w20-2">Tabla 2. Qué debes poder explicar de cada bloque</caption>
+    <thead><tr><th scope="col">Bloque</th><th scope="col">Semanas</th><th scope="col">Qué debes poder explicar en voz alta</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1</th><td>Dolor y oportunidad, con cifra, fuente y fecha</td><td>&quot;El XX% de las fichas se devuelve por campos incompletos&quot;</td></tr>
-      <tr><th scope="row">2</th><td>Solución y demostración del prototipo</td><td>&quot;Un agente en Teams resuelve las dudas de la ficha con la guía vigente&quot;</td></tr>
-      <tr><th scope="row">3</th><td>Evidencia: resultados de los 10 casos de prueba</td><td>&quot;8 de 10 casos aprobados; las 2 fallas tienen control&quot;</td></tr>
-      <tr><th scope="row">4</th><td>Riesgos, datos y controles</td><td>&quot;No toca datos de clientes; las acciones que comprometen requieren aprobación humana&quot;</td></tr>
-      <tr><th scope="row">5</th><td>Caso de negocio y decisión pedida</td><td>&quot;Proponemos un piloto de 8 semanas con 20 owners&quot;</td></tr>
+      <tr><th scope="row">Fundamentos y gobierno</th><td>1 a 4</td><td>Cómo funciona un modelo de lenguaje y por qué puede equivocarse. Qué datos no se comparten. Cómo se revisa una salida.</td></tr>
+      <tr><th scope="row">Agentes y evaluación</th><td>5 a 9</td><td>Qué agrega una herramienta, un permiso o una memoria. Cómo se diseña un caso de prueba y qué mide.</td></tr>
+      <tr><th scope="row">Automatización</th><td>10 a 13</td><td>Disparador, dato que viaja, conexión, error y aprobación humana en cada herramienta.</td></tr>
+      <tr><th scope="row">Empresa</th><td>14 a 16</td><td>Qué es RAG y cómo se cita una fuente. Cuándo usar conocimiento, tema o herramienta. Qué evidencia demuestra una acción.</td></tr>
+      <tr><th scope="row">Estrategia y proyecto final</th><td>17 a 20</td><td>Costo por uso, adopción, caso de negocio, prototipo, riesgos y camino de implementación.</td></tr>
     </tbody>
   </table>
 </div>
-<p>Usa tu skill de PPT corporativo. Las cifras que no tengas validadas van como &quot;XX&quot; y se dice en voz alta. La demostración se hace con datos ficticios y con un plan B (capturas o video) por si falla la conexión.</p>
+<p>Si una fila no la puedes explicar en dos o tres frases, vuelve al apunte de esa semana y no a este. El examen final no pide pantallas de memoria. Pide conceptos: por qué algo funciona, cuándo falla y qué harías en su lugar.</p>
+<p>Un buen repaso no recorre las semanas en orden. Parte por las fallas que más viste. Quizá un reintento que duplicó un registro, una cita que no respaldaba la respuesta o una conexión con más permisos de los necesarios. Cada falla enseña algo que ninguna definición enseña, porque obliga a razonar sobre causa, evidencia y control. Anota tres fallas de tu propio recorrido y para cada una escribe qué la causó, cómo la detectaste y qué cambiarías hoy. Esas tres historias sirven en el examen escrito y en la defensa oral, porque muestran criterio y no solo memoria.</p>
+<h3 id="capitulo-2-2">2.2 La rúbrica que ya conoces</h3>
+<p>No hay criterios nuevos. La evaluación usa la misma rúbrica de todos los entregables, en escala de 1 a 7.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-3">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Nota 3&#39;;--label-4:&#39;Nota 5&#39;;--label-5:&#39;Nota 7&#39;;">
+    <caption id="tbl-w20-3">Tabla 3. Rúbrica del programa aplicada al proyecto final</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Nota 3</th><th scope="col">Nota 5</th><th scope="col">Nota 7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dominio conceptual</th><td>30 %</td><td>Repites definiciones.</td><td>Explicas por qué funciona y cuáles son sus límites.</td><td>Predices cuándo falla y propones una alternativa.</td></tr>
+      <tr><th scope="row">Ejecución práctica</th><td>30 %</td><td>No funciona o no hay evidencia.</td><td>Funciona en el caso base, con evidencia.</td><td>Funciona en casos límite y trae sus pruebas.</td></tr>
+      <tr><th scope="row">Riesgo y gobierno</th><td>20 %</td><td>No identificas datos ni riesgos.</td><td>Clasificas los datos y nombras controles.</td><td>Los controles están aplicados y verificados.</td></tr>
+      <tr><th scope="row">Aplicabilidad al banco</th><td>20 %</td><td>Caso genérico.</td><td>Dolor real, con beneficiario claro.</td><td>Con métrica y camino de implementación.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Dos reglas del programa pesan mucho en la defensa. Sin evidencia de funcionamiento, la nota de ejecución no pasa de 4,0. Y la aprobación exige nota 5,0 por bloque, puesta por el evaluador externo. Para el proyecto final, la aplicabilidad sí se evalúa, porque es un entregable de caso.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Cinco bloques de semanas llevan de los fundamentos al proyecto final. Debajo, los entregables de la semana 20 son la defensa, el examen final y el portafolio, evaluados con la rúbrica del programa.">
+  <img src="assets/semana-20/ruta-programa-s20.svg" alt="Cinco bloques de semanas llevan de los fundamentos al proyecto final. Debajo, los entregables de la semana 20 son la defensa, el examen final y el portafolio, evaluados con la rúbrica del programa." loading="lazy" decoding="async">
+  <figcaption>El cierre reúne los cinco bloques en una defensa, un examen y un portafolio.</figcaption>
+</figure>
+<h3 id="capitulo-2-3">2.3 Qué entrega el proyecto final</h3>
+<p>El programa lista cinco entregables: un prototipo funcionando con datos ficticios, una ficha pre-FUID (Ficha Única de Ingreso de Demanda), un análisis de riesgos y de datos personales, un conjunto de 10 casos de prueba y una presentación de cinco láminas. Los tres primeros se construyeron en la semana 19 y los dos últimos se terminan y se usan esta semana. El tema salió de las tres opciones del programa: el agente de demanda en Copilot Studio, el flujo de minutas con Power Automate o el asistente de propuesta de valor con RAG sobre normativa pública.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Escribe el título-conclusión de tu lámina 3 con tus resultados reales.</p></div>
+  <div class="details-body"><p>¿Cuáles de los cinco entregables del proyecto final deben estar listos antes de la defensa y cuál de ellos define el máximo de tu nota de ejecución?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Los cinco deben estar listos. Los diez casos de prueba y la evidencia de que el prototipo funciona definen el máximo de la nota de ejecución, que sin evidencia no pasa de 4,0.</p></div>
+    </details></div>
 </details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-2" data-chapter-anchor="capitulo-2" aria-pressed="false">
@@ -156,24 +226,47 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
-  <h2>3. Preguntas probables del comité</h2>
+  <h2>3. El examen final escrito</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-2">
-  <table style="--label-2:&#39;Dónde está tu respuesta&#39;;">
-    <caption id="tbl-w20-2">Tabla 2. Preguntas probables del comité</caption>
-    <thead><tr><th scope="col">Pregunta</th><th scope="col">Dónde está tu respuesta</th></tr></thead>
+
+<h3 id="capitulo-3-1">3.1 Qué mide y cómo prepararte</h3>
+<p>El programa pide un examen final oral y escrito, y lo trata como cierre de los exámenes de bloque de las semanas 4, 9, 13 y 16. Mide lo mismo que esos exámenes: no la memoria de pantallas, sino la capacidad de explicar por qué algo funciona, cuáles son sus límites y qué harías ante un caso nuevo. La diferencia es el alcance. Ahora entra todo el programa y se evalúa si puedes conectar bloques distintos en una misma respuesta.</p>
+<p>Como propuesta de estudio, la parte escrita puede tener diez preguntas integradoras con una razón, dos por bloque, y se responde a libro cerrado. La parte oral es la defensa del capítulo 4, más unas pocas preguntas de repaso del tutor. Si el tutor confirma otro formato, sigue el suyo.</p>
+<p>Para prepararte, alterna cuatro actividades. Primero, responde en voz alta las autoevaluaciones de cada semana y marca las que no puedas explicar. Segundo, relee la bitácora de errores del tutor, para saber en qué temas conviene contrastar. Tercero, rehaz de memoria la tabla 2. Cuarto, resuelve el laboratorio de la sección 3.3 y explica en voz alta por qué descartaste cada alternativa.</p>
+<p>Una respuesta de examen que funciona tiene tres partes breves. Primero, nombra el concepto o el mecanismo que explica la situación. Segundo, da la razón: por qué ocurre y qué límite tiene. Tercero, ofrece un ejemplo o una acción concreta, como el caso de prueba que harías o el control que agregarías. Con esa estructura, una respuesta de cuatro o cinco frases basta. Si te faltan datos, dilo y explica cómo los conseguirías. El evaluador no busca la respuesta perfecta, busca un razonamiento que se pueda seguir y que reconozca sus límites.</p>
+<h3 id="capitulo-3-2">3.2 Preguntas integradoras: ejemplos de práctica</h3>
+<p>Las siguientes preguntas muestran el tipo de razonamiento que se espera. No son las del examen. Cada una une al menos dos bloques.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-4">
+  <table style="--label-2:&#39;Pregunta&#39;;--label-3:&#39;Qué se espera de tu respuesta&#39;;">
+    <caption id="tbl-w20-4">Tabla 4. Preguntas integradoras de práctica</caption>
+    <thead><tr><th scope="col">Nº</th><th scope="col">Pregunta</th><th scope="col">Qué se espera de tu respuesta</th></tr></thead>
     <tbody>
-      <tr><th scope="row">¿Cuánto tiempo o costo ahorra, medido cómo?</th><td>Caso de negocio, línea base (semanas 4 y 18)</td></tr>
-      <tr><th scope="row">¿Qué pasa cuando se equivoca?</th><td>Casos de prueba, manejo de errores, revisión humana (semanas 9, 11 y 13)</td></tr>
-      <tr><th scope="row">¿Qué datos usa y está permitido?</th><td>Análisis de riesgos y Ley 21.719 (semana 3)</td></tr>
-      <tr><th scope="row">¿Se puede manipular?</th><td>Casos adversariales y controles fuera del modelo (semanas 3 y 8)</td></tr>
-      <tr><th scope="row">¿Quién lo mantiene si te cambias de cargo?</th><td>Ficha de operación, soluciones y entornos (semana 16)</td></tr>
-      <tr><th scope="row">¿Por qué IA y no una regla o un formulario?</th><td>Alternativas del caso de negocio (semanas 2 y 18)</td></tr>
-      <tr><th scope="row">¿Qué necesitas de TI y cuánto cuesta escalar?</th><td>Licencias, conectores, costo total (semanas 13, 15 y 18)</td></tr>
+      <tr><th scope="row">1</th><td>Un agente respondió con una cita que no respalda su afirmación. ¿Qué revisas y qué cambias?</td><td>Comparar afirmación y fragmento, revisar la recuperación y exigir abstención cuando falta respaldo.</td></tr>
+      <tr><th scope="row">2</th><td>Un flujo escribió dos veces el mismo registro tras un reintento. ¿Cómo lo investigas y cómo lo evitas?</td><td>Historial de ejecuciones, identificador del destino y diseño idempotente.</td></tr>
+      <tr><th scope="row">3</th><td>Tu agente conversa con una persona que no tiene acceso a una fuente, pero la conexión sí lo tiene. ¿Qué riesgo hay?</td><td>Distinguir la identidad de quien conversa de la identidad que lee o escribe, y probar con dos perfiles.</td></tr>
+      <tr><th scope="row">4</th><td>Una jefatura pide medir si el asistente funciona. ¿Qué mides y con qué casos?</td><td>Casos de prueba con resultado esperado, métricas pertinentes y revisión humana de una muestra.</td></tr>
+      <tr><th scope="row">5</th><td>El costo por uso del piloto se duplica con el mismo número de usuarios. ¿Qué hipótesis revisas?</td><td>Volumen de acciones, tamaño de la entrada, modelo elegido y reintentos.</td></tr>
+      <tr><th scope="row">6</th><td>Una colega quiere probar el prototipo con minutas reales desde su computador personal. ¿Qué respondes?</td><td>Negarse, proponer datos ficticios y derivar cualquier prueba real al entorno corporativo con autorización.</td></tr>
     </tbody>
   </table>
 </div>
-<p>Si no sabes algo, dilo y propón cómo lo averiguarías. En la rúbrica del programa, &quot;predecir cuándo falla y proponer una alternativa&quot; es el nivel más alto de dominio conceptual.</p>
+<h3 id="capitulo-3-3">3.3 Laboratorio del examen final</h3>
+<p>El laboratorio reúne seis situaciones que mezclan bloques. Elige la respuesta mejor sustentada y lee la explicación de cada alternativa, también de las que descartes.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué una respuesta que suena correcta no basta en el examen final?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Porque el programa evalúa si puedes explicar por qué funciona, sus límites y qué harías si falla. Una respuesta convincente sin razón ni evidencia equivale a repetir una definición.</p></div>
+    </details></div>
+</details>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="examen-final-s20" data-engine="escenarios-eleccion" aria-labelledby="sim-examen-final-s20-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Preguntas integradoras</span>
+  <h3 id="sim-examen-final-s20-title">Examen final escrito</h3>
+  <p class="lab-prompt">Elige la respuesta mejor sustentada en cada situación ficticia del Banco Andino. Lee también la explicación de las alternativas que descartes.</p>
+  <script type="application/json" data-lab-data>{"id":"examen-final-s20","type":"escenarios-eleccion","title":"Examen final escrito","kicker":"Laboratorio interactivo · Preguntas integradoras","prompt":"Elige la respuesta mejor sustentada en cada situación ficticia del Banco Andino. Lee también la explicación de las alternativas que descartes.","scenarios":[{"id":"p1-cita","title":"P1 · Cita sin respaldo","prompt":"Un asistente de preguntas sobre fichas responde con un plazo y cita un documento que no menciona ese plazo. ¿Qué haces?","options":[{"id":"ajustar-tono","label":"Cambia las instrucciones para que suene más seguro","explanation":"Un tono más firme no corrige una afirmación sin respaldo. Agrava el problema."},{"id":"abstencion","label":"Compara la afirmación con el fragmento citado y exige que el asistente se abstenga si la fuente no lo dice","explanation":"Es la respuesta mejor sustentada: el control es el respaldo y la abstención cuando falta."},{"id":"quitar-cita","label":"Quita las citas para que no se note la diferencia","explanation":"Ocultar la cita elimina la evidencia que permite revisar la respuesta."}],"correct":["abstencion"]},{"id":"p2-duplicado","title":"P2 · Registro duplicado","prompt":"Un flujo registró dos veces la misma solicitud ficticia después de un reintento. ¿Cómo lo investigas y lo evitas?","options":[{"id":"historial-id","label":"Revisa el historial de ejecuciones, usa un identificador del destino y diseña la escritura para que repetirla no duplique","explanation":"Une automatización y diseño idempotente: se investiga con evidencia y se previene en el diseño."},{"id":"quitar-reintento","label":"Desactiva todos los reintentos para siempre","explanation":"Elimina el síntoma, pero un error temporal ya no se recupera. El diseño debe tolerar el reintento."},{"id":"borrar-manual","label":"Borra el duplicado a mano cada semana","explanation":"Es un parche manual que no corrige la causa."}],"correct":["historial-id"]},{"id":"p3-identidad","title":"P3 · Identidad y permisos","prompt":"Una persona sin acceso a una fuente conversa con un agente cuya conexión sí tiene acceso. ¿Cuál es el riesgo y cómo lo pruebas?","options":[{"id":"solo-chat","label":"No hay riesgo porque la persona solo conversa","explanation":"La conexión puede entregar contenido que la persona no debería ver."},{"id":"dos-perfiles","label":"El agente puede revelar contenido que la persona no puede leer. Pruébalo con dos perfiles, uno autorizado y otro sin acceso","explanation":"Distingue la identidad de quien conversa de la que lee, y lo verifica con evidencia."},{"id":"mas-permisos","label":"Dale a todos los perfiles el mismo acceso para evitar diferencias","explanation":"Ampliar permisos aumenta el riesgo en lugar de controlarlo."}],"correct":["dos-perfiles"]},{"id":"p4-medicion","title":"P4 · Medir el asistente","prompt":"Una jefatura pide demostrar que el asistente funciona. ¿Qué presentas?","options":[{"id":"casos-matriz","label":"Diez casos con resultado esperado y observado, con los que fallaron y lo que aprendiste","explanation":"La evidencia repetible y honesta sostiene la ejecución y permite mejorar."},{"id":"opinion","label":"La opinión de tres colegas que lo probaron","explanation":"Una opinión sin casos ni resultados no se puede repetir ni revisar."},{"id":"solo-exitos","label":"Solo los casos que pasaron","explanation":"Ocultar fallas debilita la credibilidad y el aprendizaje."}],"correct":["casos-matriz"]},{"id":"p5-costo","title":"P5 · Costo del piloto","prompt":"El costo por uso se duplicó con el mismo número de usuarios. ¿Qué hipótesis revisas primero?","options":[{"id":"usuarios","label":"Los usuarios se duplicaron sin avisar","explanation":"El enunciado dice que el número de usuarios no cambió."},{"id":"volumen-reintentos","label":"El volumen de acciones, el tamaño de las entradas, el modelo elegido y los reintentos","explanation":"Son las variables que cambian el costo por uso con los mismos usuarios."},{"id":"ignorar","label":"Es normal que suba y no se revisa","explanation":"Un cambio así necesita explicación antes de fijar un presupuesto."}],"correct":["volumen-reintentos"]},{"id":"p6-datos-reales","title":"P6 · Datos reales","prompt":"Una colega pide probar tu prototipo con minutas reales desde su computador personal. ¿Qué respondes?","options":[{"id":"aceptar","label":"Aceptas si ella promete cuidar los archivos","explanation":"La regla del programa no depende de promesas: no hay datos reales en herramientas personales."},{"id":"negar-proponer","label":"Lo rechazas, propones datos ficticios y derivas cualquier prueba real al entorno corporativo con autorización","explanation":"Cumple la regla del programa y ofrece una alternativa útil."},{"id":"anonimizar","label":"Los pruebas después de borrarles los nombres","explanation":"Quitar nombres no garantiza que dejen de ser datos del banco ni reemplaza la autorización."}],"correct":["negar-proponer"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-3" data-chapter-anchor="capitulo-3" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -182,23 +275,43 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
-  <h2>4. Repaso para el examen final</h2>
+  <h2>4. La defensa ante una persona del banco</h2>
 
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-3">
-  <table style="--label-2:&#39;Lo esencial&#39;;">
-    <caption id="tbl-w20-3">Tabla 3. Repaso para el examen final</caption>
-    <thead><tr><th scope="col">Bloque</th><th scope="col">Lo esencial</th></tr></thead>
+
+<h3 id="capitulo-4-1">4.1 Qué es y qué se evalúa</h3>
+<p>La defensa es una presentación breve de tu proyecto ante una persona del banco, seguida de preguntas. No es una demostración técnica para especialistas ni una venta. Esa persona quiere decidir si el problema es real, si la solución se entiende, si los riesgos están controlados y si vale la pena un siguiente paso. Por eso conviene hablar el idioma de su trabajo y reservar el detalle técnico para cuando lo pida.</p>
+<p>La defensa alimenta los cuatro criterios de la rúbrica. Tu explicación de por qué funciona y dónde falla muestra el dominio conceptual. La demostración y los diez casos muestran la ejecución. El análisis de riesgos y datos personales muestra el gobierno. El dolor, el beneficiario y la métrica muestran la aplicabilidad. Cada lámina debería apuntar a uno de esos criterios.</p>
+<p>Habla el idioma de quien escucha. Una jefatura de negocio entiende «consultas respondidas con respaldo» mejor que «precisión de recuperación». Si debes usar un término técnico, explícalo con una frase y sigue. Y empieza por el problema, no por la herramienta. Quien escucha recordará si el dolor era real mucho antes de recordar qué modelo usaste. Cuida también la letra de las láminas: pocas palabras, números grandes y una conclusión como título, por ejemplo «Ocho de diez casos pasan y los dos que fallan tienen causa conocida».</p>
+<h3 id="capitulo-4-2">4.2 Cinco láminas y un reloj</h3>
+<p>El programa exige una presentación de cinco láminas. Como propuesta, dura unos diez minutos y deja otros diez para preguntas. Una lámina por idea evita llenar la pantalla de texto.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-5">
+  <table style="--label-2:&#39;Contenido&#39;;--label-3:&#39;Tiempo propuesto&#39;;--label-4:&#39;Criterio que sostiene&#39;;">
+    <caption id="tbl-w20-5">Tabla 5. Estructura propuesta de las cinco láminas</caption>
+    <thead><tr><th scope="col">Lámina</th><th scope="col">Contenido</th><th scope="col">Tiempo propuesto</th><th scope="col">Criterio que sostiene</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Fundamentos y gobierno</th><td>Cómo funciona un LLM y por qué alucina; sobreajuste y deriva; métricas con clases desbalanceadas; calibración; Ley 21.719, secreto bancario y clasificación de datos; inyección de prompts; frontera irregular</td></tr>
-      <tr><th scope="row">2. Agentes y evaluación</th><td>Flujo frente a agente; MCP y sus riesgos; CLAUDE.md frente a skill y activación por description; permisos y aislamiento; cadena de suministro; riesgos de OWASP para agentes; criterios de éxito, evaluadores, pass@k y regresión</td></tr>
-      <tr><th scope="row">3. Automatización</th><td>APIs, webhooks y JSON; n8n con manejo de errores; etapas de RAG; Power Automate, aprobaciones y su plazo de 30 días; políticas de datos</td></tr>
-      <tr><th scope="row">4. Empresa</th><td>API de Claude y costos; RAG con citas y su evaluación; Copilot Studio, temas y respuestas sin fuente; acciones del agente y matriz de autonomía; soluciones y entornos</td></tr>
-      <tr><th scope="row">Cierre</th><td>Prototipos y su seguridad; límites de los clientes sintéticos; caso de negocio, costo total y adopción</td></tr>
+      <tr><th scope="row">1. Dolor y beneficiario</th><td>Quién sufre qué hoy, con un ejemplo concreto y ficticio.</td><td>1 minuto</td><td>Aplicabilidad</td></tr>
+      <tr><th scope="row">2. Solución y demostración</th><td>Qué hace el prototipo y una demostración corta con datos ficticios.</td><td>3 minutos</td><td>Ejecución</td></tr>
+      <tr><th scope="row">3. Evidencia</th><td>Resultado de los diez casos: cuántos pasan, cuáles fallan y qué aprendiste.</td><td>2 minutos</td><td>Ejecución y dominio</td></tr>
+      <tr><th scope="row">4. Riesgos y datos personales</th><td>Datos que tocaría una versión real, riesgos principales y controles aplicados o pendientes.</td><td>2 minutos</td><td>Riesgo y gobierno</td></tr>
+      <tr><th scope="row">5. Camino de implementación</th><td>Métrica de éxito, siguiente paso, responsables y lo que falta confirmar con las áreas del banco.</td><td>2 minutos</td><td>Aplicabilidad</td></tr>
     </tbody>
   </table>
 </div>
-<div class="study-note"><p><strong>LA IDEA QUE ATRAVIESA TODO EL PROGRAMA</strong></p><p>Un prompt no es un control. Un control actúa fuera del modelo y se puede verificar: permisos, aislamiento, aprobaciones, validaciones, citas, evaluaciones y monitoreo. Si puedes explicar esto con tres ejemplos de tu proyecto, el examen va bien encaminado.</p></div>
-<p>Formato: parte oral a libro cerrado por voz y parte escrita, con el evaluador externo en un chat separado y sin contexto. El examen final suma la defensa del proyecto ante una persona del banco.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Las cinco láminas de la defensa, con su tiempo: dolor, solución y demostración, evidencia, riesgos y camino de implementación. Cada una sostiene un criterio de la rúbrica.">
+  <img src="assets/semana-20/defensa-cinco-laminas-s20.svg" alt="Las cinco láminas de la defensa, con su tiempo: dolor, solución y demostración, evidencia, riesgos y camino de implementación. Cada una sostiene un criterio de la rúbrica." loading="lazy" decoding="async">
+  <figcaption>Diez minutos de exposición, cinco ideas y un criterio por lámina.</figcaption>
+</figure>
+<h3 id="capitulo-4-3">4.3 La demostración y el plan B</h3>
+<p>La demostración es el momento de mayor riesgo, porque depende de una conexión, un entorno y una herramienta. Prepárala con tres reglas. Usa un caso ficticio que ya probaste y que tiene un resultado claro. Ensaya el recorrido completo al menos tres veces, midiendo el tiempo. Y prepara un plan B: capturas de pantalla o una grabación corta con datos ficticios, guardadas en la misma carpeta que la presentación.</p>
+<p>Si la demostración falla en vivo, no improvises. Di qué falló, muestra la captura y pasa a la lámina de evidencia. Contar con claridad qué ocurrió pesa más en la evaluación que fingir que no pasó nada. Lo mismo vale si el entorno corporativo no está disponible ese día: presenta la variante equivalente que construiste y declara qué parte quedó sin probar en el entorno de Microsoft.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>Tu demostración se cae a los dos minutos de empezar. ¿Qué haces?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Reconoce la falla en una frase, muestra la captura o la grabación del plan B con datos ficticios y continúa con la evidencia de los diez casos. No improvises ni intentes reparar en vivo con datos reales.</p></div>
+    </details></div>
+</details>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -207,18 +320,47 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
-  <h2>5. Portafolio y cierre</h2>
+  <h2>5. Preguntas difíciles y cómo responderlas</h2>
 
-<ul>
-<li><strong>Portafolio.</strong> Una carpeta por semana en 05 Portafolio, con el entregable, su evidencia, su revisión de riesgos y la nota del evaluador.</li>
-<li><strong>Bitácora.</strong> Estado final de cada brecha: lograda, a medias o abierta; errores del tutor registrados; notas por bloque.</li>
-<li><strong>Memoria.</strong> Decisiones y preferencias que quieras conservar para lo que venga.</li>
-<li><strong>Próximos pasos.</strong> Qué de lo construido podría convertirse en una iniciativa real, qué certificados opcionales completar (Claude Academy, Microsoft Learn) y qué temas profundizar.</li>
-</ul>
+
+<h3 id="capitulo-5-1">5.1 Seis familias de preguntas</h3>
+<p>Las preguntas de una persona del banco suelen caer en seis familias. Conviene tener una respuesta corta preparada para cada una.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-6">
+  <table style="--label-2:&#39;Pregunta típica&#39;;--label-3:&#39;Respuesta base&#39;;">
+    <caption id="tbl-w20-6">Tabla 6. Familias de preguntas y respuesta base</caption>
+    <thead><tr><th scope="col">Familia</th><th scope="col">Pregunta típica</th><th scope="col">Respuesta base</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Valor</th><td>¿Qué problema resuelve y para quién?</td><td>Un dolor concreto, un beneficiario y una métrica que lo muestre.</td></tr>
+      <tr><th scope="row">Evidencia</th><td>¿Cómo sabes que funciona?</td><td>Diez casos con resultado esperado y observado, y los que fallaron.</td></tr>
+      <tr><th scope="row">Riesgo</th><td>¿Qué pasa si se equivoca o si alguien lo ataca?</td><td>Qué controles aplicaste, qué verificaste y qué queda pendiente.</td></tr>
+      <tr><th scope="row">Datos</th><td>¿Qué datos personales toca?</td><td>Con qué datos probaste, cuáles tocaría una versión real y quién debe autorizarlo.</td></tr>
+      <tr><th scope="row">Capacidad</th><td>¿Cuántas consultas al mes soportaría?</td><td>Lo que mediste y lo que no, con el límite que deben confirmar las tecnologías de la información (TI). No inventes una cifra.</td></tr>
+      <tr><th scope="row">Continuidad</th><td>¿Qué haría falta para un piloto?</td><td>Un siguiente paso acotado, con responsables y criterios para decidir.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>La regla de oro es responder lo que se preguntó, con una razón y con evidencia. Una respuesta de tres frases con un ejemplo suele convencer más que un discurso de cinco minutos.</p>
+<p>La mejor manera de prepararte para las preguntas es ensayarlas. Pide al tutor que haga de Valentina Soto, que te interrumpa y que insista cuando tu respuesta sea vaga. Grábate respondiendo en voz alta y escucha el resultado: notarás las muletillas, las respuestas que se alargan y las afirmaciones que no podrías respaldar. Ensaya cada familia de preguntas al menos una vez, y pide a otra persona de confianza que formule una pregunta que no hayas previsto. La defensa real tendrá una de esas.</p>
+<h3 id="capitulo-5-2">5.2 Cuando no sabes o no puedes demostrarlo</h3>
+<p>Habrá preguntas que no sepas contestar. Hay tres respuestas honestas y útiles. Si no tienes el dato, di que no lo tienes y cómo lo conseguirías: «No lo medí. Lo mediría con una muestra de cincuenta consultas revisadas por una persona». Si el dato depende de otra área, nómbrala: tecnologías de la información (TI), seguridad o cumplimiento. Y si la pregunta pide algo que el prototipo no hace, dilo sin rodeos y explica qué cambiaría para que lo hiciera.</p>
+<p>Lo que debes evitar es inventar una cifra, afirmar que algo cumple una norma que no verificaste o prometer que el prototipo está listo para datos reales. El programa premia declarar lo pendiente: un control «verificado» exige evidencia, uno «simulado» se marca como tal y uno «pendiente» tiene un responsable.</p>
+<h3 id="capitulo-5-3">5.3 Laboratorio de la defensa</h3>
+<p>El laboratorio presenta seis preguntas difíciles de Valentina Soto, la jefatura ficticia del caso. Elige la respuesta que más ayuda a tu defensa. Después ensaya en voz alta la tuya con tu propio proyecto.</p>
 <details class="control-question">
   <summary>Pregunta de control aplicada a banca</summary>
-  <div class="details-body"><p>Si tuvieras que elegir una sola cosa del programa para llevar a tu equipo el próximo mes, ¿cuál sería y cómo medirías su impacto?</p></div>
+  <div class="details-body"><p>¿Qué hace más creíble una respuesta sobre un riesgo: afirmar que el prototipo es seguro o mostrar un caso de prueba y el control que lo cubre?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Mostrar el caso de prueba y el control. La afirmación general no se puede revisar. El caso con su resultado observado sí, y deja claro qué falta.</p></div>
+    </details></div>
 </details>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="defensa-s20" data-engine="escenarios-eleccion" aria-labelledby="sim-defensa-s20-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Valentina Soto pregunta</span>
+  <h3 id="sim-defensa-s20-title">Preguntas de la defensa</h3>
+  <p class="lab-prompt">Valentina Soto, jefatura ficticia del Banco Andino, escucha tu defensa. Elige la respuesta que más ayuda a tu evaluación y luego ensaya la tuya en voz alta.</p>
+  <script type="application/json" data-lab-data>{"id":"defensa-s20","type":"escenarios-eleccion","title":"Preguntas de la defensa","kicker":"Laboratorio interactivo · Valentina Soto pregunta","prompt":"Valentina Soto, jefatura ficticia del Banco Andino, escucha tu defensa. Elige la respuesta que más ayuda a tu evaluación y luego ensaya la tuya en voz alta.","scenarios":[{"id":"d1-valor","title":"D1 · Valor","prompt":"¿Qué problema resuelve tu asistente y para quién?","options":[{"id":"generico","label":"Ayuda a que el trabajo sea más eficiente","explanation":"Es una frase genérica, sin dolor ni beneficiario."},{"id":"dolor-concreto","label":"Las jefaturas pierden tiempo buscando cómo presentar una ficha. El asistente responde con la guía aprobada, y la métrica es la proporción de consultas respondidas con respaldo","explanation":"Nombra el dolor, el beneficiario y la métrica."},{"id":"tecnologia","label":"Usa un modelo de lenguaje muy avanzado","explanation":"Describe la tecnología y no el problema."}],"correct":["dolor-concreto"]},{"id":"d2-evidencia","title":"D2 · Evidencia","prompt":"¿Cómo sabes que funciona?","options":[{"id":"lo-probe","label":"Lo probé varias veces y respondió bien","explanation":"Sin casos ni resultados, la afirmación no se puede revisar."},{"id":"diez-casos","label":"Pasaron ocho de diez casos. Fallaron una paráfrasis y una cancelación, y ya sé por qué","explanation":"Muestra resultados observados, fallas y aprendizaje."},{"id":"todo-pasa","label":"Pasaron todos, no hay nada que mejorar","explanation":"Un resultado perfecto sin casos límite hace dudar de la prueba."}],"correct":["diez-casos"]},{"id":"d3-riesgo","title":"D3 · Riesgo","prompt":"¿Qué pasa si el asistente se equivoca o alguien intenta engañarlo?","options":[{"id":"seguro","label":"Es seguro porque usa un modelo confiable","explanation":"Una afirmación general no se puede verificar."},{"id":"control-caso","label":"Respondo solo con fuente citada y me abstengo si falta respaldo. Lo verifiqué en el caso E7. Falta probar los permisos reales, que confirma TI","explanation":"Une riesgo, control, caso de prueba y pendiente con responsable."},{"id":"no-aplica","label":"Con datos ficticios no hay riesgos","explanation":"Los riesgos del diseño existen aunque los datos sean ficticios."}],"correct":["control-caso"]},{"id":"d4-datos","title":"D4 · Datos personales","prompt":"¿Qué datos personales toca tu prototipo?","options":[{"id":"ninguno","label":"Ninguno, así que no hace falta revisar nada","explanation":"Una versión real sí podría tocarlos. La pregunta busca ese análisis."},{"id":"ficticios-real","label":"Probé con datos ficticios. Una versión real tocaría datos de clientes, y su uso lo deben autorizar cumplimiento, seguridad y TI","explanation":"Declara con qué se probó, qué cambiaría y quién autoriza."},{"id":"cumple-ley","label":"Cumple la Ley 21.719","explanation":"No verificaste esa afirmación, y la ley entra en vigencia el 15-10-2027."}],"correct":["ficticios-real"]},{"id":"d5-no-se","title":"D5 · No sé","prompt":"¿Cuántas consultas al mes soportaría el servicio?","options":[{"id":"inventar","label":"Unas diez mil sin problema","explanation":"Una cifra inventada daña la credibilidad."},{"id":"no-medi","label":"No lo medí. Lo mediría con una muestra de consultas revisadas y pediría a TI los límites del entorno","explanation":"Reconoce el vacío, propone cómo medirlo y nombra a quien confirma."},{"id":"evitar","label":"Eso no corresponde a mi proyecto","explanation":"Evadir la pregunta transmite desconocimiento."}],"correct":["no-medi"]},{"id":"d6-piloto","title":"D6 · Continuidad","prompt":"¿Qué haría falta para un piloto?","options":[{"id":"todo","label":"Reemplazar el proceso actual por completo","explanation":"Es demasiado amplio para un primer paso."},{"id":"piloto-acotado","label":"Un piloto acotado con un grupo pequeño, la métrica de respuestas con respaldo, responsables de TI y cumplimiento, y criterios para decidir seguir","explanation":"Propone un paso acotado con responsables y criterios."},{"id":"nada","label":"Nada, ya está listo","explanation":"No está probado con datos ni permisos reales."}],"correct":["piloto-acotado"]}]}</script>
+</section>
+
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-5" data-chapter-anchor="capitulo-5" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -227,14 +369,40 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
-  <h2>6. Uso responsable desde esta semana</h2>
+  <h2>6. Evidencia y riesgo que sostienen la defensa</h2>
 
-<ul>
-<li>La demostración usa solo datos ficticios.</li>
-<li>La presentación no incluye información interna no autorizada para la persona que evalúa.</li>
-<li>El portafolio no contiene credenciales, datos de clientes ni documentos internos.</li>
-<li>Lo que se proponga escalar pasa por los canales formales de demanda y aprobación.</li>
-</ul>
+
+<h3 id="capitulo-6-1">6.1 Los diez casos y su matriz</h3>
+<p>Los diez casos de prueba son la columna de tu defensa. Cada caso tiene una entrada ficticia, un resultado esperado, la salida observada, la evidencia, el estado y, si falló, el ajuste que propones. La matriz debe mezclar casos del camino feliz con casos límite: una consulta sin respaldo, un dato faltante, una instrucción ajena al trámite y una petición fuera del alcance. Un conjunto en que todo pasa a la primera suele indicar que se probó poco.</p>
+<p>Presenta el resultado con honestidad. «Pasaron ocho de diez, los dos que fallaron son una paráfrasis y una cancelación, y ya identifiqué por qué» es una frase mucho más sólida que «funciona bien». Marca cada caso como <strong>Pasa</strong>, <strong>Falla</strong> o <strong>Pendiente</strong>. Un caso pendiente no cuenta como aprobado, y declararlo protege tu nota de ejecución, porque el programa la limita a 4,0 cuando falta evidencia.</p>
+<p>Piensa en tres tipos de casos límite para tu matriz. El primero es la pregunta sin respaldo, donde el prototipo debe abstenerse. El segundo es la entrada incompleta o confusa, donde debe pedir el dato que falta. El tercero es la instrucción ajena al trámite, que debe ignorar sin cambiar su comportamiento. Si tu proyecto es un flujo y no un asistente, los equivalentes son la entrada vacía, el servicio que no responde y el mensaje que se reenvía dos veces. Estos casos son los que más convencen, porque muestran que pensaste en cómo falla el sistema.</p>
+<h3 id="capitulo-6-2">6.2 Riesgos y datos personales</h3>
+<p>El análisis de riesgos responde tres preguntas: qué datos toca el prototipo, qué puede salir mal y qué control lo reduce. En la defensa basta con mostrar los tres o cuatro riesgos principales de tu caso, cada uno con su control y su estado. Estos marcos públicos ayudan a ordenar la conversación, siempre que no afirmes más de lo que verificaste.</p>
+<p>La lista de riesgos de la organización OWASP (<em>Open Worldwide Application Security Project</em>) para aplicaciones con modelos de lenguaje, edición 2025 (el recurso se publicó en noviembre de 2024), nombra diez. Los más útiles para un prototipo del banco son LLM01 Prompt Injection (instrucciones ajenas que desvían al modelo), LLM02 Sensitive Information Disclosure (filtración de datos sensibles), LLM06 Excessive Agency (permisos de más para actuar), LLM09 Misinformation (respuestas sin respaldo) y LLM10 Unbounded Consumption (consumo sin tope). El Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST) publicó en enero de 2023 el marco de gestión de riesgos de inteligencia artificial <em>Artificial Intelligence</em> (AI) <em>Risk Management Framework</em> (RMF) 1.0, que organiza la gestión del riesgo en cuatro funciones: Govern, Map, Measure y Manage. Su perfil para inteligencia artificial (IA) generativa, NIST AI 600-1, es de julio de 2024. Úsalos como vocabulario, no como certificación: citar un marco no demuestra que tu prototipo lo cumpla.</p>
+<p>En datos personales, la Ley 21.719 entrará en vigencia el 15-10-2027, según la Ley 21.855 publicada el 23-11-2026. Eso no cambia la regla del programa, que ya es más estricta: nada de datos reales en herramientas personales. En ciberseguridad, la Ley 21.663, publicada el 08-04-2024, incluye en su artículo 4 la banca entre los servicios esenciales. En la defensa basta con decir que una versión real exigiría que cumplimiento, seguridad y tecnologías de la información (TI) revisen el uso. No interpretes la ley: nombra a quién le corresponde.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-7">
+  <table style="--label-2:&#39;Qué decir&#39;;--label-3:&#39;Ejemplo ficticio&#39;;">
+    <caption id="tbl-w20-7">Tabla 7. Cómo presentar un riesgo en la defensa</caption>
+    <thead><tr><th scope="col">Elemento</th><th scope="col">Qué decir</th><th scope="col">Ejemplo ficticio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Riesgo</th><td>Qué puede ocurrir y a quién afecta.</td><td>El asistente responde sobre una ficha con un plazo que la guía no indica.</td></tr>
+      <tr><th scope="row">Control</th><td>Qué impide o detecta el problema.</td><td>Responde solo con fuente citada y se abstiene si falta respaldo.</td></tr>
+      <tr><th scope="row">Estado</th><td>Verificado, simulado o pendiente.</td><td>Verificado en los diez casos, caso E7.</td></tr>
+      <tr><th scope="row">Pendiente</th><td>Qué falta y quién lo confirma.</td><td>Permisos efectivos de la fuente real: los confirma TI.</td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué citar el marco de OWASP o de NIST no basta para decir que tu prototipo es seguro?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Porque son vocabularios para ordenar riesgos, no certificados. Lo que sostiene la seguridad es el control que aplicaste, el caso de prueba que lo verifica y lo que declaras pendiente.</p></div>
+    </details></div>
+</details>
+<h3 id="capitulo-6-3">6.3 La ficha pre-FUID y lo que falta</h3>
+<p>La ficha pre-FUID que armaste en la semana 19 resume la iniciativa como la presentaría un área ante el banco. Los campos de la ficha oficial pertenecen al banco y no se reproducen aquí. En la defensa usa tu ficha como guion de la lámina 5: dolor, beneficiario, solución, datos, riesgos, métrica y siguiente paso. Si la ficha y las láminas dicen cosas distintas, quien escucha lo notará primero.</p>
+<p>Cierra siempre con lo pendiente. Una lista corta y con responsables transmite control: qué debe confirmar TI, qué debe revisar cumplimiento y qué decisión espera la jefatura. Ese cierre convierte una defensa en el inicio de una conversación sobre un piloto.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-6" data-chapter-anchor="capitulo-6" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -243,43 +411,169 @@
 </div>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
-  <h2>7. Glosario</h2>
+  <h2>7. El portafolio</h2>
+
+
+<h3 id="capitulo-7-1">7.1 Una carpeta por semana</h3>
+<p>El portafolio es la memoria verificable de tu aprendizaje. El programa lo organiza en una carpeta por semana, de `semana-01` a `semana-20`, y pide que cada una guarde cuatro elementos: el entregable, la evidencia de que funciona (capturas, exportación del flujo o un enlace a un video corto), la revisión de riesgos y la nota con las observaciones del evaluador externo.</p>
+<p>Esta semana sumas dos cosas: la carpeta `semana-20` con la presentación, el examen y la nota de la defensa, y un índice breve que enlace las veinte carpetas. El índice responde a quien abra el portafolio por primera vez: qué construiste, en qué semana y dónde está la evidencia.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-8">
+  <table style="--label-2:&#39;Qué guardar&#39;;--label-3:&#39;Señal de que está completo&#39;;">
+    <caption id="tbl-w20-8">Tabla 8. Contenido mínimo de cada carpeta</caption>
+    <thead><tr><th scope="col">Elemento</th><th scope="col">Qué guardar</th><th scope="col">Señal de que está completo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Entregable</th><td>El archivo o la exportación que pidió la semana.</td><td>Se abre y se entiende sin ti al lado.</td></tr>
+      <tr><th scope="row">Evidencia</th><td>Capturas, exportación o video corto, con fecha.</td><td>Muestra el resultado, no solo la configuración.</td></tr>
+      <tr><th scope="row">Revisión de riesgos</th><td>Datos, riesgos, controles y pendientes.</td><td>Distingue verificado, simulado y pendiente.</td></tr>
+      <tr><th scope="row">Evaluación</th><td>Nota y observaciones del evaluador externo.</td><td>Cita la evidencia en que se basa.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Los nombres de los archivos también comunican. Usa una convención simple y constante, como `semana-13-flujo-aprobacion.pdf` y `semana-13-evidencia-caso-1.png`, y evita nombres como «final2» o «version-buena». En el índice, anota para cada semana la fecha, el tema, el estado del entregable y un enlace a la carpeta. Quien revise tu portafolio dentro de un año debería poder reconstruir qué hiciste sin escribirte un mensaje. Esa claridad es parte de la evidencia, porque un trabajo que no se puede encontrar es difícil de evaluar.</p>
+<h3 id="capitulo-7-2">7.2 Higiene antes de compartir</h3>
+<p>Un portafolio se comparte: con el tutor, con el evaluador externo, quizá con una jefatura. Antes de hacerlo, revísalo como si lo abriera un extraño. Busca datos reales, nombres de personas, direcciones de correo, claves o tokens en capturas, exportaciones de flujos y archivos de prueba. Revisa también los metadatos de los documentos y los historiales de conversación con el tutor. La regla del programa es simple: solo datos ficticios o públicos, y nada interno del banco.</p>
+<p>El laboratorio muestra diez elementos que podrían estar en tu carpeta. Marca los que debes corregir antes de compartirla.</p>
+<figure class="editorial-figure" role="region" tabindex="0" aria-label="Una carpeta de portafolio pasa por una revisión con cuatro preguntas: datos reales, claves o tokens, nombres de personas y metadatos. Solo la versión limpia llega al evaluador externo.">
+  <img src="assets/semana-20/portafolio-higiene-s20.svg" alt="Una carpeta de portafolio pasa por una revisión con cuatro preguntas: datos reales, claves o tokens, nombres de personas y metadatos. Solo la versión limpia llega al evaluador externo." loading="lazy" decoding="async">
+  <figcaption>Revisa la carpeta como un extraño antes de compartirla.</figcaption>
+</figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="portafolio-s20" data-engine="clasificar-riesgos" aria-labelledby="sim-portafolio-s20-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Antes de compartir</span>
+  <h3 id="sim-portafolio-s20-title">Higiene del portafolio</h3>
+  <p class="lab-prompt">Marca los elementos que debes corregir antes de compartir tu portafolio con el evaluador externo.</p>
+  <script type="application/json" data-lab-data>{"id":"portafolio-s20","type":"clasificar-riesgos","title":"Higiene del portafolio","kicker":"Laboratorio interactivo · Antes de compartir","prompt":"Marca los elementos que debes corregir antes de compartir tu portafolio con el evaluador externo.","items":[{"id":"captura-correo","label":"Una captura de pantalla con una dirección de correo real en la esquina.","risk":true,"explanation":"Aunque no sea parte del ejercicio, es un dato personal. Recórtala o reemplázala."},{"id":"minuta-ficticia","label":"La minuta de prueba con nombres inventados.","risk":false,"explanation":"Es un dato ficticio. Es el tipo de material que el portafolio debe contener."},{"id":"token-flujo","label":"La exportación de un flujo con una clave de acceso en un parámetro.","risk":true,"explanation":"Las claves y los tokens no se comparten. Quítalos, revoca la clave y vuelve a exportar."},{"id":"matriz-casos","label":"La matriz de diez casos con salidas observadas y estados.","risk":false,"explanation":"Es evidencia necesaria y no contiene datos reales."},{"id":"metadatos-autor","label":"Un documento con el nombre y el equipo del autor en las propiedades del archivo.","risk":true,"explanation":"Los metadatos pueden revelar datos que no quieres compartir. Límpialos."},{"id":"nota-evaluador","label":"La nota del evaluador externo con la evidencia que citó.","risk":false,"explanation":"Forma parte del portafolio según el programa."},{"id":"export-chat-real","label":"Una conversación con el tutor donde pegaste una minuta real del banco.","risk":true,"explanation":"Nunca se usan datos reales del banco en herramientas personales. Elimina la conversación y avisa a quien corresponda."},{"id":"plan-b","label":"La grabación corta de la demostración, con datos ficticios.","risk":false,"explanation":"Es el plan B y prueba el funcionamiento sin exponer datos."},{"id":"url-interna","label":"Una captura que muestra la dirección de un sistema interno del banco.","risk":true,"explanation":"Revela información interna. Ocúltala o reemplázala por un ejemplo ficticio."},{"id":"indice","label":"Un índice breve que enlaza las veinte carpetas.","risk":false,"explanation":"Ayuda a quien abre el portafolio por primera vez y no añade riesgo."}]}</script>
+</section>
+
+<h3 id="capitulo-7-3">7.3 La evaluación externa y sus sesgos</h3>
+<p>El programa pide que la nota la ponga un evaluador externo: un chat nuevo, fuera de los proyectos, en una herramienta distinta de la que se usó como tutor esa semana, con la rúbrica y sin contexto previo. Hay una razón técnica. Zheng y sus colegas (2023) mostraron que un modelo usado como juez puede favorecer la posición en que aparece una respuesta, las respuestas más largas y las que se parecen a su propio estilo. Panickssery y su equipo (2024) reportaron que los modelos evaluadores pueden reconocer sus propias generaciones y tienden a preferirlas. Por eso conviene separar a quien enseña de quien califica.</p>
+<p>Eso no vuelve infalible al evaluador externo. Pídele que cite la evidencia de cada nota, que señale lo que no puede verificar y que dé tres observaciones que haría un comité exigente, como en el prompt del programa. Si una nota te parece injusta, contrasta con otro modelo o con una persona, y registra la diferencia en la bitácora. Un juicio automático es una segunda opinión, no un veredicto.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Por qué no basta con que el mismo modelo que te enseñó corrija tu proyecto final?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Porque un modelo puede preferir sus propias salidas o su estilo y no tiene contexto independiente. El evaluador externo, con otra herramienta, sin contexto y con la rúbrica, reduce ese sesgo, aunque no lo elimina.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-8">
+  <h2>8. Entregable · Defensa, examen final y portafolio</h2>
+
+
+<h3 id="capitulo-8-1">8.1 Qué entregas</h3>
+<p>Esta semana entregas tres cosas: la presentación de cinco láminas con su defensa, el examen final escrito y oral, y el portafolio completo con su índice. La nota la pone el evaluador externo con la rúbrica del capítulo 2. Guarda en `portafolio/semana-20/` la presentación, el plan B de la demostración, las respuestas del examen escrito, las observaciones de la defensa y la evaluación recibida.</p>
+<h3 id="capitulo-8-2">8.2 Rúbrica y evidencia</h3>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-9">
+  <table style="--label-2:&#39;Peso&#39;;--label-3:&#39;Evidencia esperada&#39;;">
+    <caption id="tbl-w20-9">Tabla 9. Qué se espera en cada criterio</caption>
+    <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Evidencia esperada</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dominio conceptual</th><td>30 %</td><td>Explicas por qué funciona el prototipo, dónde falla y qué alternativa propondrías. Respondes el examen con razones.</td></tr>
+      <tr><th scope="row">Ejecución práctica</th><td>30 %</td><td>El prototipo funciona con datos ficticios. Traes los diez casos con salida observada y la demostración con plan B.</td></tr>
+      <tr><th scope="row">Riesgo y gobierno</th><td>20 %</td><td>Análisis de riesgos y datos personales con controles verificados, simulados y pendientes. Portafolio sin datos reales.</td></tr>
+      <tr><th scope="row">Aplicabilidad al banco</th><td>20 %</td><td>Dolor, beneficiario, métrica y camino de implementación coherentes con la ficha pre-FUID.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Recuerda las dos reglas: sin evidencia de funcionamiento la ejecución no pasa de 4,0, y la aprobación exige 5,0. Si una parte de tu entregable depende de un entorno que no tuviste, declara qué sí probaste, con qué variante y qué queda pendiente.</p>
+<h3 id="capitulo-8-3">8.3 Cómo pedir la evaluación</h3>
+<p>Abre un chat nuevo, fuera de los proyectos, con una herramienta distinta de la que usaste como tutor. Pega el prompt del evaluador del programa (`tutor/prompt-evaluador.md`), la rúbrica y la consigna del proyecto final, y adjunta la presentación, la matriz de los diez casos, el análisis de riesgos y la ficha pre-FUID, todo con datos ficticios. Pide notas por criterio con evidencia citada. Guarda la respuesta completa en el portafolio.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>El evaluador externo escribe que no pudo verificar la demostración. ¿Qué incluyes para que la próxima evaluación sí pueda?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>La captura o grabación del plan B con fecha, la salida observada de cada caso y la versión del prototipo. La nota de ejecución depende de que el evaluador vea evidencia, no de tu descripción.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-8" data-chapter-anchor="capitulo-8" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-9">
+  <h2>9. Cierre del programa</h2>
+
+
+<h3 id="capitulo-9-1">9.1 Repaso final y examen</h3>
+<p>Con la defensa, el examen y el portafolio termina el programa. Antes de rendir, haz un repaso de una hora: la tabla 2 de memoria, los diez casos de tu proyecto, los tres riesgos que más te costó controlar y las preguntas que más te cuesta contestar. El examen final cubre las veinte semanas. Si el repaso muestra una brecha, ciérrala con el tutor antes de la defensa y no después.</p>
+<p>El programa tiene una norma de aprobación que se aplica aquí como en cada bloque: nota 5,0, puesta por el evaluador externo. Si no la alcanzas, el tutor arma un repaso de una hora antes de repetir la parte que falló. Registra en la bitácora tanto los aciertos como los errores del tutor, para calibrar cuánto confiar en él.</p>
+<p>Conviene también ser realista sobre lo que el programa no cubrió. No incluyó audiovisual, no entrega un título y no reemplaza la práctica en un entorno corporativo real, con sus permisos, sus políticas y sus equipos. Tampoco enseña a entrenar modelos. Tu siguiente paso útil probablemente sea un piloto acotado en el banco, con apoyo de las áreas que corresponden, donde apliques lo aprendido con datos y permisos reales. Eso exige aval, y la defensa de esta semana es la forma de pedirlo con fundamentos.</p>
+<h3 id="capitulo-9-2">9.2 Qué estudiar después</h3>
+<p>El programa es un diplomado aplicado y no entrega un título. Para respaldar lo aprendido en un currículum, hay cursos gratuitos con certificado de finalización en Anthropic Academy, todos en inglés a la fecha de verificación: <em>Claude 101</em>, <em>AI Fluency: Framework &amp; Foundations</em>, <em>Claude Code in Action</em>, <em>Building with the Claude API</em>, <em>Introduction to Model Context Protocol</em> e <em>Introduction to agent skills</em>. El curso de fluidez en inteligencia artificial (IA) enseña las cuatro competencias del marco de Dakan y Feller: delegar, describir, discernir y ser diligente. Sirve como lenguaje común para evaluar tu propio trabajo con IA.</p>
+<p>En Microsoft Learn están activas las certificaciones <em>Azure AI Fundamentals</em> (examen AI-901) y <em>Power Platform Fundamentals</em> (examen de la serie PL (<em>Power Platform</em>), código PL-900), y la credencial práctica <em>Build an agent in Microsoft Copilot Studio</em>, que mide en laboratorio lo que practicaste en las semanas 15 y 16. El precio de los exámenes y la duración de la evaluación práctica quedaron sin verificar. Confírmalos antes de decidir, y revisa con el banco si existe algún apoyo para certificarte.</p>
+<h3 id="capitulo-9-3">9.3 Mantener lo aprendido</h3>
+<p>Las herramientas cambian cada mes, y también las licencias, los precios y las normas. Un hábito simple sostiene lo aprendido: una vez al mes, elige un flujo o agente de tu portafolio, repite sus diez casos y anota qué cambió. Revisa antes de cada uso el estado de las normas que citaste, como la fecha de vigencia de la Ley 21.719, y las páginas oficiales de las herramientas. Y sigue usando una regla de las veinte semanas: el modelo propone, tú verificas, y lo que toca datos del banco se prueba solo en el entorno corporativo y con autorización.</p>
+<details class="control-question">
+  <summary>Pregunta de control aplicada a banca</summary>
+  <div class="details-body"><p>¿Qué hábito te permite saber, seis meses después, si tu prototipo sigue funcionando?</p>
+    <details class="control-hint">
+      <summary>Ver pista / criterio clave</summary>
+      <div class="details-body"><p>Repetir sus diez casos cada cierto tiempo, comparar con los resultados guardados en el portafolio y registrar los cambios de herramienta, licencia o norma que afecten el diseño.</p></div>
+    </details></div>
+</details>
+<div class="chapter-footer">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-9" data-chapter-anchor="capitulo-9" aria-pressed="false">
+    <span class="chapter-check" aria-hidden="true"></span>
+    <span>Marcar sección leída</span>
+  </button>
+</div>
+</section>
+<section class="study-chapter concept" id="capitulo-10">
+  <h2>10. Glosario</h2>
 
 <div class="view-switch" role="group" aria-label="Vista del glosario">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (8)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (17)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-4" data-glossary-table>
-  <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w20-4">Tabla 4. Glosario</caption>
-    <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w20-10" data-glossary-table>
+  <table style="--label-2:&#39;Definición&#39;;">
+    <caption id="tbl-w20-10">Tabla 10. Glosario</caption>
+    <thead><tr><th scope="col">Término</th><th scope="col">Definición</th></tr></thead>
     <tbody>
-      <tr id="glosario-1-titulo-conclusion"><th scope="row">Título-conclusión</th><td>Título de lámina que dice la idea principal, no el tema</td></tr>
-      <tr id="glosario-2-demostracion"><th scope="row">Demostración</th><td>Uso en vivo del prototipo frente a la audiencia</td></tr>
-      <tr id="glosario-3-plan-b"><th scope="row">Plan B</th><td>Capturas o video por si la demostración falla</td></tr>
-      <tr id="glosario-4-rubrica"><th scope="row">Rúbrica</th><td>Pauta con la que el evaluador califica</td></tr>
-      <tr id="glosario-5-portafolio"><th scope="row">Portafolio</th><td>Conjunto de entregables y evidencias del programa</td></tr>
-      <tr id="glosario-6-piloto"><th scope="row">Piloto</th><td>Prueba acotada con usuarios reales antes de escalar</td></tr>
-      <tr id="glosario-7-brecha"><th scope="row">Brecha</th><td>Tema del diagnóstico que no estaba logrado al inicio</td></tr>
-      <tr id="glosario-8-defensa"><th scope="row">Defensa</th><td>Presentación y respuesta a preguntas sobre el proyecto</td></tr>
+      <tr id="glosario-1-defensa"><th scope="row">defensa</th><td>Presentación del proyecto final ante una persona del banco, con preguntas, evaluada con la rúbrica del programa</td></tr>
+      <tr id="glosario-2-examen-final"><th scope="row">examen final</th><td>Prueba escrita y oral que cierra el programa y reúne los contenidos de las veinte semanas</td></tr>
+      <tr id="glosario-3-portafolio"><th scope="row">portafolio</th><td>Conjunto de carpetas semanales con entregable, evidencia, revisión de riesgos y evaluación</td></tr>
+      <tr id="glosario-4-rubrica"><th scope="row">rúbrica</th><td>Tabla de criterios con peso y descriptores por nota, en escala de 1 a 7</td></tr>
+      <tr id="glosario-5-evaluador-externo"><th scope="row">evaluador externo</th><td>Chat nuevo, con otro modelo y sin contexto, que pone la nota con la rúbrica</td></tr>
+      <tr id="glosario-6-ficha-pre-fuid"><th scope="row">ficha pre-FUID</th><td>Resumen de la iniciativa, previo a la Ficha Única de Ingreso de Demanda del banco</td></tr>
+      <tr id="glosario-7-caso-de-prueba"><th scope="row">caso de prueba</th><td>Entrada ficticia con resultado esperado, salida observada, evidencia y estado</td></tr>
+      <tr id="glosario-8-plan-b"><th scope="row">plan B</th><td>Respaldo de la demostración, como capturas o una grabación con datos ficticios</td></tr>
+      <tr id="glosario-9-control-verificado-simulado-y-pendiente"><th scope="row">control verificado, simulado y pendiente</th><td>Estados con que se declara un control: con evidencia, probado en una variante o por confirmar</td></tr>
+      <tr id="glosario-10-dato-ficticio"><th scope="row">dato ficticio</th><td>Dato inventado o público que permite probar sin exponer personas reales</td></tr>
+      <tr id="glosario-11-inyeccion-de-instrucciones-prompt-injection"><th scope="row">inyección de instrucciones (prompt injection)</th><td>Texto ajeno que intenta desviar al modelo de su tarea</td></tr>
+      <tr id="glosario-12-accion-excesiva-excessive-agency"><th scope="row">acción excesiva (excessive agency)</th><td>Riesgo de que el sistema tenga más permisos de los que necesita</td></tr>
+      <tr id="glosario-13-nist-ai-rmf"><th scope="row">NIST AI RMF</th><td>Marco del Instituto Nacional de Estándares y Tecnología de Estados Unidos para gestionar riesgos de IA</td></tr>
+      <tr id="glosario-14-llm-como-juez"><th scope="row">LLM como juez</th><td>Uso de un modelo de lenguaje para evaluar respuestas, con sesgos documentados</td></tr>
+      <tr id="glosario-15-autopreferencia"><th scope="row">autopreferencia</th><td>Tendencia de un modelo evaluador a preferir sus propias generaciones</td></tr>
+      <tr id="glosario-16-ley-21-719"><th scope="row">Ley 21.719</th><td>Ley de protección de datos personales, con vigencia el 15-10-2027 según la Ley 21.855</td></tr>
+      <tr id="glosario-17-certificado-de-finalizacion"><th scope="row">certificado de finalización</th><td>Constancia gratuita que entrega Anthropic Academy al terminar un curso</td></tr>
     </tbody>
   </table>
 </div>
 <div class="flashcard-deck" data-flashcards data-fc-prefix="fc-w20-" hidden>
   <button type="button" class="flashcard" data-flashcard-flip aria-pressed="false">
-    <span class="flashcard-front">Título-conclusión</span>
-    <span class="flashcard-back">Título de lámina que dice la idea principal, no el tema</span>
+    <span class="flashcard-front">defensa</span>
+    <span class="flashcard-back">Presentación del proyecto final ante una persona del banco, con preguntas, evaluada con la rúbrica del programa</span>
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 8</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 17</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Título-conclusión","definition":"Título de lámina que dice la idea principal, no el tema"},{"term":"Demostración","definition":"Uso en vivo del prototipo frente a la audiencia"},{"term":"Plan B","definition":"Capturas o video por si la demostración falla"},{"term":"Rúbrica","definition":"Pauta con la que el evaluador califica"},{"term":"Portafolio","definition":"Conjunto de entregables y evidencias del programa"},{"term":"Piloto","definition":"Prueba acotada con usuarios reales antes de escalar"},{"term":"Brecha","definition":"Tema del diagnóstico que no estaba logrado al inicio"},{"term":"Defensa","definition":"Presentación y respuesta a preguntas sobre el proyecto"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"defensa","definition":"Presentación del proyecto final ante una persona del banco, con preguntas, evaluada con la rúbrica del programa"},{"term":"examen final","definition":"Prueba escrita y oral que cierra el programa y reúne los contenidos de las veinte semanas"},{"term":"portafolio","definition":"Conjunto de carpetas semanales con entregable, evidencia, revisión de riesgos y evaluación"},{"term":"rúbrica","definition":"Tabla de criterios con peso y descriptores por nota, en escala de 1 a 7"},{"term":"evaluador externo","definition":"Chat nuevo, con otro modelo y sin contexto, que pone la nota con la rúbrica"},{"term":"ficha pre-FUID","definition":"Resumen de la iniciativa, previo a la Ficha Única de Ingreso de Demanda del banco"},{"term":"caso de prueba","definition":"Entrada ficticia con resultado esperado, salida observada, evidencia y estado"},{"term":"plan B","definition":"Respaldo de la demostración, como capturas o una grabación con datos ficticios"},{"term":"control verificado, simulado y pendiente","definition":"Estados con que se declara un control: con evidencia, probado en una variante o por confirmar"},{"term":"dato ficticio","definition":"Dato inventado o público que permite probar sin exponer personas reales"},{"term":"inyección de instrucciones (prompt injection)","definition":"Texto ajeno que intenta desviar al modelo de su tarea"},{"term":"acción excesiva (excessive agency)","definition":"Riesgo de que el sistema tenga más permisos de los que necesita"},{"term":"NIST AI RMF","definition":"Marco del Instituto Nacional de Estándares y Tecnología de Estados Unidos para gestionar riesgos de IA"},{"term":"LLM como juez","definition":"Uso de un modelo de lenguaje para evaluar respuestas, con sesgos documentados"},{"term":"autopreferencia","definition":"Tendencia de un modelo evaluador a preferir sus propias generaciones"},{"term":"Ley 21.719","definition":"Ley de protección de datos personales, con vigencia el 15-10-2027 según la Ley 21.855"},{"term":"certificado de finalización","definition":"Constancia gratuita que entrega Anthropic Academy al terminar un curso"}]</script>
 </div>
 <div class="chapter-footer">
-  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-7" data-chapter-anchor="capitulo-7" aria-pressed="false">
+  <button type="button" class="chapter-read-btn" data-chapter-read="w20-capitulo-10" data-chapter-anchor="capitulo-10" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
     <span>Marcar sección leída</span>
   </button>
@@ -294,115 +588,165 @@
     </button>
   </div>
   <p class="study-caption">Responde sin mirar el apunte (idealmente en voz alta) y marca cada pregunta que domines.</p>
-<p>Respóndelas sin mirar el apunte, idealmente en voz alta. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
+<p>Responde sin mirar el apunte, idealmente en voz alta, y marca cada pregunta que domines. Las que no puedas explicar en dos o tres frases son las que llevas a la sesión con el tutor.</p>
   <details class="quiz-item" data-quiz-id="w20-q1">
-    <summary>Pregunta 1: ¿Cuál es el título-conclusión de cada una de tus 5 láminas?</summary>
+    <summary>Pregunta 1: ¿Cuál es la pregunta de fondo que atraviesa los cinco bloques del programa y cómo la responde tu proyecto?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q1">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-1" data-quiz-review="w20-q1" data-quiz-num="1">Ir a repasar (§2.1 Cinco bloques)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Menciona control, datos y evidencia al hacer que un sistema trabaje por ti.</li><li>Aplica la pregunta a tu proyecto con un ejemplo concreto.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q2">
-    <summary>Pregunta 2: ¿Qué harías si la demostración falla?</summary>
+    <summary>Pregunta 2: ¿Cómo se aplican los cuatro criterios de la rúbrica a la defensa y qué regla limita la nota de ejecución?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q2">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-2" data-quiz-review="w20-q2" data-quiz-num="2">Ir a repasar (§2.2 La rúbrica)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Nombra dominio conceptual, ejecución, riesgo y aplicabilidad con sus pesos.</li><li>Recuerda que sin evidencia la ejecución no pasa de 4,0 y que se aprueba con 5,0.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q3">
-    <summary>Pregunta 3: Responde en un minuto: ¿qué pasa cuando tu solución se equivoca?</summary>
+    <summary>Pregunta 3: ¿Qué entregables componen el proyecto final y cuáles se terminan esta semana?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q3">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-2-3" data-quiz-review="w20-q3" data-quiz-num="3">Ir a repasar (§2.3 El proyecto final)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Lista prototipo, ficha pre-FUID, riesgos, diez casos y cinco láminas.</li><li>Distingue lo construido en la semana 19 de lo que se cierra ahora.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q4">
-    <summary>Pregunta 4: Responde en un minuto: ¿qué datos usa y por qué está permitido?</summary>
+    <summary>Pregunta 4: ¿Qué mide el examen final y por qué no premia la memoria de pantallas?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q4">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-3-1" data-quiz-review="w20-q4" data-quiz-num="4">Ir a repasar (§3.1 Qué mide el examen)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Explica por qué funciona algo, sus límites y qué harías ante un caso nuevo.</li><li>Reconoce que el formato exacto lo confirma el tutor.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q5">
-    <summary>Pregunta 5: ¿Por qué IA y no una regla o un formulario en tu caso?</summary>
+    <summary>Pregunta 5: ¿Cómo está compuesta la defensa y qué criterio sostiene cada lámina?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q5">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-2" data-quiz-review="w20-q5" data-quiz-num="5">Ir a repasar (§4.2 Cinco láminas)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Enumera dolor, solución, evidencia, riesgos y camino de implementación.</li><li>Asocia cada lámina con aplicabilidad, ejecución, gobierno o dominio.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q6">
-    <summary>Pregunta 6: Explica la diferencia entre sobreajuste y deriva con un ejemplo del banco.</summary>
+    <summary>Pregunta 6: ¿Qué haces si la demostración falla en vivo?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q6">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-4-3" data-quiz-review="w20-q6" data-quiz-num="6">Ir a repasar (§4.3 Demostración y plan B)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Reconoces la falla, muestras la captura y sigues con la evidencia.</li><li>No improvisas con datos reales.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q7">
-    <summary>Pregunta 7: Explica la tríada letal y cómo la rompe tu proyecto.</summary>
+    <summary>Pregunta 7: ¿Qué respondes cuando no sabes un dato o no puedes demostrarlo?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q7">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-5-2" data-quiz-review="w20-q7" data-quiz-num="7">Ir a repasar (§5.2 Cuando no sabes)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Dices qué no tienes y cómo lo conseguirías, o a qué área corresponde.</li><li>No inventas cifras ni afirmas cumplimiento de normas sin verificar.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q8">
-    <summary>Pregunta 8: Nombra las etapas de RAG y dónde falla más a menudo.</summary>
+    <summary>Pregunta 8: ¿Cómo presentas un riesgo en la defensa y qué diferencia hay entre verificado, simulado y pendiente?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q8">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-6-2" data-quiz-review="w20-q8" data-quiz-num="8">Ir a repasar (§6.2 Riesgos y datos personales)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Riesgo, control, estado y pendiente, con un caso de prueba que lo respalde.</li><li>Cita OWASP o NIST como vocabulario, no como certificación.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q9">
-    <summary>Pregunta 9: Explica pass^k con un ejemplo de atención a clientes.</summary>
+    <summary>Pregunta 9: ¿Qué revisas antes de compartir el portafolio?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q9">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-2" data-quiz-review="w20-q9" data-quiz-num="9">Ir a repasar (§7.2 Higiene)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Datos reales, nombres, claves, tokens y metadatos.</li><li>Solo datos ficticios o públicos y nada interno del banco.</li></ul></div>
+      </details>
     </div>
   </details>
   <details class="quiz-item" data-quiz-id="w20-q10">
-    <summary>Pregunta 10: Da tres ejemplos de controles fuera del modelo en tu proyecto.</summary>
+    <summary>Pregunta 10: ¿Por qué la nota la pone un evaluador externo con otro modelo y qué límites tiene?</summary>
     <div class="details-body">
       <div class="quiz-actions">
         <label class="self-check">
           <input type="checkbox" data-check-key="w20-q10">
           <span>La respondí con precisión sin mirar el apunte</span>
         </label>
+        <a class="quiz-review-link" href="#capitulo-7-3" data-quiz-review="w20-q10" data-quiz-num="10">Ir a repasar (§7.3 Evaluación externa)</a>
       </div>
+      <details class="quiz-criteria" data-tts-skip="true">
+        <summary>Ver criterios clave</summary>
+        <div class="details-body"><ul><li>Sesgos de posición, longitud y autopreferencia documentados en la literatura.</li><li>Pide evidencia citada, contrasta si dudas y trata el resultado como segunda opinión.</li></ul></div>
+      </details>
     </div>
   </details>
 </section>
@@ -411,20 +755,25 @@
     <h2 id="tutor-heading">Cómo usar este apunte con el tutor</h2>
     <button type="button" class="btn-primary copy-prompt-btn" data-copy-target="prompt-w20">Copiar prompt</button>
   </div>
-<p>Después de leer, abre el chat de la semana 20 en el proyecto y usa este prompt:</p>
-  <pre id="prompt-w20" class="prompt-pre"><code>Ya leí el apunte de la semana 20: Proyecto final II. Mis dudas son: [tus dudas]. Partamos por ellas. Antes, reverifica las fuentes y herramientas del apunte, que es una versión preliminar del 22-11-2026, y dime qué cambió. Luego hazme la autoevaluación de a una pregunta, sin pistas, y profundiza solo donde mi respuesta quede incompleta. Simula la defensa: hazme las preguntas que haría un comité, una a la vez y sin pistas. Termina con un caso aplicado a mi trabajo.</code></pre>
+<p>Usa el siguiente texto una vez que termines la lectura y los laboratorios.</p>
+  <pre id="prompt-w20" class="prompt-pre"><code>Leí el apunte de la semana 20, el cierre del programa. Antes de empezar, revisa si cambió la fecha de vigencia de la Ley 21.719 y el catálogo de cursos gratuitos de Anthropic Academy y de Microsoft Learn verificados el 09-12-2026. Dime también cuál es el formato vigente del examen final: número de preguntas, duración y cómo se reparte entre la parte escrita y la oral.
+
+Hazme cinco preguntas integradoras del examen, una a la vez y sin pistas, y profundiza solo donde mi respuesta quede incompleta. Luego simula la defensa: pídeme las cinco láminas, interrúmpeme con preguntas de valor, evidencia, riesgo, datos y continuidad, y dime qué respuesta sonó sin respaldo. Todo con datos ficticios.
+
+Revisa conmigo el portafolio con la lista de la sección 7.2. Cuando diga que cerramos, haz el quiz de seis preguntas, tres de esta semana, dos de semanas anteriores y una de aplicación a un caso nuevo. Cierra con las brechas que quedan para la bitácora. La nota la pone el evaluador externo, no tú.</code></pre>
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
-<p><strong>Entregable de la semana:</strong> la presentación de 5 láminas, la defensa ante una persona del banco, el examen final oral y escrito con el evaluador externo, y el portafolio completo con la bitácora y la memoria actualizadas.</p>
+
 </section>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
-  <ol><li><p>Releer la página de Anthropic sobre criterios de éxito, para presentar la evidencia.</p><ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a></li></ul></li>
-<li><p>Releer el caso de Morgan Stanley (evaluación antes de desplegar) y el de Klarna (costo frente a calidad).</p><ul><li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a></li><li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a></li></ul></li>
-<li><p>Repasar los riesgos de OWASP para aplicaciones agénticas y la tríada letal.</p><ul><li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a></li><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a></li></ul></li></ol>
+  <ol><li><p>Tu portafolio. Recorre las carpetas de las semanas 13 a 19 con la lista del capítulo 7 y marca qué falta de evidencia o qué contiene datos reales.</p><ul></ul></li>
+<li><p>OWASP. Inglés. Lee los diez riesgos de la edición 2025 y asocia tres al riesgo principal de tu prototipo.</p><ul><li><a href="https://genai.owasp.org/llm-top-10/">Top 10 para aplicaciones con LLM</a></li></ul></li>
+<li><p>NIST. Inglés. Ubica las funciones Govern, Map, Measure y Manage y decide qué función cubre tu análisis de riesgos.</p><ul><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">Marco de gestión de riesgos de IA</a></li></ul></li>
+<li><p>Anthropic Academy. Inglés. Si quieres un certificado gratuito, empieza por el curso de fluidez en IA.</p><ul><li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">AI Fluency: Framework &amp; Foundations</a></li><li><a href="https://anthropic.skilljar.com/claude-101">Claude 101</a></li></ul></li></ol>
 </div>
-<p class="study-source">Fuente: Apunte_Semana20_ProyectoFinalII_20261122.docx · Enlaces verificados el 22-11-2026 (versión preliminar)</p>
-<p>Todos los recursos están disponibles en internet y se verificaron el 22-11-2026. Esta semana la bibliografía reúne, verificados de nuevo el mismo día, los recursos de semanas anteriores más útiles para defender el proyecto y repasar. La ruta mínima basta para la semana; el resto sirve para profundizar o consultar más adelante.</p>
+<p class="study-source">Apunte Semana 20 · Proyecto final II · Fuentes verificadas el 09-12-2026 · Fuentes oficiales y primarias verificadas el 09-12-2026</p>
+<p>La semana 20 reutiliza lo que el programa ya fijó: la rúbrica, el proyecto final y los exámenes de bloque. Las fuentes externas sirven para sostener la defensa y para decidir qué estudiar después. Los cursos de Anthropic Academy están en inglés.</p>
 <div class="accordion bib-accordion" id="bib-accordion-w20" role="group" aria-label="Recursos complementarios por categoría">
   <div class="section-head-row bib-head-row">
     <h3>Recursos para profundizar</h3>
@@ -433,35 +782,40 @@
     </button>
   </div>
   <details class="bib-group">
-    <summary>Para la defensa <span class="bib-count">(4)</span></summary>
+    <summary>MARCOS DE RIESGO Y EVALUACIÓN <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/define-success">Anthropic. Define success criteria and build evaluations. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cómo presentar criterios y resultados de evaluación. Complementa la sección 2.</p></li>
-  <li><a href="https://openai.com/index/morgan-stanley/">OpenAI. Historia de cliente: Morgan Stanley. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Un caso bancario que se defiende con evaluación previa y regresión. Complementa la sección 3.</p></li>
-  <li><a href="https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI/747586/">Doerer, K. / CX Dive (9-05-2025). Nota sobre la vuelta de Klarna a la atención humana. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Para responder por qué la calidad es parte del caso de negocio. Complementa la sección 3.</p></li>
-  <li><a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier">McKinsey &amp; Company (14-06-2023). The economic potential of generative AI. Inglés.</a><p>Contexto de valor para la banca, a usar con cautela. Complementa la sección 2.</p></li>
+  <li><a href="https://genai.owasp.org/llm-top-10/">OWASP. Top 10 for LLM Applications 2025. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Diez riesgos con código LLM01 a LLM10. Capítulo 6.</p></li>
+  <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST. AI Risk Management Framework. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Cuatro funciones y fecha de enero de 2023. Capítulo 6.</p></li>
+  <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST. AI 600-1, Generative AI Profile. Inglés.</a><p>Perfil para IA generativa, de julio de 2024. Capítulo 6.</p></li>
+  <li><a href="https://arxiv.org/abs/2306.05685">Zheng et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. Inglés.</a><p>Sesgos de un modelo usado como juez. Capítulo 7.</p></li>
+  <li><a href="https://arxiv.org/abs/2404.13076">Panickssery et al. LLM Evaluators Recognize and Favor Their Own Generations. Inglés.</a><p>Autopreferencia de los modelos evaluadores. Capítulo 7.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Para el repaso <span class="bib-count">(5)</span></summary>
+    <summary>NORMATIVA CHILENA <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP GenAI Security Project (9-12-2025). OWASP Top 10 for Agentic Applications. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Repaso del bloque 2. Complementa la sección 4.</p></li>
-  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Repaso de la idea central de seguridad del programa. Complementa la sección 4.</p></li>
-  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic (9-01-2026). Demystifying evals for AI agents. Inglés.</a><p>Repaso de evaluación. Complementa la sección 4.</p></li>
-  <li><a href="https://docs.n8n.io/advanced-ai/rag-in-n8n/">n8n. RAG in n8n. Inglés.</a><p>Repaso de las etapas de RAG. Complementa la sección 4.</p></li>
-  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf">Ley 21.719. Diario Oficial, 13-12-2024. Español.</a><p>Repaso del bloque 1. Complementa la sección 4.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Biblioteca del Congreso Nacional. Ley 21.719. Español.</a><p>Vigencia el 15-10-2027 según la Ley 21.855. Capítulo 6.</p></li>
+  <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Biblioteca del Congreso Nacional. Ley 21.855. Español.</a><p>Ficha de la ley que fijó la fecha de vigencia. Capítulo 6.</p></li>
+  <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf">Diario Oficial. Ley 21.855, edición del 23-11-2026. Español.</a><p>Texto publicado. Capítulo 6.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Para después del programa <span class="bib-count">(3)</span></summary>
+    <summary>CREDENCIALES Y CURSOS <span class="bib-count">(9)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://academy.claude.com/">Anthropic. Claude Academy. Inglés.</a><p>Cursos gratuitos para seguir aprendiendo. Complementa la sección 5.</p></li>
-  <li><a href="https://learn.microsoft.com/en-us/training/paths/create-extend-custom-copilots-microsoft-copilot-studio">Microsoft Learn. Create agents in Microsoft Copilot Studio (ruta). Inglés.</a><p>Ruta con insignias para el CV. Complementa la sección 5.</p></li>
-  <li><a href="https://evidentinsights.com/ai-index">Evident. Evident AI Index for Banks. Inglés.</a><p>Para seguir cómo avanzan los bancos en IA. Complementa la sección 5.</p></li>
+  <li><a href="https://anthropic.skilljar.com/claude-101">Anthropic Academy. Claude 101. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Gratuito, con certificado de finalización. Capítulo 9.</p></li>
+  <li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">Anthropic Academy. AI Fluency: Framework &amp; Foundations. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Marco de las cuatro competencias de Dakan y Feller. Capítulo 9.</p></li>
+  <li><a href="https://anthropic.skilljar.com/claude-code-in-action">Anthropic Academy. Claude Code in Action. Inglés.</a><p>Gratuito. Capítulo 9.</p></li>
+  <li><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api">Anthropic Academy. Building with the Claude API. Inglés.</a><p>Gratuito. Capítulo 9.</p></li>
+  <li><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol">Anthropic Academy. Introduction to Model Context Protocol. Inglés.</a><p>Gratuito. Capítulo 9.</p></li>
+  <li><a href="https://anthropic.skilljar.com/introduction-to-agent-skills">Anthropic Academy. Introduction to agent skills. Inglés.</a><p>Gratuito. Capítulo 9.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/">Microsoft Learn. Azure AI Fundamentals. Inglés.</a><p>Certificación activa a la fecha, examen AI-901. Capítulo 9.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/">Microsoft Learn. Power Platform Fundamentals. Inglés.</a><p>Certificación activa a la fecha, examen PL-900. Capítulo 9.</p></li>
+  <li><a href="https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/">Microsoft Learn. Build an agent in Microsoft Copilot Studio. Inglés.</a><p>Credencial práctica. Capítulo 9.</p></li>
       </ul>
     </div>
   </details>
@@ -470,20 +824,20 @@
 <section class="flow" id="esquema">
           <h2>Cómo se conecta</h2>
           <ol role="list">
-            <li>Problema</li>
-            <li>Demostración</li>
-            <li>Evidencia y límites</li>
-            <li>Decisión solicitada</li>
+            <li>La defensa muestra el prototipo, la evidencia y los riesgos en cinco láminas.</li>
+            <li>El examen final cubre las veinte semanas, con parte escrita y parte oral.</li>
+            <li>El portafolio reúne un entregable por semana, sin datos reales.</li>
+            <li>Un evaluador externo, con otro modelo, pone la nota con la rúbrica del programa.</li>
           </ol>
         </section>
 <section class="case" id="caso">
           <span class="eyebrow">Caso ficticio</span>
-          <h2>Banca y gestión de iniciativas</h2>
-          <p>En una defensa ficticia de un agente de demanda, la evidencia muestra respuestas respaldadas por documentos de prueba. La decisión pendiente es autorizar un piloto acotado que pueda medir utilidad y tasa de derivación.</p>
+          <h2>Banca y cierre</h2>
+          <p>Valentina Soto es una jefatura ficticia del Banco Andino. Escucha la defensa de una colega que construyó un asistente de preguntas sobre fichas de proyecto. Quiere saber qué problema resuelve, cómo sabe la colega que funciona, qué pasaría con datos reales y qué decisión podría tomar el banco después. Banco Andino, Valentina y la colega son ficticios.</p>
         </section>
 <section class="takeaway">
           <h2>Para recordar</h2>
-          <p>Una defensa sólida permite rastrear cada afirmación importante a una prueba, una fuente o un supuesto declarado.</p>
+          <p>Defender no es repetir lo que hiciste. Es mostrar qué problema resuelves, con qué evidencia sabes que funciona, qué riesgos controlaste y qué falta para pasar a un piloto. Lo que no puedes demostrar se declara como pendiente.</p>
         </section>
 <section class="study-chapter cycle-panel" id="ciclo" aria-labelledby="ciclo-heading" data-week-checklist="20">
   <h2 id="ciclo-heading">Seguimiento de la semana 20</h2>
