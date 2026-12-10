@@ -1658,12 +1658,24 @@ html[data-focus-mode="true"] .lesson-layout > .lesson-column {
   font-size: 0.8rem;
 }
 
+/* El tinte se extiende hacia los lados con box-shadow (sin mover el texto) y la
+   barra de acento va en el borde exterior del tinte, no encima del texto.
+   En los ítems de lista el tinte cubre también la viñeta. */
 .is-tts-reading {
+  --tts-bleed: 0.55rem;
   background: var(--bg-teal-tint);
   border-radius: var(--radius-sm);
-  box-shadow: -0.55rem 0 0 var(--bg-teal-tint), 0.35rem 0 0 var(--bg-teal-tint), inset 3px 0 0 var(--accent);
+  box-shadow:
+    calc(3px - var(--tts-bleed)) 0 0 var(--bg-teal-tint),
+    calc(0px - var(--tts-bleed)) 0 0 var(--accent),
+    0.35rem 0 0 var(--bg-teal-tint);
   scroll-margin-top: 9.5rem;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.study-chapter li.is-tts-reading,
+.study-note li.is-tts-reading {
+  --tts-bleed: 1.9rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
