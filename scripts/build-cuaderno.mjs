@@ -1265,8 +1265,7 @@ ${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}
       <h2>${label}</h2>
       <ul class="week-list">
 ${entries.slice(first - 1, last).map(({ week, number, title, date, edition }) => {
-    const tag = edition ? '<span class="pilot-tag">Edición interactiva</span>'
-      : '<span class="draft-tag">Borrador</span>';
+    const tag = edition ? '' : '<span class="draft-tag">Borrador</span>';
     return `        <li data-week-card="${week}" data-study-state="idle">
           <a href="semana-${week}.html" class="week-card-link">
             <span class="week-num">Sem. ${week}</span>
