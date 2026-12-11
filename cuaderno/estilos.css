@@ -5294,3 +5294,110 @@ dialog::backdrop {
     block-size: auto !important;
   }
 }
+
+/* ==========================================================================
+   Modo juego (prototipo): panel de XP, insignias, término del día y avisos
+   ========================================================================== */
+.juego-panel {
+  margin-block-start: 1.1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+.juego-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.juego-head h3 { margin: 0; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-switch {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.juego-level { margin: 0.6rem 0 0.35rem; color: var(--ink-primary); }
+.juego-level span { color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.juego-bar {
+  block-size: 0.6rem;
+  background: var(--bg-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.juego-bar span {
+  display: block;
+  block-size: 100%;
+  inline-size: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  border-radius: inherit;
+  transition: inline-size 0.6s ease;
+}
+.juego-next, .juego-streak { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.juego-badge {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.5rem 0.3rem;
+  text-align: center;
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.juego-badge.is-earned { opacity: 1; filter: none; border-color: var(--accent); }
+.juego-badge-icon { font-size: 1.35rem; line-height: 1; }
+.juego-badge-name { font-size: 0.66rem; font-weight: 600; line-height: 1.2; color: var(--ink-secondary); }
+.juego-term {
+  margin-block-start: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+}
+.juego-term h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-term-word { margin: 0; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--ink-primary); }
+.juego-term-hint, .juego-term-done { font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-term-def { color: var(--ink-primary); }
+.juego-term-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.juego-toasts {
+  position: fixed;
+  inset-block-end: 1.2rem;
+  inset-inline-end: 1.2rem;
+  z-index: 60;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: end;
+  pointer-events: none;
+}
+.juego-toast {
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px var(--shadow-color);
+  animation: juego-in 0.25s ease-out;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.juego-toast.is-big { padding: 0.7rem 1.1rem; font-size: 1.02rem; background: var(--accent-secondary); }
+.juego-toast.is-out { opacity: 0; transform: translateY(0.4rem); }
+@keyframes juego-in { from { opacity: 0; transform: translateY(0.6rem) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .juego-toast { animation: none; transition: none; }
+  .juego-bar span { transition: none; }
+}
