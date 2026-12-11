@@ -2732,10 +2732,4 @@
   initSidebarActiveTracking();
   initSpeechReader();
   initServiceWorker();
-
-  // Modo juego (XP, niveles, insignias, racha): módulo aparte que usa el bridge
-  const juegoScript = document.createElement("script");
-  juegoScript.src = "juego.js";
-  juegoScript.async = true;
-  document.head.append(juegoScript);
 })();

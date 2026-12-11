@@ -31,8 +31,6 @@ Por defecto se construye de forma autocontenida desde el snapshot versionado en 
 node scripts/build-cuaderno.mjs --source "D:\Plugin\Magister IA Autodidacta"
 ```
 
-El repaso espaciado lee `cuaderno/repaso.json`, que sale de las páginas ya generadas: tras regenerar el cuaderno, ejecuta `node scripts/build-repaso.mjs`.
-
 ## Reglas
 
 - Nunca se suben datos de clientes, información interna del banco ni credenciales.
