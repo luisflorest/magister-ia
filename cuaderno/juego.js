@@ -40,16 +40,19 @@
     repaso: 3, // por repaso espaciado hecho
   };
   const LEVELS = [
-    { min: 0, name: "Curioso de la IA" },
-    { min: 400, name: "Aprendiz de prompts" },
-    { min: 1200, name: "Explorador de modelos" },
-    { min: 2500, name: "Constructor de agentes" },
-    { min: 4500, name: "Automatizador" },
-    { min: 7000, name: "Integrador empresarial" },
-    { min: 10000, name: "Estratega de IA" },
-    { min: 14000, name: "Arquitecto de agentes" },
+    { min: 0, badges: 0, name: "Curioso de la IA" },
+    { min: 400, badges: 1, name: "Aprendiz de prompts" },
+    { min: 1200, badges: 2, name: "Explorador de modelos" },
+    { min: 2500, badges: 3, name: "Constructor de agentes" },
+    { min: 4500, badges: 4, name: "Automatizador" },
+    { min: 7000, badges: 6, name: "Integrador empresarial" },
+    { min: 10000, badges: 8, name: "Estratega de IA" },
+    { min: 14000, badges: 10, name: "Arquitecto de agentes" },
   ];
   const WEEK_GOAL_DAYS = 2;
+  // Pasos por semana: 5 x XP.step + XP.evaluador, más XP.semana al completarla
+  const WEEK_XP = STEPS.reduce((a, st) => a + (st === "evaluador" ? XP.evaluador : XP.step), 0) + XP.semana;
+  const WEEK_HOURS = 5; // suma de las duraciones de los pasos 1 a 5 en cuaderno.js (1 h + 45 min + 1,5 h + 1,25 h + 30 min)
   // Hitos del mapa: semana -> nombre del examen (programa.md, sección Exámenes)
   const EXAMS = { 4: "Examen del bloque 1", 9: "Examen del bloque 2", 13: "Examen del bloque 3", 16: "Examen del bloque 4", 20: "Examen final" };
 
@@ -136,7 +139,18 @@
       if ((perWeek.get(dayKey(cursor)) || 0) >= WEEK_GOAL_DAYS) streak += 1;
       else break;
     }
-    return { daysThisWeek, streak, totalDays: studyDays(state).length };
+    let best = 0;
+    let run = 0;
+    let prev = null;
+    for (const m of [...perWeek.keys()].sort()) {
+      if (perWeek.get(m) < WEEK_GOAL_DAYS) continue;
+      const d = new Date(+m.slice(0, 4), +m.slice(4, 6) - 1, +m.slice(6, 8));
+      d.setDate(d.getDate() - 7);
+      run = prev === dayKey(d) ? run + 1 : 1;
+      prev = m;
+      best = Math.max(best, run);
+    }
+    return { daysThisWeek, streak, best, totalDays: studyDays(state).length };
   }
 
   function compute(state) {
@@ -222,14 +236,15 @@
       })),
     ];
 
+    const earned = badges.filter((b) => b.ok).length;
     let levelIdx = 0;
     LEVELS.forEach((l, i) => {
-      if (xp >= l.min) levelIdx = i;
+      if (xp >= l.min && earned >= l.badges) levelIdx = i;
     });
     const level = LEVELS[levelIdx];
     const next = LEVELS[levelIdx + 1] || null;
     const labAvg = labPcts.length ? Math.round(labPcts.reduce((a, b) => a + b, 0) / labPcts.length) : 0;
-    return { xp, levelIdx, level, next, badges, streak, weeksDone, labCount: labPcts.length, labAvg };
+    return { xp, levelIdx, level, next, badges, earned, streak, weeksDone, labCount: labPcts.length, labAvg };
   }
 
   /* ---------------- Celebraciones (toast + confeti) ---------------- */
@@ -335,7 +350,7 @@
     panel.setAttribute("aria-labelledby", "juego-title");
     panel.innerHTML = `
       <div class="juego-head">
-        <h3 id="juego-title">Modo juego</h3>
+        <h3 id="juego-title">Tu nivel</h3>
         <button type="button" class="juego-switch" data-juego-switch></button>
       </div>
       <div class="juego-body" data-juego-body>
@@ -344,9 +359,9 @@
         <p class="juego-next" data-juego-next></p>
         <p class="juego-streak" data-juego-streak></p>
         <p class="juego-streak" data-juego-labs></p>
-        <ul class="juego-badges" data-juego-badges></ul>
+        <details class="juego-badges-wrap"><summary>Insignias <span data-juego-badges-count></span></summary><ul class="juego-badges" data-juego-badges></ul></details>
       </div>`;
-    deskCard.append(panel);
+    stack.append(panel);
     panel.querySelector("[data-juego-switch]").addEventListener("click", () => {
       prefs = { ...prefs, off: isOn() };
       savePrefs(prefs);
@@ -435,7 +450,8 @@
               .join(" ");
             const status = ok ? "completa" : w === current ? "en curso" : started ? "con avance" : "pendiente";
             const name = EXAMS[w] ? `Semana ${w}, ${EXAMS[w]}, ${status}` : `Semana ${w}, ${status}`;
-            return `<li><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}"${w === current ? ' aria-current="step"' : ""}>${ok ? "✓" : w}</a>${EXAMS[w] ? `<span class="juego-node-exam">${EXAMS[w].replace("Examen del ", "Examen ")}</span>` : ""}</li>`;
+            const tip = `Semana ${w}${EXAMS[w] ? ` · ${EXAMS[w]}` : ""} · hasta +${WEEK_XP} XP · ~${WEEK_HOURS} h`;
+            return `<li><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}. ${tip}" title="${tip}"${w === current ? ' aria-current="step"' : ""}>${ok ? "✓" : w}</a>${EXAMS[w] ? `<span class="juego-node-exam">${EXAMS[w].replace("Examen del ", "Examen ")}</span>` : ""}</li>`;
           })
           .join("");
         li.innerHTML = `<p class="juego-map-name">Bloque ${i + 1} · ${b.name}</p><ol class="juego-map-nodes">${nodes}</ol>`;
@@ -460,19 +476,23 @@
     panel.querySelector("[data-juego-level]").textContent = `Nivel ${info.levelIdx + 1} · ${info.level.name}`;
     panel.querySelector("[data-juego-xp]").textContent = `${info.xp.toLocaleString("es-CL")} XP`;
     const span = info.next ? info.next.min - info.level.min : 1;
-    const pct = info.next ? Math.round(((info.xp - info.level.min) / span) * 100) : 100;
+    const pct = info.next ? Math.min(100, Math.max(0, Math.round(((info.xp - info.level.min) / span) * 100))) : 100;
     panel.querySelector("[data-juego-bar]").style.inlineSize = `${pct}%`;
+    const needXp = info.next ? Math.max(0, info.next.min - info.xp) : 0;
+    const needBadges = info.next ? Math.max(0, info.next.badges - info.earned) : 0;
+    const needs = [needXp && `${needXp.toLocaleString("es-CL")} XP`, needBadges && `${needBadges} ${needBadges === 1 ? "insignia" : "insignias"}`].filter(Boolean);
     panel.querySelector("[data-juego-next]").textContent = info.next
-      ? `Te faltan ${(info.next.min - info.xp).toLocaleString("es-CL")} XP para ${info.next.name}`
+      ? `Para ${info.next.name}: ${needs.length ? `faltan ${needs.join(" y ")}` : "ya cumples los requisitos"}`
       : "Llegaste al nivel máximo";
     const s = info.streak;
     panel.querySelector("[data-juego-streak]").textContent =
-      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · Esta semana: ${Math.min(s.daysThisWeek, WEEK_GOAL_DAYS)} de ${WEEK_GOAL_DAYS} días de estudio`;
+      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, WEEK_GOAL_DAYS)} de ${WEEK_GOAL_DAYS} días de estudio`;
 
     panel.querySelector("[data-juego-labs]").textContent = info.labCount
       ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
       : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
 
+    panel.querySelector("[data-juego-badges-count]").textContent = `${info.earned} de ${info.badges.length}`;
     const list = panel.querySelector("[data-juego-badges]");
     list.replaceChildren(
       ...info.badges.map((b) => {
@@ -544,7 +564,7 @@
     });
     store.subscribe(sync);
     sync();
-    stack.append(termCard);
+    panel ? panel.before(termCard) : stack.append(termCard);
     termCard.hidden = !isOn();
   }
 
@@ -586,6 +606,11 @@
     rp.async = true;
     document.head.append(rp);
     buildPanel();
+    // repaso.js hace append al stack cuando carga: se mueve al inicio
+    new MutationObserver(() => {
+      const r = stack.querySelector(".juego-repaso");
+      if (r && stack.firstElementChild !== r) stack.prepend(r);
+    }).observe(stack, { childList: true });
     buildTermOfDay().finally(() => {
       buildMap();
       buildCal();
