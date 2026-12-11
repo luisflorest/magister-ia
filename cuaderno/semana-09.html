@@ -24,9 +24,11 @@
   <title>Casos de prueba, métricas y regresión · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
+  <script src="temporizador.js" defer></script>
   <script src="labs/s9-casos.js" defer></script>
   <script src="labs/s9-metricas.js" defer></script>
   <script src="labs/s9-acuerdo.js" defer></script>
+  <script src="labs/s9-fraude-umbral.js" defer></script>
 </head>
 <body data-page="semana" data-week="09" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -43,6 +45,7 @@
           <li><a href="index.html">Malla</a></li>
           <li><a href="semana-01.html" data-active-week-link>Semana actual</a></li>
           <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li><a href="portafolio.html">Portafolio</a></li>
           <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
               <span class="icon-search" aria-hidden="true"></span>
@@ -154,6 +157,7 @@
   <ul class="viz-jump" role="list">
     <li><a href="#sim-casos-title">Constructor de casos de prueba</a></li>
     <li><a href="#sim-metricas-title">Métricas y regresión</a></li>
+    <li><a href="#sim-fraude-umbral-title">Umbral de fraude: costo del error y capacidad de revisión</a></li>
     <li><a href="#sim-acuerdo-title">Revisión humana y acuerdo entre revisores</a></li>
   </ul>
 </nav>
@@ -578,6 +582,71 @@
     <summary style="cursor:pointer; font-weight:650;">Ver resultado en Markdown</summary>
     <pre data-metricas-trace tabindex="0" style="margin:0.75rem 0 0; padding:0.75rem; max-height:40vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem;"></pre>
   </details>
+</section>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="fraude-umbral" aria-labelledby="sim-fraude-umbral-title" style="min-width:0; overflow-wrap:anywhere;">
+  <h3 id="sim-fraude-umbral-title">Umbral de fraude: costo del error y capacidad de revisión</h3>
+  <p class="lab-prompt">Explora una cartera ficticia de 2.000 transacciones del período, con 40 fraudes (2 %). Los puntajes de las transacciones legítimas y fraudulentas se superponen y se mantienen fijos para comparar escenarios.</p>
+  <form class="flow-form" novalidate>
+    <div class="flow-grid">
+      <label for="fraude-threshold" class="flow-field">
+        <span>Umbral de alerta (0 a 1)</span>
+        <input id="fraude-threshold" name="threshold" type="number" value="0.63" min="0" max="1" step="0.001" required aria-describedby="fraude-threshold-error" data-validation="Ingresa un umbral de 0 a 1, con hasta 3 decimales.">
+        <small id="fraude-threshold-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+      <label for="fraude-missedCost" class="flow-field">
+        <span>Costo de un fraude omitido (CLP)</span>
+        <input id="fraude-missedCost" name="missedCost" type="number" value="150000" min="0" step="any" required aria-describedby="fraude-missedCost-error" data-validation="Ingresa un número igual o mayor que 0.">
+        <small id="fraude-missedCost-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+      <label for="fraude-reviewCost" class="flow-field">
+        <span>Costo de revisar una alerta (CLP)</span>
+        <input id="fraude-reviewCost" name="reviewCost" type="number" value="1500" min="0" step="any" required aria-describedby="fraude-reviewCost-error" data-validation="Ingresa un número igual o mayor que 0.">
+        <small id="fraude-reviewCost-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+      <label for="fraude-frictionCost" class="flow-field">
+        <span>Fricción por bloquear a un cliente legítimo (CLP)</span>
+        <input id="fraude-frictionCost" name="frictionCost" type="number" value="8000" min="0" step="any" required aria-describedby="fraude-frictionCost-error" data-validation="Ingresa un número igual o mayor que 0.">
+        <small id="fraude-frictionCost-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+      <label for="fraude-dailyCapacity" class="flow-field">
+        <span>Capacidad de revisión humana (alertas por día)</span>
+        <input id="fraude-dailyCapacity" name="dailyCapacity" type="number" value="10" min="0" step="1" required aria-describedby="fraude-dailyCapacity-error" data-validation="Ingresa un número entero igual o mayor que 0.">
+        <small id="fraude-dailyCapacity-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+      <label for="fraude-days" class="flow-field">
+        <span>Días del período</span>
+        <input id="fraude-days" name="days" type="number" value="14" min="1" step="1" required aria-describedby="fraude-days-error" data-validation="Ingresa un número entero de al menos 1 día.">
+        <small id="fraude-days-error" data-error style="color:var(--danger-ink);"></small>
+      </label>
+    </div>
+    <div class="lab-controls" style="margin-block-start:1rem;">
+      <button type="submit" class="btn-primary" disabled>Calcular</button>
+      <button type="reset" class="btn-secondary">Reiniciar</button>
+      <button type="button" class="btn-secondary" data-copy disabled>Copiar resultado en Markdown</button>
+    </div>
+  </form>
+  <p class="lab-feedback" data-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+  <div data-result hidden>
+    <div class="table-wrapper">
+      <table>
+        <caption>Matriz de confusión</caption>
+        <thead><tr><th scope="col">Transacción real</th><th scope="col">Alerta</th><th scope="col">Sin alerta</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fraude</th><td data-label="Alerta" data-value="tp"></td><td data-label="Sin alerta" data-value="fn"></td></tr>
+          <tr><th scope="row">Legítima</th><td data-label="Alerta" data-value="fp"></td><td data-label="Sin alerta" data-value="tn"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Exhaustividad (recall), proporción de fraudes detectados: <strong data-value="recall"></strong></li>
+      <li>Precisión, proporción de alertas que son fraude: <strong data-value="precision"></strong></li>
+      <li><strong data-value="capacityText"></strong></li>
+      <li data-value="costText"></li>
+      <li data-value="comparison"></li>
+    </ul>
+  </div>
+  <p>Una alerta se activa si el puntaje alcanza el umbral. Cada alerta supone un bloqueo preventivo y una revisión. Si bajas el umbral, puedes recuperar fraudes omitidos, pero pagas más revisiones y puedes bloquear más transacciones legítimas. El costo estima la revisión de todas las alertas, incluso cuando exceden los cupos. La cantidad de transacciones se mantiene al cambiar los días, que se usan para calcular los cupos.</p>
+  <p>Repasa cómo el umbral cambia la precisión y la exhaustividad en el <a href="semana-02.html#sim-ml-title">laboratorio de clasificación de la semana 2</a>.</p>
 </section>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">

@@ -16,6 +16,7 @@ heroArt:
   alt: "El equipo de reclamos de Banco Andino evalúa un asistente de IA. La cascada de valor convierte la línea base en beneficios y estos en caja. Los costos por consulta se descomponen en tokens, licencias y gastos ocultos. La adopción sigue el modelo ADKAR."
 labScripts:
   - labs/engine.js
+  - labs/s18-roi-finops.js
 bibliography:
   source: "Apunte Semana 18 · Estrategia · Fuentes verificadas el 08-12-2026"
   routeTitle: "Ruta mínima de la semana (unas 2 horas)"
@@ -49,6 +50,7 @@ Un caso de negocio no es una lista de costos: es valor menos costo, con línea b
 :::
 
 :::salto anchor="sim-costo-consulta-s18-title" label="Calculadora de costo por consulta"
+:::salto anchor="sim-roi-finops-s18-title" label="ROI a 12 meses con sensibilidad (FinOps)"
 :::salto anchor="sim-decision-golnogo-s18-title" label="Escenarios go / no-go"
 
 # 1. Cómo usar este apunte
@@ -286,6 +288,8 @@ En Banco Andino (ilustrativo), se estima **$0,015/consulta** como parámetro ilu
 :::lab id="costo-consulta-s18" label="Calculadora de costo por consulta"
 
 Ejecuta la calculadora con los parámetros de tu caso. Entradas: tokens entrada, tokens salida, precios entrada/salida (parámetros ilustrativos ficticios, con advertencia), licencia mensual por usuario, consultas por usuario/mes, costos ocultos por consulta, tipo de cambio. Salidas: costo por consulta en USD y CLP, desglose por componente, sensibilidad a ±20 % en tokens y precios. Usa el archivo `scripts/labs-engine/datos-s18/costo-consulta.csv` como plantilla. Registra todos los supuestos y sus fuentes (o etiqueta «parámetro ilustrativo ficticio»).
+
+:::lab id="roi-finops-s18" label="ROI a 12 meses con sensibilidad (FinOps)"
 
 ## 4.5 Costo total mensual y punto de quiebre
 

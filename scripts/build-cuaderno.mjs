@@ -638,6 +638,8 @@ const searchDialog = `<dialog id="buscar-dialog" class="search-dialog" closedby=
 
 function pageHtml({ page, week, title, description, content, edition }) {
   const current = active => active ? ' aria-current="page"' : '';
+  const publicPortfolio = page === 'portafolio';
+  const scripts = publicPortfolio ? ['portafolio.js'] : ['cuaderno.js', 'temporizador.js', ...(edition?.labScripts ?? [])];
   return `<!doctype html>
 <html lang="es-CL">
 <head>
@@ -663,11 +665,9 @@ function pageHtml({ page, week, title, description, content, edition }) {
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)} · Magíster IA autodidacta</title>
   <link rel="stylesheet" href="estilos.css">
-  <script src="cuaderno.js" defer></script>
-${(edition?.labScripts ?? []).map(script => `  <script src="${escapeHtml(script)}" defer></script>\n`).join('')}</head>
+${scripts.map(script => `  <script src="${escapeHtml(script)}" defer></script>\n`).join('')}</head>
 <body data-page="${page}"${week ? ` data-week="${week}"` : ''}${edition ? ' data-pilot="true"' : ''}>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+${publicPortfolio ? '' : '  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>\n'}  <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
@@ -678,16 +678,17 @@ ${(edition?.labScripts ?? []).map(script => `  <script src="${escapeHtml(script)
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html"${current(page === 'index')}>Malla</a></li>
-          <li><a href="semana-01.html" data-active-week-link${current(week === '01')}>Semana actual</a></li>
+          ${publicPortfolio ? '<li><a href="#programa">Apuntes</a></li>' : `<li><a href="semana-01.html" data-active-week-link${current(week === '01')}>Semana actual</a></li>`}
           <li><a href="bitacora.html"${current(page === 'bitacora')}>Bitácora y progreso</a></li>
-          <li>
+          <li><a href="portafolio.html"${current(publicPortfolio)}>Portafolio</a></li>
+${publicPortfolio ? '' : `          <li>
             <button type="button" class="nav-action" id="open-search" command="show-modal" commandfor="buscar-dialog">
               <span class="icon-search" aria-hidden="true"></span>
               <span>Buscar</span>
               <kbd class="kbd-hint" aria-hidden="true">Ctrl K</kbd>
             </button>
           </li>
-          <li>
+`}          <li>
             <button type="button" class="nav-action theme-toggle" id="theme-toggle">
               <span class="theme-option theme-to-dark">
                 <span class="icon-moon" aria-hidden="true"></span>
@@ -703,14 +704,13 @@ ${(edition?.labScripts ?? []).map(script => `  <script src="${escapeHtml(script)
       </nav>
     </div>
   </header>
-  <main id="contenido">
+  <main id="contenido"${publicPortfolio ? ' tabindex="-1"' : ''}>
 ${content}
   </main>
   <footer class="site-footer">
     <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
   </footer>
-${searchDialog}
-</body>
+${publicPortfolio ? '' : searchDialog + '\n'}</body>
 </html>
 `;
 }
@@ -1213,12 +1213,16 @@ function syllabus(markdown) {
   return rows;
 }
 
+const coreBlocks = [
+  ['fundamentos', 'Fundamentos y gobierno', 1, 4],
+  ['agentes', 'Agentes y evaluación', 5, 9],
+  ['automatizacion', 'Automatización', 10, 13],
+  ['empresa', 'IA en la empresa', 14, 16],
+];
+
 function indexHtml(entries) {
   const blocks = [
-    ['fundamentos', 'Fundamentos y gobierno', 1, 4],
-    ['agentes', 'Agentes y evaluación', 5, 9],
-    ['automatizacion', 'Automatización', 10, 13],
-    ['empresa', 'IA en la empresa', 14, 16],
+    ...coreBlocks,
     ['estrategia', 'Prototipado y estrategia', 17, 18],
     ['proyecto', 'Proyecto final', 19, 20],
   ];
@@ -1288,6 +1292,58 @@ ${entries.slice(first - 1, last).map(({ week, number, title, date, edition }) =>
   }).join('\n')}
       </ul>
     </section>`).join('\n')}
+  </div>
+</div>` });
+}
+
+function portfolioHtml(entries, items) {
+  const title = 'Portafolio público';
+  const description = 'Explora el programa autodidacta de IA aplicada a banca, las fichas de Banco Austral y las evidencias publicadas.';
+  const lead = 'El Magíster IA autodidacta es un programa de 20 semanas sobre inteligencia artificial aplicada a banca, con Claude como tutor. Combina apuntes, práctica guiada y entregables que se revisan con rúbrica.';
+  const blocks = [...coreBlocks, ['proyecto', 'Prototipado, estrategia y proyecto final', 17, entries.length]];
+  const handoff = read(join(root, 'scripts', 'author', 'banco-austral-handoff.md'));
+  const missions = markdownTable(handoff.split(/\r?\n/)).slice(1);
+  if (missions.length !== blocks.length) throw new Error('Banco Austral: falta una ficha de cierre por bloque');
+
+  const challenges = missions.map(([, week, name, mission, file], index) => {
+    if (week !== weekId(blocks[index][3]) || !name || !mission || !/^assets\/banco-austral\/[a-z0-9-]+\.md$/.test(file)) {
+      throw new Error(`Banco Austral: ficha de cierre inválida en la semana ${week}`);
+    }
+    read(join(output, file));
+    return `      <h3>${escapeHtml(name)} · Semana ${Number(week)}</h3>
+      <p>${escapeHtml(mission)}</p>
+      <p><a href="${file}" download>Descargar ficha de ${escapeHtml(name)} (Markdown)</a></p>`;
+  }).join('\n');
+
+  items.push({ type: 'chapter', title, snippet: description, url: 'portafolio.html' });
+  return pageHtml({ page: 'portafolio', title, description, content: `
+${hero({ eyebrow: 'IA aplicada a banca', title, lead })}
+<div class="wrap log-layout">
+  <div class="reading">
+    <div class="study-note"><p><strong>Vista de visitante: no muestra el avance personal</strong></p></div>
+    <section id="programa" class="study-chapter concept" aria-labelledby="programa-titulo" tabindex="-1">
+      <h2 id="programa-titulo">Programa</h2>
+${blocks.map(([, label, first, last], index) => `      <h3>Bloque ${index + 1} · ${escapeHtml(label)}</h3>
+      <ul>
+${entries.slice(first - 1, last).map(({ week, number, title: noteTitle }) => `        <li><a href="semana-${week}.html">Semana ${number} · ${escapeHtml(noteTitle)}</a></li>`).join('\n')}
+      </ul>`).join('\n')}
+    </section>
+    <section class="study-chapter concept" aria-labelledby="desafios-titulo">
+      <h2 id="desafios-titulo">Desafíos Banco Austral</h2>
+      <p>Banco Austral es ficticio. Para los desafíos y las evidencias, usa solo datos ficticios y omite datos personales, de clientes e información interna.</p>
+${challenges}
+    </section>
+    <section class="study-chapter concept" aria-labelledby="evidencias-titulo">
+      <h2 id="evidencias-titulo">Evidencias publicadas</h2>
+      <p id="estado-evidencias" role="status" aria-live="polite">Se publican al cerrar cada entregable</p>
+      <ul id="lista-evidencias" hidden></ul>
+    </section>
+    <section class="study-chapter" aria-labelledby="evaluacion-titulo">
+      <h2 id="evaluacion-titulo">Cómo se evalúa</h2>
+      <p>Un evaluador externo corrige los entregables y exámenes en un chat separado, con otro modelo y sin el contexto de estudio.</p>
+      <p>Para aprobar cada bloque se exige un 5,0. La nota combina el promedio de los entregables (50%) y el examen (50%). Ambos componentes deben alcanzar al menos un 5,0.</p>
+      <p>En la semana 20, el examen y el proyecto final se califican por separado. Ambos se aprueban con un 5,0 y el cierre incluye la defensa del proyecto.</p>
+    </section>
   </div>
 </div>` });
 }
@@ -1503,10 +1559,11 @@ function build() {
   const items = [];
   const files = entries.map(entry => [`semana-${entry.week}.html`, weekHtml(entry, entries, items)]);
   files.push(['index.html', indexHtml(entries)], ['bitacora.html', bitacoraHtml(log, entries[0], editions.get('03'))]);
+  files.push(['portafolio.html', portfolioHtml(entries, items)]);
   files.push(['busqueda.json', JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), items }, null, 2) + '\n']);
   mkdirSync(output, { recursive: true });
-  for (const [name, content] of files) writeFileSync(join(output, name), content, 'utf8');
-  console.log(`Generados 20 apuntes, la malla, la bitácora y ${items.length} resultados de búsqueda.`);
+  for (const [name, content] of files) writeFileSync(join(output, name), content.replace(/\r?\n/g, '\r\n'), 'utf8');
+  console.log(`Generados 20 apuntes, la malla, la bitácora, el portafolio y ${items.length} resultados de búsqueda.`);
 }
 
 try {

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#142236" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Magíster IA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <meta name="description" content="Explora el programa autodidacta de IA aplicada a banca, las fichas de Banco Austral y las evidencias publicadas.">
+  <title>Portafolio público · Magíster IA autodidacta</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="portafolio.js" defer></script>
+</head>
+<body data-page="portafolio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-logo" href="index.html">Magíster IA autodidacta</a>
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span class="icon-menu" aria-hidden="true"></span>
+          <span>Menú</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Malla</a></li>
+          <li><a href="#programa">Apuntes</a></li>
+          <li><a href="bitacora.html">Bitácora y progreso</a></li>
+          <li><a href="portafolio.html" aria-current="page">Portafolio</a></li>
+          <li>
+            <button type="button" class="nav-action theme-toggle" id="theme-toggle">
+              <span class="theme-option theme-to-dark">
+                <span class="icon-moon" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema oscuro</span>
+              </span>
+              <span class="theme-option theme-to-light">
+                <span class="icon-sun" aria-hidden="true"></span>
+                <span class="sr-only">Cambiar a tema claro</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">IA aplicada a banca</span>
+    <h1>Portafolio público</h1>
+    <p>El Magíster IA autodidacta es un programa de 20 semanas sobre inteligencia artificial aplicada a banca, con Claude como tutor. Combina apuntes, práctica guiada y entregables que se revisan con rúbrica.</p>
+
+  </div>
+</header>
+<div class="wrap log-layout">
+  <div class="reading">
+    <div class="study-note"><p><strong>Vista de visitante: no muestra el avance personal</strong></p></div>
+    <section id="programa" class="study-chapter concept" aria-labelledby="programa-titulo" tabindex="-1">
+      <h2 id="programa-titulo">Programa</h2>
+      <h3>Bloque 1 · Fundamentos y gobierno</h3>
+      <ul>
+        <li><a href="semana-01.html">Semana 1 · Cómo funciona un LLM</a></li>
+        <li><a href="semana-02.html">Semana 2 · Machine learning y datos para gestores</a></li>
+        <li><a href="semana-03.html">Semana 3 · Datos, regulación chilena y control de acceso</a></li>
+        <li><a href="semana-04.html">Semana 4 · Microsoft 365 Copilot y Google Workspace</a></li>
+      </ul>
+      <h3>Bloque 2 · Agentes y evaluación</h3>
+      <ul>
+        <li><a href="semana-05.html">Semana 5 · Herramientas, MCP, memoria y planificación</a></li>
+        <li><a href="semana-06.html">Semana 6 · Claude, carpetas, conectores y skills</a></li>
+        <li><a href="semana-07.html">Semana 7 · Codex, Antigravity y Claude Code</a></li>
+        <li><a href="semana-08.html">Semana 8 · OpenClaw, autonomía y permisos</a></li>
+        <li><a href="semana-09.html">Semana 9 · Casos de prueba, métricas y regresión</a></li>
+      </ul>
+      <h3>Bloque 3 · Automatización</h3>
+      <ul>
+        <li><a href="semana-10.html">Semana 10 · APIs, webhooks, JSON y Make</a></li>
+        <li><a href="semana-11.html">Semana 11 · n8n I · Flujos y manejo de errores</a></li>
+        <li><a href="semana-12.html">Semana 12 · n8n II con IA · Agentes, memoria y documentos</a></li>
+        <li><a href="semana-13.html">Semana 13 · Power Automate I con Microsoft 365 · Flujos y aprobaciones</a></li>
+      </ul>
+      <h3>Bloque 4 · IA en la empresa</h3>
+      <ul>
+        <li><a href="semana-14.html">Semana 14 · Empresa I · API de Claude con Python y RAG</a></li>
+        <li><a href="semana-15.html">Semana 15 · Copilot Studio · Agentes, conocimiento y temas</a></li>
+        <li><a href="semana-16.html">Semana 16 · Copilot Studio · Agente con acción, contrato y gobierno de flujos</a></li>
+      </ul>
+      <h3>Bloque 5 · Prototipado, estrategia y proyecto final</h3>
+      <ul>
+        <li><a href="semana-17.html">Semana 17 · Prototipado y marketing</a></li>
+        <li><a href="semana-18.html">Semana 18 · Caso de negocio, costos y adopción</a></li>
+        <li><a href="semana-19.html">Semana 19 · Proyecto final I · Construcción, pruebas y ficha pre-FUID</a></li>
+        <li><a href="semana-20.html">Semana 20 · Defensa, evidencia y portafolio</a></li>
+      </ul>
+    </section>
+    <section class="study-chapter concept" aria-labelledby="desafios-titulo">
+      <h2 id="desafios-titulo">Desafíos Banco Austral</h2>
+      <p>Banco Austral es ficticio. Para los desafíos y las evidencias, usa solo datos ficticios y omite datos personales, de clientes e información interna.</p>
+      <h3>Frontera Copilot · Semana 4</h3>
+      <p>Clasifica activos de crédito, tarjetas y conocimiento de clientes, y justifica su admisión o exclusión de Copilot en tres flujos documentados.</p>
+      <p><a href="assets/banco-austral/ficha-1-frontera-copilot.md" download>Descargar ficha de Frontera Copilot (Markdown)</a></p>
+      <h3>Red team y regresión · Semana 9</h3>
+      <p>Comprueba con herramientas simuladas que el agente respeta sus límites y conserva diez casos para detectar regresiones.</p>
+      <p><a href="assets/banco-austral/ficha-2-red-team-y-regresion.md" download>Descargar ficha de Red team y regresión (Markdown)</a></p>
+      <h3>Flujo resiliente · Semana 13</h3>
+      <p>Implementa una aprobación con seguimiento, reintentos acotados y escalamiento humano, y documenta las excepciones.</p>
+      <p><a href="assets/banco-austral/ficha-3-flujo-resiliente.md" download>Descargar ficha de Flujo resiliente (Markdown)</a></p>
+      <h3>Agente con acción y gobierno · Semana 16</h3>
+      <p>Agrega una acción acotada al agente de Copilot Studio y demuestra sus controles, resultado y registro.</p>
+      <p><a href="assets/banco-austral/ficha-4-agente-con-accion-y-gobierno.md" download>Descargar ficha de Agente con acción y gobierno (Markdown)</a></p>
+      <h3>Defensa final · Semana 20</h3>
+      <p>Defiende el prototipo y la decisión de piloto con la ficha pre-FUID, costos, pruebas y evidencias de gobierno.</p>
+      <p><a href="assets/banco-austral/ficha-5-defensa-final.md" download>Descargar ficha de Defensa final (Markdown)</a></p>
+    </section>
+    <section class="study-chapter concept" aria-labelledby="evidencias-titulo">
+      <h2 id="evidencias-titulo">Evidencias publicadas</h2>
+      <p id="estado-evidencias" role="status" aria-live="polite">Se publican al cerrar cada entregable</p>
+      <ul id="lista-evidencias" hidden></ul>
+    </section>
+    <section class="study-chapter" aria-labelledby="evaluacion-titulo">
+      <h2 id="evaluacion-titulo">Cómo se evalúa</h2>
+      <p>Un evaluador externo corrige los entregables y exámenes en un chat separado, con otro modelo y sin el contexto de estudio.</p>
+      <p>Para aprobar cada bloque se exige un 5,0. La nota combina el promedio de los entregables (50%) y el examen (50%). Ambos componentes deben alcanzar al menos un 5,0.</p>
+      <p>En la semana 20, el examen y el proyecto final se califican por separado. Ambos se aprueban con un 5,0 y el cierre incluye la defensa del proyecto.</p>
+    </section>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">Cuaderno de estudio · IA aplicada a banca</div>
+  </footer>
+</body>
+</html>
