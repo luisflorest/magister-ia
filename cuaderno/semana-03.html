@@ -143,14 +143,13 @@
       <p class="study-meta">Apunte de estudio: Gobierno y seguridad · Fundamentos y gobierno (semanas 1 a 4) · Estudio previo a la sesión con el tutor</p>
 <section class="study-chapter concept" id="capitulo-1">
   <h2>1. Cómo usar este apunte</h2>
-<nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
-  <ul class="viz-jump" role="list">
-    <li><a href="#visual-clasificacion">Clasificación de datos</a></li>
-    <li><a href="#visual-triada">Tríada letal</a></li>
-    <li><a href="#sim-data-title">Clasificador de datos</a></li>
-    <li><a href="#sim-control-title">Instrucciones y controles</a></li>
-  </ul>
-</nav>
+<nav data-tts-skip="true" aria-label="Esquemas, laboratorios y lectura relacionada"><ul class="viz-jump" role="list">
+  <li><a href="#visual-clasificacion">Clasificación de datos</a></li>
+  <li><a href="#visual-triada">Tríada letal</a></li>
+  <li><a href="#sim-data-title">Clasificador de datos</a></li>
+  <li><a href="#sim-control-title">Instrucciones y controles</a></li>
+  <li><a href="semana-12.html#capitulo-6-1">Riesgos OWASP en la semana 12</a></li>
+</ul></nav>
 <p>Las semanas 1 y 2 explicaron cómo funcionan los modelos y cómo se evalúan. Esta semana responde otra pregunta: qué se puede hacer con ellos, con qué datos y bajo qué reglas. Es la base del checklist de uso responsable que aplicarás a todos los entregables siguientes del programa.</p>
 <div class="study-note"><p><strong>AL TERMINAR LA SEMANA DEBERÍAS PODER</strong></p><ul>
 <li>Explicar los principios, derechos y obligaciones de la Ley 21.719 que más afectan a un proyecto de inteligencia artificial (IA), en especial las decisiones automatizadas y la evaluación de impacto.</li>
@@ -161,7 +160,7 @@
 </ul></div>
 <p>Cubre la brecha de &quot;inyección de prompts&quot; de tu diagnóstico, vuelve sobre el error recurrente de usar &quot;instruirle a la IA&quot; como control y cierra dos pendientes de la bitácora: el artículo de secreto bancario en la Ley General de Bancos y la entrada en vigencia de la Ley 21.719 (postergada al 15-10-2027 por la Ley N° 21.855).</p>
 <p>La semana se ordena en tres capas. Las secciones 3, 4 y 8 tratan los datos: qué dicen la Ley 21.719 y el artículo 154 de la Ley General de Bancos, y cómo clasificarlos antes de pegarlos en una herramienta. Las secciones 5 y 6 tratan las reglas que rodean al sistema: el proyecto de ley de IA, la referencia europea, las normas de la CMF y la ley marco de ciberseguridad. La sección 9 trata el diseño de agentes, es decir, de sistemas que además de responder ejecutan acciones con herramientas, y explica por qué en ellos el control tiene que vivir fuera del modelo.</p>
-<p>Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Reglamento (UE) 2026/1744 de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación.</p>
+<p>Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Digital Omnibus on AI de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación.</p>
 <div class="study-note"><p><strong>ADVERTENCIA</strong></p><p>Este apunte es material de estudio, no asesoría legal. Las normas y proyectos se verificaron el 07-12-2026 en las fuentes de la bibliografía, salvo el estado del proyecto de ley de IA en el Senado, que no se pudo confirmar en la ficha oficial; varios están en trámite y pueden cambiar en días. Antes de usar un dato normativo en un comité, vuelve a revisar la fuente y consulta a las áreas legales y de cumplimiento del banco.</p></div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-1" data-tts-state="idle">
@@ -261,19 +260,19 @@
 <h3 id="capitulo-3-6">3.6 La Agencia y las sanciones</h3>
 <p>La <strong>Agencia de Protección de Datos Personales</strong> (art. 30) fiscaliza y sanciona. Las multas (art. 35) se expresan en unidades tributarias mensuales (UTM):</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-3">
-  <table style="--label-2:&#39;Multa máxima&#39;;--label-3:&#39;Agravante&#39;;">
+  <table style="--label-2:&#39;Multa máxima&#39;;--label-3:&#39;Tope en reincidencia&#39;;">
     <caption id="tbl-w03-3">Tabla 3. Datos personales: Ley 21.719</caption>
-    <thead><tr><th scope="col">Infracción</th><th scope="col">Multa máxima</th><th scope="col">Agravante</th></tr></thead>
+    <thead><tr><th scope="col">Infracción</th><th scope="col">Multa máxima</th><th scope="col">Tope en reincidencia</th></tr></thead>
     <tbody>
       <tr><th scope="row">Leve</th><td>5.000 UTM</td><td>En reincidencia, hasta tres veces el monto</td></tr>
-      <tr><th scope="row">Grave</th><td>10.000 UTM</td><td>Empresas que no son de menor tamaño y reinciden: hasta 2% de sus ingresos anuales</td></tr>
-      <tr><th scope="row">Gravísima</th><td>20.000 UTM</td><td>Empresas que no son de menor tamaño y reinciden: hasta 4% de sus ingresos anuales</td></tr>
+      <tr><th scope="row">Grave</th><td>10.000 UTM</td><td>Hasta el triple. Para empresas que no son de menor tamaño, hasta el 2 % de los ingresos anuales si ese monto supera el triple.</td></tr>
+      <tr><th scope="row">Gravísima</th><td>20.000 UTM</td><td>Hasta el triple. Para empresas que no son de menor tamaño, hasta el 4 % de los ingresos anuales si ese monto supera el triple.</td></tr>
     </tbody>
   </table>
 </div>
-<p class="study-caption">Fuente: Ley 21.719, art. 35, Diario Oficial 13-12-2024.</p>
+<p class="study-caption">Fuente. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley 21.719, arts. 35 y 36</a>.</p>
 <p>La ley también contempla un <strong>modelo de prevención de infracciones</strong> voluntario (arts. 49 a 51), cuyo elemento mínimo es un delegado de protección de datos con autonomía, y que la Agencia puede certificar. Tenerlo puede atenuar las sanciones.</p>
-<p>Dos matices del artículo 35. La infracción leve puede terminar en una amonestación escrita en lugar de multa, y la Agencia fija además medidas para corregir la causal en un plazo no mayor a sesenta días, bajo un recargo de 50% si no se adoptan. Y la reincidencia, que agrava la sanción, exige haber sido sancionado en dos o más ocasiones en los últimos treinta meses (art. 36).</p>
+<p>La infracción leve puede terminar en amonestación escrita. La Agencia también fija medidas correctivas con un plazo de hasta sesenta días. Si no se adoptan, aplica un recargo de 50 % sobre la multa. Hay reincidencia con dos o más sanciones firmes o ejecutoriadas en los últimos 30 meses. Para el cálculo porcentual se consideran los ingresos por ventas, servicios y otras actividades del giro del último año calendario.</p>
 <h3 id="capitulo-3-7">3.7 Proveedores de IA y transferencias al extranjero</h3>
 <p>Casi toda herramienta de IA que use un banco la presta un tercero, y muchas procesan los datos fuera de Chile. La ley tiene dos reglas para eso. El artículo 15 bis regula al tercero mandatario o encargado: trata los datos solo según el encargo y las instrucciones del responsable; el contrato debe fijar el objeto, la duración, la finalidad, el tipo de datos, las categorías de titulares y los derechos y obligaciones de las partes; no puede subdelegar sin autorización específica y por escrito; debe cumplir los deberes de confidencialidad y seguridad; debe avisar al responsable de cualquier vulneración; y al terminar el servicio tiene que suprimir o devolver los datos. Si usa los datos para un fin distinto o los cede sin autorización, se le considera responsable para todos los efectos legales.</p>
 <p>Las transferencias internacionales se tratan en los artículos 27 a 29. Son lícitas, cumpliéndose los requisitos generales del tratamiento, cuando el destino ofrece un nivel adecuado de protección según el artículo 28, o cuando están amparadas por cláusulas contractuales, normas corporativas vinculantes u otros instrumentos con garantías adecuadas, o por un modelo de cumplimiento o mecanismo de certificación. Solo sin esas garantías cabe una transferencia específica y no habitual, por ejemplo con consentimiento expreso del titular para esa transferencia determinada. La Agencia fiscaliza estas operaciones y corresponde al responsable acreditar que se cumplieron los requisitos.</p>
@@ -356,8 +355,8 @@
 <p class="study-caption">Fuentes: <a href="https://www.malaespinacheck.cl/pais/2026/10/27/ley-de-ia-avanza-en-el-senado-que-usos-prohibiria-y-como-afectaria-a-colegios-empresas-y-al-estado/">Mala Espina Check, 27-10-2026</a> y <a href="https://www.atmchile.com/insights/regulacion-ia-chile-senado-eu-ai-act">ATM Chile</a>, leídas el 07-12-2026; son prensa y análisis, no la ficha oficial.</p>
 <h3 id="capitulo-5-2">5.2 La referencia europea</h3>
 <p>El Reglamento de IA de la Unión Europea (AI Act) es la referencia internacional más citada y regula por niveles de riesgo. Es una norma europea: para el banco en Chile sirve como referencia de diseño, no como obligación. Su anexo III enumera ocho áreas de sistemas de alto riesgo: biometría; infraestructuras críticas; educación y formación profesional; empleo y gestión de trabajadores; acceso a servicios privados y públicos esenciales y a prestaciones; aplicación de la ley; migración, asilo y control de fronteras; y administración de justicia y procesos democráticos. En la quinta, el punto 5(b) incluye los sistemas destinados a evaluar la solvencia crediticia de personas naturales o a establecer su puntaje crediticio, salvo los que detectan fraude financiero, y el 5(c) los de evaluación de riesgos y fijación de precios en seguros de vida y de salud.</p>
-<p>Las prohibiciones rigen desde el 2-2-2025 y las reglas de modelos de propósito general desde el 2-8-2025. El Reglamento (UE) 2026/1744, conocido como AI Omnibus, adoptado el 8-7-2026, publicado en el Diario Oficial de la UE el 24-7-2026 y en vigor desde el 27-7-2026, movió las obligaciones de alto riesgo del anexo III del 2-8-2026 al 2-12-2027, y las del anexo I, que cubre IA integrada en productos regulados, al 2-8-2028; ciertos sistemas de autoridades públicas tienen un plazo especial hasta el 2-8-2030. También fijó el 2-12-2026 como plazo para que los sistemas generativos ya comercializados marquen sus contenidos sintéticos y como inicio de dos nuevas prohibiciones: las aplicaciones que desnudan imágenes sin consentimiento y el material de abuso sexual infantil. El Omnibus no sacó el scoring crediticio del anexo III: la lista que publica artificialintelligenceact.eu sigue incluyéndolo.</p>
-<p class="study-caption">Fuentes: <a href="https://artificialintelligenceact.eu/annex/3/">Anexo III</a> y <a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/">explorador del Digital Omnibus</a> en artificialintelligenceact.eu, y el <a href="https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes">resumen de Orrick</a>. Leídos el 07-12-2026; no se abrió EUR-Lex (la página cargó vacía) ni el texto del artículo 4 del Omnibus, así que la entrada en vigor se apoya en los resúmenes.</p>
+<p>El Digital Omnibus on AI aplazó al 2 de diciembre de 2027 la aplicación de las obligaciones para sistemas de alto riesgo del Anexo III.</p>
+<p class="study-caption">Fuentes de la Comisión Europea. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">Anexo III</a> y <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">calendario del Digital Omnibus on AI</a>.</p>
 <h3 id="capitulo-5-3">5.3 Política Nacional de IA</h3>
 <p>Chile tiene una Política Nacional de Inteligencia Artificial, aprobada por el decreto supremo N° 20 de 2021 del Ministerio de Ciencia, Tecnología, Conocimiento e Innovación. Su actualización se aprobó por el decreto N° 12, firmado el 11-4-2024 y publicado en el Diario Oficial N° 44.060 el 28-1-2025. Mantiene la estructura de tres ejes (factores habilitantes, desarrollo y adopción, y gobernanza y ética) y extiende su horizonte hasta 2031. Es una orientación de política pública, no una norma que imponga obligaciones al banco.</p>
 <p>Sus lineamientos éticos sirven como criterio de diseño: IA centrada en las personas, con control y vigilancia humana adecuados; solidez y seguridad, incluida la resistencia a intentos de terceros de alterar el uso del sistema con fines ilícitos; privacidad y gobernanza de datos conforme a las normas vigentes; transparencia y explicabilidad, de modo que las personas sepan que interactúan con un sistema de IA y cómo obtuvo sus resultados; diversidad, no discriminación e igualdad; bienestar social y medioambiental; y rendición de cuentas y responsabilidad. Varios de estos principios coinciden con lo que la Ley 21.719 y el proyecto de ley de IA vuelven exigible, y por eso conviene citarlos en la ficha de una iniciativa como marco de referencia.</p>
@@ -431,6 +430,8 @@
   <img src="assets/semana-03/incidente-relojes.svg" alt="Línea de tiempo de la Ley 21.663 con alerta temprana a las 3 horas, actualización a las 72 horas, plan de acción en 7 días solo para operadores de importancia vital e informe final a los 15 días, y tres franjas: Ley 21.663 vigente, Ley 21.719 desde el 15-10-2027 y normas CMF con plazo no verificado." loading="lazy" decoding="async">
   <figcaption>Un mismo incidente corre varios relojes a la vez. Solo los plazos de la Ley 21.663 están verificados en el texto oficial; los de la CMF debes confirmarlos en la norma.</figcaption>
 </figure>
+<h3 id="capitulo-6-4">6.4 Triple frente bancario chileno</h3>
+<p>Para revisar un caso de IA bancaria, cubre tres frentes. La Comisión para el Mercado Financiero (CMF) aporta los capítulos 20-10 de ciberseguridad y 20-7 de externalización. La Ley 21.663 considera a la banca un servicio esencial y la Agencia Nacional de Ciberseguridad (ANCI) ha calificado a bancos como operadores de importancia vital (OIV). El Financial Stability Board (FSB) aporta una referencia internacional no vinculante para gobernar la IA y revisar la supervisión humana, el riesgo tecnológico y los terceros. <a href="https://anci.gob.cl/normativa/resoluciones/">Nóminas de la ANCI</a> e <a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">informe final del FSB</a>.</p>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-6" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -607,6 +608,26 @@
       <div class="details-body"><p>Identifica quién escribe los correos de entrada, qué datos puede leer el agente y a quién puede enviar información. Elige un control técnico para interrumpir esa combinación.</p></div>
     </details></div>
 </details>
+<h3 id="capitulo-9-4">9.4 Riesgos de aplicaciones agénticas</h3>
+<p>Usa esta tabla para revisar qué cambia cuando un modelo puede llamar herramientas y actuar. La semana 12, sección 6.1, desarrolla el mapa para agentes con herramientas. <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a>.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-9">
+  <table style="--label-2:&#39;Qué revisar&#39;;--label-3:&#39;Control&#39;;">
+    <caption id="tbl-w03-9">Tabla 9. Riesgos agénticos y controles iniciales</caption>
+    <thead><tr><th scope="col">Riesgo OWASP</th><th scope="col">Qué revisar</th><th scope="col">Control</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ASI01 Agent Goal Hijack</th><td>Desvío de la meta</td><td>Fijar el propósito y validar las acciones fuera del modelo.</td></tr>
+      <tr><th scope="row">ASI02 Tool Misuse and Exploitation</th><td>Uso indebido de herramientas</td><td>Limitar operaciones, destinos y frecuencia.</td></tr>
+      <tr><th scope="row">ASI03 Identity and Privilege Abuse</th><td>Abuso de identidad o permisos</td><td>Asignar credenciales propias y de alcance mínimo.</td></tr>
+      <tr><th scope="row">ASI04 Agentic Supply Chain Vulnerabilities</th><td>Dependencias de terceros comprometidas</td><td>Revisar y aprobar versiones de conectores y herramientas.</td></tr>
+      <tr><th scope="row">ASI05 Unexpected Code Execution (RCE)</th><td>Ejecución de código imprevista</td><td>Deshabilitar la ejecución cuando no se requiera y aislarla cuando se autorice.</td></tr>
+      <tr><th scope="row">ASI06 Memory &amp; Context Poisoning</th><td>Alteración del contexto o de la memoria</td><td>Validar la procedencia y controlar qué se guarda.</td></tr>
+      <tr><th scope="row">ASI07 Insecure Inter-Agent Communication</th><td>Comunicación entre agentes insegura</td><td>Autenticar el emisor y validar los mensajes.</td></tr>
+      <tr><th scope="row">ASI08 Cascading Failures</th><td>Fallos que se propagan</td><td>Cortar la cadena ante fallas repetidas y limitar intentos.</td></tr>
+      <tr><th scope="row">ASI09 Human-Agent Trust Exploitation</th><td>Abuso de la confianza humana</td><td>Exigir evidencia y mostrar el efecto antes de aprobar.</td></tr>
+      <tr><th scope="row">ASI10 Rogue Agents</th><td>Agentes que actúan fuera de control</td><td>Detectar desvíos, detener ejecuciones y revocar accesos.</td></tr>
+    </tbody>
+  </table>
+</div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -647,11 +668,11 @@
 
 <div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (18)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (20)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-9" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w03-10" data-glossary-table>
   <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w03-9">Tabla 9. Glosario</caption>
+    <caption id="tbl-w03-10">Tabla 10. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
       <tr id="glosario-1-tratamiento-de-datos"><th scope="row">Tratamiento de datos</th><td>Cualquier operación con datos personales: recolectar, guardar, usar, comunicar</td></tr>
@@ -672,6 +693,8 @@
       <tr id="glosario-16-sistema-de-alto-riesgo-ai-act"><th scope="row">Sistema de alto riesgo (AI Act)</th><td>Sistema de IA listado en el anexo III europeo, como el scoring crediticio de personas naturales</td></tr>
       <tr id="glosario-17-servicio-esencial"><th scope="row">Servicio esencial</th><td>Servicio que la ley de ciberseguridad nombra como tal; incluye banca, servicios financieros y medios de pago</td></tr>
       <tr id="glosario-18-alerta-temprana"><th scope="row">Alerta temprana</th><td>Primer aviso al CSIRT Nacional, dentro de tres horas desde que se conoce un incidente de efecto significativo</td></tr>
+      <tr id="glosario-19-fsb"><th scope="row">FSB</th><td>Financial Stability Board, organismo internacional de estabilidad financiera que publica prácticas no vinculantes para la adopción responsable de IA.</td></tr>
+      <tr id="glosario-20-owasp-asi"><th scope="row">OWASP ASI</th><td>Códigos ASI01 a ASI10 del Top 10 de OWASP para identificar riesgos de aplicaciones agénticas.</td></tr>
     </tbody>
   </table>
 </div>
@@ -682,11 +705,11 @@
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 18</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 20</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"Tratamiento de datos","definition":"Cualquier operación con datos personales: recolectar, guardar, usar, comunicar"},{"term":"Dato sensible","definition":"Dato personal de categoría especial, como salud, biometría u origen étnico"},{"term":"Decisión automatizada","definition":"Decisión tomada solo por un sistema, sin intervención humana significativa"},{"term":"Evaluación de impacto","definition":"Análisis previo obligatorio de un tratamiento de alto riesgo"},{"term":"Vulneración de seguridad","definition":"Incidente que compromete la confidencialidad, integridad o disponibilidad de datos"},{"term":"Secreto bancario","definition":"Prohibición de informar depósitos y captaciones salvo al titular o por ley"},{"term":"Reserva bancaria","definition":"Protección de las demás operaciones, informables solo con interés legítimo"},{"term":"Externalización","definition":"Contratar a un tercero un servicio que forma parte de la operación del banco"},{"term":"Operador de importancia vital","definition":"Prestador de servicio esencial calificado por la ANCI, con obligaciones reforzadas"},{"term":"Inyección de prompts","definition":"Instrucciones maliciosas en los datos que el modelo obedece como órdenes"},{"term":"Inyección indirecta","definition":"La que llega escondida en contenido que el modelo lee, no en lo que escribe el usuario"},{"term":"Tríada letal","definition":"Datos privados, contenido no confiable y salida al exterior en un mismo agente"},{"term":"Mínimo privilegio","definition":"Darle a un sistema solo los accesos indispensables para su tarea"},{"term":"Encargado de tratamiento","definition":"Tercero que trata datos por cuenta del responsable, según un contrato y sus instrucciones"},{"term":"Transferencia internacional","definition":"Envío de datos personales a un destino fuera de Chile, lícito con nivel adecuado o garantías"},{"term":"Sistema de alto riesgo (AI Act)","definition":"Sistema de IA listado en el anexo III europeo, como el scoring crediticio de personas naturales"},{"term":"Servicio esencial","definition":"Servicio que la ley de ciberseguridad nombra como tal; incluye banca, servicios financieros y medios de pago"},{"term":"Alerta temprana","definition":"Primer aviso al CSIRT Nacional, dentro de tres horas desde que se conoce un incidente de efecto significativo"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"Tratamiento de datos","definition":"Cualquier operación con datos personales: recolectar, guardar, usar, comunicar"},{"term":"Dato sensible","definition":"Dato personal de categoría especial, como salud, biometría u origen étnico"},{"term":"Decisión automatizada","definition":"Decisión tomada solo por un sistema, sin intervención humana significativa"},{"term":"Evaluación de impacto","definition":"Análisis previo obligatorio de un tratamiento de alto riesgo"},{"term":"Vulneración de seguridad","definition":"Incidente que compromete la confidencialidad, integridad o disponibilidad de datos"},{"term":"Secreto bancario","definition":"Prohibición de informar depósitos y captaciones salvo al titular o por ley"},{"term":"Reserva bancaria","definition":"Protección de las demás operaciones, informables solo con interés legítimo"},{"term":"Externalización","definition":"Contratar a un tercero un servicio que forma parte de la operación del banco"},{"term":"Operador de importancia vital","definition":"Prestador de servicio esencial calificado por la ANCI, con obligaciones reforzadas"},{"term":"Inyección de prompts","definition":"Instrucciones maliciosas en los datos que el modelo obedece como órdenes"},{"term":"Inyección indirecta","definition":"La que llega escondida en contenido que el modelo lee, no en lo que escribe el usuario"},{"term":"Tríada letal","definition":"Datos privados, contenido no confiable y salida al exterior en un mismo agente"},{"term":"Mínimo privilegio","definition":"Darle a un sistema solo los accesos indispensables para su tarea"},{"term":"Encargado de tratamiento","definition":"Tercero que trata datos por cuenta del responsable, según un contrato y sus instrucciones"},{"term":"Transferencia internacional","definition":"Envío de datos personales a un destino fuera de Chile, lícito con nivel adecuado o garantías"},{"term":"Sistema de alto riesgo (AI Act)","definition":"Sistema de IA listado en el anexo III europeo, como el scoring crediticio de personas naturales"},{"term":"Servicio esencial","definition":"Servicio que la ley de ciberseguridad nombra como tal; incluye banca, servicios financieros y medios de pago"},{"term":"Alerta temprana","definition":"Primer aviso al CSIRT Nacional, dentro de tres horas desde que se conoce un incidente de efecto significativo"},{"term":"FSB","definition":"Financial Stability Board, organismo internacional de estabilidad financiera que publica prácticas no vinculantes para la adopción responsable de IA."},{"term":"OWASP ASI","definition":"Códigos ASI01 a ASI10 del Top 10 de OWASP para identificar riesgos de aplicaciones agénticas."}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-11" data-tts-state="idle">
@@ -942,33 +965,34 @@
     </div>
   </details>
   <details class="bib-group">
-    <summary>Regulación europea <span class="bib-count">(4)</span></summary>
+    <summary>REGULACIÓN EUROPEA <span class="bib-count">(2)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://artificialintelligenceact.eu/annex/3/">artificialintelligenceact.eu. Annex III: High-Risk AI Systems Referred to in Article 6(2). Inglés.</a><p>Las ocho áreas del anexo III, con el punto 5(b) sobre solvencia crediticia. Espejo del Future of Life Institute, no EUR-Lex. Base de la sección 5.2.</p></li>
-  <li><a href="https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/">artificialintelligenceact.eu. Digital Omnibus on AI: explorador del Reglamento (UE) 2026/1744. Inglés.</a><p>Fechas de aplicación del anexo III (2-12-2027) y del anexo I (2-8-2028). Base de la sección 5.2.</p></li>
-  <li><a href="https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes">Orrick (julio de 2026). EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes. Inglés.</a><p>Resumen de los ocho cambios del Omnibus con sus fechas. Complementa la sección 5.2.</p></li>
-  <li><a href="https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus">Future of Privacy Forum. The AI Act implementation timeline: what changes under the AI Omnibus. Inglés.</a><p>Calendario del reglamento europeo tras el paquete de simplificación. Complementa la sección 5.2.</p></li>
+  <li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">Comisión Europea. Anexo III del Reglamento de IA. Inglés.</a><p>El punto 5(b) cubre la evaluación de la solvencia y del puntaje crediticio de personas naturales.</p></li>
+  <li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">Comisión Europea. Digital Omnibus on AI. Inglés.</a><p>Calendario de aplicación del régimen de alto riesgo del Anexo III desde el 2 de diciembre de 2027.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Seguridad de LLM e inyección de prompts <span class="bib-count">(4)</span></summary>
+    <summary>Seguridad de LLM e inyección de prompts <span class="bib-count">(6)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP GenAI Security Project. LLM01:2025 Prompt Injection. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. Definición, tipos, nueve escenarios de ataque y siete estrategias de mitigación. Base de la sección 9.</p></li>
   <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Willison, S. (16-06-2025). The lethal trifecta for AI agents: private data, untrusted content, and external communication. Inglés.</a> <span class="bib-tag">En ruta mínima</span><p>Esencial. La regla de la tríada letal, con ejemplos reales. Base de la sección 9.2.</p></li>
   <li><a href="https://www.ibm.com/think/topics/prompt-injection">Kosinski, M. y Forrest, A. / IBM Think. What is a prompt injection attack? Inglés.</a><p>Introducción divulgativa, con la diferencia entre inyección y jailbreak. Complementa la sección 9.1.</p></li>
   <li><a href="https://arxiv.org/abs/2302.12173">Greshake, K. et al. (2023). Not what you&#39;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173. Inglés.</a><p>El paper que describió la inyección indirecta. Basta con el resumen y la introducción. Complementa la sección 9.1.</p></li>
+  <li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP GenAI Security Project. Top 10 for Agentic Applications 2026. Inglés.</a><p>Taxonomía de los diez riesgos de las aplicaciones agénticas.</p></li>
+  <li><a href="https://gandalf.lakera.ai/">Lakera. Gandalf. Inglés.</a><p>Recurso educativo sobre protección de instrucciones en aplicaciones de IA.</p></li>
       </ul>
     </div>
   </details>
   <details class="bib-group">
-    <summary>Marcos de gobierno de IA <span class="bib-count">(2)</span></summary>
+    <summary>Marcos de gobierno de IA <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST (26-01-2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). Inglés.</a><p>El marco de las cuatro funciones de la sección 2. La página tiene el documento y recursos de apoyo.</p></li>
   <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST (26-07-2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). Inglés.</a><p>Los riesgos propios de la IA generativa y las acciones sugeridas. Complementa la sección 2.</p></li>
+  <li><a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.</a><p>Informe final de octubre de 2026 con 12 prácticas no vinculantes.</p></li>
       </ul>
     </div>
   </details>

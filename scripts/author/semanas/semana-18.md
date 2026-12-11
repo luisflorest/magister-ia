@@ -707,6 +707,10 @@ Si la persona usa precios reales de modelos, de Microsoft 365 Copilot o de Copil
 - ADKAR methodology | Awareness, Desire, Knowledge, Ability, Reinforcement (conciencia, deseo, conocimiento, capacidad, refuerzo) | https://www.prosci.com/methodology/adkar
 :::
 
+:::fuentes Lecturas complementarias
+- Huyen, Chip. AI Engineering. Inglés. | Material complementario del libro sobre diseño y evaluación de aplicaciones con modelos fundacionales. | https://github.com/chiphuyen/aie-book
+:::
+
 :::fuentes Regulación chilena de datos personales
 - Ley 21.719 texto consolidado en Biblioteca del Congreso Nacional | Versión consolidada: indica vigencia el 15-10-2027; confirmar en la BCN | https://www.bcn.cl/leychile/navegar?idNorma=1209272
 - Ley 21.855 en Diario Oficial (23-11-2026) | Modificó el artículo primero transitorio de la Ley 21.719 | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf

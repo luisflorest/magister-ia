@@ -333,6 +333,7 @@
 
 <h3 id="capitulo-4-1">4.1 Capas de límites</h3>
 <p>Los controles se complementan. Si apruebas un comando por error, el entorno donde se ejecuta todavía puede limitar los archivos a los que tiene acceso.</p>
+<p>Aplica mínima agencia (least agency). Si el resumen solo requiere lectura, habilita esa operación y fija su origen. Deja los pasos rutinarios en un flujo predefinido y reserva la autonomía para decisiones acotadas. La tabla del capítulo 7 muestra cómo probar estos límites.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w08-4">
   <table style="--label-2:&#39;Qué controla&#39;;--label-3:&#39;Ejemplo en un caso ficticio&#39;;--label-4:&#39;Qué no cubre&#39;;">
     <caption id="tbl-w08-4">Tabla 4. Capas de límites para un agente autónomo</caption>
@@ -542,15 +543,15 @@
     <thead><tr><th scope="col">Riesgo OWASP</th><th scope="col">Qué ocurre</th><th scope="col">Control aplicado</th></tr></thead>
     <tbody>
       <tr><th scope="row">ASI01 Agent Goal Hijack</th><td>Confunde datos con órdenes y cambia de meta</td><td>Separar entradas y confirmar cambios</td></tr>
-      <tr><th scope="row">ASI02 Tool Misuse and Exploitation</th><td>Usa mal herramientas y filtra datos</td><td>Limitar herramientas y aprobar ejecución</td></tr>
-      <tr><th scope="row">ASI03 Identity and Privilege Abuse</th><td>Explota credenciales en caché para escalar</td><td>Un límite de confianza por Gateway y prueba</td></tr>
+      <tr><th scope="row">ASI02 Tool Misuse and Exploitation</th><td>Usa mal herramientas y filtra datos</td><td>Autorizar herramientas, operaciones y destinos específicos. Confirmar efectos externos.</td></tr>
+      <tr><th scope="row">ASI03 Identity and Privilege Abuse</th><td>Explota credenciales en caché para escalar</td><td>Asignar identidad propia por agente, con credenciales de alcance mínimo y revocables.</td></tr>
       <tr><th scope="row">ASI04 Agentic Supply Chain Vulnerabilities</th><td>Entra código malicioso en skills o MCP</td><td>Revisar auditorías ClawHub sin darlas por garantía</td></tr>
       <tr><th scope="row">ASI05 Unexpected Code Execution (RCE)</th><td>Genera y corre código eludiendo defensas</td><td>Activar sandbox y aprobar exec</td></tr>
       <tr><th scope="row">ASI06 Memory &amp; Context Poisoning</th><td>Datos falsos contaminan memoria entre sesiones</td><td>No usar memoria como barrera y revisar archivos</td></tr>
       <tr><th scope="row">ASI07 Insecure Inter-Agent Communication</th><td>Un mensaje falso entre agentes se acepta como legítimo</td><td>Separar Gateways y credenciales entre niveles de confianza</td></tr>
-      <tr><th scope="row">ASI08 Cascading Failures</th><td>Una falla se propaga en cadena entre agentes</td><td>Límites por paso y revisión humana</td></tr>
+      <tr><th scope="row">ASI08 Cascading Failures</th><td>Una falla se propaga en cadena entre agentes</td><td>Acotar pasos e intentos, detener dependencias ante fallas repetidas y derivar a revisión humana.</td></tr>
       <tr><th scope="row">ASI09 Human-Agent Trust Exploitation</th><td>La fluidez induce a aprobar sin revisar</td><td>Exigir evidencia verificable antes de autorizar</td></tr>
-      <tr><th scope="row">ASI10 Rogue Agents</th><td>Agente comprometido se desvía con pasos válidos</td><td>Revisar la configuración con openclaw security audit y tener plan de apagado</td></tr>
+      <tr><th scope="row">ASI10 Rogue Agents</th><td>Agente comprometido se desvía con pasos válidos</td><td>Alertar ante desvíos y probar un corte que detenga ejecuciones y revoque accesos.</td></tr>
     </tbody>
   </table>
 </div>
@@ -681,6 +682,7 @@
 <li>Dónde queda el registro de lo que hizo y quién lo revisa.</li>
 <li>Cómo se apaga y se revocan sus accesos si falla.</li>
 </ul>
+<p>El informe final del Financial Stability Board (FSB), publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 calibra la supervisión humana según materialidad, riesgo y autonomía. La 11 aborda el riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). La 12 trata las dependencias de terceros. Para el resumen diario, registra quién inició cada ejecución, qué herramienta se llamó, qué se aprobó y cuál fue el resultado. Prueba el mecanismo de detención de emergencia (kill switch), incluida la revocación de accesos. <a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">Informe final del FSB</a>.</p>
 <h3 id="capitulo-9-2">9.2 Marco normativo chileno en términos generales</h3>
 <p>Este apunte no entrega interpretación jurídica; enumera normas de referencia al 07-12-2026 para consultar a las áreas legales y de cumplimiento. La CMF es la Comisión para el Mercado Financiero; NCG significa norma de carácter general y RAN, Recopilación Actualizada de Normas. La NCG 538 no regula agentes de IA: se cita solo como ejemplo de autenticación y registro.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w08-10">
@@ -723,7 +725,7 @@
 
 <div class="view-switch" role="group" aria-label="Vista del glosario" data-nosnippet data-tts-skip="true">
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
-  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (16)</button>
+  <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (17)</button>
 </div>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w08-11" data-glossary-table>
   <table style="--label-2:&#39;Definición&#39;;">
@@ -746,6 +748,7 @@
       <tr id="glosario-14-asi01-agent-goal-hijack"><th scope="row">ASI01 Agent Goal Hijack</th><td>Primer riesgo del Top 10 for Agentic Applications for 2026 de OWASP: desvío del objetivo del agente por instrucciones ajenas a las del operador</td></tr>
       <tr id="glosario-15-agente-rebelde"><th scope="row">agente rebelde</th><td>Agente que se desvía de su función prevista y actúa fuera de lo autorizado (ASI10 Rogue Agents de OWASP)</td></tr>
       <tr id="glosario-16-revocacion"><th scope="row">revocación</th><td>Acción de quitar a un agente un permiso o credencial ya entregado, por ejemplo invalidando una clave, para que deje de poder usarlo</td></tr>
+      <tr id="glosario-17-minima-agencia-least-agency"><th scope="row">Mínima agencia (least agency)</th><td>Limitar las decisiones, herramientas y acciones autónomas del agente a lo necesario para su tarea.</td></tr>
     </tbody>
   </table>
 </div>
@@ -756,11 +759,11 @@
   </button>
   <div class="flashcard-controls">
     <button type="button" class="btn-secondary" data-fc-prev>Anterior</button>
-    <span data-fc-counter role="status" aria-live="polite">1 de 16</span>
+    <span data-fc-counter role="status" aria-live="polite">1 de 17</span>
     <button type="button" class="btn-secondary" data-fc-next>Siguiente</button>
     <label class="self-check"><input type="checkbox" data-fc-known><span>Lo domino</span></label>
   </div>
-  <script type="application/json" data-flashcards-data>[{"term":"agente autónomo","definition":"Programa que sigue trabajando por su cuenta, con acceso a archivos, cuentas y herramientas, sin que tú lo supervises en cada paso"},{"term":"OpenClaw","definition":"Gateway autoalojado y de código abierto (licencia MIT) que conecta aplicaciones de mensajería con un agente de IA; no es un modelo, es la estructura que lo conecta con archivos, cuentas y herramientas"},{"term":"Gateway","definition":"Proceso de OpenClaw que corre en un equipo (host), recibe los mensajes y coordina al agente; hay un Gateway por host"},{"term":"nodo","definition":"Dispositivo (macOS, iOS, Android o sin pantalla) que se conecta al Gateway declarando el rol node"},{"term":"skill","definition":"Paquete de instrucciones y archivos que amplía lo que sabe hacer el agente; se instala desde ClawHub con openclaw skills install"},{"term":"ClawHub","definition":"Registro público de skills de OpenClaw; muestra auditorías con hallazgos de Info a Critical, que son señales de seguridad y no una garantía"},{"term":"exec","definition":"Herramienta de OpenClaw que ejecuta comandos en el equipo; por defecto corre en el host con security=full y ask=off, es decir, sin aprobación"},{"term":"aprobación de ejecución","definition":"Confirmación que se pide antes de ejecutar un comando; reduce la ejecución accidental, pero no es una frontera de seguridad"},{"term":"sandbox","definition":"Entorno aislado que limita lo que puede tocar un comando; en OpenClaw viene apagado por defecto y el proceso Gateway siempre queda en el host"},{"term":"límite de confianza","definition":"Frontera dentro de la cual todos los usuarios se tratan como de confianza; OpenClaw define uno por Gateway (\"One trust boundary per gateway\")"},{"term":"cadena de suministro","definition":"Conjunto de componentes de terceros que instalas o usas, como las skills; si uno viene comprometido, el daño llega a tu agente"},{"term":"envenenamiento de memoria","definition":"Inserción de contenido falso o malicioso en la memoria o el contexto del agente para que actúe distinto en usos posteriores (ASI06 de OWASP)"},{"term":"falla en cascada","definition":"Error único (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) que se propaga entre agentes y se amplifica (ASI08)"},{"term":"ASI01 Agent Goal Hijack","definition":"Primer riesgo del Top 10 for Agentic Applications for 2026 de OWASP: desvío del objetivo del agente por instrucciones ajenas a las del operador"},{"term":"agente rebelde","definition":"Agente que se desvía de su función prevista y actúa fuera de lo autorizado (ASI10 Rogue Agents de OWASP)"},{"term":"revocación","definition":"Acción de quitar a un agente un permiso o credencial ya entregado, por ejemplo invalidando una clave, para que deje de poder usarlo"}]</script>
+  <script type="application/json" data-flashcards-data>[{"term":"agente autónomo","definition":"Programa que sigue trabajando por su cuenta, con acceso a archivos, cuentas y herramientas, sin que tú lo supervises en cada paso"},{"term":"OpenClaw","definition":"Gateway autoalojado y de código abierto (licencia MIT) que conecta aplicaciones de mensajería con un agente de IA; no es un modelo, es la estructura que lo conecta con archivos, cuentas y herramientas"},{"term":"Gateway","definition":"Proceso de OpenClaw que corre en un equipo (host), recibe los mensajes y coordina al agente; hay un Gateway por host"},{"term":"nodo","definition":"Dispositivo (macOS, iOS, Android o sin pantalla) que se conecta al Gateway declarando el rol node"},{"term":"skill","definition":"Paquete de instrucciones y archivos que amplía lo que sabe hacer el agente; se instala desde ClawHub con openclaw skills install"},{"term":"ClawHub","definition":"Registro público de skills de OpenClaw; muestra auditorías con hallazgos de Info a Critical, que son señales de seguridad y no una garantía"},{"term":"exec","definition":"Herramienta de OpenClaw que ejecuta comandos en el equipo; por defecto corre en el host con security=full y ask=off, es decir, sin aprobación"},{"term":"aprobación de ejecución","definition":"Confirmación que se pide antes de ejecutar un comando; reduce la ejecución accidental, pero no es una frontera de seguridad"},{"term":"sandbox","definition":"Entorno aislado que limita lo que puede tocar un comando; en OpenClaw viene apagado por defecto y el proceso Gateway siempre queda en el host"},{"term":"límite de confianza","definition":"Frontera dentro de la cual todos los usuarios se tratan como de confianza; OpenClaw define uno por Gateway (\"One trust boundary per gateway\")"},{"term":"cadena de suministro","definition":"Conjunto de componentes de terceros que instalas o usas, como las skills; si uno viene comprometido, el daño llega a tu agente"},{"term":"envenenamiento de memoria","definition":"Inserción de contenido falso o malicioso en la memoria o el contexto del agente para que actúe distinto en usos posteriores (ASI06 de OWASP)"},{"term":"falla en cascada","definition":"Error único (alucinación, entrada maliciosa, herramienta corrompida o memoria envenenada) que se propaga entre agentes y se amplifica (ASI08)"},{"term":"ASI01 Agent Goal Hijack","definition":"Primer riesgo del Top 10 for Agentic Applications for 2026 de OWASP: desvío del objetivo del agente por instrucciones ajenas a las del operador"},{"term":"agente rebelde","definition":"Agente que se desvía de su función prevista y actúa fuera de lo autorizado (ASI10 Rogue Agents de OWASP)"},{"term":"revocación","definition":"Acción de quitar a un agente un permiso o credencial ya entregado, por ejemplo invalidando una clave, para que deje de poder usarlo"},{"term":"Mínima agencia (least agency)","definition":"Limitar las decisiones, herramientas y acciones autónomas del agente a lo necesario para su tarea."}]</script>
 </div>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-10" data-tts-state="idle">
@@ -1007,11 +1010,14 @@
     </div>
   </details>
   <details class="bib-group">
-    <summary>Marcos de seguridad <span class="bib-count">(2)</span></summary>
+    <summary>Marcos de seguridad <span class="bib-count">(5)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
   <li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP. OWASP GenAI LLM Top 10 2026. Inglés.</a><p>Riesgos de modelos de lenguaje, incluidos Prompt Injection y Excessive Agency.</p></li>
   <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST. AI Risk Management Framework. Inglés.</a><p>Marco voluntario de gestión de riesgos de IA y su estado de revisión.</p></li>
+  <li><a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.</a><p>Informe final de octubre de 2026 con 12 prácticas no vinculantes.</p></li>
+  <li><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft. AI Agents for Beginners. Inglés.</a><p>Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.</p></li>
+  <li><a href="https://gandalf.lakera.ai/">Lakera. Gandalf. Inglés.</a><p>Recurso educativo sobre protección de instrucciones en aplicaciones de IA.</p></li>
       </ul>
     </div>
   </details>

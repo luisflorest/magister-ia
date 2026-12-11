@@ -425,6 +425,7 @@ El 08-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 :::
 
 :::fuentes AGENTES, TEMAS Y EVALUACIÓN
+- Microsoft. AI Agents for Beginners. Inglés. | Lecciones prácticas sobre diseño, herramientas y evaluación de agentes. | https://github.com/microsoft/ai-agents-for-beginners
 - Microsoft Learn. Introducción a Copilot Studio y guía de la nueva experiencia. Inglés. | Componentes de la plataforma y diferencias de creación según el motor. | https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio | https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot
 - Microsoft Learn. Desencadenadores, temas de sistema y herramientas. Inglés. | Cuándo parte un tema, cómo se resuelven casos sin cobertura y cómo se expone una herramienta. | https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers | https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics | https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
 - Microsoft Learn. Pruebas y evaluación. Inglés. | Mapa de actividad, criterios por tipo de evaluación y resultados. | https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity | https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview | https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results

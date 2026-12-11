@@ -357,7 +357,7 @@ Antes de la sesión de la semana 20 verifica: el prototipo está congelado (vers
 | Minimización de datos | Principio de la Ley 21.719 (art. 3° letra b): tratar solo datos necesarios para fines específicos, explícitos y lícitos. |
 | Evaluación de impacto | Obligación (Ley 21.719 art. 14 quater) de analizar riesgos para derechos y libertades cuando el tratamiento entraña alto riesgo. |
 | Decisión automatizada | Tratamiento que produce efectos jurídicos o afecta significativamente sin intervención humana; Ley 21.719 art. 8° bis exige salvaguardas. |
-| Ficha pre-FUID | Documento que presenta el proyecto como demanda de ingreso (FUID = Ficha Única de Ingreso de Demanda); campos ilustrativos: nombre, problema, público, solución, datos, riesgos, controles, evidencia, métricas, responsable, límites. |
+| Ficha pre-FUID | Artefacto de gobierno interno previo a la ficha formal FUID/FDT. Describe el caso de uso, los datos, los riesgos y los controles. Los campos del curso son ilustrativos y se contrastan con la plantilla del área. |
 | Versión congelada | Copia exportada del prototipo (solución o colección de componentes) que no cambia mientras se ejecuta el conjunto de prueba completo. |
 | Evidencia | Captura, traza, snapshot o matriz que acredita el resultado observado de un caso; solo datos ficticios en el portafolio. |
 
@@ -441,6 +441,10 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Diario Oficial. Ley 21.855 (23-11-2026): modifica vigencia Ley 21.719 a 15-10-2027. Español. | PDF oficial. | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf
 - Biblioteca del Congreso Nacional. Ley 21.663 (Ley Marco Ciberseguridad, D.O. 08-04-2024): alerta 3 h, actualización 24 h, plan 7 días, informe final 15 días, banca servicio esencial, multas OIV 40.000 unidades tributarias mensuales, art. 26 prevalencia sectorial CMF. Español. | Texto oficial. | https://www.bcn.cl/leychile/navegar?idNorma=1202434
 - CMF. RAN (Recopilación Actualizada de Normas): normativa bancaria transversal. Español. | Norma CMF específica de IA: sin verificar (no se encontró el 09-12-2026); números de capítulo sin verificar. | https://www.cmfchile.cl/portal/normativa/624/w4-propertyvalue-49163.html
+:::
+
+:::fuentes Lecturas complementarias
+- Parlance Labs. AI Evals for Engineers & PMs. Inglés. | Curso sobre diseño de evaluaciones, análisis de errores y seguimiento de calidad. | https://maven.com/parlance-labs/evals
 :::
 
 :::fuentes ALCANCE DE LA VERIFICACIÓN

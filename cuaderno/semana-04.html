@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="estilos.css">
   <script src="cuaderno.js" defer></script>
   <script src="labs/bloque-1.js" defer></script>
+  <script src="labs/s10-json.js" defer></script>
+  <script src="labs/s10-http.js" defer></script>
 </head>
 <body data-page="semana" data-week="04" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -152,6 +154,8 @@
     <li><a href="#sim-roi-title">Calculadora de ahorro neto</a></li>
     <li><a href="#sim-flow-title">Constructor de fichas</a></li>
     <li><a href="#sim-exam-title">Simulador de examen oral</a></li>
+    <li><a href="#sim-json-title">Explorador de JSON</a></li>
+    <li><a href="#sim-http-title">Lector de peticiones HTTP</a></li>
   </ul>
 </nav>
 <p>Esta semana baja lo aprendido a las herramientas de oficina que usas todos los días: el correo, los documentos, las planillas y las reuniones. La bitácora la marca como una semana a la mitad: una parte del tiempo se usa para aplicar lo aprendido en Copilot y en Gemini, y el resto para reforzar la semana 2 y preparar el examen del bloque 1.</p>
@@ -683,6 +687,86 @@
 <h3 id="capitulo-9-3">9.3 Marco chileno, en términos generales</h3>
 <p>Este apunte no entrega interpretación jurídica; solo señala el marco para que sepas cuándo preguntar. La Ley 21.719 regula la protección de datos personales. La Ley 21.855, publicada en el Diario Oficial el 23-11-2026, postergó su entrada en vigencia al 15-10-2027 y, según la información revisada, no cambió lo sustantivo de la Ley 21.719. Hasta esa fecha, la práctica correcta es la misma: minimizar los datos personales que entregas a un asistente y no usar datos reales de clientes para practicar. En la semana 3 viste cómo clasificar los datos; esa clasificación y la política del banco siguen siendo tu guía.</p>
 <p>Por último, un criterio de oficio: la herramienta no responde por ti. Quien circula un resumen, una minuta o una cifra es responsable de su contenido, aunque lo haya redactado un asistente.</p>
+<h3 id="capitulo-9-4">9.4 Cápsula puente de 60 minutos antes de la semana 5</h3>
+<p>Practica con una solicitud ficticia. Define su estructura con JSON (JavaScript Object Notation) Schema. Luego usa el protocolo HTTP (Hypertext Transfer Protocol) para enviar una petición a una interfaz de programación de aplicaciones o API (Application Programming Interface) que siga el estilo REST (Representational State Transfer). Al terminar, conserva el contrato de datos, el resultado de la petición y el cambio versionado.</p>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-10">
+  <table style="--label-2:&#39;Tema&#39;;--label-3:&#39;Práctica&#39;;">
+    <caption id="tbl-w04-10">Tabla 10. Práctica puente</caption>
+    <thead><tr><th scope="col">Tiempo</th><th scope="col">Tema</th><th scope="col">Práctica</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">20 min</th><td>JSON Schema</td><td>En el Explorador de JSON, ubica los campos de una solicitud. Define un esquema con type, properties y required. Comprueba un ejemplo válido y otro sin un campo obligatorio.</td></tr>
+      <tr><th scope="row">15 min</th><td>HTTP y REST</td><td>En el Lector de peticiones, identifica método, ruta, encabezados y cuerpo. En una API REST, usa GET para leer un recurso y POST para solicitar su creación. Interpreta el código de respuesta.</td></tr>
+      <tr><th scope="row">10 min</th><td>Variables de entorno</td><td>Define una variable de prueba en PowerShell con $env:API_BASE_URL y léela desde la sesión. Si usas un archivo .env local, exclúyelo con .gitignore. Usa valores ficticios.</td></tr>
+      <tr><th scope="row">15 min</th><td>Git básico</td><td>En una carpeta de práctica, usa git init si aún no es un repositorio. Revisa git status y git diff. Prepara el esquema y su ejemplo con git add, revisa git diff --staged y registra el cambio local con git commit.</td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="json-explorer" aria-labelledby="sim-json-title" style="min-width:0;">
+  <span class="lab-kicker">Laboratorio interactivo · Explorador de JSON</span>
+  <h3 id="sim-json-title">Lee un JSON, navega su árbol y encuentra la ruta de cada dato</h3>
+  <p class="lab-prompt">Caso ficticio: el pedido de una clienta de un banco ficticio. Edita el JSON, mira si es válido, recorre el árbol y escribe rutas como cliente.contacto.correo o productos[0].nombre. Al final, completa el mini-desafío de mapeo: la ruta de cuatro campos de destino. Usa estas herramientas solo en tu computador personal, con datos ficticios.</p>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="json-input" style="display:block; font-weight:650;">JSON del pedido (editable)</label>
+    <textarea id="json-input" data-json-input rows="14" spellcheck="false" maxlength="6000" aria-describedby="json-validity" style="display:block; box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); font-size:0.85rem; resize:vertical; overflow-wrap:anywhere;"></textarea>
+    <p id="json-validity" data-json-validity style="margin:0.5rem 0 0; padding:0.6rem 0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-weight:650; color:var(--ink-primary);"></p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-start:0.6rem;">
+      <button type="button" class="btn-secondary" data-json-example="coma">Cargar ejemplo con error: coma final</button>
+      <button type="button" class="btn-secondary" data-json-example="comillas">Cargar ejemplo con error: comillas simples</button>
+      <button type="button" class="btn-secondary" data-json-example="llave">Cargar ejemplo con error: falta una llave</button>
+      <button type="button" class="btn-secondary" data-json-example="valido">Restaurar el pedido válido</button>
+    </div>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Árbol del JSON</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Cada línea indica la clave, su tipo (string, number, boolean, null, objeto o lista) y su valor. Pulsa una línea para usar su ruta.</p>
+  <ul data-json-tree style="list-style:none; margin:0 0 1rem; padding:0.5rem; min-width:0; max-height:22rem; overflow:auto; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);"></ul>
+
+  <h4 style="margin:0 0 0.5rem;">Buscar por ruta</h4>
+  <div style="min-width:0; margin-block-end:1rem;">
+    <label for="json-path" style="display:block; font-weight:650;">Ruta</label>
+    <p id="json-path-hint" style="margin:0.15rem 0 0.35rem; font-size:0.85rem; color:var(--ink-secondary); overflow-wrap:anywhere;">Claves separadas por punto e índices de lista entre corchetes, desde 0. Ejemplo: productos[0].nombre</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; min-width:0;">
+      <input type="text" id="json-path" data-json-path maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="json-path-hint json-path-result" style="flex:1 1 14rem; box-sizing:border-box; min-width:0; min-block-size:2.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font-family:var(--font-mono); overflow-wrap:anywhere;">
+      <button type="button" class="btn-primary" data-json-path-btn>Buscar</button>
+    </div>
+    <p id="json-path-result" data-json-path-result style="margin:0.5rem 0 0; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono);"></p>
+  </div>
+
+  <h4 style="margin:0 0 0.5rem;">Mini-desafío de mapeo</h4>
+  <p style="margin:0 0 0.5rem; overflow-wrap:anywhere;">Escribe la ruta que entrega el dato que necesita cada campo de destino. Las rutas se validan contra el pedido de ejemplo original, aunque hayas editado el JSON de arriba.</p>
+  <div data-json-map style="display:grid; gap:0.75rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:0.75rem;"></div>
+  <p data-json-map-score style="margin:0 0 0.75rem; min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-weight:700;"></p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-json-map-check>Revisar mapeo</button>
+    <button type="button" class="btn-primary" data-json-copy>Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-json-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-json-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo (copiable)</summary>
+    <pre data-json-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="http-explainer" aria-labelledby="sim-http-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Lector de peticiones y respuestas HTTP (Cap. 9.4)</span>
+  <h3 id="sim-http-title">Interpreta peticiones, códigos de estado y qué hacer después</h3>
+  <p class="lab-prompt">Revisa los ocho escenarios ficticios (en algunos hay dos intentos seguidos) del Banco Austral Ficticio (API de prueba <code>api.ejemplo.test</code>). Para cada uno, interpreta qué hizo la petición, qué significa el código de respuesta y qué corresponde hacer a continuación. Además, uno de los escenarios expone una clave de API en la URL como mala práctica: encuéntrala y márcala.</p>
+  <p data-http-notice role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios; no envía nada a internet.</p>
+  <div data-http-scenarios style="display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;"></div>
+  <p data-http-score style="margin:0 0 0.75rem; padding:0.75rem; min-width:0; overflow-wrap:anywhere; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-weight:700; color:var(--ink-primary);"></p>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-block-end:1rem;">
+    <button type="button" class="btn-primary" data-http-check style="max-width:100%; white-space:normal;">Revisar respuestas</button>
+    <button type="button" class="btn-secondary" data-http-reset style="max-width:100%; white-space:normal;">Reiniciar respuestas</button>
+    <button type="button" class="btn-primary" data-http-copy style="max-width:100%; white-space:normal;">Copiar resultado en Markdown</button>
+  </div>
+  <p class="lab-feedback" data-http-feedback role="status" aria-live="polite" style="min-width:0; overflow-wrap:anywhere;"></p>
+  <details data-http-details style="margin-block-start:1rem; min-width:0; padding:0.75rem; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+    <summary style="cursor:pointer; font-weight:650;">Ver resultado completo en Markdown</summary>
+    <pre data-http-trace tabindex="0" aria-label="Resultado del laboratorio en Markdown" style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+  </details>
+</section>
 <div class="chapter-footer" data-nosnippet data-tts-skip="true">
   <button type="button" class="chapter-listen-btn" data-tts-section="capitulo-9" data-tts-state="idle">
     <span class="tts-icon" aria-hidden="true"></span>
@@ -701,9 +785,9 @@
   <button type="button" class="switch-btn" data-glossary-mode="table" aria-pressed="true">Tabla</button>
   <button type="button" class="switch-btn" data-glossary-mode="cards" aria-pressed="false">Flashcards (18)</button>
 </div>
-<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-10" data-glossary-table>
+<div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w04-11" data-glossary-table>
   <table style="--label-2:&#39;Definición breve&#39;;">
-    <caption id="tbl-w04-10">Tabla 10. Glosario</caption>
+    <caption id="tbl-w04-11">Tabla 11. Glosario</caption>
     <thead><tr><th scope="col">Término</th><th scope="col">Definición breve</th></tr></thead>
     <tbody>
       <tr id="glosario-1-copilot-chat-basic"><th scope="row">Copilot Chat (Basic)</th><td>Chat corporativo de Microsoft basado en la web y en lo que el usuario sube o tiene abierto en Outlook y Teams</td></tr>

@@ -16,6 +16,7 @@ heroArt:
   alt: "El cuaderno en Python busca fragmentos de normativa pública, entrega la evidencia a Claude y devuelve una respuesta con citas que se revisan contra el documento original."
 labScripts:
   - labs/engine.js
+  - labs/pyodide-lab.js
 bibliography:
   source: "Fuentes oficiales y corpus de Ley Chile · Verificación del 08-12-2026"
   routeTitle: "Ruta mínima de la semana (unas 2 horas)"
@@ -49,6 +50,7 @@ La generación aumentada por recuperación (RAG, retrieval-augmented generation)
 :::salto anchor="sim-rag-vs-contexto-title" label="Elige entre contexto completo, RAG y grafo"
 :::salto anchor="sim-riesgos-rag-title" label="Mapa de riesgos de un RAG"
 :::salto anchor="sim-metricas-rag-title" label="Laboratorio de métricas de un RAG"
+:::salto anchor="sim-py-bm25-title" label="Recuperación BM25 en Python"
 
 # 1. Cómo usar este apunte
 
@@ -193,6 +195,8 @@ Un *grafo de conocimiento* registra relaciones entre entidades, como las normas 
 
 Al partir por páginas, un fragmento puede comenzar con una excepción y perder el nombre del sujeto al que aplica. La recuperación contextual agrega al texto un breve contexto sobre su lugar en el documento antes de indexarlo. Puedes probar una versión sencilla incorporando el título de la ley y el artículo confirmado cuando lo tengas. El artículo de Anthropic reportó una tasa de fallo entre los primeros veinte resultados de 5,7 % en su base, 3,7 % con embeddings contextuales, 2,9 % al combinar con BM25 (*Best Matching 25*, un método de búsqueda por términos) contextual y 1,9 % con un reordenamiento adicional. Son reducciones relativas de 35 %, 49 % y 67 %, respectivamente, en ese experimento.
 
+En un corpus bancario, una búsqueda híbrida combina candidatos de BM25 para coincidencias exactas, como un código de circular, con candidatos del índice vectorial para encontrar paráfrasis. Fusiona las listas y usa un reordenamiento (*reranking*) que vuelva a puntuar los candidatos según la pregunta antes de enviar los mejores pasajes al modelo.
+
 El cuaderno de ejemplos de Anthropic (*Cookbook*) usó 248 consultas y midió el acierto entre los primeros diez resultados, llamado `Pass@10`. Las cuatro configuraciones obtuvieron 87,15 % en la base, 92,34 % con embeddings contextuales, 93,21 % en híbrido y 95,26 % con reordenamiento. A partir de las tasas publicadas, el fallo pasa de 12,85 % a 4,74 %, una reducción relativa de 63,1 %. El texto del cuaderno declara 47 % menos fallos y ambas cifras difieren. Conserva las cuatro tasas cuando cites el ejemplo. Los porcentajes del artículo y del cuaderno corresponden a experimentos y cortes distintos. Tu práctica con cinco preguntas medirá sus propios resultados.
 
 Anthropic carece de un modelo propio de embeddings. Su guía usa Voyage AI (sigla de *artificial intelligence*, inteligencia artificial) by MongoDB como ejemplo. `voyage-4` admite 32.000 tokens de entrada y produce normalmente vectores de 1.024 dimensiones. El modelo especializado `voyage-law-2` admite 16.000 tokens y produce 1.024 dimensiones. Prueba primero si la mejora justifica enviar el corpus a otro servicio. Los límites de Voyage sin un medio de pago registrado están sin dato verificado. Para guardar vectores localmente puedes evaluar Chroma, cuyo cliente persistente guarda el índice en disco, o FAISS (*Facebook AI Similarity Search*), una biblioteca de búsqueda de vectores. Hay paquetes de FAISS de la versión 1.16.1 publicados para Windows de 64 bits, en las arquitecturas x86-64 y ARM64. Vuelve a crear el índice al cambiar de modelo de embeddings para que todos los vectores sean comparables.
@@ -263,6 +267,8 @@ key=lambda item: (-item[0], item[1]))
 def buscar(pregunta, k=6): return [f for puntos, _, f in ordenar(palabras(pregunta))[:k] if puntos > 0]
 ```
 
+:::lab id="py-bm25" label="Recuperación BM25 en Python con citas y abstención"
+
 ## 5.3 Entregar evidencia a Claude y leer la cita
 
 Claude acepta bloques `document` con texto plano, PDF o contenido personalizado. Devuelve respectivamente ubicaciones por caracteres, páginas o bloques. En una cita de PDF `start_page_number` empieza en 1 y `end_page_number` es exclusivo. Eso significa que un intervalo de 6 a 7 corresponde solo a la página 6. Las citas se habilitan de manera uniforme para los documentos de una solicitud. El campo `context` permite aportar contexto a un documento y queda fuera del texto que Claude puede citar. Para fragmentos que ya tienes en Python, la alternativa es `search_result`, que lleva un `source`, un `title` y sus bloques de texto en `content`. La cita `search_result_location` devuelve el fragmento citado, el `source` y los índices de sus bloques. Puedes seguir el índice hasta el PDF local con los metadatos del cuaderno.
@@ -291,6 +297,8 @@ def salida(mensaje): return "\n".join(b.text for b in mensaje.content if b.type 
 ## 6.1 Dónde van los datos y qué se conserva
 
 En la ruta de esta semana, los PDF quedan en tu computador y el recuperador local envía a Claude los fragmentos seleccionados junto con la pregunta. Dibuja esa ruta en la bitácora y marca qué sale del dispositivo. Agregar embeddings externos implica un envío adicional de texto, y usar un evaluador de modelo puede volver a enviar preguntas, citas y respuestas. Define desde el diseño qué tipos de documentos pueden entrar. Para el cuaderno, usa solo los dos textos de normativa pública. Mantén las claves en variables de entorno y los resultados con la fecha y procedencia de la norma.
+
+Con documentos internos, aplica listas de control de acceso (ACL) por área y rol desde el recuperador. Filtra ambas búsquedas con la identidad autenticada antes de que los candidatos lleguen al reordenamiento o al modelo. Verifica también el acceso al abrir la cita. Si la evidencia autorizada no basta, abstente y señala qué falta. Para cada afirmación material, entrega una cita verificable a la versión, el artículo o la página de la fuente.
 
 La retención estándar de entradas y salidas de la API comercial indica borrado dentro de 30 días desde la recepción o generación, sujeto a sus excepciones y al contrato aplicable. Batch retiene datos 29 días. Files conserva archivos hasta el borrado o vencimiento configurado, y Code Execution puede conservar los datos del contenedor hasta 30 días. Los términos comerciales restringen el entrenamiento con contenido de clientes y la política describe excepciones como la retroalimentación, los reportes de errores o el consentimiento expreso. Los casos marcados por infracción pueden retener entradas y salidas hasta dos años y puntajes de clasificación de seguridad hasta siete años. Para evaluar el flujo de datos, revisa la política de retención y las excepciones de la función que usas.
 
@@ -398,6 +406,12 @@ Un modelo puede actuar como juez de una respuesta y entregar una razón. El estu
 
 :::pista Si una respuesta trae buena redacción pero cambia la regla de 24 a 72 horas, vuelve al art. 9° y revisa qué condición vio el modelo. El acierto de página mide recuperación. La pauta humana comprueba el plazo y su supuesto. Haz las dos verificaciones por separado.
 
+## 7.5 Observabilidad y costo por consulta
+
+Vincula recuperación, reordenamiento y generación con el mismo identificador de traza. Registra tiempos por etapa, modelo, tokens, errores, abstenciones y referencias autorizadas que se recuperaron. Instrumenta las trazas con OpenTelemetry o revísalas en Langfuse, según el entorno autorizado. Mantén los textos sensibles fuera de la telemetría.
+
+Para gestionar el gasto (FinOps), suma por consulta la recuperación, los embeddings de la pregunta, el reordenamiento y la generación cuando sean cobrados. Incluye los reintentos, registra por separado la indexación del corpus y mide costo y latencia junto con calidad de citas y tasa de abstención.
+
 # 8. El entregable: cuaderno de normativa pública y evaluación
 
 ## 8.1 Ordenar el cuaderno para que se pueda repetir
@@ -466,8 +480,8 @@ En Empresa II (segundo tramo del bloque) estudiarás Copilot Studio, donde el pr
 | Generación aumentada por recuperación (RAG) | Método que busca pasajes pertinentes y se los entrega al modelo como evidencia |
 | Embedding | Representación numérica que permite comparar textos por cercanía de significado |
 | Índice vectorial | Estructura para almacenar y buscar embeddings |
-| Búsqueda híbrida | Combinación de recuperación por términos y por cercanía semántica |
-| Reordenamiento | Nueva puntuación aplicada a una lista de candidatos de búsqueda |
+| Búsqueda híbrida (hybrid search) | Combina recuperación por términos, como BM25, y por cercanía semántica en un índice vectorial |
+| Reordenamiento (reranking) | Nueva puntuación de los candidatos recuperados para ordenarlos según su pertinencia para la pregunta |
 | Trazabilidad | Posibilidad de reconstruir la relación entre respuesta, fragmento y documento original |
 | Recall@k | Fracción de evidencia relevante que aparece entre los primeros resultados |
 | Rango recíproco medio (MRR) | Promedio del inverso de la posición del primer acierto |
@@ -544,6 +558,14 @@ Las fuentes técnicas y normativas se revisaron el 08-12-2026. Para los videos, 
 - Ley Chile – Biblioteca del Congreso Nacional. Ley 21.663 y Ley 21.719. Español. | Copias consolidadas cotejadas, obtenidas el 08-12-2026. Archivos y páginas en las secciones 5.2 y 7.2.
 - Ley Chile – Biblioteca del Congreso Nacional. Ley 21.855 y condiciones de la interfaz de Ley Chile. Español. | Vigencia, cuota, atribución, restricciones de entrenamiento y trazabilidad. | https://www.bcn.cl/leychile/navegar?idNorma=1230520 | https://www.bcn.cl/leychile/api/condiciones-de-uso | https://www.bcn.cl/leychile/api/docs
 - Google. Preguntas frecuentes de Colab. Inglés. | Disponibilidad, duración y tratamiento de datos de funciones generativas. | https://research.google.com/colaboratory/faq.html
+:::
+
+:::fuentes Lecturas complementarias
+- Microsoft. AI Agents for Beginners. Inglés. | Lecciones prácticas sobre diseño, herramientas y evaluación de agentes. | https://github.com/microsoft/ai-agents-for-beginners
+- Hugging Face. AI Agents Course. Inglés. | Curso práctico sobre herramientas, agentes y recuperación de información. | https://huggingface.co/learn/agents-course
+- Huyen, Chip. AI Engineering. Inglés. | Material complementario del libro sobre diseño y evaluación de aplicaciones con modelos fundacionales. | https://github.com/chiphuyen/aie-book
+- OpenTelemetry. Convenciones de atributos para IA generativa. Inglés. | Campos de telemetría para identificar modelos y medir uso. | https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/
+- Langfuse. Token & Cost Tracking. Inglés. | Consumo y costo por generación. | https://langfuse.com/docs/observability/features/token-and-cost-tracking
 :::
 
 :::fuentes MÉTRICAS Y EVALUACIÓN

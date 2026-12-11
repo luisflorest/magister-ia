@@ -337,7 +337,9 @@ Tabla 10. Herramientas de n8n para manejar errores
 
 Reintentar tiene límites. Según [la guía sobre límites de tasa](https://docs.n8n.io/integrations/builtin/handle-rate-limits), Retry On Fail admite como máximo cinco intentos y hasta 5.000 milisegundos entre ellos, y el nodo HTTP Request no respeta de forma automática el encabezado [Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) que viste en la semana 10. Para esperas más largas, la documentación propone combinar Loop Over Items con Wait. Una propuesta de cambio (pull request) para subir esos límites a 1.000 intentos y 10 horas, la [número 39667](https://github.com/n8n-io/n8n/pull/39667), aparece cerrada sin fusionar al 07-12-2026, así que no cuentes con ella.
 
-Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)): antes de volver a escribir, comprueba si el primer intento alcanzó a guardar el registro.
+Para fallas transitorias repetidas, usa espera exponencial con variación aleatoria (*backoff* con *jitter*). Aumenta el intervalo con cada intento hasta un tope y elige una espera aleatoria dentro de ese rango para que las ejecuciones no reintenten al mismo tiempo. Si el servidor indica `Retry-After`, respeta ese mínimo. En n8n puedes calcular la espera y aplicarla con Wait en una rama de reintentos acotada.
+
+Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)): reutiliza el identificador del evento como clave y comprueba si el primer intento alcanzó a guardar el registro. Usa un destino que impida crear dos registros con la misma clave.
 
 :::figure file="errores-n8n" alt="El nodo puede reintentar y tiene una salida normal y otra de error. La rama de error pasa por Stop and Error, y un flujo separado empieza con Error Trigger y envía un aviso." caption="Puedes reintentar el nodo y, si la ejecución termina en fallo, hacer que un flujo de errores configurado envíe un aviso."
 
@@ -360,6 +362,8 @@ Todo flujo del programa tiene al menos: reintento en los nodos que llaman a APIs
 :::
 
 El orden importa. Primero valida lo que llega: un If, o un Stop and Error si falta un dato obligatorio. Después protege las llamadas externas con Retry On Fail. Los ítems que aun así fallan salen por Continue (using error output), para registrarlos sin frenar a los demás. Y por encima de todo, un flujo de errores que te avise, recordando que solo corre en producción.
+
+Si se agotan los intentos o queda incierto si se guardó el registro, deja el caso pendiente de revisión humana (*human-in-the-loop*). Entrega el identificador del evento, el último error y el resultado de la verificación en destino. La persona responsable decide si corrige, reanuda con el mismo identificador o cierra el caso.
 
 :::nota
 Caso ficticio: en el Banco Andino (ficticio) llega una carga de 40 solicitudes. Dos vienen sin monto: reintentar no las arregla, así que el If las desvía a una rama que las registra aparte. En tres, la planilla de prueba responde 503: son fallas pasajeras, y el nodo reintenta hasta tres veces con 2.000 milisegundos entre intentos. Si persisten, salen por la salida de error y el flujo de errores avisa a la analista.

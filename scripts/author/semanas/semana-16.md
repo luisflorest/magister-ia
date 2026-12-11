@@ -333,6 +333,12 @@ Contradicciones documentadas: DLP y guardado (impide guardar vs. guarda como *Su
 
 
 
+## 4.8 Prácticas del Financial Stability Board (FSB) para una acción bancaria
+
+El informe final del FSB, publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 pide supervisión humana proporcional a la materialidad, el riesgo y la autonomía. En el registro de reclamos, muestra el cambio y exige confirmación de quien puede autorizarlo. La práctica 11 aborda riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). Acuerda un mecanismo de detención de emergencia (kill switch) que bloquee nuevas acciones, cancele ejecuciones pendientes y permita revocar la conexión. La práctica 12 aborda terceros. Identifica quién opera cada conector y cómo se recupera la operación si falla. [Informe final del FSB](https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/).
+
+Aplica mínima agencia (*least agency*): limita el flujo a crear el registro en la lista prevista. Si el agente actúa con una conexión fija, usa una identidad propia por agente, con permisos acotados y revocables. Para la trazabilidad, vincula el identificador de ejecución, la identidad de la conexión, la confirmación y el resultado. Guarda solo la evidencia necesaria.
+
 # 5. Seguridad de agentes con acciones y costos
 
 Este capítulo cubre la seguridad de un agente que ejecuta acciones: inyección de prompts (directa e indirecta), protecciones integradas y proveedor externo, mínimo privilegio con confirmación y límites de datos, y la estimación de costos en **Copilot Credits** usando el ejemplo de reclamos (marcando qué es estimación). El caso de práctica usa datos ficticios en un entorno autorizado por TI de **Banco Andino**.
@@ -369,6 +375,12 @@ En estándar, las herramientas permiten elegir credenciales de quien las usa o d
 :::aviso ESQUEMA
 Para registrar el reclamo de práctica: fija la lista y la operación permitida, valida los campos requeridos en el flujo, muestra el resumen y espera confirmación. Conserva solo motivo, descripción y los datos ficticios previstos. Devuelve estado y folio. Comprueba en SharePoint los permisos efectivos de la conexión que escribe. La confirmación acredita intención y la autorización limita el efecto.
 :::
+
+Para el registro de reclamos, revisa tres riesgos que identifica la Open Worldwide Application Security Project (OWASP) en el [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
+
+- **ASI01 Agent Goal Hijack.** Trata el relato del reclamo como dato. Valida la operación y el destino en el flujo antes de escribir.
+- **ASI03 Identity and Privilege Abuse.** Comprueba el permiso efectivo de la conexión sobre la lista y vincula la autorización con la solicitud.
+- **ASI09 Human-Agent Trust Exploitation.** En la confirmación, muestra la acción, el destino y los campos. Entrega el folio solo si la escritura fue exitosa.
 
 ## 5.3 Prueba de la acción
 
@@ -877,6 +889,12 @@ El 08-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Proveedor externo en ejecución (vista previa) | 1 s decisión, por defecto permite, Block the query configurable | https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider
 - Configuración de herramientas y autenticación | Credenciales de usuario/creador, Ask before running, validación entradas | https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
 - Políticas de datos en Copilot Studio | admin-data-loss-prevention | https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+:::
+
+:::fuentes Lecturas complementarias
+- Microsoft. AI Agents for Beginners. Inglés. | Lecciones prácticas sobre diseño, herramientas y evaluación de agentes. | https://github.com/microsoft/ai-agents-for-beginners
+- Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés. | Informe final de octubre de 2026. Prácticas 10, 11 y 12. | https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/
+- OWASP GenAI Security Project. Top 10 for Agentic Applications 2026. Inglés. | Riesgos de desvío de meta, abuso de identidad y confianza humana. | https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 :::
 
 :::fuentes Prueba de la acción

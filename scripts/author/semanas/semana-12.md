@@ -770,6 +770,7 @@ Todos los recursos están disponibles en internet y se verificaron el 07-12-2026
 :::
 
 :::fuentes CURSOS Y NORMATIVA CHILENA
+- Microsoft. AI Agents for Beginners. Inglés. | Lecciones prácticas sobre diseño, herramientas y evaluación de agentes. | https://github.com/microsoft/ai-agents-for-beginners
 - n8n Academy. Rutas de aprendizaje. Inglés. | Cursos con ejercicios y certificado, incluido Introduction to Agents (AI201). Complementa la semana. Verificado el 07-12-2026. | https://docs.n8n.io/learning-paths
 - Biblioteca del Congreso Nacional. Ley 21.719 (publicada el 13-12-2024; vigencia 15-10-2027). Español. | Regula la protección y el tratamiento de datos personales, encargado de tratamiento (art. 15 bis), seguridad y reporte de vulneraciones (art. 14 quinquies y 14 sexies) y transferencia internacional (art. 27). Capítulo 9. Verificado el 07-12-2026. | https://www.bcn.cl/leychile/navegar?idNorma=1209272
 - Diario Oficial de la República de Chile. Ley 21.855 (23-11-2026). Español. | Fija el 15 de octubre de 2027 como fecha de entrada en vigencia de la Ley 21.719. Capítulo 9. Verificado el 07-12-2026. | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf

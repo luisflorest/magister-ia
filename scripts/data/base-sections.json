@@ -11245,7 +11245,30 @@
           },
           {
             "kind": "p",
-            "text": "Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 (RFC 9110): antes de volver a escribir, comprueba si el primer intento alcanzó a guardar el registro.",
+            "text": "Para fallas transitorias repetidas, usa espera exponencial con variación aleatoria (backoff con jitter). Aumenta el intervalo con cada intento hasta un tope y elige una espera aleatoria dentro de ese rango para que las ejecuciones no reintenten al mismo tiempo. Si el servidor indica `Retry-After`, respeta ese mínimo. En n8n puedes calcular la espera y aplicarla con Wait en una rama de reintentos acotada.",
+            "runs": [
+              {
+                "text": "Para fallas transitorias repetidas, usa espera exponencial con variación aleatoria ("
+              },
+              {
+                "text": "backoff",
+                "italic": true
+              },
+              {
+                "text": " con "
+              },
+              {
+                "text": "jitter",
+                "italic": true
+              },
+              {
+                "text": "). Aumenta el intervalo con cada intento hasta un tope y elige una espera aleatoria dentro de ese rango para que las ejecuciones no reintenten al mismo tiempo. Si el servidor indica `Retry-After`, respeta ese mínimo. En n8n puedes calcular la espera y aplicarla con Wait en una rama de reintentos acotada."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 (RFC 9110): reutiliza el identificador del evento como clave y comprueba si el primer intento alcanzó a guardar el registro. Usa un destino que impida crear dos registros con la misma clave.",
             "runs": [
               {
                 "text": "Reintentar solo sirve si el error es pasajero. Si falta un campo en el aviso de Camila Rojas, reintentar con los mismos datos fallará igual. Y si lo que reintentas es un POST, recuerda la idempotencia de la semana 10 ("
@@ -11255,7 +11278,7 @@
                 "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods"
               },
               {
-                "text": "): antes de volver a escribir, comprueba si el primer intento alcanzó a guardar el registro."
+                "text": "): reutiliza el identificador del evento como clave y comprueba si el primer intento alcanzó a guardar el registro. Usa un destino que impida crear dos registros con la misma clave."
               }
             ]
           },
@@ -11375,6 +11398,22 @@
             "runs": [
               {
                 "text": "El orden importa. Primero valida lo que llega: un If, o un Stop and Error si falta un dato obligatorio. Después protege las llamadas externas con Retry On Fail. Los ítems que aun así fallan salen por Continue (using error output), para registrarlos sin frenar a los demás. Y por encima de todo, un flujo de errores que te avise, recordando que solo corre en producción."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Si se agotan los intentos o queda incierto si se guardó el registro, deja el caso pendiente de revisión humana (human-in-the-loop). Entrega el identificador del evento, el último error y el resultado de la verificación en destino. La persona responsable decide si corrige, reanuda con el mismo identificador o cierra el caso.",
+            "runs": [
+              {
+                "text": "Si se agotan los intentos o queda incierto si se guardó el registro, deja el caso pendiente de revisión humana ("
+              },
+              {
+                "text": "human-in-the-loop",
+                "italic": true
+              },
+              {
+                "text": "). Entrega el identificador del evento, el último error y el resultado de la verificación en destino. La persona responsable decide si corrige, reanuda con el mismo identificador o cierra el caso."
               }
             ]
           },
@@ -16341,6 +16380,11 @@
         {
           "title": "CURSOS Y NORMATIVA CHILENA",
           "entries": [
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
             [
               "n8n Academy. Rutas de aprendizaje. Inglés.",
               "Cursos con ejercicios y certificado, incluido Introduction to Agents (AI201). Complementa la semana. Verificado el 07-12-2026.",
@@ -34257,17 +34301,26 @@
           },
           {
             "kind": "p",
-            "text": "Reintentar tiene un riesgo que ya conoces de la semana 10: repetir una acción con efecto afuera puede duplicarla. Reintentar la lectura de una lista es seguro; reintentar un correo puede enviar dos. Por eso, en las acciones que escriben o avisan, piensa en idempotencia y, si no la tienes, deja el reintento limitado. Un error 500 o 502 (códigos de estado del protocolo HTTP que indican un fallo transitorio del servidor) se resuelve con un reenvío desde el historial, según la guía para solucionar fallos, y no exige cambiar el flujo.",
+            "text": "En una rama de reintentos propia, combina la espera exponencial con jitter. Elige una espera aleatoria dentro de un intervalo que crece hasta un máximo. Acota los intentos y respeta `Retry-After` cuando el servicio lo indique. Comprueba la política efectiva de la acción en el historial antes de agregar otra capa de reintentos.",
             "runs": [
               {
-                "text": "Reintentar tiene un riesgo que ya conoces de la semana 10: repetir una acción con efecto afuera puede duplicarla. Reintentar la lectura de una lista es seguro; reintentar un correo puede enviar dos. Por eso, en las acciones que escriben o avisan, piensa en idempotencia y, si no la tienes, deja el reintento limitado. Un error 500 o 502 (códigos de estado del protocolo HTTP que indican un fallo transitorio del servidor) se resuelve con un reenvío desde el historial, según "
+                "text": "En una rama de reintentos propia, combina la espera exponencial con "
               },
               {
-                "text": "la guía para solucionar fallos",
-                "url": "https://learn.microsoft.com/en-us/power-automate/fix-flow-failures"
+                "text": "jitter",
+                "italic": true
               },
               {
-                "text": ", y no exige cambiar el flujo."
+                "text": ". Elige una espera aleatoria dentro de un intervalo que crece hasta un máximo. Acota los intentos y respeta `Retry-After` cuando el servicio lo indique. Comprueba la política efectiva de la acción en el historial antes de agregar otra capa de reintentos."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Reintentar tiene un riesgo que ya conoces de la semana 10: repetir una acción con efecto afuera puede duplicarla. Para lograr idempotencia, usa la misma clave de solicitud en cada intento de escritura. Haz que el destino impida duplicar la clave y verifica el estado antes de reenviar. Si se agotan los intentos o el resultado sigue incierto, deriva el identificador y el estado a la persona responsable para que confirme si corresponde reanudar o cerrar el caso. Conserva el patrón de escalamiento por vencimiento de la aprobación de la sección 5.2.",
+            "runs": [
+              {
+                "text": "Reintentar tiene un riesgo que ya conoces de la semana 10: repetir una acción con efecto afuera puede duplicarla. Para lograr idempotencia, usa la misma clave de solicitud en cada intento de escritura. Haz que el destino impida duplicar la clave y verifica el estado antes de reenviar. Si se agotan los intentos o el resultado sigue incierto, deriva el identificador y el estado a la persona responsable para que confirme si corresponde reanudar o cerrar el caso. Conserva el patrón de escalamiento por vencimiento de la aprobación de la sección 5.2."
               }
             ]
           },
@@ -41262,6 +41315,36 @@
           ]
         },
         {
+          "title": "Lecturas complementarias",
+          "entries": [
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
+            [
+              "Hugging Face. AI Agents Course. Inglés.",
+              "Curso práctico sobre herramientas, agentes y recuperación de información.",
+              "https://huggingface.co/learn/agents-course"
+            ],
+            [
+              "Huyen, Chip. AI Engineering. Inglés.",
+              "Material complementario del libro sobre diseño y evaluación de aplicaciones con modelos fundacionales.",
+              "https://github.com/chiphuyen/aie-book"
+            ],
+            [
+              "OpenTelemetry. Convenciones de atributos para IA generativa. Inglés.",
+              "Campos de telemetría para identificar modelos y medir uso.",
+              "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/"
+            ],
+            [
+              "Langfuse. Token & Cost Tracking. Inglés.",
+              "Consumo y costo por generación.",
+              "https://langfuse.com/docs/observability/features/token-and-cost-tracking"
+            ]
+          ]
+        },
+        {
           "title": "MÉTRICAS Y EVALUACIÓN",
           "entries": [
             [
@@ -42603,6 +42686,22 @@
           },
           {
             "kind": "p",
+            "text": "En un corpus bancario, una búsqueda híbrida combina candidatos de BM25 para coincidencias exactas, como un código de circular, con candidatos del índice vectorial para encontrar paráfrasis. Fusiona las listas y usa un reordenamiento (reranking) que vuelva a puntuar los candidatos según la pregunta antes de enviar los mejores pasajes al modelo.",
+            "runs": [
+              {
+                "text": "En un corpus bancario, una búsqueda híbrida combina candidatos de BM25 para coincidencias exactas, como un código de circular, con candidatos del índice vectorial para encontrar paráfrasis. Fusiona las listas y usa un reordenamiento ("
+              },
+              {
+                "text": "reranking",
+                "italic": true
+              },
+              {
+                "text": ") que vuelva a puntuar los candidatos según la pregunta antes de enviar los mejores pasajes al modelo."
+              }
+            ]
+          },
+          {
+            "kind": "p",
             "text": "El cuaderno de ejemplos de Anthropic (Cookbook) usó 248 consultas y midió el acierto entre los primeros diez resultados, llamado `Pass@10`. Las cuatro configuraciones obtuvieron 87,15 % en la base, 92,34 % con embeddings contextuales, 93,21 % en híbrido y 95,26 % con reordenamiento. A partir de las tasas publicadas, el fallo pasa de 12,85 % a 4,74 %, una reducción relativa de 63,1 %. El texto del cuaderno declara 47 % menos fallos y ambas cifras difieren. Conserva las cuatro tasas cuando cites el ejemplo. Los porcentajes del artículo y del cuaderno corresponden a experimentos y cortes distintos. Tu práctica con cinco preguntas medirá sus propios resultados.",
             "runs": [
               {
@@ -43224,6 +43323,15 @@
             "runs": [
               {
                 "text": "En la ruta de esta semana, los PDF quedan en tu computador y el recuperador local envía a Claude los fragmentos seleccionados junto con la pregunta. Dibuja esa ruta en la bitácora y marca qué sale del dispositivo. Agregar embeddings externos implica un envío adicional de texto, y usar un evaluador de modelo puede volver a enviar preguntas, citas y respuestas. Define desde el diseño qué tipos de documentos pueden entrar. Para el cuaderno, usa solo los dos textos de normativa pública. Mantén las claves en variables de entorno y los resultados con la fecha y procedencia de la norma."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Con documentos internos, aplica listas de control de acceso (ACL) por área y rol desde el recuperador. Filtra ambas búsquedas con la identidad autenticada antes de que los candidatos lleguen al reordenamiento o al modelo. Verifica también el acceso al abrir la cita. Si la evidencia autorizada no basta, abstente y señala qué falta. Para cada afirmación material, entrega una cita verificable a la versión, el artículo o la página de la fuente.",
+            "runs": [
+              {
+                "text": "Con documentos internos, aplica listas de control de acceso (ACL) por área y rol desde el recuperador. Filtra ambas búsquedas con la identidad autenticada antes de que los candidatos lleguen al reordenamiento o al modelo. Verifica también el acceso al abrir la cita. Si la evidencia autorizada no basta, abstente y señala qué falta. Para cada afirmación material, entrega una cita verificable a la versión, el artículo o la página de la fuente."
               }
             ]
           },
@@ -43974,6 +44082,34 @@
             "runs": [
               {
                 "text": "Un modelo puede actuar como juez de una respuesta y entregar una razón. El estudio TASTE (nombre del estudio de Anthropic sobre sesgos en la evaluación de propuestas) advierte sobre la posición y el encuadre. En el subconjunto de cinco modelos analizado, se identificaron justificaciones guiadas por la pregunta semilla en 42 % de los pares de la misma pregunta y 5 % de pares de preguntas distintas. Ocultar la pregunta semilla aumentó en promedio 17 puntos porcentuales la exactitud de esos modelos en 18 pares de la misma pregunta. Al invertir el orden de las propuestas, las probabilidades de preferencia cambiaron hasta 25 puntos porcentuales en el estudio. Si experimentas con un juez, usa la misma referencia, invierte el orden en comparaciones por pares, guarda la razón y revisa a mano los desacuerdos. Una puntuación general por estilo puede esconder una fecha equivocada."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "7.5 Observabilidad y costo por consulta",
+            "runs": [
+              {
+                "text": "7.5 Observabilidad y costo por consulta"
+              }
+            ],
+            "style": "Heading2"
+          },
+          {
+            "kind": "p",
+            "text": "Vincula recuperación, reordenamiento y generación con el mismo identificador de traza. Registra tiempos por etapa, modelo, tokens, errores, abstenciones y referencias autorizadas que se recuperaron. Instrumenta las trazas con OpenTelemetry o revísalas en Langfuse, según el entorno autorizado. Mantén los textos sensibles fuera de la telemetría.",
+            "runs": [
+              {
+                "text": "Vincula recuperación, reordenamiento y generación con el mismo identificador de traza. Registra tiempos por etapa, modelo, tokens, errores, abstenciones y referencias autorizadas que se recuperaron. Instrumenta las trazas con OpenTelemetry o revísalas en Langfuse, según el entorno autorizado. Mantén los textos sensibles fuera de la telemetría."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Para gestionar el gasto (FinOps), suma por consulta la recuperación, los embeddings de la pregunta, el reordenamiento y la generación cuando sean cobrados. Incluye los reintentos, registra por separado la indexación del corpus y mide costo y latencia junto con calidad de citas y tasa de abstención.",
+            "runs": [
+              {
+                "text": "Para gestionar el gasto (FinOps), suma por consulta la recuperación, los embeddings de la pregunta, el reordenamiento y la generación cuando sean cobrados. Incluye los reintentos, registra por separado la indexación del corpus y mide costo y latencia junto con calidad de citas y tasa de abstención."
               }
             ]
           }
@@ -44929,10 +45065,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Búsqueda híbrida",
+                        "text": "Búsqueda híbrida (hybrid search)",
                         "runs": [
                           {
-                            "text": "Búsqueda híbrida"
+                            "text": "Búsqueda híbrida (hybrid search)"
                           }
                         ],
                         "style": "TableText"
@@ -44944,10 +45080,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Combinación de recuperación por términos y por cercanía semántica",
+                        "text": "Combina recuperación por términos, como BM25, y por cercanía semántica en un índice vectorial",
                         "runs": [
                           {
-                            "text": "Combinación de recuperación por términos y por cercanía semántica"
+                            "text": "Combina recuperación por términos, como BM25, y por cercanía semántica en un índice vectorial"
                           }
                         ],
                         "style": "TableText"
@@ -44963,10 +45099,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Reordenamiento",
+                        "text": "Reordenamiento (reranking)",
                         "runs": [
                           {
-                            "text": "Reordenamiento"
+                            "text": "Reordenamiento (reranking)"
                           }
                         ],
                         "style": "TableText"
@@ -44978,10 +45114,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Nueva puntuación aplicada a una lista de candidatos de búsqueda",
+                        "text": "Nueva puntuación de los candidatos recuperados para ordenarlos según su pertinencia para la pregunta",
                         "runs": [
                           {
-                            "text": "Nueva puntuación aplicada a una lista de candidatos de búsqueda"
+                            "text": "Nueva puntuación de los candidatos recuperados para ordenarlos según su pertinencia para la pregunta"
                           }
                         ],
                         "style": "TableText"
@@ -45646,6 +45782,11 @@
         {
           "title": "AGENTES, TEMAS Y EVALUACIÓN",
           "entries": [
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
             [
               "Microsoft Learn. Introducción a Copilot Studio y guía de la nueva experiencia. Inglés.",
               "Componentes de la plataforma y diferencias de creación según el motor.",
@@ -51227,6 +51368,26 @@
           ]
         },
         {
+          "title": "Lecturas complementarias",
+          "entries": [
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
+            [
+              "Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.",
+              "Informe final de octubre de 2026. Prácticas 10, 11 y 12.",
+              "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+            ],
+            [
+              "OWASP GenAI Security Project. Top 10 for Agentic Applications 2026. Inglés.",
+              "Riesgos de desvío de meta, abuso de identidad y confianza humana.",
+              "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+            ]
+          ]
+        },
+        {
           "title": "Prueba de la acción",
           "entries": [
             [
@@ -55266,6 +55427,48 @@
               "tag": "ol",
               "start": 1
             }
+          },
+          {
+            "kind": "p",
+            "text": "4.8 Prácticas del Financial Stability Board (FSB) para una acción bancaria",
+            "runs": [
+              {
+                "text": "4.8 Prácticas del Financial Stability Board (FSB) para una acción bancaria"
+              }
+            ],
+            "style": "Heading2"
+          },
+          {
+            "kind": "p",
+            "text": "El informe final del FSB, publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 pide supervisión humana proporcional a la materialidad, el riesgo y la autonomía. En el registro de reclamos, muestra el cambio y exige confirmación de quien puede autorizarlo. La práctica 11 aborda riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). Acuerda un mecanismo de detención de emergencia (kill switch) que bloquee nuevas acciones, cancele ejecuciones pendientes y permita revocar la conexión. La práctica 12 aborda terceros. Identifica quién opera cada conector y cómo se recupera la operación si falla. Informe final del FSB.",
+            "runs": [
+              {
+                "text": "El informe final del FSB, publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 pide supervisión humana proporcional a la materialidad, el riesgo y la autonomía. En el registro de reclamos, muestra el cambio y exige confirmación de quien puede autorizarlo. La práctica 11 aborda riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). Acuerda un mecanismo de detención de emergencia (kill switch) que bloquee nuevas acciones, cancele ejecuciones pendientes y permita revocar la conexión. La práctica 12 aborda terceros. Identifica quién opera cada conector y cómo se recupera la operación si falla. "
+              },
+              {
+                "text": "Informe final del FSB",
+                "url": "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Aplica mínima agencia (least agency): limita el flujo a crear el registro en la lista prevista. Si el agente actúa con una conexión fija, usa una identidad propia por agente, con permisos acotados y revocables. Para la trazabilidad, vincula el identificador de ejecución, la identidad de la conexión, la confirmación y el resultado. Guarda solo la evidencia necesaria.",
+            "runs": [
+              {
+                "text": "Aplica mínima agencia ("
+              },
+              {
+                "text": "least agency",
+                "italic": true
+              },
+              {
+                "text": "): limita el flujo a crear el registro en la lista prevista. Si el agente actúa con una conexión fija, usa una identidad propia por agente, con permisos acotados y revocables. Para la trazabilidad, vincula el identificador de ejecución, la identidad de la conexión, la confirmación y el resultado. Guarda solo la evidencia necesaria."
+              }
+            ]
           }
         ]
       },
@@ -55565,6 +55768,82 @@
                 ]
               }
             ]
+          },
+          {
+            "kind": "p",
+            "text": "Para el registro de reclamos, revisa tres riesgos que identifica la Open Worldwide Application Security Project (OWASP) en el OWASP Top 10 for Agentic Applications 2026.",
+            "runs": [
+              {
+                "text": "Para el registro de reclamos, revisa tres riesgos que identifica la Open Worldwide Application Security Project (OWASP) en el "
+              },
+              {
+                "text": "OWASP Top 10 for Agentic Applications 2026",
+                "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "ASI01 Agent Goal Hijack. Trata el relato del reclamo como dato. Valida la operación y el destino en el flujo antes de escribir.",
+            "runs": [
+              {
+                "text": "ASI01 Agent Goal Hijack.",
+                "bold": true
+              },
+              {
+                "text": " Trata el relato del reclamo como dato. Valida la operación y el destino en el flujo antes de escribir."
+              }
+            ],
+            "style": "ListParagraph",
+            "list": {
+              "id": "15",
+              "depth": 0,
+              "tag": "ul",
+              "start": 1
+            }
+          },
+          {
+            "kind": "p",
+            "text": "ASI03 Identity and Privilege Abuse. Comprueba el permiso efectivo de la conexión sobre la lista y vincula la autorización con la solicitud.",
+            "runs": [
+              {
+                "text": "ASI03 Identity and Privilege Abuse.",
+                "bold": true
+              },
+              {
+                "text": " Comprueba el permiso efectivo de la conexión sobre la lista y vincula la autorización con la solicitud."
+              }
+            ],
+            "style": "ListParagraph",
+            "list": {
+              "id": "15",
+              "depth": 0,
+              "tag": "ul",
+              "start": 1
+            }
+          },
+          {
+            "kind": "p",
+            "text": "ASI09 Human-Agent Trust Exploitation. En la confirmación, muestra la acción, el destino y los campos. Entrega el folio solo si la escritura fue exitosa.",
+            "runs": [
+              {
+                "text": "ASI09 Human-Agent Trust Exploitation.",
+                "bold": true
+              },
+              {
+                "text": " En la confirmación, muestra la acción, el destino y los campos. Entrega el folio solo si la escritura fue exitosa."
+              }
+            ],
+            "style": "ListParagraph",
+            "list": {
+              "id": "15",
+              "depth": 0,
+              "tag": "ul",
+              "start": 1
+            }
           },
           {
             "kind": "p",
@@ -56393,7 +56672,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "15",
+              "id": "16",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -56413,7 +56692,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "15",
+              "id": "16",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -56433,7 +56712,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "15",
+              "id": "16",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -57333,7 +57612,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57353,7 +57632,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57373,7 +57652,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57393,7 +57672,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57420,7 +57699,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57440,7 +57719,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57460,7 +57739,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "16",
+              "id": "17",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57587,7 +57866,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "17",
+                          "id": "18",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -57603,7 +57882,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "17",
+                          "id": "18",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -57619,7 +57898,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "17",
+                          "id": "18",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -57659,7 +57938,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "18",
+              "id": "19",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57675,7 +57954,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "18",
+              "id": "19",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57691,7 +57970,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "18",
+              "id": "19",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57714,7 +57993,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "18",
+              "id": "19",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57730,7 +58009,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "18",
+              "id": "19",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57824,7 +58103,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57861,7 +58140,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57891,7 +58170,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -57914,7 +58193,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "20",
+              "id": "21",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -57944,7 +58223,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "20",
+              "id": "21",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -57974,7 +58253,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58004,7 +58283,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "21",
+              "id": "22",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58034,7 +58313,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "21",
+              "id": "22",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58050,7 +58329,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "21",
+              "id": "22",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58087,7 +58366,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58138,7 +58417,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58165,7 +58444,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "22",
+              "id": "23",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58195,7 +58474,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "19",
+              "id": "20",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58239,7 +58518,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "23",
+                          "id": "24",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -58273,7 +58552,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "23",
+                          "id": "24",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -58307,7 +58586,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "23",
+                          "id": "24",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -58327,7 +58606,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "23",
+                          "id": "24",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -58367,7 +58646,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58397,7 +58676,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58420,7 +58699,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58440,7 +58719,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "25",
+              "id": "26",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58477,7 +58756,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "25",
+              "id": "26",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58504,7 +58783,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "25",
+              "id": "26",
               "depth": 1,
               "tag": "ul",
               "start": 1
@@ -58569,7 +58848,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58599,7 +58878,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58629,7 +58908,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "24",
+              "id": "25",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -58983,7 +59262,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "26",
+              "id": "27",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -58999,7 +59278,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "26",
+              "id": "27",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -59015,7 +59294,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "26",
+              "id": "27",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -59031,7 +59310,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "26",
+              "id": "27",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -59099,7 +59378,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "27",
+              "id": "28",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59129,7 +59408,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "27",
+              "id": "28",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59152,7 +59431,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "27",
+              "id": "28",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59168,7 +59447,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "27",
+              "id": "28",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59184,7 +59463,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "27",
+              "id": "28",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59228,7 +59507,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "28",
+              "id": "29",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59248,7 +59527,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "28",
+              "id": "29",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -59268,7 +59547,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "28",
+              "id": "29",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60093,7 +60372,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "29",
+              "id": "30",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -60109,7 +60388,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "29",
+              "id": "30",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -60125,7 +60404,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "29",
+              "id": "30",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -60141,7 +60420,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "29",
+              "id": "30",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -60164,7 +60443,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "29",
+              "id": "30",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -60292,7 +60571,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60308,7 +60587,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60324,7 +60603,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60340,7 +60619,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60356,7 +60635,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60372,7 +60651,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60388,7 +60667,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60404,7 +60683,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60420,7 +60699,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60436,7 +60715,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60452,7 +60731,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -60468,7 +60747,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "30",
+              "id": "31",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61036,7 +61315,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "31",
+              "id": "32",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61052,7 +61331,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "31",
+              "id": "32",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61068,7 +61347,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "31",
+              "id": "32",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61084,7 +61363,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "31",
+              "id": "32",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61100,7 +61379,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "31",
+              "id": "32",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -61137,7 +61416,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "32",
+              "id": "33",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -61171,7 +61450,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "32",
+              "id": "33",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -61198,7 +61477,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "32",
+              "id": "33",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -61218,7 +61497,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "32",
+              "id": "33",
               "depth": 0,
               "tag": "ul",
               "start": 1
@@ -62345,7 +62624,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62361,7 +62640,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62377,7 +62656,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62393,7 +62672,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62409,7 +62688,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62425,7 +62704,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62441,7 +62720,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62457,7 +62736,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62473,7 +62752,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62489,7 +62768,7 @@
             ],
             "style": "ListParagraph",
             "list": {
-              "id": "33",
+              "id": "34",
               "depth": 0,
               "tag": "ol",
               "start": 1
@@ -62583,7 +62862,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "34",
+                          "id": "35",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -62599,7 +62878,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "34",
+                          "id": "35",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -62615,7 +62894,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "34",
+                          "id": "35",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -62631,7 +62910,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "34",
+                          "id": "35",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -62647,7 +62926,7 @@
                         ],
                         "style": "ListParagraph",
                         "list": {
-                          "id": "34",
+                          "id": "35",
                           "depth": 0,
                           "tag": "ul",
                           "start": 1
@@ -70110,6 +70389,16 @@
               "ADKAR methodology",
               "Awareness, Desire, Knowledge, Ability, Reinforcement (conciencia, deseo, conocimiento, capacidad, refuerzo)",
               "https://www.prosci.com/methodology/adkar"
+            ]
+          ]
+        },
+        {
+          "title": "Lecturas complementarias",
+          "entries": [
+            [
+              "Huyen, Chip. AI Engineering. Inglés.",
+              "Material complementario del libro sobre diseño y evaluación de aplicaciones con modelos fundacionales.",
+              "https://github.com/chiphuyen/aie-book"
             ]
           ]
         },
@@ -82597,6 +82886,16 @@
           ]
         },
         {
+          "title": "Lecturas complementarias",
+          "entries": [
+            [
+              "Parlance Labs. AI Evals for Engineers & PMs. Inglés.",
+              "Curso sobre diseño de evaluaciones, análisis de errores y seguimiento de calidad.",
+              "https://maven.com/parlance-labs/evals"
+            ]
+          ]
+        },
+        {
           "title": "ALCANCE DE LA VERIFICACIÓN",
           "entries": [
             [
@@ -88087,10 +88386,10 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Documento que presenta el proyecto como demanda de ingreso (FUID = Ficha Única de Ingreso de Demanda); campos ilustrativos: nombre, problema, público, solución, datos, riesgos, controles, evidencia, métricas, responsable, límites.",
+                        "text": "Artefacto de gobierno interno previo a la ficha formal FUID/FDT. Describe el caso de uso, los datos, los riesgos y los controles. Los campos del curso son ilustrativos y se contrastan con la plantilla del área.",
                         "runs": [
                           {
-                            "text": "Documento que presenta el proyecto como demanda de ingreso (FUID = Ficha Única de Ingreso de Demanda); campos ilustrativos: nombre, problema, público, solución, datos, riesgos, controles, evidencia, métricas, responsable, límites."
+                            "text": "Artefacto de gobierno interno previo a la ficha formal FUID/FDT. Describe el caso de uso, los datos, los riesgos y los controles. Los campos del curso son ilustrativos y se contrastan con la plantilla del área."
                           }
                         ],
                         "style": "TableText"
@@ -94000,6 +94299,41 @@
               "https://www.bcn.cl/leychile/"
             ]
           ]
+        },
+        {
+          "title": "Visualizaciones y recursos de ingeniería",
+          "entries": [
+            [
+              "Transformer Explainer",
+              "Explora la predicción del siguiente token y el mecanismo de atención. Verificar disponibilidad.",
+              "https://poloclub.github.io/transformer-explainer/"
+            ],
+            [
+              "LLM Visualization",
+              "Recorre las capas de un modelo de lenguaje en una visualización interactiva. Verificar disponibilidad.",
+              "https://bbycroft.net/llm"
+            ],
+            [
+              "Hugging Face Agents Course",
+              "Curso para profundizar en agentes que usan herramientas. Verificar disponibilidad.",
+              "https://huggingface.co/learn/agents-course"
+            ],
+            [
+              "AI Engineering · Chip Huyen",
+              "Repositorio del libro sobre el diseño y la evaluación de aplicaciones con modelos fundacionales. Verificar disponibilidad.",
+              "https://github.com/chiphuyen/aie-book"
+            ],
+            [
+              "Claude Academy",
+              "Catálogo de cursos sobre el uso de Claude y el desarrollo de aplicaciones. Verificar disponibilidad.",
+              "https://academy.claude.com"
+            ],
+            [
+              "roadmap.sh · AI Engineer",
+              "Mapa de temas y habilidades de ingeniería de inteligencia artificial. Verificar disponibilidad.",
+              "https://roadmap.sh/ai-engineer"
+            ]
+          ]
         }
       ]
     },
@@ -94035,7 +94369,7 @@
                       },
                       {
                         "kind": "p",
-                        "text": "Explicar con tus palabras cómo un modelo de lenguaje grande (LLM, por la sigla en inglés de large language model) genera una respuesta y por qué a veces se equivoca.",
+                        "text": "Explicar con tus palabras cómo un modelo de lenguaje grande (LLM) genera una respuesta y por qué a veces se equivoca.",
                         "style": "ListParagraph",
                         "list": {
                           "id": "2",
@@ -94045,7 +94379,7 @@
                         },
                         "runs": [
                           {
-                            "text": "Explicar con tus palabras cómo un modelo de lenguaje grande (LLM, por la sigla en inglés de large language model) genera una respuesta y por qué a veces se equivoca."
+                            "text": "Explicar con tus palabras cómo un modelo de lenguaje grande (LLM) genera una respuesta y por qué a veces se equivoca."
                           }
                         ]
                       },
@@ -94940,6 +95274,34 @@
           },
           {
             "kind": "p",
+            "text": "Para ver cómo funciona por dentro. Prueba Transformer Explainer para seguir la predicción del siguiente token o recorre las capas del modelo con LLM Visualization. Verificar disponibilidad.",
+            "style": "Nota",
+            "runs": [
+              {
+                "text": "Para ver cómo funciona por dentro.",
+                "bold": true
+              },
+              {
+                "text": " Prueba "
+              },
+              {
+                "text": "Transformer Explainer",
+                "url": "https://poloclub.github.io/transformer-explainer/"
+              },
+              {
+                "text": " para seguir la predicción del siguiente token o recorre las capas del modelo con "
+              },
+              {
+                "text": "LLM Visualization",
+                "url": "https://bbycroft.net/llm"
+              },
+              {
+                "text": ". Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
             "text": "3.5 La ventana de contexto",
             "style": "Heading2",
             "runs": [
@@ -95347,7 +95709,7 @@
           },
           {
             "kind": "p",
-            "text": "El modelo es el motor (por ejemplo, la familia GPT de OpenAI (GPT son las siglas en inglés de Generative Pre-trained Transformer), Claude de Anthropic o Gemini de Google). El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea. Un asistente que solo responde por chat tampoco es lo mismo que un agente, que ejecuta acciones con herramientas; los agentes se estudian desde la semana 5.",
+            "text": "El modelo es el motor. Algunos ejemplos son la familia GPT (Generative Pre-trained Transformer) de OpenAI, Claude de Anthropic y Gemini de Google. El asistente es el producto que lo envuelve: la interfaz, la memoria, las herramientas, las integraciones y las condiciones de uso de datos. Dos asistentes con modelos parecidos pueden servir muy distinto según lo que los rodea. Un asistente que solo responde por chat tampoco es lo mismo que un agente, que ejecuta acciones con herramientas; los agentes se estudian desde la semana 5.",
             "runs": [
               {
                 "text": "El "
@@ -95357,7 +95719,7 @@
                 "bold": true
               },
               {
-                "text": " es el motor (por ejemplo, la familia GPT de OpenAI (GPT son las siglas en inglés de Generative Pre-trained Transformer), Claude de Anthropic o Gemini de Google). El "
+                "text": " es el motor. Algunos ejemplos son la familia GPT (Generative Pre-trained Transformer) de OpenAI, Claude de Anthropic y Gemini de Google. El "
               },
               {
                 "text": "asistente",
@@ -97360,7 +97722,7 @@
           },
           {
             "kind": "p",
-            "text": "Microsoft Copilot. La documentación de Microsoft Learn indica que la personalización y la memoria están en versión preliminar y sujetas a cambios. Las memorias (guardadas, deducidas del historial e instrucciones personalizadas) viven en el buzón de Exchange del usuario. El control «Enhanced personalization» (personalización mejorada) viene activado por defecto y el administrador puede apagarlo; las políticas de retención de Microsoft Purview no se aplican a esta memoria y sus acciones no generan registros de auditoría.",
+            "text": "Microsoft Copilot. La documentación de Microsoft Learn indica que la personalización y la memoria están en fase de prueba (preview) y sujetas a cambios. Las memorias (guardadas, deducidas del historial e instrucciones personalizadas) viven en el buzón de Exchange del usuario. El control «Enhanced personalization» (personalización mejorada) viene activado por defecto y el administrador puede apagarlo; las políticas de retención de Microsoft Purview no se aplican a esta memoria y sus acciones no generan registros de auditoría.",
             "style": "ListParagraph",
             "list": {
               "id": "s1-1",
@@ -97381,7 +97743,7 @@
                 "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory"
               },
               {
-                "text": " indica que la personalización y la memoria están en versión preliminar y sujetas a cambios. Las memorias (guardadas, deducidas del historial e instrucciones personalizadas) viven en el buzón de Exchange del usuario. El control «Enhanced personalization» (personalización mejorada) viene activado por defecto y el administrador puede apagarlo; las políticas de retención de Microsoft Purview no se aplican a esta memoria y sus acciones no generan registros de auditoría."
+                "text": " indica que la personalización y la memoria están en fase de prueba (preview) y sujetas a cambios. Las memorias (guardadas, deducidas del historial e instrucciones personalizadas) viven en el buzón de Exchange del usuario. El control «Enhanced personalization» (personalización mejorada) viene activado por defecto y el administrador puede apagarlo; las políticas de retención de Microsoft Purview no se aplican a esta memoria y sus acciones no generan registros de auditoría."
               }
             ]
           },
@@ -100525,10 +100887,10 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.",
+            "text": "Los recursos de la edición anterior se verificaron el 07-12-2026. Para los recursos agregados, verificar disponibilidad. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante.",
             "runs": [
               {
-                "text": "Todos los recursos están disponibles en internet y se verificaron el 07-12-2026. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante."
+                "text": "Los recursos de la edición anterior se verificaron el 07-12-2026. Para los recursos agregados, verificar disponibilidad. La mayoría está en inglés; se indica cuando hay versión en español. No es necesario revisarlos todos: la ruta mínima basta para la semana 1, y el resto sirve para profundizar o para consultar más adelante."
               }
             ]
           },
@@ -101249,6 +101611,184 @@
               {
                 "text": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
                 "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "13.7 Visualizaciones y recursos de ingeniería",
+            "style": "Heading2",
+            "runs": [
+              {
+                "text": "13.7 Visualizaciones y recursos de ingeniería"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Transformer Explainer",
+            "runs": [
+              {
+                "text": "Transformer Explainer"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Explora la predicción del siguiente token y el mecanismo de atención. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Explora la predicción del siguiente token y el mecanismo de atención. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://poloclub.github.io/transformer-explainer/",
+            "runs": [
+              {
+                "text": "https://poloclub.github.io/transformer-explainer/",
+                "url": "https://poloclub.github.io/transformer-explainer/"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "LLM Visualization",
+            "runs": [
+              {
+                "text": "LLM Visualization"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Recorre las capas de un modelo de lenguaje en una visualización interactiva. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Recorre las capas de un modelo de lenguaje en una visualización interactiva. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://bbycroft.net/llm",
+            "runs": [
+              {
+                "text": "https://bbycroft.net/llm",
+                "url": "https://bbycroft.net/llm"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Hugging Face Agents Course",
+            "runs": [
+              {
+                "text": "Hugging Face Agents Course"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Curso para profundizar en agentes que usan herramientas. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Curso para profundizar en agentes que usan herramientas. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://huggingface.co/learn/agents-course",
+            "runs": [
+              {
+                "text": "https://huggingface.co/learn/agents-course",
+                "url": "https://huggingface.co/learn/agents-course"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "AI Engineering · Chip Huyen",
+            "runs": [
+              {
+                "text": "AI Engineering · Chip Huyen"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Repositorio del libro sobre el diseño y la evaluación de aplicaciones con modelos fundacionales. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Repositorio del libro sobre el diseño y la evaluación de aplicaciones con modelos fundacionales. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://github.com/chiphuyen/aie-book",
+            "runs": [
+              {
+                "text": "https://github.com/chiphuyen/aie-book",
+                "url": "https://github.com/chiphuyen/aie-book"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Claude Academy",
+            "runs": [
+              {
+                "text": "Claude Academy"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Catálogo de cursos sobre el uso de Claude y el desarrollo de aplicaciones. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Catálogo de cursos sobre el uso de Claude y el desarrollo de aplicaciones. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://academy.claude.com",
+            "runs": [
+              {
+                "text": "https://academy.claude.com",
+                "url": "https://academy.claude.com"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "roadmap.sh · AI Engineer",
+            "runs": [
+              {
+                "text": "roadmap.sh · AI Engineer"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Mapa de temas y habilidades de ingeniería de inteligencia artificial. Verificar disponibilidad.",
+            "runs": [
+              {
+                "text": "Mapa de temas y habilidades de ingeniería de inteligencia artificial. Verificar disponibilidad."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "https://roadmap.sh/ai-engineer",
+            "runs": [
+              {
+                "text": "https://roadmap.sh/ai-engineer",
+                "url": "https://roadmap.sh/ai-engineer"
               }
             ]
           }
@@ -108529,24 +109069,14 @@
           "title": "REGULACIÓN EUROPEA",
           "entries": [
             [
-              "artificialintelligenceact.eu. Annex III: High-Risk AI Systems Referred to in Article 6(2). Inglés.",
-              "Las ocho áreas del anexo III, con el punto 5(b) sobre solvencia crediticia. Espejo del Future of Life Institute, no EUR-Lex. Base de la sección 5.2.",
-              "https://artificialintelligenceact.eu/annex/3/"
+              "Comisión Europea. Anexo III del Reglamento de IA. Inglés.",
+              "El punto 5(b) cubre la evaluación de la solvencia y del puntaje crediticio de personas naturales.",
+              "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
             ],
             [
-              "artificialintelligenceact.eu. Digital Omnibus on AI: explorador del Reglamento (UE) 2026/1744. Inglés.",
-              "Fechas de aplicación del anexo III (2-12-2027) y del anexo I (2-8-2028). Base de la sección 5.2.",
-              "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
-            ],
-            [
-              "Orrick (julio de 2026). EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes. Inglés.",
-              "Resumen de los ocho cambios del Omnibus con sus fechas. Complementa la sección 5.2.",
-              "https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes"
-            ],
-            [
-              "Future of Privacy Forum. The AI Act implementation timeline: what changes under the AI Omnibus. Inglés.",
-              "Calendario del reglamento europeo tras el paquete de simplificación. Complementa la sección 5.2.",
-              "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus"
+              "Comisión Europea. Digital Omnibus on AI. Inglés.",
+              "Calendario de aplicación del régimen de alto riesgo del Anexo III desde el 2 de diciembre de 2027.",
+              "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
             ]
           ]
         },
@@ -108572,6 +109102,16 @@
               "Greshake, K. et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173. Inglés.",
               "El paper que describió la inyección indirecta. Basta con el resumen y la introducción. Complementa la sección 9.1.",
               "https://arxiv.org/abs/2302.12173"
+            ],
+            [
+              "OWASP GenAI Security Project. Top 10 for Agentic Applications 2026. Inglés.",
+              "Taxonomía de los diez riesgos de las aplicaciones agénticas.",
+              "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+            ],
+            [
+              "Lakera. Gandalf. Inglés.",
+              "Recurso educativo sobre protección de instrucciones en aplicaciones de IA.",
+              "https://gandalf.lakera.ai/"
             ]
           ]
         },
@@ -108587,6 +109127,11 @@
               "NIST (26-07-2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). Inglés.",
               "Los riesgos propios de la IA generativa y las acciones sugeridas. Complementa la sección 2.",
               "https://doi.org/10.6028/NIST.AI.600-1"
+            ],
+            [
+              "Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.",
+              "Informe final de octubre de 2026 con 12 prácticas no vinculantes.",
+              "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
             ]
           ]
         }
@@ -108729,10 +109274,10 @@
           },
           {
             "kind": "p",
-            "text": "Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Reglamento (UE) 2026/1744 de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación.",
+            "text": "Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Digital Omnibus on AI de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación.",
             "runs": [
               {
-                "text": "Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Reglamento (UE) 2026/1744 de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación."
+                "text": "Desde el apunte original (22-11-2026) cambiaron tres cosas que conviene tener presentes. La Ley N° 21.855 se publicó el 23-11-2026 y fijó la vigencia de la Ley 21.719 para el 15-10-2027. El Digital Omnibus on AI de la Unión Europea movió al 2-12-2027 las obligaciones de alto riesgo del anexo III del reglamento europeo de IA. Y el proyecto de ley de IA chileno avanzó en el Senado, aunque su estado exacto al 07-12-2026 no se pudo confirmar en la ficha oficial de tramitación."
               }
             ]
           },
@@ -109814,11 +110359,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Agravante",
+                        "text": "Tope en reincidencia",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Agravante",
+                            "text": "Tope en reincidencia",
                             "bold": true
                           }
                         ]
@@ -109915,11 +110460,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Empresas que no son de menor tamaño y reinciden: hasta 2% de sus ingresos anuales",
+                        "text": "Hasta el triple. Para empresas que no son de menor tamaño, hasta el 2 % de los ingresos anuales si ese monto supera el triple.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Empresas que no son de menor tamaño y reinciden: hasta 2% de sus ingresos anuales"
+                            "text": "Hasta el triple. Para empresas que no son de menor tamaño, hasta el 2 % de los ingresos anuales si ese monto supera el triple."
                           }
                         ]
                       }
@@ -109965,11 +110510,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Empresas que no son de menor tamaño y reinciden: hasta 4% de sus ingresos anuales",
+                        "text": "Hasta el triple. Para empresas que no son de menor tamaño, hasta el 4 % de los ingresos anuales si ese monto supera el triple.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Empresas que no son de menor tamaño y reinciden: hasta 4% de sus ingresos anuales"
+                            "text": "Hasta el triple. Para empresas que no son de menor tamaño, hasta el 4 % de los ingresos anuales si ese monto supera el triple."
                           }
                         ]
                       }
@@ -109982,11 +110527,18 @@
           },
           {
             "kind": "p",
-            "text": "Fuente: Ley 21.719, art. 35, Diario Oficial 13-12-2024.",
+            "text": "Fuente. Ley 21.719, arts. 35 y 36.",
             "style": "Nota",
             "runs": [
               {
-                "text": "Fuente: Ley 21.719, art. 35, Diario Oficial 13-12-2024."
+                "text": "Fuente. "
+              },
+              {
+                "text": "Ley 21.719, arts. 35 y 36",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+              },
+              {
+                "text": "."
               }
             ]
           },
@@ -110008,10 +110560,10 @@
           },
           {
             "kind": "p",
-            "text": "Dos matices del artículo 35. La infracción leve puede terminar en una amonestación escrita en lugar de multa, y la Agencia fija además medidas para corregir la causal en un plazo no mayor a sesenta días, bajo un recargo de 50% si no se adoptan. Y la reincidencia, que agrava la sanción, exige haber sido sancionado en dos o más ocasiones en los últimos treinta meses (art. 36).",
+            "text": "La infracción leve puede terminar en amonestación escrita. La Agencia también fija medidas correctivas con un plazo de hasta sesenta días. Si no se adoptan, aplica un recargo de 50 % sobre la multa. Hay reincidencia con dos o más sanciones firmes o ejecutoriadas en los últimos 30 meses. Para el cálculo porcentual se consideran los ingresos por ventas, servicios y otras actividades del giro del último año calendario.",
             "runs": [
               {
-                "text": "Dos matices del artículo 35. La infracción leve puede terminar en una amonestación escrita en lugar de multa, y la Agencia fija además medidas para corregir la causal en un plazo no mayor a sesenta días, bajo un recargo de 50% si no se adoptan. Y la reincidencia, que agrava la sanción, exige haber sido sancionado en dos o más ocasiones en los últimos treinta meses (art. 36)."
+                "text": "La infracción leve puede terminar en amonestación escrita. La Agencia también fija medidas correctivas con un plazo de hasta sesenta días. Si no se adoptan, aplica un recargo de 50 % sobre la multa. Hay reincidencia con dos o más sanciones firmes o ejecutoriadas en los últimos 30 meses. Para el cálculo porcentual se consideran los ingresos por ventas, servicios y otras actividades del giro del último año calendario."
               }
             ]
           },
@@ -110564,41 +111116,34 @@
           },
           {
             "kind": "p",
-            "text": "Las prohibiciones rigen desde el 2-2-2025 y las reglas de modelos de propósito general desde el 2-8-2025. El Reglamento (UE) 2026/1744, conocido como AI Omnibus, adoptado el 8-7-2026, publicado en el Diario Oficial de la UE el 24-7-2026 y en vigor desde el 27-7-2026, movió las obligaciones de alto riesgo del anexo III del 2-8-2026 al 2-12-2027, y las del anexo I, que cubre IA integrada en productos regulados, al 2-8-2028; ciertos sistemas de autoridades públicas tienen un plazo especial hasta el 2-8-2030. También fijó el 2-12-2026 como plazo para que los sistemas generativos ya comercializados marquen sus contenidos sintéticos y como inicio de dos nuevas prohibiciones: las aplicaciones que desnudan imágenes sin consentimiento y el material de abuso sexual infantil. El Omnibus no sacó el scoring crediticio del anexo III: la lista que publica artificialintelligenceact.eu sigue incluyéndolo.",
+            "text": "El Digital Omnibus on AI aplazó al 2 de diciembre de 2027 la aplicación de las obligaciones para sistemas de alto riesgo del Anexo III.",
             "runs": [
               {
-                "text": "Las prohibiciones rigen desde el 2-2-2025 y las reglas de modelos de propósito general desde el 2-8-2025. El Reglamento (UE) 2026/1744, conocido como AI Omnibus, adoptado el 8-7-2026, publicado en el Diario Oficial de la UE el 24-7-2026 y en vigor desde el 27-7-2026, movió las obligaciones de alto riesgo del anexo III del 2-8-2026 al 2-12-2027, y las del anexo I, que cubre IA integrada en productos regulados, al 2-8-2028; ciertos sistemas de autoridades públicas tienen un plazo especial hasta el 2-8-2030. También fijó el 2-12-2026 como plazo para que los sistemas generativos ya comercializados marquen sus contenidos sintéticos y como inicio de dos nuevas prohibiciones: las aplicaciones que desnudan imágenes sin consentimiento y el material de abuso sexual infantil. El Omnibus no sacó el scoring crediticio del anexo III: la lista que publica artificialintelligenceact.eu sigue incluyéndolo."
+                "text": "El Digital Omnibus on AI aplazó al 2 de diciembre de 2027 la aplicación de las obligaciones para sistemas de alto riesgo del Anexo III."
               }
             ]
           },
           {
             "kind": "p",
-            "text": "Fuentes: Anexo III y explorador del Digital Omnibus en artificialintelligenceact.eu, y el resumen de Orrick. Leídos el 07-12-2026; no se abrió EUR-Lex (la página cargó vacía) ni el texto del artículo 4 del Omnibus, así que la entrada en vigor se apoya en los resúmenes.",
+            "text": "Fuentes de la Comisión Europea. Anexo III y calendario del Digital Omnibus on AI.",
             "style": "Nota",
             "runs": [
               {
-                "text": "Fuentes: "
+                "text": "Fuentes de la Comisión Europea. "
               },
               {
                 "text": "Anexo III",
-                "url": "https://artificialintelligenceact.eu/annex/3/"
+                "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
               },
               {
                 "text": " y "
               },
               {
-                "text": "explorador del Digital Omnibus",
-                "url": "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
+                "text": "calendario del Digital Omnibus on AI",
+                "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
               },
               {
-                "text": " en artificialintelligenceact.eu, y el "
-              },
-              {
-                "text": "resumen de Orrick",
-                "url": "https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes"
-              },
-              {
-                "text": ". Leídos el 07-12-2026; no se abrió EUR-Lex (la página cargó vacía) ni el texto del artículo 4 del Omnibus, así que la entrada en vigor se apoya en los resúmenes."
+                "text": "."
               }
             ]
           },
@@ -111211,6 +111756,39 @@
               },
               {
                 "text": " Un agente conectado al correo reenvía por error datos de clientes a una dirección externa. ¿Qué normas se activan y qué plazo corre primero?"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "6.4 Triple frente bancario chileno",
+            "style": "Heading2",
+            "runs": [
+              {
+                "text": "6.4 Triple frente bancario chileno"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Para revisar un caso de IA bancaria, cubre tres frentes. La Comisión para el Mercado Financiero (CMF) aporta los capítulos 20-10 de ciberseguridad y 20-7 de externalización. La Ley 21.663 considera a la banca un servicio esencial y la Agencia Nacional de Ciberseguridad (ANCI) ha calificado a bancos como operadores de importancia vital (OIV). El Financial Stability Board (FSB) aporta una referencia internacional no vinculante para gobernar la IA y revisar la supervisión humana, el riesgo tecnológico y los terceros. Nóminas de la ANCI e informe final del FSB.",
+            "runs": [
+              {
+                "text": "Para revisar un caso de IA bancaria, cubre tres frentes. La Comisión para el Mercado Financiero (CMF) aporta los capítulos 20-10 de ciberseguridad y 20-7 de externalización. La Ley 21.663 considera a la banca un servicio esencial y la Agencia Nacional de Ciberseguridad (ANCI) ha calificado a bancos como operadores de importancia vital (OIV). El Financial Stability Board (FSB) aporta una referencia internacional no vinculante para gobernar la IA y revisar la supervisión humana, el riesgo tecnológico y los terceros. "
+              },
+              {
+                "text": "Nóminas de la ANCI",
+                "url": "https://anci.gob.cl/normativa/resoluciones/"
+              },
+              {
+                "text": " e "
+              },
+              {
+                "text": "informe final del FSB",
+                "url": "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+              },
+              {
+                "text": "."
               }
             ]
           }
@@ -112405,6 +112983,599 @@
                 "text": " Un agente de Power Automate lee los correos que llegan a un buzón de reclamos, los clasifica con un LLM y responde automáticamente a los clientes. ¿Cuáles de las tres capacidades de la tríada tiene y qué cambiarías en el diseño?"
               }
             ]
+          },
+          {
+            "kind": "p",
+            "text": "9.4 Riesgos de aplicaciones agénticas",
+            "style": "Heading2",
+            "runs": [
+              {
+                "text": "9.4 Riesgos de aplicaciones agénticas"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Usa esta tabla para revisar qué cambia cuando un modelo puede llamar herramientas y actuar. La semana 12, sección 6.1, desarrolla el mapa para agentes con herramientas. OWASP Top 10 for Agentic Applications 2026.",
+            "runs": [
+              {
+                "text": "Usa esta tabla para revisar qué cambia cuando un modelo puede llamar herramientas y actuar. La semana 12, sección 6.1, desarrolla el mapa para agentes con herramientas. "
+              },
+              {
+                "text": "OWASP Top 10 for Agentic Applications 2026",
+                "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Tabla 9. Riesgos agénticos y controles iniciales",
+            "style": "Caption",
+            "runs": [
+              {
+                "text": "Tabla 9. Riesgos agénticos y controles iniciales"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Riesgo OWASP",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Riesgo OWASP",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Qué revisar",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Qué revisar",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Control",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Control",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI01 Agent Goal Hijack",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI01 Agent Goal Hijack",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Desvío de la meta",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Desvío de la meta"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Fijar el propósito y validar las acciones fuera del modelo.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Fijar el propósito y validar las acciones fuera del modelo."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI02 Tool Misuse and Exploitation",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI02 Tool Misuse and Exploitation",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Uso indebido de herramientas",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Uso indebido de herramientas"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Limitar operaciones, destinos y frecuencia.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Limitar operaciones, destinos y frecuencia."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI03 Identity and Privilege Abuse",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI03 Identity and Privilege Abuse",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Abuso de identidad o permisos",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Abuso de identidad o permisos"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Asignar credenciales propias y de alcance mínimo.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Asignar credenciales propias y de alcance mínimo."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI04 Agentic Supply Chain Vulnerabilities",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI04 Agentic Supply Chain Vulnerabilities",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Dependencias de terceros comprometidas",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Dependencias de terceros comprometidas"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Revisar y aprobar versiones de conectores y herramientas.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Revisar y aprobar versiones de conectores y herramientas."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI05 Unexpected Code Execution (RCE)",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI05 Unexpected Code Execution (RCE)",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Ejecución de código imprevista",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Ejecución de código imprevista"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Deshabilitar la ejecución cuando no se requiera y aislarla cuando se autorice.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Deshabilitar la ejecución cuando no se requiera y aislarla cuando se autorice."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI06 Memory & Context Poisoning",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI06 Memory & Context Poisoning",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Alteración del contexto o de la memoria",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Alteración del contexto o de la memoria"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Validar la procedencia y controlar qué se guarda.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Validar la procedencia y controlar qué se guarda."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI07 Insecure Inter-Agent Communication",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI07 Insecure Inter-Agent Communication",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Comunicación entre agentes insegura",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Comunicación entre agentes insegura"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Autenticar el emisor y validar los mensajes.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Autenticar el emisor y validar los mensajes."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI08 Cascading Failures",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI08 Cascading Failures",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Fallos que se propagan",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Fallos que se propagan"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Cortar la cadena ante fallas repetidas y limitar intentos.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Cortar la cadena ante fallas repetidas y limitar intentos."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI09 Human-Agent Trust Exploitation",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI09 Human-Agent Trust Exploitation",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Abuso de la confianza humana",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Abuso de la confianza humana"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Exigir evidencia y mostrar el efecto antes de aprobar.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Exigir evidencia y mostrar el efecto antes de aprobar."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "ASI10 Rogue Agents",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "ASI10 Rogue Agents",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Agentes que actúan fuera de control",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Agentes que actúan fuera de control"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Detectar desvíos, detener ejecuciones y revocar accesos.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Detectar desvíos, detener ejecuciones y revocar accesos."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -113187,6 +114358,76 @@
                         "runs": [
                           {
                             "text": "Primer aviso al CSIRT Nacional, dentro de tres horas desde que se conoce un incidente de efecto significativo"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "FSB",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "FSB",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Financial Stability Board, organismo internacional de estabilidad financiera que publica prácticas no vinculantes para la adopción responsable de IA.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Financial Stability Board, organismo internacional de estabilidad financiera que publica prácticas no vinculantes para la adopción responsable de IA."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "OWASP ASI",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "OWASP ASI",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Códigos ASI01 a ASI10 del Top 10 de OWASP para identificar riesgos de aplicaciones agénticas.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Códigos ASI01 a ASI10 del Top 10 de OWASP para identificar riesgos de aplicaciones agénticas."
                           }
                         ]
                       }
@@ -114148,124 +115389,6 @@
             "runs": [
               {
                 "text": "https://www.cuatrecasas.com/es/global/tecnologia-medios-digitales/art/ley-marco-ciberseguridad-entrada-vigencia-articulos-diferidos"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "14.4 Regulación europea",
-            "style": "Heading2",
-            "runs": [
-              {
-                "text": "14.4 Regulación europea"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "artificialintelligenceact.eu. Annex III: High-Risk AI Systems Referred to in Article 6(2). Inglés.",
-            "runs": [
-              {
-                "text": "artificialintelligenceact.eu. Annex III: High-Risk AI Systems Referred to in Article 6(2). Inglés."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Las ocho áreas del anexo III, con el punto 5(b) sobre solvencia crediticia. Espejo del Future of Life Institute, no EUR-Lex. Base de la sección 5.2.",
-            "runs": [
-              {
-                "text": "Las ocho áreas del anexo III, con el punto 5(b) sobre solvencia crediticia. Espejo del Future of Life Institute, no EUR-Lex. Base de la sección 5.2."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "https://artificialintelligenceact.eu/annex/3/",
-            "runs": [
-              {
-                "text": "https://artificialintelligenceact.eu/annex/3/"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "artificialintelligenceact.eu. Digital Omnibus on AI: explorador del Reglamento (UE) 2026/1744. Inglés.",
-            "runs": [
-              {
-                "text": "artificialintelligenceact.eu. Digital Omnibus on AI: explorador del Reglamento (UE) 2026/1744. Inglés."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Fechas de aplicación del anexo III (2-12-2027) y del anexo I (2-8-2028). Base de la sección 5.2.",
-            "runs": [
-              {
-                "text": "Fechas de aplicación del anexo III (2-12-2027) y del anexo I (2-8-2028). Base de la sección 5.2."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/",
-            "runs": [
-              {
-                "text": "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Orrick (julio de 2026). EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes. Inglés.",
-            "runs": [
-              {
-                "text": "Orrick (julio de 2026). EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes. Inglés."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Resumen de los ocho cambios del Omnibus con sus fechas. Complementa la sección 5.2.",
-            "runs": [
-              {
-                "text": "Resumen de los ocho cambios del Omnibus con sus fechas. Complementa la sección 5.2."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes",
-            "runs": [
-              {
-                "text": "https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Future of Privacy Forum. The AI Act implementation timeline: what changes under the AI Omnibus. Inglés.",
-            "runs": [
-              {
-                "text": "Future of Privacy Forum. The AI Act implementation timeline: what changes under the AI Omnibus. Inglés."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "Calendario del reglamento europeo tras el paquete de simplificación. Complementa la sección 5.2.",
-            "runs": [
-              {
-                "text": "Calendario del reglamento europeo tras el paquete de simplificación. Complementa la sección 5.2."
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "text": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus",
-            "runs": [
-              {
-                "text": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus"
               }
             ]
           },
@@ -118795,6 +119918,292 @@
                 "text": "Por último, un criterio de oficio: la herramienta no responde por ti. Quien circula un resumen, una minuta o una cifra es responsable de su contenido, aunque lo haya redactado un asistente."
               }
             ]
+          },
+          {
+            "kind": "p",
+            "text": "9.4 Cápsula puente de 60 minutos antes de la semana 5",
+            "style": "Heading2",
+            "runs": [
+              {
+                "text": "9.4 Cápsula puente de 60 minutos antes de la semana 5"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Practica con una solicitud ficticia. Define su estructura con JSON (JavaScript Object Notation) Schema. Luego usa el protocolo HTTP (Hypertext Transfer Protocol) para enviar una petición a una interfaz de programación de aplicaciones o API (Application Programming Interface) que siga el estilo REST (Representational State Transfer). Al terminar, conserva el contrato de datos, el resultado de la petición y el cambio versionado.",
+            "runs": [
+              {
+                "text": "Practica con una solicitud ficticia. Define su estructura con JSON (JavaScript Object Notation) Schema. Luego usa el protocolo HTTP (Hypertext Transfer Protocol) para enviar una petición a una interfaz de programación de aplicaciones o API (Application Programming Interface) que siga el estilo REST (Representational State Transfer). Al terminar, conserva el contrato de datos, el resultado de la petición y el cambio versionado."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "style": "Caption",
+            "text": "Tabla 10. Práctica puente",
+            "runs": [
+              {
+                "text": "Tabla 10. Práctica puente"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Tiempo",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Tiempo",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Tema",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Tema",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Práctica",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Práctica",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "20 min",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "20 min",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "JSON Schema",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "JSON Schema"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "En el Explorador de JSON, ubica los campos de una solicitud. Define un esquema con type, properties y required. Comprueba un ejemplo válido y otro sin un campo obligatorio.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "En el Explorador de JSON, ubica los campos de una solicitud. Define un esquema con type, properties y required. Comprueba un ejemplo válido y otro sin un campo obligatorio."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "15 min",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "15 min",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "HTTP y REST",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "HTTP y REST"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "En el Lector de peticiones, identifica método, ruta, encabezados y cuerpo. En una API REST, usa GET para leer un recurso y POST para solicitar su creación. Interpreta el código de respuesta.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "En el Lector de peticiones, identifica método, ruta, encabezados y cuerpo. En una API REST, usa GET para leer un recurso y POST para solicitar su creación. Interpreta el código de respuesta."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "10 min",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "10 min",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Variables de entorno",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Variables de entorno"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Define una variable de prueba en PowerShell con $env:API_BASE_URL y léela desde la sesión. Si usas un archivo .env local, exclúyelo con .gitignore. Usa valores ficticios.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Define una variable de prueba en PowerShell con $env:API_BASE_URL y léela desde la sesión. Si usas un archivo .env local, exclúyelo con .gitignore. Usa valores ficticios."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "15 min",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "15 min",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Git básico",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Git básico"
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "En una carpeta de práctica, usa git init si aún no es un repositorio. Revisa git status y git diff. Prepara el esquema y su ejemplo con git add, revisa git diff --staged y registra el cambio local con git commit.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "En una carpeta de práctica, usa git init si aún no es un repositorio. Revisa git status y git diff. Prepara el esquema y su ejemplo con git add, revisa git diff --staged y registra el cambio local con git commit."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -120402,6 +121811,21 @@
               "Linux Foundation (09-04-2026). A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year. Comunicado. Inglés.",
               "La versión 1.0 de A2A y su relación con MCP. Base de la sección 7.2.",
               "https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year"
+            ],
+            [
+              "Anthropic. Claude Academy.",
+              "Catálogo oficial de cursos gratuitos sobre Claude.",
+              "https://academy.claude.com"
+            ],
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
+            [
+              "Hugging Face. AI Agents Course. Inglés.",
+              "Curso práctico sobre herramientas, agentes y recuperación de información.",
+              "https://huggingface.co/learn/agents-course"
             ]
           ]
         },
@@ -136175,6 +137599,11 @@
               "Anthropic. Claude Code overview. Documentación de Claude Code. Inglés.",
               "Qué es Claude Code y dónde corre. Base del capítulo 3.1.",
               "https://code.claude.com/docs/en/overview"
+            ],
+            [
+              "Anthropic. Claude Academy.",
+              "Catálogo oficial de cursos gratuitos sobre Claude.",
+              "https://academy.claude.com"
             ]
           ]
         },
@@ -142182,6 +143611,21 @@
               "NIST. AI Risk Management Framework. Inglés.",
               "Marco voluntario de gestión de riesgos de IA y su estado de revisión.",
               "https://www.nist.gov/itl/ai-risk-management-framework"
+            ],
+            [
+              "Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.",
+              "Informe final de octubre de 2026 con 12 prácticas no vinculantes.",
+              "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+            ],
+            [
+              "Microsoft. AI Agents for Beginners. Inglés.",
+              "Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.",
+              "https://github.com/microsoft/ai-agents-for-beginners"
+            ],
+            [
+              "Lakera. Gandalf. Inglés.",
+              "Recurso educativo sobre protección de instrucciones en aplicaciones de IA.",
+              "https://gandalf.lakera.ai/"
             ]
           ]
         },
@@ -143514,6 +144958,15 @@
             "runs": [
               {
                 "text": "Los controles se complementan. Si apruebas un comando por error, el entorno donde se ejecuta todavía puede limitar los archivos a los que tiene acceso."
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Aplica mínima agencia (least agency). Si el resumen solo requiere lectura, habilita esa operación y fija su origen. Deja los pasos rutinarios en un flujo predefinido y reserva la autonomía para decisiones acotadas. La tabla del capítulo 7 muestra cómo probar estos límites.",
+            "runs": [
+              {
+                "text": "Aplica mínima agencia (least agency). Si el resumen solo requiere lectura, habilita esa operación y fija su origen. Deja los pasos rutinarios en un flujo predefinido y reserva la autonomía para decisiones acotadas. La tabla del capítulo 7 muestra cómo probar estos límites."
               }
             ]
           },
@@ -145368,11 +146821,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Limitar herramientas y aprobar ejecución",
+                        "text": "Autorizar herramientas, operaciones y destinos específicos. Confirmar efectos externos.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Limitar herramientas y aprobar ejecución"
+                            "text": "Autorizar herramientas, operaciones y destinos específicos. Confirmar efectos externos."
                           }
                         ]
                       }
@@ -145418,11 +146871,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Un límite de confianza por Gateway y prueba",
+                        "text": "Asignar identidad propia por agente, con credenciales de alcance mínimo y revocables.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Un límite de confianza por Gateway y prueba"
+                            "text": "Asignar identidad propia por agente, con credenciales de alcance mínimo y revocables."
                           }
                         ]
                       }
@@ -145668,11 +147121,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Límites por paso y revisión humana",
+                        "text": "Acotar pasos e intentos, detener dependencias ante fallas repetidas y derivar a revisión humana.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Límites por paso y revisión humana"
+                            "text": "Acotar pasos e intentos, detener dependencias ante fallas repetidas y derivar a revisión humana."
                           }
                         ]
                       }
@@ -145768,11 +147221,11 @@
                     "blocks": [
                       {
                         "kind": "p",
-                        "text": "Revisar la configuración con openclaw security audit y tener plan de apagado",
+                        "text": "Alertar ante desvíos y probar un corte que detenga ejecuciones y revoque accesos.",
                         "style": "TableText",
                         "runs": [
                           {
-                            "text": "Revisar la configuración con openclaw security audit y tener plan de apagado"
+                            "text": "Alertar ante desvíos y probar un corte que detenga ejecuciones y revoque accesos."
                           }
                         ]
                       }
@@ -146825,6 +148278,22 @@
           },
           {
             "kind": "p",
+            "text": "El informe final del Financial Stability Board (FSB), publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 calibra la supervisión humana según materialidad, riesgo y autonomía. La 11 aborda el riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). La 12 trata las dependencias de terceros. Para el resumen diario, registra quién inició cada ejecución, qué herramienta se llamó, qué se aprobó y cuál fue el resultado. Prueba el mecanismo de detención de emergencia (kill switch), incluida la revocación de accesos. Informe final del FSB.",
+            "runs": [
+              {
+                "text": "El informe final del Financial Stability Board (FSB), publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 calibra la supervisión humana según materialidad, riesgo y autonomía. La 11 aborda el riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). La 12 trata las dependencias de terceros. Para el resumen diario, registra quién inició cada ejecución, qué herramienta se llamó, qué se aprobó y cuál fue el resultado. Prueba el mecanismo de detención de emergencia (kill switch), incluida la revocación de accesos. "
+              },
+              {
+                "text": "Informe final del FSB",
+                "url": "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "kind": "p",
             "text": "9.2 Marco normativo chileno en términos generales",
             "runs": [
               {
@@ -147785,6 +149254,41 @@
                     "span": 1
                   }
                 ]
+              },
+              {
+                "cells": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Mínima agencia (least agency)",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Mínima agencia (least agency)",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "p",
+                        "text": "Limitar las decisiones, herramientas y acciones autónomas del agente a lo necesario para su tarea.",
+                        "style": "TableText",
+                        "runs": [
+                          {
+                            "text": "Limitar las decisiones, herramientas y acciones autónomas del agente a lo necesario para su tarea."
+                          }
+                        ]
+                      }
+                    ],
+                    "span": 1
+                  }
+                ]
               }
             ]
           }
@@ -148730,6 +150234,26 @@
               "Comisión para el Mercado Financiero (17-06-2025). Norma de Carácter General N° 538 sobre medidas de seguridad y autenticación de operaciones sometidas a la Ley N° 20.009. Español.",
               "No es una norma de IA; se cita solo como ejemplo de exigencia de trazabilidad y registros auditables en el sector financiero.",
               "https://www.cmfchile.cl/normativa/ncg_538_2025.pdf"
+            ]
+          ]
+        },
+        {
+          "title": "CURSOS Y LECTURAS APLICADAS",
+          "entries": [
+            [
+              "Hugging Face. AI Agents Course. Inglés.",
+              "Curso práctico sobre herramientas, agentes y recuperación de información.",
+              "https://huggingface.co/learn/agents-course"
+            ],
+            [
+              "Huyen, Chip. AI Engineering. Inglés.",
+              "Material complementario del libro sobre diseño y evaluación de aplicaciones con modelos fundacionales.",
+              "https://github.com/chiphuyen/aie-book"
+            ],
+            [
+              "Parlance Labs. AI Evals for Engineers & PMs. Inglés.",
+              "Curso sobre diseño de evaluaciones, análisis de errores y seguimiento de calidad.",
+              "https://maven.com/parlance-labs/evals"
             ]
           ]
         }

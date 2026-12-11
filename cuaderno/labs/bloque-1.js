@@ -333,6 +333,151 @@
     }
   }
 
+  function initTokenCostLab(copyTextWithFallback) {
+    const lab = document.querySelector('[data-sim="token-cost"]');
+    if (!lab) return;
+
+    // Tarifas ficticias por millón de tokens para ensayar distintos escenarios.
+    const presets = {
+      Haiku: { inputRate: 1, outputRate: 5, writeRate: 1.25, readRate: 0.1 },
+      Sonnet: { inputRate: 3, outputRate: 15, writeRate: 3.75, readRate: 0.3 },
+      Opus: { inputRate: 6, outputRate: 30, writeRate: 7.5, readRate: 0.6 },
+    };
+    const form = lab.querySelector("form");
+    const fields = form.elements;
+    const cacheRates = lab.querySelector("[data-cost-cache-rates]");
+    const result = lab.querySelector("[data-cost-result]");
+    const feedback = lab.querySelector("[data-cost-feedback]");
+    const copyBtn = lab.querySelector("[data-cost-copy]");
+    const number = new Intl.NumberFormat("es-CL");
+    const amount = new Intl.NumberFormat("es-CL", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 8,
+    });
+    const usd = (value) => `USD ${amount.format(value)}`;
+    let markdown = "";
+
+    const loadPreset = () => {
+      for (const [name, rate] of Object.entries(presets[fields.model.value])) {
+        fields[name].value = rate;
+      }
+    };
+    const syncCache = () => {
+      cacheRates.hidden = !fields.caching.checked;
+      cacheRates.disabled = cacheRates.hidden;
+    };
+    const clearResult = () => {
+      markdown = "";
+      result.replaceChildren();
+      feedback.textContent = "";
+      copyBtn.disabled = true;
+    };
+
+    fields.model.addEventListener("change", loadPreset);
+    fields.caching.addEventListener("change", syncCache);
+    form.addEventListener("input", clearResult);
+    form.addEventListener("invalid", (event) => {
+      if (event.target !== form.querySelector("[name]:invalid")) return;
+      const fieldLabel = event.target.closest("label").querySelector("span").textContent;
+      feedback.textContent = event.target === fields.promptText
+        ? "Escribe un texto o carga el ejemplo ficticio."
+        : `Revisa el campo ?${fieldLabel}?. ${event.target.validationMessage}`;
+    }, true);
+    fields.promptText.addEventListener("input", () => fields.promptText.setCustomValidity(""));
+    lab.querySelector("[data-cost-example]").addEventListener("click", () => {
+      fields.promptText.value = "Resume en tres viñetas esta ficha ficticia de una biblioteca comunitaria. "
+        + "El taller de encuadernación se hará en la sala del segundo piso. Hay materiales para el grupo. "
+        + "Queda pendiente confirmar el horario. Si falta algún dato, escribe «sin dato».";
+      fields.promptText.setCustomValidity("");
+      clearResult();
+      fields.promptText.focus();
+    });
+    lab.querySelector("[data-cost-reset]").addEventListener("click", () => {
+      form.reset();
+      fields.promptText.setCustomValidity("");
+      loadPreset();
+      syncCache();
+      clearResult();
+      feedback.textContent = "Laboratorio reiniciado.";
+      fields.promptText.focus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = fields.promptText.value;
+      if (!text.trim()) {
+        fields.promptText.setCustomValidity("Escribe un texto o carga el ejemplo ficticio.");
+        fields.promptText.reportValidity();
+        return;
+      }
+
+      const inputTokens = Math.ceil(Array.from(text).length / 4);
+      const outputTokens = fields.outputTokens.valueAsNumber;
+      const contextWindow = fields.contextWindow.valueAsNumber;
+      const monthlyQueries = fields.monthlyQueries.valueAsNumber;
+      const hypothesis = fields.hypothesis.valueAsNumber;
+      const inputRate = fields.inputRate.valueAsNumber;
+      const outputRate = fields.outputRate.valueAsNumber;
+      const writeRate = fields.writeRate.valueAsNumber;
+      const readRate = fields.readRate.valueAsNumber;
+      const cached = fields.caching.checked;
+      const totalTokens = inputTokens + outputTokens;
+      const contextUsed = (totalTokens / contextWindow) * 100;
+      const costPerQuery = (rate) => (inputTokens * rate + outputTokens * outputRate) / 1_000_000;
+      const firstCost = costPerQuery(cached ? writeRate : inputRate);
+      const repeatCost = cached ? costPerQuery(readRate) : firstCost;
+      const monthly = firstCost + repeatCost * (monthlyQueries - 1);
+      const difference = monthly - hypothesis;
+      const comparison = usd(monthly) === usd(hypothesis)
+        ? "La hipótesis coincide con la estimación a la precisión mostrada."
+        : `La hipótesis quedó ${usd(Math.abs(difference))} ${difference > 0 ? "por debajo" : "por encima"} de la estimación.`;
+      const lines = [
+        `Modelo ${fields.model.value} · caché ${cached ? "activada" : "desactivada"}.`,
+        `Prefill (procesar la entrada), tokens estimados a ≈4 caracteres por token: ${number.format(inputTokens)}.`,
+        `Decode (generar la respuesta), tokens de salida estimados: ${number.format(outputTokens)}.`,
+        `Ventana de contexto: ${number.format(totalTokens)} de ${number.format(contextWindow)} tokens (${amount.format(contextUsed)} %).`,
+        cached
+          ? `Costo por consulta: ${usd(firstCost)} en la primera (escritura) y ${usd(repeatCost)} en cada repetición (lectura).`
+          : `Costo por consulta: ${usd(firstCost)}.`,
+        `Costo mensual estimado: ${usd(monthly)} para ${number.format(monthlyQueries)} consultas.`,
+        `Tu hipótesis mensual: ${usd(hypothesis)}. ${comparison}`,
+      ];
+      if (totalTokens > contextWindow) {
+        lines.push("La entrada y la salida estimadas exceden la ventana. El costo corresponde al volumen teórico.");
+      }
+      if (cached) lines.push("Supuesto de caché: una escritura mensual y reutilización de toda la entrada en las consultas restantes.");
+
+      const list = document.createElement("ul");
+      list.className = "lab-output";
+      for (const line of lines) {
+        const item = document.createElement("li");
+        item.textContent = line;
+        list.append(item);
+      }
+      result.replaceChildren(list);
+      const rateNote = `Tarifas por millón de tokens (supuestos, verifica el precio vigente): entrada ${usd(inputRate)}, salida ${usd(outputRate)}`
+        + (cached ? `, escritura en caché ${usd(writeRate)}, lectura de caché ${usd(readRate)}.` : ".");
+      markdown = ["## Tokens, contexto y costo por consulta", "", ...[...lines, rateNote].map((line) => `- ${line}`)].join("\n");
+      feedback.textContent = "";
+      copyBtn.disabled = false;
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = markdown;
+      try {
+        if (copyTextWithFallback) await copyTextWithFallback(text);
+        else await navigator.clipboard.writeText(text);
+        if (markdown === text) feedback.textContent = "Resultado copiado en Markdown.";
+      } catch {
+        if (markdown === text) feedback.textContent = "No se pudo copiar el resultado. Intenta de nuevo.";
+      }
+    });
+
+    loadPreset();
+    syncCache();
+    lab.querySelector("[data-cost-submit]").disabled = false;
+  }
+
   /* ------------------------------------------------------------------------
      3. Semana 2 Lab 1 — Threshold & Imbalanced Fraud Confusion Matrix
      ------------------------------------------------------------------------ */
@@ -1737,6 +1882,7 @@
      ------------------------------------------------------------------------ */
   function bootBlock1Labs() {
     const api = window.__CUADERNO__;
+    initTokenCostLab(api?.copyTextWithFallback);
     if (!api) return;
     const { store, copyTextWithFallback, syncRangeProgress } = api;
 

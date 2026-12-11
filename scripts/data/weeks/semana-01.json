@@ -8,7 +8,7 @@
   "labScripts": [
     "labs/bloque-1.js"
   ],
-  "visualJump": "<nav aria-label=\"Esquemas de la semana\">\n            <ul class=\"viz-jump\" role=\"list\">\n              <li><a href=\"#visual-generacion\">Generación de texto</a></li>\n              <li><a href=\"#visual-entrenamiento\">Entrenamiento e inferencia</a></li>\n              <li><a href=\"#visual-atencion\">Atención</a></li>\n              <li><a href=\"#visual-embeddings\">Embeddings</a></li>\n              <li><a href=\"#visual-contexto\">Ventana de contexto</a></li>\n              <li><a href=\"#visual-prompt\">Prompt anotado</a></li>\n            </ul>\n          </nav>",
+  "visualJump": "<nav aria-label=\"Esquemas y laboratorios de la semana\">\n            <ul class=\"viz-jump\" role=\"list\">\n              <li><a href=\"#visual-generacion\">Generación de texto</a></li>\n              <li><a href=\"#visual-entrenamiento\">Entrenamiento e inferencia</a></li>\n              <li><a href=\"#visual-atencion\">Atención</a></li>\n              <li><a href=\"#visual-embeddings\">Embeddings</a></li>\n              <li><a href=\"#visual-contexto\">Ventana de contexto</a></li>\n              <li><a href=\"#visual-prompt\">Prompt anotado</a></li>\n              <li><a href=\"#lab-token-cost\">Tokens, contexto y costo por consulta</a></li>\n            </ul>\n          </nav>",
   "visuals": {
     "3.1": [
       {
@@ -77,7 +77,8 @@
             "id": "wjZofJX0v4M",
             "title": "3Blue1Brown · Transformers (capítulo 5)",
             "duration": "27 min · Audio español",
-            "description": "Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings · Ruta mínima."
+            "description": "Visualiza cómo un Transformer predice el siguiente token y representa palabras con embeddings · Ruta mínima.",
+            "inBibliography": true
           }
         ]
       }
@@ -88,7 +89,8 @@
         "id": "eMlx5fFNoYc",
         "title": "3Blue1Brown · Atención en Transformers (capítulo 6)",
         "duration": "26 min · Audio español",
-        "description": "Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto."
+        "description": "Sigue paso a paso cómo el mecanismo de atención relaciona los tokens de un texto.",
+        "inBibliography": true
       }
     ],
     "3.6": [
@@ -126,6 +128,12 @@
         "type": "lab",
         "html": "<section class=\"interactive-lab\" data-sim=\"prompt-lab\" aria-labelledby=\"sim-prompt-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Anatomía de un prompt</span>\n  <h4 id=\"sim-prompt-title\">Activa las 7 piezas y observa cómo cambia la calidad</h4>\n  <div class=\"prompt-toggles\" role=\"group\" aria-label=\"Componentes del prompt\">\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"rol\" checked><span>1. Rol</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"contexto\" checked><span>2. Contexto</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"tarea\" checked><span>3. Tarea</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"insumo\"><span>4. Insumo delimitado</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"formato\"><span>5. Formato</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"restricciones\"><span>6. Restricciones</span></label>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" data-piece=\"ejemplos\"><span>7. Ejemplo</span></label>\n  </div>\n  <div class=\"prompt-score-row\">\n    <span class=\"prompt-score-label\" data-prompt-score>3 de 7 piezas activas</span>\n    <progress class=\"prompt-score-bar\" max=\"7\" value=\"3\" data-prompt-meter aria-label=\"Nivel de completitud del prompt\"></progress>\n    <button type=\"button\" class=\"btn-secondary\" data-prompt-copy>Copiar prompt armado</button>\n  </div>\n  <pre class=\"prompt-preview\" data-prompt-preview></pre>\n  <p class=\"lab-feedback\" data-prompt-feedback role=\"status\" aria-live=\"polite\"></p>\n</section>"
       }
+    ],
+    "3.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" id=\"lab-token-cost\" data-sim=\"token-cost\" aria-labelledby=\"token-cost-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo</span>\n  <h4 id=\"token-cost-title\">Tokens, contexto y costo por consulta</h4>\n  <p>Simula el costo de consultas repetidas con texto ficticio. Los cálculos se hacen en tu navegador. La estimación usa ≈4 caracteres por token y puede variar según el tokenizador.</p>\n  <form class=\"flow-form\">\n    <label class=\"flow-field\"><span>Texto de entrada ficticio</span>\n      <textarea name=\"promptText\" rows=\"4\" required></textarea>\n    </label>\n    <div><button type=\"button\" class=\"btn-secondary\" data-cost-example>Cargar ejemplo ficticio</button></div>\n    <div class=\"flow-grid\">\n      <label class=\"flow-field\"><span>Modelo (al cambiarlo se cargan sus tarifas de ejemplo)</span>\n        <select name=\"model\"><option>Haiku</option><option>Sonnet</option><option>Opus</option></select>\n      </label>\n      <label class=\"flow-field\"><span>Ventana de contexto (tokens)</span>\n        <input type=\"number\" name=\"contextWindow\" min=\"1\" max=\"1000000000\" step=\"1\" value=\"200000\" required>\n      </label>\n      <label class=\"flow-field\"><span>Salida estimada (tokens)</span>\n        <input type=\"number\" name=\"outputTokens\" min=\"0\" max=\"1000000000\" step=\"1\" value=\"200\" required>\n      </label>\n      <label class=\"flow-field\"><span>Consultas al mes</span>\n        <input type=\"number\" name=\"monthlyQueries\" min=\"1\" max=\"1000000000\" step=\"1\" value=\"50000\" required>\n      </label>\n    </div>\n    <fieldset class=\"flow-grid\" style=\"min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <legend>Tarifas en USD por millón de tokens (supuestos, verifica el precio vigente)</legend>\n      <label class=\"flow-field\"><span>Entrada</span>\n        <input type=\"number\" name=\"inputRate\" min=\"0\" max=\"1000000\" step=\"any\" required>\n      </label>\n      <label class=\"flow-field\"><span>Salida</span>\n        <input type=\"number\" name=\"outputRate\" min=\"0\" max=\"1000000\" step=\"any\" required>\n      </label>\n    </fieldset>\n    <label class=\"toggle-chip\"><input type=\"checkbox\" name=\"caching\"> <span>Activar caché de entrada (prompt caching)</span></label>\n    <fieldset data-cost-cache-rates hidden disabled style=\"min-width:0; margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-sm);\">\n      <legend>Tarifas de caché en USD por millón de tokens (supuestos, verifica el precio vigente)</legend>\n      <p>El escenario simula una escritura el primer uso del mes y lecturas de toda la entrada en las repeticiones. En un servicio real se reutiliza el prefijo que coincide, según los requisitos y la duración de su caché.</p>\n      <div class=\"flow-grid\">\n      <label class=\"flow-field\"><span>Escritura en caché</span>\n        <input type=\"number\" name=\"writeRate\" min=\"0\" max=\"1000000\" step=\"any\" required>\n      </label>\n      <label class=\"flow-field\"><span>Lectura de caché</span>\n        <input type=\"number\" name=\"readRate\" min=\"0\" max=\"1000000\" step=\"any\" required>\n      </label>\n      </div>\n    </fieldset>\n    <div>\n      <label class=\"flow-field\"><span>¿Cuánto crees que cuesta al mes? (USD)</span>\n        <input type=\"number\" name=\"hypothesis\" min=\"0\" max=\"1000000000000000\" step=\"any\" required>\n      </label>\n    </div>\n    <div class=\"lab-controls\">\n      <button type=\"submit\" class=\"btn-primary\" data-cost-submit disabled>Estimar y comparar</button>\n      <button type=\"button\" class=\"btn-secondary\" data-cost-copy disabled>Copiar resultado en Markdown</button>\n      <button type=\"button\" class=\"btn-secondary\" data-cost-reset>Reiniciar</button>\n    </div>\n  </form>\n  <div data-cost-result aria-live=\"polite\" aria-atomic=\"true\"></div>\n  <p class=\"lab-feedback\" data-cost-feedback role=\"status\" aria-live=\"polite\"></p>\n</section>"
+      }
     ]
   },
   "controlHints": {
@@ -142,19 +150,16 @@
       "anchor": "capitulo-3-7",
       "label": "§3.7 Alucinaciones y §8 Verificación",
       "criteria": [
-        "El modelo predice tokens plausibles según probabilidad, no consulta una base de hechos verificados.",
-        "El entrenamiento y las pruebas que solo miden precisión suelen premiar dar una respuesta fluida antes que decir «no sé».",
-        "El tono seguro es estilo lingüístico, no una señal de certeza real.",
-        "Se verifica marcando lo comprobable, pidiendo fuente y cita textual y abriendo la fuente primaria; que dos respuestas coincidan no prueba que sean verdaderas."
+        "El modelo genera continuaciones plausibles y puede dar una cifra errónea con un tono seguro. Algunas pruebas premian responder incluso cuando faltan evidencias.",
+        "Identifica la cifra, pide una fuente con cita textual y comprueba en la fuente primaria que el dato corresponde al periodo y al caso."
       ]
     },
     "2": {
       "anchor": "capitulo-7",
       "label": "§7 Memoria, instrucciones y proyectos",
       "criteria": [
-        "La ventana de contexto es la memoria de trabajo temporal de la conversación actual (mide cuánto texto entra y sale en tokens).",
-        "La memoria del asistente guarda datos entre conversaciones distintas y los vuelve a insertar en el contexto; es limitada y debe revisarse.",
-        "En cuentas personales se guardan preferencias de estudio, no datos del banco, de clientes ni claves; borrar un chat no borra la memoria que nació de él."
+        "La ventana de contexto contiene el texto disponible para responder ahora. La memoria puede guardar datos entre conversaciones y volver a insertarlos en un contexto nuevo.",
+        "En cuentas personales guarda preferencias de estudio y excluye datos del banco, de clientes y credenciales. Revisa la memoria, porque borrar un chat puede dejar datos guardados."
       ]
     },
     "3": {
@@ -193,16 +198,16 @@
       "anchor": "capitulo-4-3",
       "label": "§4.3 Cómo elegir",
       "criteria": [
-        "Los cuatro criterios del apunte: Datos (privacidad/entorno autorizado), Integración (herramientas corporativas), Tarea (tipo de trabajo) y Costo y límites."
+        "Datos e integración. Identifica qué información puedes usar en el entorno autorizado y dónde están los archivos o herramientas que necesitas.",
+        "Tarea y costo. Prueba el asistente con el trabajo concreto y revisa el precio, las cuotas y las funciones de la licencia."
       ]
     },
     "8": {
       "anchor": "capitulo-5-2",
       "label": "§5.2 Técnicas que más rinden",
       "criteria": [
-        "Cuando necesitas un tono, estructura o formato específico que es más fácil mostrar con 2–3 ejemplos que explicar con reglas largas.",
-        "Los delimitadores (comillas triples o etiquetas como <correo> y </correo>) separan claramente tus instrucciones del texto o los datos a procesar.",
-        "Evitan ambigüedades y ayudan a que el modelo no confunda contenido pegado con órdenes."
+        "Usa ejemplos cuando sea más fácil mostrar el tono, la estructura o el formato esperado que describirlo con reglas.",
+        "Usa delimitadores, como <correo> y </correo>, para indicar dónde empieza y termina el material que debe procesar el modelo."
       ]
     },
     "9": {
@@ -217,7 +222,8 @@
       "anchor": "capitulo-5-1",
       "label": "§5.1 Estructura de un prompt",
       "criteria": [
-        "Incluye los siete componentes: rol, contexto, tarea concreta, datos/insumos, formato de salida, restricciones/criterios de calidad y verificación (ej. indicar «sin dato» si falta información)."
+        "Define el rol, el contexto y la tarea de resumir. Identifica el informe y delimita el texto que se usará como insumo.",
+        "Pide un formato de salida observable, fija restricciones para los datos faltantes y agrega un ejemplo de cómo debe verse el resumen."
       ]
     }
   },
@@ -262,7 +268,7 @@
         }
       },
       {
-        "text": "La personalización y la memoria de Microsoft Copilot están en versión preliminar; la memoria vive en el buzón de Exchange del usuario y las políticas de retención de Purview no la alcanzan.",
+        "text": "La personalización y la memoria de Microsoft Copilot están en fase de prueba (preview); la memoria vive en el buzón de Exchange del usuario y las políticas de retención de Purview no la alcanzan.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory",
           "label": "Microsoft Learn"
@@ -277,5 +283,5 @@
       }
     ]
   },
-  "bibliographyIntro": "Recursos verificados en internet el 07-12-2026: se abrió cada enlace y se leyeron las páginas que sustentan datos que cambian (memoria de los asistentes, guía de Gemini, borrador del libro de Jurafsky y Martin). De los videos se comprobó que existen y su título; la duración y el idioma son los de la última verificación (06-12-2026). La mayoría de los recursos está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana 1; el resto sirve para profundizar."
+  "bibliographyIntro": "Para la edición del 07-12-2026, se verificaron en internet los recursos de esa edición: se abrió cada enlace y se leyeron las páginas que sustentan datos que cambian (memoria de los asistentes, guía de Gemini, borrador del libro de Jurafsky y Martin). De los videos se comprobó que existen y su título; la duración y el idioma son los de la última verificación (06-12-2026). La mayoría de los recursos está en inglés; se indica cuando hay versión en español. La ruta mínima basta para la semana 1; el resto sirve para profundizar. Para las incorporaciones de «Visualizaciones y recursos de ingeniería», verificar disponibilidad."
 }

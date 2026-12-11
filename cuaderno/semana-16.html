@@ -407,6 +407,9 @@
 <li>Acuerda quién revisa errores, <em>throttling</em> y retención de evidencia. Revisa el inventario con la periodicidad que acuerdes con TI.</li>
 <li>Antes de retirar un flujo, revisa dependencias y ejecuciones pendientes, desactívalo y registra el retiro.</li>
 </ol>
+<h3 id="capitulo-4-8">4.8 Prácticas del Financial Stability Board (FSB) para una acción bancaria</h3>
+<p>El informe final del FSB, publicado en octubre de 2026, reúne 12 prácticas no vinculantes. La práctica 10 pide supervisión humana proporcional a la materialidad, el riesgo y la autonomía. En el registro de reclamos, muestra el cambio y exige confirmación de quien puede autorizarlo. La práctica 11 aborda riesgo cibernético y de tecnologías de la información y las comunicaciones (TIC). Acuerda un mecanismo de detención de emergencia (kill switch) que bloquee nuevas acciones, cancele ejecuciones pendientes y permita revocar la conexión. La práctica 12 aborda terceros. Identifica quién opera cada conector y cómo se recupera la operación si falla. <a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">Informe final del FSB</a>.</p>
+<p>Aplica mínima agencia (<em>least agency</em>): limita el flujo a crear el registro en la lista prevista. Si el agente actúa con una conexión fija, usa una identidad propia por agente, con permisos acotados y revocables. Para la trazabilidad, vincula el identificador de ejecución, la identidad de la conexión, la confirmación y el resultado. Guarda solo la evidencia necesaria.</p>
 <div class="chapter-footer">
   <button type="button" class="chapter-read-btn" data-chapter-read="w16-capitulo-4" data-chapter-anchor="capitulo-4" aria-pressed="false">
     <span class="chapter-check" aria-hidden="true"></span>
@@ -435,6 +438,12 @@
 <h3 id="capitulo-5-2">5.2 Mínimo privilegio, confirmación y límites de datos</h3>
 <p>En estándar, las herramientas permiten elegir credenciales de quien las usa o de quien las creó y activar <strong>Ask the end user before running</strong> (desactivado por defecto). También puedes restringir la herramienta a un llamado explícito desde un tema, validar entradas y seleccionar salidas. Las políticas de datos controlan conectores y determinados endpoints.</p>
 <div class="study-note"><p><strong>ESQUEMA</strong></p><p>Para registrar el reclamo de práctica: fija la lista y la operación permitida, valida los campos requeridos en el flujo, muestra el resumen y espera confirmación. Conserva solo motivo, descripción y los datos ficticios previstos. Devuelve estado y folio. Comprueba en SharePoint los permisos efectivos de la conexión que escribe. La confirmación acredita intención y la autorización limita el efecto.</p></div>
+<p>Para el registro de reclamos, revisa tres riesgos que identifica la Open Worldwide Application Security Project (OWASP) en el <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a>.</p>
+<ul>
+<li><strong>ASI01 Agent Goal Hijack.</strong> Trata el relato del reclamo como dato. Valida la operación y el destino en el flujo antes de escribir.</li>
+<li><strong>ASI03 Identity and Privilege Abuse.</strong> Comprueba el permiso efectivo de la conexión sobre la lista y vincula la autorización con la solicitud.</li>
+<li><strong>ASI09 Human-Agent Trust Exploitation.</strong> En la confirmación, muestra la acción, el destino y los campos. Entrega el folio solo si la escritura fue exitosa.</li>
+</ul>
 <h3 id="capitulo-5-3">5.3 Prueba de la acción</h3>
 <p>En estándar, abre <strong>Test &gt; Test your agent</strong>, ejecuta una conversación y abre <strong>Activity map</strong>. Con orquestación generativa, selecciona el paso de herramienta y revisa nombre, entradas y salidas. <strong>Track between topics</strong> y <strong>Variables</strong> sirven para revisar el diálogo y sus valores. Microsoft advierte que las actividades de orquestación generativa dentro de un tema pueden quedar fuera del mapa.</p>
 <div class="study-table table-wrapper" role="region" tabindex="0" aria-labelledby="tbl-w16-5">
@@ -1176,6 +1185,16 @@
   <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/external-security-provider">Proveedor externo en ejecución (vista previa)</a><p>1 s decisión, por defecto permite, Block the query configurable</p></li>
   <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Configuración de herramientas y autenticación</a> <span class="bib-tag">En ruta mínima</span><p>Credenciales de usuario/creador, Ask before running, validación entradas</p></li>
   <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention">Políticas de datos en Copilot Studio</a><p>admin-data-loss-prevention</p></li>
+      </ul>
+    </div>
+  </details>
+  <details class="bib-group">
+    <summary>Lecturas complementarias <span class="bib-count">(3)</span></summary>
+    <div class="details-body">
+      <ul class="bibliography">
+  <li><a href="https://github.com/microsoft/ai-agents-for-beginners">Microsoft. AI Agents for Beginners. Inglés.</a><p>Lecciones prácticas sobre diseño, herramientas y evaluación de agentes.</p></li>
+  <li><a href="https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/">Financial Stability Board. Sound Practices for Responsible Adoption of Artificial Intelligence (AI). Inglés.</a><p>Informe final de octubre de 2026. Prácticas 10, 11 y 12.</p></li>
+  <li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP GenAI Security Project. Top 10 for Agentic Applications 2026. Inglés.</a><p>Riesgos de desvío de meta, abuso de identidad y confianza humana.</p></li>
       </ul>
     </div>
   </details>

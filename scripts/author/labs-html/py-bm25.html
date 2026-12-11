@@ -1,0 +1,63 @@
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="py-runner" aria-labelledby="sim-py-bm25-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · RAG con la API de Claude</span>
+  <h3 id="sim-py-bm25-title">Recuperación BM25 en Python con citas y abstención</h3>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios. El código corre en tu navegador con Pyodide (Python compilado a WebAssembly); no envía nada a internet salvo la descarga inicial de Python desde un CDN. Un bucle infinito congela la pestaña.</p>
+  <p class="lab-prompt">Este es el índice de palabras de la sección 4.2, en pocas líneas y sin instalar nada. Revisa qué fragmento sube con cada pregunta y qué pasa cuando la pregunta está fuera del corpus.</p>
+  <div data-py-lab style="display:grid; gap:0.75rem; min-width:0;">
+    <label>Código Python (puedes editarlo)
+      <textarea data-py-code rows="48" spellcheck="false" style="width:100%; box-sizing:border-box; font-family:var(--font-mono, monospace); font-size:0.85rem; tab-size:4;">import math, re
+from collections import Counter
+
+# Fragmentos de una ley FICTICIA (Ley 99.999), solo para practicar.
+fragmentos = [
+    ("Ley 99.999", "Art. 3", "Las entidades deben notificar un incidente grave a la autoridad dentro de 3 horas desde que toman conocimiento."),
+    ("Ley 99.999", "Art. 4", "El informe completo del incidente se entrega dentro de 15 días e incluye causa, impacto y medidas correctivas."),
+    ("Ley 99.999", "Art. 7", "Los datos personales solo pueden usarse para la finalidad informada a la persona titular."),
+    ("Ley 99.999", "Art. 9", "La persona titular puede pedir acceso, rectificación o eliminación de sus datos personales."),
+    ("Ley 99.999", "Art. 12", "Las multas por incumplimiento se fijan según la gravedad y la reincidencia de la entidad."),
+]
+
+# Palabras vacías: sin ellas, "de" o "el" bastan para que una pregunta ajena parezca encontrar evidencia.
+VACIAS = {"de", "la", "el", "en", "es", "un", "una", "los", "las", "y", "o", "a", "que", "mi", "mis", "se", "su", "sus", "del", "al", "por", "para", "con", "puedo", "debo", "cual", "cuantas"}
+
+def palabras(texto):
+    return [w for w in re.findall(r"[^\W_]+", texto.casefold()) if w not in VACIAS]
+
+docs = [palabras(f"{n} {a} {t}") for n, a, t in fragmentos]
+prom = sum(len(d) for d in docs) / len(docs)
+df = Counter(w for d in docs for w in set(d))
+
+def bm25(consulta, k1=1.5, b=0.75):
+    puntos = []
+    for i, d in enumerate(docs):
+        tf = Counter(d)
+        s = 0.0
+        for w in set(palabras(consulta)):
+            if w in tf:
+                idf = math.log(1 + (len(docs) - df[w] + 0.5) / (df[w] + 0.5))
+                s += idf * tf[w] * (k1 + 1) / (tf[w] + k1 * (1 - b + b * len(d) / prom))
+        puntos.append((s, i))
+    return sorted(puntos, reverse=True)
+
+def buscar(pregunta, k=2, minimo=0.5):
+    print("Pregunta:", pregunta)
+    hallados = [(s, i) for s, i in bm25(pregunta)[:k] if s &gt;= minimo]
+    if not hallados:
+        print("  Sin evidencia suficiente: el sistema debe abstenerse de responder.")
+    for s, i in hallados:
+        n, a, t = fragmentos[i]
+        print(f"  [{n}, {a}] puntaje {s:.2f}: {t}")
+
+buscar("¿En cuántas horas debo notificar un incidente grave?")
+buscar("¿Puedo pedir que eliminen mis datos personales?")
+buscar("¿Cuál es el horario de atención de sucursales?")   # fuera del corpus
+# Prueba: cambia k, minimo o la pregunta y mira qué fragmento sube o baja.</textarea>
+    </label>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" data-py-run>Ejecutar</button>
+      <button type="button" data-py-reset>Restaurar código</button>
+    </div>
+    <p data-py-status role="status" aria-live="polite" style="margin:0;"></p>
+    <pre data-py-out aria-live="polite" style="min-height:3rem; margin:0; overflow:auto; white-space:pre-wrap;"></pre>
+  </div>
+</section>

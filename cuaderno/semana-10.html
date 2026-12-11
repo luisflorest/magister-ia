@@ -27,6 +27,7 @@
   <script src="labs/s10-http.js" defer></script>
   <script src="labs/s10-json.js" defer></script>
   <script src="labs/s10-escenario.js" defer></script>
+  <script src="labs/pyodide-lab.js" defer></script>
 </head>
 <body data-page="semana" data-week="10" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -152,6 +153,7 @@
   <ul class="viz-jump" role="list">
     <li><a href="#sim-http-title">Lector de peticiones y respuestas HTTP</a></li>
     <li><a href="#sim-json-title">Explorador de JSON</a></li>
+    <li><a href="#sim-py-json-title">JSON en Python con Pyodide</a></li>
     <li><a href="#sim-escenario-title">Revisor de escenarios de automatización</a></li>
   </ul>
 </nav>
@@ -411,6 +413,50 @@
     <pre data-json-trace style="margin:0.75rem 0 0; padding:0.75rem; background:var(--code-bg); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; overflow:auto; max-height:40vh; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
   </details>
 </section>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-nosnippet data-tts-skip="true" data-sim="py-runner" aria-labelledby="sim-py-json-title" style="min-width:0; overflow-wrap:anywhere;">
+  <span class="lab-kicker">Laboratorio interactivo · Semana 10</span>
+  <h3 id="sim-py-json-title">JSON en Python: leer, validar y evitar duplicados</h3>
+  <p role="note" style="margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;">Ejercicio didáctico con datos ficticios. El código corre en tu navegador con Pyodide (Python compilado a WebAssembly); no envía nada a internet salvo la descarga inicial de Python desde un CDN. Un bucle infinito congela la pestaña.</p>
+  <p class="lab-prompt">Ejecuta el código, luego cambia un campo o rompe el JSON a propósito. Es la misma lógica de control de duplicados que revisa el escenario de Make, escrita en cuatro líneas.</p>
+  <div data-py-lab style="display:grid; gap:0.75rem; min-width:0;">
+    <label>Código Python (puedes editarlo)
+      <textarea data-py-code rows="28" spellcheck="false" style="width:100%; box-sizing:border-box; font-family:var(--font-mono, monospace); font-size:0.85rem; tab-size:4;">import json
+
+# Respuesta ficticia de una API de pagos (no hay datos reales).
+respuesta = '''{
+  "estado": "ok",
+  "eventos": [
+    {"id": "evt-001", "tipo": "pago_recibido", "monto": 12500, "cliente": {"alias": "Cliente A"}},
+    {"id": "evt-002", "tipo": "pago_recibido", "monto": 8900},
+    {"id": "evt-001", "tipo": "pago_recibido", "monto": 12500, "cliente": {"alias": "Cliente A"}}
+  ]
+}'''
+
+datos = json.loads(respuesta)          # texto -&gt; diccionario y listas
+vistos = set()                          # guarda los id ya procesados
+total = 0
+
+for ev in datos["eventos"]:
+    if ev["id"] in vistos:              # control de duplicados (idempotencia)
+        print("Duplicado ignorado:", ev["id"])
+        continue
+    vistos.add(ev["id"])
+    alias = ev.get("cliente", {}).get("alias", "sin cliente")   # campo opcional
+    total += ev["monto"]
+    print(ev["id"], "|", alias, "|", ev["monto"])
+
+print("Total procesado:", total)
+# Prueba: borra la coma de la línea del evt-002 y ejecuta de nuevo para ver un JSON inválido.</textarea>
+    </label>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" data-py-run>Ejecutar</button>
+      <button type="button" data-py-reset>Restaurar código</button>
+    </div>
+    <p data-py-status role="status" aria-live="polite" style="margin:0;"></p>
+    <pre data-py-out aria-live="polite" style="min-height:3rem; margin:0; overflow:auto; white-space:pre-wrap;"></pre>
+  </div>
+</section>
+
 <h3 id="capitulo-4-3">4.3 Errores comunes</h3>
 <p>Las cadenas y los nombres de campo usan comillas dobles. Separa los elementos con comas, pero después del último no pongas coma: cierra directamente con la llave o el corchete. JSON no admite comillas simples ni comentarios, y tampoco los valores undefined y NaN. Para intercambiar datos entre sistemas se usa UTF-8, la codificación que permite representar caracteres como la ñ y las tildes.</p>
 <p>Si un dato aparece vacío en el destino, primero revisa el texto recibido y luego la ruta. Un JSON válido puede traer un campo escrito distinto al esperado o con valor null. Usa nombres únicos dentro de cada objeto para que el dato se pueda interpretar sin ambigüedad.</p>
