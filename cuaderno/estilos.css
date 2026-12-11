@@ -5495,3 +5495,10 @@ dialog::backdrop {
 .juego-cal-grid li.is-study { background: var(--accent); }
 .juego-cal-grid li.is-future { opacity: 0.35; }
 .juego-cal-grid li.is-today { outline: 2px solid var(--accent-secondary); outline-offset: 1px; }
+
+/* Modo juego: en escritorio, mapa alto a la derecha y tarjetas cortas apiladas a la izquierda */
+@media (min-width: 56rem) {
+  .juego-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .juego-stack > .juego-map { grid-column: 2; grid-row: 1 / span 3; }
+  .juego-stack > :not(.juego-map) { grid-column: 1; }
+}
