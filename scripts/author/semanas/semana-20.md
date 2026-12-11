@@ -40,7 +40,7 @@ Defender no es repetir lo que hiciste. Es mostrar qué problema resuelves, con q
 
 :::actualizacion id="actualizacion-w20" title="Verificación de la semana 20" dateLabel="Verificación del 09-12-2026"
 - La Ley 21.855 fijó el 15-10-2027 como fecha de vigencia de la Ley 21.719, según el artículo primero transitorio. | Ley 21.855 en el Diario Oficial | https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf
-- Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés. | Claude 101 | https://anthropic.skilljar.com/claude-101
+- Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés. | Claude 101 | https://academy.claude.com/courses/claude-101
 - Microsoft Learn mantiene activas las certificaciones Azure AI Fundamentals y Power Platform Fundamentals, y la credencial práctica «Build an agent in Microsoft Copilot Studio». | Credencial de Copilot Studio | https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
 :::
 
@@ -436,7 +436,7 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Tu portafolio. Recorre las carpetas de las semanas 13 a 19 con la lista del capítulo 7 y marca qué falta de evidencia o qué contiene datos reales.
 - OWASP. Inglés. Lee los diez riesgos de la edición 2025 y asocia tres al riesgo principal de tu prototipo. | https://genai.owasp.org/llm-top-10/ Top 10 para aplicaciones con LLM
 - NIST. Inglés. Ubica las funciones Govern, Map, Measure y Manage y decide qué función cubre tu análisis de riesgos. | https://www.nist.gov/itl/ai-risk-management-framework Marco de gestión de riesgos de IA
-- Anthropic Academy. Inglés. Si quieres un certificado gratuito, empieza por el curso de fluidez en IA. | https://anthropic.skilljar.com/ai-fluency-framework-foundations AI Fluency: Framework & Foundations | https://anthropic.skilljar.com/claude-101 Claude 101
+- Anthropic Academy. Inglés. Si quieres un certificado gratuito, empieza por el curso de fluidez en IA. | https://academy.claude.com/courses/ai-fluency-framework-foundations AI Fluency: Framework & Foundations | https://academy.claude.com/courses/claude-101 Claude 101
 :::
 
 :::fuentes MARCOS DE RIESGO Y EVALUACIÓN
@@ -454,12 +454,12 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 :::
 
 :::fuentes CREDENCIALES Y CURSOS
-- Anthropic Academy. Claude 101. Inglés. | Gratuito, con certificado de finalización. Capítulo 9. | https://anthropic.skilljar.com/claude-101
-- Anthropic Academy. AI Fluency: Framework & Foundations. Inglés. | Marco de las cuatro competencias de Dakan y Feller. Capítulo 9. | https://anthropic.skilljar.com/ai-fluency-framework-foundations
-- Anthropic Academy. Claude Code in Action. Inglés. | Gratuito. Capítulo 9. | https://anthropic.skilljar.com/claude-code-in-action
-- Anthropic Academy. Building with the Claude API. Inglés. | Gratuito. Capítulo 9. | https://anthropic.skilljar.com/claude-with-the-anthropic-api
-- Anthropic Academy. Introduction to Model Context Protocol. Inglés. | Gratuito. Capítulo 9. | https://anthropic.skilljar.com/introduction-to-model-context-protocol
-- Anthropic Academy. Introduction to agent skills. Inglés. | Gratuito. Capítulo 9. | https://anthropic.skilljar.com/introduction-to-agent-skills
+- Anthropic Academy. Claude 101. Inglés. | Gratuito, con certificado de finalización. Capítulo 9. | https://academy.claude.com/courses/claude-101
+- Anthropic Academy. AI Fluency: Framework & Foundations. Inglés. | Marco de las cuatro competencias de Dakan y Feller. Capítulo 9. | https://academy.claude.com/courses/ai-fluency-framework-foundations
+- Anthropic Academy. Claude Code in Action. Inglés. | Gratuito. Capítulo 9. | https://academy.claude.com/courses/claude-code-in-action
+- Anthropic Academy. Building with the Claude API. Inglés. | Gratuito. Capítulo 9. | https://academy.claude.com/courses/building-with-the-claude-api
+- Anthropic Academy. Introduction to Model Context Protocol. Inglés. | Gratuito. Capítulo 9. | https://academy.claude.com/courses/introduction-to-model-context-protocol
+- Anthropic Academy. Introduction to agent skills. Inglés. | Gratuito. Capítulo 9. | https://academy.claude.com/courses/introduction-to-agent-skills
 - Microsoft Learn. Azure AI Fundamentals. Inglés. | Certificación activa a la fecha, examen AI-901. Capítulo 9. | https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/
 - Microsoft Learn. Power Platform Fundamentals. Inglés. | Certificación activa a la fecha, examen PL-900. Capítulo 9. | https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/
 - Microsoft Learn. Build an agent in Microsoft Copilot Studio. Inglés. | Credencial práctica. Capítulo 9. | https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
