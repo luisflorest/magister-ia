@@ -205,6 +205,7 @@
     reviewed += 1;
     pos += 1;
     show();
+    body.querySelector("[data-rp-reveal]")?.focus(); // el botón anterior desapareció: no perder el foco
   }
 
   fetch("repaso.json")

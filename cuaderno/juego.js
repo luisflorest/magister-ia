@@ -151,7 +151,8 @@
         const m = dayKey(cursor);
         const current = m >= thisMonday;
         const days = perWeek.get(m) || 0;
-        if (days >= goal) {
+        // semanas ya cerradas se juzgan con min(meta, base): subir la meta no reescribe el pasado
+        if (days >= (current ? goal : Math.min(goal, GOAL_DEFAULT))) {
           streak += 1;
           if (streak % FREEZE_EVERY === 0) bank = Math.min(FREEZE_MAX, bank + 1);
           best = Math.max(best, streak);
@@ -195,10 +196,12 @@
     } else {
       target = 10;
       text = "Repasa 10 preguntas distintas esta semana";
-      progress = keys.filter((k) => {
-        const m = /^rp-\d{4}-\d+-(\d+)-/.exec(k);
-        return m && +m[1] >= e0 && +m[1] <= e0 + 6;
-      }).length;
+      const seen = new Set();
+      for (const k of keys) {
+        const m = /^rp-(\d{4})-\d+-(\d+)-/.exec(k);
+        if (m && +m[2] >= e0 && +m[2] <= e0 + 6) seen.add(m[1]);
+      }
+      progress = seen.size;
     }
     const key = `dc-${monday}`;
     return { key, text, target, progress, done: state.checks[key] === true || progress >= target, saved: state.checks[key] === true };
@@ -363,7 +366,7 @@
   /* ---------------- Registro de días de estudio ---------------- */
   store.onLocalChange((state) => {
     const key = `d-${todayKey()}`;
-    if (state.checks[key] !== true && Object.keys(state.checks).some((k) => k !== key)) {
+    if (state.checks[key] !== true && (Object.keys(state.checks).some((k) => k !== key) || Object.keys(state.weeks).length > 0)) {
       queueMicrotask(() => store.setCheck(key, true));
     }
   });
@@ -381,7 +384,7 @@
     const own = lab.querySelector("[data-score]")?.textContent || "";
     const txt = `${own}\n${lab.textContent}`;
     let m =
-      /Puntaje[^0-9\n%]{0,30}(\d+)\s*(?:de|\/)\s*(\d+)/i.exec(txt) ||
+      /Punt(?:aje|uación)[^0-9\n%]{0,30}(\d+)\s*(?:de|\/)\s*(\d+)/i.exec(txt) ||
       /^\s*(\d+)\s*de\s*(\d+)\s*$/m.exec(own) ||
       /(\d+)\/(\d+) —/.exec(txt) ||
       /(\d+) de (\d+) políticas válidas/.exec(txt);
@@ -673,6 +676,7 @@
     termCard.querySelector("[data-term-reveal]").addEventListener("click", (e) => {
       e.currentTarget.hidden = true;
       termCard.querySelector("[data-term-answer]").hidden = false;
+      termCard.querySelector("[data-term-ok]").focus();
     });
     termCard.querySelector("[data-term-ok]").addEventListener("click", () => {
       store.setCheck(`t-${today}`, true);
@@ -694,7 +698,7 @@
     const now = compute(state);
     const gained = now.xp - last.xp;
     const dayJustLogged = state.checks[`d-${todayKey()}`] === true && last.streak.totalDays < now.streak.totalDays;
-    const play = (n) => window.JuegoSonidos?.play(n);
+    const play = (n) => isOn() && window.JuegoSonidos?.play(n);
     if (gained > 0) play("xp");
     if (now.challenge.done && !last.challenge.done) play("desafio");
     if (gained > 0) toast(dayJustLogged ? `🔥 +${gained} XP por estudiar hoy` : `+${gained} XP`);
