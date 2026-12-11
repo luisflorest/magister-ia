@@ -5524,3 +5524,52 @@ dialog::backdrop {
   .juego-toast { animation: none; transition: none; }
   .juego-bar span { transition: none; }
 }
+
+/* Encabezado del escritorio: dos tarjetas gemelas bajo el título */
+.active-week-card,
+.desk-progress-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.45rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px var(--shadow-color);
+}
+.active-week-card .hero-actions { margin-block-start: auto; padding-block-start: 1rem; }
+/* el texto de estado se conserva para lectores de pantalla; las cifras de abajo ya lo muestran */
+.desk-progress-card .progress-meta { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.desk-progress-card { position: relative; }
+/* una barra de 20 tramos: cada uno son 6 hitos, es decir una semana */
+.desk-progress-card progress {
+  --progress-bar-radius: 2px;
+  block-size: 0.8rem;
+  box-shadow: none;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(5% - 3px), transparent calc(5% - 3px), transparent 5%);
+  mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(5% - 3px), transparent calc(5% - 3px), transparent 5%);
+}
+.desk-progress-card .desk-stats {
+  display: flex;
+  gap: 0;
+  margin: auto 0 0;
+  padding-block-start: 1.1rem;
+}
+.desk-progress-card .desk-stats > * {
+  flex: 1;
+  padding: 0 0.9rem;
+  background: none;
+  border: 0;
+  border-inline-start: 1px solid var(--border-subtle);
+  border-radius: 0;
+  text-align: start;
+}
+.desk-progress-card .desk-stats > :first-child { padding-inline-start: 0; border-inline-start: 0; }
+@media screen and (min-width: 861px) {
+  .study-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; column-gap: 1.25rem; row-gap: 0; }
+  .study-desk > .juego-stack { margin-block-start: 1.75rem; }
+  .desk-main { display: contents; }
+  .desk-main > .eyebrow, .desk-main > h1, .desk-main > p { grid-column: 1 / -1; }
+  .desk-main > .active-week-card { grid-column: 1; margin: 1.4rem 0 0; }
+  .desk-progress-card { grid-column: 2; margin-block-start: 1.4rem; }
+}
