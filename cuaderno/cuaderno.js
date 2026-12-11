@@ -841,7 +841,6 @@
     }
   }
 
-  const WEEK_CHAPTER_COUNTS = { "01": 7, "02": 9, "03": 11, "04": 8 };
 
   function countWeekSteps(state, weekKey) {
     const weekObj = state.weeks[weekKey];
@@ -1242,7 +1241,7 @@
           }
           const parts = [];
           if (chaptersRead > 0) {
-            const totalChapters = WEEK_CHAPTER_COUNTS[weekKey];
+            const totalChapters = Number(card.dataset.chapterTotal);
             parts.push(
               totalChapters
                 ? `${chaptersRead}/${totalChapters} lecturas`
@@ -1267,7 +1266,7 @@
           if (count > 0) {
             barPct = Math.round((count / STEPS_PER_WEEK) * 100);
           } else if (chaptersRead > 0) {
-            const totalChapters = WEEK_CHAPTER_COUNTS[weekKey] || 7;
+            const totalChapters = Number(card.dataset.chapterTotal) || 7;
             barPct = Math.max(6, Math.round((Math.min(chaptersRead, totalChapters) / totalChapters) * 16));
           } else if (activeActivity) {
             barPct = 6;

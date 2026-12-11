@@ -882,6 +882,7 @@ function editorialHero({ week, eyebrow, title, lead, extra, artwork }) {
 </header>`;
 }
 
+const chapterTotals = new Map();
 const comfortBar = (chapterCount, immersive = false) => {
   const ttsControls = immersive ? `
       <div class="comfort-group tts-group" data-tts-bar role="group" aria-label="Lectura en voz alta">
@@ -1129,7 +1130,7 @@ ${contextParagraph}<p>${updateParagraph(update.paragraphs[0])}</p>
     const intro = edition?.visualJump && chapterNumber === '1' ? visualJump(edition.visualJump, immersive)
       : renderSupplements(edition?.chapterIntros?.[chapterNumber], context);
     const chapterBody = body.join('\n');
-    chapterCount++;
+    chapterTotals.set(week, ++chapterCount);
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
 ${intro}
@@ -1273,7 +1274,7 @@ ${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}
       <ul class="week-list">
 ${entries.slice(first - 1, last).map(({ week, number, title, date, edition }) => {
     const tag = edition ? '' : '<span class="draft-tag">Borrador</span>';
-    return `        <li data-week-card="${week}" data-study-state="idle">
+    return `        <li data-week-card="${week}" data-chapter-total="${chapterTotals.get(week) ?? ""}" data-study-state="idle">
           <a href="semana-${week}.html" class="week-card-link">
             <span class="week-num">Sem. ${week}</span>
             <span class="week-info">
