@@ -49,7 +49,13 @@
     { min: 10000, badges: 8, name: "Estratega de IA" },
     { min: 14000, badges: 10, name: "Arquitecto de agentes" },
   ];
-  const WEEK_GOAL_DAYS = 2;
+  const GOAL_DEFAULT = 2; // días de estudio por semana si Luis no eligió otra meta (clave mg-N)
+  const FREEZE_EVERY = 3; // semanas cumplidas seguidas para ganar un congelamiento
+  const FREEZE_MAX = 2;
+  const goalDays = (state) => {
+    const k = Object.keys(state.checks).find((x) => /^mg-[1-5]$/.test(x) && state.checks[x] === true);
+    return k ? +k.slice(3) : GOAL_DEFAULT;
+  };
   // Pasos por semana: 5 x XP.step + XP.evaluador, más XP.semana al completarla
   const WEEK_XP = STEPS.reduce((a, st) => a + (st === "evaluador" ? XP.evaluador : XP.step), 0) + XP.semana;
   const WEEK_HOURS = 5; // suma de las duraciones de los pasos 1 a 5 en cuaderno.js (1 h + 45 min + 1,5 h + 1,25 h + 30 min)
@@ -122,7 +128,11 @@
     return dayKey(d);
   }
 
+  // Recorre las semanas en orden. Cumplir la meta suma 1 a la racha y cada FREEZE_EVERY
+  // seguidas regala un congelamiento (tope FREEZE_MAX); fallar una semana gasta uno en vez
+  // de cortar la racha. Todo se deriva del historial: no hay nada que sincronizar.
   function streakInfo(state) {
+    const goal = goalDays(state);
     const perWeek = new Map();
     for (const day of studyDays(state)) {
       const m = mondayOf(day);
@@ -130,27 +140,29 @@
     }
     const thisMonday = mondayOf(todayKey());
     const daysThisWeek = perWeek.get(thisMonday) || 0;
-    // Semanas seguidas que cumplieron la meta; la semana en curso suma solo si ya la cumplió
     let streak = 0;
-    const cursor = new Date(+thisMonday.slice(0, 4), +thisMonday.slice(4, 6) - 1, +thisMonday.slice(6, 8));
-    if (daysThisWeek >= WEEK_GOAL_DAYS) streak += 1;
-    for (;;) {
-      cursor.setDate(cursor.getDate() - 7);
-      if ((perWeek.get(dayKey(cursor)) || 0) >= WEEK_GOAL_DAYS) streak += 1;
-      else break;
-    }
     let best = 0;
-    let run = 0;
-    let prev = null;
-    for (const m of [...perWeek.keys()].sort()) {
-      if (perWeek.get(m) < WEEK_GOAL_DAYS) continue;
-      const d = new Date(+m.slice(0, 4), +m.slice(4, 6) - 1, +m.slice(6, 8));
-      d.setDate(d.getDate() - 7);
-      run = prev === dayKey(d) ? run + 1 : 1;
-      prev = m;
-      best = Math.max(best, run);
+    let bank = 0;
+    const first = [...perWeek.keys()].sort()[0];
+    if (first) {
+      const cursor = new Date(+first.slice(0, 4), +first.slice(4, 6) - 1, +first.slice(6, 8));
+      for (let guard = 0; guard < 600; guard += 1) {
+        const m = dayKey(cursor);
+        const current = m >= thisMonday;
+        const days = perWeek.get(m) || 0;
+        if (days >= goal) {
+          streak += 1;
+          if (streak % FREEZE_EVERY === 0) bank = Math.min(FREEZE_MAX, bank + 1);
+          best = Math.max(best, streak);
+        } else if (!current) {
+          if (streak > 0 && bank > 0) bank -= 1;
+          else streak = 0;
+        }
+        if (current) break;
+        cursor.setDate(cursor.getDate() + 7);
+      }
     }
-    return { daysThisWeek, streak, best, totalDays: studyDays(state).length };
+    return { daysThisWeek, streak, best, goal, freezes: bank, totalDays: studyDays(state).length };
   }
 
   function compute(state) {
@@ -194,6 +206,8 @@
         xp += XP.dia;
       } else if (/^t-\d{8}$/.test(key)) {
         xp += XP.termino;
+      } else if (/^mg-[1-5]$/.test(key)) {
+        /* meta semanal elegida: no da XP */
       } else if (LAB_KEY.test(key) || RP_KEY.test(key)) {
         /* se puntúan aparte, solo el mejor por laboratorio y por pregunta */
       } else {
@@ -225,7 +239,7 @@
       { id: "labs5", icon: "🧪", name: "Laboratorista", hint: "Logra 80 % o más en 5 laboratorios", ok: labPcts.filter((p) => p >= 80).length >= 5 },
       { id: "labperfecto", icon: "🏅", name: "Pulso perfecto", hint: "Logra 100 % en un laboratorio", ok: labPcts.some((p) => p === 100) },
       { id: "repasador", icon: "🔁", name: "Repasador", hint: "Haz 50 repasos espaciados", ok: reviews >= 50 },
-      { id: "racha3", icon: "🔥", name: "Racha de 3 semanas", hint: `Estudia ${WEEK_GOAL_DAYS} días por semana, 3 semanas seguidas`, ok: streak.streak >= 3 },
+      { id: "racha3", icon: "🔥", name: "Racha de 3 semanas", hint: `Cumple tu meta semanal (${streak.goal} días de estudio), 3 semanas seguidas`, ok: streak.streak >= 3 },
       { id: "terminos", icon: "💡", name: "Siete términos del día", hint: "Responde 7 términos del día", ok: terms >= 7 },
       ...BLOCKS.map((b, i) => ({
         id: b.id,
@@ -358,6 +372,7 @@
         <div class="juego-bar" aria-hidden="true"><span data-juego-bar></span></div>
         <p class="juego-next" data-juego-next></p>
         <p class="juego-streak" data-juego-streak></p>
+        <p class="juego-streak juego-goal"><label>Meta semanal <select data-juego-goal aria-label="Días de estudio por semana"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> días</label> <span data-juego-freeze></span></p>
         <p class="juego-streak" data-juego-labs></p>
         <details class="juego-badges-wrap"><summary>Insignias <span data-juego-badges-count></span></summary><ul class="juego-badges" data-juego-badges></ul></details>
       </div>`;
@@ -366,6 +381,11 @@
       prefs = { ...prefs, off: isOn() };
       savePrefs(prefs);
       render(store.getState());
+    });
+    panel.querySelector("[data-juego-goal]").addEventListener("change", (e) => {
+      const n = Number(e.target.value);
+      for (const k of Object.keys(store.getState().checks)) if (/^mg-[1-5]$/.test(k)) store.setCheck(k, false);
+      if (n !== GOAL_DEFAULT) store.setCheck(`mg-${n}`, true);
     });
   }
 
@@ -486,7 +506,11 @@
       : "Llegaste al nivel máximo";
     const s = info.streak;
     panel.querySelector("[data-juego-streak]").textContent =
-      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, WEEK_GOAL_DAYS)} de ${WEEK_GOAL_DAYS} días de estudio`;
+      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, s.goal)} de ${s.goal} días de estudio`;
+    const sel = panel.querySelector("[data-juego-goal]");
+    if (document.activeElement !== sel) sel.value = String(s.goal);
+    panel.querySelector("[data-juego-freeze]").textContent =
+      `🧊 Congelamientos: ${s.freezes} de ${FREEZE_MAX} (ganas uno cada ${FREEZE_EVERY} semanas cumplidas y se usa solo si fallas una)`;
 
     panel.querySelector("[data-juego-labs]").textContent = info.labCount
       ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
