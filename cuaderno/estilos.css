@@ -5353,7 +5353,12 @@ dialog::backdrop {
 }
 .juego-switch:hover { color: var(--ink-primary); border-color: var(--accent); }
 .juego-switch:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 2px; }
-.juego-level { margin: 0.6rem 0 0.35rem; color: var(--ink-primary); }
+.juego-level { margin: 0.6rem 0 0.35rem; color: var(--ink-primary); display: flex; align-items: center; gap: 0.6rem; }
+.juego-emblem svg { display: block; inline-size: 2.4rem; block-size: 2.4rem; flex: none; }
+.juego-majors { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; }
+.juego-major { display: grid; justify-items: center; gap: 0.1rem; font-size: 0.7rem; font-weight: 650; color: var(--ink-secondary); opacity: 0.6; }
+.juego-major svg { inline-size: 2.2rem; block-size: 2.2rem; }
+.juego-major.is-earned { opacity: 1; color: var(--ink-primary); }
 .juego-level span { color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
 .juego-bar {
   block-size: 0.6rem;

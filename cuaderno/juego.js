@@ -243,6 +243,8 @@
       { id: "terminos", icon: "💡", name: "Siete términos del día", hint: "Responde 7 términos del día", ok: terms >= 7 },
       ...BLOCKS.map((b, i) => ({
         id: b.id,
+        major: true,
+        short: i === BLOCKS.length - 1 ? "Final" : `B${i + 1}`,
         icon: ["🏛️", "🤖", "⚙️", "🏢", "🎓"][i],
         name: `Bloque ${i + 1}: ${b.name}`,
         hint: `Completa las semanas ${b.weeks[0]} a ${b.weeks[b.weeks.length - 1]}`,
@@ -259,6 +261,19 @@
     const next = LEVELS[levelIdx + 1] || null;
     const labAvg = labPcts.length ? Math.round(labPcts.reduce((a, b) => a + b, 0) / labPcts.length) : 0;
     return { xp, levelIdx, level, next, badges, earned, streak, weeksDone, labCount: labPcts.length, labAvg };
+  }
+
+  /* ---------------- Emblemas SVG ---------------- */
+  // Los colores salen del nivel (tono HSL), así no hay una imagen por nivel.
+  function levelEmblem(idx) {
+    const hue = 175 - idx * 17; // verde azulado a violeta
+    return `<svg viewBox="0 0 40 40" role="img" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="hsl(${hue} 55% 38%)" stroke="hsl(${hue} 60% 24%)" stroke-width="2"/><polygon points="20,7 31,13.5 31,26.5 20,33 9,26.5 9,13.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/><text x="20" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="inherit">${idx + 1}</text></svg>`;
+  }
+  function medalEmblem(ok, final) {
+    const fill = ok ? (final ? "#c9992b" : "#2f8f83") : "none";
+    const line = ok ? (final ? "#8a6612" : "#1d5e56") : "currentColor";
+    const star = ok ? "#fff" : "currentColor";
+    return `<svg viewBox="0 0 40 40" role="img" aria-hidden="true"><path d="M12 3h6l2 8-5 3zM28 3h-6l-2 8 5 3z" fill="${ok ? "#b3392f" : "none"}" stroke="${ok ? "#7d2019" : "currentColor"}" stroke-width="1.5"/><circle cx="20" cy="25" r="12" fill="${fill}" stroke="${line}" stroke-width="2" ${ok ? "" : 'stroke-dasharray="3 3"'}/><path d="M20 18l2.2 4.5 4.9.7-3.6 3.4.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.4 4.9-.7z" fill="${ok ? star : "none"}" stroke="${star}" stroke-width="${ok ? 0 : 1.2}"/></svg>`;
   }
 
   /* ---------------- Celebraciones (toast + confeti) ---------------- */
@@ -368,12 +383,13 @@
         <button type="button" class="juego-switch" data-juego-switch></button>
       </div>
       <div class="juego-body" data-juego-body>
-        <p class="juego-level"><strong data-juego-level></strong> <span data-juego-xp></span></p>
+        <p class="juego-level"><span class="juego-emblem" data-juego-emblem></span><span><strong data-juego-level></strong> <span data-juego-xp></span></span></p>
         <div class="juego-bar" aria-hidden="true"><span data-juego-bar></span></div>
         <p class="juego-next" data-juego-next></p>
         <p class="juego-streak" data-juego-streak></p>
         <p class="juego-streak juego-goal"><label>Meta semanal <select data-juego-goal aria-label="Días de estudio por semana"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> días</label> <span data-juego-freeze></span></p>
         <p class="juego-streak" data-juego-labs></p>
+        <ul class="juego-majors" data-juego-majors aria-label="Insignias mayores: un examen por bloque"></ul>
         <details class="juego-badges-wrap"><summary>Insignias <span data-juego-badges-count></span></summary><ul class="juego-badges" data-juego-badges></ul></details>
       </div>`;
     stack.append(panel);
@@ -494,6 +510,7 @@
     if (!on) return;
 
     panel.querySelector("[data-juego-level]").textContent = `Nivel ${info.levelIdx + 1} · ${info.level.name}`;
+    panel.querySelector("[data-juego-emblem]").innerHTML = levelEmblem(info.levelIdx);
     panel.querySelector("[data-juego-xp]").textContent = `${info.xp.toLocaleString("es-CL")} XP`;
     const span = info.next ? info.next.min - info.level.min : 1;
     const pct = info.next ? Math.min(100, Math.max(0, Math.round(((info.xp - info.level.min) / span) * 100))) : 100;
@@ -509,17 +526,28 @@
       `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, s.goal)} de ${s.goal} días de estudio`;
     const sel = panel.querySelector("[data-juego-goal]");
     if (document.activeElement !== sel) sel.value = String(s.goal);
-    panel.querySelector("[data-juego-freeze]").textContent =
-      `🧊 Congelamientos: ${s.freezes} de ${FREEZE_MAX} (ganas uno cada ${FREEZE_EVERY} semanas cumplidas y se usa solo si fallas una)`;
+    const fz = panel.querySelector("[data-juego-freeze]");
+    fz.textContent = `🧊 Congelamientos: ${s.freezes} de ${FREEZE_MAX}`;
+    fz.title = `Ganas uno cada ${FREEZE_EVERY} semanas cumplidas seguidas y se usa solo si fallas una semana`;
 
     panel.querySelector("[data-juego-labs]").textContent = info.labCount
       ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
       : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
 
     panel.querySelector("[data-juego-badges-count]").textContent = `${info.earned} de ${info.badges.length}`;
+    panel.querySelector("[data-juego-majors]").replaceChildren(
+      ...info.badges.filter((b) => b.major).map((b) => {
+        const li = document.createElement("li");
+        li.className = b.ok ? "juego-major is-earned" : "juego-major";
+        li.title = b.ok ? `${b.name} (obtenida)` : `${b.name}: ${b.hint}`;
+        li.setAttribute("aria-label", b.ok ? `${b.name}, obtenida` : `${b.name}, pendiente: ${b.hint}`);
+        li.innerHTML = `${medalEmblem(b.ok, b.short === "Final")}<span>${b.short}</span>`;
+        return li;
+      })
+    );
     const list = panel.querySelector("[data-juego-badges]");
     list.replaceChildren(
-      ...info.badges.map((b) => {
+      ...info.badges.filter((b) => !b.major).map((b) => {
         const li = document.createElement("li");
         li.className = b.ok ? "juego-badge is-earned" : "juego-badge";
         li.title = b.ok ? b.name : `${b.name}: ${b.hint}`;
