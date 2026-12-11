@@ -36,6 +36,7 @@
     bloque: 300,
     dia: 20,
     termino: 15,
+    desafio: 100, // desafío semanal cumplido (clave dc-AAAAMMDD del lunes)
     labMax: 40, // por laboratorio: round(mejor % x 0,4)
     repaso: 3, // por repaso espaciado hecho
   };
@@ -165,6 +166,44 @@
     return { daysThisWeek, streak, best, goal, freezes: bank, totalDays: studyDays(state).length };
   }
 
+  // Un desafío por semana (rota entre 3). El progreso sale del historial; al cumplirlo se
+  // guarda dc-<lunes> para cobrar el XP una sola vez y que sincronice entre dispositivos.
+  function challengeInfo(state) {
+    const monday = mondayOf(todayKey());
+    const start = new Date(+monday.slice(0, 4), +monday.slice(4, 6) - 1, +monday.slice(6, 8));
+    const days = new Set();
+    for (let i = 0; i < 7; i += 1) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + i);
+      days.add(dayKey(d));
+    }
+    const e0 = Math.floor(Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()) / 864e5);
+    const idx = Math.floor(e0 / 7) % 3;
+    const keys = Object.keys(state.checks);
+    const goal = goalDays(state);
+    let text;
+    let target;
+    let progress;
+    if (idx === 0) {
+      target = Math.min(5, goal + 1);
+      text = `Estudia ${target} días esta semana`;
+      progress = keys.filter((k) => /^d-\d{8}$/.test(k) && days.has(k.slice(2))).length;
+    } else if (idx === 1) {
+      target = 3;
+      text = "Responde el término del día 3 veces esta semana";
+      progress = keys.filter((k) => /^t-\d{8}$/.test(k) && days.has(k.slice(2))).length;
+    } else {
+      target = 10;
+      text = "Repasa 10 preguntas distintas esta semana";
+      progress = keys.filter((k) => {
+        const m = /^rp-\d{4}-\d+-(\d+)-/.exec(k);
+        return m && +m[1] >= e0 && +m[1] <= e0 + 6;
+      }).length;
+    }
+    const key = `dc-${monday}`;
+    return { key, text, target, progress, done: state.checks[key] === true || progress >= target, saved: state.checks[key] === true };
+  }
+
   function compute(state) {
     let xp = 0;
     let weeksDone = 0;
@@ -206,6 +245,8 @@
         xp += XP.dia;
       } else if (/^t-\d{8}$/.test(key)) {
         xp += XP.termino;
+      } else if (/^dc-\d{8}$/.test(key)) {
+        xp += XP.desafio;
       } else if (/^mg-[1-5]$/.test(key)) {
         /* meta semanal elegida: no da XP */
       } else if (LAB_KEY.test(key) || RP_KEY.test(key)) {
@@ -260,7 +301,8 @@
     const level = LEVELS[levelIdx];
     const next = LEVELS[levelIdx + 1] || null;
     const labAvg = labPcts.length ? Math.round(labPcts.reduce((a, b) => a + b, 0) / labPcts.length) : 0;
-    return { xp, levelIdx, level, next, badges, earned, streak, weeksDone, labCount: labPcts.length, labAvg };
+    const challenge = challengeInfo(state);
+    return { xp, levelIdx, level, next, badges, earned, streak, challenge, weeksDone, labCount: labPcts.length, labAvg };
   }
 
   /* ---------------- Emblemas SVG ---------------- */
@@ -326,6 +368,11 @@
     }
   });
 
+  store.onLocalChange((state) => {
+    const c = challengeInfo(state);
+    if (c.progress >= c.target && !c.saved) queueMicrotask(() => store.setCheck(c.key, true));
+  });
+
   /* ---------------- Puntaje de laboratorios ---------------- */
   // Los labs ya muestran su puntaje en texto ("Puntaje: 3 de 5", "7/8 — ...", "80%"):
   // se lee ese texto en vez de tocar cada lab. shortcut: depende de la redacción
@@ -388,7 +435,9 @@
         <p class="juego-next" data-juego-next></p>
         <p class="juego-streak" data-juego-streak></p>
         <p class="juego-streak juego-goal"><label>Meta semanal <select data-juego-goal aria-label="Días de estudio por semana"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> días</label> <span data-juego-freeze></span></p>
+        <p class="juego-streak" data-juego-challenge></p>
         <p class="juego-streak" data-juego-labs></p>
+        <p class="juego-streak"><label><input type="checkbox" data-juego-sound> 🔔 Sonidos</label></p>
         <ul class="juego-majors" data-juego-majors aria-label="Insignias mayores: un examen por bloque"></ul>
         <details class="juego-badges-wrap"><summary>Insignias <span data-juego-badges-count></span></summary><ul class="juego-badges" data-juego-badges></ul></details>
       </div>`;
@@ -397,6 +446,10 @@
       prefs = { ...prefs, off: isOn() };
       savePrefs(prefs);
       render(store.getState());
+    });
+    panel.querySelector("[data-juego-sound]").addEventListener("change", (e) => {
+      window.JuegoSonidos?.setEnabled(e.target.checked);
+      window.JuegoSonidos?.play("xp");
     });
     panel.querySelector("[data-juego-goal]").addEventListener("change", (e) => {
       const n = Number(e.target.value);
@@ -530,6 +583,13 @@
     fz.textContent = `🧊 Congelamientos: ${s.freezes} de ${FREEZE_MAX}`;
     fz.title = `Ganas uno cada ${FREEZE_EVERY} semanas cumplidas seguidas y se usa solo si fallas una semana`;
 
+    const ch = info.challenge;
+    panel.querySelector("[data-juego-challenge]").textContent = ch.done
+      ? `🎯 Desafío de la semana cumplido: ${ch.text} (+${XP.desafio} XP)`
+      : `🎯 Desafío de la semana: ${ch.text} (${Math.min(ch.progress, ch.target)}/${ch.target}) · +${XP.desafio} XP`;
+    const snd = panel.querySelector("[data-juego-sound]");
+    snd.disabled = !window.JuegoSonidos;
+    snd.checked = Boolean(window.JuegoSonidos?.isEnabled());
     panel.querySelector("[data-juego-labs]").textContent = info.labCount
       ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
       : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
@@ -630,12 +690,17 @@
     const now = compute(state);
     const gained = now.xp - last.xp;
     const dayJustLogged = state.checks[`d-${todayKey()}`] === true && last.streak.totalDays < now.streak.totalDays;
+    const play = (n) => window.JuegoSonidos?.play(n);
+    if (gained > 0) play("xp");
+    if (now.challenge.done && !last.challenge.done) play("desafio");
     if (gained > 0) toast(dayJustLogged ? `🔥 +${gained} XP por estudiar hoy` : `+${gained} XP`);
     const newBadges = now.badges.filter((b) => b.ok && !last.badges.find((o) => o.id === b.id && o.ok));
     if (now.levelIdx > last.levelIdx) {
+      play("nivel");
       toast(`¡Subiste a nivel ${now.levelIdx + 1}: ${now.level.name}!`, true);
       celebrate();
     } else if (newBadges.length) {
+      play("insignia");
       celebrate();
     }
     for (const b of newBadges) toast(`${b.icon} Insignia nueva: ${b.name}`, true);
@@ -648,6 +713,12 @@
       if (!localSeen) last = compute(store.getState());
     });
   });
+
+  const snd = document.createElement("script");
+  snd.src = "sonidos.js";
+  snd.async = true;
+  snd.onload = () => render(store.getState());
+  document.head.append(snd);
 
   if (deskCard) {
     stack = document.createElement("div");
