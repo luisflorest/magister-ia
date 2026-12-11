@@ -5486,7 +5486,11 @@ dialog::backdrop {
 
 /* Escritorio: repaso | término | nivel arriba; mapa y calendario a todo el ancho */
 @media (min-width: 56rem) {
-  .juego-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* nivel a la izquierda (más alto); repaso y término del día, cortos, apilados a la derecha */
+  .juego-stack { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .juego-stack > .juego-panel { grid-column: 1; grid-row: 1 / span 2; }
+  .juego-stack > .juego-repaso { grid-column: 2; grid-row: 1; }
+  .juego-stack > .juego-term { grid-column: 2; grid-row: 2; }
   .juego-stack > .juego-map, .juego-stack > .juego-cal { grid-column: 1 / -1; }
   .juego-map-blocks { grid-template-columns: var(--cols); }
   .juego-map-head { min-block-size: 3.5rem; }
