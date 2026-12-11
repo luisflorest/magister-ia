@@ -327,6 +327,7 @@
   let stack = null;
   let termCard = null;
   let mapCard = null;
+  let calCard = null;
 
   function buildPanel() {
     panel = document.createElement("section");
@@ -362,6 +363,49 @@
       <p class="juego-map-sum" data-map-sum></p>
       <ol class="juego-map-blocks" data-map-blocks></ol>`;
     stack.append(mapCard);
+  }
+
+  // Calendario de días estudiados (claves d-AAAAMMDD): últimas 20 semanas, lunes a domingo.
+  // Sin librería: los datos son solo "estudió ese día", no hay intensidad que graficar.
+  const CAL_WEEKS = 20;
+  function buildCal() {
+    calCard = document.createElement("section");
+    calCard.className = "juego-cal";
+    calCard.setAttribute("aria-labelledby", "juego-cal-title");
+    calCard.innerHTML = `
+      <h3 id="juego-cal-title">📅 Días de estudio</h3>
+      <p class="juego-cal-sum" data-cal-sum></p>
+      <ol class="juego-cal-grid" data-cal-grid aria-hidden="true"></ol>`;
+    stack.append(calCard);
+  }
+
+  function renderCal(state, on) {
+    if (!calCard) return;
+    calCard.hidden = !on;
+    if (!on) return;
+    const studied = new Set(studyDays(state));
+    const today = new Date();
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7) - 7 * (CAL_WEEKS - 1));
+    const cells = [];
+    let count = 0;
+    for (let i = 0; i < CAL_WEEKS * 7; i += 1) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = dayKey(d);
+      const li = document.createElement("li");
+      if (d > today) li.className = "is-future";
+      else if (studied.has(key)) {
+        li.className = "is-study";
+        count += 1;
+      }
+      if (key === todayKey()) li.classList.add("is-today");
+      li.title = `${d.toLocaleDateString("es-CL", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" })}${studied.has(key) ? ": estudiaste" : ""}`;
+      cells.push(li);
+    }
+    calCard.querySelector("[data-cal-grid]").replaceChildren(...cells);
+    const info = streakInfo(state);
+    calCard.querySelector("[data-cal-sum]").textContent =
+      `${count} ${count === 1 ? "día estudiado" : "días estudiados"} en las últimas ${CAL_WEEKS} semanas · ${info.daysThisWeek} ${info.daysThisWeek === 1 ? "día" : "días"} esta semana`;
   }
 
   function renderMap(state, on) {
@@ -403,6 +447,7 @@
   function render(state) {
     if (!panel) return;
     renderMap(state, isOn());
+    renderCal(state, isOn());
     const info = compute(state);
     const on = isOn();
     panel.classList.toggle("is-off", !on);
@@ -543,6 +588,7 @@
     buildPanel();
     buildTermOfDay().finally(() => {
       buildMap();
+      buildCal();
       render(store.getState());
     });
     render(store.getState());
