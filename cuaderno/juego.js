@@ -49,6 +49,8 @@
     { min: 14000, name: "Arquitecto de agentes" },
   ];
   const WEEK_GOAL_DAYS = 2;
+  // Hitos del mapa: semana -> nombre del examen (programa.md, sección Exámenes)
+  const EXAMS = { 4: "Examen del bloque 1", 9: "Examen del bloque 2", 13: "Examen del bloque 3", 16: "Examen del bloque 4", 20: "Examen final" };
 
   const pad2 = (n) => String(n).padStart(2, "0");
   const dayKey = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
@@ -308,6 +310,7 @@
   const deskCard = document.querySelector(".desk-progress-card");
   let panel = null;
   let termCard = null;
+  let mapCard = null;
 
   function buildPanel() {
     panel = document.createElement("section");
@@ -334,8 +337,56 @@
     });
   }
 
+  function buildMap() {
+    mapCard = document.createElement("section");
+    mapCard.className = "juego-map";
+    mapCard.setAttribute("aria-labelledby", "juego-map-title");
+    mapCard.innerHTML = `
+      <h3 id="juego-map-title">🗺️ Mapa del recorrido</h3>
+      <p class="juego-map-sum" data-map-sum></p>
+      <ol class="juego-map-blocks" data-map-blocks></ol>`;
+    (termCard || deskCard).after(mapCard);
+  }
+
+  function renderMap(state, on) {
+    if (!mapCard) return;
+    mapCard.hidden = !on;
+    if (!on) return;
+    let current = 0;
+    for (let w = 1; w <= TOTAL_WEEKS; w += 1) {
+      if (!weekDone(state, w)) {
+        current = w;
+        break;
+      }
+    }
+    const done = Array.from({ length: TOTAL_WEEKS }, (_, i) => weekDone(state, i + 1)).filter(Boolean).length;
+    mapCard.querySelector("[data-map-sum]").textContent =
+      done === TOTAL_WEEKS ? "Recorrido completo. ¡Felicitaciones!" : `${done} de ${TOTAL_WEEKS} semanas completas · Vas en la semana ${current}`;
+    mapCard.querySelector("[data-map-blocks]").replaceChildren(
+      ...BLOCKS.map((b, i) => {
+        const li = document.createElement("li");
+        li.className = "juego-map-block";
+        const nodes = b.weeks
+          .map((w) => {
+            const ok = weekDone(state, w);
+            const started = !ok && Object.keys(state.weeks[pad2(w)] || {}).length > 0;
+            const cls = ["juego-node", ok ? "is-done" : w === current ? "is-current" : started ? "is-started" : "", EXAMS[w] ? "is-exam" : ""]
+              .filter(Boolean)
+              .join(" ");
+            const status = ok ? "completa" : w === current ? "en curso" : started ? "con avance" : "pendiente";
+            const name = EXAMS[w] ? `Semana ${w}, ${EXAMS[w]}, ${status}` : `Semana ${w}, ${status}`;
+            return `<li><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}"${w === current ? ' aria-current="step"' : ""}>${ok ? "✓" : w}</a>${EXAMS[w] ? `<span class="juego-node-exam">${EXAMS[w].replace("Examen del ", "Examen ")}</span>` : ""}</li>`;
+          })
+          .join("");
+        li.innerHTML = `<p class="juego-map-name">Bloque ${i + 1} · ${b.name}</p><ol class="juego-map-nodes">${nodes}</ol>`;
+        return li;
+      })
+    );
+  }
+
   function render(state) {
     if (!panel) return;
+    renderMap(state, isOn());
     const info = compute(state);
     const on = isOn();
     panel.classList.toggle("is-off", !on);
@@ -466,7 +517,10 @@
 
   if (deskCard) {
     buildPanel();
+    buildTermOfDay().finally(() => {
+      buildMap();
+      render(store.getState());
+    });
     render(store.getState());
-    buildTermOfDay();
   }
 })();

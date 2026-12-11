@@ -5401,3 +5401,48 @@ dialog::backdrop {
   .juego-toast { animation: none; transition: none; }
   .juego-bar span { transition: none; }
 }
+
+/* Modo juego: mapa del recorrido */
+.juego-map {
+  margin-block-start: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+.juego-map h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-map-sum { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-map-blocks, .juego-map-nodes { margin: 0; padding: 0; list-style: none; }
+.juego-map-blocks { display: grid; gap: 0.9rem; }
+.juego-map-name { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); }
+.juego-map-nodes { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
+.juego-map-nodes li { position: relative; display: grid; justify-items: center; gap: 0.2rem; }
+.juego-map-nodes li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.2rem;
+  inset-inline-end: calc(100% + 0.05rem);
+  inline-size: 1rem;
+  block-size: 2px;
+  background: var(--border-strong);
+}
+.juego-node {
+  display: grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  background: var(--bg-tint);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.juego-node.is-exam { border-radius: 0.55rem; border-style: double; border-width: 4px; }
+.juego-node.is-started { border-color: var(--accent-secondary); color: var(--ink-primary); }
+.juego-node.is-done { color: var(--accent-contrast); background: var(--accent); border-color: var(--accent); }
+.juego-node.is-current { color: var(--ink-primary); border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-tint), 0 0 0 5px var(--accent); }
+.juego-node:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
+.juego-node-exam { font-size: 0.64rem; font-weight: 600; color: var(--ink-secondary); text-align: center; max-inline-size: 6.5rem; line-height: 1.15; white-space: nowrap; }
