@@ -84,6 +84,7 @@
   };
   let prefs = loadPrefs();
   const isOn = () => prefs.off !== true;
+  window.__JUEGO__ = { isOn }; // repaso.js lo lee en vez de duplicar la preferencia (__CUADERNO__ está congelado)
 
   /* ---------------- Cálculo de puntos, insignias y racha ---------------- */
   // Mejor puntaje por laboratorio: clave "ls-NN-<lab>-<pct>"; si hay varias, vale la mayor
@@ -322,16 +323,15 @@
   }
 
   /* ---------------- Celebraciones (toast + confeti) ---------------- */
-  let toastBox = null;
+  // La región aria-live existe desde el inicio: los lectores de pantalla no anuncian
+  // el primer mensaje de una región recién insertada.
+  const toastBox = document.createElement("div");
+  toastBox.className = "juego-toasts";
+  toastBox.setAttribute("role", "status");
+  toastBox.setAttribute("aria-live", "polite");
+  document.body.append(toastBox);
   function toast(text, big = false) {
     if (!isOn()) return;
-    if (!toastBox) {
-      toastBox = document.createElement("div");
-      toastBox.className = "juego-toasts";
-      toastBox.setAttribute("role", "status");
-      toastBox.setAttribute("aria-live", "polite");
-      document.body.append(toastBox);
-    }
     const el = document.createElement("div");
     el.className = big ? "juego-toast is-big" : "juego-toast";
     el.textContent = text;
@@ -398,7 +398,10 @@
     const sim = (lab.dataset.sim || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
     if (!week || !sim) return;
     let timer = 0;
+    let touched = false; // al abrir la página el lab restaura su estado: eso no es un intento nuevo
+    for (const ev of ["pointerdown", "keydown", "input", "change"]) lab.addEventListener(ev, () => { touched = true; }, true);
     const check = () => {
+      if (!touched) return;
       const pct = readLabScore(lab);
       if (pct === null || pct <= 0 || pct > 100) return;
       const prefix = `ls-${week}-${sim}-`;

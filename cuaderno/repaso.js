@@ -51,6 +51,7 @@
   let pos = 0;
   let reviewed = 0;
   let session = false;
+  let finished = false; // resumen "Listo: repasaste N" en pantalla: no pisarlo hasta la próxima sentada
 
   const card = document.createElement("section");
   card.className = "juego-repaso";
@@ -60,11 +61,7 @@
     <p class="juego-repaso-sum" data-rp-sum>Cargando preguntas…</p>
     <div data-rp-body></div>`;
   (document.querySelector(".juego-stack") || deskCard).append(card);
-  try {
-    card.hidden = JSON.parse(localStorage.getItem("magister-ia:juego:v1") || "{}").off === true;
-  } catch {
-    /* sin preferencia: visible */
-  }
+  card.hidden = window.__JUEGO__ ? !window.__JUEGO__.isOn() : false;
   const sumEl = card.querySelector("[data-rp-sum]");
   const body = card.querySelector("[data-rp-body]");
 
@@ -100,6 +97,7 @@
   }
 
   async function start() {
+    finished = false;
     body.querySelector("button").disabled = true;
     try {
       if (!window.FSRS) {
@@ -145,6 +143,7 @@
   function show() {
     if (pos >= queue.length) {
       session = false;
+      finished = true;
       sumEl.textContent = `Listo: repasaste ${queue.length} ${queue.length === 1 ? "pregunta" : "preguntas"}.`;
       body.replaceChildren();
       const left = build(store.getState());
@@ -215,7 +214,7 @@
       idle(store.getState());
       // si llega avance desde la nube mientras no hay sentada, se actualiza el resumen
       store.subscribe((state) => {
-        if (!session) idle(state);
+        if (!session && !finished) idle(state);
       });
     })
     .catch(() => {
