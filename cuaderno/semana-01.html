@@ -26,6 +26,7 @@
   <script src="cuaderno.js" defer></script>
   <script src="temporizador.js" defer></script>
   <script src="labs/bloque-1.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="01" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -109,6 +110,47 @@
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. Dónde se ubica la IA generativa</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Cómo funciona un modelo de lenguaje</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Asistentes comparados</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Prompting avanzado</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Uso responsable desde el primer día</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Memoria, instrucciones y proyectos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. Cuánto creerle a un LLM: calibración y verificación</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Tu mapa de brechas: el entregable de la semana</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -179,6 +221,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Leíste la explicación sobre cómo responde un modelo, pero te queda una duda al aplicarla a un caso bancario ficticio. ¿Cómo aprovecharías la sesión con el tutor?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>Pedirle que vuelva a exponer el capítulo completo desde el inicio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>Llevar la duda que anotaste y trabajar con el tutor su aplicación al caso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Reservar la duda para la autoevaluación y usar la sesión para leer el apunte.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, «Cómo usar este apunte», propone leer primero, anotar las dudas y usar la conversación con el tutor para profundizar y aplicar.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. ¿Qué resultado demuestra mejor que aprendiste a trabajar con prompts durante esta semana?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>Dejar por escrito qué significa la palabra prompt.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>Guardar una respuesta clara del asistente como muestra del resultado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>Escribir un prompt con estructura, ejemplos y verificación, y convertirlo en una plantilla reutilizable.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> En los objetivos del §1 se pide estructurar un prompt, incorporar ejemplos y verificación, y convertir uno que funciona en una plantilla.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Mientras repasas una respuesta, necesitas confirmar qué significa «ventana de contexto». ¿En qué recurso del apunte buscarías primero la definición?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>En el glosario del cierre.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>En la autoevaluación del cierre.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>En la bibliografía para profundizar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 identifica el glosario como el recurso de consulta de términos del apunte. La autoevaluación permite comprobar el aprendizaje y la bibliografía reúne recursos para profundizar.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Dónde se ubica la IA generativa</h2>
@@ -230,6 +331,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo ficticio de retención necesita un puntaje de riesgo de fuga para ordenar llamadas. ¿Qué enfoque se ajusta mejor a esa salida?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Un modelo predictivo clásico que estime la probabilidad de fuga.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Un modelo de lenguaje que redacte una justificación para cada llamada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Un generador que proponga distintos guiones de contacto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2, «Dónde se ubica la IA generativa», distingue la salida numérica o categórica de un modelo predictivo de la salida de lenguaje de un LLM.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El mismo equipo quiere redactar borradores de respuesta a reclamos ficticios. ¿Cómo clasificarías un modelo entrenado con grandes volúmenes de texto para producir esos borradores?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>Como un modelo predictivo clásico que entrega una categoría.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>Como un modelo de lenguaje grande, un tipo de IA generativa que produce texto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>Como un conjunto de reglas manuales que selecciona una respuesta existente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla «De lo general a lo particular» del §2 ubica a los modelos de lenguaje grandes dentro de la IA generativa y usa la redacción de un reclamo como ejemplo de generación.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un sistema reconoce imágenes de documentos mediante una red neuronal de muchas capas. ¿Qué descripción se ajusta a la técnica usada?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>IA generativa, porque las imágenes entran al sistema.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Reglas escritas a mano, porque el sistema distingue categorías.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Aprendizaje profundo, porque usa una red neuronal de muchas capas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla del §2 define el aprendizaje profundo como aprendizaje automático con redes neuronales de muchas capas y lo ejemplifica con el reconocimiento de imágenes de documentos.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Cómo funciona un modelo de lenguaje</h2>
@@ -505,6 +665,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Quieres entender por qué un texto muy extenso puede superar el límite de un modelo aunque no tenga tantas palabras. ¿Qué deberías revisar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>La temperatura usada para elegir cada palabra.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>La fecha de corte de los datos de entrenamiento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>La cantidad de tokens en que se divide el texto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2, «Tokens», explica que los límites se miden en tokens. Un token puede ser una palabra, parte de ella o un signo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un acuerdo de un caso ficticio quedó en otro chat y el asistente no lo recuperó. ¿Cómo logras que el modelo pueda usarlo para resumir la ficha actual?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Incluir el acuerdo en la consulta junto con la ficha.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Bajar la temperatura para que el modelo recuerde el acuerdo de forma más predecible.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Pedir una salida más extensa para que alcance a incluir el acuerdo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.5 y la figura «Ventana de contexto» muestran que un acuerdo fuera de la consulta queda fuera del contexto. Al incorporarlo, el modelo puede usarlo al responder.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un laboratorio admite modificar la temperatura. Buscas variantes más diversas de un mensaje ficticio y mantienes iguales las demás condiciones. ¿Qué ajuste sirve para ese objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Bajar la temperatura para favorecer las continuaciones más probables.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Subir la temperatura para dar más variedad a las continuaciones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Mantener la temperatura y reducir el límite de salida.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.6, «Temperatura y variabilidad», explica que subir la temperatura permite respuestas más variadas en un modelo que admite ese ajuste.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Asistentes comparados</h2>
@@ -556,6 +775,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Dos productos usan modelos parecidos, pero uno accede a documentos del entorno de trabajo y el otro solo recibe lo que pegas en el chat. ¿Qué explica mejor la diferencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>Una diferencia en la fecha de corte del entrenamiento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>Una diferencia en las herramientas e integraciones de cada asistente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>Una diferencia en el tamaño de los textos que generan.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1 distingue el modelo, que es el motor, del asistente, que incorpora la interfaz, las herramientas, las integraciones y las condiciones de uso de los datos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Una herramienta personal hizo un buen resumen de un caso ficticio. Ahora quieres resumir un documento de trabajo. ¿Qué criterio debes revisar primero?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>La política del banco y qué herramienta corporativa está autorizada para el documento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>La calidad que obtuvo la herramienta personal con el caso ficticio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>La cuota de consultas de cada asistente y el costo de su licencia.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3, «Cómo elegir», pone primero los datos y señala que el material laboral se usa solo en herramientas corporativas autorizadas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un equipo ya confirmó qué herramientas puede usar y necesita resumir información dispersa en correos y reuniones. ¿Qué fortaleza debería priorizar al elegir el asistente?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>La capacidad de generar imágenes y procesar distintos tipos de datos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>La capacidad de programar y trabajar con archivos largos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>La integración con las herramientas donde están los correos y las reuniones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3 sitúa la integración después de comprobar la política de datos. Cuando la información está en correos y reuniones, conviene elegir un asistente integrado a ese entorno.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Prompting avanzado</h2>
@@ -655,6 +933,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Quieres que el asistente compare dos opciones usando una ficha ficticia cuyo texto pegarás en el prompt. ¿Qué cambio separa con mayor claridad la ficha de las instrucciones?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>Poner el texto de la ficha dentro de &lt;ficha&gt; y &lt;/ficha&gt;, y escribir la tarea fuera de esas etiquetas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>Agregar un ejemplo de tabla sin cambiar cómo se pega la ficha.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>Pedir una recomendación más breve al final del mismo texto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§5.1 y 5.2 recomiendan delimitar el insumo con etiquetas para distinguir el material de trabajo de las instrucciones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. El asistente recibió el contexto y la tarea, pero el tono del borrador para un reclamo ficticio sigue siendo difícil de describir. ¿Qué agregarías primero para mostrar el tono esperado?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Una instrucción para dividir el trabajo en pasos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Una indicación para cotejar cada afirmación con la ficha.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Uno o más ejemplos de entradas y respuestas con el tono esperado.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 recomienda la técnica de pocos ejemplos cuando cuesta describir el formato o el tono. Las muestras concretas hacen visible el resultado esperado.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un prompt funciona bien para comparar alternativas de un piloto ficticio. ¿Cómo lo convertirías en una plantilla para comparar otros pilotos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Guardar la respuesta de la primera comparación y reemplazar los nombres.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Conservar las instrucciones y dejar espacios para completar el contexto y la ficha de cada piloto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Guardar solo el formato de salida y reconstruir la tarea en cada uso.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3, «De prompt a plantilla», recomienda guardar el prompt que funciona con espacios para completar. Así se conserva su estructura al cambiar el caso.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Uso responsable desde el primer día</h2>
@@ -677,6 +1014,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Necesitas resumir una minuta interna para usarla en el trabajo. ¿Dónde corresponde ingresar ese material, según este capítulo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>En la cuenta personal, si desactivas la memoria.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>En cualquier asistente abierto desde un equipo del banco.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>En una herramienta corporativa autorizada para ese material.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6, «Uso responsable desde el primer día», reserva el material del banco para las herramientas corporativas autorizadas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Vas a practicar con un ejercicio de estudio sobre reclamos. ¿Qué insumo corresponde usar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Un caso ficticio o un caso público sin datos de clientes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Un extracto de reclamos reales sin nombres, con los números de cuenta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Un relato de un reclamo real con sus detalles, pero sin el nombre.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6 indica que los ejercicios de estudio se hacen con casos ficticios o públicos, sin datos de clientes.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un asistente generó un borrador que quieres usar en una presentación de trabajo. ¿Quién debe revisar el resultado antes de usarlo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Otro asistente, mediante una revisión cruzada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>La persona que va a usar y presentar el resultado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Quien administra la herramienta, por ser un entorno corporativo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6 indica que la persona revisa todo resultado que vaya a usar y responde por él. El modelo aporta una propuesta.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Memoria, instrucciones y proyectos</h2>
@@ -753,6 +1149,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Quieres que ciertas instrucciones y archivos ficticios se apliquen solo a las conversaciones de un ejercicio de estudio. ¿Qué capa corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Un proyecto con sus propias instrucciones y archivos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Las instrucciones personalizadas de toda la cuenta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>La memoria, para que el asistente decida cuándo usar esos archivos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla de «Tres capas con el mismo mecanismo» (§7.1) ubica las instrucciones y archivos de un proyecto en las conversaciones abiertas dentro de ese proyecto.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. ¿Qué conviene guardar como preferencia en la cuenta personal que usas para estudiar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Ejemplos de iniciativas internas que quieres reutilizar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Tu preferencia por respuestas en español de Chile, breves y con fuentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Extractos de documentos del banco que consultas seguido.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 distingue las preferencias de estudio, como idioma, extensión y verificación, de los datos y documentos del banco.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Quieres comprobar si un prompt funciona como plantilla por sí solo. ¿Cómo reduces la influencia de lo que el asistente recuerda de ti?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Probarlo en la conversación donde preparaste el primer borrador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Abrir un chat nuevo con la memoria activa y pedir una respuesta más corta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Probarlo en un chat sin memoria activa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.4, «Riesgos y buenas prácticas», recomienda probar las plantillas en un chat sin memoria para observar el efecto del prompt sin ese contexto previo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Cuánto creerle a un LLM: calibración y verificación</h2>
@@ -821,6 +1276,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un asistente entrega una cifra con tono firme y una explicación ordenada. ¿Qué puedes concluir a partir de ese estilo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>La cifra es confiable si el asistente también dice que está seguro.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>El estilo por sí solo no entrega evidencia de que la cifra sea correcta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>La exactitud con que presenta la cifra indica que la verificó.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.1, «El tono no mide la certeza», explica que un tono firme y las cifras exactas pueden sonar convincentes sin garantizar que el dato sea correcto.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Antes de llevar a un comité una cifra que el asistente atribuye a un informe, ¿qué comprobación aporta evidencia directa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Pedir a otro asistente que produzca la misma cifra.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Revisar que el enlace tenga un título parecido al del informe.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Abrir el informe original y comprobar que el dato respalda la afirmación.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§8.2 y 8.4 indican que hay que abrir el informe original y verificar qué dice. Una coincidencia entre asistentes puede repetir el mismo error.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un borrador dirigido a un cliente cita una norma. ¿Qué verificación mínima corresponde antes de usarlo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Cotejar la norma en la fuente primaria y pedir revisión al área responsable.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Abrir y citar la fuente primaria en el texto, sin revisión del área.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Hacer una lectura crítica del borrador, como si fuera una nota personal.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla del §8.5 pide fuente primaria y revisión del área responsable cuando un texto dirigido a un cliente o a un regulador incluye una norma.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Tu mapa de brechas: el entregable de la semana</h2>
@@ -896,7 +1410,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En la autoevaluación puedes elegir una alternativa correcta, pero no explicar el criterio que la respalda. ¿Cómo aprovecharías ese resultado al armar tu mapa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Registrarlo como dominio demostrado porque acertaste la alternativa.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Dejar el tema fuera del mapa hasta rendir el examen de bloque.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Registrar como brecha que aún no puedes explicar el criterio.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 identifica los errores que aparecen al estudiar, incluida una pregunta de autoevaluación que no puedes explicar, como fuente de brechas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. ¿Qué redacción convierte «dominar los prompts» en un resultado de aprendizaje observable?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Convertir un prompt que funciona para un caso ficticio en una plantilla con los componentes de un prompt avanzado y probarla en dos asistentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Entender mejor cómo se redactan los prompts en tareas bancarias.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Revisar varios ejemplos para sentir más confianza al usar prompts.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.4 pide un verbo observable, un objeto, una condición y un criterio. La plantilla y su prueba permiten que otra persona compruebe el resultado.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Al revisar el mapa encuentras una brecha sobre la que has avanzado. ¿Qué permite moverla a la columna «Lo que ya sé hacer»?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Haber leído el material correspondiente al bloque.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Contar con un entregable, una conversación guardada o una prueba que demuestre la habilidad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Haber escrito un objetivo con un verbo observable.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§9.3 y 9.5 reservan esa columna para capacidades respaldadas con evidencia. Un objetivo bien redactado indica qué demostrar, y la evidencia muestra si lo lograste.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1269,7 +1844,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-02.html"><small>Semana 2</small>Machine learning y datos para gestores</a>
       <a href="index.html#malla">Volver a la malla</a>

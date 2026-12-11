@@ -4,6 +4,7 @@ Cada cambio al diseño del curso, a las instrucciones de los tutores o a la memo
 
 | Fecha | Herramienta | Qué cambió | Archivos | ¿Copiado a Claude? | ¿Copiado a ChatGPT? |
 | --- | --- | --- | --- | --- | --- |
+| 11-12-2026 | Codex + Orchestra | Prototipo de unidades para S01 con navegación libre, comprobaciones por capítulo y cierre agrupado | scripts/author/unidades/semana-01.json, scripts/build-cuaderno.mjs, cuaderno/unidades.js, cuaderno/semana-01.html, cuaderno/estilos.css | No aplica (web) | No aplica (web) |
 | 11-12-2026 | Codex + Orchestra | Portafolio público con la malla de 20 semanas, los desafíos Banco Austral, el esquema de publicación de evidencias y los criterios de evaluación | scripts/build-cuaderno.mjs, cuaderno/, portafolio/README.md | No aplica (web) | No aplica (web) |
 | 11-12-2026 | Codex + Orchestra | S09 incorpora un simulador del umbral de fraude y capacidad de revisión. S18 incorpora un simulador FinOps de ROI a 12 meses con sensibilidad. Ambos usan datos ficticios | scripts/author/, scripts/data/, cuaderno/ | No aplica (web) | No aplica (web) |
 | 11-12-2026 | Codex + Orchestra | Cinco desafíos Banco Austral de cierre, con fichas de bolsillo descargables y traspaso a gamificación | scripts/author/, scripts/data/base-sections.json, scripts/build-cuaderno.mjs, cuaderno/ | No aplica (web) | No aplica (web) |

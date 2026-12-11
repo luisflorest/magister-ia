@@ -22,7 +22,7 @@ const fmt = (ms) => {
 
 const css = document.createElement("style");
 css.textContent = `
-.temporizador{position:fixed;inset-block-end:1rem;inset-inline-start:1rem;z-index:40;display:flex;gap:.4rem;align-items:center;padding:.35rem .5rem;border:1px solid var(--border-subtle,#ccc);border-radius:999px;background:var(--surface,#fff);color:var(--ink-primary,#142236);font:600 .85rem/1.2 system-ui,sans-serif;box-shadow:0 2px 8px rgb(0 0 0/.15)}
+.temporizador{position:fixed;inset-block-end:1rem;inset-inline-end:1rem;z-index:40;display:flex;gap:.4rem;align-items:center;padding:.35rem .5rem;border:1px solid var(--border-subtle,#ccc);border-radius:999px;background:var(--surface,#fff);color:var(--ink-primary,#142236);font:600 .85rem/1.2 system-ui,sans-serif;box-shadow:0 2px 8px rgb(0 0 0/.15)}
 .temporizador button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.3rem .65rem;background:var(--accent,#0d736f);color:var(--accent-contrast,#fff)}
 .temporizador button.sec{background:transparent;color:inherit;border:1px solid var(--border-subtle,#ccc)}
 .temporizador[data-fin="true"]{border-color:var(--accent,#0d736f)}

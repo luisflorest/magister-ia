@@ -1,0 +1,320 @@
+{
+  "semana": "01",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Leíste la explicación sobre cómo responde un modelo, pero te queda una duda al aplicarla a un caso bancario ficticio. ¿Cómo aprovecharías la sesión con el tutor?",
+          "opciones": [
+            "Pedirle que vuelva a exponer el capítulo completo desde el inicio.",
+            "Llevar la duda que anotaste y trabajar con el tutor su aplicación al caso.",
+            "Reservar la duda para la autoevaluación y usar la sesión para leer el apunte."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1, «Cómo usar este apunte», propone leer primero, anotar las dudas y usar la conversación con el tutor para profundizar y aplicar."
+        },
+        {
+          "enunciado": "¿Qué resultado demuestra mejor que aprendiste a trabajar con prompts durante esta semana?",
+          "opciones": [
+            "Dejar por escrito qué significa la palabra prompt.",
+            "Guardar una respuesta clara del asistente como muestra del resultado.",
+            "Escribir un prompt con estructura, ejemplos y verificación, y convertirlo en una plantilla reutilizable."
+          ],
+          "correcta": 2,
+          "explicacion": "En los objetivos del §1 se pide estructurar un prompt, incorporar ejemplos y verificación, y convertir uno que funciona en una plantilla."
+        },
+        {
+          "enunciado": "Mientras repasas una respuesta, necesitas confirmar qué significa «ventana de contexto». ¿En qué recurso del apunte buscarías primero la definición?",
+          "opciones": [
+            "En el glosario del cierre.",
+            "En la autoevaluación del cierre.",
+            "En la bibliografía para profundizar."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1 identifica el glosario como el recurso de consulta de términos del apunte. La autoevaluación permite comprobar el aprendizaje y la bibliografía reúne recursos para profundizar."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo ficticio de retención necesita un puntaje de riesgo de fuga para ordenar llamadas. ¿Qué enfoque se ajusta mejor a esa salida?",
+          "opciones": [
+            "Un modelo predictivo clásico que estime la probabilidad de fuga.",
+            "Un modelo de lenguaje que redacte una justificación para cada llamada.",
+            "Un generador que proponga distintos guiones de contacto."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2, «Dónde se ubica la IA generativa», distingue la salida numérica o categórica de un modelo predictivo de la salida de lenguaje de un LLM."
+        },
+        {
+          "enunciado": "El mismo equipo quiere redactar borradores de respuesta a reclamos ficticios. ¿Cómo clasificarías un modelo entrenado con grandes volúmenes de texto para producir esos borradores?",
+          "opciones": [
+            "Como un modelo predictivo clásico que entrega una categoría.",
+            "Como un modelo de lenguaje grande, un tipo de IA generativa que produce texto.",
+            "Como un conjunto de reglas manuales que selecciona una respuesta existente."
+          ],
+          "correcta": 1,
+          "explicacion": "La tabla «De lo general a lo particular» del §2 ubica a los modelos de lenguaje grandes dentro de la IA generativa y usa la redacción de un reclamo como ejemplo de generación."
+        },
+        {
+          "enunciado": "Un sistema reconoce imágenes de documentos mediante una red neuronal de muchas capas. ¿Qué descripción se ajusta a la técnica usada?",
+          "opciones": [
+            "IA generativa, porque las imágenes entran al sistema.",
+            "Reglas escritas a mano, porque el sistema distingue categorías.",
+            "Aprendizaje profundo, porque usa una red neuronal de muchas capas."
+          ],
+          "correcta": 2,
+          "explicacion": "La tabla del §2 define el aprendizaje profundo como aprendizaje automático con redes neuronales de muchas capas y lo ejemplifica con el reconocimiento de imágenes de documentos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Quieres entender por qué un texto muy extenso puede superar el límite de un modelo aunque no tenga tantas palabras. ¿Qué deberías revisar?",
+          "opciones": [
+            "La temperatura usada para elegir cada palabra.",
+            "La fecha de corte de los datos de entrenamiento.",
+            "La cantidad de tokens en que se divide el texto."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2, «Tokens», explica que los límites se miden en tokens. Un token puede ser una palabra, parte de ella o un signo."
+        },
+        {
+          "enunciado": "Un acuerdo de un caso ficticio quedó en otro chat y el asistente no lo recuperó. ¿Cómo logras que el modelo pueda usarlo para resumir la ficha actual?",
+          "opciones": [
+            "Incluir el acuerdo en la consulta junto con la ficha.",
+            "Bajar la temperatura para que el modelo recuerde el acuerdo de forma más predecible.",
+            "Pedir una salida más extensa para que alcance a incluir el acuerdo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.5 y la figura «Ventana de contexto» muestran que un acuerdo fuera de la consulta queda fuera del contexto. Al incorporarlo, el modelo puede usarlo al responder."
+        },
+        {
+          "enunciado": "Un laboratorio admite modificar la temperatura. Buscas variantes más diversas de un mensaje ficticio y mantienes iguales las demás condiciones. ¿Qué ajuste sirve para ese objetivo?",
+          "opciones": [
+            "Bajar la temperatura para favorecer las continuaciones más probables.",
+            "Subir la temperatura para dar más variedad a las continuaciones.",
+            "Mantener la temperatura y reducir el límite de salida."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.6, «Temperatura y variabilidad», explica que subir la temperatura permite respuestas más variadas en un modelo que admite ese ajuste."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Dos productos usan modelos parecidos, pero uno accede a documentos del entorno de trabajo y el otro solo recibe lo que pegas en el chat. ¿Qué explica mejor la diferencia?",
+          "opciones": [
+            "Una diferencia en la fecha de corte del entrenamiento.",
+            "Una diferencia en las herramientas e integraciones de cada asistente.",
+            "Una diferencia en el tamaño de los textos que generan."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1 distingue el modelo, que es el motor, del asistente, que incorpora la interfaz, las herramientas, las integraciones y las condiciones de uso de los datos."
+        },
+        {
+          "enunciado": "Una herramienta personal hizo un buen resumen de un caso ficticio. Ahora quieres resumir un documento de trabajo. ¿Qué criterio debes revisar primero?",
+          "opciones": [
+            "La política del banco y qué herramienta corporativa está autorizada para el documento.",
+            "La calidad que obtuvo la herramienta personal con el caso ficticio.",
+            "La cuota de consultas de cada asistente y el costo de su licencia."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.3, «Cómo elegir», pone primero los datos y señala que el material laboral se usa solo en herramientas corporativas autorizadas."
+        },
+        {
+          "enunciado": "Un equipo ya confirmó qué herramientas puede usar y necesita resumir información dispersa en correos y reuniones. ¿Qué fortaleza debería priorizar al elegir el asistente?",
+          "opciones": [
+            "La capacidad de generar imágenes y procesar distintos tipos de datos.",
+            "La capacidad de programar y trabajar con archivos largos.",
+            "La integración con las herramientas donde están los correos y las reuniones."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.3 sitúa la integración después de comprobar la política de datos. Cuando la información está en correos y reuniones, conviene elegir un asistente integrado a ese entorno."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "Quieres que el asistente compare dos opciones usando una ficha ficticia cuyo texto pegarás en el prompt. ¿Qué cambio separa con mayor claridad la ficha de las instrucciones?",
+          "opciones": [
+            "Poner el texto de la ficha dentro de <ficha> y </ficha>, y escribir la tarea fuera de esas etiquetas.",
+            "Agregar un ejemplo de tabla sin cambiar cómo se pega la ficha.",
+            "Pedir una recomendación más breve al final del mismo texto."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §§5.1 y 5.2 recomiendan delimitar el insumo con etiquetas para distinguir el material de trabajo de las instrucciones."
+        },
+        {
+          "enunciado": "El asistente recibió el contexto y la tarea, pero el tono del borrador para un reclamo ficticio sigue siendo difícil de describir. ¿Qué agregarías primero para mostrar el tono esperado?",
+          "opciones": [
+            "Una instrucción para dividir el trabajo en pasos.",
+            "Una indicación para cotejar cada afirmación con la ficha.",
+            "Uno o más ejemplos de entradas y respuestas con el tono esperado."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.2 recomienda la técnica de pocos ejemplos cuando cuesta describir el formato o el tono. Las muestras concretas hacen visible el resultado esperado."
+        },
+        {
+          "enunciado": "Un prompt funciona bien para comparar alternativas de un piloto ficticio. ¿Cómo lo convertirías en una plantilla para comparar otros pilotos?",
+          "opciones": [
+            "Guardar la respuesta de la primera comparación y reemplazar los nombres.",
+            "Conservar las instrucciones y dejar espacios para completar el contexto y la ficha de cada piloto.",
+            "Guardar solo el formato de salida y reconstruir la tarea en cada uso."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.3, «De prompt a plantilla», recomienda guardar el prompt que funciona con espacios para completar. Así se conserva su estructura al cambiar el caso."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Necesitas resumir una minuta interna para usarla en el trabajo. ¿Dónde corresponde ingresar ese material, según este capítulo?",
+          "opciones": [
+            "En la cuenta personal, si desactivas la memoria.",
+            "En cualquier asistente abierto desde un equipo del banco.",
+            "En una herramienta corporativa autorizada para ese material."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6, «Uso responsable desde el primer día», reserva el material del banco para las herramientas corporativas autorizadas."
+        },
+        {
+          "enunciado": "Vas a practicar con un ejercicio de estudio sobre reclamos. ¿Qué insumo corresponde usar?",
+          "opciones": [
+            "Un caso ficticio o un caso público sin datos de clientes.",
+            "Un extracto de reclamos reales sin nombres, con los números de cuenta.",
+            "Un relato de un reclamo real con sus detalles, pero sin el nombre."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6 indica que los ejercicios de estudio se hacen con casos ficticios o públicos, sin datos de clientes."
+        },
+        {
+          "enunciado": "Un asistente generó un borrador que quieres usar en una presentación de trabajo. ¿Quién debe revisar el resultado antes de usarlo?",
+          "opciones": [
+            "Otro asistente, mediante una revisión cruzada.",
+            "La persona que va a usar y presentar el resultado.",
+            "Quien administra la herramienta, por ser un entorno corporativo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6 indica que la persona revisa todo resultado que vaya a usar y responde por él. El modelo aporta una propuesta."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Quieres que ciertas instrucciones y archivos ficticios se apliquen solo a las conversaciones de un ejercicio de estudio. ¿Qué capa corresponde?",
+          "opciones": [
+            "Un proyecto con sus propias instrucciones y archivos.",
+            "Las instrucciones personalizadas de toda la cuenta.",
+            "La memoria, para que el asistente decida cuándo usar esos archivos."
+          ],
+          "correcta": 0,
+          "explicacion": "La tabla de «Tres capas con el mismo mecanismo» (§7.1) ubica las instrucciones y archivos de un proyecto en las conversaciones abiertas dentro de ese proyecto."
+        },
+        {
+          "enunciado": "¿Qué conviene guardar como preferencia en la cuenta personal que usas para estudiar?",
+          "opciones": [
+            "Ejemplos de iniciativas internas que quieres reutilizar.",
+            "Tu preferencia por respuestas en español de Chile, breves y con fuentes.",
+            "Extractos de documentos del banco que consultas seguido."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.3 distingue las preferencias de estudio, como idioma, extensión y verificación, de los datos y documentos del banco."
+        },
+        {
+          "enunciado": "Quieres comprobar si un prompt funciona como plantilla por sí solo. ¿Cómo reduces la influencia de lo que el asistente recuerda de ti?",
+          "opciones": [
+            "Probarlo en la conversación donde preparaste el primer borrador.",
+            "Abrir un chat nuevo con la memoria activa y pedir una respuesta más corta.",
+            "Probarlo en un chat sin memoria activa."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.4, «Riesgos y buenas prácticas», recomienda probar las plantillas en un chat sin memoria para observar el efecto del prompt sin ese contexto previo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "Un asistente entrega una cifra con tono firme y una explicación ordenada. ¿Qué puedes concluir a partir de ese estilo?",
+          "opciones": [
+            "La cifra es confiable si el asistente también dice que está seguro.",
+            "El estilo por sí solo no entrega evidencia de que la cifra sea correcta.",
+            "La exactitud con que presenta la cifra indica que la verificó."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.1, «El tono no mide la certeza», explica que un tono firme y las cifras exactas pueden sonar convincentes sin garantizar que el dato sea correcto."
+        },
+        {
+          "enunciado": "Antes de llevar a un comité una cifra que el asistente atribuye a un informe, ¿qué comprobación aporta evidencia directa?",
+          "opciones": [
+            "Pedir a otro asistente que produzca la misma cifra.",
+            "Revisar que el enlace tenga un título parecido al del informe.",
+            "Abrir el informe original y comprobar que el dato respalda la afirmación."
+          ],
+          "correcta": 2,
+          "explicacion": "Los §§8.2 y 8.4 indican que hay que abrir el informe original y verificar qué dice. Una coincidencia entre asistentes puede repetir el mismo error."
+        },
+        {
+          "enunciado": "Un borrador dirigido a un cliente cita una norma. ¿Qué verificación mínima corresponde antes de usarlo?",
+          "opciones": [
+            "Cotejar la norma en la fuente primaria y pedir revisión al área responsable.",
+            "Abrir y citar la fuente primaria en el texto, sin revisión del área.",
+            "Hacer una lectura crítica del borrador, como si fuera una nota personal."
+          ],
+          "correcta": 0,
+          "explicacion": "La tabla del §8.5 pide fuente primaria y revisión del área responsable cuando un texto dirigido a un cliente o a un regulador incluye una norma."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "En la autoevaluación puedes elegir una alternativa correcta, pero no explicar el criterio que la respalda. ¿Cómo aprovecharías ese resultado al armar tu mapa?",
+          "opciones": [
+            "Registrarlo como dominio demostrado porque acertaste la alternativa.",
+            "Dejar el tema fuera del mapa hasta rendir el examen de bloque.",
+            "Registrar como brecha que aún no puedes explicar el criterio."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.1 identifica los errores que aparecen al estudiar, incluida una pregunta de autoevaluación que no puedes explicar, como fuente de brechas."
+        },
+        {
+          "enunciado": "¿Qué redacción convierte «dominar los prompts» en un resultado de aprendizaje observable?",
+          "opciones": [
+            "Convertir un prompt que funciona para un caso ficticio en una plantilla con los componentes de un prompt avanzado y probarla en dos asistentes.",
+            "Entender mejor cómo se redactan los prompts en tareas bancarias.",
+            "Revisar varios ejemplos para sentir más confianza al usar prompts."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.4 pide un verbo observable, un objeto, una condición y un criterio. La plantilla y su prueba permiten que otra persona compruebe el resultado."
+        },
+        {
+          "enunciado": "Al revisar el mapa encuentras una brecha sobre la que has avanzado. ¿Qué permite moverla a la columna «Lo que ya sé hacer»?",
+          "opciones": [
+            "Haber leído el material correspondiente al bloque.",
+            "Contar con un entregable, una conversación guardada o una prueba que demuestre la habilidad.",
+            "Haber escrito un objetivo con un verbo observable."
+          ],
+          "correcta": 1,
+          "explicacion": "Los §§9.3 y 9.5 reservan esa columna para capacidades respaldadas con evidencia. Un objetivo bien redactado indica qué demostrar, y la evidencia muestra si lo lograste."
+        }
+      ]
+    }
+  ]
+}

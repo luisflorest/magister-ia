@@ -6,6 +6,7 @@ import { inflateRawSync } from 'node:zlib';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'cuaderno');
 const dataDirectory = join(root, 'scripts', 'data');
+const UNIT_WEEKS = ['01'];
 const weekId = number => String(number).padStart(2, '0');
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const readJson = file => JSON.parse(read(file));
@@ -640,6 +641,7 @@ function pageHtml({ page, week, title, description, content, edition }) {
   const current = active => active ? ' aria-current="page"' : '';
   const publicPortfolio = page === 'portafolio';
   const scripts = publicPortfolio ? ['portafolio.js'] : ['cuaderno.js', 'temporizador.js', ...(edition?.labScripts ?? [])];
+  if (page === 'semana' && UNIT_WEEKS.includes(week)) scripts.push('unidades.js');
   return `<!doctype html>
 <html lang="es-CL">
 <head>
@@ -1030,11 +1032,89 @@ function chapterFooter(week, id, immersive = false) {
 </div>`;
 }
 
+function readUnits(week, sections) {
+  const { semana, unidades } = readJson(join(root, 'scripts', 'author', 'unidades', `semana-${week}.json`));
+  const count = sections.findIndex(({ title }) => /^(?:\d+\.\s*)?Glosario/i.test(title));
+  const hasText = value => typeof value === 'string' && value.trim().length > 0;
+  if (semana !== week || count < 1 || !Array.isArray(unidades) || unidades.length !== count) {
+    throw new Error(`Semana ${week}: falta la comprobación de alguna unidad`);
+  }
+  return new Map(unidades.map(({ capitulo, preguntas }, index) => {
+    if (capitulo !== `capitulo-${index + 1}` || capitulo !== sectionId(sections[index].title)
+        || !Array.isArray(preguntas) || preguntas.length !== 3
+        || preguntas.some(({ enunciado, opciones, correcta, explicacion }) =>
+          !hasText(enunciado) || !hasText(explicacion) || !Array.isArray(opciones)
+          || opciones.length < 3 || opciones.length > 4 || !opciones.every(hasText)
+          || new Set(opciones).size !== opciones.length
+          || !Number.isInteger(correcta) || correcta < 0 || correcta >= opciones.length)) {
+      throw new Error(`Semana ${week}: comprobación inválida en ${capitulo}`);
+    }
+    return [capitulo, preguntas];
+  }));
+}
+
+function unitCheckHtml(id, questions, nextChapter) {
+  const heading = `unidad-chequeo-${id}`;
+  const fields = questions.map(({ enunciado, opciones, correcta, explicacion }, index) => {
+    const name = `unidad-${id}-p${index + 1}`;
+    const answers = opciones.map((option, value) => `          <label class="unidad-opcion">
+            <input type="radio" name="${name}" value="${value}"${value === 0 ? ' required' : ''}>
+            <span>${escapeHtml(option)}</span>
+          </label>`);
+    return `        <fieldset class="unidad-pregunta" data-correcta="${correcta}">
+          <legend>${index + 1}. ${escapeHtml(enunciado)}</legend>
+${answers.join('\n')}
+          <p class="unidad-explicacion" id="${name}-explicacion" hidden><strong data-unidad-veredicto></strong> ${escapeHtml(explicacion)}</p>
+        </fieldset>`;
+  });
+  return `  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="${heading}">
+    <h3 id="${heading}">Comprueba lo aprendido</h3>
+    <form>
+${fields.join('\n')}
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#${nextChapter ?? 'cierre-semana'}" hidden>${nextChapter
+          ? `Continuar a la unidad ${nextChapter.slice('capitulo-'.length)}`
+          : 'Continuar al cierre de la semana'}</a>
+      </div>
+    </form>
+  </section>`;
+}
+
+function unitNeighborsHtml(indent) {
+  return `${indent}<a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+${indent}<a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>`;
+}
+
+function unitRailHtml(units, anchors, glossaryId) {
+  const links = [...units.keys()].map((id, index) => `        <li><a class="unidad-enlace" href="#${id}">
+          <span>${index + 1}. ${escapeHtml(anchors.get(id))}</span><small class="unidad-estado">Pendiente</small>
+        </a></li>`);
+  return `
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+${links.join('\n')}
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#${glossaryId}">
+          <span>${escapeHtml(anchors.get(glossaryId))}</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+${unitNeighborsHtml('          ')}
+        </div>
+      </nav>
+    </template>`;
+}
+
 function weekHtml(entry, entries, items) {
   const { week, number, title, weekTitle, subtitle, info, date, sections, extras, edition } = entry;
   const { update, history } = edition ?? {};
   const immersive = number <= 11;
   const file = `semana-${week}.html`;
+  const units = UNIT_WEEKS.includes(week) ? readUnits(week, sections) : null;
   const context = { week, title, edition, immersive, tables: 0, glossary: null, videoIds: new Set(), bibliographyVideos: [] };
   const anchors = new Map();
   let chapterCount = 0;
@@ -1044,7 +1124,7 @@ function weekHtml(entry, entries, items) {
   indexItem('week', title, `${subtitle} · ${entry.planContent}`);
   const preliminary = !edition;
   let prelim = '';
-  const content = sections.map(section => {
+  const content = sections.map((section, index) => {
     let blocks = section.blocks;
     const id = sectionId(section.title);
     const textTitle = id === 'fuentes' ? 'Bibliografía y ruta de lectura' : section.title;
@@ -1130,12 +1210,15 @@ ${contextParagraph}<p>${updateParagraph(update.paragraphs[0])}</p>
     const intro = edition?.visualJump && chapterNumber === '1' ? visualJump(edition.visualJump, immersive)
       : renderSupplements(edition?.chapterIntros?.[chapterNumber], context);
     const chapterBody = body.join('\n');
+    const questions = units?.get(id);
+    const check = questions ? '\n' + unitCheckHtml(id, questions,
+      index + 1 < units.size ? sectionId(sections[index + 1].title) : null) : '';
     chapterTotals.set(week, ++chapterCount);
     return `<section class="study-chapter concept" id="${id}">
   <h2>${escapeHtml(section.title)}</h2>
 ${intro}
 ${glossary ? glossaryHtml(week, chapterBody, cards, immersive) : chapterBody}
-${chapterFooter(week, id, immersive)}
+${chapterFooter(week, id, immersive)}${check}
 </section>`;
   });
 
@@ -1166,22 +1249,32 @@ ${chapterFooter(week, id, immersive)}
       ${neighbors.join('\n      ')}
       <a href="index.html#malla">Volver a la malla</a>
     </nav>`;
+  const extrasHtml = visibleExtras.map(({ html }) => html).join('\n');
+  const readingContent = units ? `${content.slice(0, units.size).join('\n')}
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
+${content.slice(units.size).join('\n')}
+${extrasHtml}
+${cycleHtml(entry, immersive)}
+</section>` : `${content.join('\n')}
+${extrasHtml}
+${cycleHtml(entry, immersive)}`;
+  const unitNavigation = units ? `    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+${unitNeighborsHtml('      ')}
+    </nav>
+` : '';
   const readingRegion = immersive ? `  <div class="lesson-column">
 ${comfortBar(chapterCount, true)}
     <article class="reading" aria-label="Material de estudio" lang="es-CL">
       <p class="study-meta">${escapeHtml(metaDetails)}</p>
-${content.join('\n')}
-${visibleExtras.map(({ html }) => html).join('\n')}
-${cycleHtml(entry, true)}
+${readingContent}
     </article>
-${neighborsNav}
+${unitNavigation}${neighborsNav}
   </div>` : `  <article class="reading" aria-label="Material de estudio">
 ${comfortBar(chapterCount, false)}
     <p class="study-meta">${escapeHtml(metaDetails)}</p>
-${content.join('\n')}
-${visibleExtras.map(({ html }) => html).join('\n')}
-${cycleHtml(entry, false)}
-${neighborsNav}
+${readingContent}
+${unitNavigation ? unitNavigation.trimEnd() + '\n' : ''}${neighborsNav}
   </article>`;
 
   return pageHtml({ page: 'semana', week, title, description: subtitle, edition, content: `
@@ -1192,7 +1285,7 @@ ${prelim || update ? `<div class="wrap">${prelim}${update ? updateBanner(update)
     <h2>En esta lectura</h2>
     <nav aria-label="Secciones de la lectura">
 ${Array.from(anchors, ([id, label]) => `      <a href="#${id}">${escapeHtml(label)}</a>`).join('\n')}
-    </nav>
+    </nav>${units ? unitRailHtml(units, anchors, sectionId(sections[units.size].title)) : ''}
   </aside>
 ${readingRegion}
 </div>` });
