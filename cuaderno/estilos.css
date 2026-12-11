@@ -5294,3 +5294,211 @@ dialog::backdrop {
     block-size: auto !important;
   }
 }
+
+/* ==========================================================================
+   Modo juego (prototipo): panel de XP, insignias, término del día y avisos
+   ========================================================================== */
+.juego-panel {
+  margin-block-start: 1.1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+.juego-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.juego-head h3 { margin: 0; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-switch {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.juego-level { margin: 0.6rem 0 0.35rem; color: var(--ink-primary); }
+.juego-level span { color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.juego-bar {
+  block-size: 0.6rem;
+  background: var(--bg-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.juego-bar span {
+  display: block;
+  block-size: 100%;
+  inline-size: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  border-radius: inherit;
+  transition: inline-size 0.6s ease;
+}
+.juego-next, .juego-streak { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.juego-badge {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.5rem 0.3rem;
+  text-align: center;
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+.juego-badge.is-earned { opacity: 1; filter: none; border-color: var(--accent); }
+.juego-badge-icon { font-size: 1.35rem; line-height: 1; }
+.juego-badge-name { font-size: 0.66rem; font-weight: 600; line-height: 1.2; color: var(--ink-secondary); }
+.juego-term {
+  margin-block-start: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+}
+.juego-term h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-term-word { margin: 0; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--ink-primary); }
+.juego-term-hint, .juego-term-done { font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-term-def { color: var(--ink-primary); }
+.juego-term-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.juego-toasts {
+  position: fixed;
+  inset-block-end: 1.2rem;
+  inset-inline-end: 1.2rem;
+  z-index: 60;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: end;
+  pointer-events: none;
+}
+.juego-toast {
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px var(--shadow-color);
+  animation: juego-in 0.25s ease-out;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.juego-toast.is-big { padding: 0.7rem 1.1rem; font-size: 1.02rem; background: var(--accent-secondary); }
+.juego-toast.is-out { opacity: 0; transform: translateY(0.4rem); }
+@keyframes juego-in { from { opacity: 0; transform: translateY(0.6rem) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .juego-toast { animation: none; transition: none; }
+  .juego-bar span { transition: none; }
+}
+
+/* Modo juego: mapa del recorrido */
+.juego-map {
+  margin-block-start: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+.juego-map h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-map-sum { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-map-blocks, .juego-map-nodes { margin: 0; padding: 0; list-style: none; }
+.juego-map-blocks { display: grid; gap: 0.9rem; }
+.juego-map-name { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); }
+.juego-map-nodes { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
+.juego-map-nodes li { position: relative; display: grid; justify-items: center; gap: 0.2rem; }
+.juego-map-nodes li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.2rem;
+  inset-inline-end: calc(100% + 0.05rem);
+  inline-size: 1rem;
+  block-size: 2px;
+  background: var(--border-strong);
+}
+.juego-node {
+  display: grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  background: var(--bg-tint);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.juego-node.is-exam { border-radius: 0.55rem; border-style: double; border-width: 4px; }
+.juego-node.is-started { border-color: var(--accent-secondary); color: var(--ink-primary); }
+.juego-node.is-done { color: var(--accent-contrast); background: var(--accent); border-color: var(--accent); }
+.juego-node.is-current { color: var(--ink-primary); border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-tint), 0 0 0 5px var(--accent); }
+.juego-node:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
+.juego-node-exam { font-size: 0.64rem; font-weight: 600; color: var(--ink-secondary); text-align: center; max-inline-size: 6.5rem; line-height: 1.15; white-space: nowrap; }
+
+/* Modo juego: pila de tarjetas bajo el escritorio y repaso espaciado */
+.juego-stack {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.juego-stack > * { margin: 0; min-width: 0; }
+.juego-repaso {
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+}
+.juego-repaso h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-repaso-sum { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-repaso-q { margin: 0 0 0.8rem; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--ink-primary); }
+.juego-repaso-crit { margin: 0 0 0.8rem; padding-inline-start: 1.2rem; font-size: 0.9rem; color: var(--ink-primary); }
+.juego-repaso-grades { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }
+.juego-repaso-grades button { font-size: 0.82rem; }
+.juego-repaso-link { font-size: 0.82rem; }
+
+/* Modo juego: calendario de días de estudio */
+.juego-cal {
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+.juego-cal h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-cal-sum { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-cal-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.juego-cal-grid li { aspect-ratio: 1; background: var(--bg-tint); border-radius: 3px; }
+.juego-cal-grid li.is-study { background: var(--accent); }
+.juego-cal-grid li.is-future { opacity: 0.35; }
+.juego-cal-grid li.is-today { outline: 2px solid var(--accent-secondary); outline-offset: 1px; }
+
+/* Modo juego: en escritorio, mapa alto a la derecha y tarjetas cortas apiladas a la izquierda */
+@media (min-width: 56rem) {
+  .juego-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .juego-stack > .juego-map { grid-column: 2; grid-row: 1 / span 3; }
+  .juego-stack > :not(.juego-map) { grid-column: 1; }
+}

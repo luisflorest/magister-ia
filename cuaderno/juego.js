@@ -1,0 +1,596 @@
+/* ==========================================================================
+   Modo juego · Cuaderno Magíster IA (prototipo)
+   Puntos (XP), niveles, insignias, racha semanal y término del día.
+   Todo se calcula desde el avance que ya guarda cuaderno.js
+   (window.__CUADERNO__.store). Los únicos datos nuevos son claves de fecha
+   en `checks` ("d-AAAAMMDD" = día con estudio, "t-AAAAMMDD" = término del
+   día respondido), que pasan el saneo actual y se sincronizan con la nube
+   sin cambiar /api/progress.
+   ========================================================================== */
+(() => {
+  "use strict";
+
+  const bridge = window.__CUADERNO__;
+  if (!bridge || !bridge.store) return;
+  const store = bridge.store;
+
+  const PREFS_KEY = "magister-ia:juego:v1";
+  const TOTAL_WEEKS = 20;
+  const STEPS = ["lectura", "preguntas", "practica", "entregable", "quiz", "evaluador"];
+  const BLOCKS = [
+    { id: "b1", name: "Fundamentos y gobierno", weeks: [1, 2, 3, 4] },
+    { id: "b2", name: "Agentes y evaluación", weeks: [5, 6, 7, 8, 9] },
+    { id: "b3", name: "Automatización", weeks: [10, 11, 12, 13] },
+    { id: "b4", name: "IA en la empresa", weeks: [14, 15, 16] },
+    { id: "b5", name: "Prototipado y proyecto final", weeks: [17, 18, 19, 20] },
+  ];
+  const XP = {
+    step: 50,
+    evaluador: 100,
+    capitulo: 10,
+    pregunta: 15,
+    flashcard: 5,
+    brecha: 40,
+    otro: 10,
+    semana: 150,
+    bloque: 300,
+    dia: 20,
+    termino: 15,
+    labMax: 40, // por laboratorio: round(mejor % x 0,4)
+    repaso: 3, // por repaso espaciado hecho
+  };
+  const LEVELS = [
+    { min: 0, name: "Curioso de la IA" },
+    { min: 400, name: "Aprendiz de prompts" },
+    { min: 1200, name: "Explorador de modelos" },
+    { min: 2500, name: "Constructor de agentes" },
+    { min: 4500, name: "Automatizador" },
+    { min: 7000, name: "Integrador empresarial" },
+    { min: 10000, name: "Estratega de IA" },
+    { min: 14000, name: "Arquitecto de agentes" },
+  ];
+  const WEEK_GOAL_DAYS = 2;
+  // Hitos del mapa: semana -> nombre del examen (programa.md, sección Exámenes)
+  const EXAMS = { 4: "Examen del bloque 1", 9: "Examen del bloque 2", 13: "Examen del bloque 3", 16: "Examen del bloque 4", 20: "Examen final" };
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const dayKey = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+  const todayKey = () => dayKey(new Date());
+
+  /* ---------------- Preferencias (solo en este dispositivo) ---------------- */
+  const loadPrefs = () => {
+    try {
+      return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
+  const savePrefs = (prefs) => {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      /* sin espacio: se ignora */
+    }
+  };
+  let prefs = loadPrefs();
+  const isOn = () => prefs.off !== true;
+
+  /* ---------------- Cálculo de puntos, insignias y racha ---------------- */
+  // Mejor puntaje por laboratorio: clave "ls-NN-<lab>-<pct>"; si hay varias, vale la mayor
+  const LAB_KEY = /^ls-(\d\d)-([a-z0-9-]+)-(\d{1,3})$/;
+  function labBest(state) {
+    const best = {};
+    for (const key of Object.keys(state.checks)) {
+      const m = LAB_KEY.exec(key);
+      if (!m) continue;
+      const id = `${m[1]}-${m[2]}`;
+      best[id] = Math.max(best[id] || 0, Math.min(100, +m[3]));
+    }
+    return best;
+  }
+
+  // Repaso espaciado (repaso.js): "rp-WWQQ-..-..-..-..-<repasos>-<fallos>"; por pregunta vale el estado con más repasos
+  const RP_KEY = /^rp-(\d\d\d\d)-\d+-\d+-\d+-\d+-(\d+)-\d+$/;
+  function repasos(state) {
+    const best = {};
+    for (const key of Object.keys(state.checks)) {
+      const m = RP_KEY.exec(key);
+      if (m) best[m[1]] = Math.max(best[m[1]] || 0, +m[2]);
+    }
+    return Object.values(best).reduce((a, b) => a + b, 0);
+  }
+
+  function weekDone(state, w) {
+    const obj = state.weeks[pad2(w)];
+    return Boolean(obj) && STEPS.every((s) => obj[s] === true);
+  }
+
+  function studyDays(state) {
+    return Object.keys(state.checks)
+      .filter((k) => /^d-\d{8}$/.test(k))
+      .map((k) => k.slice(2))
+      .sort();
+  }
+
+  function mondayOf(yyyymmdd) {
+    const d = new Date(+yyyymmdd.slice(0, 4), +yyyymmdd.slice(4, 6) - 1, +yyyymmdd.slice(6, 8));
+    const shift = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - shift);
+    return dayKey(d);
+  }
+
+  function streakInfo(state) {
+    const perWeek = new Map();
+    for (const day of studyDays(state)) {
+      const m = mondayOf(day);
+      perWeek.set(m, (perWeek.get(m) || 0) + 1);
+    }
+    const thisMonday = mondayOf(todayKey());
+    const daysThisWeek = perWeek.get(thisMonday) || 0;
+    // Semanas seguidas que cumplieron la meta; la semana en curso suma solo si ya la cumplió
+    let streak = 0;
+    const cursor = new Date(+thisMonday.slice(0, 4), +thisMonday.slice(4, 6) - 1, +thisMonday.slice(6, 8));
+    if (daysThisWeek >= WEEK_GOAL_DAYS) streak += 1;
+    for (;;) {
+      cursor.setDate(cursor.getDate() - 7);
+      if ((perWeek.get(dayKey(cursor)) || 0) >= WEEK_GOAL_DAYS) streak += 1;
+      else break;
+    }
+    return { daysThisWeek, streak, totalDays: studyDays(state).length };
+  }
+
+  function compute(state) {
+    let xp = 0;
+    let weeksDone = 0;
+    let bestQuiz = 0;
+    let fullReadWeeks = 0;
+    let evaluadorCount = 0;
+
+    for (let w = 1; w <= TOTAL_WEEKS; w += 1) {
+      const obj = state.weeks[pad2(w)] || {};
+      for (const s of STEPS) {
+        if (obj[s] === true) xp += s === "evaluador" ? XP.evaluador : XP.step;
+      }
+      if (obj.evaluador === true) evaluadorCount += 1;
+      if (weekDone(state, w)) {
+        weeksDone += 1;
+        xp += XP.semana;
+      }
+    }
+
+    const quizPerWeek = {};
+    const readPerWeek = {};
+    let flashcards = 0;
+    let gaps = 0;
+    for (const key of Object.keys(state.checks)) {
+      let m;
+      if ((m = /^w(\d\d)-q\d+$/.exec(key))) {
+        xp += XP.pregunta;
+        quizPerWeek[m[1]] = (quizPerWeek[m[1]] || 0) + 1;
+      } else if ((m = /^w(\d\d)-capitulo-/.exec(key))) {
+        xp += XP.capitulo;
+        readPerWeek[m[1]] = (readPerWeek[m[1]] || 0) + 1;
+      } else if (key.startsWith("fc-")) {
+        xp += XP.flashcard;
+        flashcards += 1;
+      } else if (/^gap-\d\d$/.test(key)) {
+        xp += XP.brecha;
+        gaps += 1;
+      } else if (/^d-\d{8}$/.test(key)) {
+        xp += XP.dia;
+      } else if (/^t-\d{8}$/.test(key)) {
+        xp += XP.termino;
+      } else if (LAB_KEY.test(key) || RP_KEY.test(key)) {
+        /* se puntúan aparte, solo el mejor por laboratorio y por pregunta */
+      } else {
+        xp += XP.otro;
+      }
+    }
+    const labPcts = Object.values(labBest(state));
+    for (const p of labPcts) xp += Math.round((p * XP.labMax) / 100);
+    const reviews = repasos(state);
+    xp += reviews * XP.repaso;
+    for (const n of Object.values(quizPerWeek)) bestQuiz = Math.max(bestQuiz, n);
+    for (const n of Object.values(readPerWeek)) if (n >= 10) fullReadWeeks += 1;
+
+    const blocksDone = BLOCKS.filter((b) => b.weeks.every((w) => weekDone(state, w)));
+    xp += blocksDone.length * XP.bloque;
+
+    const streak = streakInfo(state);
+    const terms = Object.keys(state.checks).filter((k) => /^t-\d{8}$/.test(k)).length;
+    const anyActivity = Object.keys(state.weeks).length > 0 || Object.keys(state.checks).length > 0;
+
+    const badges = [
+      { id: "inicio", icon: "🚀", name: "Primer paso", hint: "Marca cualquier avance", ok: anyActivity },
+      { id: "semana", icon: "📘", name: "Semana lograda", hint: "Completa los 6 hitos de una semana", ok: weeksDone >= 1 },
+      { id: "lector", icon: "📖", name: "Lector de punta a punta", hint: "Marca leídas todas las secciones de una semana", ok: fullReadWeeks >= 1 },
+      { id: "sinmirar", icon: "🎯", name: "Sin mirar", hint: "Domina las 10 preguntas de autoevaluación de una semana", ok: bestQuiz >= 10 },
+      { id: "nota", icon: "🧑‍⚖️", name: "Aprobado por el evaluador", hint: "Registra tu primera nota del evaluador externo", ok: evaluadorCount >= 1 },
+      { id: "memoria", icon: "🧠", name: "Memoria de elefante", hint: "Marca 50 términos del glosario como sabidos", ok: flashcards >= 50 },
+      { id: "brechas", icon: "🧩", name: "Cazador de brechas", hint: "Cierra las 11 brechas de la bitácora", ok: gaps >= 11 },
+      { id: "labs5", icon: "🧪", name: "Laboratorista", hint: "Logra 80 % o más en 5 laboratorios", ok: labPcts.filter((p) => p >= 80).length >= 5 },
+      { id: "labperfecto", icon: "🏅", name: "Pulso perfecto", hint: "Logra 100 % en un laboratorio", ok: labPcts.some((p) => p === 100) },
+      { id: "repasador", icon: "🔁", name: "Repasador", hint: "Haz 50 repasos espaciados", ok: reviews >= 50 },
+      { id: "racha3", icon: "🔥", name: "Racha de 3 semanas", hint: `Estudia ${WEEK_GOAL_DAYS} días por semana, 3 semanas seguidas`, ok: streak.streak >= 3 },
+      { id: "terminos", icon: "💡", name: "Siete términos del día", hint: "Responde 7 términos del día", ok: terms >= 7 },
+      ...BLOCKS.map((b, i) => ({
+        id: b.id,
+        icon: ["🏛️", "🤖", "⚙️", "🏢", "🎓"][i],
+        name: `Bloque ${i + 1}: ${b.name}`,
+        hint: `Completa las semanas ${b.weeks[0]} a ${b.weeks[b.weeks.length - 1]}`,
+        ok: blocksDone.includes(b),
+      })),
+    ];
+
+    let levelIdx = 0;
+    LEVELS.forEach((l, i) => {
+      if (xp >= l.min) levelIdx = i;
+    });
+    const level = LEVELS[levelIdx];
+    const next = LEVELS[levelIdx + 1] || null;
+    const labAvg = labPcts.length ? Math.round(labPcts.reduce((a, b) => a + b, 0) / labPcts.length) : 0;
+    return { xp, levelIdx, level, next, badges, streak, weeksDone, labCount: labPcts.length, labAvg };
+  }
+
+  /* ---------------- Celebraciones (toast + confeti) ---------------- */
+  let toastBox = null;
+  function toast(text, big = false) {
+    if (!isOn()) return;
+    if (!toastBox) {
+      toastBox = document.createElement("div");
+      toastBox.className = "juego-toasts";
+      toastBox.setAttribute("role", "status");
+      toastBox.setAttribute("aria-live", "polite");
+      document.body.append(toastBox);
+    }
+    const el = document.createElement("div");
+    el.className = big ? "juego-toast is-big" : "juego-toast";
+    el.textContent = text;
+    toastBox.append(el);
+    window.setTimeout(() => el.classList.add("is-out"), big ? 3600 : 1800);
+    window.setTimeout(() => el.remove(), big ? 4200 : 2400);
+  }
+
+  let confettiPromise = null;
+  function loadConfetti() {
+    if (window.confetti) return Promise.resolve(window.confetti);
+    if (!confettiPromise) {
+      confettiPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "vendor/confetti.browser.js";
+        s.onload = () => resolve(window.confetti);
+        s.onerror = reject;
+        document.head.append(s);
+      });
+    }
+    return confettiPromise;
+  }
+  function celebrate() {
+    if (!isOn()) return;
+    loadConfetti()
+      .then((confetti) =>
+        confetti({ particleCount: 120, spread: 75, origin: { y: 0.7 }, disableForReducedMotion: true })
+      )
+      .catch(() => {});
+  }
+
+  /* ---------------- Registro de días de estudio ---------------- */
+  store.onLocalChange((state) => {
+    const key = `d-${todayKey()}`;
+    if (state.checks[key] !== true && Object.keys(state.checks).some((k) => k !== key)) {
+      queueMicrotask(() => store.setCheck(key, true));
+    }
+  });
+
+  /* ---------------- Puntaje de laboratorios ---------------- */
+  // Los labs ya muestran su puntaje en texto ("Puntaje: 3 de 5", "7/8 — ...", "80%"):
+  // se lee ese texto en vez de tocar cada lab. shortcut: depende de la redacción
+  // visible; si un lab la cambia, hay que sumar el patrón aquí.
+  function readLabScore(lab) {
+    const own = lab.querySelector("[data-score]")?.textContent || "";
+    const txt = `${own}\n${lab.textContent}`;
+    let m =
+      /Puntaje[^0-9\n%]{0,30}(\d+)\s*(?:de|\/)\s*(\d+)/i.exec(txt) ||
+      /^\s*(\d+)\s*de\s*(\d+)\s*$/m.exec(own) ||
+      /(\d+)\/(\d+) —/.exec(txt) ||
+      /(\d+) de (\d+) políticas válidas/.exec(txt);
+    if (m && +m[2] > 0) return Math.round((100 * +m[1]) / +m[2]);
+    m = /Puntaje:\s*(\d+)\s*%/i.exec(txt);
+    return m ? +m[1] : null;
+  }
+
+  function trackLab(lab) {
+    const week = /semana-(\d\d)/.exec(location.pathname)?.[1];
+    const sim = (lab.dataset.sim || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+    if (!week || !sim) return;
+    let timer = 0;
+    const check = () => {
+      const pct = readLabScore(lab);
+      if (pct === null || pct <= 0 || pct > 100) return;
+      const prefix = `ls-${week}-${sim}-`;
+      const olds = Object.keys(store.getState().checks).filter((k) => k.startsWith(prefix));
+      const best = Math.max(0, ...olds.map((k) => +k.slice(prefix.length)));
+      if (pct <= best) return;
+      store.setCheck(`${prefix}${pct}`, true);
+      for (const k of olds) store.setCheck(k, false);
+    };
+    new MutationObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 500);
+    }).observe(lab, { subtree: true, childList: true, characterData: true });
+  }
+  document.querySelectorAll(".interactive-lab[data-sim]").forEach(trackLab);
+
+  /* ---------------- Panel en el escritorio de estudio (index) ---------------- */
+  const deskCard = document.querySelector(".desk-progress-card");
+  let panel = null;
+  let stack = null;
+  let termCard = null;
+  let mapCard = null;
+  let calCard = null;
+
+  function buildPanel() {
+    panel = document.createElement("section");
+    panel.className = "juego-panel";
+    panel.setAttribute("aria-labelledby", "juego-title");
+    panel.innerHTML = `
+      <div class="juego-head">
+        <h3 id="juego-title">Modo juego</h3>
+        <button type="button" class="juego-switch" data-juego-switch></button>
+      </div>
+      <div class="juego-body" data-juego-body>
+        <p class="juego-level"><strong data-juego-level></strong> <span data-juego-xp></span></p>
+        <div class="juego-bar" aria-hidden="true"><span data-juego-bar></span></div>
+        <p class="juego-next" data-juego-next></p>
+        <p class="juego-streak" data-juego-streak></p>
+        <p class="juego-streak" data-juego-labs></p>
+        <ul class="juego-badges" data-juego-badges></ul>
+      </div>`;
+    deskCard.append(panel);
+    panel.querySelector("[data-juego-switch]").addEventListener("click", () => {
+      prefs = { ...prefs, off: isOn() };
+      savePrefs(prefs);
+      render(store.getState());
+    });
+  }
+
+  function buildMap() {
+    mapCard = document.createElement("section");
+    mapCard.className = "juego-map";
+    mapCard.setAttribute("aria-labelledby", "juego-map-title");
+    mapCard.innerHTML = `
+      <h3 id="juego-map-title">🗺️ Mapa del recorrido</h3>
+      <p class="juego-map-sum" data-map-sum></p>
+      <ol class="juego-map-blocks" data-map-blocks></ol>`;
+    stack.append(mapCard);
+  }
+
+  // Calendario de días estudiados (claves d-AAAAMMDD): últimas 20 semanas, lunes a domingo.
+  // Sin librería: los datos son solo "estudió ese día", no hay intensidad que graficar.
+  const CAL_WEEKS = 20;
+  function buildCal() {
+    calCard = document.createElement("section");
+    calCard.className = "juego-cal";
+    calCard.setAttribute("aria-labelledby", "juego-cal-title");
+    calCard.innerHTML = `
+      <h3 id="juego-cal-title">📅 Días de estudio</h3>
+      <p class="juego-cal-sum" data-cal-sum></p>
+      <ol class="juego-cal-grid" data-cal-grid aria-hidden="true"></ol>`;
+    stack.append(calCard);
+  }
+
+  function renderCal(state, on) {
+    if (!calCard) return;
+    calCard.hidden = !on;
+    if (!on) return;
+    const studied = new Set(studyDays(state));
+    const today = new Date();
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7) - 7 * (CAL_WEEKS - 1));
+    const cells = [];
+    let count = 0;
+    for (let i = 0; i < CAL_WEEKS * 7; i += 1) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = dayKey(d);
+      const li = document.createElement("li");
+      if (d > today) li.className = "is-future";
+      else if (studied.has(key)) {
+        li.className = "is-study";
+        count += 1;
+      }
+      if (key === todayKey()) li.classList.add("is-today");
+      li.title = `${d.toLocaleDateString("es-CL", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" })}${studied.has(key) ? ": estudiaste" : ""}`;
+      cells.push(li);
+    }
+    calCard.querySelector("[data-cal-grid]").replaceChildren(...cells);
+    const info = streakInfo(state);
+    calCard.querySelector("[data-cal-sum]").textContent =
+      `${count} ${count === 1 ? "día estudiado" : "días estudiados"} en las últimas ${CAL_WEEKS} semanas · ${info.daysThisWeek} ${info.daysThisWeek === 1 ? "día" : "días"} esta semana`;
+  }
+
+  function renderMap(state, on) {
+    if (!mapCard) return;
+    mapCard.hidden = !on;
+    if (!on) return;
+    let current = 0;
+    for (let w = 1; w <= TOTAL_WEEKS; w += 1) {
+      if (!weekDone(state, w)) {
+        current = w;
+        break;
+      }
+    }
+    const done = Array.from({ length: TOTAL_WEEKS }, (_, i) => weekDone(state, i + 1)).filter(Boolean).length;
+    mapCard.querySelector("[data-map-sum]").textContent =
+      done === TOTAL_WEEKS ? "Recorrido completo. ¡Felicitaciones!" : `${done} de ${TOTAL_WEEKS} semanas completas · Vas en la semana ${current}`;
+    mapCard.querySelector("[data-map-blocks]").replaceChildren(
+      ...BLOCKS.map((b, i) => {
+        const li = document.createElement("li");
+        li.className = "juego-map-block";
+        const nodes = b.weeks
+          .map((w) => {
+            const ok = weekDone(state, w);
+            const started = !ok && Object.keys(state.weeks[pad2(w)] || {}).length > 0;
+            const cls = ["juego-node", ok ? "is-done" : w === current ? "is-current" : started ? "is-started" : "", EXAMS[w] ? "is-exam" : ""]
+              .filter(Boolean)
+              .join(" ");
+            const status = ok ? "completa" : w === current ? "en curso" : started ? "con avance" : "pendiente";
+            const name = EXAMS[w] ? `Semana ${w}, ${EXAMS[w]}, ${status}` : `Semana ${w}, ${status}`;
+            return `<li><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}"${w === current ? ' aria-current="step"' : ""}>${ok ? "✓" : w}</a>${EXAMS[w] ? `<span class="juego-node-exam">${EXAMS[w].replace("Examen del ", "Examen ")}</span>` : ""}</li>`;
+          })
+          .join("");
+        li.innerHTML = `<p class="juego-map-name">Bloque ${i + 1} · ${b.name}</p><ol class="juego-map-nodes">${nodes}</ol>`;
+        return li;
+      })
+    );
+  }
+
+  function render(state) {
+    if (!panel) return;
+    renderMap(state, isOn());
+    renderCal(state, isOn());
+    const info = compute(state);
+    const on = isOn();
+    panel.classList.toggle("is-off", !on);
+    panel.querySelector("[data-juego-switch]").textContent = on ? "Ocultar" : "Activar";
+    panel.querySelector("[data-juego-body]").hidden = !on;
+    if (termCard) termCard.hidden = !on;
+    document.querySelector(".juego-repaso")?.toggleAttribute("hidden", !on);
+    if (!on) return;
+
+    panel.querySelector("[data-juego-level]").textContent = `Nivel ${info.levelIdx + 1} · ${info.level.name}`;
+    panel.querySelector("[data-juego-xp]").textContent = `${info.xp.toLocaleString("es-CL")} XP`;
+    const span = info.next ? info.next.min - info.level.min : 1;
+    const pct = info.next ? Math.round(((info.xp - info.level.min) / span) * 100) : 100;
+    panel.querySelector("[data-juego-bar]").style.inlineSize = `${pct}%`;
+    panel.querySelector("[data-juego-next]").textContent = info.next
+      ? `Te faltan ${(info.next.min - info.xp).toLocaleString("es-CL")} XP para ${info.next.name}`
+      : "Llegaste al nivel máximo";
+    const s = info.streak;
+    panel.querySelector("[data-juego-streak]").textContent =
+      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · Esta semana: ${Math.min(s.daysThisWeek, WEEK_GOAL_DAYS)} de ${WEEK_GOAL_DAYS} días de estudio`;
+
+    panel.querySelector("[data-juego-labs]").textContent = info.labCount
+      ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
+      : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
+
+    const list = panel.querySelector("[data-juego-badges]");
+    list.replaceChildren(
+      ...info.badges.map((b) => {
+        const li = document.createElement("li");
+        li.className = b.ok ? "juego-badge is-earned" : "juego-badge";
+        li.title = b.ok ? b.name : `${b.name}: ${b.hint}`;
+        li.innerHTML = `<span class="juego-badge-icon" aria-hidden="true"></span><span class="juego-badge-name"></span>`;
+        li.querySelector(".juego-badge-icon").textContent = b.ok ? b.icon : "🔒";
+        li.querySelector(".juego-badge-name").textContent = b.name;
+        li.setAttribute("aria-label", b.ok ? `${b.name}, obtenida` : `${b.name}, pendiente: ${b.hint}`);
+        return li;
+      })
+    );
+  }
+
+  /* ---------------- Término del día (repaso del glosario) ---------------- */
+  async function buildTermOfDay() {
+    let items = [];
+    try {
+      const res = await fetch("busqueda.json");
+      const data = await res.json();
+      items = (data.items || []).filter((i) => i.type === "glossary");
+    } catch {
+      return;
+    }
+    const state = store.getState();
+    let active = 1;
+    for (let w = 1; w <= TOTAL_WEEKS; w += 1) {
+      if (state.weeks[pad2(w)]) active = w;
+    }
+    const pool = items.filter((i) => Number(i.week) <= Math.max(active, 1));
+    if (!pool.length) return;
+    const today = todayKey();
+    let seed = 0;
+    for (const ch of today) seed = (seed * 31 + ch.charCodeAt(0)) % 100003;
+    const item = pool[seed % pool.length];
+
+    termCard = document.createElement("section");
+    termCard.className = "juego-term";
+    termCard.setAttribute("aria-labelledby", "juego-term-title");
+    termCard.innerHTML = `
+      <h3 id="juego-term-title">💡 Término del día</h3>
+      <p class="juego-term-word"></p>
+      <p class="juego-term-hint">Explícalo en voz alta antes de mirar la definición.</p>
+      <button type="button" class="btn-secondary" data-term-reveal>Ver definición</button>
+      <div data-term-answer hidden>
+        <p class="juego-term-def"></p>
+        <p class="juego-term-actions">
+          <button type="button" class="btn-primary" data-term-ok>Lo recordé (+${XP.termino} XP)</button>
+          <a class="btn-secondary" data-term-link>Repasar en el apunte</a>
+        </p>
+      </div>
+      <p class="juego-term-done" data-term-done hidden>Ya respondiste el término de hoy. Mañana viene otro.</p>`;
+    termCard.querySelector(".juego-term-word").textContent = `${item.title} · Semana ${Number(item.week)}`;
+    termCard.querySelector(".juego-term-def").textContent = item.snippet;
+    termCard.querySelector("[data-term-link]").href = item.url;
+    const answered = () => store.getState().checks[`t-${today}`] === true;
+    const sync = () => {
+      termCard.querySelector("[data-term-done]").hidden = !answered();
+      termCard.querySelector("[data-term-ok]").disabled = answered();
+    };
+    termCard.querySelector("[data-term-reveal]").addEventListener("click", (e) => {
+      e.currentTarget.hidden = true;
+      termCard.querySelector("[data-term-answer]").hidden = false;
+    });
+    termCard.querySelector("[data-term-ok]").addEventListener("click", () => {
+      store.setCheck(`t-${today}`, true);
+      sync();
+    });
+    store.subscribe(sync);
+    sync();
+    stack.append(termCard);
+    termCard.hidden = !isOn();
+  }
+
+  /* ---------------- Avisos al marcar avance (todas las páginas) ---------------- */
+  // store.notify() (subscribe) corre antes que onLocalChange: se compara contra
+  // el estado previo y solo se resincroniza "last" si el cambio vino de la nube.
+  let last = compute(store.getState());
+  let localSeen = false;
+  store.onLocalChange((state) => {
+    localSeen = true;
+    const now = compute(state);
+    const gained = now.xp - last.xp;
+    const dayJustLogged = state.checks[`d-${todayKey()}`] === true && last.streak.totalDays < now.streak.totalDays;
+    if (gained > 0) toast(dayJustLogged ? `🔥 +${gained} XP por estudiar hoy` : `+${gained} XP`);
+    const newBadges = now.badges.filter((b) => b.ok && !last.badges.find((o) => o.id === b.id && o.ok));
+    if (now.levelIdx > last.levelIdx) {
+      toast(`¡Subiste a nivel ${now.levelIdx + 1}: ${now.level.name}!`, true);
+      celebrate();
+    } else if (newBadges.length) {
+      celebrate();
+    }
+    for (const b of newBadges) toast(`${b.icon} Insignia nueva: ${b.name}`, true);
+    last = now;
+  });
+  store.subscribe((state) => {
+    render(state);
+    localSeen = false;
+    queueMicrotask(() => {
+      if (!localSeen) last = compute(store.getState());
+    });
+  });
+
+  if (deskCard) {
+    stack = document.createElement("div");
+    stack.className = "juego-stack";
+    deskCard.after(stack);
+    const rp = document.createElement("script");
+    rp.src = "repaso.js";
+    rp.async = true;
+    document.head.append(rp);
+    buildPanel();
+    buildTermOfDay().finally(() => {
+      buildMap();
+      buildCal();
+      render(store.getState());
+    });
+    render(store.getState());
+  }
+})();
