@@ -36,6 +36,7 @@
     bloque: 300,
     dia: 20,
     termino: 15,
+    labMax: 40, // por laboratorio: round(mejor % x 0,4)
   };
   const LEVELS = [
     { min: 0, name: "Curioso de la IA" },
@@ -72,6 +73,19 @@
   const isOn = () => prefs.off !== true;
 
   /* ---------------- Cálculo de puntos, insignias y racha ---------------- */
+  // Mejor puntaje por laboratorio: clave "ls-NN-<lab>-<pct>"; si hay varias, vale la mayor
+  const LAB_KEY = /^ls-(\d\d)-([a-z0-9-]+)-(\d{1,3})$/;
+  function labBest(state) {
+    const best = {};
+    for (const key of Object.keys(state.checks)) {
+      const m = LAB_KEY.exec(key);
+      if (!m) continue;
+      const id = `${m[1]}-${m[2]}`;
+      best[id] = Math.max(best[id] || 0, Math.min(100, +m[3]));
+    }
+    return best;
+  }
+
   function weekDone(state, w) {
     const obj = state.weeks[pad2(w)];
     return Boolean(obj) && STEPS.every((s) => obj[s] === true);
@@ -152,10 +166,14 @@
         xp += XP.dia;
       } else if (/^t-\d{8}$/.test(key)) {
         xp += XP.termino;
+      } else if (LAB_KEY.test(key)) {
+        /* se puntúa aparte, solo el mejor por laboratorio */
       } else {
         xp += XP.otro;
       }
     }
+    const labPcts = Object.values(labBest(state));
+    for (const p of labPcts) xp += Math.round((p * XP.labMax) / 100);
     for (const n of Object.values(quizPerWeek)) bestQuiz = Math.max(bestQuiz, n);
     for (const n of Object.values(readPerWeek)) if (n >= 10) fullReadWeeks += 1;
 
@@ -174,6 +192,8 @@
       { id: "nota", icon: "🧑‍⚖️", name: "Aprobado por el evaluador", hint: "Registra tu primera nota del evaluador externo", ok: evaluadorCount >= 1 },
       { id: "memoria", icon: "🧠", name: "Memoria de elefante", hint: "Marca 50 términos del glosario como sabidos", ok: flashcards >= 50 },
       { id: "brechas", icon: "🧩", name: "Cazador de brechas", hint: "Cierra las 11 brechas de la bitácora", ok: gaps >= 11 },
+      { id: "labs5", icon: "🧪", name: "Laboratorista", hint: "Logra 80 % o más en 5 laboratorios", ok: labPcts.filter((p) => p >= 80).length >= 5 },
+      { id: "labperfecto", icon: "🏅", name: "Pulso perfecto", hint: "Logra 100 % en un laboratorio", ok: labPcts.some((p) => p === 100) },
       { id: "racha3", icon: "🔥", name: "Racha de 3 semanas", hint: `Estudia ${WEEK_GOAL_DAYS} días por semana, 3 semanas seguidas`, ok: streak.streak >= 3 },
       { id: "terminos", icon: "💡", name: "Siete términos del día", hint: "Responde 7 términos del día", ok: terms >= 7 },
       ...BLOCKS.map((b, i) => ({
@@ -191,7 +211,8 @@
     });
     const level = LEVELS[levelIdx];
     const next = LEVELS[levelIdx + 1] || null;
-    return { xp, levelIdx, level, next, badges, streak, weeksDone };
+    const labAvg = labPcts.length ? Math.round(labPcts.reduce((a, b) => a + b, 0) / labPcts.length) : 0;
+    return { xp, levelIdx, level, next, badges, streak, weeksDone, labCount: labPcts.length, labAvg };
   }
 
   /* ---------------- Celebraciones (toast + confeti) ---------------- */
@@ -244,6 +265,45 @@
     }
   });
 
+  /* ---------------- Puntaje de laboratorios ---------------- */
+  // Los labs ya muestran su puntaje en texto ("Puntaje: 3 de 5", "7/8 — ...", "80%"):
+  // se lee ese texto en vez de tocar cada lab. shortcut: depende de la redacción
+  // visible; si un lab la cambia, hay que sumar el patrón aquí.
+  function readLabScore(lab) {
+    const own = lab.querySelector("[data-score]")?.textContent || "";
+    const txt = `${own}\n${lab.textContent}`;
+    let m =
+      /Puntaje[^0-9\n%]{0,30}(\d+)\s*(?:de|\/)\s*(\d+)/i.exec(txt) ||
+      /^\s*(\d+)\s*de\s*(\d+)\s*$/m.exec(own) ||
+      /(\d+)\/(\d+) —/.exec(txt) ||
+      /(\d+) de (\d+) políticas válidas/.exec(txt);
+    if (m && +m[2] > 0) return Math.round((100 * +m[1]) / +m[2]);
+    m = /Puntaje:\s*(\d+)\s*%/i.exec(txt);
+    return m ? +m[1] : null;
+  }
+
+  function trackLab(lab) {
+    const week = /semana-(\d\d)/.exec(location.pathname)?.[1];
+    const sim = (lab.dataset.sim || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+    if (!week || !sim) return;
+    let timer = 0;
+    const check = () => {
+      const pct = readLabScore(lab);
+      if (pct === null || pct <= 0 || pct > 100) return;
+      const prefix = `ls-${week}-${sim}-`;
+      const olds = Object.keys(store.getState().checks).filter((k) => k.startsWith(prefix));
+      const best = Math.max(0, ...olds.map((k) => +k.slice(prefix.length)));
+      if (pct <= best) return;
+      store.setCheck(`${prefix}${pct}`, true);
+      for (const k of olds) store.setCheck(k, false);
+    };
+    new MutationObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 500);
+    }).observe(lab, { subtree: true, childList: true, characterData: true });
+  }
+  document.querySelectorAll(".interactive-lab[data-sim]").forEach(trackLab);
+
   /* ---------------- Panel en el escritorio de estudio (index) ---------------- */
   const deskCard = document.querySelector(".desk-progress-card");
   let panel = null;
@@ -263,6 +323,7 @@
         <div class="juego-bar" aria-hidden="true"><span data-juego-bar></span></div>
         <p class="juego-next" data-juego-next></p>
         <p class="juego-streak" data-juego-streak></p>
+        <p class="juego-streak" data-juego-labs></p>
         <ul class="juego-badges" data-juego-badges></ul>
       </div>`;
     deskCard.append(panel);
@@ -294,6 +355,10 @@
     const s = info.streak;
     panel.querySelector("[data-juego-streak]").textContent =
       `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · Esta semana: ${Math.min(s.daysThisWeek, WEEK_GOAL_DAYS)} de ${WEEK_GOAL_DAYS} días de estudio`;
+
+    panel.querySelector("[data-juego-labs]").textContent = info.labCount
+      ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
+      : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
 
     const list = panel.querySelector("[data-juego-badges]");
     list.replaceChildren(
