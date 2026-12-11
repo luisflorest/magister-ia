@@ -5421,40 +5421,52 @@ dialog::backdrop {
 .juego-badge-icon { font-size: 1.1rem; line-height: 1; }
 .juego-badge-name { font-size: 0.72rem; font-weight: 600; line-height: 1.2; color: var(--ink-secondary); }
 
-/* Mapa del recorrido */
+/* Mapa del recorrido: un trazado por bloque; el examen cierra cada tramo */
 .juego-map-blocks, .juego-map-nodes { margin: 0; padding: 0; list-style: none; }
-.juego-map-blocks { display: grid; gap: 1rem; }
-.juego-map-name { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); }
-.juego-map-nodes { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
-.juego-map-nodes li { position: relative; display: grid; justify-items: center; gap: 0.2rem; }
-.juego-map-nodes li + li::before {
+.juego-map-blocks { display: grid; gap: 1.4rem 1.25rem; }
+.juego-map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; min-block-size: 2.5rem; }
+.juego-map-name { margin: 0; font-size: 0.82rem; line-height: 1.3; color: var(--ink-secondary); }
+.juego-map-name strong { display: block; color: var(--ink-primary); }
+.juego-map-count { flex: none; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ink-secondary); }
+.juego-map-bar { block-size: 4px; margin: 0.4rem 0 0.9rem; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), var(--bg-tint) var(--p)); }
+.juego-map-block.is-complete .juego-map-count { color: var(--accent); font-weight: 700; }
+.juego-map-nodes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; }
+.juego-st { position: relative; display: grid; justify-items: center; gap: 0.35rem; }
+.juego-st + .juego-st::before {
   content: "";
   position: absolute;
-  inset-block-start: 1.2rem;
-  inset-inline-end: calc(100% + 0.05rem);
-  inline-size: 1rem;
+  inset-block-start: 1.05rem;
+  inset-inline: -50% 50%;
   block-size: 2px;
   background: var(--border-strong);
 }
+.juego-st.is-lit::before { background: var(--accent); }
 .juego-node {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  font-size: 0.85rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
-  background: var(--bg-tint);
+  background: var(--bg-surface);
   border: 2px solid var(--border-strong);
   border-radius: 50%;
   text-decoration: none;
 }
-.juego-node.is-exam { border-radius: 0.55rem; border-style: double; border-width: 4px; }
+.juego-node::after { content: ""; position: absolute; inset: -0.35rem; } /* zona de toque mayor */
+.juego-node:hover { border-color: var(--accent); color: var(--ink-primary); }
+.juego-node.is-exam { inline-size: 2.5rem; block-size: 2.5rem; border-radius: 0.5rem; transform: rotate(45deg); margin-block: -0.2rem; }
+.juego-node.is-exam > span { transform: rotate(-45deg); }
 .juego-node.is-started { border-color: var(--accent-secondary); color: var(--ink-primary); }
 .juego-node.is-done { color: var(--accent-contrast); background: var(--accent); border-color: var(--accent); }
-.juego-node.is-current { color: var(--ink-primary); border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-tint), 0 0 0 5px var(--accent); }
-.juego-node:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
-.juego-node-exam { font-size: 0.64rem; font-weight: 600; color: var(--ink-secondary); text-align: center; max-inline-size: 6.5rem; line-height: 1.15; white-space: nowrap; }
+.juego-node.is-current { color: var(--ink-primary); border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-surface), 0 0 0 5px var(--accent); }
+.juego-node:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 4px; }
+.juego-st-note { min-block-size: 1em; font-size: 0.66rem; font-weight: 600; line-height: 1.15; text-align: center; color: var(--ink-secondary); white-space: nowrap; }
+.juego-st-note.is-here { color: var(--accent); }
 
 /* Calendario de días de estudio: 20 semanas x 7 días, celdas bajas */
 .juego-cal-grid {
@@ -5476,8 +5488,8 @@ dialog::backdrop {
 @media (min-width: 56rem) {
   .juego-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .juego-stack > .juego-map, .juego-stack > .juego-cal { grid-column: 1 / -1; }
-  .juego-map-blocks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .juego-map-blocks > li + li { padding-inline-start: 1rem; border-inline-start: 1px solid var(--border-subtle); }
+  .juego-map-blocks { grid-template-columns: var(--cols); }
+  .juego-map-head { min-block-size: 3.5rem; }
 }
 
 /* Avisos flotantes */

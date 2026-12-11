@@ -465,7 +465,7 @@
     mapCard.innerHTML = `
       <h3 id="juego-map-title">🗺️ Mapa del recorrido</h3>
       <p class="juego-map-sum" data-map-sum></p>
-      <ol class="juego-map-blocks" data-map-blocks></ol>`;
+      <ol class="juego-map-blocks" data-map-blocks style="--cols: ${BLOCKS.map((b) => `${b.weeks.length}fr`).join(" ")}"></ol>`;
     stack.append(mapCard);
   }
 
@@ -530,8 +530,10 @@
       ...BLOCKS.map((b, i) => {
         const li = document.createElement("li");
         li.className = "juego-map-block";
+        const doneInBlock = b.weeks.filter((w) => weekDone(state, w)).length;
+        li.classList.toggle("is-complete", doneInBlock === b.weeks.length);
         const nodes = b.weeks
-          .map((w) => {
+          .map((w, k) => {
             const ok = weekDone(state, w);
             const started = !ok && Object.keys(state.weeks[pad2(w)] || {}).length > 0;
             const cls = ["juego-node", ok ? "is-done" : w === current ? "is-current" : started ? "is-started" : "", EXAMS[w] ? "is-exam" : ""]
@@ -540,10 +542,12 @@
             const status = ok ? "completa" : w === current ? "en curso" : started ? "con avance" : "pendiente";
             const name = EXAMS[w] ? `Semana ${w}, ${EXAMS[w]}, ${status}` : `Semana ${w}, ${status}`;
             const tip = `Semana ${w}${EXAMS[w] ? ` · ${EXAMS[w]}` : ""} · hasta +${WEEK_XP} XP · ~${WEEK_HOURS} h`;
-            return `<li><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}. ${tip}" title="${tip}"${w === current ? ' aria-current="step"' : ""}>${ok ? "✓" : w}</a>${EXAMS[w] ? `<span class="juego-node-exam">${EXAMS[w].replace("Examen del ", "Examen ")}</span>` : ""}</li>`;
+            const note = [EXAMS[w] ? (w === TOTAL_WEEKS ? "Examen final" : "Examen") : "", w === current ? "Estás aquí" : ""].filter(Boolean).join(" · ");
+            const lit = k > 0 && weekDone(state, b.weeks[k - 1]) ? " is-lit" : "";
+            return `<li class="juego-st${lit}"><a class="${cls}" href="semana-${pad2(w)}.html" aria-label="${name}. ${tip}" title="${tip}"${w === current ? ' aria-current="step"' : ""}><span>${ok ? "✓" : w}</span></a><span class="juego-st-note${w === current ? " is-here" : ""}">${note}</span></li>`;
           })
           .join("");
-        li.innerHTML = `<p class="juego-map-name">Bloque ${i + 1} · ${b.name}</p><ol class="juego-map-nodes">${nodes}</ol>`;
+        li.innerHTML = `<div class="juego-map-head"><p class="juego-map-name"><strong>Bloque ${i + 1}</strong> ${b.name}</p><span class="juego-map-count">${doneInBlock} de ${b.weeks.length}</span></div><div class="juego-map-bar" style="--p: ${Math.round((doneInBlock / b.weeks.length) * 100)}%"></div><ol class="juego-map-nodes">${nodes}</ol>`;
         return li;
       })
     );
