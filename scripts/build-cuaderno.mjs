@@ -1154,7 +1154,10 @@ ${chapterFooter(week, id, immersive)}
   const visibleExtras = number <= 4
     ? extras.filter(({ id }) => id !== 'esquema' && id !== 'caso')
     : extras;
-  for (const { id, title } of visibleExtras) if (id) anchors.set(id, title);
+  for (const { id, title, snippet } of visibleExtras) {
+    if (id) anchors.set(id, title);
+    if (id && snippet) indexItem('chapter', title, snippet, id);
+  }
   anchors.set('ciclo', 'Seguimiento semanal');
   const metaDetails = [entry.wordTitle, info.BLOQUE, info.USO].filter(Boolean).join(' · ');
 

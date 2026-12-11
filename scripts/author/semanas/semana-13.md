@@ -773,3 +773,11 @@ Todos los recursos están disponibles en internet y se verificaron el 07-12-2026
 - n8n. Human in the loop para herramientas. Documentación de n8n. Inglés. | Aprobación humana de la semana 12, que se compara con las aprobaciones de Power Automate. Capítulo 9. Verificado el 07-12-2026. | https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools
 - BIG school. Plan de estudios Máster IA. Español. | Plan del máster que sirve de referencia a este programa; los exámenes de bloque, la aprobación con nota 5,0 y el proyecto final con sus tres opciones vienen del programa propio del curso, no de este documento. Capítulo 9. Revisado por el programa el 12-11-2026; verificado el 07-12-2026. | https://thebigschool.com/wp-content/uploads/2025/08/Plan_Estudios_Master_IA_BIG_school.pdf
 :::
+
+:::caso id="mision-banco-austral" title="Misión Banco Austral · Desafío 3: Flujo resiliente" download="assets/banco-austral/ficha-3-flujo-resiliente.md"
+En Banco Austral, un banco comercial chileno ficticio, las solicitudes de revisión de reclamos pasan por correo y algunas quedan sin respuesta visible para el equipo. Todo el material del ejercicio usa datos sintéticos.
+
+Construye en Power Automate un flujo que reciba el formulario, cree el registro en SharePoint, solicite aprobación, actualice el estado y avise el resultado. Si TI no autoriza el entorno, usa el equivalente en n8n y decláralo. Distingue un rechazo de una falla técnica. Acota los reintentos a fallas transitorias, evita escrituras duplicadas y define quién toma el caso cuando vence el plazo o se agotan los intentos. Registra cada excepción con su identificador y estado.
+
+Para el examen del bloque, muestra una ejecución y evidencia del manejo de errores. Explica cómo seguirías una aprobación que supere 30 días y entrega tu elección de proyecto final con una tabla de valor, factibilidad y riesgo.
+:::

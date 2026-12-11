@@ -465,3 +465,11 @@ El 09-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Microsoft Learn. Build an agent in Microsoft Copilot Studio. Inglés. | Credencial práctica. Capítulo 9. | https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
 :::
 
+:::caso id="mision-banco-austral" title="Misión Banco Austral · Desafío 5: Defensa final" download="assets/banco-austral/ficha-5-defensa-final.md"
+Banco Austral, un banco comercial chileno ficticio, evalúa si lleva a piloto la solución que has documentado. Integra lo aprendido sobre datos, evaluación, automatización y gobierno en el proyecto que elegiste en la semana 13. Todo el material del ejercicio usa datos sintéticos.
+
+Entrega un prototipo demostrable y una ficha pre-FUID. Sustenta la decisión con la línea base, el retorno sobre la inversión (ROI) y el plan de control de costos (FinOps) de la semana 18. Declara supuestos, costo por consulta, adopción esperada y condición para avanzar o detenerte. Conecta cada control crítico con evidencia de las pruebas y prepara un respaldo para la demostración.
+
+Para el cierre, defiende la solución ante una persona del banco con cinco láminas y conserva sus observaciones. Lleva los diez casos ejecutados, el análisis de riesgos y el portafolio con un entregable por semana. Completa el examen final escrito y oral.
+:::
+

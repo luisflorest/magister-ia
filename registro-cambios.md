@@ -4,6 +4,7 @@ Cada cambio al diseño del curso, a las instrucciones de los tutores o a la memo
 
 | Fecha | Herramienta | Qué cambió | Archivos | ¿Copiado a Claude? | ¿Copiado a ChatGPT? |
 | --- | --- | --- | --- | --- | --- |
+| 11-12-2026 | Codex + Orchestra | Cinco desafíos Banco Austral de cierre, con fichas de bolsillo descargables y traspaso a gamificación | scripts/author/, scripts/data/base-sections.json, scripts/build-cuaderno.mjs, cuaderno/ | No aplica (web) | No aplica (web) |
 | 11-12-2026 | Claude | Pyodide bajo demanda: Python en el navegador en S10 (JSON, duplicados) y S14 (BM25 con citas y abstención). Sin dependencias nuevas; carga desde CDN al pulsar «Ejecutar» | cuaderno/labs/pyodide-lab.js, scripts/data/weeks/semana-10.json, scripts/author/semanas/semana-14.md, scripts/author/labs-html/py-bm25.html, scripts/author/py/ | No aplica | No aplica |
 | 11-12-2026 | Claude + Orchestra | S01. Laboratorio de tokens, contexto y costo, seis recursos de estudio y ajustes de autoevaluación, videos y terminología | scripts/data/base-sections.json, scripts/data/weeks/semana-01.json, cuaderno/semana-01.html, cuaderno/labs/bloque-1.js, cuaderno/busqueda.json, registro-cambios.md | No aplica (web) | No aplica (web) |
 | 11-12-2026 | Claude + Orchestra | Ola 1 de contenido. Gobierno bancario, OWASP y FSB, práctica puente de 60 minutos, reintentos y escalamiento, RAG bancario, bibliografía y glosario | scripts/author/semanas/, scripts/data/, cuaderno/, registro-cambios.md | No aplica (web) | No aplica (web) |

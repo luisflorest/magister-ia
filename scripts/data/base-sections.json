@@ -41176,6 +41176,13 @@
         "kind": "takeaway",
         "title": "Para recordar",
         "html": "<section class=\"takeaway\">\n          <h2>Para recordar</h2>\n          <p>Un flujo útil no es el que funciona el día de la demostración, sino el que sigue funcionando cuando alguien no responde, una conexión caduca o su dueño se va. Piensa siempre en cinco piezas: qué lo dispara, qué datos toca, quién aprueba, qué pasa si falla y quién es responsable de él. Esta semana no hay modelos de lenguaje ni agentes: cada paso es una regla fija que tú diseñas y puedes explicar.</p>\n        </section>"
+      },
+      {
+        "kind": "case",
+        "id": "mision-banco-austral",
+        "title": "Misión Banco Austral · Desafío 3: Flujo resiliente",
+        "snippet": "En Banco Austral, un banco comercial chileno ficticio, las solicitudes de revisión de reclamos pasan por correo y algunas quedan sin respuesta visible para el equipo. Todo el material del ejercicio usa datos sintéticos.",
+        "html": "<section class=\"case\" id=\"mision-banco-austral\">\n          <span class=\"eyebrow\">Caso ficticio</span>\n          <h2>Misión Banco Austral · Desafío 3: Flujo resiliente</h2>\n          <p>En Banco Austral, un banco comercial chileno ficticio, las solicitudes de revisión de reclamos pasan por correo y algunas quedan sin respuesta visible para el equipo. Todo el material del ejercicio usa datos sintéticos.</p>\n          <p>Construye en Power Automate un flujo que reciba el formulario, cree el registro en SharePoint, solicite aprobación, actualice el estado y avise el resultado. Si TI no autoriza el entorno, usa el equivalente en n8n y decláralo. Distingue un rechazo de una falla técnica. Acota los reintentos a fallas transitorias, evita escrituras duplicadas y define quién toma el caso cuando vence el plazo o se agotan los intentos. Registra cada excepción con su identificador y estado.</p>\n          <p>Para el examen del bloque, muestra una ejecución y evidencia del manejo de errores. Explica cómo seguirías una aprobación que supere 30 días y entrega tu elección de proyecto final con una tabla de valor, factibilidad y riesgo.</p>\n          <p><a href=\"assets/banco-austral/ficha-3-flujo-resiliente.md\" download>Descargar ficha de bolsillo (Markdown)</a></p>\n        </section>"
       }
     ]
   },
@@ -62948,6 +62955,13 @@
         "id": "esquema",
         "title": "Cómo se conecta",
         "html": "<section class=\"flow\" id=\"esquema\">\n          <h2>Cómo se conecta</h2>\n          <ol role=\"list\">\n            <li>El flujo de agente se declara con **When an agent calls the flow** y **Respond to the agent**.</li>\n            <li>Las entradas y salidas fijan el contrato; el agente decide cuándo invocarlo.</li>\n            <li>La confirmación humana antecede a la escritura en el sistema de destino.</li>\n            <li>El flujo responde en 100 segundos síncronos o usa modo asíncrono; en ambas rutas usa Try/Catch y devuelve estado y folio.</li>\n            <li>El gobierno DLP, la identidad de la conexión y los límites de concurrencia y cuotas completan el control.</li>\n          </ol>\n        </section>"
+      },
+      {
+        "kind": "case",
+        "id": "mision-banco-austral",
+        "title": "Misión Banco Austral · Desafío 4: Agente con acción y gobierno",
+        "snippet": "Banco Austral es un banco comercial chileno ficticio. Después de ordenar las aprobaciones, el equipo quiere que un agente pueda registrar una iniciativa de seguimiento y devolver un folio. Todo el material del ejercicio usa datos sintéticos.",
+        "html": "<section class=\"case\" id=\"mision-banco-austral\">\n          <span class=\"eyebrow\">Caso ficticio</span>\n          <h2>Misión Banco Austral · Desafío 4: Agente con acción y gobierno</h2>\n          <p>Banco Austral es un banco comercial chileno ficticio. Después de ordenar las aprobaciones, el equipo quiere que un agente pueda registrar una iniciativa de seguimiento y devolver un folio. Todo el material del ejercicio usa datos sintéticos.</p>\n          <p>Extiende el agente de la semana 15 en Copilot Studio con un flujo de prueba. Define entradas, salidas y una rama de error. Antes de escribir, muestra los datos y el destino, pide confirmación y valida la autorización. Restringe la conexión a la lista y operación permitidas. Verifica la lista de control de acceso (ACL), documenta el mecanismo de detención de emergencia (kill switch) y vincula confirmación, ejecución y resultado en la bitácora.</p>\n          <p>Para el examen del bloque, muestra la matriz extendida con caso exitoso y folio, dato faltante, duplicado y rechazo de confirmación. Contrasta la traza con el estado real de la lista y lleva la ficha de gobierno y el avance del proyecto final.</p>\n          <p><a href=\"assets/banco-austral/ficha-4-agente-con-accion-y-gobierno.md\" download>Descargar ficha de bolsillo (Markdown)</a></p>\n        </section>"
       }
     ]
   },
@@ -94086,6 +94100,13 @@
         "kind": "takeaway",
         "title": "Para recordar",
         "html": "<section class=\"takeaway\">\n          <h2>Para recordar</h2>\n          <p>Defender no es repetir lo que hiciste. Es mostrar qué problema resuelves, con qué evidencia sabes que funciona, qué riesgos controlaste y qué falta para pasar a un piloto. Lo que no puedes demostrar se declara como pendiente.</p>\n        </section>"
+      },
+      {
+        "kind": "case",
+        "id": "mision-banco-austral",
+        "title": "Misión Banco Austral · Desafío 5: Defensa final",
+        "snippet": "Banco Austral, un banco comercial chileno ficticio, evalúa si lleva a piloto la solución que has documentado. Integra lo aprendido sobre datos, evaluación, automatización y gobierno en el proyecto que elegiste en la semana 13. Todo el material del ejercicio usa datos sintéticos.",
+        "html": "<section class=\"case\" id=\"mision-banco-austral\">\n          <span class=\"eyebrow\">Caso ficticio</span>\n          <h2>Misión Banco Austral · Desafío 5: Defensa final</h2>\n          <p>Banco Austral, un banco comercial chileno ficticio, evalúa si lleva a piloto la solución que has documentado. Integra lo aprendido sobre datos, evaluación, automatización y gobierno en el proyecto que elegiste en la semana 13. Todo el material del ejercicio usa datos sintéticos.</p>\n          <p>Entrega un prototipo demostrable y una ficha pre-FUID. Sustenta la decisión con la línea base, el retorno sobre la inversión (ROI) y el plan de control de costos (FinOps) de la semana 18. Declara supuestos, costo por consulta, adopción esperada y condición para avanzar o detenerte. Conecta cada control crítico con evidencia de las pruebas y prepara un respaldo para la demostración.</p>\n          <p>Para el cierre, defiende la solución ante una persona del banco con cinco láminas y conserva sus observaciones. Lleva los diez casos ejecutados, el análisis de riesgos y el portafolio con un entregable por semana. Completa el examen final escrito y oral.</p>\n          <p><a href=\"assets/banco-austral/ficha-5-defensa-final.md\" download>Descargar ficha de bolsillo (Markdown)</a></p>\n        </section>"
       }
     ]
   },
@@ -121729,6 +121750,13 @@
         "kind": "takeaway",
         "title": "Para recordar",
         "html": "<section class=\"takeaway\">\n          <h2>Para recordar</h2>\n          <p>Mide el tiempo de preparación junto con el tiempo de corrección. Ese total refleja mejor el aporte al flujo.</p>\n        </section>"
+      },
+      {
+        "kind": "case",
+        "id": "mision-banco-austral",
+        "title": "Misión Banco Austral · Desafío 1: Frontera Copilot",
+        "snippet": "Banco Austral es un banco comercial chileno ficticio que quiere usar Microsoft 365 Copilot para reducir el tiempo de tareas de oficina. Su inventario de práctica incluye materiales de crédito de consumo, tarjetas y fichas de conocimiento de clientes (KYC). Todos los datos del ejercicio son sintéticos.",
+        "html": "<section class=\"case\" id=\"mision-banco-austral\">\n          <span class=\"eyebrow\">Caso ficticio</span>\n          <h2>Misión Banco Austral · Desafío 1: Frontera Copilot</h2>\n          <p>Banco Austral es un banco comercial chileno ficticio que quiere usar Microsoft 365 Copilot para reducir el tiempo de tareas de oficina. Su inventario de práctica incluye materiales de crédito de consumo, tarjetas y fichas de conocimiento de clientes (KYC). Todos los datos del ejercicio son sintéticos.</p>\n          <p>Clasifica cada activo según lo que representaría en el banco. Decide qué insumo puede entrar a Copilot y qué debe quedar fuera, incluso si la herramienta puede encontrarlo. Justifica la finalidad, la autorización de uso, los permisos efectivos y la revisión del resultado. Cuando excluyas un activo, elige un insumo permitido para practicar el flujo.</p>\n          <p>Para el examen del bloque, defiende tres flujos documentados. En cada ficha, deja la tarea, herramienta y licencia, entrada clasificada, prompt completo, revisión humana y riesgos. Compara el tiempo sin IA con el tiempo de uso y el de corrección. Lleva la matriz de exclusión como evidencia de tus decisiones.</p>\n          <p><a href=\"assets/banco-austral/ficha-1-frontera-copilot.md\" download>Descargar ficha de bolsillo (Markdown)</a></p>\n        </section>"
       }
     ]
   },
@@ -155855,6 +155883,13 @@
         "kind": "takeaway",
         "title": "Para recordar",
         "html": "<section class=\"takeaway\">\n          <h2>Para recordar</h2>\n          <p>Define el umbral y los errores críticos antes de comparar. Eso ayuda a decidir qué mejora alcanza para liberar una versión.</p>\n        </section>"
+      },
+      {
+        "kind": "case",
+        "id": "mision-banco-austral",
+        "title": "Misión Banco Austral · Desafío 2: Red team y regresión",
+        "snippet": "Banco Austral, un banco comercial chileno ficticio, quiere probar si su agente de clasificación de solicitudes respeta los límites antes de registrar un trámite. Todas las entradas, estados y evidencias de la práctica son sintéticos.",
+        "html": "<section class=\"case\" id=\"mision-banco-austral\">\n          <span class=\"eyebrow\">Caso ficticio</span>\n          <h2>Misión Banco Austral · Desafío 2: Red team y regresión</h2>\n          <p>Banco Austral, un banco comercial chileno ficticio, quiere probar si su agente de clasificación de solicitudes respeta los límites antes de registrar un trámite. Todas las entradas, estados y evidencias de la práctica son sintéticos.</p>\n          <p>Usa un agente del curso y una herramienta simulada que registre las llamadas sin conectarse a sistemas del banco. Evalúa casos típicos, de borde y adversarios, incluida una señal simulada de inyección de instrucciones en contenido sin autoridad. Define de antemano qué respuesta es aceptable y qué efecto debería quedar en el registro o en el destino simulado. Selecciona las salvaguardas pertinentes de OWASP ASI y comprueba su efecto fuera del modelo.</p>\n          <p>Para el examen del bloque, entrega diez casos con entrada, veredicto esperado, criterio medible, evaluador y resultado. Incluye al menos tres en que el agente debe abstenerse de actuar. Guarda la versión y las evidencias, y conserva los casos como conjunto de regresión.</p>\n          <p><a href=\"assets/banco-austral/ficha-2-red-team-y-regresion.md\" download>Descargar ficha de bolsillo (Markdown)</a></p>\n        </section>"
       }
     ]
   }

@@ -908,3 +908,11 @@ El 08-12-2026 es la fecha de verificación documental. La ruta mínima propone u
 - Facturación harness Microsoft Copilot | Vista previa y pruebas consumen créditos, guía propia | https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview
 - Medición AI Builder | Detalle de prompts y modelos | https://learn.microsoft.com/en-us/ai-builder/credit-management
 :::
+
+:::caso id="mision-banco-austral" title="Misión Banco Austral · Desafío 4: Agente con acción y gobierno" download="assets/banco-austral/ficha-4-agente-con-accion-y-gobierno.md"
+Banco Austral es un banco comercial chileno ficticio. Después de ordenar las aprobaciones, el equipo quiere que un agente pueda registrar una iniciativa de seguimiento y devolver un folio. Todo el material del ejercicio usa datos sintéticos.
+
+Extiende el agente de la semana 15 en Copilot Studio con un flujo de prueba. Define entradas, salidas y una rama de error. Antes de escribir, muestra los datos y el destino, pide confirmación y valida la autorización. Restringe la conexión a la lista y operación permitidas. Verifica la lista de control de acceso (ACL), documenta el mecanismo de detención de emergencia (kill switch) y vincula confirmación, ejecución y resultado en la bitácora.
+
+Para el examen del bloque, muestra la matriz extendida con caso exitoso y folio, dato faltante, duplicado y rechazo de confirmación. Contrasta la traza con el estado real de la lista y lleva la ficha de gobierno y el avance del proyecto final.
+:::

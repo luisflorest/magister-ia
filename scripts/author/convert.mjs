@@ -171,9 +171,9 @@ function bulletFields(lines) {
   });
 }
 
-function extra(type, title, lines) {
+function extra(type, title, lines, options = {}) {
   const kind = { esquema: 'flow', caso: 'case', recordar: 'takeaway' }[type];
-  const id = { esquema: 'esquema', caso: 'caso' }[type];
+  const id = options.id ?? { esquema: 'esquema', caso: 'caso' }[type];
   const defaultTitle = { esquema: 'Cómo se conecta', caso: 'Caso ficticio', recordar: 'Para recordar' }[type];
   const heading = `          <h2>${escapeHtml(title || defaultTitle)}</h2>`;
   const content = type === 'esquema'
@@ -183,9 +183,13 @@ function extra(type, title, lines) {
   const html = [
     `<section class="${kind}"${id ? ` id="${id}"` : ''}>`,
     ...(type === 'caso' ? ['          <span class="eyebrow">Caso ficticio</span>'] : []),
-    heading, ...content, '        </section>',
+    heading, ...content,
+    ...(options.download ? [`          <p><a href="${escapeHtml(options.download)}" download>Descargar ficha de bolsillo (Markdown)</a></p>`] : []),
+    '        </section>',
   ].join('\n');
-  return { kind, ...(id && { id }), title: type === 'caso' ? defaultTitle : title || defaultTitle, html };
+  const anchorTitle = type === 'caso' && !options.id ? defaultTitle : title || defaultTitle;
+  const snippet = options.download && unescapeText(lines.find(line => line.trim())?.trim() ?? '');
+  return { kind, ...(id && { id }), title: anchorTitle, ...(snippet && { snippet }), html };
 }
 
 export function parseWeek(markdown, week) {
@@ -209,7 +213,13 @@ export function parseWeek(markdown, week) {
   let anchor;
 
   function addDirective(name, args, body, blocks, nested) {
-    if (Object.hasOwn(noteTitles, name) && section && !nested) {
+    if (name === 'caso' && args.startsWith('id=') && !nested) {
+      const { id, title, download } = attrs(args);
+      requireValue(/^[a-z][a-z\d-]*$/.test(id ?? '') && title && body.some(line => line.trim())
+        && /^assets\/(?:[a-z\d-]+\/)*[a-z\d-]+\.md$/.test(download ?? ''),
+        ':::caso con id requiere title, contenido y un download Markdown local');
+      base.extras.push(extra(name, title, body, { id, download }));
+    } else if (Object.hasOwn(noteTitles, name) && section && !nested) {
       blocks.push(box([boxLabel(args || noteTitles[name]), ...parseBlocks(body, true)]));
     } else if (name === 'nota' && section && !nested) {
       blocks.push(...parseBlocks(body, true).map(block => {

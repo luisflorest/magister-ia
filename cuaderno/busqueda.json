@@ -1802,6 +1802,14 @@
       "url": "semana-04.html#actualizacion-w04"
     },
     {
+      "type": "chapter",
+      "week": "04",
+      "weekTitle": "Ofimática con IA",
+      "title": "Misión Banco Austral · Desafío 1: Frontera Copilot",
+      "snippet": "Banco Austral es un banco comercial chileno ficticio que quiere usar Microsoft 365 Copilot para reducir el tiempo de tareas de oficina. Su inventario de práctica incluye materiales de crédito de consumo, tarjetas y fichas de conocimiento de clientes (KYC). Todos los datos del ejercicio son sintéticos.",
+      "url": "semana-04.html#mision-banco-austral"
+    },
+    {
       "type": "week",
       "week": "05",
       "weekTitle": "Agentes I",
@@ -4058,6 +4066,14 @@
       "url": "semana-09.html#actualizacion-w09"
     },
     {
+      "type": "chapter",
+      "week": "09",
+      "weekTitle": "Evaluación de IA",
+      "title": "Misión Banco Austral · Desafío 2: Red team y regresión",
+      "snippet": "Banco Austral, un banco comercial chileno ficticio, quiere probar si su agente de clasificación de solicitudes respeta los límites antes de registrar un trámite. Todas las entradas, estados y evidencias de la práctica son sintéticos.",
+      "url": "semana-09.html#mision-banco-austral"
+    },
+    {
       "type": "week",
       "week": "10",
       "weekTitle": "Automatización I",
@@ -6090,6 +6106,14 @@
       "url": "semana-13.html#actualizacion-w13"
     },
     {
+      "type": "chapter",
+      "week": "13",
+      "weekTitle": "Automatización IV",
+      "title": "Misión Banco Austral · Desafío 3: Flujo resiliente",
+      "snippet": "En Banco Austral, un banco comercial chileno ficticio, las solicitudes de revisión de reclamos pasan por correo y algunas quedan sin respuesta visible para el equipo. Todo el material del ejercicio usa datos sintéticos.",
+      "url": "semana-13.html#mision-banco-austral"
+    },
+    {
       "type": "week",
       "week": "14",
       "weekTitle": "Empresa I",
@@ -7680,6 +7704,14 @@
       "title": "Verificación de flujos de agente y gobierno",
       "snippet": "Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent. Crear flujo de agente desde Tools > Add tool > Agent flow > Create new; entradas y salidas con Add an input / Add an output. Guía en español: Herramientas > Añadir herramienta > Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente. Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial. Invocar flujo existente: Tools > Add a tool > Flow > Add and configure; Details define nombre, descripción, intención y confirmación. Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto. Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings > Networking > Asynchronous response = Off. Respuesta asíncrona: Respond to the agent > Settings > Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada. Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción. Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent. Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002. Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint. DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP. PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones.",
       "url": "semana-16.html#actualizacion-s16"
+    },
+    {
+      "type": "chapter",
+      "week": "16",
+      "weekTitle": "Empresa III",
+      "title": "Misión Banco Austral · Desafío 4: Agente con acción y gobierno",
+      "snippet": "Banco Austral es un banco comercial chileno ficticio. Después de ordenar las aprobaciones, el equipo quiere que un agente pueda registrar una iniciativa de seguimiento y devolver un folio. Todo el material del ejercicio usa datos sintéticos.",
+      "url": "semana-16.html#mision-banco-austral"
     },
     {
       "type": "week",
@@ -9528,6 +9560,14 @@
       "title": "Verificación de la semana 20",
       "snippet": "La Ley 21.855 fijó el 15-10-2027 como fecha de vigencia de la Ley 21.719, según el artículo primero transitorio. Anthropic Academy ofrece cursos gratuitos con certificado de finalización. Verifiqué seis de ellos, entre otros Claude 101, y todos están en inglés. Microsoft Learn mantiene activas las certificaciones Azure AI Fundamentals y Power Platform Fundamentals, y la credencial práctica «Build an agent in Microsoft Copilot Studio».",
       "url": "semana-20.html#actualizacion-w20"
+    },
+    {
+      "type": "chapter",
+      "week": "20",
+      "weekTitle": "Proyecto final II",
+      "title": "Misión Banco Austral · Desafío 5: Defensa final",
+      "snippet": "Banco Austral, un banco comercial chileno ficticio, evalúa si lleva a piloto la solución que has documentado. Integra lo aprendido sobre datos, evaluación, automatización y gobierno en el proyecto que elegiste en la semana 13. Todo el material del ejercicio usa datos sintéticos.",
+      "url": "semana-20.html#mision-banco-austral"
     }
   ]
 }
