@@ -5446,3 +5446,27 @@ dialog::backdrop {
 .juego-node.is-current { color: var(--ink-primary); border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg-tint), 0 0 0 5px var(--accent); }
 .juego-node:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
 .juego-node-exam { font-size: 0.64rem; font-weight: 600; color: var(--ink-secondary); text-align: center; max-inline-size: 6.5rem; line-height: 1.15; white-space: nowrap; }
+
+/* Modo juego: pila de tarjetas bajo el escritorio y repaso espaciado */
+.juego-stack {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.juego-stack > * { margin: 0; min-width: 0; }
+.juego-repaso {
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+}
+.juego-repaso h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink-primary); }
+.juego-repaso-sum { margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--ink-secondary); }
+.juego-repaso-q { margin: 0 0 0.8rem; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--ink-primary); }
+.juego-repaso-crit { margin: 0 0 0.8rem; padding-inline-start: 1.2rem; font-size: 0.9rem; color: var(--ink-primary); }
+.juego-repaso-grades { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }
+.juego-repaso-grades button { font-size: 0.82rem; }
+.juego-repaso-link { font-size: 0.82rem; }

@@ -37,6 +37,7 @@
     dia: 20,
     termino: 15,
     labMax: 40, // por laboratorio: round(mejor % x 0,4)
+    repaso: 3, // por repaso espaciado hecho
   };
   const LEVELS = [
     { min: 0, name: "Curioso de la IA" },
@@ -86,6 +87,17 @@
       best[id] = Math.max(best[id] || 0, Math.min(100, +m[3]));
     }
     return best;
+  }
+
+  // Repaso espaciado (repaso.js): "rp-WWQQ-..-..-..-..-<repasos>-<fallos>"; por pregunta vale el estado con más repasos
+  const RP_KEY = /^rp-(\d\d\d\d)-\d+-\d+-\d+-\d+-(\d+)-\d+$/;
+  function repasos(state) {
+    const best = {};
+    for (const key of Object.keys(state.checks)) {
+      const m = RP_KEY.exec(key);
+      if (m) best[m[1]] = Math.max(best[m[1]] || 0, +m[2]);
+    }
+    return Object.values(best).reduce((a, b) => a + b, 0);
   }
 
   function weekDone(state, w) {
@@ -168,14 +180,16 @@
         xp += XP.dia;
       } else if (/^t-\d{8}$/.test(key)) {
         xp += XP.termino;
-      } else if (LAB_KEY.test(key)) {
-        /* se puntúa aparte, solo el mejor por laboratorio */
+      } else if (LAB_KEY.test(key) || RP_KEY.test(key)) {
+        /* se puntúan aparte, solo el mejor por laboratorio y por pregunta */
       } else {
         xp += XP.otro;
       }
     }
     const labPcts = Object.values(labBest(state));
     for (const p of labPcts) xp += Math.round((p * XP.labMax) / 100);
+    const reviews = repasos(state);
+    xp += reviews * XP.repaso;
     for (const n of Object.values(quizPerWeek)) bestQuiz = Math.max(bestQuiz, n);
     for (const n of Object.values(readPerWeek)) if (n >= 10) fullReadWeeks += 1;
 
@@ -196,6 +210,7 @@
       { id: "brechas", icon: "🧩", name: "Cazador de brechas", hint: "Cierra las 11 brechas de la bitácora", ok: gaps >= 11 },
       { id: "labs5", icon: "🧪", name: "Laboratorista", hint: "Logra 80 % o más en 5 laboratorios", ok: labPcts.filter((p) => p >= 80).length >= 5 },
       { id: "labperfecto", icon: "🏅", name: "Pulso perfecto", hint: "Logra 100 % en un laboratorio", ok: labPcts.some((p) => p === 100) },
+      { id: "repasador", icon: "🔁", name: "Repasador", hint: "Haz 50 repasos espaciados", ok: reviews >= 50 },
       { id: "racha3", icon: "🔥", name: "Racha de 3 semanas", hint: `Estudia ${WEEK_GOAL_DAYS} días por semana, 3 semanas seguidas`, ok: streak.streak >= 3 },
       { id: "terminos", icon: "💡", name: "Siete términos del día", hint: "Responde 7 términos del día", ok: terms >= 7 },
       ...BLOCKS.map((b, i) => ({
@@ -309,6 +324,7 @@
   /* ---------------- Panel en el escritorio de estudio (index) ---------------- */
   const deskCard = document.querySelector(".desk-progress-card");
   let panel = null;
+  let stack = null;
   let termCard = null;
   let mapCard = null;
 
@@ -345,7 +361,7 @@
       <h3 id="juego-map-title">🗺️ Mapa del recorrido</h3>
       <p class="juego-map-sum" data-map-sum></p>
       <ol class="juego-map-blocks" data-map-blocks></ol>`;
-    (termCard || deskCard).after(mapCard);
+    stack.append(mapCard);
   }
 
   function renderMap(state, on) {
@@ -393,6 +409,7 @@
     panel.querySelector("[data-juego-switch]").textContent = on ? "Ocultar" : "Activar";
     panel.querySelector("[data-juego-body]").hidden = !on;
     if (termCard) termCard.hidden = !on;
+    document.querySelector(".juego-repaso")?.toggleAttribute("hidden", !on);
     if (!on) return;
 
     panel.querySelector("[data-juego-level]").textContent = `Nivel ${info.levelIdx + 1} · ${info.level.name}`;
@@ -482,7 +499,7 @@
     });
     store.subscribe(sync);
     sync();
-    deskCard.after(termCard);
+    stack.append(termCard);
     termCard.hidden = !isOn();
   }
 
@@ -516,6 +533,13 @@
   });
 
   if (deskCard) {
+    stack = document.createElement("div");
+    stack.className = "juego-stack";
+    deskCard.after(stack);
+    const rp = document.createElement("script");
+    rp.src = "repaso.js";
+    rp.async = true;
+    document.head.append(rp);
     buildPanel();
     buildTermOfDay().finally(() => {
       buildMap();
