@@ -1,0 +1,320 @@
+{
+  "semana": "06",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "En un banco ficticio, una analista debe distinguir entre guardar una pauta de trabajo y bloquear una operación. ¿Cómo comprobarías que puede elegir el mecanismo en ambos casos?",
+          "opciones": [
+            "Pedirle que clasifique solicitudes para probar cuándo se activa un skill.",
+            "Usar el árbol y justificar cada elección con su regla.",
+            "Pedirle que emita un dictamen sobre un skill a partir de su lista de auditoría."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1, tabla 1, comprueba la elección de mecanismos con el árbol y la regla que respalda cada decisión. Clasificar solicitudes evalúa la activación de un skill y el dictamen evalúa su auditoría."
+        },
+        {
+          "enunciado": "Un skill ficticio para revisar fichas se activa ante la solicitud «prepara un correo para pedir una ficha». ¿Qué evidencia mostraría que el equipo corrigió la descripción sin perder cobertura?",
+          "opciones": [
+            "El simulador distingue revisiones de solicitudes de otras tareas.",
+            "El equipo obtiene una revisión correcta al invocar el skill por su nombre.",
+            "El equipo registra en un dictamen qué permisos solicita el skill."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1, tabla 1, usa las clasificaciones del simulador para comprobar si la descripción activa el skill cuando corresponde. Invocarlo por nombre comprueba un uso puntual y el dictamen de permisos aporta evidencia de auditoría."
+        },
+        {
+          "enunciado": "En una práctica, un equipo recomienda corregir un skill de terceros antes de instalarlo. ¿Qué entregaría para demostrar que aplicó el ejercicio de auditoría?",
+          "opciones": [
+            "Una comparación de las respuestas obtenidas con el skill y sin él.",
+            "Una descripción nueva con ejemplos de solicitudes que deberían activarlo.",
+            "Un dictamen que vincule los hallazgos con la lista de auditoría."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1, tabla 1, pide un dictamen con hallazgos ligados a la lista. La comparación mide el aporte del skill y la descripción aborda su activación. En ambos casos falta justificar la decisión de auditoría."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo ficticio necesita que su pauta contable se cargue únicamente cuando edita archivos del módulo de conciliación. ¿Qué mecanismo se ajusta a ese alcance?",
+          "opciones": [
+            "Una convención en el CLAUDE.md de la raíz del repositorio.",
+            "Un skill con la pauta que se invoca cuando alguien la solicita.",
+            "Una regla con paths para conciliación en .claude/rules."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.2 recomienda reglas con paths para cargar la guía al tocar archivos que coinciden con su alcance. El CLAUDE.md raíz se carga al iniciar la sesión y el skill depende de su invocación o de su relevancia para la solicitud."
+        },
+        {
+          "enunciado": "Una pauta del repositorio pide evitar la lectura de archivos con credenciales. El equipo ficticio necesita impedir esa lectura antes de que se ejecute la herramienta. ¿Qué cambio cumple el objetivo?",
+          "opciones": [
+            "Configurar un hook PreToolUse que bloquee la lectura de esos archivos.",
+            "Mover la pauta a una regla con paths para la carpeta correspondiente.",
+            "Guardar la restricción como una corrección en la memoria automática."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.2 indica que PreToolUse puede bloquear la herramienta antes de que corra. Una regla con paths acota dónde se carga la orientación y la memoria recupera aprendizajes, pero ninguna aplica el bloqueo por programa."
+        },
+        {
+          "enunciado": "La revisión de una propuesta ficticia requiere examinar muchos archivos. El equipo quiere mantener el detalle en otra ventana de contexto y recibir solo un resumen. ¿Qué mecanismo elegirías?",
+          "opciones": [
+            "Un skill de referencia con los criterios que se consultarán en la revisión.",
+            "Un subagente especializado al que se le encargue la revisión.",
+            "Una regla vinculada a las rutas de los archivos que se revisarán."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.1 indica que un subagente trabaja en su propia ventana y devuelve un resumen. El skill de referencia aporta criterios bajo demanda y la regla por ruta aplica orientación a ciertos archivos. Las opciones propuestas no delegan la tarea a otra ventana."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo de capacitación quiere que la misma pauta y los mismos documentos ficticios estén disponibles en cada conversación de trabajo. ¿Qué mecanismo se ajusta a ese objetivo?",
+          "opciones": [
+            "Un proyecto con instrucciones y documentos en su base de conocimiento.",
+            "Una carpeta local que cada integrante conecte cuando necesite editar.",
+            "Un conector autenticado para operar una mesa de servicio externa."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.2 define el proyecto como el lugar para instrucciones y conocimiento que se repiten en cada conversación. La carpeta acota el acceso a archivos locales y el conector habilita acceso a un servicio externo."
+        },
+        {
+          "enunciado": "Durante una práctica, se cierra la aplicación de escritorio y una sesión que sigue en la nube deja de ver los archivos ficticios de una carpeta conectada. ¿Qué acción recupera el acceso por esa misma vía?",
+          "opciones": [
+            "Reiniciar la conversación en la nube y conservar la autorización anterior.",
+            "Agregar los nombres de los archivos a las instrucciones del proyecto.",
+            "Volver a abrir la aplicación de escritorio con la carpeta autorizada."
+          ],
+          "correcta": 2,
+          "explicacion": "Los §3.1 y §3.2 indican que el acceso a la carpeta local conectada depende de que la aplicación de escritorio esté abierta. Reiniciar la conversación no restablece ese puente y listar los archivos solo aporta sus nombres."
+        },
+        {
+          "enunciado": "En un entorno de pruebas, el equipo ya tiene un skill que describe cómo consultar tickets. Quiere leerlos desde el servicio externo y controlar el permiso de cada herramienta. ¿Qué falta?",
+          "opciones": [
+            "Un proyecto con la pauta de consulta y permiso de lectura para el equipo.",
+            "Un conector autenticado con permisos definidos por herramienta.",
+            "Una carpeta local autorizada donde el skill guarde los criterios de consulta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.2 establece que el conector da acceso autenticado al servicio y permite configurar cada herramienta. Los permisos de un proyecto controlan quién entra a ese espacio y la carpeta habilita acceso local. El skill enseña el procedimiento."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "En un repositorio de práctica conviven CLAUDE.md y AGENTS.md en la misma carpeta. Con la configuración predeterminada descrita en el apunte, Claude usa las pautas del primero. ¿Cómo habilitarías la carga de ambos?",
+          "opciones": [
+            "Mover AGENTS.md a la carpeta .agents/ del repositorio.",
+            "Renombrar AGENTS.md como AGENTS.local.md en la misma carpeta.",
+            "Configurar Project instructions en claude-md-and-agents-md."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.1, tabla 5, indica que esa configuración carga CLAUDE.md y luego AGENTS.md en cada directorio. El mismo apartado indica que ni AGENTS.local.md ni los archivos bajo .agents/ se leen."
+        },
+        {
+          "enunciado": "Cada vez que el equipo escribe un archivo de su repositorio de práctica, quiere ejecutar el formateador si la escritura terminó correctamente. ¿Cómo lo implementaría?",
+          "opciones": [
+            "Con un hook PreToolUse asociado a la escritura del archivo.",
+            "Con un hook PostToolUse asociado a la escritura del archivo.",
+            "Con una instrucción en CLAUDE.md para que el modelo lo ejecute."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.3 indica que PostToolUse se dispara tras una llamada exitosa y da como ejemplo ejecutar un formateador. PreToolUse ocurre antes de la escritura y CLAUDE.md deja la aplicación de la pauta a criterio del modelo."
+        },
+        {
+          "enunciado": "El equipo de un banco ficticio configura un proyecto reservado. Quiere evitar que la memoria automática guarde fragmentos de una sesión y los vuelva a cargar en otra. ¿Qué ajuste aborda ese riesgo?",
+          "opciones": [
+            "Desactivar la memoria automática en ese proyecto.",
+            "Mover las convenciones comunes de CLAUDE.md a un skill.",
+            "Reducir el contenido de CLAUDE.md a los comandos de pruebas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.4 recomienda desactivar la memoria automática en proyectos reservados porque puede guardar información en texto plano y recuperarla más adelante. Mover o acortar instrucciones modifica CLAUDE.md y deja activa esa memoria."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "Un skill ficticio de revisión usa un catálogo largo de ejemplos que solo se necesita en casos excepcionales. ¿Dónde dejarías ese catálogo para cargarlo únicamente cuando haga falta?",
+          "opciones": [
+            "En el campo description, junto con las solicitudes que activan el skill.",
+            "En un archivo de apoyo que las instrucciones indiquen cuándo consultar.",
+            "En el cuerpo de SKILL.md, junto con el procedimiento de revisión."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.1, tabla 6, indica que los recursos de apoyo se leen bajo demanda. La descripción se carga al iniciar y el cuerpo de SKILL.md cuando la solicitud coincide con la descripción, aunque esa revisión no necesite el catálogo."
+        },
+        {
+          "enunciado": "Un skill ficticio se activa ante cualquier solicitud que menciona un formulario, incluso si la tarea es redactar un correo. El equipo necesita mantener la activación automática para las revisiones. ¿Qué ajuste probarías?",
+          "opciones": [
+            "Mantener la descripción y poner las exclusiones al inicio del cuerpo del skill.",
+            "Configurar el skill para que solo se pueda invocar manualmente.",
+            "Acotar la descripción a revisiones y excluir la redacción de correos."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.2 indica que Claude decide la activación a partir de la descripción y recomienda acotar el texto y agregar disparadores negativos. El cuerpo se lee después de la selección y la invocación manual elimina la activación automática requerida."
+        },
+        {
+          "enunciado": "Un skill de práctica depende de consultar un servicio simulado por red. El equipo lo probó en Claude Code y quiere usarlo en la API de Claude. ¿Qué debe revisar antes de reutilizar el procedimiento tal como está?",
+          "opciones": [
+            "Si el flujo puede funcionar sin acceso a red en la API.",
+            "Si una descripción más precisa permite conservar el acceso a red en la API.",
+            "Si nombrar el recurso remoto en el cuerpo de SKILL.md habilita su consulta."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.3 indica que Claude Code puede alcanzar la red del equipo y que el contenedor del skill en la API carece de red. La descripción guía la activación y el cuerpo aporta instrucciones. Ninguno habilita la conexión."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Antes de construir un skill para revisar fichas ficticias, el equipo quiere medir si agrega valor. ¿Cómo obtiene una línea base útil?",
+          "opciones": [
+            "Ejecuta tareas representativas sin el skill y registra los fallos concretos.",
+            "Escribe el procedimiento completo y usa su primer resultado como referencia.",
+            "Cuenta cuántas solicitudes activan el skill antes de revisar sus respuestas."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §6.1 y §6.2 indican que la línea base sale de observar tareas sin el skill y medir sus fallos. La primera ejecución con el procedimiento ya incorpora el cambio y contar activaciones mide otra propiedad."
+        },
+        {
+          "enunciado": "Al comparar resultados, un skill ficticio corrige las omisiones que motivaron su creación, pero hace fallar fichas que antes se revisaban bien. ¿Qué corresponde hacer según el ciclo de diseño?",
+          "opciones": [
+            "Aceptar el ajuste si sube la tasa global y registrar los fallos nuevos.",
+            "Ajustar las instrucciones y repetir la comparación con la misma suite.",
+            "Retirar de la suite las fichas que ya se revisaban bien sin el skill."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 exige que la tasa suba sin que aparezcan nuevos fallos. Ajustar y repetir con los mismos casos permite comprobar ambas condiciones. Aceptar solo por la tasa global o retirar fichas oculta la regresión."
+        },
+        {
+          "enunciado": "El skill ficticio debe revisar fichas de iniciativas. ¿Qué par incluirías en la batería como un caso que debe activarlo y otro que debe quedar fuera, en ese orden?",
+          "opciones": [
+            "«Revisa esta ficha» y «¿Qué le falta a la ficha antes del comité?».",
+            "«Arma las láminas del comité» y «Revisa la ficha antes del comité».",
+            "«¿Está completa la ficha?» y «Redacta el correo para pedir la ficha»."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3, tabla 8, distingue comprobar la completitud de una ficha, que activa el skill, de redactar un correo para pedirla, que queda fuera. Las dos solicitudes de revisión activan el skill y el par de láminas y revisión está en orden inverso."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un skill de terceros que se quiere usar en una práctica bancaria trae un script con una llamada de red sin declarar. Todavía no se conoce el destino. ¿Qué dictamen corresponde?",
+          "opciones": [
+            "Corregir la descripción y repetir las pruebas de activación.",
+            "Bloquear la instalación hasta verificar el destino de la llamada.",
+            "Aceptar con alcance acotado porque los datos de prueba son ficticios."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.2, tabla 9, indica bloquear una llamada no declarada hasta verificar el destino. Corregir la descripción aborda la activación y un entorno con datos ficticios deja sin verificar la conexión."
+        },
+        {
+          "enunciado": "Un skill de práctica pasó su revisión inicial, pero depende de un paquete externo que puede cambiar. ¿Qué debe quedar cubierto en la auditoría?",
+          "opciones": [
+            "Qué paquete usa y quién controla sus cambios.",
+            "Qué solicitudes deben activar el skill en su dominio.",
+            "Qué archivos puede leer el skill en la carpeta de trabajo."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §7.1 y §7.2 señalan que las dependencias pueden cambiar y que corresponde identificar cuáles son y quién controla esos cambios. Las solicitudes examinan activación y los archivos examinan acceso a datos."
+        },
+        {
+          "enunciado": "La persona que escribió un skill de práctica propone revisarlo y aprobarlo porque conoce el flujo completo. ¿Cómo asignarías esas funciones?",
+          "opciones": [
+            "Una persona independiente revisa y la persona autora aprueba.",
+            "La persona autora revisa y otra persona aprueba.",
+            "Dos personas ajenas a la autoría revisan y aprueban por separado."
+          ],
+          "correcta": 2,
+          "explicacion": "Los §7.2 y §7.3 piden una revisión independiente, que el autor no decida y que se separen revisión y aprobación. Dar a la persona autora cualquiera de esas dos funciones incumple la independencia exigida para esa etapa."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo de capacitación necesita introducir el protocolo que conecta herramientas externas. ¿Qué tema del catálogo descrito en el apunte elegirías?",
+          "opciones": [
+            "Introducción a Model Context Protocol.",
+            "Introducción a los subagentes.",
+            "Introducción a las evaluaciones."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8, tabla 10, identifica un curso introductorio dedicado a Model Context Protocol. Las otras opciones están dedicadas a subagentes y a evaluaciones."
+        },
+        {
+          "enunciado": "Una persona quiere ofrecer una sesión de aprendizaje en español y encuentra títulos traducidos en Claude Academy. ¿Qué puede afirmar basándose en lo que el apunte revisó?",
+          "opciones": [
+            "Que el audio de la lección revisada está disponible en español.",
+            "Que todas las lecciones del catálogo incluyen transcripción en español.",
+            "Que se comprobó el resumen y la transcripción en español de una lección."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8 documenta el resumen y la transcripción en español de la única lección abierta. Los títulos traducidos no permiten deducir el idioma del audio ni extender esa constatación a otras lecciones."
+        },
+        {
+          "enunciado": "Para una ficha de capacitación interna, el equipo quiere describir qué acredita la insignia que aparece junto a algunos cursos del catálogo revisado. ¿Qué redacción corresponde?",
+          "opciones": [
+            "Acredita que se aprobó un examen de certificación ofrecido en el catálogo.",
+            "Identifica la finalización de un curso que otorga esa insignia.",
+            "Acredita la finalización de cualquier curso por tratarse de una oferta gratuita."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8 distingue la insignia de finalización de un examen de certificación, que el catálogo revisado no lista. Indica además que hay cursos gratuitos sin insignia, así que la gratuidad no determina si se otorga."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio ensaya un flujo en el que el equipo consulta tickets y, en algunos casos, debe escribir en el servicio de prueba. ¿Cómo configurarías el conector para permitir ambas tareas con el control que pide el apunte?",
+          "opciones": [
+            "Dejar el conector completo en solo lectura y pedir que el skill prepare el texto.",
+            "Permitir la escritura automática y registrar cada modificación al terminar.",
+            "Habilitar la lectura y exigir aprobación para las operaciones de escritura."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9 recomienda habilitar solo lectura o exigir aprobación para escribir. Aquí la escritura es parte del flujo, por lo que solo lectura la impediría. Registrar lo ocurrido después no entrega aprobación previa."
+        },
+        {
+          "enunciado": "El equipo quiere ensayar una tarea sensible de revisión de comunicaciones antes de aplicarla en trabajo habitual. ¿Qué combinación cumple las pautas sobre datos de prueba y trazabilidad?",
+          "opciones": [
+            "Usar datos ficticios y guardar únicamente el resultado de la revisión.",
+            "Usar datos ficticios y registrar qué skill se utilizó en la tarea.",
+            "Usar datos reales con acceso de solo lectura y registrar qué skill se utilizó."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9 exige datos ficticios en las pruebas y registrar el skill usado en tareas sensibles. Guardar solo el resultado omite la trazabilidad del skill y el permiso de lectura no hace admisible usar datos reales en la prueba."
+        },
+        {
+          "enunciado": "Tras un piloto, un banco ficticio conserva dos conectores con permisos de escritura. El equipo seguirá consultando uno y dejó de usar el otro. ¿Cómo ajustaría ambos permisos?",
+          "opciones": [
+            "Dejar en solo lectura el que se sigue usando y desconectar el otro.",
+            "Cambiar ambos a solo lectura para facilitar su uso en futuras pruebas.",
+            "Exigir aprobación para escribir en ambos y conservar las conexiones."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9 recomienda limitar los permisos según el uso y desconectar los conectores que ya no se ocupan. Pasar ambos a solo lectura o exigir aprobación de escritura en ambos deja activo un acceso que el equipo ya no necesita."
+        }
+      ]
+    }
+  ]
+}

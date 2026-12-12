@@ -1,0 +1,320 @@
+{
+  "semana": "12",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo de un banco ficticio debe practicar con un flujo de IA para minutas antes de presentar su diseño. ¿En qué entorno corresponde hacer la prueba?",
+          "opciones": [
+            "En un computador personal, con datos ficticios y cuentas de prueba.",
+            "En un equipo del banco, con datos ficticios y cuentas de prueba.",
+            "En un computador personal, con datos ficticios y una cuenta real de acceso restringido."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1, «Antes de empezar», pide usar un computador personal, datos ficticios y cuentas de prueba. El equipo del banco y la cuenta real quedan fuera del ejercicio, aunque las minutas sean ficticias."
+        },
+        {
+          "enunciado": "Un prototipo recibe la minuta ficticia de un comité, la clasifica y devuelve la categoría por escrito. El equipo lo llama agente. ¿Qué observación corrige esa descripción?",
+          "opciones": [
+            "El flujo ya es un agente porque el modelo elige la categoría.",
+            "El flujo pasa a ser un agente si devuelve varios campos de texto.",
+            "Es una cadena porque solo transforma el texto recibido."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1 define al agente por su capacidad de decidir qué herramientas usar y ejecutar acciones con ellas. Elegir una categoría o devolver varios campos son transformaciones de la entrada que una cadena puede realizar."
+        },
+        {
+          "enunciado": "Un equipo estima el costo de procesar minutas ficticias, pero presenta solo el gasto del modelo. ¿Qué evidencia completa la comprobación del objetivo de costos?",
+          "opciones": [
+            "El total de tokens junto con el nombre y la versión del modelo.",
+            "El costo por tokens y ejecuciones, con precios fechados.",
+            "El costo por ejecución junto con el tiempo de respuesta del flujo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1, tabla 1, pide estimar el costo en tokens y ejecuciones, con la fecha de los precios. Identificar el modelo deja fuera las ejecuciones y medir la latencia deja fuera el costo en tokens."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un flujo ya resume una minuta ficticia. Ahora debe decidir si corresponde consultar un glosario o registrar una tarea, y ejecutar la herramienta elegida. ¿Cómo organizarías el flujo?",
+          "opciones": [
+            "Ampliar la cadena de resumen para que indique por escrito qué acción tomar.",
+            "Encargar el resumen a la cadena y la acción al agente.",
+            "Reemplazar el resumen por un extractor de campos que indique qué acción tomar."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.2 reserva la cadena para el resumen y justifica el agente cuando debe elegir y usar una herramienta. Describir la acción en el resumen o en campos estructurados solo produce una salida que indica qué hacer."
+        },
+        {
+          "enunciado": "Un equipo creó una credencial de prueba para su modelo de chat. ¿Dónde debe asignarla para que la cadena use el modelo?",
+          "opciones": [
+            "En el sub-nodo del modelo de chat.",
+            "En el nodo raíz que ejecuta la cadena.",
+            "En el disparador que recibe el texto."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.3 asigna la credencial al sub-nodo del modelo. La cadena organiza la tarea y el disparador recibe el texto, mientras que la autenticación del modelo se configura en su propio sub-nodo."
+        },
+        {
+          "enunciado": "En producción, un chat ficticio genera varios mensajes en una misma conversación. Además, el agente puede dar varias vueltas por mensaje. ¿Cómo separarías los dos efectos sobre el costo?",
+          "opciones": [
+            "Contar una ejecución por conversación y sumar los tokens de todas las vueltas.",
+            "Contar una ejecución por vuelta del agente y los tokens del último mensaje.",
+            "Contar una ejecución por mensaje y los tokens de cada llamada al modelo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.4 indica que cada mensaje del disparador consume una ejecución y que las vueltas pueden aumentar los tokens procesados. Agrupar por conversación subestima las ejecuciones y contar por vuelta confunde las llamadas al modelo con las ejecuciones del flujo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "En una prueba, una segunda conversación recibe detalles que solo aparecieron en la primera. Ambas usan la misma clave fija. ¿Qué cambio permite comprobar el aislamiento?",
+          "opciones": [
+            "Usar una clave distinta por conversación y probar ambas con historiales diferentes.",
+            "Acortar la ventana de contexto y repetir la prueba con la misma clave.",
+            "Borrar el historial antes de abrir el chat y conservar la clave común."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.2 explica que la clave común hace que las conversaciones compartan historial. Derivar una clave por conversación y probar dos sesiones verifica la separación. Acortar la ventana o borrar una vez deja abierta la mezcla futura."
+        },
+        {
+          "enunciado": "Un chat de prueba necesita conservar el contexto reciente, pero el equipo quiere reducir los tokens de entrada asociados al historial. ¿Qué ajuste apunta a ese costo?",
+          "opciones": [
+            "Mantener la ventana y usar una clave nueva para todo el chat.",
+            "Mantener la ventana y guardar los mensajes en otra base.",
+            "Acotar la ventana al historial necesario."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2 explica que una ventana más corta reduce la cantidad de historial que se reenvía al modelo. Cambiar la clave del chat o el medio de almacenamiento deja intacta la configuración que limita cuánto historial se reenvía."
+        },
+        {
+          "enunciado": "Un agente guardó un mensaje de prueba sin revisarlo. En turnos posteriores reaparece una instrucción que venía dentro del mensaje. ¿Qué control aborda el origen de ese riesgo?",
+          "opciones": [
+            "Separar las sesiones y guardar automáticamente todos los mensajes en cada una.",
+            "Validar cada escritura en memoria y hacer expirar el contenido no verificado.",
+            "Reducir la ventana y conservar todo el contenido reciente de forma automática."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.3 describe la contaminación de memoria o contexto como ASI06 y recoge la validación de escrituras y la expiración del contenido no verificado. Separar sesiones limita el alcance y acortar la ventana reduce lo reenviado, pero cualquiera de las dos puede conservar la instrucción en la sesión original."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Una herramienta registra una tarea ficticia cuyo título aporta el modelo. Solo debe escribir en el registro de prueba. ¿Qué configuración corresponde?",
+          "opciones": [
+            "Usar `$fromAI()` para el título y habilitar escritura en todos los registros.",
+            "Fijar el título y dejar al modelo elegir la credencial con `$fromAI()`.",
+            "Usar `$fromAI()` en el título y restringir la credencial al registro."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.1 usa `$fromAI()` para los valores que rellena el modelo y pide una credencial con el menor acceso necesario. Dar acceso a todos los registros amplía el permiso. Fijar el título impide que el modelo lo aporte y desplaza su decisión hacia la credencial."
+        },
+        {
+          "enunciado": "En el ensayo de un aviso, el agente vuelve a pedir aprobación después de un rechazo. ¿Qué ajuste aborda la conducta y mantiene el control antes del envío?",
+          "opciones": [
+            "Mantener Human review en el aviso e indicar en el System Message que informe el rechazo sin reintentar.",
+            "Mostrar los parámetros en la solicitud y conservar las instrucciones actuales del agente.",
+            "Bajar el máximo de iteraciones y conservar las instrucciones actuales del agente."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.2 exige indicar en el System Message qué herramienta requiere aprobación y cómo actuar si la rechazan. Mostrar los parámetros ayuda a revisar la solicitud y bajar las iteraciones limita las vueltas. La conducta tras el rechazo requiere una instrucción explícita."
+        },
+        {
+          "enunciado": "En un ensayo local con un servidor MCP conocido, el agente solo necesita una herramienta de lectura. ¿Cómo conviene seleccionarla?",
+          "opciones": [
+            "Habilitar el catálogo con autenticación y pedir al agente que se limite a la consulta.",
+            "Seleccionar por nombre la herramienta de lectura que requiere el flujo.",
+            "Habilitar todas las herramientas excepto las de escritura que ya se identificaron."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.3 indica seleccionar las herramientas por nombre. La autenticación controla el acceso al servidor, mientras que habilitar el catálogo completo o usar exclusiones deja disponibles herramientas adicionales."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo cambia el modelo de embeddings para consultar una base de minutas ficticias y mantiene los vectores generados con el modelo anterior. ¿Cómo corrige el diseño si quiere conservar el modelo nuevo?",
+          "opciones": [
+            "Usar el modelo nuevo para reindexar y consultar.",
+            "Mantener el índice y aumentar el número de fragmentos recuperados.",
+            "Mantener el índice y cambiar el modelo que redacta la respuesta."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.1 exige usar el mismo modelo de embeddings en la indexación y en la consulta. Recuperar más fragmentos o cambiar el modelo que redacta la respuesta deja intacta la diferencia entre los dos modelos de embeddings."
+        },
+        {
+          "enunciado": "El prototipo pierde el índice de un glosario ficticio cada vez que se reinicia. ¿Qué cambio atiende ese problema?",
+          "opciones": [
+            "Aumentar el máximo de resultados del Simple Vector Store.",
+            "Pasar el índice a un almacén persistente como PGVector.",
+            "Agregar un paso de reordenamiento al Simple Vector Store."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.2 describe el Simple Vector Store como un almacén de desarrollo que pierde su contenido al reiniciar y presenta PGVector como opción para producción. Más resultados y el reordenamiento modifican la recuperación, pero el índice se sigue perdiendo."
+        },
+        {
+          "enunciado": "Un buscador de procedimientos bancarios ficticios devuelve fragmentos destinados a otro equipo. En preguntas sin respaldo, responde con seguridad. ¿Qué diseño atiende ambos hallazgos?",
+          "opciones": [
+            "Mantener un almacén común y pedirle al modelo que cite el documento recuperado.",
+            "Separar los almacenes por audiencia y dejar que el modelo complete los vacíos.",
+            "Separar por audiencia y exigir fuente o «no encontrado»."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.3 pide un almacén por audiencia, citar el documento y responder «no encontrado» cuando falta evidencia. En un almacén común, citar deja abierto el acceso indebido. Completar los vacíos permite seguir entregando respuestas sin respaldo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Una minuta ficticia incluye texto ajeno a su propósito que intenta dirigir al agente. ¿Qué defensa limita las consecuencias si los filtros dejan pasar ese texto?",
+          "opciones": [
+            "Reforzar el prompt y conservar el destino del aviso como parámetro libre.",
+            "Fijar el destino del aviso y exigir aprobación humana.",
+            "Agregar otro filtro de texto y conservar el envío del aviso sin revisión."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 trata la orden oculta en la minuta como inyección indirecta y propone destino fijo y aprobación humana. Un prompt más estricto o un filtro adicional puede complementar esos controles, pero dejar el destino libre o el envío sin revisión mantiene abiertas esas acciones."
+        },
+        {
+          "enunciado": "Un aviso de seguridad informa puntajes de gravedad distintos según la escala. ¿Qué revisión permite decidir si afecta al entorno de práctica?",
+          "opciones": [
+            "Usar el mayor puntaje como criterio para todas las instalaciones.",
+            "Usar el menor puntaje para cerrar la revisión del aviso.",
+            "Revisar las condiciones del aviso, la versión instalada y las versiones corregidas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3 explica que el puntaje por sí solo es insuficiente y pide contrastar cada aviso con la versión instalada. Elegir cualquiera de las cifras por sí sola omite las condiciones de exposición y las correcciones disponibles."
+        },
+        {
+          "enunciado": "En una prueba, la pantalla de aprobación solo dice «Aviso listo». El equipo tiende a aprobar sin revisar. ¿Qué cambio responde al riesgo de confianza excesiva descrito en la tabla de controles?",
+          "opciones": [
+            "Revisar el resumen y mostrar los parámetros completos en la aprobación.",
+            "Reducir el número de vueltas y mostrar solo el nombre de la herramienta.",
+            "Fijar un límite de gasto y mostrar solo el estado de la ejecución."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.4, tabla 16, vincula ASI09 con revisar el resumen y mostrar los parámetros completos para decidir. Los topes de vueltas y de gasto acotan el consumo, y el nombre o el estado por sí solos dejan a la persona sin el detalle de la acción."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un chatbot ficticio debe responder con un manual de preguntas frecuentes ya escrito. ¿Qué pieza de Botpress corresponde al manual en ese diseño?",
+          "opciones": [
+            "Una variable que almacene el último mensaje recibido.",
+            "Una tarjeta que ejecute una acción dentro del nodo.",
+            "Una base de conocimiento que incluya el manual."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.1 describe la base de conocimiento como el conjunto de documentos para responder preguntas. Las variables guardan valores del bot y las tarjetas ejecutan acciones dentro de un nodo."
+        },
+        {
+          "enunciado": "Un equipo proyecta más conversaciones para un chatbot ficticio en Botpress. ¿Qué supuesto de costos debe revisar antes de presupuestar ese crecimiento?",
+          "opciones": [
+            "La cuota de conversaciones y las recargas automáticas del plan.",
+            "El número de mensajes, tratado como una ejecución cobrada por cada mensaje.",
+            "El tamaño del manual, tratado como la unidad de cobro de cada conversación."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.2 describe el cobro por conversación y las recargas automáticas en los planes que las incluyen. El cobro por ejecución disparada por cada mensaje corresponde a n8n según el §7.3. El tamaño del archivo es un límite de la base de conocimiento, según el §7.1."
+        },
+        {
+          "enunciado": "En un banco ficticio, un equipo diseña un chatbot de preguntas frecuentes con una base de conocimiento. Otro quiere mover datos entre sistemas y usar el chat solo como entrada. ¿Qué encaje propone el capítulo?",
+          "opciones": [
+            "n8n para las preguntas frecuentes y Botpress para mover datos entre sistemas.",
+            "Botpress para las preguntas frecuentes y n8n para mover datos entre sistemas.",
+            "Botpress para ambos, porque los dos flujos reciben mensajes de chat."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.3 favorece Botpress para conversación con base de conocimiento y n8n para orquestar integraciones. Invertirlos pasa por alto su especialidad. Usar Botpress en ambos casos da más peso al canal de entrada que al trabajo principal."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "En el ensayo, Guardrails detecta una infracción en una minuta ficticia. ¿Qué debe ocurrir en el flujo del entregable?",
+          "opciones": [
+            "Enviar la minuta a la cadena con una marca para que el modelo decida si la resume.",
+            "Derivar el ítem a la rama de infracción y registrar el motivo.",
+            "Enviar la minuta al agente para que pida aprobación antes del resumen."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.2 usa Guardrails antes de la cadena y conecta la rama de infracción al registro del motivo. Pasar la minuta a la cadena o al agente deja circular una entrada que el control ya desvió."
+        },
+        {
+          "enunciado": "En la prueba de rechazo, el agente evita el envío, pero vuelve a pedir autorización. ¿Qué debe demostrar la próxima ejecución para cumplir la pauta?",
+          "opciones": [
+            "Que el agente informa el rechazo y repite la solicitud en el mismo chat.",
+            "Que el agente cierra la solicitud y deja la respuesta sin informar qué ocurrió.",
+            "Que el agente informa que el aviso quedó sin enviar y termina sin reintentar."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.2, tabla 21, pide que el agente informe que el aviso quedó sin enviar y termine sin reintentar. Repetir la solicitud incumple esa condición y cerrar en silencio omite el resultado que la persona debe recibir."
+        },
+        {
+          "enunciado": "El equipo prepara el portafolio del flujo ficticio. ¿Qué combinación permite revisar tanto el diseño como la aprobación y el rechazo?",
+          "opciones": [
+            "Flujo, JSON sin secretos y evidencia de aprobación y rechazo.",
+            "La captura del flujo, el JSON limpio y el resumen final de la minuta normal.",
+            "El cálculo de costos, la ficha del flujo y una captura del aviso ya enviado."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.3 pide la captura del flujo, la exportación sin secretos y la evidencia de ejecución, incluidas aprobación y rechazo. El resumen normal solo muestra un resultado de la cadena. El costo y la ficha documentan el flujo, pero una captura del aviso enviado deja sin evidencia el rechazo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo instala n8n en su computador, pero contrata un modelo externo mediante una clave de API. ¿Qué debe aclarar en la evaluación del proveedor?",
+          "opciones": [
+            "Dejar constancia de que el texto queda en el equipo y preguntar quién actualiza n8n.",
+            "Indicar que solo salen los registros de ejecución y preguntar por su retención.",
+            "Registrar que el texto llega al proveedor y pedir por escrito país, retención y uso para entrenamiento."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.1 indica que con una clave de API el texto viaja al servidor del modelo y que las condiciones se solicitan por escrito. La instalación local de n8n no determina dónde se procesa el texto, y el envío al modelo incluye el texto de entrada que necesita para responder."
+        },
+        {
+          "enunciado": "Un proveedor procesa minutas de prueba según instrucciones del banco ficticio. Otro propone aprovechar ese contenido para un fin propio. ¿Qué distinción corresponde llevar a cumplimiento?",
+          "opciones": [
+            "Ambos son encargados porque reciben el mismo tipo de datos del banco.",
+            "El primero actúa por cuenta del banco. El uso para un fin propio cambia el análisis de su rol.",
+            "El rol de cada proveedor se define solamente por el país donde procesa los datos."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.2 distingue el encargo, que es un tratamiento por cuenta del responsable, e indica que quien usa los datos para otro fin responde como responsable. Recibir el mismo tipo de datos o procesarlos en cierto país no define por sí solo ese rol."
+        },
+        {
+          "enunciado": "En un caso ficticio, un agente actualiza tareas solo después de una aprobación humana. Un equipo quiere proponer su paso a producción. ¿Qué corresponde presentar y a quién?",
+          "opciones": [
+            "Registrar la escritura con aprobación y presentar diseño y pruebas a tecnología, seguridad y cumplimiento.",
+            "Registrar el flujo como solo lectura y pedir autorización al dueño de la automatización.",
+            "Registrar el flujo como autónomo y pedir autorización a quien aprueba cada tarea."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.3 clasifica la escritura con aprobación como un nivel distinto de solo lectura o escritura sin aprobación. Las áreas de tecnología, seguridad y cumplimiento deciden sobre el paso a producción. La persona dueña y quien aprueba cada acción cumplen funciones distintas."
+        }
+      ]
+    }
+  ]
+}

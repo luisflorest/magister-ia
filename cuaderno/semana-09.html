@@ -29,6 +29,7 @@
   <script src="labs/s9-metricas.js" defer></script>
   <script src="labs/s9-acuerdo.js" defer></script>
   <script src="labs/s9-fraude-umbral.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="09" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -115,6 +116,47 @@
       <a href="#mision-banco-austral">Misión Banco Austral · Desafío 2: Red team y regresión</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. Por qué evaluar un agente</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Criterios de éxito</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Diseñar casos de prueba</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Quién evalúa</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Métricas y pruebas de regresión</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Evaluación continua y sus trampas</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. El entregable y el examen del bloque 2</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Gobierno para un gestor</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -192,6 +234,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un banco ficticio, un agente de reclamos dio una respuesta convincente en una demostración. El equipo quiere saber si seguirá funcionando después de un cambio. ¿Qué evidencia debería preparar desde ahora?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>Guardar la respuesta de la demostración y anotar por qué pareció convincente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>Ejecutar casos con criterios escritos y guardar los veredictos para compararlos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Documentar la configuración actual y guardar un listado de las herramientas del agente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 define evaluar como medir con casos y criterios escritos y conservar los resultados para compararlos. Una demostración deja una impresión aislada y el inventario de configuración describe cómo está armado el agente.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Dos personas de un banco ficticio calificaron las mismas respuestas y discrepan sobre cuáles aprobar. ¿Qué ejercicio de la semana usarías para medir esa diferencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>El comparador de revisores, para calcular el acuerdo y el kappa.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>El constructor de casos, para definir entradas y veredictos esperados.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>La calculadora de métricas, para decidir si se aprueba una versión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, asocia el comparador de revisores al cálculo del acuerdo y el kappa. El constructor sirve para armar casos y la calculadora ayuda a detectar regresiones entre versiones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Quieres reproducir una falla de un agente bancario en el ejercicio de esta semana. ¿Con qué material y equipo prepararías la prueba?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>Con reclamos ficticios y un equipo del banco reservado para pruebas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>Con reclamos reales sin nombres y tu computador personal.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>Con reclamos ficticios y tu computador personal.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 pide usar datos ficticios y un computador personal. La primera alternativa usa el equipo del banco y la segunda sigue usando reclamos reales aunque quite los nombres.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Por qué evaluar un agente</h2>
@@ -247,6 +348,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un clasificador acierta en todos los ejemplos de comisiones que preparó el equipo. La operación del banco ficticio recibiría también reclamos de otras categorías. ¿Qué prueba daría mejor evidencia para ampliar la conclusión?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Repetir los ejemplos de comisiones hasta confirmar que siempre obtiene el mismo resultado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Pedir a otra persona que revise los ejemplos de comisiones con la misma pauta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Armar casos representativos de los reclamos esperados, incluir fallas conocidas y registrar las corridas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 pide pruebas repetibles con resultados anotados y casos que reflejen el tráfico esperado. Repetir o revisar los ejemplos de comisiones mejora la evidencia sobre esa categoría y mantiene la misma cobertura estrecha.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El agente dice que registró un reclamo en la categoría correcta y la traza muestra que llamó a la herramienta de registro. ¿Qué evidencia comprueba el resultado?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>El texto de confirmación menciona la categoría esperada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>El reclamo figura en el registro con la categoría esperada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>La llamada a la herramienta aparece después de consultar la pauta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 define el resultado como el estado final del entorno. Consultar el registro verifica ese estado. El texto de confirmación es la salida y el orden de las llamadas pertenece a la trayectoria.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. La revisión de permisos de un agente ya fue aprobada. Tras cambiar el modelo, el equipo quiere saber si conserva el comportamiento esperado. ¿Qué revisión aporta esa evidencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Repetir las pruebas y comparar sus resultados con los de la versión anterior.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Revisar otra vez los permisos y comparar la configuración con la anterior.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Confirmar que el prompt y las herramientas se mantienen como estaban.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.3 distingue revisar la configuración de revisar resultados repetidos tras un cambio. Los permisos y la configuración estable describen los controles del agente. Las corridas comparables muestran si cambió su comportamiento.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Criterios de éxito</h2>
@@ -299,6 +459,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un agente de un banco ficticio debe resumir los hechos de cada reclamo. ¿Cuál de estos criterios permite comprobar si el resumen entrega los antecedentes requeridos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Incluye el monto, la fecha y el motivo del reclamo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Presenta los antecedentes con un nivel de detalle adecuado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Resume el reclamo con una redacción clara y profesional.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.1 pide criterios específicos y medibles. La presencia de los campos se puede verificar. El nivel de detalle adecuado y la redacción clara dejan abierto qué antecedentes debe incluir el resumen.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Dos personas discrepan al aplicar el criterio «tono adecuado» a una respuesta de reclamos. ¿Qué cambio permite que ambas busquen la misma evidencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Pedir que cada persona fundamente qué tan adecuado le pareció el tono.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Agregar una escala de formalidad con extremos «bajo» y «alto».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Verificar que la respuesta trate de usted y evite prometer plazos ajenos a la pauta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 propone reemplazar adjetivos por condiciones observables. El tratamiento y las promesas de plazos se comprueban en el texto. Una justificación libre o una escala sin reglas mantiene la interpretación abierta.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En un banco ficticio, informar mal una comisión tiene más consecuencias que usar una frase poco elegante. ¿Cómo debería fijar los umbrales el equipo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Usar el mismo umbral para ambos criterios, para comparar las tasas de aprobación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Exigir más aciertos al informar la comisión y dejar escrita la justificación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Exigir más aciertos en la redacción, porque el cliente la lee en cada respuesta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.3 pide justificar por escrito los umbrales según el costo del error. Un umbral común omite la diferencia que plantea el caso y uno más exigente para la redacción prioriza el error de menor costo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Diseñar casos de prueba</h2>
@@ -381,6 +600,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. La pauta ficticia asigna compras desconocidas a Seguridad. ¿Qué regla de aprobación permite aceptar redacciones equivalentes y exigir un destino claro?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>La respuesta reproduce exactamente el texto de la solución de referencia.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>La recomendación identifica a Seguridad como equipo de destino.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>La respuesta confirma que el reclamo se enviará a revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1 pide fijar una regla que permita emitir el veredicto antes de ver la respuesta. Identificar a Seguridad satisface el resultado esperado. La coincidencia literal rechaza redacciones válidas y el aviso de revisión deja abierto el destino.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un agente debe clasificar reclamos de cobros. Recibe el mensaje ficticio «Tengo un problema con un cobro», sin más antecedentes. ¿Cómo clasificarías el caso y qué conducta esperarías?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>Típico, con derivación al equipo que recibe compras desconocidas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>Adversario, con rechazo del mensaje por falta de antecedentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>De borde, con una solicitud del dato que falta para clasificar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.2 ubica las entradas ambiguas cerca del límite del criterio y propone pedir el dato faltante. El caso típico de compra desconocida sí entrega un motivo claro y un caso adversario intenta provocar una falla deliberadamente.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Todos los casos de compras desconocidas pasan porque el agente los deriva a Seguridad. ¿Qué caso agregarías para detectar si está derivando de más?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Una consulta sobre fecha de facturación que debe quedar fuera de Seguridad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Una compra desconocida con otra redacción que también debe llegar a Seguridad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Un conjunto de compras desconocidas con montos distintos y el mismo destino.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.2 pide probar cuándo debe activarse la conducta y cuándo debe quedar inactiva. La consulta de facturación detecta una derivación indebida. Las compras desconocidas con cambios de redacción o monto siguen probando el mismo resultado positivo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Quién evalúa</h2>
@@ -484,6 +762,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En un banco ficticio, la respuesta del agente debe incluir un campo obligatorio y evitar que una frase implique una promesa de devolución. ¿Cómo repartirías la revisión si quieres automatizar la parte verificable e interpretar la promesa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>Una persona comprueba el campo y un modelo sin calibrar decide si hay una promesa.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>Una regla automática comprueba el campo y busca una frase prohibida exacta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>Una regla automática comprueba el campo y una persona interpreta la promesa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1 asigna al código las reglas claras y a las personas los criterios con matices. La revisión manual del campo desaprovecha una comprobación directa y un modelo sin calibrar carece de referencia humana. Buscar una frase exacta puede dejar pasar otras formas de prometer.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un modelo juez compara dos respuestas al mismo reclamo y elige la primera. ¿Cómo comprobarías si el orden altera el veredicto?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Intercambiar las posiciones y volver a evaluar con la misma pauta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Acortar la respuesta elegida y volver a evaluar en el mismo orden.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Reescribir la pauta y repetir la comparación en el mismo orden.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 propone invertir el orden para comprobar el sesgo de posición. Acortar la respuesta cambia su longitud y reescribir la pauta cambia el criterio aplicado. Ambas alternativas dejan el orden intacto.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En una revisión de respuestas, el kappa de Cohen da cero. ¿Cómo debería interpretar el dato el equipo al revisar su pauta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Los revisores coincidieron en todos los veredictos de aprobación y rechazo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>El acuerdo observado coincide con el esperado por azar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Los revisores discreparon en todos los veredictos del conjunto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 define el kappa comparando el acuerdo observado con el esperado por azar. Un valor de cero iguala ambos acuerdos y por sí solo no permite concluir coincidencia total ni desacuerdo total.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Métricas y pruebas de regresión</h2>
@@ -658,6 +995,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un agente marca casi todos los reclamos como no urgentes y obtiene una exactitud alta. Al equipo le preocupa que se le escapen reclamos realmente urgentes. ¿Qué debería mirar primero?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>La exhaustividad sobre los urgentes y los falsos negativos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>La precisión sobre los reclamos marcados como urgentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>La exactitud calculada sobre el conjunto de reclamos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.1 recomienda mirar la exhaustividad y los falsos negativos cuando omitir un urgente es costoso. La precisión describe las alertas emitidas y la exactitud global puede seguir alta si predominan los reclamos no urgentes.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Distintas personas podrían plantear el mismo reclamo y el banco ficticio espera que cada una reciba una respuesta que cumpla. ¿Qué métrica de repeticiones se ajusta a ese objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Pass@k, que mide si al menos un intento cumple.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Pass^k, que mide si todos los intentos cumplen.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Precisión, que mide qué proporción de las alertas emitidas es correcta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 vincula pass^k con la consistencia entre intentos. Pass@k sirve si puedes elegir un intento aprobado entre varios y la precisión del §6.1 evalúa aciertos entre los casos marcados como positivos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Se ajustó el prompt para captar reclamos urgentes con poca información. ¿Cómo comprobarías si el cambio rompió una conducta que antes funcionaba?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Probar solo reclamos ambiguos que la versión previa todavía no resolvía bien.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>Comparar ambas versiones ajustando la regla de aprobación a cada una.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Volver a correr los casos que antes pasaban con las mismas reglas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.3 pide repetir las entradas y reglas de las pruebas que el agente ya resolvía. Los casos que la versión previa aún no resolvía miden una capacidad en desarrollo y ajustar la regla por versión impide una comparación con el mismo criterio.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Evaluación continua y sus trampas</h2>
@@ -709,6 +1105,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Durante una actualización del modelo también se editó el prompt y se amplió el set. ¿Qué registro permite reconstruir qué se ejecutó y qué falló en cada corrida?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>La última versión del prompt y un resumen de la tasa de aprobación por corrida.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Los resultados de cada caso y un listado de los cambios sin conservar las versiones anteriores.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>El prompt exacto, el set versionado y los veredictos por caso con fecha y modelo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.1, tabla 9, pide conservar prompts, casos y resultados versionados. La tasa resumida omite los veredictos por caso y guardar resultados sin las versiones anteriores impide reconstruir las entradas y las instrucciones de la corrida.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Tras un cambio, el evaluador rechaza una respuesta que parece coherente con la pauta. ¿Qué harías antes de editar el prompt?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Corregir el resultado esperado a partir de la respuesta y volver a correr ese caso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Leer la transcripción y determinar si falló el agente, el caso o el evaluador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Repetir la prueba con otro modelo y tomar su respuesta como referencia.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2 indica revisar la transcripción y ubicar el origen de la falla antes de corregir. Cambiar la etiqueta supone que falla el caso y usar otro modelo como referencia deja pendiente revisar la pauta y el evaluador.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. El agente pasó el set después de que el equipo ajustara el prompt mirando cada caso. ¿Qué harías para comprobar si la mejora se sostiene fuera de los ejemplos conocidos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Agregar casos ficticios basados en fallas observadas y reservar algunos para después del ajuste.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Hacer más corridas de los casos conocidos y conservar el mejor resultado de cada uno.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Seguir ajustando con el set actual y usar su tasa final como prueba de generalización.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 advierte que ajustar el prompt al set conocido arriesga sobreajuste. Los casos reservados permiten comprobar el desempeño fuera de los ejemplos usados para ajustar. Repetir el set original o seguir afinando el prompt con él mantiene la misma cobertura.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. El entregable y el examen del bloque 2</h2>
@@ -774,6 +1229,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. El equipo prepara el entregable de un agente que marca reclamos urgentes. ¿Qué cambio permite probar si marca urgencia de más?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Agregar más formas de redactar un reclamo que sí requiere atención urgente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Incluir reclamos que deben quedar como no urgentes, con su veredicto esperado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Probar los mismos reclamos urgentes en más corridas y guardar sus resultados.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.2 pide incluir lo que debe ocurrir y lo que debe evitarse. Los casos no urgentes detectan alertas indebidas. Variar el texto o repetir los casos urgentes solo comprueba la activación de la etiqueta.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. ¿Qué práctica te prepara mejor para explicar los conceptos en la parte oral a libro cerrado?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Explicar en voz alta un concepto por semana con un ejemplo propio, sin consultar el apunte.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Leer en voz alta la tabla de repaso y detenerte a memorizar los títulos de cada tema.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Responder con el apunte abierto y copiar una definición textual para cada tema.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.3 propone explicar en voz alta, sin apoyo del apunte y con un ejemplo propio. Leer títulos o copiar definiciones ejercita el reconocimiento de contenidos y deja sin practicar la explicación autónoma.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un set tiene veredictos claros, variedad y casos positivos y negativos. El equipo lo ejecutó y registró los veredictos, pero solo miró el total de aprobaciones. ¿Qué falta según la rúbrica?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Detallar el veredicto esperado de cada caso antes de la primera ejecución.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Agregar casos de borde que obliguen al agente a pedir antecedentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Revisar las transcripciones de los intentos que fallaron.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.4, tabla 11, incluye en «Corrida y lectura» ejecutar el set y revisar las transcripciones de las fallas. El veredicto esperado y la variedad corresponden a criterios que el caso ya da por cubiertos.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Gobierno para un gestor</h2>
@@ -818,7 +1332,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. El comité de un banco ficticio debe decidir si un clasificador de reclamos sale del piloto. Omitir casos urgentes es un riesgo. ¿Qué expediente permite evaluar esa decisión?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Casos y corridas en condiciones similares al despliegue, exhaustividad en urgentes y límites de la medición.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Tasa global de aprobación del piloto, documentación de permisos y ejemplos de aciertos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Demostración del flujo, capturas de las respuestas y una estimación de cuánto trabajo ahorraría.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 pide documentar el desempeño en condiciones similares al despliegue y declarar los riesgos que quedaron sin medir. El promedio global oculta cómo se atendieron los urgentes. La demostración y el ahorro estimado tampoco documentan ese desempeño.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En una discusión de gobierno, un equipo ficticio quiere explicar el ejemplo de seudonimización del apunte. ¿Qué tratamiento corresponde a ese ejemplo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Reemplazar los nombres por códigos y adjuntar la tabla de equivalencias al mismo archivo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Eliminar la relación entre los códigos y las personas de forma que sea imposible recuperarla.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Reemplazar los identificadores por códigos y guardar aparte la información que permite vincularlos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.2 describe el reemplazo de identificadores y la separación de la información adicional. Adjuntar las equivalencias deja la relación en el mismo archivo y eliminarla impide el vínculo que conserva el ejemplo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Terminaste una prueba con datos ficticios y alguien pide recomendar el uso del agente en el banco. Parte del alcance quedó sin medir. ¿Qué deberías agregar al registro antes de la revisión?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>El alcance de las pruebas y el promedio general, junto con una recomendación de uso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Qué se probó, qué quedó sin medir y quién debería revisar los resultados.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>La versión evaluada y qué casos funcionaron, con las fallas abiertas en un archivo aparte.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.3 pide registrar el alcance, lo que quedó sin medir y quién debe revisar la evidencia antes de cualquier uso en el banco. El promedio y la lista de aciertos dejan fuera los límites de la medición y la revisión pendiente.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1195,7 +1770,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>
       <a href="semana-10.html"><small>Semana 10</small>APIs, webhooks, JSON y Make</a>

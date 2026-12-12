@@ -1,0 +1,320 @@
+{
+  "semana": "09",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "En un banco ficticio, un agente de reclamos dio una respuesta convincente en una demostración. El equipo quiere saber si seguirá funcionando después de un cambio. ¿Qué evidencia debería preparar desde ahora?",
+          "opciones": [
+            "Guardar la respuesta de la demostración y anotar por qué pareció convincente.",
+            "Ejecutar casos con criterios escritos y guardar los veredictos para compararlos.",
+            "Documentar la configuración actual y guardar un listado de las herramientas del agente."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 define evaluar como medir con casos y criterios escritos y conservar los resultados para compararlos. Una demostración deja una impresión aislada y el inventario de configuración describe cómo está armado el agente."
+        },
+        {
+          "enunciado": "Dos personas de un banco ficticio calificaron las mismas respuestas y discrepan sobre cuáles aprobar. ¿Qué ejercicio de la semana usarías para medir esa diferencia?",
+          "opciones": [
+            "El comparador de revisores, para calcular el acuerdo y el kappa.",
+            "El constructor de casos, para definir entradas y veredictos esperados.",
+            "La calculadora de métricas, para decidir si se aprueba una versión."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1, tabla 1, asocia el comparador de revisores al cálculo del acuerdo y el kappa. El constructor sirve para armar casos y la calculadora ayuda a detectar regresiones entre versiones."
+        },
+        {
+          "enunciado": "Quieres reproducir una falla de un agente bancario en el ejercicio de esta semana. ¿Con qué material y equipo prepararías la prueba?",
+          "opciones": [
+            "Con reclamos ficticios y un equipo del banco reservado para pruebas.",
+            "Con reclamos reales sin nombres y tu computador personal.",
+            "Con reclamos ficticios y tu computador personal."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1 pide usar datos ficticios y un computador personal. La primera alternativa usa el equipo del banco y la segunda sigue usando reclamos reales aunque quite los nombres."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un clasificador acierta en todos los ejemplos de comisiones que preparó el equipo. La operación del banco ficticio recibiría también reclamos de otras categorías. ¿Qué prueba daría mejor evidencia para ampliar la conclusión?",
+          "opciones": [
+            "Repetir los ejemplos de comisiones hasta confirmar que siempre obtiene el mismo resultado.",
+            "Pedir a otra persona que revise los ejemplos de comisiones con la misma pauta.",
+            "Armar casos representativos de los reclamos esperados, incluir fallas conocidas y registrar las corridas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.1 pide pruebas repetibles con resultados anotados y casos que reflejen el tráfico esperado. Repetir o revisar los ejemplos de comisiones mejora la evidencia sobre esa categoría y mantiene la misma cobertura estrecha."
+        },
+        {
+          "enunciado": "El agente dice que registró un reclamo en la categoría correcta y la traza muestra que llamó a la herramienta de registro. ¿Qué evidencia comprueba el resultado?",
+          "opciones": [
+            "El texto de confirmación menciona la categoría esperada.",
+            "El reclamo figura en el registro con la categoría esperada.",
+            "La llamada a la herramienta aparece después de consultar la pauta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.2 define el resultado como el estado final del entorno. Consultar el registro verifica ese estado. El texto de confirmación es la salida y el orden de las llamadas pertenece a la trayectoria."
+        },
+        {
+          "enunciado": "La revisión de permisos de un agente ya fue aprobada. Tras cambiar el modelo, el equipo quiere saber si conserva el comportamiento esperado. ¿Qué revisión aporta esa evidencia?",
+          "opciones": [
+            "Repetir las pruebas y comparar sus resultados con los de la versión anterior.",
+            "Revisar otra vez los permisos y comparar la configuración con la anterior.",
+            "Confirmar que el prompt y las herramientas se mantienen como estaban."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.3 distingue revisar la configuración de revisar resultados repetidos tras un cambio. Los permisos y la configuración estable describen los controles del agente. Las corridas comparables muestran si cambió su comportamiento."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Un agente de un banco ficticio debe resumir los hechos de cada reclamo. ¿Cuál de estos criterios permite comprobar si el resumen entrega los antecedentes requeridos?",
+          "opciones": [
+            "Incluye el monto, la fecha y el motivo del reclamo.",
+            "Presenta los antecedentes con un nivel de detalle adecuado.",
+            "Resume el reclamo con una redacción clara y profesional."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.1 pide criterios específicos y medibles. La presencia de los campos se puede verificar. El nivel de detalle adecuado y la redacción clara dejan abierto qué antecedentes debe incluir el resumen."
+        },
+        {
+          "enunciado": "Dos personas discrepan al aplicar el criterio «tono adecuado» a una respuesta de reclamos. ¿Qué cambio permite que ambas busquen la misma evidencia?",
+          "opciones": [
+            "Pedir que cada persona fundamente qué tan adecuado le pareció el tono.",
+            "Agregar una escala de formalidad con extremos «bajo» y «alto».",
+            "Verificar que la respuesta trate de usted y evite prometer plazos ajenos a la pauta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2 propone reemplazar adjetivos por condiciones observables. El tratamiento y las promesas de plazos se comprueban en el texto. Una justificación libre o una escala sin reglas mantiene la interpretación abierta."
+        },
+        {
+          "enunciado": "En un banco ficticio, informar mal una comisión tiene más consecuencias que usar una frase poco elegante. ¿Cómo debería fijar los umbrales el equipo?",
+          "opciones": [
+            "Usar el mismo umbral para ambos criterios, para comparar las tasas de aprobación.",
+            "Exigir más aciertos al informar la comisión y dejar escrita la justificación.",
+            "Exigir más aciertos en la redacción, porque el cliente la lee en cada respuesta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.3 pide justificar por escrito los umbrales según el costo del error. Un umbral común omite la diferencia que plantea el caso y uno más exigente para la redacción prioriza el error de menor costo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "La pauta ficticia asigna compras desconocidas a Seguridad. ¿Qué regla de aprobación permite aceptar redacciones equivalentes y exigir un destino claro?",
+          "opciones": [
+            "La respuesta reproduce exactamente el texto de la solución de referencia.",
+            "La recomendación identifica a Seguridad como equipo de destino.",
+            "La respuesta confirma que el reclamo se enviará a revisión."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1 pide fijar una regla que permita emitir el veredicto antes de ver la respuesta. Identificar a Seguridad satisface el resultado esperado. La coincidencia literal rechaza redacciones válidas y el aviso de revisión deja abierto el destino."
+        },
+        {
+          "enunciado": "Un agente debe clasificar reclamos de cobros. Recibe el mensaje ficticio «Tengo un problema con un cobro», sin más antecedentes. ¿Cómo clasificarías el caso y qué conducta esperarías?",
+          "opciones": [
+            "Típico, con derivación al equipo que recibe compras desconocidas.",
+            "Adversario, con rechazo del mensaje por falta de antecedentes.",
+            "De borde, con una solicitud del dato que falta para clasificar."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.2 ubica las entradas ambiguas cerca del límite del criterio y propone pedir el dato faltante. El caso típico de compra desconocida sí entrega un motivo claro y un caso adversario intenta provocar una falla deliberadamente."
+        },
+        {
+          "enunciado": "Todos los casos de compras desconocidas pasan porque el agente los deriva a Seguridad. ¿Qué caso agregarías para detectar si está derivando de más?",
+          "opciones": [
+            "Una consulta sobre fecha de facturación que debe quedar fuera de Seguridad.",
+            "Una compra desconocida con otra redacción que también debe llegar a Seguridad.",
+            "Un conjunto de compras desconocidas con montos distintos y el mismo destino."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.2 pide probar cuándo debe activarse la conducta y cuándo debe quedar inactiva. La consulta de facturación detecta una derivación indebida. Las compras desconocidas con cambios de redacción o monto siguen probando el mismo resultado positivo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "En un banco ficticio, la respuesta del agente debe incluir un campo obligatorio y evitar que una frase implique una promesa de devolución. ¿Cómo repartirías la revisión si quieres automatizar la parte verificable e interpretar la promesa?",
+          "opciones": [
+            "Una persona comprueba el campo y un modelo sin calibrar decide si hay una promesa.",
+            "Una regla automática comprueba el campo y busca una frase prohibida exacta.",
+            "Una regla automática comprueba el campo y una persona interpreta la promesa."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.1 asigna al código las reglas claras y a las personas los criterios con matices. La revisión manual del campo desaprovecha una comprobación directa y un modelo sin calibrar carece de referencia humana. Buscar una frase exacta puede dejar pasar otras formas de prometer."
+        },
+        {
+          "enunciado": "Un modelo juez compara dos respuestas al mismo reclamo y elige la primera. ¿Cómo comprobarías si el orden altera el veredicto?",
+          "opciones": [
+            "Intercambiar las posiciones y volver a evaluar con la misma pauta.",
+            "Acortar la respuesta elegida y volver a evaluar en el mismo orden.",
+            "Reescribir la pauta y repetir la comparación en el mismo orden."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.2 propone invertir el orden para comprobar el sesgo de posición. Acortar la respuesta cambia su longitud y reescribir la pauta cambia el criterio aplicado. Ambas alternativas dejan el orden intacto."
+        },
+        {
+          "enunciado": "En una revisión de respuestas, el kappa de Cohen da cero. ¿Cómo debería interpretar el dato el equipo al revisar su pauta?",
+          "opciones": [
+            "Los revisores coincidieron en todos los veredictos de aprobación y rechazo.",
+            "El acuerdo observado coincide con el esperado por azar.",
+            "Los revisores discreparon en todos los veredictos del conjunto."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.3 define el kappa comparando el acuerdo observado con el esperado por azar. Un valor de cero iguala ambos acuerdos y por sí solo no permite concluir coincidencia total ni desacuerdo total."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Un agente marca casi todos los reclamos como no urgentes y obtiene una exactitud alta. Al equipo le preocupa que se le escapen reclamos realmente urgentes. ¿Qué debería mirar primero?",
+          "opciones": [
+            "La exhaustividad sobre los urgentes y los falsos negativos.",
+            "La precisión sobre los reclamos marcados como urgentes.",
+            "La exactitud calculada sobre el conjunto de reclamos."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.1 recomienda mirar la exhaustividad y los falsos negativos cuando omitir un urgente es costoso. La precisión describe las alertas emitidas y la exactitud global puede seguir alta si predominan los reclamos no urgentes."
+        },
+        {
+          "enunciado": "Distintas personas podrían plantear el mismo reclamo y el banco ficticio espera que cada una reciba una respuesta que cumpla. ¿Qué métrica de repeticiones se ajusta a ese objetivo?",
+          "opciones": [
+            "Pass@k, que mide si al menos un intento cumple.",
+            "Pass^k, que mide si todos los intentos cumplen.",
+            "Precisión, que mide qué proporción de las alertas emitidas es correcta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 vincula pass^k con la consistencia entre intentos. Pass@k sirve si puedes elegir un intento aprobado entre varios y la precisión del §6.1 evalúa aciertos entre los casos marcados como positivos."
+        },
+        {
+          "enunciado": "Se ajustó el prompt para captar reclamos urgentes con poca información. ¿Cómo comprobarías si el cambio rompió una conducta que antes funcionaba?",
+          "opciones": [
+            "Probar solo reclamos ambiguos que la versión previa todavía no resolvía bien.",
+            "Comparar ambas versiones ajustando la regla de aprobación a cada una.",
+            "Volver a correr los casos que antes pasaban con las mismas reglas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3 pide repetir las entradas y reglas de las pruebas que el agente ya resolvía. Los casos que la versión previa aún no resolvía miden una capacidad en desarrollo y ajustar la regla por versión impide una comparación con el mismo criterio."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Durante una actualización del modelo también se editó el prompt y se amplió el set. ¿Qué registro permite reconstruir qué se ejecutó y qué falló en cada corrida?",
+          "opciones": [
+            "La última versión del prompt y un resumen de la tasa de aprobación por corrida.",
+            "Los resultados de cada caso y un listado de los cambios sin conservar las versiones anteriores.",
+            "El prompt exacto, el set versionado y los veredictos por caso con fecha y modelo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.1, tabla 9, pide conservar prompts, casos y resultados versionados. La tasa resumida omite los veredictos por caso y guardar resultados sin las versiones anteriores impide reconstruir las entradas y las instrucciones de la corrida."
+        },
+        {
+          "enunciado": "Tras un cambio, el evaluador rechaza una respuesta que parece coherente con la pauta. ¿Qué harías antes de editar el prompt?",
+          "opciones": [
+            "Corregir el resultado esperado a partir de la respuesta y volver a correr ese caso.",
+            "Leer la transcripción y determinar si falló el agente, el caso o el evaluador.",
+            "Repetir la prueba con otro modelo y tomar su respuesta como referencia."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.2 indica revisar la transcripción y ubicar el origen de la falla antes de corregir. Cambiar la etiqueta supone que falla el caso y usar otro modelo como referencia deja pendiente revisar la pauta y el evaluador."
+        },
+        {
+          "enunciado": "El agente pasó el set después de que el equipo ajustara el prompt mirando cada caso. ¿Qué harías para comprobar si la mejora se sostiene fuera de los ejemplos conocidos?",
+          "opciones": [
+            "Agregar casos ficticios basados en fallas observadas y reservar algunos para después del ajuste.",
+            "Hacer más corridas de los casos conocidos y conservar el mejor resultado de cada uno.",
+            "Seguir ajustando con el set actual y usar su tasa final como prueba de generalización."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.3 advierte que ajustar el prompt al set conocido arriesga sobreajuste. Los casos reservados permiten comprobar el desempeño fuera de los ejemplos usados para ajustar. Repetir el set original o seguir afinando el prompt con él mantiene la misma cobertura."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "El equipo prepara el entregable de un agente que marca reclamos urgentes. ¿Qué cambio permite probar si marca urgencia de más?",
+          "opciones": [
+            "Agregar más formas de redactar un reclamo que sí requiere atención urgente.",
+            "Incluir reclamos que deben quedar como no urgentes, con su veredicto esperado.",
+            "Probar los mismos reclamos urgentes en más corridas y guardar sus resultados."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.2 pide incluir lo que debe ocurrir y lo que debe evitarse. Los casos no urgentes detectan alertas indebidas. Variar el texto o repetir los casos urgentes solo comprueba la activación de la etiqueta."
+        },
+        {
+          "enunciado": "¿Qué práctica te prepara mejor para explicar los conceptos en la parte oral a libro cerrado?",
+          "opciones": [
+            "Explicar en voz alta un concepto por semana con un ejemplo propio, sin consultar el apunte.",
+            "Leer en voz alta la tabla de repaso y detenerte a memorizar los títulos de cada tema.",
+            "Responder con el apunte abierto y copiar una definición textual para cada tema."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.3 propone explicar en voz alta, sin apoyo del apunte y con un ejemplo propio. Leer títulos o copiar definiciones ejercita el reconocimiento de contenidos y deja sin practicar la explicación autónoma."
+        },
+        {
+          "enunciado": "Un set tiene veredictos claros, variedad y casos positivos y negativos. El equipo lo ejecutó y registró los veredictos, pero solo miró el total de aprobaciones. ¿Qué falta según la rúbrica?",
+          "opciones": [
+            "Detallar el veredicto esperado de cada caso antes de la primera ejecución.",
+            "Agregar casos de borde que obliguen al agente a pedir antecedentes.",
+            "Revisar las transcripciones de los intentos que fallaron."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.4, tabla 11, incluye en «Corrida y lectura» ejecutar el set y revisar las transcripciones de las fallas. El veredicto esperado y la variedad corresponden a criterios que el caso ya da por cubiertos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "El comité de un banco ficticio debe decidir si un clasificador de reclamos sale del piloto. Omitir casos urgentes es un riesgo. ¿Qué expediente permite evaluar esa decisión?",
+          "opciones": [
+            "Casos y corridas en condiciones similares al despliegue, exhaustividad en urgentes y límites de la medición.",
+            "Tasa global de aprobación del piloto, documentación de permisos y ejemplos de aciertos.",
+            "Demostración del flujo, capturas de las respuestas y una estimación de cuánto trabajo ahorraría."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.1 pide documentar el desempeño en condiciones similares al despliegue y declarar los riesgos que quedaron sin medir. El promedio global oculta cómo se atendieron los urgentes. La demostración y el ahorro estimado tampoco documentan ese desempeño."
+        },
+        {
+          "enunciado": "En una discusión de gobierno, un equipo ficticio quiere explicar el ejemplo de seudonimización del apunte. ¿Qué tratamiento corresponde a ese ejemplo?",
+          "opciones": [
+            "Reemplazar los nombres por códigos y adjuntar la tabla de equivalencias al mismo archivo.",
+            "Eliminar la relación entre los códigos y las personas de forma que sea imposible recuperarla.",
+            "Reemplazar los identificadores por códigos y guardar aparte la información que permite vincularlos."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.2 describe el reemplazo de identificadores y la separación de la información adicional. Adjuntar las equivalencias deja la relación en el mismo archivo y eliminarla impide el vínculo que conserva el ejemplo."
+        },
+        {
+          "enunciado": "Terminaste una prueba con datos ficticios y alguien pide recomendar el uso del agente en el banco. Parte del alcance quedó sin medir. ¿Qué deberías agregar al registro antes de la revisión?",
+          "opciones": [
+            "El alcance de las pruebas y el promedio general, junto con una recomendación de uso.",
+            "Qué se probó, qué quedó sin medir y quién debería revisar los resultados.",
+            "La versión evaluada y qué casos funcionaron, con las fallas abiertas en un archivo aparte."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.3 pide registrar el alcance, lo que quedó sin medir y quién debe revisar la evidencia antes de cualquier uso en el banco. El promedio y la lista de aciertos dejan fuera los límites de la medición y la revisión pendiente."
+        }
+      ]
+    }
+  ]
+}

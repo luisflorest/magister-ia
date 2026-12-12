@@ -28,6 +28,7 @@
   <script src="labs/s6-activacion.js" defer></script>
   <script src="labs/s6-decision.js" defer></script>
   <script src="labs/s6-auditor.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="06" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -115,6 +116,47 @@
       <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. El mapa de mecanismos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Claude con carpetas, proyectos y conectores</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Claude Code y la memoria: CLAUDE.md y AGENTS.md</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Cómo se activa un skill</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Diseñar y evaluar un skill</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Auditar un skill</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. Cursos oficiales de Claude Academy</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Uso responsable desde esta semana</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -194,6 +236,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un banco ficticio, una analista debe distinguir entre guardar una pauta de trabajo y bloquear una operación. ¿Cómo comprobarías que puede elegir el mecanismo en ambos casos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>Pedirle que clasifique solicitudes para probar cuándo se activa un skill.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>Usar el árbol y justificar cada elección con su regla.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Pedirle que emita un dictamen sobre un skill a partir de su lista de auditoría.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, comprueba la elección de mecanismos con el árbol y la regla que respalda cada decisión. Clasificar solicitudes evalúa la activación de un skill y el dictamen evalúa su auditoría.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un skill ficticio para revisar fichas se activa ante la solicitud «prepara un correo para pedir una ficha». ¿Qué evidencia mostraría que el equipo corrigió la descripción sin perder cobertura?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>El simulador distingue revisiones de solicitudes de otras tareas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>El equipo obtiene una revisión correcta al invocar el skill por su nombre.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>El equipo registra en un dictamen qué permisos solicita el skill.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, usa las clasificaciones del simulador para comprobar si la descripción activa el skill cuando corresponde. Invocarlo por nombre comprueba un uso puntual y el dictamen de permisos aporta evidencia de auditoría.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. En una práctica, un equipo recomienda corregir un skill de terceros antes de instalarlo. ¿Qué entregaría para demostrar que aplicó el ejercicio de auditoría?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>Una comparación de las respuestas obtenidas con el skill y sin él.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>Una descripción nueva con ejemplos de solicitudes que deberían activarlo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>Un dictamen que vincule los hallazgos con la lista de auditoría.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, pide un dictamen con hallazgos ligados a la lista. La comparación mide el aporte del skill y la descripción aborda su activación. En ambos casos falta justificar la decisión de auditoría.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. El mapa de mecanismos</h2>
@@ -280,6 +381,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un equipo ficticio necesita que su pauta contable se cargue únicamente cuando edita archivos del módulo de conciliación. ¿Qué mecanismo se ajusta a ese alcance?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Una convención en el CLAUDE.md de la raíz del repositorio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Un skill con la pauta que se invoca cuando alguien la solicita.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Una regla con paths para conciliación en .claude/rules.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 recomienda reglas con paths para cargar la guía al tocar archivos que coinciden con su alcance. El CLAUDE.md raíz se carga al iniciar la sesión y el skill depende de su invocación o de su relevancia para la solicitud.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Una pauta del repositorio pide evitar la lectura de archivos con credenciales. El equipo ficticio necesita impedir esa lectura antes de que se ejecute la herramienta. ¿Qué cambio cumple el objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>Configurar un hook PreToolUse que bloquee la lectura de esos archivos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>Mover la pauta a una regla con paths para la carpeta correspondiente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>Guardar la restricción como una corrección en la memoria automática.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 indica que PreToolUse puede bloquear la herramienta antes de que corra. Una regla con paths acota dónde se carga la orientación y la memoria recupera aprendizajes, pero ninguna aplica el bloqueo por programa.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. La revisión de una propuesta ficticia requiere examinar muchos archivos. El equipo quiere mantener el detalle en otra ventana de contexto y recibir solo un resumen. ¿Qué mecanismo elegirías?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Un skill de referencia con los criterios que se consultarán en la revisión.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Un subagente especializado al que se le encargue la revisión.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Una regla vinculada a las rutas de los archivos que se revisarán.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 indica que un subagente trabaja en su propia ventana y devuelve un resumen. El skill de referencia aporta criterios bajo demanda y la regla por ruta aplica orientación a ciertos archivos. Las opciones propuestas no delegan la tarea a otra ventana.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Claude con carpetas, proyectos y conectores</h2>
@@ -349,6 +509,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo de capacitación quiere que la misma pauta y los mismos documentos ficticios estén disponibles en cada conversación de trabajo. ¿Qué mecanismo se ajusta a ese objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Un proyecto con instrucciones y documentos en su base de conocimiento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Una carpeta local que cada integrante conecte cuando necesite editar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Un conector autenticado para operar una mesa de servicio externa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 define el proyecto como el lugar para instrucciones y conocimiento que se repiten en cada conversación. La carpeta acota el acceso a archivos locales y el conector habilita acceso a un servicio externo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Durante una práctica, se cierra la aplicación de escritorio y una sesión que sigue en la nube deja de ver los archivos ficticios de una carpeta conectada. ¿Qué acción recupera el acceso por esa misma vía?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Reiniciar la conversación en la nube y conservar la autorización anterior.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Agregar los nombres de los archivos a las instrucciones del proyecto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Volver a abrir la aplicación de escritorio con la carpeta autorizada.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> Los §3.1 y §3.2 indican que el acceso a la carpeta local conectada depende de que la aplicación de escritorio esté abierta. Reiniciar la conversación no restablece ese puente y listar los archivos solo aporta sus nombres.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En un entorno de pruebas, el equipo ya tiene un skill que describe cómo consultar tickets. Quiere leerlos desde el servicio externo y controlar el permiso de cada herramienta. ¿Qué falta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Un proyecto con la pauta de consulta y permiso de lectura para el equipo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Un conector autenticado con permisos definidos por herramienta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Una carpeta local autorizada donde el skill guarde los criterios de consulta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 establece que el conector da acceso autenticado al servicio y permite configurar cada herramienta. Los permisos de un proyecto controlan quién entra a ese espacio y la carpeta habilita acceso local. El skill enseña el procedimiento.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Claude Code y la memoria: CLAUDE.md y AGENTS.md</h2>
@@ -417,6 +636,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En un repositorio de práctica conviven CLAUDE.md y AGENTS.md en la misma carpeta. Con la configuración predeterminada descrita en el apunte, Claude usa las pautas del primero. ¿Cómo habilitarías la carga de ambos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>Mover AGENTS.md a la carpeta .agents/ del repositorio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>Renombrar AGENTS.md como AGENTS.local.md en la misma carpeta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>Configurar Project instructions en claude-md-and-agents-md.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1, tabla 5, indica que esa configuración carga CLAUDE.md y luego AGENTS.md en cada directorio. El mismo apartado indica que ni AGENTS.local.md ni los archivos bajo .agents/ se leen.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Cada vez que el equipo escribe un archivo de su repositorio de práctica, quiere ejecutar el formateador si la escritura terminó correctamente. ¿Cómo lo implementaría?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>Con un hook PreToolUse asociado a la escritura del archivo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>Con un hook PostToolUse asociado a la escritura del archivo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>Con una instrucción en CLAUDE.md para que el modelo lo ejecute.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3 indica que PostToolUse se dispara tras una llamada exitosa y da como ejemplo ejecutar un formateador. PreToolUse ocurre antes de la escritura y CLAUDE.md deja la aplicación de la pauta a criterio del modelo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. El equipo de un banco ficticio configura un proyecto reservado. Quiere evitar que la memoria automática guarde fragmentos de una sesión y los vuelva a cargar en otra. ¿Qué ajuste aborda ese riesgo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Desactivar la memoria automática en ese proyecto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Mover las convenciones comunes de CLAUDE.md a un skill.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Reducir el contenido de CLAUDE.md a los comandos de pruebas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.4 recomienda desactivar la memoria automática en proyectos reservados porque puede guardar información en texto plano y recuperarla más adelante. Mover o acortar instrucciones modifica CLAUDE.md y deja activa esa memoria.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Cómo se activa un skill</h2>
@@ -563,6 +841,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un skill ficticio de revisión usa un catálogo largo de ejemplos que solo se necesita en casos excepcionales. ¿Dónde dejarías ese catálogo para cargarlo únicamente cuando haga falta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>En el campo description, junto con las solicitudes que activan el skill.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>En un archivo de apoyo que las instrucciones indiquen cuándo consultar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>En el cuerpo de SKILL.md, junto con el procedimiento de revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1, tabla 6, indica que los recursos de apoyo se leen bajo demanda. La descripción se carga al iniciar y el cuerpo de SKILL.md cuando la solicitud coincide con la descripción, aunque esa revisión no necesite el catálogo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un skill ficticio se activa ante cualquier solicitud que menciona un formulario, incluso si la tarea es redactar un correo. El equipo necesita mantener la activación automática para las revisiones. ¿Qué ajuste probarías?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Mantener la descripción y poner las exclusiones al inicio del cuerpo del skill.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Configurar el skill para que solo se pueda invocar manualmente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Acotar la descripción a revisiones y excluir la redacción de correos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 indica que Claude decide la activación a partir de la descripción y recomienda acotar el texto y agregar disparadores negativos. El cuerpo se lee después de la selección y la invocación manual elimina la activación automática requerida.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un skill de práctica depende de consultar un servicio simulado por red. El equipo lo probó en Claude Code y quiere usarlo en la API de Claude. ¿Qué debe revisar antes de reutilizar el procedimiento tal como está?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Si el flujo puede funcionar sin acceso a red en la API.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Si una descripción más precisa permite conservar el acceso a red en la API.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Si nombrar el recurso remoto en el cuerpo de SKILL.md habilita su consulta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 indica que Claude Code puede alcanzar la red del equipo y que el contenedor del skill en la API carece de red. La descripción guía la activación y el cuerpo aporta instrucciones. Ninguno habilita la conexión.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Diseñar y evaluar un skill</h2>
@@ -629,6 +966,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Antes de construir un skill para revisar fichas ficticias, el equipo quiere medir si agrega valor. ¿Cómo obtiene una línea base útil?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Ejecuta tareas representativas sin el skill y registra los fallos concretos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Escribe el procedimiento completo y usa su primer resultado como referencia.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Cuenta cuántas solicitudes activan el skill antes de revisar sus respuestas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> Los §6.1 y §6.2 indican que la línea base sale de observar tareas sin el skill y medir sus fallos. La primera ejecución con el procedimiento ya incorpora el cambio y contar activaciones mide otra propiedad.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Al comparar resultados, un skill ficticio corrige las omisiones que motivaron su creación, pero hace fallar fichas que antes se revisaban bien. ¿Qué corresponde hacer según el ciclo de diseño?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Aceptar el ajuste si sube la tasa global y registrar los fallos nuevos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Ajustar las instrucciones y repetir la comparación con la misma suite.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Retirar de la suite las fichas que ya se revisaban bien sin el skill.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 exige que la tasa suba sin que aparezcan nuevos fallos. Ajustar y repetir con los mismos casos permite comprobar ambas condiciones. Aceptar solo por la tasa global o retirar fichas oculta la regresión.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. El skill ficticio debe revisar fichas de iniciativas. ¿Qué par incluirías en la batería como un caso que debe activarlo y otro que debe quedar fuera, en ese orden?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>«Revisa esta ficha» y «¿Qué le falta a la ficha antes del comité?».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>«Arma las láminas del comité» y «Revisa la ficha antes del comité».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>«¿Está completa la ficha?» y «Redacta el correo para pedir la ficha».</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.3, tabla 8, distingue comprobar la completitud de una ficha, que activa el skill, de redactar un correo para pedirla, que queda fuera. Las dos solicitudes de revisión activan el skill y el par de láminas y revisión está en orden inverso.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Auditar un skill</h2>
@@ -733,6 +1129,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un skill de terceros que se quiere usar en una práctica bancaria trae un script con una llamada de red sin declarar. Todavía no se conoce el destino. ¿Qué dictamen corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Corregir la descripción y repetir las pruebas de activación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Bloquear la instalación hasta verificar el destino de la llamada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Aceptar con alcance acotado porque los datos de prueba son ficticios.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2, tabla 9, indica bloquear una llamada no declarada hasta verificar el destino. Corregir la descripción aborda la activación y un entorno con datos ficticios deja sin verificar la conexión.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un skill de práctica pasó su revisión inicial, pero depende de un paquete externo que puede cambiar. ¿Qué debe quedar cubierto en la auditoría?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Qué paquete usa y quién controla sus cambios.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Qué solicitudes deben activar el skill en su dominio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Qué archivos puede leer el skill en la carpeta de trabajo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> Los §7.1 y §7.2 señalan que las dependencias pueden cambiar y que corresponde identificar cuáles son y quién controla esos cambios. Las solicitudes examinan activación y los archivos examinan acceso a datos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. La persona que escribió un skill de práctica propone revisarlo y aprobarlo porque conoce el flujo completo. ¿Cómo asignarías esas funciones?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Una persona independiente revisa y la persona autora aprueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>La persona autora revisa y otra persona aprueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Dos personas ajenas a la autoría revisan y aprueban por separado.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> Los §7.2 y §7.3 piden una revisión independiente, que el autor no decida y que se separen revisión y aprobación. Dar a la persona autora cualquiera de esas dos funciones incumple la independencia exigida para esa etapa.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Cursos oficiales de Claude Academy</h2>
@@ -764,6 +1219,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo de capacitación necesita introducir el protocolo que conecta herramientas externas. ¿Qué tema del catálogo descrito en el apunte elegirías?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Introducción a Model Context Protocol.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Introducción a los subagentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Introducción a las evaluaciones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8, tabla 10, identifica un curso introductorio dedicado a Model Context Protocol. Las otras opciones están dedicadas a subagentes y a evaluaciones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Una persona quiere ofrecer una sesión de aprendizaje en español y encuentra títulos traducidos en Claude Academy. ¿Qué puede afirmar basándose en lo que el apunte revisó?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Que el audio de la lección revisada está disponible en español.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Que todas las lecciones del catálogo incluyen transcripción en español.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Que se comprobó el resumen y la transcripción en español de una lección.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 documenta el resumen y la transcripción en español de la única lección abierta. Los títulos traducidos no permiten deducir el idioma del audio ni extender esa constatación a otras lecciones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Para una ficha de capacitación interna, el equipo quiere describir qué acredita la insignia que aparece junto a algunos cursos del catálogo revisado. ¿Qué redacción corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Acredita que se aprobó un examen de certificación ofrecido en el catálogo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Identifica la finalización de un curso que otorga esa insignia.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Acredita la finalización de cualquier curso por tratarse de una oferta gratuita.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 distingue la insignia de finalización de un examen de certificación, que el catálogo revisado no lista. Indica además que hay cursos gratuitos sin insignia, así que la gratuidad no determina si se otorga.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Uso responsable desde esta semana</h2>
@@ -800,7 +1314,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un banco ficticio ensaya un flujo en el que el equipo consulta tickets y, en algunos casos, debe escribir en el servicio de prueba. ¿Cómo configurarías el conector para permitir ambas tareas con el control que pide el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Dejar el conector completo en solo lectura y pedir que el skill prepare el texto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Permitir la escritura automática y registrar cada modificación al terminar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Habilitar la lectura y exigir aprobación para las operaciones de escritura.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9 recomienda habilitar solo lectura o exigir aprobación para escribir. Aquí la escritura es parte del flujo, por lo que solo lectura la impediría. Registrar lo ocurrido después no entrega aprobación previa.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El equipo quiere ensayar una tarea sensible de revisión de comunicaciones antes de aplicarla en trabajo habitual. ¿Qué combinación cumple las pautas sobre datos de prueba y trazabilidad?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Usar datos ficticios y guardar únicamente el resultado de la revisión.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Usar datos ficticios y registrar qué skill se utilizó en la tarea.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Usar datos reales con acceso de solo lectura y registrar qué skill se utilizó.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9 exige datos ficticios en las pruebas y registrar el skill usado en tareas sensibles. Guardar solo el resultado omite la trazabilidad del skill y el permiso de lectura no hace admisible usar datos reales en la prueba.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Tras un piloto, un banco ficticio conserva dos conectores con permisos de escritura. El equipo seguirá consultando uno y dejó de usar el otro. ¿Cómo ajustaría ambos permisos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Dejar en solo lectura el que se sigue usando y desconectar el otro.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Cambiar ambos a solo lectura para facilitar su uso en futuras pruebas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Exigir aprobación para escribir en ambos y conservar las conexiones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9 recomienda limitar los permisos según el uso y desconectar los conectores que ya no se ocupan. Pasar ambos a solo lectura o exigir aprobación de escritura en ambos deja activo un acceso que el equipo ya no necesita.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1158,7 +1733,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>
       <a href="semana-07.html"><small>Semana 7</small>Codex, Antigravity y Claude Code</a>

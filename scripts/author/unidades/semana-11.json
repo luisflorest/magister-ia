@@ -1,0 +1,320 @@
+{
+  "semana": "11",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Para practicar un flujo de solicitudes bancarias, el equipo tiene a mano una planilla de clientes con los nombres ocultos. ¿Cómo prepararía el ejercicio según el apunte?",
+          "opciones": [
+            "Usar esa planilla en un computador personal con una cuenta de prueba.",
+            "Crear datos ficticios y usar una cuenta de prueba en un computador personal.",
+            "Crear datos ficticios y usar el equipo del banco con una cuenta de prueba."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1, «Antes de empezar», pide combinar datos ficticios, cuentas de prueba y equipo personal. Ocultar nombres conserva el origen real de los datos. Cambiar los datos y la cuenta deja pendiente la restricción sobre el equipo del banco."
+        },
+        {
+          "enunciado": "Un flujo de práctica llega al destino cuando todo sale bien. Quieres ensayar qué mecanismo corresponde a cada falla antes de completar el diseño. ¿Qué ejercicio usarías?",
+          "opciones": [
+            "El Configurador de webhook, para comprobar cómo queda la entrada del flujo.",
+            "El Lector de ítems y expresiones, para comprobar cómo se leen los datos.",
+            "El Diseñador de manejo de errores, para asociar cada falla con su mecanismo."
+          ],
+          "correcta": 2,
+          "explicacion": "La tabla 1 del §1 asigna al Diseñador la práctica de elegir un mecanismo por falla. El Configurador comprueba la URL y la autenticación, y el Lector comprueba la lectura de ítems."
+        },
+        {
+          "enunciado": "El equipo tiene una captura del flujo y la lista de riesgos completa. ¿Qué demostración comprueba el objetivo de construir el flujo de extremo a extremo?",
+          "opciones": [
+            "Recibir un aviso autenticado, validarlo, escribir o avisar y mostrar una falla controlada.",
+            "Inspeccionar la entrada y la salida de un nodo y explicar qué valor extrae su expresión.",
+            "Revisar la URL y la autenticación en el configurador y guardar el resultado del ejercicio."
+          ],
+          "correcta": 0,
+          "explicacion": "La tabla 1 del §1 pide que el entregable reciba un aviso autenticado, valide, escriba o avise y falle de forma controlada. Leer un nodo comprueba la comprensión de los ítems. Revisar el configurador comprueba la entrada del flujo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Una persona quiere practicar con datos ficticios y prefiere delegar el mantenimiento de la instalación. ¿Qué opción del apunte encaja con esa decisión?",
+          "opciones": [
+            "Instalar Community en su equipo, porque la edición gratuita incluye mantenimiento administrado.",
+            "Registrar Community en su equipo, porque el registro transfiere el mantenimiento al proveedor.",
+            "Usar la prueba de n8n Cloud, considerando que los datos pasan por un tercero."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.1, tabla 2, presenta Cloud como un servicio administrado por n8n, donde los datos pasan por un tercero. Community y Community registrada son instalaciones propias. El registro habilita funciones adicionales y el mantenimiento sigue a cargo de quien instala."
+        },
+        {
+          "enunciado": "Un flujo ficticio crece al agregar pasos. Mantiene la misma cantidad de corridas en producción, pero el equipo lo prueba más veces a mano. ¿Qué pasa con el consumo de la cuota de ejecuciones según el apunte?",
+          "opciones": [
+            "Se mantiene, porque cuenta la corrida completa de producción.",
+            "Aumenta por los pasos extra que se ejecutan en producción.",
+            "Aumenta por las corridas manuales adicionales hechas en el editor."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.2 define una ejecución como una corrida completa y señala que solo cuentan las de producción. Agregar pasos mantiene la misma cantidad de corridas y las pruebas manuales quedan fuera de la cuota."
+        },
+        {
+          "enunciado": "Un equipo evalúa actualizar su instalación y ve que cambia el primer número de la versión. ¿Qué precaución se desprende de la explicación sobre versionado?",
+          "opciones": [
+            "Tratar el cambio como un parche y planificar solo la actualización.",
+            "Revisar si hay cambios incompatibles que exijan ajustes en la instalación o el flujo.",
+            "Usar el primer número para deducir cuánto tiempo seguirá recibiendo parches la versión anterior."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.3 explica que el primer número identifica un cambio mayor y puede traer incompatibilidades. Tratarlo como parche pasa por alto ese riesgo. El apunte deja sin verificar cuánto tiempo se mantienen los parches de las ramas antiguas."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Un flujo debe consolidar solicitudes ficticias cada día a una hora fija. El equipo configuró el disparador de horario y el editor guardó el borrador. ¿Qué falta para que corra solo?",
+          "opciones": [
+            "Publicar el flujo con Schedule Trigger.",
+            "Agregar un Manual Trigger y dejar el borrador guardado.",
+            "Pulsar Execute Workflow una vez para habilitar las corridas siguientes."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.1 indica que Schedule Trigger exige guardar y publicar el flujo. Manual Trigger sirve para iniciar una ejecución a mano, y Execute Workflow inicia una prueba manual sin habilitar el horario."
+        },
+        {
+          "enunciado": "En una ejecución, un nodo que escribe en una planilla recibe una lista de ítems de solicitudes ficticias. Si llegan más ítems en la próxima corrida, ¿qué ocurrirá en ese nodo?",
+          "opciones": [
+            "Escribirá una vez, porque la lista llega dentro de una sola ejecución.",
+            "Escribirá solo el primer ítem, porque los demás quedan para otra corrida.",
+            "Hará una escritura por ítem, aunque el diseño del flujo sea el mismo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2 establece que el nodo realiza su operación una vez por ítem. Una ejecución puede contener varias escrituras, y la regla se aplica a toda la lista, más allá del primer ítem."
+        },
+        {
+          "enunciado": "Edit Fields recibe directamente el ítem de Webhook. El emisor envió el campo monto en el cuerpo del aviso ficticio. ¿Qué expresión lee ese valor?",
+          "opciones": [
+            "{{ $json.monto }}",
+            "{{ $json.body.monto }}",
+            "{{ $json.headers.monto }}"
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.2, tabla 5, muestra que Webhook coloca el cuerpo bajo body, por lo que el monto está en $json.body.monto. La primera ruta lo busca en la raíz y la tercera en los encabezados."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "En un ejercicio local, el emisor ficticio sigue llamando a la URL de prueba después de publicar el flujo. Cuando el editor deja de escuchar, desaparecen los avisos. ¿Cómo se retoma la comprobación con el flujo publicado?",
+          "opciones": [
+            "Mantener la URL de prueba en el emisor y buscar las llamadas en Executions.",
+            "Apuntar el emisor a la URL de producción y verificar las corridas en Executions.",
+            "Apuntar el emisor a la URL de producción y esperar los datos en el editor."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1, tabla 7, distingue la escucha temporal de prueba en el editor de la URL registrada al publicar. Mantener la primera dirección reproduce el problema. Los datos de las corridas de producción se revisan en Executions."
+        },
+        {
+          "enunciado": "El emisor ficticio puede enviar un encabezado con un valor secreto. ¿Qué configuración hace que el Webhook exija ese valor al recibir el aviso?",
+          "opciones": [
+            "Elegir autenticación Header y exigir el encabezado acordado.",
+            "Configurar Allowed Origins con el origen del emisor.",
+            "Usar una ruta generada al azar y una lista de IP permitidas vacía."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.2 indica que Header exige un encabezado con un valor secreto. Allowed Origins regula qué orígenes permite el navegador. Una ruta aleatoria tampoco exige el secreto y una lista de IP vacía deja pasar a todas."
+        },
+        {
+          "enunciado": "Un emisor ficticio solo espera confirmación de recepción y puede reenviar el aviso si tarda. La planilla que recibe las solicitudes es lenta. ¿Qué diseño atiende la espera y evita filas duplicadas?",
+          "opciones": [
+            "Responder al final de la escritura y guardar el identificador del evento.",
+            "Responder de inmediato y escribir una fila por cada aviso que llegue.",
+            "Responder de inmediato y omitir eventos cuyo identificador ya se procesó."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.3 combina respuesta inmediata con registro del identificador para omitir duplicados. Guardar el identificador ayuda frente al reenvío, pero responder al final mantiene la espera. Confirmar rápido y escribir cada aviso deja sin controlar los duplicados."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "Un flujo de prueba solo debe agregar filas a una planilla de solicitudes ficticias. ¿Qué credencial aplica el principio de mínimo privilegio?",
+          "opciones": [
+            "Una credencial de prueba que permite administrar toda la planilla.",
+            "Una credencial de escritura reutilizada para varios servicios de prueba.",
+            "Una credencial de prueba limitada a escribir en esa planilla."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.3 pide una credencial por servicio y propósito, con los permisos justos. Administrar la planilla concede más acceso del necesario y reutilizarla en varios servicios mezcla autorizaciones que deben quedar separadas."
+        },
+        {
+          "enunciado": "Quien practica con n8n local quiere recuperar sus credenciales si pierde el equipo. ¿Qué respaldo permite recuperar tanto los registros como la capacidad de descifrarlos?",
+          "opciones": [
+            "Guardar en privado una copia de la base y generar otra clave al restaurarla.",
+            "Guardar la base y la clave de cifrado en un respaldo privado fuera del equipo.",
+            "Guardar en privado el JSON exportado del flujo como respaldo de las credenciales."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.2 explica que la clave original permite descifrar las credenciales de la base y recomienda un respaldo privado. Una clave nueva deja las credenciales existentes sin descifrar. Un JSON de flujo tampoco sustituye el respaldo porque, según el §5.3, contiene referencias a las credenciales."
+        },
+        {
+          "enunciado": "Antes de compartir un flujo de práctica, encuentras en el JSON un encabezado Authorization que quedó escrito directamente en un nodo HTTP Request importado. ¿Cómo corriges el archivo?",
+          "opciones": [
+            "Retirar el token del nodo, revocarlo y volver a exportar el flujo limpio.",
+            "Cambiar el nombre y el identificador de la credencial y conservar el encabezado.",
+            "Quitar las referencias a credenciales del JSON y conservar el encabezado del nodo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.3 advierte que el encabezado escrito en el nodo sí viaja en el JSON. Retirarlo y revocarlo trata el secreto en origen. Renombrar o eliminar las referencias a credenciales deja intacto el valor del encabezado."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "El flujo recibe una solicitud ficticia sin monto y, en otra corrida, el destino queda temporalmente indisponible. ¿Cómo tratarías cada falla?",
+          "opciones": [
+            "Desviar la solicitud incompleta al validar y reintentar la llamada al destino.",
+            "Reintentar la solicitud incompleta y desviar el ítem cuando el destino quede indisponible.",
+            "Provocar un fallo inmediato en ambos casos al detectar la primera incidencia."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §§6.1 y 6.3 distinguen los errores del contenido de las fallas transitorias. Validar permite desviar una solicitud incompleta, que seguirá incompleta si se reintenta. Una caída pasajera justifica reintentar el destino, opción que se pierde al fallar de inmediato."
+        },
+        {
+          "enunciado": "Se publicó y vinculó un flujo que empieza con Error Trigger. El flujo vigilado falla durante una corrida manual en el editor y el aviso no llega. ¿Qué prueba permite comprobar el aviso?",
+          "opciones": [
+            "Repetir la falla manual tras activar el guardado de ejecuciones fallidas.",
+            "Provocar la falla en una ejecución automática de producción.",
+            "Ejecutar a mano el flujo de errores después de revisar el fallo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 indica que Error Trigger responde a fallas automáticas de producción. Guardar una ejecución manual fallida permite revisarla, pero no cambia su modo. Ejecutar a mano el flujo de errores tampoco comprueba que se active ante una falla del flujo vigilado."
+        },
+        {
+          "enunciado": "Se agotaron los intentos de escritura y sigue incierto si el destino guardó una solicitud ficticia. ¿Qué acción corresponde antes de volver a escribir?",
+          "opciones": [
+            "Reenviar la solicitud con un identificador nuevo y verificar el resultado después.",
+            "Cerrar el caso como fallido usando el último error como evidencia del resultado.",
+            "Dejar el caso para revisión humana con el identificador, el último error y lo verificado en destino."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3 pide revisión humana cuando se agotan los intentos o queda incierta la escritura. Con la evidencia, la persona responsable puede corregir, reanudar con el mismo identificador o cerrar. Reenviar con otro identificador dificulta detectar duplicados y el último error por sí solo deja sin aclarar qué quedó guardado."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un aviso confirma que la versión instalada está afectada y recomienda restringir los formularios y webhooks públicos mientras se aplica la corrección. ¿Qué plan sigue esa distinción?",
+          "opciones": [
+            "Restringir los endpoints públicos y cerrar la revisión de la versión instalada.",
+            "Restringir los endpoints públicos temporalmente e instalar la versión corregida.",
+            "Programar la actualización y mantener los endpoints públicos disponibles durante la espera."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.1 distingue actualizar a una versión corregida de restringir o desactivar endpoints públicos como mitigación temporal. Cerrar con la restricción deja pendiente la corrección. Mantener los endpoints disponibles conserva la exposición mientras llega la actualización."
+        },
+        {
+          "enunciado": "En un diseño para producción, el flujo necesita ejecutar código y el equipo quiere aislar ese código del proceso de n8n. ¿Qué medida propone la guía citada en el apunte?",
+          "opciones": [
+            "Usar task runners internos y agregar TLS en el proxy inverso.",
+            "Exigir autenticación en el webhook y ejecutar el código dentro de n8n.",
+            "Usar task runners externos con un usuario sin privilegios."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.2 recomienda task runners externos y sin privilegios para aislar la ejecución de código en producción. TLS protege la conexión y autenticar el webhook controla quién puede llamar. Ninguno de esos controles aísla el código que se ejecuta dentro de n8n."
+        },
+        {
+          "enunciado": "Un ejercicio local ya escribió sus resultados en la planilla. El equipo quiere reducir lo que queda guardado en el historial de n8n. ¿Qué revisaría?",
+          "opciones": [
+            "Qué ejecuciones se guardan y cuándo se podan sus datos.",
+            "La retención de la planilla, suponiendo que también se aplica al historial.",
+            "La telemetría, suponiendo que desactivarla borra las entradas y salidas locales."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.3 explica que la entrada y la salida de los nodos quedan en la base local según los ajustes de guardado y poda. La retención de la planilla corresponde a otro destino y la telemetría del §7.2 controla el envío de eventos, no la conservación del historial."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "En el entregable, llega una solicitud ficticia pendiente con un monto exactamente igual al umbral. ¿Qué debería hacer el nodo If?",
+          "opciones": [
+            "Enviar el aviso a la rama falsa por no superar estrictamente el umbral.",
+            "Enviar el aviso a la salida de error por estar en el límite.",
+            "Dejar pasar el aviso a la rama que escribe o avisa."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.2 define la condición de monto como mayor o igual al umbral y exige estado pendiente. El valor exacto cumple el filtro, por lo que registrarlo en la rama falsa o tratarlo como error descartaría un caso válido."
+        },
+        {
+          "enunciado": "El flujo de práctica ya escribe una solicitud válida en el destino. ¿Qué conjunto adicional de pruebas cubre ambas condiciones del filtro y comprueba el manejo de fallas?",
+          "opciones": [
+            "Un aviso sobre el umbral con otro estado, uno pendiente bajo el umbral y una falla deliberada.",
+            "Varios avisos pendientes sobre el umbral y una falla deliberada en el destino.",
+            "Un aviso que incumple ambas condiciones y más avisos que pasan el filtro."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.2 pide un caso válido, uno con estado distinto, uno bajo el umbral y una prueba deliberadamente fallida. Mantener la otra condición válida en cada descarte permite probar los criterios por separado. Repetir casos válidos deja sin probar los descartes y el aviso que incumple ambos criterios no comprueba el manejo de fallas."
+        },
+        {
+          "enunciado": "Vas a guardar la evidencia del flujo de práctica. ¿Qué paquete corresponde a la revisión de riesgos del apunte?",
+          "opciones": [
+            "Capturas de ambos flujos, ejecuciones y aviso, JSON limpio y lista con la URL de producción.",
+            "Capturas de ambos flujos, éxito, fallo y aviso, JSON limpio y lista con fecha y versión.",
+            "Captura del flujo y de un éxito, JSON con el encabezado de prueba y lista con fecha y versión."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.3 pide capturas del flujo principal, del flujo de errores y de su aviso, evidencia de una ejecución exitosa y una fallida, exportación limpia y lista con fecha y versión. Incluir la URL de producción incumple la revisión. Conservar el encabezado y mostrar solo un éxito también deja fuera requisitos de seguridad y prueba."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Un proveedor de nube ofrece un informe de seguridad para evaluar un flujo bancario ficticio. ¿Qué debe confirmar el equipo antes de elevar la propuesta al comité?",
+          "opciones": [
+            "Dónde se procesan los datos, cuánto tiempo se guardan y cómo se regula el encargo en el contrato.",
+            "La vigencia del informe y el plan disponible, dando por cubiertas las condiciones del encargo.",
+            "Quién atiende los incidentes, dejando la ubicación y la retención para después de contratar."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §§9.1 y 9.2 dejan el contrato, el país de procesamiento y la retención como asuntos que hay que confirmar. Un informe de seguridad por sí solo no confirma las condiciones del encargo. Identificar a quien atiende incidentes tampoco aclara dónde ni por cuánto tiempo se tratan los datos."
+        },
+        {
+          "enunciado": "La persona responsable de un flujo ficticio se cambia de área. El flujo sigue corriendo y usa una credencial de servicio. ¿Qué información de la ficha permite gestionar el reemplazo y un eventual apagado?",
+          "opciones": [
+            "Propósito del flujo, versión instalada y evidencia de la última ejecución exitosa.",
+            "Canal de aviso, URL de producción y ubicación del archivo exportado.",
+            "Responsable y reemplazo, quién revoca la credencial y plan de apagado."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.3, tabla 18, pide identificar al responsable y su reemplazo, quién revoca las credenciales y el plan de apagado. El propósito y la versión ayudan a entender el flujo, pero no asignan esas acciones. La URL de producción se guarda fuera de la ficha y el canal de aviso no sustituye al responsable."
+        },
+        {
+          "enunciado": "Un equipo quiere presentar su prototipo con datos ficticios como candidato a operar en un servidor de un banco ficticio con datos de clientes. ¿Qué le corresponde hacer a quien gestiona la iniciativa?",
+          "opciones": [
+            "Aprobar el paso si las pruebas funcionan y escalar a seguridad solo cuando haya una falla.",
+            "Presentar el diseño, las pruebas y las decisiones pendientes a tecnología, seguridad y cumplimiento.",
+            "Pedir la aprobación solo a tecnología porque la instalación quedaría en la infraestructura del banco."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.3 asigna a quien gestiona la preparación del diseño, las pruebas y las decisiones previas, y reserva la decisión a quienes gobiernan tecnología, seguridad y cumplimiento. Una prueba exitosa no concede esa autoridad, y alojar dentro del banco tampoco resuelve por sí solo las obligaciones de seguridad y cumplimiento."
+        }
+      ]
+    }
+  ]
+}

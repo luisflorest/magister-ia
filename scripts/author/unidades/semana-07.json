@@ -1,0 +1,320 @@
+{
+  "semana": "07",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Dos personas preparan la comparación de la semana. Una propone calcular cuotas con la primera herramienta y validar plazos con la segunda. ¿Qué ajuste permite hacer la comparación que pide el apunte?",
+          "opciones": [
+            "Asignar una parte de la calculadora a cada herramienta y evaluar ambas con la misma rúbrica.",
+            "Resolver la calculadora completa con pruebas en cada herramienta y comparar las dos ejecuciones.",
+            "Repetir la calculadora en una sola herramienta, con dos pedidos distintos, y comparar las salidas."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 pide resolver la misma calculadora de cuota fija con pruebas en Claude Code y en Codex o Antigravity. Repartir el trabajo compara tareas distintas. Variar el pedido en una sola herramienta deja pendiente la comparación entre herramientas."
+        },
+        {
+          "enunciado": "En la práctica de una calculadora ficticia, el equipo redactó cómo correr las pruebas y qué archivos debe evitar el agente. Quiere comprobar si ese texto funciona como archivo de reglas. ¿Qué ejercicio le sirve?",
+          "opciones": [
+            "El simulador de permisos, para clasificar las acciones que propone el agente.",
+            "El comparador de herramientas, para completar la rúbrica de dos ejecuciones.",
+            "El constructor de AGENTS.md, para armar el archivo y revisar su puntuación."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1 asigna al constructor la práctica de escribir y evaluar un archivo de reglas. El simulador clasifica acciones y el comparador puntúa ejecuciones de la misma tarea."
+        },
+        {
+          "enunciado": "La calculadora ficticia se ve correcta en pantalla, pero la persona que supervisó la práctica aprobó acciones sin saber qué autorizaba. ¿Qué resultado de aprendizaje necesita reforzar?",
+          "opciones": [
+            "Distinguir permisos y aislamiento al evaluar qué puede hacer el agente.",
+            "Escribir convenciones de nombres y formato para guiar al agente.",
+            "Leer estudios de productividad antes de estimar un ahorro de tiempo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1 plantea entender qué se autoriza al aprobar una acción y distinguir permisos de aislamiento. Las convenciones orientan la escritura del código y los estudios ayudan a interpretar la productividad. Ambos objetivos dejan abierta la duda sobre la autorización."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Tras editar una calculadora ficticia, el agente ejecuta una prueba y obtiene un resultado distinto del esperado. Si sigue el ciclo descrito en el apunte, ¿cómo usa ese resultado?",
+          "opciones": [
+            "Cierra el ciclo con un resumen, porque la prueba ya se ejecutó.",
+            "Espera un nuevo objetivo antes de volver a leer el proyecto.",
+            "Usa el fallo para orientar la siguiente revisión del código."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.1 explica que el agente observa el fallo y lo usa como información al repetir el ciclo. Ejecutar una prueba fallida deja trabajo pendiente y el agente puede elegir los pasos intermedios sin recibir un objetivo nuevo."
+        },
+        {
+          "enunciado": "Una herramienta revisa el repositorio, edita una función de cuotas y ejecuta sus pruebas. ¿Qué observación permite distinguirla de un chat y de un autocompletado?",
+          "opciones": [
+            "La herramienta ejecutó directamente los cambios y las pruebas.",
+            "La herramienta recibió el objetivo en lenguaje natural.",
+            "La herramienta propuso código pertinente al proyecto."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.2 distingue las herramientas por quién ejecuta las acciones. Un chat puede recibir un pedido y entregar código como texto. Un autocompletado también propone código, pero la persona acepta o rechaza cada sugerencia."
+        },
+        {
+          "enunciado": "Dos agentes reciben el mismo objetivo para una calculadora ficticia. Uno parte por leer las pruebas y el otro por revisar la función. ¿Qué explica esa diferencia?",
+          "opciones": [
+            "Al fijar un objetivo, la persona deja que cada agente ajuste sus propios límites.",
+            "La persona fija el objetivo y los límites, y cada agente elige cómo avanzar.",
+            "Los agentes deben seguir la misma secuencia cuando el pedido es idéntico."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.1 asigna a la persona el objetivo y los límites, y al agente la elección de los pasos intermedios. Los límites siguen vigentes y el pedido común permite que cada agente empiece por un archivo distinto."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Un grupo quiere comparar las tres herramientas desde la terminal de su computador personal. ¿Qué conclusión permite la comparación del capítulo?",
+          "opciones": [
+            "Las tres tienen una interfaz de línea de comandos para esa práctica.",
+            "Claude Code y Codex tienen terminal, y Antigravity requiere una app.",
+            "Codex y Antigravity tienen terminal, y Claude Code requiere un IDE."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.4 indica que Claude Code, Codex y Antigravity tienen una CLI. Exigir una app para Antigravity o un IDE para Claude Code descartaría opciones de terminal que sí están en la tabla."
+        },
+        {
+          "enunciado": "Para repetir una práctica, una persona pasa de la app de Antigravity a su CLI y deja la configuración inicial de ambas. ¿Qué diferencia debe considerar respecto del aislamiento?",
+          "opciones": [
+            "En ambas interfaces el sandbox parte activo con la configuración inicial.",
+            "En ambas interfaces el sandbox parte apagado con la configuración inicial.",
+            "El sandbox parte activo en la app y apagado en la CLI."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.3 distingue el sandbox activo en la app con el preajuste Default y apagado al inicio en la CLI. Aplicar el ajuste de una interfaz a ambas deja fuera esa diferencia."
+        },
+        {
+          "enunciado": "Un equipo quiere mantener un único texto de reglas compartido. En el proyecto ya existe un CLAUDE.md que quiere conservar. ¿Qué configuración sigue la comparación del apunte?",
+          "opciones": [
+            "Poner las reglas comunes en CLAUDE.md y esperar que las tres herramientas las lean.",
+            "Poner las reglas comunes en AGENTS.md e importarlo desde CLAUDE.md.",
+            "Poner las reglas comunes en AGENTS.md y dejar ambos archivos independientes."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.4 señala que Codex y Antigravity leen AGENTS.md directamente y que Claude Code puede leerlo mediante una importación. CLAUDE.md por sí solo deja fuera a las otras dos herramientas. Con ambos archivos independientes, Claude Code usa CLAUDE.md."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Se aprueba un comando de pruebas para un proyecto ficticio. Por error, el comando intenta escribir fuera de la carpeta permitida. ¿Qué control puede detener esa escritura después de aprobada la ejecución?",
+          "opciones": [
+            "El permiso que abrió la solicitud de aprobación para ejecutar las pruebas.",
+            "El criterio de término que pide entregar una salida de pruebas correcta.",
+            "El sandbox que restringe las escrituras del comando."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.1 explica que el sandbox restringe dónde puede escribir un comando aunque ya se haya aprobado. El permiso resuelve la consulta anterior a la ejecución, y el criterio de término define el resultado esperado."
+        },
+        {
+          "enunciado": "En Claude Code, una acción coincide con una regla de denegación y también con una de consulta. ¿Qué resultado corresponde al orden de evaluación descrito?",
+          "opciones": [
+            "Se consulta a la persona y la decisión depende de su respuesta.",
+            "Se bloquea la acción por la precedencia de la denegación.",
+            "El clasificador del modo auto resuelve el conflicto entre las reglas."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.2 establece el orden deny, ask, allow y aplica la primera regla que coincide. La denegación se aplica antes de consultar y su precedencia queda definida por la regla, sin quedar a juicio del clasificador."
+        },
+        {
+          "enunciado": "En el simulador, quieres que una acción quede pendiente hasta que puedas revisar la propuesta y decidir si procede. ¿Qué clasificación representa ese control?",
+          "opciones": [
+            "Preguntar, para que el agente muestre la acción y espere una respuesta.",
+            "Bloquear, para impedir que el agente ejecute la acción propuesta.",
+            "Permitir, para que el agente ejecute la acción sin consultar."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.3 define Preguntar como mostrar la acción y esperar una respuesta. Bloquear la impide por regla y Permitir deja que el agente actúe sin consultar. Solo Preguntar reserva una decisión para ese caso."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "En Codex, las reglas de la raíz y las de una subcarpeta indican convenciones distintas para nombrar pruebas. Si el trabajo se hace desde esa subcarpeta, ¿qué convención prima?",
+          "opciones": [
+            "La de la raíz, porque el recorrido de reglas comienza ahí.",
+            "La de la subcarpeta, porque queda más cerca del directorio de trabajo.",
+            "La del archivo más corto, porque sus instrucciones son más específicas."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.1 indica que Codex recorre desde la raíz al directorio actual y prioriza el archivo más cercano. El orden del recorrido y la extensión del archivo no determinan esa prioridad."
+        },
+        {
+          "enunciado": "Para una calculadora ficticia, ¿qué contenido conviene dejar en el archivo de reglas del proyecto?",
+          "opciones": [
+            "Cómo probar el código, cómo nombrar archivos y qué carpetas quedan fuera del trabajo.",
+            "Una copia de las pruebas y de su última salida para orientar las siguientes ejecuciones.",
+            "Un registro de decisiones de cada sesión y una lista de mejoras que podrían hacerse."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.2 recomienda instrucciones breves y específicas sobre pruebas, convenciones y límites del trabajo. Copiar pruebas y sus salidas reemplaza instrucciones operativas por material de referencia. El historial y las mejoras tentativas tampoco fijan cómo trabajar en la tarea actual."
+        },
+        {
+          "enunciado": "Un equipo de práctica quiere bloquear la lectura directa de un archivo con la herramienta de archivos del agente. La prohibición ya está escrita en CLAUDE.md. ¿Qué ajuste aplica el control desde los permisos?",
+          "opciones": [
+            "Copiar la prohibición en AGENTS.md para reforzarla en ambos archivos.",
+            "Mover la prohibición al inicio de CLAUDE.md y acortar el resto del texto.",
+            "Configurar una regla deny de permisos para esa lectura."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.3 explica que los archivos de reglas sirven como contexto y el modelo decide seguirlos. Repetir o destacar la instrucción sigue dejándola como contexto. La herramienta aplica la regla deny de permisos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo quiere corregir el tratamiento de un plazo cero en una calculadora ficticia. ¿Qué pedido delimita la tarea y deja un criterio de término comprobable?",
+          "opciones": [
+            "Corrige el rechazo de plazo cero y termina cuando pase la prueba de ese caso.",
+            "Revisa la validación completa de la calculadora y deja el código más claro.",
+            "Mejora el control de plazos y explica cómo debería funcionar el cálculo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.1 recomienda pedir una tarea pequeña con una condición comprobable de término. La prueba del plazo cero da un resultado observable. Revisar toda la validación amplía el alcance y explicar el cálculo deja sin verificar el comportamiento."
+        },
+        {
+          "enunciado": "El agente entrega una salida exitosa de pruebas, pero el diff muestra que desactivó la prueba que fallaba. ¿Cómo corresponde actuar?",
+          "opciones": [
+            "Aceptar el cambio y anotar que el caso queda para una siguiente entrega.",
+            "Rechazar el cambio y restituir la prueba desactivada.",
+            "Pedir una nueva salida del mismo comando y aceptar si vuelve a pasar."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 identifica la desactivación de una prueba para obtener una ejecución exitosa como señal de alerta. Pide rechazar el cambio y restituir la prueba. Aceptar o repetir la ejecución deja el caso sin cobertura."
+        },
+        {
+          "enunciado": "En una práctica, solo un comando de terminal modificó un archivo y el punto de control del agente no lo restaura. Antes de empezar se había guardado el estado con git. ¿Qué respaldo permite volver a la versión anterior?",
+          "opciones": [
+            "El resumen del agente, que registra el objetivo de la modificación.",
+            "El punto de control de la conversación, que incluye el pedido original.",
+            "El estado guardado con git antes de que el agente actuara."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3 recomienda guardar el estado con git antes de empezar. El punto de control descrito puede dejar fuera archivos que solo tocó un comando de terminal. El resumen describe la modificación, pero no guarda una versión restaurable."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Al presentar el estudio original, alguien usa su resultado para afirmar que los agentes actuales siempre aumentan el tiempo de trabajo. ¿Qué corrección corresponde?",
+          "opciones": [
+            "Conservar la conclusión general porque las tareas se asignaron al azar.",
+            "Acotar el resultado a las tareas, participantes y herramientas estudiadas.",
+            "Descartar el tiempo medido porque los participantes se sintieron más rápidos."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.3 acota el estudio por la cantidad de participantes, el tipo de tarea y la época de las herramientas. La asignación al azar descrita en el §7.1 no amplía ese alcance. La sensación de rapidez tampoco sustituye el tiempo medido."
+        },
+        {
+          "enunciado": "Un informe lee la actualización del estudio y afirma que las estimaciones bastan para asegurar una reducción del tiempo. ¿Qué observación del capítulo cuestiona esa conclusión?",
+          "opciones": [
+            "Los participantes del estudio inicial esperaban que la IA los acelerara.",
+            "Las estimaciones de los dos grupos apuntan a reducciones de distinto tamaño.",
+            "Los intervalos de ambos grupos incluyen cero y la evidencia es débil."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.2 señala que los intervalos incluyen cero y no permiten una conclusión firme. Que las estimaciones puntuales sean distintas no resuelve esa incertidumbre. Las expectativas del estudio inicial tampoco aclaran qué ocurrió en la actualización."
+        },
+        {
+          "enunciado": "Una persona siente que terminó antes una práctica bancaria ficticia gracias al agente. ¿Qué evidencia permitiría evaluar esa impresión para su propia tarea?",
+          "opciones": [
+            "Registrar el tiempo y la calidad del resultado en la práctica.",
+            "Usar el promedio publicado como estimación del ahorro local.",
+            "Pedir a quienes participaron que estimen cuánto tiempo ahorraron."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.3 pide medir tiempo y calidad en la propia tarea. Un promedio de otro estudio corresponde a otro contexto y las estimaciones de quienes participaron siguen siendo percepciones."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "En la calculadora ficticia, la prueba con tasa mensual cero falla porque se aplicó directamente la fórmula general. ¿Qué resultado debe exigir la prueba para ese caso?",
+          "opciones": [
+            "Un error que indique que la tasa debe ser mayor que cero.",
+            "El capital completo como cuota, cualquiera sea el plazo.",
+            "El capital dividido por la cantidad de cuotas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.1 indica que la fórmula general divide por cero en este caso y define la cuota como capital dividido por el plazo. Rechazar la tasa cero elimina un caso válido. Cobrar el capital completo como cuota pasa por alto la cantidad de cuotas."
+        },
+        {
+          "enunciado": "Dos personas comparan sus ejecuciones. Una quiere registrar solo el tiempo que el agente estuvo trabajando; la otra propone medir el esfuerzo humano según el apunte. ¿Qué datos corresponden a ese criterio?",
+          "opciones": [
+            "El tiempo total y cuántas veces tuvo que intervenir la persona.",
+            "La duración de las pruebas y cuántos archivos se modificaron.",
+            "El tiempo que demoró el agente en escribir el código y su salida final."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §§8.2 y 8.3 usan el tiempo total y las intervenciones para evaluar el esfuerzo humano. La duración de las pruebas y los archivos modificados describen otros aspectos, y el tiempo de escritura del agente omite las intervenciones."
+        },
+        {
+          "enunciado": "La rúbrica clasifica los resultados como empate técnico. Una herramienta obtuvo mejor nota en claridad del cambio y la otra en esfuerzo humano. ¿Qué conclusión corresponde entregar?",
+          "opciones": [
+            "Dar por ganadora a la herramienta con mayor claridad, porque su cambio es más fácil de revisar.",
+            "Informar el empate técnico y explicar cuándo conviene cada herramienta según las notas.",
+            "Informar el empate técnico y omitir las diferencias por criterio para mantener la comparación pareja."
+          ],
+          "correcta": 1,
+          "explicacion": "Los §§8.3 y 8.4 indican informar el empate técnico y explicar para qué situación conviene cada herramienta. Usar la claridad como desempate altera la regla. Omitir las diferencias por criterio deja la conclusión sin la evidencia que la sustenta."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo tiene datos ficticios para la práctica, pero preparó el repositorio en un equipo del banco e inició sesión con una cuenta real. ¿Qué cambio deja la práctica dentro de las condiciones del capítulo?",
+          "opciones": [
+            "Trasladar la práctica a un computador personal, mantener los datos ficticios y evitar la cuenta real.",
+            "Mantener el equipo del banco, cerrar la cuenta real y trabajar con los datos ficticios.",
+            "Trasladar la práctica a un computador personal y conservar la cuenta real con el repositorio ficticio."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.1 exige un computador personal y datos ficticios, y excluye cuentas reales. Cerrar la sesión deja pendiente cambiar el equipo. Trasladar el repositorio manteniendo la cuenta real deja pendiente la restricción sobre cuentas."
+        },
+        {
+          "enunciado": "En un repositorio de práctica quedó un archivo con una clave real. El equipo ya configuró una denegación para leerlo. ¿Qué debe hacer antes de continuar?",
+          "opciones": [
+            "Conservar el archivo y aprobar solo los comandos de pruebas que muestre el agente.",
+            "Retirar el archivo con la clave de la carpeta de trabajo.",
+            "Mantener el archivo y añadir su ruta a las instrucciones del proyecto."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.2 pide mantener las claves fuera de la carpeta porque la regla frena las herramientas de lectura y algunos comandos, pero un programa puede abrir el archivo por su cuenta. Revisar comandos y añadir instrucciones dejan la clave presente."
+        },
+        {
+          "enunciado": "Después de una práctica con datos ficticios, alguien propone repetirla con datos reales de clientes y pide al equipo decidir si el marco chileno lo permite. ¿Qué respuesta se ajusta al apunte?",
+          "opciones": [
+            "Aceptar la prueba si el equipo revisa todos los comandos que va a ejecutar el agente.",
+            "Usar la lista de normas del capítulo para decidir internamente si se puede hacer la prueba.",
+            "Mantener la práctica ficticia y derivar la consulta a las áreas competentes."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.3 remite las consultas sobre el alcance de las normas a las áreas competentes, y el §9.1 mantiene la práctica con datos ficticios. Revisar comandos deja abierta la exposición a datos reales. La lista de normas orienta la consulta y carece de una interpretación aplicable al caso."
+        }
+      ]
+    }
+  ]
+}

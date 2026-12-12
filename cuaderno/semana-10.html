@@ -29,6 +29,7 @@
   <script src="labs/s10-json.js" defer></script>
   <script src="labs/s10-escenario.js" defer></script>
   <script src="labs/pyodide-lab.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="10" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -113,6 +114,47 @@
       <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. APIs: cómo conversan los sistemas</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Webhooks: que el sistema avise</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. JSON: el formato de los datos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Make: el primer escenario</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Errores, reintentos y límites</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Seguridad y datos en una automatización</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. El entregable: flujo de punta a punta en Make</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Gobierno para un gestor</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -191,6 +233,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un taller bancario ficticio ya explicaste una respuesta HTTP y localizaste un campo en JSON. ¿Qué evidencia te falta para demostrar que sabes armar el flujo de la semana?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>Un informe que explique los códigos de estado y los campos del aviso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>Una ejecución que reciba un aviso, filtre y escriba o avise.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Una revisión que ordene los riesgos y proponga correcciones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, pide un flujo que reciba un aviso, filtre y escriba o avise. Explicar los códigos y los campos demuestra comprensión del intercambio de datos. Ordenar riesgos y proponer correcciones demuestra capacidad de revisión.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En una práctica, el flujo de un banco ficticio registró dos veces una solicitud. El equipo también detectó un riesgo con los datos de entrada. ¿Qué resultado debería preparar para demostrar que sabe revisar los riesgos del flujo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>Una ejecución exitosa con un aviso completo y su salida.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>Una lectura del JSON que identifica los campos del aviso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>Hallazgos ordenados por gravedad, con una corrección para cada uno.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, pide ordenar los hallazgos por gravedad y proponer su corrección. Una ejecución exitosa evidencia que el flujo puede funcionar. Leer los campos evidencia que puedes interpretar el JSON. En ambos casos queda pendiente la revisión de riesgos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un equipo propone ensayar con datos ficticios y una cuenta de prueba, pero planea ejecutar el flujo en un computador del banco. ¿Qué ajuste permite realizar la práctica?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>Trasladar el ensayo a un computador personal y conservar la cuenta y los datos de prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>Usar la cuenta del banco en el computador personal y conservar los datos ficticios.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>Mantener el equipo del banco y reemplazar la cuenta de prueba por otra nueva.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 exige combinar computador personal, datos ficticios y cuenta de prueba. Usar la cuenta del banco incumple el requisito sobre la cuenta. Crear otra cuenta de prueba deja pendiente el cambio de computador.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. APIs: cómo conversan los sistemas</h2>
@@ -273,6 +374,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Una herramienta consulta el estado de una solicitud a la API de un banco ficticio. ¿Cómo se reparten los papeles en el intercambio HTTP?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>La API envía la petición y la herramienta responde con el estado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>La herramienta envía la respuesta y la API confirma con una petición.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>La herramienta envía la petición y la API devuelve la respuesta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 indica que el cliente inicia el intercambio y el servidor responde. La herramienta actúa como cliente y la API devuelve el resultado. Las otras opciones invierten los papeles o el orden de los mensajes.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Una consulta a una API de prueba devuelve 403. El equipo planea autenticarse otra vez con el mismo acceso. ¿Qué revisión corresponde primero?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>Revisar si las credenciales tienen permiso para consultar el recurso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>Revisar si las credenciales faltan o si dejaron de ser válidas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>Revisar el tiempo de espera indicado por el límite de peticiones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 distingue el 403, que señala falta de permiso, del 401, que indica credenciales ausentes o inválidas. El tiempo de espera puede indicarse cuando un 429 señala demasiadas peticiones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En el diseño de una consulta bancaria ficticia ya se eligió usar un token Bearer. ¿Cómo debería viajar el token?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>En la URL de la consulta, con la conexión cifrada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>En el encabezado Authorization, con la conexión cifrada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>En el encabezado Content-Type, con la conexión cifrada.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.3 indica enviar el token Bearer en Authorization sobre TLS. La URL puede quedar en registros y el §2.1 explica que Content-Type describe el tipo del cuerpo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Webhooks: que el sistema avise</h2>
@@ -329,6 +489,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un banco ficticio quiere procesar cada nueva solicitud al llegar y evitar consultas periódicas vacías. El sistema de origen puede emitir avisos. ¿Qué configuración cumple ambas condiciones?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Usar un webhook que reciba un aviso del origen por cada solicitud.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Acortar el intervalo del sondeo para detectar antes las solicitudes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Consultar al origen en horarios fijos y agrupar las solicitudes encontradas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.1 señala que el webhook inicia el flujo cuando llega el evento. Acortar el sondeo mantiene las consultas vacías y agrupar los resultados en horarios fijos posterga el procesamiento.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El emisor de un aviso ficticio recibe «200 Accepted» de un webhook de Make sin módulo Webhook response. ¿Qué puede confirmar con ese mensaje?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Que el escenario escribió el registro de prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Que el aviso quedó en la cola de Make.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Que el escenario verificó la firma del aviso.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 indica que Make responde «200 Accepted» al encolar el aviso en esa configuración. El mensaje confirma la recepción. Para verificar la escritura o la validación de firma se requiere evidencia adicional.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un servicio de prueba envía avisos firmados a un banco ficticio. Si la dirección receptora se filtra, ¿qué comprobación permite validar el origen y el contenido de un aviso recibido?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Comprobar que la petición llegó a la dirección esperada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Comprobar que el cuerpo se puede leer como JSON.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Comparar la firma recibida con la calculada sobre el mensaje usando el secreto compartido.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.3 explica que la coincidencia de las firmas permite comprobar autenticidad e integridad. La dirección solo identifica dónde llegó el aviso y un cuerpo JSON válido solo confirma que se puede leer en ese formato.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. JSON: el formato de los datos</h2>
@@ -480,6 +699,65 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un aviso ficticio trae {&quot;requiereRevision&quot;:true,&quot;observacion&quot;:null}. ¿Cómo se leen esos dos valores?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>Como dos cadenas de texto, «true» y «null».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>Como un booleano verdadero y un valor nulo explícito.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>Como un booleano verdadero y un campo ausente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1, tabla 4, identifica true como booleano y null como valor nulo explícito. Una cadena va entre comillas dobles y el campo observacion sí está presente.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. El aviso de un banco ficticio trae {&quot;solicitud&quot;:{&quot;estados&quot;:[&quot;recibida&quot;,&quot;pendiente&quot;]}}. Con la notación del apunte, ¿qué ruta obtiene «pendiente»?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>solicitud.estados[1]</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>solicitud.estados[0]</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>solicitud.estados</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.2 separa niveles con puntos e indexa la lista desde cero en esa notación. El índice 1 devuelve el segundo valor, el índice 0 devuelve «recibida» y la ruta sin índice devuelve la lista completa.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un módulo no puede leer el aviso {&quot;estado&quot;:&quot;pendiente&quot;,}. ¿Qué cambio corrige la sintaxis y conserva el nombre y el valor como texto?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Cambiar las comillas dobles por simples y quitar la coma final.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Mantener la coma final y encerrar el objeto entre corchetes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Quitar la coma final y conservar las comillas dobles.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3 exige comillas dobles para los nombres de campo y las cadenas, y pide cerrar sin coma después del último elemento. Usar comillas simples introduce otro error. Agregar corchetes conserva la coma inválida y cambia la estructura.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Make: el primer escenario</h2>
@@ -552,6 +830,65 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En un escenario de prueba, el disparador ya recibió el identificador de una solicitud. El paso siguiente debe encontrar la solicitud en el registro antes de escribir un resultado. ¿Qué tipo de módulo cumple esa tarea?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>Un módulo de acción que escribe el resultado en el destino.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>Un disparador que inicia el flujo al recibir la solicitud.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>Un módulo de búsqueda que encuentra el registro por identificador.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1, tabla 5, asigna a la búsqueda la tarea de encontrar datos por un criterio como el identificador. El disparador inicia la ejecución y la acción descrita escribe el resultado una vez localizado el registro.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Un equipo quiere controlar el inicio de cada ensayo y observar una sola ejecución antes de activar revisiones regulares. ¿Qué modalidad le sirve en esta etapa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Programada, porque ejecuta el escenario según un horario acordado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Bajo demanda, porque permite iniciar el escenario a mano.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Inmediata, porque ejecuta el escenario al llegar un aviso.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2, tabla 6, propone la ejecución bajo demanda para observar una prueba iniciada a mano. La programada depende de un horario y la inmediata, de la llegada del aviso.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un escenario de prueba debe escribir solicitudes con identificador y enviar un aviso cuando falte ese dato. ¿Qué diseño permite dirigir cada solicitud a su destino?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Usar un router y exigir el identificador al escribir, o su ausencia al avisar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Usar un filtro que exija el identificador antes del router y dejar abiertas ambas ramas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Usar el mapeo para asignar el identificador a las dos ramas y dejar ambas sin condiciones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 pide condiciones distintas en las ramas para separar casos completos e incompletos. Un filtro previo que exige el identificador detiene los avisos incompletos antes de que puedan notificarse. El mapeo asigna datos y deja sin resolver la decisión de ruta.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Errores, reintentos y límites</h2>
@@ -598,6 +935,65 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. El destino de prueba dejó de responder por un problema temporal. El equipo quiere guardar el fallo para reintentar y permitir que el resto del flujo siga. ¿Qué configuración cumple el objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Elegir Retry y activar el guardado de ejecuciones incompletas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Elegir Skip y omitir el bundle fallido para seguir con los restantes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Elegir Commit y detener el flujo conservando lo que ya se procesó.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.1 indica que Retry guarda el fallo para reintentar, deja seguir el flujo y requiere activar el guardado de ejecuciones incompletas. Skip continúa omitiendo el bundle fallido y Commit detiene el flujo conservando lo procesado.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Durante una prueba, la API devuelve 429 e incluye Retry-After. ¿Qué debe hacer el flujo antes de volver a consultar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Repetir la consulta de inmediato para comprobar si el límite sigue activo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Renovar la credencial antes de enviar la misma petición.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Respetar la espera indicada en el encabezado.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 indica que 429 señala demasiadas peticiones y que Retry-After establece cuándo volver a intentar. Repetir de inmediato ignora esa espera y renovar la credencial deja sin atender el límite de peticiones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un POST para crear un registro de prueba falló al devolver la respuesta. El flujo no sabe si el destino alcanzó a escribir. ¿Qué revisión evita crear un duplicado al reintentar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Reenviar el POST con el mismo cuerpo para conservar el efecto original.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>Buscar si el registro del evento ya quedó guardado antes de reenviar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Verificar que el aviso siga siendo válido y reenviarlo al mismo destino.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.3 indica que el POST pudo haber escrito antes del fallo de respuesta y pide comprobar si el registro ya existe. Repetir el cuerpo o validar el aviso confirma qué se enviaría, pero deja abierta la posibilidad de duplicar la escritura.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Seguridad y datos en una automatización</h2>
@@ -649,6 +1045,65 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un banco ficticio, una conexión de prueba solo necesita consultar el estado de solicitudes. ¿Qué permiso se ajusta al principio de mínimo privilegio?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Lectura y edición de solicitudes, por si el flujo necesita corregirlas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Lectura de los estados de las solicitudes que procesa el flujo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Lectura de todos los registros de prueba para facilitar el diagnóstico.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.1 indica que cada proceso recibe solo el acceso necesario. Leer los estados requeridos cumple la tarea. La edición amplía las acciones permitidas y la lectura de todos los registros amplía los datos accesibles.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un webhook de prueba recibe el estado y el nombre ficticio de una persona, pero el flujo solo usa el estado. Si el objetivo es que el nombre nunca llegue a la cola de Make, ¿qué cambio corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Quitar el nombre en origen y enviar solo el estado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Enviar ambos campos con la opción de datos confidenciales activada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Recibir ambos campos y mapear solo el estado al registro final.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2 pide enviar solo los campos necesarios y explica que la cola guarda todo lo que llega, incluso con la opción de datos confidenciales. Limitar el mapeo protege la salida, pero el nombre ya habría pasado por la cola.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. En una revisión bancaria ficticia se detecta que el flujo admite consultar solicitudes sin verificar si quien pide tiene permiso sobre ese registro. ¿Qué control aborda el hallazgo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Configurar alertas y límites de gasto para las consultas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Revisar el historial de fallos y las ejecuciones incompletas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Validar el permiso sobre cada solicitud antes de devolver sus datos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3, tabla 8, vincula el acceso indebido a registros con la falta de autorización por dato. Los límites de gasto controlan el consumo excesivo y revisar ejecuciones incompletas ayuda a gestionar fallos repetidos.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. El entregable: flujo de punta a punta en Make</h2>
@@ -743,6 +1198,65 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En el flujo de aumento de línea de un banco ficticio, ¿qué regla debe filtrar los avisos que pasan hacia la acción principal?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Aceptar solicitudes pendientes, aunque su monto quede bajo el umbral.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Aceptar montos sobre el umbral, aunque su estado sea distinto de pendiente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Aceptar solicitudes pendientes cuyo monto supere el umbral.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> Los §8.1 y §8.2 exigen que la solicitud esté pendiente y que el monto supere el umbral. Las otras reglas comprueban una sola condición y dejan pasar casos que el entregable debe detener.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Ya probaste una solicitud pendiente sobre el umbral y el flujo la procesó. ¿Qué par de avisos permite comprobar por separado las dos condiciones que deben detener el paso?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Uno con estado distinto y monto bajo, y otro pendiente sobre el umbral.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Uno con estado distinto y monto sobre el umbral, y otro pendiente bajo el umbral.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Dos con estado distinto y montos diferentes, ambos bajo el umbral.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.3 pide un caso que pase, otro con estado distinto y otro bajo el umbral. Mantener la otra condición válida permite identificar cuál detuvo el paso. Combinar ambas causas en un aviso o repetir el caso que pasa deja incompleta esa comprobación.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. El escenario de prueba funciona de punta a punta y el historial confirma los tres casos. ¿Qué falta preparar para demostrar los criterios de errores y de seguridad antes de entregar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Elegir un directivo de error y documentar la revisión de riesgos del flujo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Agregar otra ejecución exitosa y adjuntar la salida del módulo final.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Explicar el JSON y describir cómo el router evalúa las ramas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.4 pide elegir un directivo de error y entregar la revisión de riesgos, con controles como cuenta de prueba y URL secreta. Otra ejecución exitosa refuerza la evidencia de funcionamiento. Explicar JSON y router cubre comprensión técnica.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Gobierno para un gestor</h2>
@@ -788,7 +1302,68 @@ print("Total procesado:", total)
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Ante un comité ficticio, el equipo explica qué campos entran al flujo, pero solo dice que el registro final queda en el banco. ¿Qué información falta para responder dónde viven los datos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Los lugares de almacenamiento, incluida la cola y el historial de Make, y el plazo de retención.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>El número de créditos por ejecución y la frecuencia prevista del flujo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Las áreas que usan el registro final y el orden de las aprobaciones internas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 ordena la conversación en torno a qué datos entran, dónde se guardan y por cuánto tiempo. La cola y el historial también cuentan. Los créditos y las aprobaciones internas dejan sin responder dónde quedan los datos y por cuánto tiempo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En un caso de comité, el contrato indica que el proveedor procesa datos únicamente por cuenta del banco. ¿Qué figura describe el capítulo para ese caso?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Cesión, porque los datos pasan por un proveedor externo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Cesión, porque el contrato encarga una tarea fuera del banco.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Encargo, porque el proveedor trata los datos por cuenta del banco.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.2 distingue el encargo, en que el proveedor trata los datos por cuenta del banco, de la cesión, que transfiere datos de un responsable a otro. Que el proveedor sea externo o tenga un contrato para ejecutar la tarea es insuficiente para clasificar el caso como cesión.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un prototipo para un banco ficticio pasó las pruebas con datos simulados. El equipo quiere llevar la propuesta al trabajo. ¿Qué acción corresponde según el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Habilitar un piloto cuando el equipo confirme que pasó las pruebas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Presentar el diseño, las pruebas y el tratamiento de datos a tecnología, seguridad y cumplimiento para que decidan.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Entregar a tecnología el diseño para implementarlo y presentar las pruebas a seguridad y cumplimiento después.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.3 pide llevar el diseño, las pruebas y las respuestas sobre los datos a quienes gobiernan tecnología, seguridad y cumplimiento. Pasar las pruebas respalda el prototipo. Iniciar el piloto o implementar el diseño antes de esa decisión adelanta el uso en el trabajo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1183,7 +1758,12 @@ print("Total procesado:", total)
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-09.html"><small>Semana 9</small>Casos de prueba, métricas y regresión</a>
       <a href="semana-11.html"><small>Semana 11</small>n8n I · Flujos y manejo de errores</a>

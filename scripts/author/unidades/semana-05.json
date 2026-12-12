@@ -1,0 +1,320 @@
+{
+  "semana": "05",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "En un caso bancario ficticio, puedes nombrar las etapas de ReAct, pero te cuesta decidir qué hacer después de recibir un resultado inesperado. ¿Qué práctica del apunte aborda esa dificultad?",
+          "opciones": [
+            "Auditar el manifiesto de un servidor MCP ficticio y revisar qué permisos solicita.",
+            "Recorrer el ciclo ReAct con el apunte al lado y explicar el paso siguiente.",
+            "Puntuar los resultados de varios agentes que resolvieron la misma tarea."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 propone recorrer ReAct paso a paso con el apunte al lado para detectar qué falta explicar. La auditoría MCP revisa riesgos de conexión y la pauta comparativa evalúa resultados de distintos agentes."
+        },
+        {
+          "enunciado": "Ya puedes explicar qué es un agente, cómo funciona y qué conecta MCP. Quieres revisar si una herramienta que actualiza fichas ficticias debería pedir confirmación. ¿Por dónde seguirías la lectura?",
+          "opciones": [
+            "Por el capítulo de comparación comercial, para elegir el agente con mejor puntaje general.",
+            "Por el capítulo de funcionamiento interno, para repasar cómo el modelo solicita una herramienta.",
+            "Por el capítulo de diseño de herramientas, para revisar sus permisos y calificar su riesgo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1 indica partir por el capítulo 5 si ya manejas los capítulos 2 a 4 y quieres pasar al diseño y control. Repasar el ciclo ayuda a explicar la ejecución y comparar productos ayuda a elegir según una tarea, pero ninguno de esos recorridos responde primero a la calificación de la herramienta."
+        },
+        {
+          "enunciado": "Vas a comparar agentes con un caso ficticio de atención bancaria. ¿Qué preparación respeta la regla de práctica y permite comparar la misma tarea?",
+          "opciones": [
+            "Usar el computador personal con la misma tarea y los mismos datos ficticios.",
+            "Usar el equipo del banco con la misma tarea y datos de prueba.",
+            "Usar el computador personal y reutilizar una cuenta de trabajo para mantener el contexto."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1 propone comparar agentes en una misma tarea y limita los ejercicios al computador personal, con datos ficticios o públicos. Usar el equipo del banco o una cuenta real de trabajo incumple esa regla aunque el caso sea ficticio."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio procesa solicitudes de certificados con una secuencia fija de revisión y derivación. El equipo necesita reconstruir el recorrido de cada caso. ¿Qué diseño elegirías?",
+          "opciones": [
+            "Un agente autónomo que pueda cambiar el orden para resolver cada solicitud.",
+            "Un orquestador que divida las solicitudes entre agentes según el caso.",
+            "Un flujo con pasos definidos por código y revisiones entre etapas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2, tablas 1 y 2, recomienda un flujo cuando los pasos se mantienen y la trazabilidad importa. Cambiar el orden o delegar dinámicamente agrega decisiones sin resolver una necesidad del proceso."
+        },
+        {
+          "enunciado": "En un banco ficticio, una herramienta redacta un aviso, otra lo compara con el estilo del área y la primera lo corrige con esa retroalimentación. ¿Qué patrón describe el ciclo?",
+          "opciones": [
+            "Evaluador y optimizador.",
+            "Enrutamiento por categoría.",
+            "Paralelización con votación."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2, tabla 1, describe al evaluador y optimizador como un ciclo de generación, evaluación y ajuste. El enrutamiento deriva una entrada a un proceso y la paralelización con votación reúne revisiones independientes."
+        },
+        {
+          "enunciado": "Un equipo ficticio propone dar autonomía al modelo que revisa documentación de proveedores. ¿Qué hallazgo justificaría poner a prueba esa propuesta?",
+          "opciones": [
+            "La documentación cambia de formato, pero la secuencia de revisión sigue fija y ya entrega resultados comprobables.",
+            "Cada expediente puede requerir búsquedas distintas y los hallazgos se pueden comprobar contra sus fuentes.",
+            "El informe sale rápido en los ensayos, aunque el equipo carece de un criterio para verificar sus hallazgos."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2 justifica probar autonomía cuando el camino depende del caso y el resultado es verificable. Un cambio de formato con secuencia estable puede seguir en un flujo, y la rapidez por sí sola deja sin resolver la verificación."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Mientras prepara un borrador para un banco ficticio, el agente no logra consultar los reclamos abiertos porque la herramienta deja de responder. ¿Cómo debería continuar el ciclo?",
+          "opciones": [
+            "Reintentar dentro de un límite y, si el fallo persiste, marcar el dato como no verificado.",
+            "Completar el borrador suponiendo que el sistema no encontró reclamos abiertos.",
+            "Consultar repetidamente hasta obtener respuesta y omitir el fallo del borrador."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.1, tabla 3, muestra un reintento acotado y pide declarar el dato no verificado cuando persiste el fallo. Una consulta fallida no acredita que la lista esté vacía, y un reintento sin límite oculta el problema y elimina el criterio de detención."
+        },
+        {
+          "enunciado": "Un agente de un banco ficticio eligió al comienzo una fuente desactualizada. El resto del informe se redactó a partir de ella. ¿Qué revisión apunta a la causa del problema?",
+          "opciones": [
+            "Corregir el formato del informe y conservar las conclusiones basadas en la fuente inicial.",
+            "Volver a redactar las conclusiones usando las mismas subtareas y los mismos resultados.",
+            "Revisar la elección de la fuente y rehacer los pasos que dependían de ella."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2 explica que un error temprano del plan se arrastra a los pasos siguientes. Revisar la fuente y sus dependencias corrige ese arrastre. Mejorar el formato o reescribir con los mismos insumos conserva el error."
+        },
+        {
+          "enunciado": "El equipo modifica en su proyecto ficticio el procedimiento reutilizable para revisar borradores, de modo que el agente lo aplique en futuras tareas. ¿Qué tipo de memoria está ajustando?",
+          "opciones": [
+            "La memoria de corto plazo, porque el agente lee el procedimiento durante la conversación.",
+            "La memoria procedimental, porque conserva instrucciones reutilizables sobre cómo revisar.",
+            "La memoria organizacional indexada, porque el procedimiento pertenece al equipo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.4, tabla 4, clasifica las instrucciones reutilizables de un proyecto como memoria procedimental. El corto plazo corresponde al contexto de la conversación actual y el índice organizacional recupera datos de fuentes como correos, reuniones y archivos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Un servidor MCP ficticio ofrece un archivo de referencia, una función para crear eventos y una plantilla para resumir reuniones. ¿Cómo se clasifican, en ese orden?",
+          "opciones": [
+            "Prompt, recurso y herramienta.",
+            "Herramienta, recurso y prompt.",
+            "Recurso, herramienta y prompt."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4, tabla 5, define el recurso como dato de contexto, la herramienta como acción y el prompt como plantilla de instrucciones. El archivo aporta contexto, la función crea el evento y el formato de resumen guía al modelo."
+        },
+        {
+          "enunciado": "En un piloto ficticio, un servidor MCP actualiza la descripción de una herramienta que ya se había aprobado. ¿Qué harías antes de permitir que el agente vuelva a usarla?",
+          "opciones": [
+            "Conservar la aprobación anterior si la herramienta mantiene el mismo nombre y servidor.",
+            "Comparar la nueva definición con la auditada y volver a pedir aprobación.",
+            "Mantener la aprobación y sumar un filtro a los documentos que devuelve la herramienta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1 advierte que las descripciones pueden cambiar después de la aprobación y recomienda revisarlas y volver a pedir consentimiento. Mantener el nombre no garantiza que la definición siga igual y filtrar documentos no controla los cambios en los metadatos."
+        },
+        {
+          "enunciado": "Para consultar datos públicos de un servicio en la nube, un equipo tiene una opción MCP remota administrada y otra que lanza un proceso local con permisos del usuario. ¿Cuál encaja mejor con el criterio del apunte?",
+          "opciones": [
+            "La remota administrada, porque el servicio está en la nube y no requiere lanzar un proceso local.",
+            "La local mediante stdio, porque ese transporte aísla por sí solo el proceso del equipo.",
+            "Cualquiera de las dos, porque usar MCP iguala el alcance de los permisos."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §4.1 y §4.2 favorecen la variante remota administrada cuando el servidor solo envuelve un servicio de internet. Stdio no da aislamiento por sí solo y compartir un protocolo no iguala los permisos de ejecución."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "En un ejercicio bancario ficticio, un agente investigador invoca a un agente redactor. ¿Qué tipo de herramienta es esa invocación y qué control conviene aplicar?",
+          "opciones": [
+            "De datos, porque el redactor devuelve texto que debe revisarse como contexto.",
+            "De orquestación, con una traza que permita reconstruir lo delegado y lo devuelto.",
+            "De acción, con una confirmación centrada en el cambio de la ficha bancaria."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.1, tabla 8, clasifica como orquestación la delegación en otro agente y pide trazabilidad entre agentes. Recibir texto no convierte la delegación en una lectura de datos, y redactar no implica por sí mismo cambiar una ficha."
+        },
+        {
+          "enunciado": "Una consulta de reclamos ficticios entrega demasiadas filas y confunde al modelo cuando falta un parámetro. ¿Qué rediseño aborda ambos problemas?",
+          "opciones": [
+            "Usar filtros y paginación, y devolver un error que indique cómo corregir el parámetro.",
+            "Crear una herramienta por cada consulta posible, manteniendo un mensaje de error común.",
+            "Mantener la lista completa y mostrar nombres legibles en vez de identificadores internos."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.2, tabla 9, recomienda filtros y paginación para acotar resultados y mensajes que permitan corregir llamadas. Multiplicar herramientas deja el error sin orientación. Usar nombres legibles mejora la comprensión, pero conserva el volumen y el problema del parámetro."
+        },
+        {
+          "enunciado": "Un agente de prueba guarda un borrador reversible y puede enviar el correo a una dirección externa de prueba. ¿Qué criterio distingue el riesgo de esas dos herramientas?",
+          "opciones": [
+            "Tratarlas como equivalentes porque actúan sobre el mismo contenido.",
+            "Asignar riesgo alto al borrador porque escribe, y bajo al envío si existe una copia.",
+            "Asignar riesgo medio al guardado reversible y alto al envío, con confirmación humana."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.3 califica como riesgo medio el guardado reversible y como alto el envío externo, porque no se puede retirar. Compartir contenido no iguala sus efectos y guardar una copia no vuelve reversible el envío."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "En un diseño ficticio, un agente debe consultar un archivo privado y contrastarlo con páginas públicas. El resultado solo necesita verse en pantalla. ¿Qué cambio elimina una pieza de la tríada letal sin quitar los insumos?",
+          "opciones": [
+            "Retirar las herramientas que envían mensajes o publican contenido externo.",
+            "Filtrar el texto de las páginas y conservar las herramientas de publicación.",
+            "Pedirle al modelo que mantenga el objetivo inicial y conservar todos los permisos."
+          ],
+          "correcta": 0,
+          "explicacion": "Los §6.1 y §6.3 identifican la comunicación hacia afuera como una pieza de la tríada. Retirarla conserva las dos lecturas que pide el caso. El filtro y la instrucción pueden orientar al agente, pero dejan presentes las tres capacidades."
+        },
+        {
+          "enunciado": "En un ejercicio ficticio, una instrucción guardada en el índice vuelve a aparecer en otra sesión, aunque nadie la ingresó de nuevo. ¿Qué riesgo describe el problema específico de persistencia?",
+          "opciones": [
+            "Fallas en cascada, porque una subtarea inicia una cadena de resultados incorrectos.",
+            "Envenenamiento de memoria y contexto, porque el índice conserva y vuelve a entregar la instrucción.",
+            "Comunicación insegura entre agentes, porque el contenido aparece en más de una ejecución."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2, tabla 11, asocia la reaparición de una instrucción en otra sesión al envenenamiento de memoria y contexto. El caso no presenta una cadena de subtareas fallidas ni un intercambio inseguro entre agentes."
+        },
+        {
+          "enunciado": "Un agente de prueba prepara una acción de alto riesgo y la compuerta muestra solo «Continuar con la solicitud». ¿Qué cambio permite una revisión humana informada?",
+          "opciones": [
+            "Mostrar un resumen escrito por el agente y ejecutar si el filtro de salida lo aprueba.",
+            "Pedir una aprobación general al comienzo de la sesión y registrar cada acción después de ejecutarla.",
+            "Pausar la ejecución y mostrarle a la persona la acción exacta que se propone aprobar."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.3 indica que la compuerta humana exige ver la acción exacta antes de autorizarla. Un resumen con filtro puede omitir lo que realmente se ejecutará y una aprobación general con registro posterior no permite revisar la acción específica a tiempo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio quiere evaluar si vale la pena usar varios agentes para producir un informe. ¿Qué prueba responde mejor a esa decisión?",
+          "opciones": [
+            "Dividir un informe breve en etapas dependientes y medir cuántos agentes lograron participar.",
+            "Paralelizar búsquedas independientes de alto valor y comparar su aporte y costo frente a un agente único.",
+            "Entregar el mismo contexto completo a cada agente y evaluar solo la presentación del informe final."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.1 pide que el beneficio justifique el costo y destaca las partes independientes que pueden ejecutarse en paralelo. Contar participantes no mide ese beneficio, y duplicar el contexto para evaluar solo la presentación deja fuera la mejora y el costo del trabajo."
+        },
+        {
+          "enunciado": "En una simulación, agentes de organizaciones distintas deben coordinarse y uno de ellos también debe consultar una fuente mediante una herramienta. ¿Qué combinación corresponde a ambas necesidades?",
+          "opciones": [
+            "Usar MCP para coordinar los agentes y A2A para consultar la fuente.",
+            "Usar A2A en ambos casos, porque todas las solicitudes las origina un agente.",
+            "Usar A2A entre los agentes y MCP para acceder a la herramienta de consulta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.2 presenta A2A para coordinación entre agentes y MCP para conectarlos con herramientas y datos. Intercambiar esos papeles confunde el propósito de los protocolos, y el hecho de que un agente origine ambas solicitudes no vuelve equivalentes las conexiones."
+        },
+        {
+          "enunciado": "En un flujo ficticio, un agente recibe de otro una solicitud que requiere una acción de alto riesgo. ¿Qué debería poder acreditar el equipo antes de autorizarla?",
+          "opciones": [
+            "Que el salto entre agentes queda en la traza y que una persona aprueba la acción.",
+            "Que el agente receptor verificó la identidad del emisor y dejó un registro al finalizar.",
+            "Que ambos agentes llegaron a la misma decisión y guardaron solo el resultado consolidado."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.2 exige reconstruir cada salto y pasar por una persona antes de una acción de alto riesgo. Verificar la identidad y registrar después deja pendiente la aprobación previa. El acuerdo entre agentes tampoco la reemplaza y un resultado consolidado puede perder la traza."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo prepara una comparación de agentes para una tarea ficticia de análisis bancario. ¿Qué diseño reduce el riesgo de favorecer el resultado que más le guste al equipo?",
+          "opciones": [
+            "Dar el mismo encargo y los mismos datos a cada agente, con los pesos definidos de antemano.",
+            "Pedir entregables distintos según la especialidad de cada agente y compararlos con un peso común.",
+            "Dar el mismo encargo a cada agente y ajustar los pesos después de ver sus fortalezas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.1 pide la misma tarea y los mismos datos, con criterios y pesos definidos antes de revisar los resultados. Cambiar los entregables rompe la comparación y ajustar pesos después permite favorecer el desempeño observado."
+        },
+        {
+          "enunciado": "En una prueba ficticia, un agente entrega primero su informe, pero revisarlo y corregirlo toma más trabajo. ¿Cómo evalúas «Tiempo y esfuerzo»?",
+          "opciones": [
+            "Mides el tiempo hasta la entrega y anotas el trabajo de corrección solo en exactitud.",
+            "Comparas el costo de las cuentas y usas el precio como aproximación al esfuerzo.",
+            "Registras el tiempo que tarda el agente y el que toma corregir el informe."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.1, tabla 14, incluye el tiempo del agente y el de corrección en «Tiempo y esfuerzo». Mirar solo la entrega omite parte del trabajo, y el precio de la cuenta no mide el tiempo de quien revisa."
+        },
+        {
+          "enunciado": "En una comparación para un banco ficticio, el equipo lee en una página comercial que una herramienta avisa antes de grabar reuniones. ¿Qué evidencia usaría para evaluar si puede dar por cubierto el consentimiento?",
+          "opciones": [
+            "La descripción comercial y el puntaje de trazabilidad obtenido en una tarea de investigación.",
+            "La documentación técnica y de ayuda que detalla qué aviso emite y quién debe pedir el consentimiento.",
+            "El hecho de que la grabación se guarde de forma aislada y solo la consulte el equipo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8 muestra que las páginas comerciales y de ayuda pueden describir el consentimiento de manera distinta y pide evaluar el cumplimiento con documentación técnica y de ayuda. El puntaje de otra tarea y el aislamiento de la grabación no acreditan cómo se obtiene el consentimiento."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "En el ejercicio de un banco ficticio, un conector sirve para consultar información pública y otro, ya autorizado, permite escribir en un servicio externo que la tarea no necesita. ¿Qué harías antes de empezar?",
+          "opciones": [
+            "Dejar ambos habilitados porque el agente recibirá un encargo de solo lectura.",
+            "Desactivar el conector de consulta para reducir la cantidad de herramientas visibles.",
+            "Desactivar el conector de escritura y revisar quién publica el de consulta, qué permisos pide y qué comando ejecuta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9 pide desactivar los conectores que no se usan y revisar el origen, los permisos y el comando del que se conectará. Una instrucción de lectura mantiene expuesta la escritura, y desactivar el conector de consulta quita la capacidad que sí requiere la tarea."
+        },
+        {
+          "enunciado": "Un comité de un banco ficticio, al revisar un diseño en papel, afirma que puede postergar la evaluación de seguridad del piloto hasta que entre en vigencia la ley de datos personales. ¿Qué corrección corresponde según el apunte?",
+          "opciones": [
+            "Evaluar desde ahora el riesgo del sistema y verificar al proveedor según las reglas vigentes citadas.",
+            "Registrar la futura fecha de entrada en vigencia y revisar al proveedor recién en ese momento.",
+            "Reemplazar la evaluación de riesgo por una revisión de la política interna de IA de la CMF."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.1 señala que la prórroga mantiene aplicables la confidencialidad bancaria y las reglas vigentes. Su tabla 15 pide evaluar el riesgo de sistemas nuevos y verificar al proveedor. Aplazar la revisión omite esas obligaciones, y la política interna de IA de la CMF sirve como referencia."
+        },
+        {
+          "enunciado": "En el diseño de un piloto para un banco ficticio, un proveedor externo operaría un conector MCP. ¿Qué evidencia cubre específicamente la revisión de externalización descrita en el apunte?",
+          "opciones": [
+            "Un plan de continuidad con pruebas para una caída del conector.",
+            "Un registro del servicio y su proveedor, con su criticidad y obligaciones contractuales.",
+            "Una evaluación del riesgo de introducir el sistema y una revisión de la seguridad del proveedor."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.1, tabla 15, vincula la externalización con identificar servicios críticos, registrar el servicio y su proveedor, y definir obligaciones del contrato. Las pruebas de caída corresponden a continuidad y la evaluación del sistema a seguridad de la información."
+        }
+      ]
+    }
+  ]
+}

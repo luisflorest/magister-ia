@@ -26,6 +26,7 @@
   <script src="cuaderno.js" defer></script>
   <script src="temporizador.js" defer></script>
   <script src="labs/engine.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="12" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -111,6 +112,47 @@
       <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. De la cadena al agente: qué nodo de IA elegir</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Memoria y sesiones</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Herramientas, aprobación humana y MCP</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Consulta a documentos (RAG)</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Seguridad de un agente</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Botpress: un chatbot como alternativa</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. El entregable: un flujo de n8n con agente que resume minutas ficticias</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Gobierno para un gestor</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <article class="reading" aria-label="Material de estudio">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura">
@@ -169,6 +211,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo de un banco ficticio debe practicar con un flujo de IA para minutas antes de presentar su diseño. ¿En qué entorno corresponde hacer la prueba?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>En un computador personal, con datos ficticios y cuentas de prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>En un equipo del banco, con datos ficticios y cuentas de prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>En un computador personal, con datos ficticios y una cuenta real de acceso restringido.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, «Antes de empezar», pide usar un computador personal, datos ficticios y cuentas de prueba. El equipo del banco y la cuenta real quedan fuera del ejercicio, aunque las minutas sean ficticias.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un prototipo recibe la minuta ficticia de un comité, la clasifica y devuelve la categoría por escrito. El equipo lo llama agente. ¿Qué observación corrige esa descripción?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>El flujo ya es un agente porque el modelo elige la categoría.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>El flujo pasa a ser un agente si devuelve varios campos de texto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>Es una cadena porque solo transforma el texto recibido.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 define al agente por su capacidad de decidir qué herramientas usar y ejecutar acciones con ellas. Elegir una categoría o devolver varios campos son transformaciones de la entrada que una cadena puede realizar.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un equipo estima el costo de procesar minutas ficticias, pero presenta solo el gasto del modelo. ¿Qué evidencia completa la comprobación del objetivo de costos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>El total de tokens junto con el nombre y la versión del modelo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>El costo por tokens y ejecuciones, con precios fechados.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>El costo por ejecución junto con el tiempo de respuesta del flujo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, pide estimar el costo en tokens y ejecuciones, con la fecha de los precios. Identificar el modelo deja fuera las ejecuciones y medir la latencia deja fuera el costo en tokens.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. De la cadena al agente: qué nodo de IA elegir</h2>
@@ -284,6 +385,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un flujo ya resume una minuta ficticia. Ahora debe decidir si corresponde consultar un glosario o registrar una tarea, y ejecutar la herramienta elegida. ¿Cómo organizarías el flujo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Ampliar la cadena de resumen para que indique por escrito qué acción tomar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Encargar el resumen a la cadena y la acción al agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Reemplazar el resumen por un extractor de campos que indique qué acción tomar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 reserva la cadena para el resumen y justifica el agente cuando debe elegir y usar una herramienta. Describir la acción en el resumen o en campos estructurados solo produce una salida que indica qué hacer.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un equipo creó una credencial de prueba para su modelo de chat. ¿Dónde debe asignarla para que la cadena use el modelo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>En el sub-nodo del modelo de chat.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>En el nodo raíz que ejecuta la cadena.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>En el disparador que recibe el texto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.3 asigna la credencial al sub-nodo del modelo. La cadena organiza la tarea y el disparador recibe el texto, mientras que la autenticación del modelo se configura en su propio sub-nodo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. En producción, un chat ficticio genera varios mensajes en una misma conversación. Además, el agente puede dar varias vueltas por mensaje. ¿Cómo separarías los dos efectos sobre el costo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Contar una ejecución por conversación y sumar los tokens de todas las vueltas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Contar una ejecución por vuelta del agente y los tokens del último mensaje.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Contar una ejecución por mensaje y los tokens de cada llamada al modelo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.4 indica que cada mensaje del disparador consume una ejecución y que las vueltas pueden aumentar los tokens procesados. Agrupar por conversación subestima las ejecuciones y contar por vuelta confunde las llamadas al modelo con las ejecuciones del flujo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Memoria y sesiones</h2>
@@ -339,6 +499,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. En una prueba, una segunda conversación recibe detalles que solo aparecieron en la primera. Ambas usan la misma clave fija. ¿Qué cambio permite comprobar el aislamiento?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Usar una clave distinta por conversación y probar ambas con historiales diferentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Acortar la ventana de contexto y repetir la prueba con la misma clave.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Borrar el historial antes de abrir el chat y conservar la clave común.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 explica que la clave común hace que las conversaciones compartan historial. Derivar una clave por conversación y probar dos sesiones verifica la separación. Acortar la ventana o borrar una vez deja abierta la mezcla futura.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un chat de prueba necesita conservar el contexto reciente, pero el equipo quiere reducir los tokens de entrada asociados al historial. ¿Qué ajuste apunta a ese costo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Mantener la ventana y usar una clave nueva para todo el chat.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Mantener la ventana y guardar los mensajes en otra base.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Acotar la ventana al historial necesario.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 explica que una ventana más corta reduce la cantidad de historial que se reenvía al modelo. Cambiar la clave del chat o el medio de almacenamiento deja intacta la configuración que limita cuánto historial se reenvía.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un agente guardó un mensaje de prueba sin revisarlo. En turnos posteriores reaparece una instrucción que venía dentro del mensaje. ¿Qué control aborda el origen de ese riesgo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Separar las sesiones y guardar automáticamente todos los mensajes en cada una.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Validar cada escritura en memoria y hacer expirar el contenido no verificado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Reducir la ventana y conservar todo el contenido reciente de forma automática.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.3 describe la contaminación de memoria o contexto como ASI06 y recoge la validación de escrituras y la expiración del contenido no verificado. Separar sesiones limita el alcance y acortar la ventana reduce lo reenviado, pero cualquiera de las dos puede conservar la instrucción en la sesión original.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Herramientas, aprobación humana y MCP</h2>
@@ -397,6 +616,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Una herramienta registra una tarea ficticia cuyo título aporta el modelo. Solo debe escribir en el registro de prueba. ¿Qué configuración corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>Usar `$fromAI()` para el título y habilitar escritura en todos los registros.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>Fijar el título y dejar al modelo elegir la credencial con `$fromAI()`.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>Usar `$fromAI()` en el título y restringir la credencial al registro.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1 usa `$fromAI()` para los valores que rellena el modelo y pide una credencial con el menor acceso necesario. Dar acceso a todos los registros amplía el permiso. Fijar el título impide que el modelo lo aporte y desplaza su decisión hacia la credencial.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. En el ensayo de un aviso, el agente vuelve a pedir aprobación después de un rechazo. ¿Qué ajuste aborda la conducta y mantiene el control antes del envío?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>Mantener Human review en el aviso e indicar en el System Message que informe el rechazo sin reintentar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>Mostrar los parámetros en la solicitud y conservar las instrucciones actuales del agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>Bajar el máximo de iteraciones y conservar las instrucciones actuales del agente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.2 exige indicar en el System Message qué herramienta requiere aprobación y cómo actuar si la rechazan. Mostrar los parámetros ayuda a revisar la solicitud y bajar las iteraciones limita las vueltas. La conducta tras el rechazo requiere una instrucción explícita.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En un ensayo local con un servidor MCP conocido, el agente solo necesita una herramienta de lectura. ¿Cómo conviene seleccionarla?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Habilitar el catálogo con autenticación y pedir al agente que se limite a la consulta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Seleccionar por nombre la herramienta de lectura que requiere el flujo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Habilitar todas las herramientas excepto las de escritura que ya se identificaron.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3 indica seleccionar las herramientas por nombre. La autenticación controla el acceso al servidor, mientras que habilitar el catálogo completo o usar exclusiones deja disponibles herramientas adicionales.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Consulta a documentos (RAG)</h2>
@@ -476,6 +754,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo cambia el modelo de embeddings para consultar una base de minutas ficticias y mantiene los vectores generados con el modelo anterior. ¿Cómo corrige el diseño si quiere conservar el modelo nuevo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>Usar el modelo nuevo para reindexar y consultar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>Mantener el índice y aumentar el número de fragmentos recuperados.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>Mantener el índice y cambiar el modelo que redacta la respuesta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1 exige usar el mismo modelo de embeddings en la indexación y en la consulta. Recuperar más fragmentos o cambiar el modelo que redacta la respuesta deja intacta la diferencia entre los dos modelos de embeddings.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El prototipo pierde el índice de un glosario ficticio cada vez que se reinicia. ¿Qué cambio atiende ese problema?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Aumentar el máximo de resultados del Simple Vector Store.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Pasar el índice a un almacén persistente como PGVector.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Agregar un paso de reordenamiento al Simple Vector Store.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 describe el Simple Vector Store como un almacén de desarrollo que pierde su contenido al reiniciar y presenta PGVector como opción para producción. Más resultados y el reordenamiento modifican la recuperación, pero el índice se sigue perdiendo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un buscador de procedimientos bancarios ficticios devuelve fragmentos destinados a otro equipo. En preguntas sin respaldo, responde con seguridad. ¿Qué diseño atiende ambos hallazgos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Mantener un almacén común y pedirle al modelo que cite el documento recuperado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Separar los almacenes por audiencia y dejar que el modelo complete los vacíos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Separar por audiencia y exigir fuente o «no encontrado».</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 pide un almacén por audiencia, citar el documento y responder «no encontrado» cuando falta evidencia. En un almacén común, citar deja abierto el acceso indebido. Completar los vacíos permite seguir entregando respuestas sin respaldo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Seguridad de un agente</h2>
@@ -606,6 +943,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Una minuta ficticia incluye texto ajeno a su propósito que intenta dirigir al agente. ¿Qué defensa limita las consecuencias si los filtros dejan pasar ese texto?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Reforzar el prompt y conservar el destino del aviso como parámetro libre.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Fijar el destino del aviso y exigir aprobación humana.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Agregar otro filtro de texto y conservar el envío del aviso sin revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 trata la orden oculta en la minuta como inyección indirecta y propone destino fijo y aprobación humana. Un prompt más estricto o un filtro adicional puede complementar esos controles, pero dejar el destino libre o el envío sin revisión mantiene abiertas esas acciones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un aviso de seguridad informa puntajes de gravedad distintos según la escala. ¿Qué revisión permite decidir si afecta al entorno de práctica?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Usar el mayor puntaje como criterio para todas las instalaciones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Usar el menor puntaje para cerrar la revisión del aviso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Revisar las condiciones del aviso, la versión instalada y las versiones corregidas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.3 explica que el puntaje por sí solo es insuficiente y pide contrastar cada aviso con la versión instalada. Elegir cualquiera de las cifras por sí sola omite las condiciones de exposición y las correcciones disponibles.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. En una prueba, la pantalla de aprobación solo dice «Aviso listo». El equipo tiende a aprobar sin revisar. ¿Qué cambio responde al riesgo de confianza excesiva descrito en la tabla de controles?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Revisar el resumen y mostrar los parámetros completos en la aprobación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>Reducir el número de vueltas y mostrar solo el nombre de la herramienta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Fijar un límite de gasto y mostrar solo el estado de la ejecución.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.4, tabla 16, vincula ASI09 con revisar el resumen y mostrar los parámetros completos para decidir. Los topes de vueltas y de gasto acotan el consumo, y el nombre o el estado por sí solos dejan a la persona sin el detalle de la acción.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Botpress: un chatbot como alternativa</h2>
@@ -690,6 +1086,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un chatbot ficticio debe responder con un manual de preguntas frecuentes ya escrito. ¿Qué pieza de Botpress corresponde al manual en ese diseño?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Una variable que almacene el último mensaje recibido.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Una tarjeta que ejecute una acción dentro del nodo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Una base de conocimiento que incluya el manual.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.1 describe la base de conocimiento como el conjunto de documentos para responder preguntas. Las variables guardan valores del bot y las tarjetas ejecutan acciones dentro de un nodo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un equipo proyecta más conversaciones para un chatbot ficticio en Botpress. ¿Qué supuesto de costos debe revisar antes de presupuestar ese crecimiento?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>La cuota de conversaciones y las recargas automáticas del plan.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>El número de mensajes, tratado como una ejecución cobrada por cada mensaje.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>El tamaño del manual, tratado como la unidad de cobro de cada conversación.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2 describe el cobro por conversación y las recargas automáticas en los planes que las incluyen. El cobro por ejecución disparada por cada mensaje corresponde a n8n según el §7.3. El tamaño del archivo es un límite de la base de conocimiento, según el §7.1.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En un banco ficticio, un equipo diseña un chatbot de preguntas frecuentes con una base de conocimiento. Otro quiere mover datos entre sistemas y usar el chat solo como entrada. ¿Qué encaje propone el capítulo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>n8n para las preguntas frecuentes y Botpress para mover datos entre sistemas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Botpress para las preguntas frecuentes y n8n para mover datos entre sistemas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Botpress para ambos, porque los dos flujos reciben mensajes de chat.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 favorece Botpress para conversación con base de conocimiento y n8n para orquestar integraciones. Invertirlos pasa por alto su especialidad. Usar Botpress en ambos casos da más peso al canal de entrada que al trabajo principal.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. El entregable: un flujo de n8n con agente que resume minutas ficticias</h2>
@@ -789,6 +1244,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En el ensayo, Guardrails detecta una infracción en una minuta ficticia. ¿Qué debe ocurrir en el flujo del entregable?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Enviar la minuta a la cadena con una marca para que el modelo decida si la resume.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Derivar el ítem a la rama de infracción y registrar el motivo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Enviar la minuta al agente para que pida aprobación antes del resumen.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.2 usa Guardrails antes de la cadena y conecta la rama de infracción al registro del motivo. Pasar la minuta a la cadena o al agente deja circular una entrada que el control ya desvió.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En la prueba de rechazo, el agente evita el envío, pero vuelve a pedir autorización. ¿Qué debe demostrar la próxima ejecución para cumplir la pauta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Que el agente informa el rechazo y repite la solicitud en el mismo chat.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Que el agente cierra la solicitud y deja la respuesta sin informar qué ocurrió.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Que el agente informa que el aviso quedó sin enviar y termina sin reintentar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.2, tabla 21, pide que el agente informe que el aviso quedó sin enviar y termine sin reintentar. Repetir la solicitud incumple esa condición y cerrar en silencio omite el resultado que la persona debe recibir.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. El equipo prepara el portafolio del flujo ficticio. ¿Qué combinación permite revisar tanto el diseño como la aprobación y el rechazo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Flujo, JSON sin secretos y evidencia de aprobación y rechazo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>La captura del flujo, el JSON limpio y el resumen final de la minuta normal.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>El cálculo de costos, la ficha del flujo y una captura del aviso ya enviado.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.3 pide la captura del flujo, la exportación sin secretos y la evidencia de ejecución, incluidas aprobación y rechazo. El resumen normal solo muestra un resultado de la cadena. El costo y la ficha documentan el flujo, pero una captura del aviso enviado deja sin evidencia el rechazo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Gobierno para un gestor</h2>
@@ -869,7 +1383,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un equipo instala n8n en su computador, pero contrata un modelo externo mediante una clave de API. ¿Qué debe aclarar en la evaluación del proveedor?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Dejar constancia de que el texto queda en el equipo y preguntar quién actualiza n8n.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Indicar que solo salen los registros de ejecución y preguntar por su retención.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Registrar que el texto llega al proveedor y pedir por escrito país, retención y uso para entrenamiento.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 indica que con una clave de API el texto viaja al servidor del modelo y que las condiciones se solicitan por escrito. La instalación local de n8n no determina dónde se procesa el texto, y el envío al modelo incluye el texto de entrada que necesita para responder.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Un proveedor procesa minutas de prueba según instrucciones del banco ficticio. Otro propone aprovechar ese contenido para un fin propio. ¿Qué distinción corresponde llevar a cumplimiento?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Ambos son encargados porque reciben el mismo tipo de datos del banco.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>El primero actúa por cuenta del banco. El uso para un fin propio cambia el análisis de su rol.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>El rol de cada proveedor se define solamente por el país donde procesa los datos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.2 distingue el encargo, que es un tratamiento por cuenta del responsable, e indica que quien usa los datos para otro fin responde como responsable. Recibir el mismo tipo de datos o procesarlos en cierto país no define por sí solo ese rol.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. En un caso ficticio, un agente actualiza tareas solo después de una aprobación humana. Un equipo quiere proponer su paso a producción. ¿Qué corresponde presentar y a quién?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Registrar la escritura con aprobación y presentar diseño y pruebas a tecnología, seguridad y cumplimiento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Registrar el flujo como solo lectura y pedir autorización al dueño de la automatización.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Registrar el flujo como autónomo y pedir autorización a quien aprueba cada tarea.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.3 clasifica la escritura con aprobación como un nivel distinto de solo lectura o escritura sin aprobación. Las áreas de tecnología, seguridad y cumplimiento deciden sobre el paso a producción. La persona dueña y quien aprueba cada acción cumplen funciones distintas.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1267,6 +1842,11 @@ Cuando yo diga que cerramos la semana, hazme el quiz de cierre de 6 preguntas, u
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-11.html"><small>Semana 11</small>n8n I · Flujos y manejo de errores</a>
       <a href="semana-13.html"><small>Semana 13</small>Power Automate I con Microsoft 365 · Flujos y aprobaciones</a>

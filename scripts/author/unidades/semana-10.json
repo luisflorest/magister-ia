@@ -1,0 +1,320 @@
+{
+  "semana": "10",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "En un taller bancario ficticio ya explicaste una respuesta HTTP y localizaste un campo en JSON. ¿Qué evidencia te falta para demostrar que sabes armar el flujo de la semana?",
+          "opciones": [
+            "Un informe que explique los códigos de estado y los campos del aviso.",
+            "Una ejecución que reciba un aviso, filtre y escriba o avise.",
+            "Una revisión que ordene los riesgos y proponga correcciones."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1, tabla 1, pide un flujo que reciba un aviso, filtre y escriba o avise. Explicar los códigos y los campos demuestra comprensión del intercambio de datos. Ordenar riesgos y proponer correcciones demuestra capacidad de revisión."
+        },
+        {
+          "enunciado": "En una práctica, el flujo de un banco ficticio registró dos veces una solicitud. El equipo también detectó un riesgo con los datos de entrada. ¿Qué resultado debería preparar para demostrar que sabe revisar los riesgos del flujo?",
+          "opciones": [
+            "Una ejecución exitosa con un aviso completo y su salida.",
+            "Una lectura del JSON que identifica los campos del aviso.",
+            "Hallazgos ordenados por gravedad, con una corrección para cada uno."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1, tabla 1, pide ordenar los hallazgos por gravedad y proponer su corrección. Una ejecución exitosa evidencia que el flujo puede funcionar. Leer los campos evidencia que puedes interpretar el JSON. En ambos casos queda pendiente la revisión de riesgos."
+        },
+        {
+          "enunciado": "Un equipo propone ensayar con datos ficticios y una cuenta de prueba, pero planea ejecutar el flujo en un computador del banco. ¿Qué ajuste permite realizar la práctica?",
+          "opciones": [
+            "Trasladar el ensayo a un computador personal y conservar la cuenta y los datos de prueba.",
+            "Usar la cuenta del banco en el computador personal y conservar los datos ficticios.",
+            "Mantener el equipo del banco y reemplazar la cuenta de prueba por otra nueva."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1 exige combinar computador personal, datos ficticios y cuenta de prueba. Usar la cuenta del banco incumple el requisito sobre la cuenta. Crear otra cuenta de prueba deja pendiente el cambio de computador."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Una herramienta consulta el estado de una solicitud a la API de un banco ficticio. ¿Cómo se reparten los papeles en el intercambio HTTP?",
+          "opciones": [
+            "La API envía la petición y la herramienta responde con el estado.",
+            "La herramienta envía la respuesta y la API confirma con una petición.",
+            "La herramienta envía la petición y la API devuelve la respuesta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.1 indica que el cliente inicia el intercambio y el servidor responde. La herramienta actúa como cliente y la API devuelve el resultado. Las otras opciones invierten los papeles o el orden de los mensajes."
+        },
+        {
+          "enunciado": "Una consulta a una API de prueba devuelve 403. El equipo planea autenticarse otra vez con el mismo acceso. ¿Qué revisión corresponde primero?",
+          "opciones": [
+            "Revisar si las credenciales tienen permiso para consultar el recurso.",
+            "Revisar si las credenciales faltan o si dejaron de ser válidas.",
+            "Revisar el tiempo de espera indicado por el límite de peticiones."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.2 distingue el 403, que señala falta de permiso, del 401, que indica credenciales ausentes o inválidas. El tiempo de espera puede indicarse cuando un 429 señala demasiadas peticiones."
+        },
+        {
+          "enunciado": "En el diseño de una consulta bancaria ficticia ya se eligió usar un token Bearer. ¿Cómo debería viajar el token?",
+          "opciones": [
+            "En la URL de la consulta, con la conexión cifrada.",
+            "En el encabezado Authorization, con la conexión cifrada.",
+            "En el encabezado Content-Type, con la conexión cifrada."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.3 indica enviar el token Bearer en Authorization sobre TLS. La URL puede quedar en registros y el §2.1 explica que Content-Type describe el tipo del cuerpo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio quiere procesar cada nueva solicitud al llegar y evitar consultas periódicas vacías. El sistema de origen puede emitir avisos. ¿Qué configuración cumple ambas condiciones?",
+          "opciones": [
+            "Usar un webhook que reciba un aviso del origen por cada solicitud.",
+            "Acortar el intervalo del sondeo para detectar antes las solicitudes.",
+            "Consultar al origen en horarios fijos y agrupar las solicitudes encontradas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.1 señala que el webhook inicia el flujo cuando llega el evento. Acortar el sondeo mantiene las consultas vacías y agrupar los resultados en horarios fijos posterga el procesamiento."
+        },
+        {
+          "enunciado": "El emisor de un aviso ficticio recibe «200 Accepted» de un webhook de Make sin módulo Webhook response. ¿Qué puede confirmar con ese mensaje?",
+          "opciones": [
+            "Que el escenario escribió el registro de prueba.",
+            "Que el aviso quedó en la cola de Make.",
+            "Que el escenario verificó la firma del aviso."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.2 indica que Make responde «200 Accepted» al encolar el aviso en esa configuración. El mensaje confirma la recepción. Para verificar la escritura o la validación de firma se requiere evidencia adicional."
+        },
+        {
+          "enunciado": "Un servicio de prueba envía avisos firmados a un banco ficticio. Si la dirección receptora se filtra, ¿qué comprobación permite validar el origen y el contenido de un aviso recibido?",
+          "opciones": [
+            "Comprobar que la petición llegó a la dirección esperada.",
+            "Comprobar que el cuerpo se puede leer como JSON.",
+            "Comparar la firma recibida con la calculada sobre el mensaje usando el secreto compartido."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.3 explica que la coincidencia de las firmas permite comprobar autenticidad e integridad. La dirección solo identifica dónde llegó el aviso y un cuerpo JSON válido solo confirma que se puede leer en ese formato."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Un aviso ficticio trae {\"requiereRevision\":true,\"observacion\":null}. ¿Cómo se leen esos dos valores?",
+          "opciones": [
+            "Como dos cadenas de texto, «true» y «null».",
+            "Como un booleano verdadero y un valor nulo explícito.",
+            "Como un booleano verdadero y un campo ausente."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1, tabla 4, identifica true como booleano y null como valor nulo explícito. Una cadena va entre comillas dobles y el campo observacion sí está presente."
+        },
+        {
+          "enunciado": "El aviso de un banco ficticio trae {\"solicitud\":{\"estados\":[\"recibida\",\"pendiente\"]}}. Con la notación del apunte, ¿qué ruta obtiene «pendiente»?",
+          "opciones": [
+            "solicitud.estados[1]",
+            "solicitud.estados[0]",
+            "solicitud.estados"
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.2 separa niveles con puntos e indexa la lista desde cero en esa notación. El índice 1 devuelve el segundo valor, el índice 0 devuelve «recibida» y la ruta sin índice devuelve la lista completa."
+        },
+        {
+          "enunciado": "Un módulo no puede leer el aviso {\"estado\":\"pendiente\",}. ¿Qué cambio corrige la sintaxis y conserva el nombre y el valor como texto?",
+          "opciones": [
+            "Cambiar las comillas dobles por simples y quitar la coma final.",
+            "Mantener la coma final y encerrar el objeto entre corchetes.",
+            "Quitar la coma final y conservar las comillas dobles."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.3 exige comillas dobles para los nombres de campo y las cadenas, y pide cerrar sin coma después del último elemento. Usar comillas simples introduce otro error. Agregar corchetes conserva la coma inválida y cambia la estructura."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "En un escenario de prueba, el disparador ya recibió el identificador de una solicitud. El paso siguiente debe encontrar la solicitud en el registro antes de escribir un resultado. ¿Qué tipo de módulo cumple esa tarea?",
+          "opciones": [
+            "Un módulo de acción que escribe el resultado en el destino.",
+            "Un disparador que inicia el flujo al recibir la solicitud.",
+            "Un módulo de búsqueda que encuentra el registro por identificador."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.1, tabla 5, asigna a la búsqueda la tarea de encontrar datos por un criterio como el identificador. El disparador inicia la ejecución y la acción descrita escribe el resultado una vez localizado el registro."
+        },
+        {
+          "enunciado": "Un equipo quiere controlar el inicio de cada ensayo y observar una sola ejecución antes de activar revisiones regulares. ¿Qué modalidad le sirve en esta etapa?",
+          "opciones": [
+            "Programada, porque ejecuta el escenario según un horario acordado.",
+            "Bajo demanda, porque permite iniciar el escenario a mano.",
+            "Inmediata, porque ejecuta el escenario al llegar un aviso."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.2, tabla 6, propone la ejecución bajo demanda para observar una prueba iniciada a mano. La programada depende de un horario y la inmediata, de la llegada del aviso."
+        },
+        {
+          "enunciado": "Un escenario de prueba debe escribir solicitudes con identificador y enviar un aviso cuando falte ese dato. ¿Qué diseño permite dirigir cada solicitud a su destino?",
+          "opciones": [
+            "Usar un router y exigir el identificador al escribir, o su ausencia al avisar.",
+            "Usar un filtro que exija el identificador antes del router y dejar abiertas ambas ramas.",
+            "Usar el mapeo para asignar el identificador a las dos ramas y dejar ambas sin condiciones."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.3 pide condiciones distintas en las ramas para separar casos completos e incompletos. Un filtro previo que exige el identificador detiene los avisos incompletos antes de que puedan notificarse. El mapeo asigna datos y deja sin resolver la decisión de ruta."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "El destino de prueba dejó de responder por un problema temporal. El equipo quiere guardar el fallo para reintentar y permitir que el resto del flujo siga. ¿Qué configuración cumple el objetivo?",
+          "opciones": [
+            "Elegir Retry y activar el guardado de ejecuciones incompletas.",
+            "Elegir Skip y omitir el bundle fallido para seguir con los restantes.",
+            "Elegir Commit y detener el flujo conservando lo que ya se procesó."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.1 indica que Retry guarda el fallo para reintentar, deja seguir el flujo y requiere activar el guardado de ejecuciones incompletas. Skip continúa omitiendo el bundle fallido y Commit detiene el flujo conservando lo procesado."
+        },
+        {
+          "enunciado": "Durante una prueba, la API devuelve 429 e incluye Retry-After. ¿Qué debe hacer el flujo antes de volver a consultar?",
+          "opciones": [
+            "Repetir la consulta de inmediato para comprobar si el límite sigue activo.",
+            "Renovar la credencial antes de enviar la misma petición.",
+            "Respetar la espera indicada en el encabezado."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.2 indica que 429 señala demasiadas peticiones y que Retry-After establece cuándo volver a intentar. Repetir de inmediato ignora esa espera y renovar la credencial deja sin atender el límite de peticiones."
+        },
+        {
+          "enunciado": "Un POST para crear un registro de prueba falló al devolver la respuesta. El flujo no sabe si el destino alcanzó a escribir. ¿Qué revisión evita crear un duplicado al reintentar?",
+          "opciones": [
+            "Reenviar el POST con el mismo cuerpo para conservar el efecto original.",
+            "Buscar si el registro del evento ya quedó guardado antes de reenviar.",
+            "Verificar que el aviso siga siendo válido y reenviarlo al mismo destino."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.3 indica que el POST pudo haber escrito antes del fallo de respuesta y pide comprobar si el registro ya existe. Repetir el cuerpo o validar el aviso confirma qué se enviaría, pero deja abierta la posibilidad de duplicar la escritura."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "En un banco ficticio, una conexión de prueba solo necesita consultar el estado de solicitudes. ¿Qué permiso se ajusta al principio de mínimo privilegio?",
+          "opciones": [
+            "Lectura y edición de solicitudes, por si el flujo necesita corregirlas.",
+            "Lectura de los estados de las solicitudes que procesa el flujo.",
+            "Lectura de todos los registros de prueba para facilitar el diagnóstico."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.1 indica que cada proceso recibe solo el acceso necesario. Leer los estados requeridos cumple la tarea. La edición amplía las acciones permitidas y la lectura de todos los registros amplía los datos accesibles."
+        },
+        {
+          "enunciado": "Un webhook de prueba recibe el estado y el nombre ficticio de una persona, pero el flujo solo usa el estado. Si el objetivo es que el nombre nunca llegue a la cola de Make, ¿qué cambio corresponde?",
+          "opciones": [
+            "Quitar el nombre en origen y enviar solo el estado.",
+            "Enviar ambos campos con la opción de datos confidenciales activada.",
+            "Recibir ambos campos y mapear solo el estado al registro final."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.2 pide enviar solo los campos necesarios y explica que la cola guarda todo lo que llega, incluso con la opción de datos confidenciales. Limitar el mapeo protege la salida, pero el nombre ya habría pasado por la cola."
+        },
+        {
+          "enunciado": "En una revisión bancaria ficticia se detecta que el flujo admite consultar solicitudes sin verificar si quien pide tiene permiso sobre ese registro. ¿Qué control aborda el hallazgo?",
+          "opciones": [
+            "Configurar alertas y límites de gasto para las consultas.",
+            "Revisar el historial de fallos y las ejecuciones incompletas.",
+            "Validar el permiso sobre cada solicitud antes de devolver sus datos."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.3, tabla 8, vincula el acceso indebido a registros con la falta de autorización por dato. Los límites de gasto controlan el consumo excesivo y revisar ejecuciones incompletas ayuda a gestionar fallos repetidos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "En el flujo de aumento de línea de un banco ficticio, ¿qué regla debe filtrar los avisos que pasan hacia la acción principal?",
+          "opciones": [
+            "Aceptar solicitudes pendientes, aunque su monto quede bajo el umbral.",
+            "Aceptar montos sobre el umbral, aunque su estado sea distinto de pendiente.",
+            "Aceptar solicitudes pendientes cuyo monto supere el umbral."
+          ],
+          "correcta": 2,
+          "explicacion": "Los §8.1 y §8.2 exigen que la solicitud esté pendiente y que el monto supere el umbral. Las otras reglas comprueban una sola condición y dejan pasar casos que el entregable debe detener."
+        },
+        {
+          "enunciado": "Ya probaste una solicitud pendiente sobre el umbral y el flujo la procesó. ¿Qué par de avisos permite comprobar por separado las dos condiciones que deben detener el paso?",
+          "opciones": [
+            "Uno con estado distinto y monto bajo, y otro pendiente sobre el umbral.",
+            "Uno con estado distinto y monto sobre el umbral, y otro pendiente bajo el umbral.",
+            "Dos con estado distinto y montos diferentes, ambos bajo el umbral."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.3 pide un caso que pase, otro con estado distinto y otro bajo el umbral. Mantener la otra condición válida permite identificar cuál detuvo el paso. Combinar ambas causas en un aviso o repetir el caso que pasa deja incompleta esa comprobación."
+        },
+        {
+          "enunciado": "El escenario de prueba funciona de punta a punta y el historial confirma los tres casos. ¿Qué falta preparar para demostrar los criterios de errores y de seguridad antes de entregar?",
+          "opciones": [
+            "Elegir un directivo de error y documentar la revisión de riesgos del flujo.",
+            "Agregar otra ejecución exitosa y adjuntar la salida del módulo final.",
+            "Explicar el JSON y describir cómo el router evalúa las ramas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.4 pide elegir un directivo de error y entregar la revisión de riesgos, con controles como cuenta de prueba y URL secreta. Otra ejecución exitosa refuerza la evidencia de funcionamiento. Explicar JSON y router cubre comprensión técnica."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Ante un comité ficticio, el equipo explica qué campos entran al flujo, pero solo dice que el registro final queda en el banco. ¿Qué información falta para responder dónde viven los datos?",
+          "opciones": [
+            "Los lugares de almacenamiento, incluida la cola y el historial de Make, y el plazo de retención.",
+            "El número de créditos por ejecución y la frecuencia prevista del flujo.",
+            "Las áreas que usan el registro final y el orden de las aprobaciones internas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.1 ordena la conversación en torno a qué datos entran, dónde se guardan y por cuánto tiempo. La cola y el historial también cuentan. Los créditos y las aprobaciones internas dejan sin responder dónde quedan los datos y por cuánto tiempo."
+        },
+        {
+          "enunciado": "En un caso de comité, el contrato indica que el proveedor procesa datos únicamente por cuenta del banco. ¿Qué figura describe el capítulo para ese caso?",
+          "opciones": [
+            "Cesión, porque los datos pasan por un proveedor externo.",
+            "Cesión, porque el contrato encarga una tarea fuera del banco.",
+            "Encargo, porque el proveedor trata los datos por cuenta del banco."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.2 distingue el encargo, en que el proveedor trata los datos por cuenta del banco, de la cesión, que transfiere datos de un responsable a otro. Que el proveedor sea externo o tenga un contrato para ejecutar la tarea es insuficiente para clasificar el caso como cesión."
+        },
+        {
+          "enunciado": "Un prototipo para un banco ficticio pasó las pruebas con datos simulados. El equipo quiere llevar la propuesta al trabajo. ¿Qué acción corresponde según el apunte?",
+          "opciones": [
+            "Habilitar un piloto cuando el equipo confirme que pasó las pruebas.",
+            "Presentar el diseño, las pruebas y el tratamiento de datos a tecnología, seguridad y cumplimiento para que decidan.",
+            "Entregar a tecnología el diseño para implementarlo y presentar las pruebas a seguridad y cumplimiento después."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.3 pide llevar el diseño, las pruebas y las respuestas sobre los datos a quienes gobiernan tecnología, seguridad y cumplimiento. Pasar las pruebas respalda el prototipo. Iniciar el piloto o implementar el diseño antes de esa decisión adelanta el uso en el trabajo."
+        }
+      ]
+    }
+  ]
+}

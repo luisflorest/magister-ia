@@ -28,6 +28,7 @@
   <script src="labs/s7-permisos.js" defer></script>
   <script src="labs/s7-agents.js" defer></script>
   <script src="labs/s7-comparador.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="07" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -118,6 +119,47 @@
       <a href="#caso">Caso ficticio</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. Qué es un agente de programación</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Las tres herramientas</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Permisos y aislamiento</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Contexto y reglas del proyecto: AGENTS.md y CLAUDE.md</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Trabajar bien con un agente</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Qué dice la evidencia sobre productividad</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. La misma tarea en dos herramientas</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Uso responsable desde esta semana</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -202,6 +244,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Dos personas preparan la comparación de la semana. Una propone calcular cuotas con la primera herramienta y validar plazos con la segunda. ¿Qué ajuste permite hacer la comparación que pide el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>Asignar una parte de la calculadora a cada herramienta y evaluar ambas con la misma rúbrica.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>Resolver la calculadora completa con pruebas en cada herramienta y comparar las dos ejecuciones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Repetir la calculadora en una sola herramienta, con dos pedidos distintos, y comparar las salidas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 pide resolver la misma calculadora de cuota fija con pruebas en Claude Code y en Codex o Antigravity. Repartir el trabajo compara tareas distintas. Variar el pedido en una sola herramienta deja pendiente la comparación entre herramientas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En la práctica de una calculadora ficticia, el equipo redactó cómo correr las pruebas y qué archivos debe evitar el agente. Quiere comprobar si ese texto funciona como archivo de reglas. ¿Qué ejercicio le sirve?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>El simulador de permisos, para clasificar las acciones que propone el agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>El comparador de herramientas, para completar la rúbrica de dos ejecuciones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>El constructor de AGENTS.md, para armar el archivo y revisar su puntuación.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 asigna al constructor la práctica de escribir y evaluar un archivo de reglas. El simulador clasifica acciones y el comparador puntúa ejecuciones de la misma tarea.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. La calculadora ficticia se ve correcta en pantalla, pero la persona que supervisó la práctica aprobó acciones sin saber qué autorizaba. ¿Qué resultado de aprendizaje necesita reforzar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>Distinguir permisos y aislamiento al evaluar qué puede hacer el agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>Escribir convenciones de nombres y formato para guiar al agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>Leer estudios de productividad antes de estimar un ahorro de tiempo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 plantea entender qué se autoriza al aprobar una acción y distinguir permisos de aislamiento. Las convenciones orientan la escritura del código y los estudios ayudan a interpretar la productividad. Ambos objetivos dejan abierta la duda sobre la autorización.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Qué es un agente de programación</h2>
@@ -254,6 +355,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Tras editar una calculadora ficticia, el agente ejecuta una prueba y obtiene un resultado distinto del esperado. Si sigue el ciclo descrito en el apunte, ¿cómo usa ese resultado?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Cierra el ciclo con un resumen, porque la prueba ya se ejecutó.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Espera un nuevo objetivo antes de volver a leer el proyecto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Usa el fallo para orientar la siguiente revisión del código.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 explica que el agente observa el fallo y lo usa como información al repetir el ciclo. Ejecutar una prueba fallida deja trabajo pendiente y el agente puede elegir los pasos intermedios sin recibir un objetivo nuevo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Una herramienta revisa el repositorio, edita una función de cuotas y ejecuta sus pruebas. ¿Qué observación permite distinguirla de un chat y de un autocompletado?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>La herramienta ejecutó directamente los cambios y las pruebas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>La herramienta recibió el objetivo en lenguaje natural.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>La herramienta propuso código pertinente al proyecto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 distingue las herramientas por quién ejecuta las acciones. Un chat puede recibir un pedido y entregar código como texto. Un autocompletado también propone código, pero la persona acepta o rechaza cada sugerencia.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Dos agentes reciben el mismo objetivo para una calculadora ficticia. Uno parte por leer las pruebas y el otro por revisar la función. ¿Qué explica esa diferencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Al fijar un objetivo, la persona deja que cada agente ajuste sus propios límites.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>La persona fija el objetivo y los límites, y cada agente elige cómo avanzar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Los agentes deben seguir la misma secuencia cuando el pedido es idéntico.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 asigna a la persona el objetivo y los límites, y al agente la elección de los pasos intermedios. Los límites siguen vigentes y el pedido común permite que cada agente empiece por un archivo distinto.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Las tres herramientas</h2>
@@ -338,6 +498,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un grupo quiere comparar las tres herramientas desde la terminal de su computador personal. ¿Qué conclusión permite la comparación del capítulo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Las tres tienen una interfaz de línea de comandos para esa práctica.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Claude Code y Codex tienen terminal, y Antigravity requiere una app.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Codex y Antigravity tienen terminal, y Claude Code requiere un IDE.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.4 indica que Claude Code, Codex y Antigravity tienen una CLI. Exigir una app para Antigravity o un IDE para Claude Code descartaría opciones de terminal que sí están en la tabla.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Para repetir una práctica, una persona pasa de la app de Antigravity a su CLI y deja la configuración inicial de ambas. ¿Qué diferencia debe considerar respecto del aislamiento?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>En ambas interfaces el sandbox parte activo con la configuración inicial.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>En ambas interfaces el sandbox parte apagado con la configuración inicial.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>El sandbox parte activo en la app y apagado en la CLI.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.3 distingue el sandbox activo en la app con el preajuste Default y apagado al inicio en la CLI. Aplicar el ajuste de una interfaz a ambas deja fuera esa diferencia.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un equipo quiere mantener un único texto de reglas compartido. En el proyecto ya existe un CLAUDE.md que quiere conservar. ¿Qué configuración sigue la comparación del apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Poner las reglas comunes en CLAUDE.md y esperar que las tres herramientas las lean.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Poner las reglas comunes en AGENTS.md e importarlo desde CLAUDE.md.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Poner las reglas comunes en AGENTS.md y dejar ambos archivos independientes.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.4 señala que Codex y Antigravity leen AGENTS.md directamente y que Claude Code puede leerlo mediante una importación. CLAUDE.md por sí solo deja fuera a las otras dos herramientas. Con ambos archivos independientes, Claude Code usa CLAUDE.md.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Permisos y aislamiento</h2>
@@ -426,6 +645,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Se aprueba un comando de pruebas para un proyecto ficticio. Por error, el comando intenta escribir fuera de la carpeta permitida. ¿Qué control puede detener esa escritura después de aprobada la ejecución?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>El permiso que abrió la solicitud de aprobación para ejecutar las pruebas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>El criterio de término que pide entregar una salida de pruebas correcta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>El sandbox que restringe las escrituras del comando.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.1 explica que el sandbox restringe dónde puede escribir un comando aunque ya se haya aprobado. El permiso resuelve la consulta anterior a la ejecución, y el criterio de término define el resultado esperado.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. En Claude Code, una acción coincide con una regla de denegación y también con una de consulta. ¿Qué resultado corresponde al orden de evaluación descrito?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>Se consulta a la persona y la decisión depende de su respuesta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>Se bloquea la acción por la precedencia de la denegación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>El clasificador del modo auto resuelve el conflicto entre las reglas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.2 establece el orden deny, ask, allow y aplica la primera regla que coincide. La denegación se aplica antes de consultar y su precedencia queda definida por la regla, sin quedar a juicio del clasificador.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. En el simulador, quieres que una acción quede pendiente hasta que puedas revisar la propuesta y decidir si procede. ¿Qué clasificación representa ese control?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Preguntar, para que el agente muestre la acción y espere una respuesta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Bloquear, para impedir que el agente ejecute la acción propuesta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Permitir, para que el agente ejecute la acción sin consultar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4.3 define Preguntar como mostrar la acción y esperar una respuesta. Bloquear la impide por regla y Permitir deja que el agente actúe sin consultar. Solo Preguntar reserva una decisión para ese caso.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Contexto y reglas del proyecto: AGENTS.md y CLAUDE.md</h2>
@@ -543,6 +821,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En Codex, las reglas de la raíz y las de una subcarpeta indican convenciones distintas para nombrar pruebas. Si el trabajo se hace desde esa subcarpeta, ¿qué convención prima?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>La de la raíz, porque el recorrido de reglas comienza ahí.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>La de la subcarpeta, porque queda más cerca del directorio de trabajo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>La del archivo más corto, porque sus instrucciones son más específicas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1 indica que Codex recorre desde la raíz al directorio actual y prioriza el archivo más cercano. El orden del recorrido y la extensión del archivo no determinan esa prioridad.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Para una calculadora ficticia, ¿qué contenido conviene dejar en el archivo de reglas del proyecto?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>Cómo probar el código, cómo nombrar archivos y qué carpetas quedan fuera del trabajo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>Una copia de las pruebas y de su última salida para orientar las siguientes ejecuciones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>Un registro de decisiones de cada sesión y una lista de mejoras que podrían hacerse.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 recomienda instrucciones breves y específicas sobre pruebas, convenciones y límites del trabajo. Copiar pruebas y sus salidas reemplaza instrucciones operativas por material de referencia. El historial y las mejoras tentativas tampoco fijan cómo trabajar en la tarea actual.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un equipo de práctica quiere bloquear la lectura directa de un archivo con la herramienta de archivos del agente. La prohibición ya está escrita en CLAUDE.md. ¿Qué ajuste aplica el control desde los permisos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Copiar la prohibición en AGENTS.md para reforzarla en ambos archivos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Mover la prohibición al inicio de CLAUDE.md y acortar el resto del texto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Configurar una regla deny de permisos para esa lectura.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 explica que los archivos de reglas sirven como contexto y el modelo decide seguirlos. Repetir o destacar la instrucción sigue dejándola como contexto. La herramienta aplica la regla deny de permisos.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Trabajar bien con un agente</h2>
@@ -589,6 +926,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo quiere corregir el tratamiento de un plazo cero en una calculadora ficticia. ¿Qué pedido delimita la tarea y deja un criterio de término comprobable?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Corrige el rechazo de plazo cero y termina cuando pase la prueba de ese caso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Revisa la validación completa de la calculadora y deja el código más claro.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Mejora el control de plazos y explica cómo debería funcionar el cálculo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.1 recomienda pedir una tarea pequeña con una condición comprobable de término. La prueba del plazo cero da un resultado observable. Revisar toda la validación amplía el alcance y explicar el cálculo deja sin verificar el comportamiento.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. El agente entrega una salida exitosa de pruebas, pero el diff muestra que desactivó la prueba que fallaba. ¿Cómo corresponde actuar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Aceptar el cambio y anotar que el caso queda para una siguiente entrega.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Rechazar el cambio y restituir la prueba desactivada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Pedir una nueva salida del mismo comando y aceptar si vuelve a pasar.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 identifica la desactivación de una prueba para obtener una ejecución exitosa como señal de alerta. Pide rechazar el cambio y restituir la prueba. Aceptar o repetir la ejecución deja el caso sin cobertura.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. En una práctica, solo un comando de terminal modificó un archivo y el punto de control del agente no lo restaura. Antes de empezar se había guardado el estado con git. ¿Qué respaldo permite volver a la versión anterior?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>El resumen del agente, que registra el objetivo de la modificación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>El punto de control de la conversación, que incluye el pedido original.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>El estado guardado con git antes de que el agente actuara.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.3 recomienda guardar el estado con git antes de empezar. El punto de control descrito puede dejar fuera archivos que solo tocó un comando de terminal. El resumen describe la modificación, pero no guarda una versión restaurable.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Qué dice la evidencia sobre productividad</h2>
@@ -636,6 +1032,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Al presentar el estudio original, alguien usa su resultado para afirmar que los agentes actuales siempre aumentan el tiempo de trabajo. ¿Qué corrección corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Conservar la conclusión general porque las tareas se asignaron al azar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Acotar el resultado a las tareas, participantes y herramientas estudiadas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Descartar el tiempo medido porque los participantes se sintieron más rápidos.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 acota el estudio por la cantidad de participantes, el tipo de tarea y la época de las herramientas. La asignación al azar descrita en el §7.1 no amplía ese alcance. La sensación de rapidez tampoco sustituye el tiempo medido.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un informe lee la actualización del estudio y afirma que las estimaciones bastan para asegurar una reducción del tiempo. ¿Qué observación del capítulo cuestiona esa conclusión?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Los participantes del estudio inicial esperaban que la IA los acelerara.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Las estimaciones de los dos grupos apuntan a reducciones de distinto tamaño.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Los intervalos de ambos grupos incluyen cero y la evidencia es débil.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2 señala que los intervalos incluyen cero y no permiten una conclusión firme. Que las estimaciones puntuales sean distintas no resuelve esa incertidumbre. Las expectativas del estudio inicial tampoco aclaran qué ocurrió en la actualización.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Una persona siente que terminó antes una práctica bancaria ficticia gracias al agente. ¿Qué evidencia permitiría evaluar esa impresión para su propia tarea?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Registrar el tiempo y la calidad del resultado en la práctica.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Usar el promedio publicado como estimación del ahorro local.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Pedir a quienes participaron que estimen cuánto tiempo ahorraron.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 pide medir tiempo y calidad en la propia tarea. Un promedio de otro estudio corresponde a otro contexto y las estimaciones de quienes participaron siguen siendo percepciones.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. La misma tarea en dos herramientas</h2>
@@ -782,6 +1237,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En la calculadora ficticia, la prueba con tasa mensual cero falla porque se aplicó directamente la fórmula general. ¿Qué resultado debe exigir la prueba para ese caso?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Un error que indique que la tasa debe ser mayor que cero.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>El capital completo como cuota, cualquiera sea el plazo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>El capital dividido por la cantidad de cuotas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8.1 indica que la fórmula general divide por cero en este caso y define la cuota como capital dividido por el plazo. Rechazar la tasa cero elimina un caso válido. Cobrar el capital completo como cuota pasa por alto la cantidad de cuotas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Dos personas comparan sus ejecuciones. Una quiere registrar solo el tiempo que el agente estuvo trabajando; la otra propone medir el esfuerzo humano según el apunte. ¿Qué datos corresponden a ese criterio?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>El tiempo total y cuántas veces tuvo que intervenir la persona.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>La duración de las pruebas y cuántos archivos se modificaron.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>El tiempo que demoró el agente en escribir el código y su salida final.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§8.2 y 8.3 usan el tiempo total y las intervenciones para evaluar el esfuerzo humano. La duración de las pruebas y los archivos modificados describen otros aspectos, y el tiempo de escritura del agente omite las intervenciones.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. La rúbrica clasifica los resultados como empate técnico. Una herramienta obtuvo mejor nota en claridad del cambio y la otra en esfuerzo humano. ¿Qué conclusión corresponde entregar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Dar por ganadora a la herramienta con mayor claridad, porque su cambio es más fácil de revisar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Informar el empate técnico y explicar cuándo conviene cada herramienta según las notas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Informar el empate técnico y omitir las diferencias por criterio para mantener la comparación pareja.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§8.3 y 8.4 indican informar el empate técnico y explicar para qué situación conviene cada herramienta. Usar la claridad como desempate altera la regla. Omitir las diferencias por criterio deja la conclusión sin la evidencia que la sustenta.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Uso responsable desde esta semana</h2>
@@ -810,7 +1324,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo tiene datos ficticios para la práctica, pero preparó el repositorio en un equipo del banco e inició sesión con una cuenta real. ¿Qué cambio deja la práctica dentro de las condiciones del capítulo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Trasladar la práctica a un computador personal, mantener los datos ficticios y evitar la cuenta real.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Mantener el equipo del banco, cerrar la cuenta real y trabajar con los datos ficticios.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Trasladar la práctica a un computador personal y conservar la cuenta real con el repositorio ficticio.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 exige un computador personal y datos ficticios, y excluye cuentas reales. Cerrar la sesión deja pendiente cambiar el equipo. Trasladar el repositorio manteniendo la cuenta real deja pendiente la restricción sobre cuentas.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. En un repositorio de práctica quedó un archivo con una clave real. El equipo ya configuró una denegación para leerlo. ¿Qué debe hacer antes de continuar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Conservar el archivo y aprobar solo los comandos de pruebas que muestre el agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Retirar el archivo con la clave de la carpeta de trabajo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Mantener el archivo y añadir su ruta a las instrucciones del proyecto.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.2 pide mantener las claves fuera de la carpeta porque la regla frena las herramientas de lectura y algunos comandos, pero un programa puede abrir el archivo por su cuenta. Revisar comandos y añadir instrucciones dejan la clave presente.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Después de una práctica con datos ficticios, alguien propone repetirla con datos reales de clientes y pide al equipo decidir si el marco chileno lo permite. ¿Qué respuesta se ajusta al apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Aceptar la prueba si el equipo revisa todos los comandos que va a ejecutar el agente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Usar la lista de normas del capítulo para decidir internamente si se puede hacer la prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Mantener la práctica ficticia y derivar la consulta a las áreas competentes.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.3 remite las consultas sobre el alcance de las normas a las áreas competentes, y el §9.1 mantiene la práctica con datos ficticios. Revisar comandos deja abierta la exposición a datos reales. La lista de normas orienta la consulta y carece de una interpretación aplicable al caso.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1176,7 +1751,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-06.html"><small>Semana 6</small>Claude, carpetas, conectores y skills</a>
       <a href="semana-08.html"><small>Semana 8</small>OpenClaw, autonomía y permisos</a>

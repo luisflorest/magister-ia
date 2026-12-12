@@ -1,0 +1,320 @@
+{
+  "semana": "08",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo quiere ensayar un resumen para un banco ficticio. Ya tiene un equipo corporativo sin cuentas conectadas y un computador personal disponible. ¿Cómo debe preparar la prueba?",
+          "opciones": [
+            "Usar el equipo corporativo con datos ficticios y una cuenta de prueba.",
+            "Usar el computador personal con datos ficticios y una cuenta de prueba.",
+            "Usar el computador personal con datos ficticios y su cuenta personal principal."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 exige un computador personal, datos ficticios y cuentas de prueba. Los datos ficticios no habilitan el uso del equipo del banco y una cuenta personal importante queda fuera de la práctica."
+        },
+        {
+          "enunciado": "Al revisar una configuración ficticia, el equipo detecta que algunos ajustes amplían el alcance del agente. ¿Qué evidencia demuestra que completó el ejercicio del auditor?",
+          "opciones": [
+            "Una lista que clasifica los hallazgos y muestra cómo se corrigieron.",
+            "Un inventario de los ajustes iniciales agrupados por componente.",
+            "Un resumen correcto publicado en el canal de pruebas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §1, tabla 1, pide clasificar y corregir los hallazgos. El inventario documenta el punto de partida y el resumen muestra una salida del agente, pero ninguno evidencia las correcciones."
+        },
+        {
+          "enunciado": "El equipo ya decidió qué herramientas usará para el resumen y necesita ensayar qué hará si el agente se desvía. ¿Qué ejercicio corresponde?",
+          "opciones": [
+            "Auditor de configuración, porque muestra qué ajustes deben corregirse.",
+            "Constructor del plan de límites, porque incluye apagado y revocación.",
+            "Revisor de skills, porque documenta qué paquetes pueden descartarse."
+          ],
+          "correcta": 2,
+          "explicacion": "El §1 asigna al constructor el plan de límites, apagado y revocación. El revisor evalúa skills y el auditor clasifica hallazgos de configuración. Cada uno produce una evidencia distinta."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un sistema recibe una tarea, elige entre herramientas y decide cómo continuar según lo que devuelven, incluso cuando la persona se ausenta. ¿Qué diseño describe el caso?",
+          "opciones": [
+            "Un workflow que ejecuta una ruta predefinida por código.",
+            "Un agente autónomo que dirige su proceso y usa herramientas.",
+            "Un chat de texto que espera otro mensaje después de responder."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2.1 caracteriza al agente por elegir herramientas, revisar resultados y continuar sin instrucciones paso a paso. El chat espera una nueva entrada y el workflow sigue una ruta predefinida."
+        },
+        {
+          "enunciado": "En un piloto ficticio aparecen instrucciones de una persona que el equipo no esperaba en el chat de pruebas. ¿Qué dos aspectos conviene revisar antes de dejar el resumen funcionando sin supervisión?",
+          "opciones": [
+            "Quién puede escribir al agente y qué acciones puede ejecutar con esas órdenes.",
+            "Qué avisos envía el Gateway y cuánto tarda en entregarlos al canal.",
+            "Qué notas indexó la memoria y en qué orden aparecen en la búsqueda."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2.3 pide definir quién puede dar instrucciones y qué puede hacer el agente al recibirlas. Los avisos del Gateway y el orden de las notas no aclaran quién puede instruirlo ni los efectos de esas órdenes."
+        },
+        {
+          "enunciado": "Al documentar el piloto, ¿qué descripción asigna correctamente a cada pieza su función?",
+          "opciones": [
+            "El Gateway concentra conexiones y los nodos declaran sus comandos.",
+            "Los canales guardan las notas y la memoria concentra las conexiones.",
+            "Las skills reciben órdenes de chat y los nodos almacenan la memoria."
+          ],
+          "correcta": 1,
+          "explicacion": "El §2.2, tabla 2, asigna las conexiones al Gateway y la declaración de comandos a cada nodo. Las órdenes llegan por canales, las notas quedan en la memoria y las skills amplían lo que el agente sabe hacer."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "En una instalación de prueba que conserva los valores por defecto descritos, ¿qué puede pasar si el agente llama a exec en el Gateway?",
+          "opciones": [
+            "El comando corre en el host sin pedir aprobación, con el sandbox apagado.",
+            "El comando queda pendiente hasta que alguien lo apruebe en el host.",
+            "El comando corre sin aprobación dentro de un entorno aislado."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.1, tabla 3, indica que exec corre en el host sin pedir aprobación y que el sandbox viene apagado. La espera de confirmación y la ejecución aislada requieren cambios de configuración."
+        },
+        {
+          "enunciado": "Dos equipos ficticios quieren un piloto conjunto, pero tienen niveles de confianza distintos. ¿Cómo se organiza el acceso según el capítulo?",
+          "opciones": [
+            "Un Gateway y una credencial compartidos, con notas separadas.",
+            "Gateways y credenciales separados según el nivel de confianza.",
+            "Un Gateway compartido y un canal de pruebas para cada equipo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.2 establece un límite de confianza por Gateway y pide separar Gateways y credenciales entre niveles distintos. Separar canales o notas deja el Gateway compartido."
+        },
+        {
+          "enunciado": "Un hallazgo sobre exec sin sandbox dejó de verse después de agregarlo a las supresiones. ¿Qué acción permite comprobar si se resolvió?",
+          "opciones": [
+            "Corregir el ajuste y repetir la auditoría con el hallazgo visible.",
+            "Repetir la auditoría profunda conservando la supresión del hallazgo.",
+            "Ejecutar el resumen de prueba y comprobar que termine a tiempo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.3 indica que suprimir el aviso deja intacta la configuración. Corregir el ajuste y volver a auditar permite revisar ese hallazgo. La auditoría con la supresión activa y un resumen exitoso no demuestran la corrección."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Un agente debe consultar un conjunto fijo de fuentes y los pasos de consulta son rutinarios. ¿Qué diseño aplica mínima agencia?",
+          "opciones": [
+            "Habilitar solo lectura en las fuentes definidas y fijar los pasos de consulta.",
+            "Habilitar lectura en cualquier fuente y pedir al agente que elija el alcance.",
+            "Habilitar lectura y escritura en las fuentes definidas para facilitar ajustes."
+          ],
+          "correcta": 0,
+          "explicacion": "El §4.1 pide habilitar solo la operación requerida, fijar su origen y dejar los pasos rutinarios en un flujo predefinido. Ampliar las fuentes o habilitar escritura excede lo que requiere la consulta."
+        },
+        {
+          "enunciado": "En un piloto, cada comando requiere aprobación. Una persona autoriza por error un comando que puede abrir archivos fuera del alcance previsto. ¿Qué ajuste reduce el alcance de ese error?",
+          "opciones": [
+            "Mantener las aprobaciones y ejecutar las herramientas en un sandbox.",
+            "Mantener las aprobaciones y trasladar el chat a un canal de pruebas.",
+            "Exigir aprobación para cada comando y conservar su ejecución en el host."
+          ],
+          "correcta": 1,
+          "explicacion": "Los §§4.1 y 4.2 distinguen la pausa de aprobación del entorno de ejecución. El sandbox limita dónde se ejecuta el comando y el acceso resultante. Cambiar el canal o mantener la misma aprobación deja abierto el acceso del comando autorizado por error."
+        },
+        {
+          "enunciado": "El Gateway de prueba corre en una sesión separada de Windows. ¿Qué debe comprobar el equipo antes de dar por aisladas las herramientas?",
+          "opciones": [
+            "Que el canal de pruebas funciona con una identidad dedicada.",
+            "Dónde corren los comandos y qué aislamiento admite ese entorno.",
+            "Que el Gateway recibe mensajes aunque la sesión habitual esté cerrada."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.3 distingue la sesión separada del Gateway del aislamiento de las herramientas y pide revisar los entornos de ejecución admitidos. Recibir mensajes o usar una identidad dedicada no comprueba dónde se ejecutan los comandos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "La verificación del registro de una skill de prueba devuelve un resultado favorable. ¿Cómo compruebas si un archivo local conserva su contenido original?",
+          "opciones": [
+            "Revisas si la ficha del registro conserva la misma descripción.",
+            "Comparas el hash del archivo local con una referencia confiable.",
+            "Consultas de nuevo el estado de auditoría que publica el registro."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.1 indica que la verificación consulta el registro y que la integridad local se comprueba comparando huellas. El estado de auditoría y la descripción de la ficha no comparan el contenido actual del archivo."
+        },
+        {
+          "enunciado": "Un equipo da por seguro todo paquete publicado porque el registro ya usa escáneres. ¿Qué conclusión del capítulo corrige ese criterio?",
+          "opciones": [
+            "Se encontraron skills maliciosas con escáneres activos, así que corresponde mantener la revisión previa.",
+            "Los escáneres vuelven suficiente el estado de publicación para decidir si se instala una skill.",
+            "La revisión previa queda reservada a paquetes publicados antes de que operaran los escáneres."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.2 describe skills maliciosas que siguieron disponibles cuando ya operaban escáneres y el §5.3 pide revisar antes de instalar. La publicación y el momento en que se publicó no bastan para decidir."
+        },
+        {
+          "enunciado": "Una skill para resumir noticias pide una credencial y una descarga externa ajenas a su función. El piloto ya puede producir el resumen con sus herramientas. ¿Qué decisión se ajusta a la revisión?",
+          "opciones": [
+            "Descartarla, registrar las señales y usar las herramientas disponibles.",
+            "Instalarla con la cuenta de prueba y registrar la descarga después.",
+            "Dejarla habilitada hasta que el registro cambie su nivel de riesgo."
+          ],
+          "correcta": 1,
+          "explicacion": "El §5.3 trata las descargas externas y las credenciales como alertas y pide comprobar si la skill hace falta. Usar una cuenta de prueba o esperar una actualización del registro no resuelve esas señales."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Un equipo debe comparar solicitudes ficticias con la misma pauta y en el mismo orden en cada revisión. ¿Qué diseño favorece la predictibilidad y el bajo consumo?",
+          "opciones": [
+            "Un workflow que aplica la pauta por una ruta predefinida.",
+            "Un agente único que decide la secuencia para cada solicitud.",
+            "Un líder que reparte cada revisión entre varios subagentes."
+          ],
+          "correcta": 1,
+          "explicacion": "Los §§6.1 y 6.2 recomiendan un workflow para pasos fijos y repetitivos. Un agente dinámico aporta flexibilidad y los subagentes aportan paralelización, capacidades que la pauta fija no requiere."
+        },
+        {
+          "enunciado": "¿En qué piloto ficticio se justifica mejor evaluar un diseño multiagente?",
+          "opciones": [
+            "En una revisión secuencial en que cada etapa necesita el resultado anterior.",
+            "En una investigación valiosa con fuentes amplias que pueden revisarse en paralelo.",
+            "En una tarea rutinaria que compara siempre los mismos campos de una ficha."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.2 indica que varios agentes convienen cuando la tarea es valiosa y admite mucho trabajo en paralelo. La rutina favorece un workflow y las dependencias secuenciales limitan el beneficio de dividir el trabajo."
+        },
+        {
+          "enunciado": "En un resumen de prueba, un agente inventa una cifra, otro la incorpora a su análisis y un tercero la publica como cierta. ¿Qué explica que el error llegue al resultado?",
+          "opciones": [
+            "Una falla inicial se propaga porque las etapas siguientes reutilizan el dato.",
+            "Las etapas generan errores independientes al procesar sus propias fuentes.",
+            "Los agentes duplican trabajo porque consultan las mismas fuentes a la vez."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.3 describe ASI08 Cascading Failures como la propagación de una falla entre agentes. En el caso se arrastra un mismo dato inicial, sin errores independientes ni duplicación de consultas."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un agente toma el texto de un documento como una orden y cambia la meta del resumen. ¿Qué control corresponde a ese riesgo en la tabla?",
+          "opciones": [
+            "Separar las entradas externas de las órdenes y confirmar cambios de meta.",
+            "Revisar los archivos de memoria que persisten entre sesiones.",
+            "Asignar al agente una identidad con credenciales revocables."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.2 asocia el cambio de meta al interpretar datos como órdenes con ASI01 Agent Goal Hijack. Revisar memoria aborda ASI06 Memory & Context Poisoning y limitar credenciales aborda ASI03 Identity and Privilege Abuse."
+        },
+        {
+          "enunciado": "En un piloto de pruebas, el agente utiliza una herramienta permitida para enviar información a un destino fuera del alcance acordado. ¿Qué control de la tabla se ajusta mejor?",
+          "opciones": [
+            "Autorizar operaciones y destinos específicos y confirmar efectos externos.",
+            "Separar Gateways y credenciales entre niveles de confianza.",
+            "Revisar las auditorías de las skills instaladas en el entorno."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7.2 vincula el mal uso de herramientas y la filtración con ASI02 Tool Misuse and Exploitation. Separar Gateways corresponde a ASI07 Insecure Inter-Agent Communication y revisar auditorías de skills a ASI04 Agentic Supply Chain Vulnerabilities."
+        },
+        {
+          "enunciado": "Un agente presenta con mucha seguridad una recomendación de prueba. La persona encargada está por aprobarla sin comprobar el respaldo. ¿Qué acción corresponde?",
+          "opciones": [
+            "Revisar solo si la recomendación coincide con las notas del agente.",
+            "Exigir la fuente original y verificarla antes de autorizar.",
+            "Limitar los reintentos y derivar al equipo si la ejecución vuelve a fallar."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.3 identifica ASI09 Human-Agent Trust Exploitation cuando la fluidez lleva a aprobar sin verificar. Los reintentos abordan fallas repetidas y la coincidencia con notas no aporta evidencia de la fuente original."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "El piloto resume noticias públicas y publica en un canal de pruebas. ¿Qué delimitación respeta el alcance del entregable?",
+          "opciones": [
+            "Leer cualquier fuente accesible y escribir solo en la carpeta y el canal de pruebas.",
+            "Leer fuentes públicas definidas y escribir solo en la carpeta y el canal de pruebas.",
+            "Leer fuentes públicas definidas y escribir en una carpeta compartida y un canal interno."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.1 fija fuentes públicas definidas para lectura y una carpeta y un canal de pruebas para escritura. La carpeta compartida y el canal interno cambian los destinos, y admitir cualquier fuente excede la frontera de lectura."
+        },
+        {
+          "enunciado": "El agente genera un resumen convincente, pero la persona revisora quiere poder comprobar cada titular. ¿Qué control indica la matriz del caso?",
+          "opciones": [
+            "Exigir un enlace público de respaldo por cada titular.",
+            "Exigir que el agente exprese su nivel de confianza en cada titular.",
+            "Exigir que el resumen se publique solo en el canal de pruebas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.2 propone exigir un enlace público por titular frente a ASI09 Human-Agent Trust Exploitation. La confianza declarada no aporta evidencia verificable y restringir el canal controla el destino de la publicación."
+        },
+        {
+          "enunciado": "El agente de prueba ejecuta acciones no previstas. ¿Qué secuencia sigue el plan antes de volver a encenderlo?",
+          "opciones": [
+            "Cortar la actividad, revocar la credencial, registrar evidencia, limpiar y reauditar.",
+            "Revocar la credencial del canal y esperar a que la tarea en curso termine antes de cortar la ejecución.",
+            "Cortar la actividad, limpiar archivos y reiniciar con la misma credencial antes de registrar el incidente."
+          ],
+          "correcta": 1,
+          "explicacion": "El §8.3 pide detener el Gateway, desconectar nodos, desactivar la tarea y silenciar el canal. Antes de reiniciar, exige revocar la credencial, registrar la evidencia, limpiar y reauditar. Esperar deja actividad en curso y reiniciar con la misma credencial omite la revocación y el registro previo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Un comité recibe una propuesta de agente con mensajería para un piloto ficticio. La ficha explica el modelo y muestra una demo, pero omite quién se entera si el agente actúa fuera de alcance. ¿Qué evidencia conviene pedir para evaluar el control?",
+          "opciones": [
+            "Los permisos de inicio, qué acciones se aprueban, quién revisa el registro y cómo se detiene y revoca el acceso.",
+            "Una comparación de los modelos y una estimación de cuántos resúmenes soporta cada uno.",
+            "Una demostración adicional del resumen y una captura del canal de pruebas con el resultado."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9.1 pide revisar permisos y credenciales, acciones con aprobación, registro y responsable de revisarlo, y apagado con revocación. Comparar modelos o repetir la demo deja sin resolver esos puntos de gobierno."
+        },
+        {
+          "enunciado": "El comité considera usar la misma supervisión humana en un piloto acotado y en otro más autónomo, de mayor materialidad y riesgo. ¿Qué revisión se desprende de la práctica 10 del FSB citada en el capítulo?",
+          "opciones": [
+            "Calibrar la supervisión humana según la materialidad, el riesgo y la autonomía de cada piloto.",
+            "Fijar la supervisión humana según el número de proveedores externos de cada piloto.",
+            "Fijar la supervisión humana según si ambos pilotos usan la misma tecnología de mensajería."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9.1 vincula la práctica 10 con materialidad, riesgo y autonomía. Las dependencias de terceros se tratan en la práctica 12 y compartir tecnología no reemplaza la evaluación de esos tres factores."
+        },
+        {
+          "enunciado": "Un piloto de mensajería funciona en un computador personal con datos ficticios. El equipo documentó cómo apagarlo, pero aún decide qué podrá hacer por sí solo. ¿Qué regla debe quedar en el plan antes de encenderlo?",
+          "opciones": [
+            "Pedir aprobación para enviar o pagar y revisar los borrados después de ejecutarlos.",
+            "Exigir aprobación humana para enviar mensajes, pagar o borrar, y documentar cómo revocar accesos.",
+            "Pedir aprobación para pagar o borrar y dejar el envío libre si va al canal de pruebas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §9.3 pide documentar el apagado y la revocación antes de encender el agente y exige aprobación humana para enviar mensajes, pagar o borrar. El canal de pruebas no exime los envíos y revisar un borrado después no equivale a aprobarlo antes."
+        }
+      ]
+    }
+  ]
+}
