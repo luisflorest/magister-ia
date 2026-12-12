@@ -26,6 +26,7 @@
   <script src="cuaderno.js" defer></script>
   <script src="temporizador.js" defer></script>
   <script src="labs/bloque-1.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="03" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -107,6 +108,50 @@
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. Gobierno de IA: de qué se trata</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Datos personales: Ley 21.719</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Secreto y reserva bancaria</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Regulación de la IA</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Normas CMF y ciberseguridad</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Política interna: qué hacer mientras no existe</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. Clasificación de datos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Inyección de prompts</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-10">
+          <span>10. Uso responsable desde esta semana</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-11">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -174,6 +219,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un equipo ya sabe cómo funciona un modelo y cómo evaluar sus respuestas. Antes de usarlo en un proyecto del banco, ¿qué pregunta agrega esta semana?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>¿Qué ejemplos conviene incorporar al prompt para mejorar la redacción?</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>¿Qué usos y datos se permiten, y bajo qué reglas?</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>¿Qué métrica permite comparar dos versiones del modelo en una prueba?</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 centra la semana en usos, datos y reglas para preparar el checklist de uso responsable. Mejorar el prompt y comparar el desempeño retoman temas de funcionamiento y evaluación de las semanas anteriores.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En un caso ficticio, un asistente pasará de redactar sugerencias a ejecutar acciones con herramientas. ¿Qué parte del apunte conviene priorizar para revisar dónde deben operar los controles?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>La capa que reúne protección de datos, secreto bancario y clasificación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>La capa que reúne el proyecto de ley, la referencia europea y las normas de la CMF.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>La capa de diseño de agentes con herramientas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 ubica en la capa de diseño de agentes la revisión de los controles que operan fuera del modelo. La capa de datos orienta la clasificación de los insumos y la capa normativa revisa las reglas que rodean al sistema.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Una minuta para comité cita un dato normativo tomado del apunte. ¿Qué corresponde hacer antes de presentar la minuta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>Volver a revisar la fuente y consultar a Legal y Cumplimiento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>Mantener como respaldo la fecha de verificación indicada en el apunte.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>Trasladar la referencia a un anexo y consultar después del comité.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> La advertencia del §1 pide volver a revisar la fuente y consultar a las áreas legales y de cumplimiento antes de usar el dato en comité. La fecha del apunte registra una revisión anterior y mover la cita al anexo tampoco actualiza su verificación.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Gobierno de IA: de qué se trata</h2>
@@ -215,6 +319,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un equipo diseña un asistente que resume reclamos. ¿Qué actividad corresponde a Mapear en el marco del NIST?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Definir quién es responsable y quién aprueba el uso del asistente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Medir cuántos resúmenes omiten el problema principal del reclamo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Identificar qué decisión apoya, a quién afecta y qué datos usa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla del §2 asigna el contexto, el uso previsto y las personas afectadas a Mapear. Asignar responsabilidades corresponde a Gobernar y evaluar omisiones con una métrica corresponde a Medir.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. En una ficha de proyecto se afirma que el marco del NIST obliga al banco a mantener el inventario de casos de IA propuesto en el curso. ¿Qué corrección corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>El marco es voluntario y el inventario es una propuesta del programa.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>El inventario es exigible por la CMF cuando el caso usa datos de clientes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>El marco se vuelve exigible al incorporar un modelo de un proveedor externo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2 presenta el marco como voluntario y el inventario como un papel de trabajo propuesto por el programa. El uso de datos de clientes y la externalización tienen exigencias propias, pero según el capítulo no vuelven obligatorio el marco ni ese inventario.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un modelo redacta borradores sobre reclamos ficticios y en ocasiones agrega hechos ausentes del relato. ¿Qué control aborda directamente ese riesgo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Clasificar los reclamos según la sensibilidad de la información.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Revisar los borradores con una persona antes de usarlos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Designar a la persona responsable de aprobar el uso de la herramienta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2 vincula la confabulación con la revisión humana. Clasificar los reclamos ayuda a gestionar la privacidad y designar responsables ordena el gobierno, pero ambas medidas dejan pendiente la comprobación de los hechos que aparecen en el borrador.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Datos personales: Ley 21.719</h2>
@@ -301,6 +464,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Para escoger una plantilla, a un asistente le basta conocer el segmento de la persona. El equipo propone enviarle también su ficha completa, validada y actualizada. ¿Qué principio cuestiona directamente ese exceso?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Proporcionalidad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Calidad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Finalidad.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 aplica la proporcionalidad a la cantidad de datos necesarios para el fin. La calidad se ocupa de su exactitud y vigencia, y la finalidad del propósito para el que se tratan.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Supón que, bajo el régimen descrito, aplica una excepción que permite rechazar automáticamente una solicitud de crédito. ¿Qué debe poder hacer la persona afectada?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Pedir la rectificación de los datos de entrada y esperar una nueva ejecución.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Recibir la decisión y consultar una descripción general del modelo utilizado.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Obtener una explicación, pedir intervención humana, exponer su punto de vista y solicitar revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.4 exige las cuatro salvaguardas incluso si aplica una excepción. Rectificar datos y volver a ejecutar el modelo no asegura intervención humana ni revisión, y una descripción general no sustituye la explicación de la decisión.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un proveedor contratado para clasificar mensajes quiere encargar el procesamiento a otra empresa. ¿Qué condición contractual destaca el apunte para esa subdelegación?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Que el proveedor informe el cambio cuando entregue su próximo reporte de servicio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Que el responsable dé una autorización específica y por escrito.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Que el subcontrato conserve la finalidad original y contemple confidencialidad.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.7 exige una autorización específica y escrita para subdelegar. Avisar en un reporte informa del cambio, y mantener la finalidad y la confidencialidad atiende otros deberes del encargo. Ninguna de esas medidas reemplaza la autorización.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Secreto y reserva bancaria</h2>
@@ -339,6 +561,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Para entrenar el criterio del equipo, se comparan dos ejemplos ficticios. Uno representa el saldo de un depósito y el otro el monto de un crédito de consumo. Si fueran datos reales, ¿qué cubriría el artículo que estudia la unidad?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>Secreto para ambos, porque ambos son datos financieros.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>Secreto para el saldo del depósito y reserva para el monto del crédito.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>Reserva para ambos, porque ambos describen operaciones bancarias.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 asigna secreto a los depósitos y captaciones, y reserva a las demás operaciones, como los créditos. El carácter financiero o bancario común a ambos ejemplos no determina por sí solo cuál de los dos regímenes corresponde.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un tercero pide información sobre un crédito y demuestra interés legítimo, pero el banco prevé un daño patrimonial para la persona. ¿Cómo se aplica el criterio general de reserva descrito en el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>El interés legítimo es insuficiente si se prevé daño patrimonial.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>El interés legítimo basta si la solicitud queda registrada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>El interés legítimo basta si el destinatario se compromete a mantener la reserva.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 exige interés legítimo y que no sea previsible un daño patrimonial. Registrar la solicitud o asumir un compromiso de reserva no satisface esa segunda condición.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un equipo afirma que, si el tratamiento cumple la Ley 21.719, puede enviar el detalle de un depósito a una herramienta externa sin revisar el secreto bancario. ¿Qué criterio debería aplicar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>El régimen aplicable se define solo por las reglas de protección de datos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>El secreto bancario se revisa solo si alguien del proveedor lee el depósito.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Las obligaciones se acumulan y el cumplimiento de una no autoriza la revelación.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 dice que deben cumplirse ambos regímenes. Además, ingresar el detalle en una herramienta externa no autorizada ya comunica el dato a un tercero, aunque nadie lo lea. Revisar solo protección de datos o esperar una lectura omite ese deber.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Regulación de la IA</h2>
@@ -381,6 +662,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Una ficha trata la supervisión humana y los registros del texto chileno aprobado en comisión como obligaciones de IA ya vigentes. ¿Cómo debería describirlos según el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>Como obligaciones vigentes para todo sistema que se use en banca.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>Como requisitos ya exigibles a todo sistema que genere contenido sintético.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>Como exigencias propuestas para sistemas de alto riesgo en un proyecto en trámite.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.1 ubica ambas medidas en el texto en comisión para sistemas de alto riesgo y aclara que ese texto no está vigente. Para IA generativa, el pasaje describe propuestas de transparencia diferentes, también en trámite.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Un banco ficticio compara un sistema que evalúa la solvencia de personas naturales con otro dedicado a detectar fraude financiero. ¿Cómo los distingue la referencia europea citada?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>El apartado de solvencia incluye ambos porque se usan en servicios financieros.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>El apartado incluye la evaluación de solvencia y exceptúa la detección de fraude financiero.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>El apartado incluye la detección de fraude y exceptúa la evaluación de solvencia.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.2 indica que el apartado citado incluye la evaluación de solvencia o puntaje crediticio y exceptúa la detección de fraude financiero. Clasificar ambos por pertenecer a banca borra esa excepción, e invertir los casos contradice el apartado.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un equipo quiere usar la Política Nacional de IA para justificar que su asistente informe cuándo una persona está interactuando con IA. ¿Qué respaldo ofrece esa política según el apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>Un lineamiento de transparencia que orienta el diseño.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Una obligación sectorial fiscalizada bajo la normativa de externalización.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>Un requisito del proyecto chileno que adquiere vigencia por aparecer en la política.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §5.3 presenta la Política Nacional de IA como orientación pública y vincula el aviso con la transparencia. La política no establece obligaciones bancarias de externalización ni adelanta la vigencia del proyecto.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Normas CMF y ciberseguridad</h2>
@@ -444,6 +784,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un banco ficticio estudia contratar una plataforma de IA de un proveedor. ¿Qué revisión de la CMF corresponde al hecho de contratar el servicio externo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Aplicar el capítulo 20-8 de la RAN como regla de contratación del proveedor.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Revisar el capítulo 20-7 vigente sobre externalización de servicios.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Usar la NCG 573 como norma directamente aplicable al contrato bancario.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.1 encuadra el servicio del proveedor en el capítulo 20-7. El 20-8 trata información sobre incidentes operacionales y la NCG 573 se dirige a aseguradoras y reaseguradoras.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En un ensayo, Ciberseguridad determina que un incidente tiene efecto significativo. ¿Qué secuencia refleja el esquema de reporte de la Ley 21.663 descrito en la unidad?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Completar el análisis de causa y usarlo para emitir la alerta inicial.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Esperar la evaluación de gravedad e impacto y emitir con ella el primer reporte.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Alertar al CSIRT Nacional desde que se conoce el incidente y ampliar la información después.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 separa la alerta temprana de la actualización y del informe final. La evaluación inicial de gravedad e impacto se amplía en la actualización y la causa probable se aborda en el informe final, por lo que esperar esos antecedentes retrasa la alerta.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Una ficha bancaria cita al Financial Stability Board para respaldar la supervisión humana y la revisión del riesgo de terceros. ¿Cómo corresponde presentar esa referencia?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Como referencia internacional no vinculante para el gobierno de IA.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>Como norma de la CMF para autorizar la externalización de servicios.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Como fuente de las obligaciones adicionales de los operadores de importancia vital.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.4 identifica al FSB como referencia internacional no vinculante. Atribuye la externalización a la normativa CMF y vincula la calificación de operadores de importancia vital con la Ley 21.663 y la ANCI.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Política interna: qué hacer mientras no existe</h2>
@@ -477,6 +876,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. El banco todavía no tiene una política específica de IA. Un equipo quiere practicar la redacción de minutas con una herramienta personal. ¿Qué insumo se ajusta a la regla del programa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Una minuta ficticia redactada para el ejercicio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Una minuta interna que ya fue aprobada para circular entre áreas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Una minuta interna con las firmas eliminadas antes de copiarla.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7 admite datos públicos o ficticios en herramientas personales. Autorizar circulación interna o quitar firmas no convierte el contenido de una minuta interna en público o ficticio.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Un equipo tiene licencia corporativa para una herramienta de IA, pero duda si puede usarla con un tipo de información interna. ¿Qué corresponde antes de ingresar los datos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Confirmar que la cuenta es corporativa y hacer una prueba de bajo volumen.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Revisar la licencia y las políticas vigentes, y consultar a Seguridad de la Información ante la duda.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Registrar el uso como piloto y pedir una evaluación cuando existan resultados.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7 condiciona el uso corporativo a la licencia y a las políticas vigentes, y pide consultar antes de usar si hay dudas. El volumen de prueba y el registro del piloto no resuelven la autorización del dato.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Una propuesta de política lista herramientas y clases de datos permitidas, pero el equipo discute quién debería responder cuando falla una herramienta. ¿Qué cambio aborda directamente ese vacío?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Separar el listado de licencias corporativas del de licencias personales.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Ampliar el catálogo de ejemplos de datos permitidos para cada uso.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Nombrar a una persona responsable por herramienta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7 propone designar una persona responsable por herramienta para que haya quién responda si falla. Distinguir licencias y ampliar ejemplos aclara condiciones de uso, pero deja sin asignar esa responsabilidad.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Clasificación de datos</h2>
@@ -536,6 +994,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. Un equipo borra nombre y RUT de un reclamo, pero conserva la comuna, la edad y el monto. ¿Qué debe evaluar antes de tratarlo como anónimo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Si el texto restante incluye el nombre del producto bancario.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Si cada dato que quedó puede identificar a alguien por sí solo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Si la combinación de los datos restantes permite reidentificar a la persona.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 advierte que unas pocas variables combinadas pueden volver identificable a alguien. Mirar cada campo por separado o buscar el nombre de un producto no comprueba el riesgo de reidentificación por cruce.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Una tabla muestra totales de clientes por segmento, sin identificadores, y se preparó solo para uso interno. ¿Qué implica eso para una herramienta de IA personal?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>El agregado sigue siendo interno o confidencial y queda fuera de la herramienta personal.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>El agregado pasa a ser público porque no contiene registros individuales.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>El agregado puede tratarse como ficticio porque los valores son totales.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 distingue un agregado interno de uno publicado. Quitar registros individuales no vuelve pública la información y sumar valores reales tampoco los convierte en datos ficticios.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Un equipo prepara un archivo ficticio para probar un clasificador. ¿Qué forma de construirlo sigue la regla práctica del apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Cambiar los nombres de una base real y conservar las edades y los montos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Generar los valores y marcar el archivo como FICTICIO en el nombre y la primera fila.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Copiar por separado columnas de una base interna y rotular el resultado como ficticio.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 pide generar los valores y rotular el archivo en ambos lugares. Cambiar nombres o reutilizar columnas reales mantiene valores de origen y puede preservar combinaciones que permitan identificar a alguien.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Inyección de prompts</h2>
@@ -640,6 +1157,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. En un ensayo ficticio, se detecta que un asistente interpretó parte de un documento de terceros como instrucciones. La persona usuaria solo había pedido resumirlo. ¿Cómo se clasifica el incidente?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Inyección indirecta, porque las instrucciones venían del documento.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Inyección directa, porque el documento se procesó a partir de una solicitud en el chat.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Jailbreak, porque cualquier cambio de conducta del asistente pertenece a esa categoría.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 distingue la inyección indirecta por el origen en el contenido que se lee. En la directa, las instrucciones vienen de quien escribe en el chat. El jailbreak apunta a eludir salvaguardas de contenido, algo que el caso no describe.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. En una revisión de diseño, un asistente puede leer archivos privados y documentos de terceros, y comunicarse con servicios externos. Si debe conservar ambas lecturas, ¿qué cambio elimina una capacidad de la tríada?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Registrar cada llamada externa para revisarla al cierre del día.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Advertir en el prompt que las comunicaciones requieren cautela.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Deshabilitar los canales externos del asistente y dejar solo borradores para revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.2 propone quitar la capacidad de salida mediante un cambio de diseño. Registrar llamadas permite revisarlas después y advertir en el prompt depende de la conducta del modelo. En ambos casos el canal seguiría disponible.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Cada vez que falla un paso de una automatización, otros agentes lo vuelven a intentar y propagan la falla. ¿Qué control de la tabla de OWASP aborda directamente ese problema?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Autenticar al emisor y validar los mensajes entre agentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Limitar los reintentos y cortar la cadena ante fallas repetidas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Revisar y aprobar las versiones de los conectores y herramientas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla del §9.4 asocia ese control con fallos en cascada (ASI08). Autenticar emisores y validar mensajes protege la comunicación entre agentes, y aprobar versiones protege la cadena de suministro. Esas medidas dejan abierta la repetición de una falla ya iniciada.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-10" hidden>Continuar a la unidad 10</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Uso responsable desde esta semana</h2>
@@ -664,7 +1240,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-10">
+    <h3 id="unidad-chequeo-capitulo-10">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. Un entregable propone incorporar un asistente con herramientas. ¿Qué debe acompañar la propuesta según el checklist de la semana?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p1" value="0" required>
+            <span>Una lista de herramientas y licencias junto con ejemplos de las respuestas esperadas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p1" value="1">
+            <span>Una revisión de qué datos toca, qué permisos tiene y qué pasa si falla.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p1" value="2">
+            <span>Una comparación de precisión y tiempos de respuesta junto con una muestra de salidas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-10-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §10 pide documentar datos, permisos y consecuencias de una falla. Enumerar herramientas o comparar el desempeño puede describir la solución, pero deja incompleta la revisión de riesgos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un equipo quiere probar la automatización de esta semana. ¿Qué entorno de prueba sigue la regla del apunte?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p2" value="0" required>
+            <span>Computador personal, datos ficticios y cuentas de ejemplo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p2" value="1">
+            <span>Equipo del banco, datos ficticios y una cuenta corporativa de prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p2" value="2">
+            <span>Computador personal, datos ficticios y una cuenta real para validar acceso.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-10-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §10 indica probar en el computador personal con datos ficticios y sin cuentas reales. Una cuenta de prueba no habilita el equipo del banco y usar datos ficticios tampoco habilita una cuenta real.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Se detecta que una herramienta pudo haber tratado información fuera de lo autorizado. La causa todavía se investiga. ¿Qué indica el checklist?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p3" value="0" required>
+            <span>Terminar el análisis técnico y luego avisar con la causa confirmada.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p3" value="1">
+            <span>Completar la documentación del incidente y entregar el aviso al cierre de la revisión.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-10-p3" value="2">
+            <span>Avisar de inmediato por los canales de Seguridad de la Información.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-10-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §10 pide avisar de inmediato y vincula el inicio de los plazos al conocimiento del incidente. Esperar la causa confirmada o el cierre de la documentación aplaza el aviso hasta después del momento indicado.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-11">
   <h2>11. Glosario</h2>
 
@@ -1014,7 +1651,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-02.html"><small>Semana 2</small>Machine learning y datos para gestores</a>
       <a href="semana-04.html"><small>Semana 4</small>Microsoft 365 Copilot y Google Workspace</a>

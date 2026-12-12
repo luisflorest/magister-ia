@@ -28,6 +28,7 @@
   <script src="labs/bloque-1.js" defer></script>
   <script src="labs/s10-json.js" defer></script>
   <script src="labs/s10-http.js" defer></script>
+  <script src="unidades.js" defer></script>
 </head>
 <body data-page="semana" data-week="04" data-pilot="true">
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -112,6 +113,47 @@
       <a href="#mision-banco-austral">Misión Banco Austral · Desafío 1: Frontera Copilot</a>
       <a href="#ciclo">Seguimiento semanal</a>
     </nav>
+    <template data-unidad-riel>
+      <nav class="unidad-riel" aria-label="Unidades de la semana">
+        <ol class="unidad-lista" role="list">
+        <li><a class="unidad-enlace" href="#capitulo-1">
+          <span>1. Cómo usar este apunte</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-2">
+          <span>2. Los niveles de Copilot</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-3">
+          <span>3. Cómo trabaja con tus datos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-4">
+          <span>4. Qué tareas rinden y cuáles no</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-5">
+          <span>5. Documentar un flujo de trabajo con IA</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-6">
+          <span>6. Tres flujos de ejemplo con datos ficticios</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-7">
+          <span>7. Errores frecuentes y cómo detectarlos</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-8">
+          <span>8. Preparación del examen del bloque 1</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        <li><a class="unidad-enlace" href="#capitulo-9">
+          <span>9. Uso responsable desde esta semana</span><small class="unidad-estado">Pendiente</small>
+        </a></li>
+        </ol>
+        <a class="unidad-enlace" href="#cierre-semana">Cierre de la semana</a>
+        <a class="unidad-enlace unidad-referencia" href="#capitulo-10">
+          <span>Glosario</span><small class="unidad-estado">Referencia</small>
+        </a>
+        <div class="unidad-navegacion">
+          <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+          <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+        </div>
+      </nav>
+    </template>
   </aside>
   <div class="lesson-column">
     <div class="comfort-bar" role="region" aria-label="Preferencias de lectura" data-nosnippet>
@@ -205,6 +247,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-1">
+    <h3 id="unidad-chequeo-capitulo-1">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un taller bancario ficticio, una herramienta responde cuando alguien le escribe y otra ejecuta acciones por su cuenta con herramientas. ¿Cuál corresponde al tipo de práctica de esta semana?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="0" required>
+            <span>La que ejecuta acciones por su cuenta, porque trabaja en tareas de oficina.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="1">
+            <span>La que responde a lo que le escriben, porque se practica con asistentes.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p1" value="2">
+            <span>Ambas por igual, porque la distinción depende del formato de la respuesta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 distingue al asistente, que responde a una instrucción, del agente, que también ejecuta acciones por su cuenta. La práctica de la semana se centra en asistentes. El ámbito de oficina y el formato de salida no cambian esa distinción.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un equipo ya sabe preparar un borrador con IA y quiere comprobar si aprendió a documentar el flujo. ¿Qué evidencia cumple ese objetivo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="0" required>
+            <span>Una ficha con el prompt, la revisión y la medición del tiempo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="1">
+            <span>Un catálogo de las aplicaciones que podrían generar el borrador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p2" value="2">
+            <span>Una copia del borrador final con el formato listo para circular.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §1, tabla 1, pide fichas con prompt, revisión y medición para comprobar que sabes documentar un flujo. El catálogo solo identifica herramientas y el borrador final deja sin registrar cómo se obtuvo y midió.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un borrador de minuta se genera rápido, pero corregirlo toma más de lo esperado. ¿Qué ejercicio del apunte permite comprobar si todavía conviene usar IA?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="0" required>
+            <span>El constructor de fichas, para exportar la receta del flujo en Markdown.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="1">
+            <span>El simulador de examen oral, para contrastar una respuesta con la rúbrica.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-1-p3" value="2">
+            <span>La calculadora de ahorro neto, para ajustar preparación y corrección.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-1-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §1 presenta la calculadora para comprobar si el ahorro sobrevive a la corrección. El constructor ayuda a documentar el flujo y el simulador sirve para ensayar el examen oral.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-2" hidden>Continuar a la unidad 2</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-2">
   <h2>2. Los niveles de Copilot</h2>
@@ -254,6 +355,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-2">
+    <h3 id="unidad-chequeo-capitulo-2">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En un banco ficticio, el asistente puede leer el correo abierto o el material que se le entrega, pero carece de búsqueda automática en el buzón. ¿Cómo prepararías un resumen de varios correos autorizados?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="0" required>
+            <span>Abrir el correo más reciente y pedir que busque todos los mensajes del tema.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="1">
+            <span>Indicar el asunto y las fechas para que consulte el buzón por su cuenta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p1" value="2">
+            <span>Reunir los correos pertinentes y entregarlos como insumo del resumen.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.1 distingue el contenido abierto o entregado de la búsqueda automática en el buzón. Abrir un correo permite usar ese contexto y dar un asunto y un intervalo orienta la solicitud, pero ninguna de esas acciones le da acceso al resto de los mensajes.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. En el nivel descrito en el §2.2, el asistente sigue respondiendo después de desactivar Work IQ, pero deja de usar correos, archivos y reuniones de trabajo. ¿Cómo se explica ese cambio?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="0" required>
+            <span>Se deshabilitó el modelo que genera texto y quedaron respuestas almacenadas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="1">
+            <span>Se quitó esa fuente de contexto y el asistente todavía puede responder.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p2" value="2">
+            <span>Se revocaron los permisos de lectura de la persona en cada archivo.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.2 explica que, al desactivar Work IQ en ese nivel, siguen llegando respuestas sin el contexto de trabajo. Cambia la fundamentación de la respuesta. El texto no atribuye el cambio a respuestas almacenadas ni a una revocación de permisos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Un equipo diseña una revisión diaria que depende de ejecutar la misma función del asistente una cantidad fija de veces. ¿Qué debería revisar antes de depender de ese flujo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="0" required>
+            <span>Comprobar la disponibilidad de la función para el uso previsto.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="1">
+            <span>Tomar una jornada exitosa como garantía de que el cupo será estable.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-2-p3" value="2">
+            <span>Tomar el mensaje de que una tarea quedó en curso como garantía para la siguiente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-2-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §2.3 advierte que los límites de uso razonable pueden cambiar. Una jornada exitosa solo muestra lo que ocurrió ese día, y que una tarea en curso continúe no garantiza que otra pueda iniciarse.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-3" hidden>Continuar a la unidad 3</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-3">
   <h2>3. Cómo trabaja con tus datos</h2>
@@ -334,6 +494,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-3">
+    <h3 id="unidad-chequeo-capitulo-3">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Antes de escribir un prompt de trabajo, una persona no ve la etiqueta de cuenta laboral ni el escudo de protección. ¿Qué corresponde hacer?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="0" required>
+            <span>Detenerse y comprobar con qué cuenta inició sesión.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="1">
+            <span>Enviar el prompt y comprobar la cuenta si obtiene una respuesta imprecisa.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p1" value="2">
+            <span>Escribir solo un fragmento del contenido laboral y continuar si el asistente lo reconoce.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.1 indica revisar la sesión antes de ingresar contenido laboral si faltan las señales de protección empresarial. La precisión de una respuesta y el reconocimiento de un fragmento no confirman qué cuenta se está usando.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. El asistente muestra una ficha interna a una persona que no debería verla. La carpeta de SharePoint daba lectura a toda la organización. ¿Qué revisión aborda la causa?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="0" required>
+            <span>Cambiar el prompt para que los resúmenes excluyan el nombre de la carpeta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="1">
+            <span>Eliminar la respuesta del historial y volver a pedir el resumen.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p2" value="2">
+            <span>Verificar quién tiene acceso a la carpeta y ajustar el permiso amplio.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.2 ubica la sobreexposición en el permiso de lectura demasiado amplio. Cambiar el prompt afecta una solicitud y borrar la respuesta actúa sobre el historial. En ambos casos, el acceso a la carpeta sigue vigente.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En una práctica con Gemini Notebook, las fuentes ficticias describen el objetivo de una iniciativa, pero no indican quién quedó a cargo. ¿Qué debería esperar quien consulta por el responsable?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="0" required>
+            <span>Una búsqueda automática en la web para completar la información que falta.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="1">
+            <span>Que la consulta no se pueda contestar con las fuentes cargadas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-3-p3" value="2">
+            <span>Una inferencia sobre el área responsable, citando el objetivo de la iniciativa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-3-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §3.3 describe un chat que responde a partir de las fuentes cargadas y las cita. Completar la respuesta con la web se sale de ese conjunto, y una cita sobre el objetivo no acredita quién quedó a cargo.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-4" hidden>Continuar a la unidad 4</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-4">
   <h2>4. Qué tareas rinden y cuáles no</h2>
@@ -427,6 +646,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-4">
+    <h3 id="unidad-chequeo-capitulo-4">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. En un piloto, el personal declaró ahorrar tiempo con un asistente. La jefatura quiere usar esa encuesta como prueba de que subió la productividad. ¿Qué observación corresponde?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="0" required>
+            <span>La encuesta prueba que subió la productividad si el ahorro promedio es positivo.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="1">
+            <span>El ahorro declarado requiere una comparación de tiempo total y calidad en la misma tarea.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p1" value="2">
+            <span>El dato de la encuesta basta si las personas quedaron satisfechas con el asistente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 distingue el ahorro autoinformado de una medición comparable y advierte que el ahorro declarado no demuestra mejor productividad. Un promedio positivo y la satisfacción siguen siendo insuficientes para comprobar el tiempo total y la calidad.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un banco ficticio prueba IA para redactar correos y para calcular cifras en una planilla. Los correos funcionan bien. ¿Qué decisión refleja la frontera irregular?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="0" required>
+            <span>Extender el resultado de los correos a la planilla porque ambas tareas usan entradas escritas.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="1">
+            <span>Usar las cifras del asistente si en la planilla trabaja el mismo equipo que redacta los correos.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p2" value="2">
+            <span>Evaluar cada tarea por separado y obtener las cifras con fórmulas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 explica que tareas aparentemente similares pueden caer a distintos lados de la frontera. Su tabla recomienda fórmulas para calcular cifras. Compartir formato de entrada o equipo no permite trasladar el resultado de redactar al de calcular.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Una minuta se prepara más rápido con IA, pero la preparación y el cotejo juntos toman más que el trabajo manual. ¿Qué registra el piloto?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="0" required>
+            <span>Una pérdida neta de tiempo en esa prueba.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="1">
+            <span>Un ahorro igual al tiempo ganado al generar el borrador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-4-p3" value="2">
+            <span>Un ahorro pendiente de confirmar solo si el cotejo detecta errores.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-4-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §4 compara el tiempo sin IA con la suma de preparación con IA y corrección. Medir solo el borrador omite parte del trabajo, y el tiempo de cotejo cuenta aunque la revisión no encuentre errores.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-5" hidden>Continuar a la unidad 5</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-5">
   <h2>5. Documentar un flujo de trabajo con IA</h2>
@@ -517,6 +795,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-5">
+    <h3 id="unidad-chequeo-capitulo-5">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. El prompt de un equipo dice «Resume los acuerdos para la mesa de demanda en una tabla con responsable y fecha». ¿Qué complemento cubre el elemento que falta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="0" required>
+            <span>«La mesa usará la tabla para abrir su próxima reunión».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="1">
+            <span>«Usa un tono neutro y deja una fila por acuerdo».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p1" value="2">
+            <span>«Usa solo las notas adjuntas. Si falta un dato, escribe sin dato».</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §5 identifica objetivo, contexto, fuentes y expectativas. El prompt ya tiene objetivo, audiencia y formato. Delimitar las notas cubre las fuentes, mientras que agregar un propósito de reunión o pulir el formato amplía elementos que ya están presentes.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. La ficha de una minuta indica en «Revisión» que quien coordina cotejará los acuerdos con las notas. ¿Qué anotación completa el campo «Riesgos»?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="0" required>
+            <span>«Puede omitirse un acuerdo. Antes de circular, comprueba que cada acuerdo de las notas aparezca».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="1">
+            <span>«Registrar cuánto demoró la preparación del borrador y cuánto demoró el cotejo».</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p2" value="2">
+            <span>«La mesa recibirá una tabla semanal con el estado de los acuerdos».</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §5 pide registrar en Riesgos qué puede fallar y cómo detectarlo antes de usar el resultado. Los tiempos corresponden a Medición y el propósito semanal corresponde a Tarea y frecuencia.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. Dos personas quieren repetir un flujo de minutas y comparar sus resultados. La ficha solo registra el tiempo de generación. ¿Qué registro de medición les falta?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="0" required>
+            <span>El tiempo de lectura de la ficha y la extensión de la minuta final.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="1">
+            <span>Los tiempos sin IA, con IA y de corrección, junto con los errores encontrados.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-5-p3" value="2">
+            <span>El tiempo de generación y una evaluación del tono que haga el asistente.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-5-p3-explicacion" hidden><strong data-unidad-veredicto></strong> La tabla 6 del §5 pide los tres tiempos y los errores encontrados. La extensión y el tiempo de lectura de la ficha no sustituyen esa comparación. Evaluar el tono tampoco aporta la referencia manual ni el costo de corregir.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-6" hidden>Continuar a la unidad 6</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-6">
   <h2>6. Tres flujos de ejemplo con datos ficticios</h2>
@@ -559,6 +896,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-6">
+    <h3 id="unidad-chequeo-capitulo-6">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un área bancaria ficticia resume un hilo y descubre que el borrador cambió el área responsable de una mejora. ¿Qué control del flujo A habría detectado el error?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="0" required>
+            <span>Cotejar cada fila de la tabla con el correo original.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="1">
+            <span>Comparar el tiempo de preparación de la tabla con el del trabajo manual.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p1" value="2">
+            <span>Revisar que el campo de responsable esté lleno en todas las filas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.1 asigna a quien coordina el cotejo de cada fila con el correo original, lo que permite detectar un responsable equivocado. Medir tiempo evalúa el esfuerzo y comprobar que el campo esté lleno solo verifica que hay un valor.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. Un equipo prepara cada semana una minuta a partir de sus notas y quiere proyectar el ahorro mensual. ¿Cuándo tiene sentido extrapolar el ahorro neto por repetición?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="0" required>
+            <span>Cuando se usa la misma plantilla, aunque el cotejo se vaya alargando.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="1">
+            <span>Cuando el ahorro neto es propio del equipo y la corrección no crece.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p2" value="2">
+            <span>Cuando se toma el ahorro ilustrativo del flujo B y se ajusta a la frecuencia real.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.2 permite multiplicar el neto por la frecuencia si la corrección no crece. La introducción del §6 pide mediciones propias. Una plantilla estable no compensa un cotejo creciente, y el tiempo ilustrativo no sirve como medición del equipo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Al preparar una lectura previa de comité con fichas ficticias, corregir conclusiones redactadas por la IA consume gran parte del ahorro. ¿Qué ajuste vale la pena probar?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="0" required>
+            <span>Pedir conclusiones más breves y mantener la recomendación generada por el asistente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="1">
+            <span>Pedir el documento completo y revisar únicamente una muestra de las cifras.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-6-p3" value="2">
+            <span>Pedir solo la tabla comparativa, cotejarla y redactar las conclusiones.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-6-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §6.4 propone delegar la tabla y escribir lo que exige criterio. El §6.3 pide cotejar cada cifra y nombre, y preparar el borrador sin recomendar. Acortar una recomendación conserva ese problema, y revisar por muestreo deja cifras sin cotejar.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-7" hidden>Continuar a la unidad 7</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-7">
   <h2>7. Errores frecuentes y cómo detectarlos</h2>
@@ -605,6 +1001,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-7">
+    <h3 id="unidad-chequeo-capitulo-7">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>1. La minuta conserva un acuerdo, pero cambia su área responsable. ¿Cómo se clasifica y detecta ese error?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="0" required>
+            <span>Omisión. Buscar acuerdos del original que desaparecieron del borrador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="1">
+            <span>Atribución equivocada. Cotejar el área indicada con la fuente.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p1" value="2">
+            <span>Error de cálculo. Rehacer la cuenta con fórmulas o en el sistema.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.1 clasifica un área responsable cambiada como atribución equivocada y pide cotejarla contra el original. Buscar omisiones detecta acuerdos ausentes y recalcular sirve para errores numéricos.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>2. Un borrador de minuta trae una fecha que el original completo no informa. ¿Qué corresponde hacer durante el cotejo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="0" required>
+            <span>Marcar la fecha como «sin dato» y registrar el error y el tiempo de corrección.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="1">
+            <span>Completar la fecha con la secuencia más probable y registrar el tiempo de redacción.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p2" value="2">
+            <span>Conservar la fecha como tentativa y reenviar la minuta para que la mesa la confirme.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.2 indica marcar como «sin dato» o borrar lo que carece de respaldo, además de registrar errores y tiempo de corrección. Inferir la fecha agrega una suposición y circularla como tentativa mantiene el dato sin respaldo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>3. Un resumen muy corto de un documento largo incluye cifras que el equipo no recuerda haber leído. ¿Cómo ajustarías la revisión?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="0" required>
+            <span>Revisar una muestra de las cifras y extenderla solo si aparece una diferencia.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="1">
+            <span>Pedir al mismo asistente una explicación de las cifras y usarla como verificación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-7-p3" value="2">
+            <span>Cotejar el borrador completo con el original y considerar una segunda revisión.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-7-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §7.3 señala que tanto un resumen muy corto como cifras inesperadas requieren cotejo completo y sugiere que lo haga otra persona. El muestreo deja partes sin revisar y la explicación del asistente no sustituye la fuente.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-8" hidden>Continuar a la unidad 8</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-8">
   <h2>8. Preparación del examen del bloque 1</h2>
@@ -660,6 +1115,65 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-8">
+    <h3 id="unidad-chequeo-capitulo-8">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>1. En el examen oral te presentan dos asistentes que usan distintos conjuntos de datos. Uno recupera una ficha visible por un permiso demasiado amplio. ¿Qué respuesta explica ambos hechos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="0" required>
+            <span>Comparar los asistentes por sus aplicaciones y atribuir la exposición a la calidad del resumen.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="1">
+            <span>Distinguir los datos que usa cada asistente y atribuir la exposición a cómo redactó el borrador.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p1" value="2">
+            <span>Distinguir los asistentes por sus fuentes y explicar que el permiso originó la exposición.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p1-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 espera que distingas los niveles por los datos que usan y expliques por qué la sobreexposición nace en el permiso. Enumerar aplicaciones deja fuera las fuentes. La calidad y la redacción tampoco explican cómo se obtuvo acceso a la ficha.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>2. En un caso oral, un banco ficticio quiere replicar un piloto de minutas porque sus participantes declararon ahorrar tiempo. ¿Qué respuesta combina una lectura cuidadosa del piloto con una ficha útil para replicarlo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="0" required>
+            <span>Dar por medido el ahorro y registrar el prompt completo para repetirlo en otras reuniones.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="1">
+            <span>Identificar el ahorro como autoinformado y describir cómo registrar revisión y medición.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p2" value="2">
+            <span>Identificar el ahorro como autoinformado y usar solo la opinión de quienes reciban la minuta.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 pide citar la evidencia con sus límites y describir un flujo con revisión y medición. El prompt por sí solo no corrige la confusión entre ahorro declarado y medido. Recoger opiniones reconoce la percepción, pero deja fuera la revisión y la medición del flujo.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>3. Al ensayar un caso que conecta permisos y ahorro, tu respuesta se alarga y la rúbrica muestra que dejaste fuera la medición. ¿Cómo prepararías el siguiente intento?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="0" required>
+            <span>Volver al capítulo pertinente, ordenar tres ideas y ensayar a libro cerrado antes de cotejar la rúbrica.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="1">
+            <span>Leer los apuntes durante el ensayo y usar el tiempo de respuesta como único criterio.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-8-p3" value="2">
+            <span>Memorizar nombres de planes y seguir con otro caso porque el escenario ya se entiende.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-8-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §8 recomienda reordenar una respuesta larga en un guion de tres ideas y practicar sin apuntes antes de abrir la rúbrica. Leer durante el intento cambia la práctica y medir solo la duración deja fuera el contenido. Memorizar planes tampoco cierra la brecha de medición.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#capitulo-9" hidden>Continuar a la unidad 9</a>
+      </div>
+    </form>
+  </section>
 </section>
 <section class="study-chapter concept" id="capitulo-9">
   <h2>9. Uso responsable desde esta semana</h2>
@@ -780,7 +1294,68 @@
     <span>Marcar sección leída</span>
   </button>
 </div>
+  <section class="unidad-chequeo" data-unidad-chequeo data-nosnippet data-tts-skip="true" aria-labelledby="unidad-chequeo-capitulo-9">
+    <h3 id="unidad-chequeo-capitulo-9">Comprueba lo aprendido</h3>
+    <form>
+        <fieldset class="unidad-pregunta" data-correcta="0">
+          <legend>1. Un equipo quiere trabajar con una minuta interna del banco y ensayar el mismo tipo de tarea en una cuenta personal. ¿Cómo debería distribuir los insumos?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="0" required>
+            <span>Usar la minuta en una herramienta corporativa autorizada y ensayar con material ficticio o público.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="1">
+            <span>Usar la minuta en ambas cuentas, siempre que el borrador de práctica quede sin publicar.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p1" value="2">
+            <span>Usar extractos de la minuta en la cuenta personal y reservar el documento completo para la corporativa.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p1-explicacion" hidden><strong data-unidad-veredicto></strong> Los §§9.1 y 9.2 reservan el material interno para herramientas corporativas autorizadas con cuenta corporativa y permiten practicar con datos ficticios o públicos. Mantener privado el borrador o pegar solo extractos no cambia la restricción sobre el contenido interno.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="2">
+          <legend>2. Un borrador de comité trae resúmenes de las fichas y totales calculados por el asistente. ¿Qué haces antes de circularlo?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="0" required>
+            <span>Cotejar los resúmenes y validar los totales si el asistente puede explicar cómo los calculó.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="1">
+            <span>Verificar los totales con fórmulas y mantener los resúmenes si el texto se lee con claridad.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p2" value="2">
+            <span>Cotejar los resúmenes con los originales y calcular las cifras con fórmulas o sistemas.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p2-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.1 pide cotejar los textos antes de circularlos y obtener las cifras con fórmulas o sistemas. La explicación del asistente no sustituye el cálculo, y la claridad del texto no sustituye el cotejo. El §9.3 recuerda que responde por el contenido quien lo circula.</p>
+        </fieldset>
+        <fieldset class="unidad-pregunta" data-correcta="1">
+          <legend>3. En la cápsula puente, tienes una solicitud ficticia a la que le falta un campo obligatorio. Luego quieres leer una solicitud existente y pedir que se cree otra. ¿Qué harías?</legend>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="0" required>
+            <span>Verificar el campo con el esquema y usar POST para leer y GET para solicitar la creación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="1">
+            <span>Comprobar el campo obligatorio con el esquema, usar GET para leer y POST para solicitar la creación.</span>
+          </label>
+          <label class="unidad-opcion">
+            <input type="radio" name="unidad-capitulo-9-p3" value="2">
+            <span>Omitir la prueba del esquema y usar el resultado de una lectura para dar por válida la nueva solicitud.</span>
+          </label>
+          <p class="unidad-explicacion" id="unidad-capitulo-9-p3-explicacion" hidden><strong data-unidad-veredicto></strong> El §9.4 pide probar el esquema con un campo obligatorio ausente y asigna GET a la lectura y POST a la solicitud de creación. Invertir los métodos cambia su propósito. Una lectura tampoco sustituye la prueba del esquema.</p>
+        </fieldset>
+      <p class="unidad-resultado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="unidad-acciones">
+        <button type="submit" class="btn-primary" hidden>Comprobar respuestas</button>
+        <button type="reset" class="btn-secondary" hidden>Reintentar</button>
+        <a class="btn-primary unidad-continuar" href="#cierre-semana" hidden>Continuar al cierre de la semana</a>
+      </div>
+    </form>
+  </section>
 </section>
+<section class="unidad-cierre" id="cierre-semana" aria-labelledby="unidad-cierre-titulo">
+  <h2 id="unidad-cierre-titulo" hidden>Cierre de la semana</h2>
 <section class="study-chapter concept" id="capitulo-10">
   <h2>10. Glosario</h2>
 
@@ -1123,7 +1698,12 @@
     <li><label><input type="checkbox" data-step="evaluador"> 6. Nota del evaluador externo (chat separado, mínimo 5,0)</label></li>
   </ul>
 </section>
+</section>
     </article>
+    <nav class="unidad-navegacion" aria-label="Navegación entre unidades" hidden>
+      <a class="btn-secondary unidad-anterior" hidden>Anterior</a>
+      <a class="btn-secondary unidad-siguiente" hidden>Siguiente</a>
+    </nav>
     <nav class="neighbors" aria-label="Lecturas adyacentes">
       <a href="semana-03.html"><small>Semana 3</small>Datos, regulación chilena y control de acceso</a>
       <a href="semana-05.html"><small>Semana 5</small>Herramientas, MCP, memoria y planificación</a>

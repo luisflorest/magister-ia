@@ -6,7 +6,7 @@ import { inflateRawSync } from 'node:zlib';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'cuaderno');
 const dataDirectory = join(root, 'scripts', 'data');
-const UNIT_WEEKS = ['01'];
+const UNIT_WEEKS = ['01', '02', '03', '04'];
 const weekId = number => String(number).padStart(2, '0');
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const readJson = file => JSON.parse(read(file));

@@ -1,0 +1,320 @@
+{
+  "semana": "02",
+  "unidades": [
+    {
+      "capitulo": "capitulo-1",
+      "preguntas": [
+        {
+          "enunciado": "Estás preparando una sesión con el tutor. Tras leer el apunte, todavía te cuesta distinguir el sobreajuste de la deriva en un caso ficticio de fraude. ¿Cómo llegarías a la sesión?",
+          "opciones": [
+            "Dejaría la lectura del caso para la sesión y le pediría al tutor que explique los dos conceptos desde el inicio.",
+            "Anotaría qué parte del caso me hace dudar y llevaría esa pregunta al tutor.",
+            "Llevaría un resumen de las definiciones y dejaría pendiente la duda sobre el caso."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 indica leer antes de la sesión y anotar las dudas. Leer el caso durante la sesión posterga la preparación, y llevar solo un resumen deja fuera la duda que necesitas resolver."
+        },
+        {
+          "enunciado": "Ya miraste los resultados del ejercicio de retención. ¿Qué harías para comprobar que entiendes las métricas que usaría el equipo?",
+          "opciones": [
+            "Revisaría las definiciones y copiaría los resultados del ejemplo en una hoja de repaso.",
+            "Reharía los cálculos a partir de la matriz sin mirar los resultados y explicaría qué mide cada métrica.",
+            "Ordenaría las métricas de mayor a menor y explicaría la conclusión a partir de la cifra más alta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §1 propone rehacer los cálculos con las cifras ficticias para entender qué mide cada métrica. Copiar resultados omite esa comprobación. Ordenar métricas por su valor mezcla medidas que responden preguntas distintas."
+        },
+        {
+          "enunciado": "Un comité ficticio te entrega un informe de desempeño y te pide decidir si alcanza para apoyar el lanzamiento. ¿Qué parte del apunte consultarías primero para preparar las preguntas al equipo?",
+          "opciones": [
+            "El capítulo 2, que explica cómo se definen las variables y la etiqueta al preparar los ejemplos.",
+            "El capítulo 5, que explica cómo calcular e interpretar las métricas de clasificación.",
+            "El capítulo 8, que aborda cómo leer un informe antes de aprobar un modelo."
+          ],
+          "correcta": 2,
+          "explicacion": "El mapa del §1 dirige al capítulo 8 para revisar un informe antes de aprobar. El capítulo 2 se enfoca en cómo se aprende de los datos y el 5 en cómo se mide el desempeño."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-2",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio quiere descubrir grupos de clientes con patrones de uso parecidos. Tiene datos transaccionales y desconoce de antemano a qué grupo pertenece cada caso. ¿Qué enfoque corresponde?",
+          "opciones": [
+            "Aprendizaje no supervisado para buscar grupos e interpretarlos con criterio de negocio.",
+            "Aprendizaje supervisado para comparar la asignación con las categorías registradas de cada cliente.",
+            "Aprendizaje por refuerzo para probar acciones con cada segmento y aprender de la recompensa."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2 identifica la búsqueda de grupos sin etiquetas como aprendizaje no supervisado. El supervisado necesita resultados conocidos como referencia, y el refuerzo requiere acciones y recompensas ajenas a este objetivo."
+        },
+        {
+          "enunciado": "En un ejercicio, el banco quiere estimar el saldo del próximo mes y también predecir si una cuenta cerrará en ese período. ¿Qué tipo de tarea corresponde a cada resultado?",
+          "opciones": [
+            "Clasificación para ambos resultados, porque cada predicción corresponde a una cuenta.",
+            "Clasificación para el saldo y regresión para el cierre de cuenta.",
+            "Regresión para el saldo y clasificación para el cierre de cuenta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §2 define la regresión por una salida numérica, como el saldo, y la clasificación por una categoría, como cierre o permanencia. La cuenta identifica el caso. Intercambiar las tareas confunde la naturaleza de las dos salidas."
+        },
+        {
+          "enunciado": "Un modelo ficticio acierta al anticipar cierres, pero emite la alerta cuando el equipo de retención ya no alcanza a contactar a la persona. El equipo quiere seguir anticipando cierres. ¿Qué debería revisar primero?",
+          "opciones": [
+            "El horizonte de predicción, para que la alerta llegue con tiempo de actuar.",
+            "La etiqueta, para reemplazar el cierre por una caída del saldo bajo cierto monto.",
+            "La complejidad del algoritmo, para mejorar los aciertos con el mismo plazo."
+          ],
+          "correcta": 0,
+          "explicacion": "El §2 define el horizonte como la anticipación con que se predice. Cambiar la etiqueta por una caída de saldo cambia el resultado que se quiere predecir. Mejorar los aciertos con el mismo plazo deja al equipo con el mismo problema operativo."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-3",
+      "preguntas": [
+        {
+          "enunciado": "El equipo ajustó un modelo de fraude con transacciones históricas. Ahora el sistema lo aplica a cada transacción entrante y genera un puntaje sin modificar sus parámetros. ¿Qué ocurre en ese segundo paso?",
+          "opciones": [
+            "Entrenamiento, porque cada transacción nueva se incorpora al cálculo del puntaje.",
+            "Validación, porque cada puntaje permite comparar versiones del modelo en tiempo real.",
+            "Inferencia, porque el modelo entrenado genera una predicción para un caso nuevo."
+          ],
+          "correcta": 2,
+          "explicacion": "El §3.1 llama inferencia a aplicar un modelo entrenado a casos nuevos. El entrenamiento ajusta los parámetros y la validación, descrita en el §3.2, compara versiones o configuraciones. En este paso se usa una versión ya elegida."
+        },
+        {
+          "enunciado": "Un equipo cuenta con periodos históricos consecutivos para evaluar un modelo de fraude. ¿Cómo separaría los datos para escoger la configuración y medir su desempeño final?",
+          "opciones": [
+            "Entrenaría con los periodos iniciales, ajustaría con los intermedios y reservaría los últimos para una única prueba final.",
+            "Mezclaría todos los periodos al azar para repartir la misma combinación de meses entre entrenamiento, validación y prueba.",
+            "Entrenaría con los primeros periodos y reajustaría la configuración según el resultado de cada prueba en los últimos."
+          ],
+          "correcta": 0,
+          "explicacion": "El §3.2 pide respetar el orden temporal y usar la prueba una sola vez. Mezclar meses permite que el entrenamiento use datos posteriores a casos de prueba. Reajustar según la prueba convierte ese conjunto en validación."
+        },
+        {
+          "enunciado": "Un banco ficticio estima quién aceptará una oferta de crédito antes de enviarla. ¿Qué variable del histórico produciría una fuga de información?",
+          "opciones": [
+            "El número de productos vigentes en el momento de preparar la oferta.",
+            "La fecha de firma del crédito correspondiente a esa misma oferta.",
+            "La antigüedad de la cuenta al momento de preparar la oferta."
+          ],
+          "correcta": 1,
+          "explicacion": "El §3.3 pide usar variables disponibles cuando se toma la decisión. La firma de ese crédito se registra después de ofrecerlo. Los productos vigentes y la antigüedad, medidos al preparar la oferta, ya se conocen."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-4",
+      "preguntas": [
+        {
+          "enunciado": "Antes del despliegue, un modelo de retención tiene buen desempeño con los datos de entrenamiento y cae con fuerza en la prueba. ¿Qué diagnóstico investigaría primero el equipo?",
+          "opciones": [
+            "Subajuste. El modelo es demasiado simple para capturar el patrón incluso en los datos conocidos.",
+            "Sobreajuste. El modelo aprendió detalles de los datos conocidos que no se sostienen en casos nuevos.",
+            "Deriva. La caída muestra que la relación con la fuga cambió durante la operación."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.1 identifica la brecha entre entrenamiento y prueba como señal típica de sobreajuste. Con subajuste el desempeño es pobre en ambos. La deriva del §4.2 se observa en producción, etapa que este modelo aún no inicia."
+        },
+        {
+          "enunciado": "Tras el lanzamiento de una oferta competidora, el banco observa más fugas entre clientes con las mismas características medidas de antes. Los registros llegan completos y en el formato habitual. ¿Qué cambio describe el caso?",
+          "opciones": [
+            "Deriva de datos, porque aumentó la presencia de un perfil de entrada poco representado.",
+            "Un error de datos, porque el cambio puede atribuirse a campos faltantes o con formatos nuevos.",
+            "Deriva de concepto, porque con las mismas entradas cambió la relación con la fuga."
+          ],
+          "correcta": 2,
+          "explicacion": "El §4.2 llama deriva de concepto a un cambio en la relación entre las entradas y el resultado. La deriva de datos requiere un cambio en la distribución de las entradas. Los registros descritos siguen completos y mantienen su formato."
+        },
+        {
+          "enunciado": "El monitoreo de un modelo en producción detecta que muchos registros llegan de pronto sin un campo. Todavía no se sabe si cambió la población. ¿Cuál es la primera acción?",
+          "opciones": [
+            "Reentrenar con los registros recientes para que el modelo se adapte al aumento de valores vacíos.",
+            "Revisar el origen y el formato del campo para descartar una falla de datos.",
+            "Mover el umbral de decisión para compensar la alerta mientras se acumulan nuevos resultados."
+          ],
+          "correcta": 1,
+          "explicacion": "El §4.3 indica descartar errores de datos antes de intervenir el modelo. Reentrenar podría incorporar la falla a los patrones aprendidos. Ajustar el umbral cambia las decisiones sin aclarar por qué faltan datos."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-5",
+      "preguntas": [
+        {
+          "enunciado": "El equipo de retención solo llama a las personas marcadas por el modelo. ¿Qué métrica responde qué proporción de esas llamadas va a personas que efectivamente se fugaron?",
+          "opciones": [
+            "Precisión, la proporción de alertas que corresponden a fugas reales.",
+            "Sensibilidad, la proporción de fugas reales que el modelo marcó con alerta.",
+            "Exactitud, la proporción de todos los casos que el modelo clasificó correctamente."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.2 calcula la precisión sobre las alertas, que son las llamadas de este caso. La sensibilidad usa como base todas las fugas reales. La exactitud incluye el total de casos, incluso los que quedaron sin llamada."
+        },
+        {
+          "enunciado": "En una cartera ficticia con poco fraude, una regla que deja pasar todas las transacciones obtiene una exactitud alta. ¿Cómo leerías ese resultado?",
+          "opciones": [
+            "Los aciertos provienen de las transacciones legítimas. La regla deja pasar todos los fraudes.",
+            "La exactitud alta demuestra que el umbral separa bien el fraude de las operaciones legítimas.",
+            "El resultado favorece la sensibilidad, porque la regla evita generar falsas alarmas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §5.3 muestra que la clase abundante puede dominar la exactitud. Una regla que predice siempre la clase negativa acierta en casos legítimos y deja pasar cada fraude. Esa exactitud no demuestra separación entre clases, y la sensibilidad mide fraudes detectados, no falsas alarmas."
+        },
+        {
+          "enunciado": "Un banco ficticio quiere usar probabilidades de incumplimiento para estimar pérdidas esperadas. El modelo ordena bien los casos. ¿Qué comprobación falta antes de usar esas probabilidades como valores numéricos?",
+          "opciones": [
+            "Confirmar que el AUC sigue alto en la cartera donde se estimarán las pérdidas.",
+            "Elegir el umbral que logra el mejor equilibrio entre precisión y sensibilidad.",
+            "Comparar con un diagrama de fiabilidad las probabilidades predichas y las frecuencias observadas."
+          ],
+          "correcta": 2,
+          "explicacion": "El §5.5 usa el diagrama de fiabilidad para comprobar la calibración. Un AUC alto describe el orden relativo de los casos. Elegir un umbral evalúa cómo se clasifican en un corte, sin verificar si las probabilidades representan frecuencias observadas."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-6",
+      "preguntas": [
+        {
+          "enunciado": "Un modelo ficticio de crédito excluye un atributo protegido, pero conserva una variable que podría actuar como sustituta. ¿Qué revisión aporta evidencia del posible sesgo?",
+          "opciones": [
+            "Confirmar que el atributo protegido está fuera del listado de variables y cerrar la revisión.",
+            "Verificar que la tasa de error global se mantiene después de excluir el atributo protegido.",
+            "Examinar la variable sustituta y comparar aprobaciones y errores por grupo con datos autorizados."
+          ],
+          "correcta": 2,
+          "explicacion": "El §6.1 explica que una variable sustituta puede reproducir desigualdades y propone comparar aprobaciones y errores por grupo. El listado de variables solo confirma la exclusión directa. La tasa global puede ocultar problemas en un grupo pequeño."
+        },
+        {
+          "enunciado": "Una regresión logística y un modelo complejo muestran desempeño similar al evaluar solicitudes de crédito. El equipo necesita explicar cómo se generan las predicciones. ¿Qué elección favorece ese objetivo según el apunte?",
+          "opciones": [
+            "Elegir el complejo y tratar la importancia estimada de cada variable como la causa de la predicción.",
+            "Elegir la regresión logística por su interpretabilidad desde el diseño.",
+            "Elegir el complejo y usar su desempeño global como explicación en cada caso individual."
+          ],
+          "correcta": 1,
+          "explicacion": "El §6.2 favorece un modelo interpretable cuando el desempeño es similar. La importancia calculada a posteriori es una aproximación, y el desempeño global describe resultados agregados sin explicar una predicción individual."
+        },
+        {
+          "enunciado": "Un proveedor ofrece un modelo predictivo que influiría en decisiones de crédito y no entrega su código ni sus datos de entrenamiento. ¿Qué corresponde pedir al equipo antes de incorporarlo?",
+          "opciones": [
+            "Planificar la validación y el monitoreo con un rigor acorde al peso del modelo en las decisiones.",
+            "Aceptar la evaluación del proveedor y limitar el seguimiento interno a la continuidad del servicio.",
+            "Registrar al proveedor y aplicar el mismo rigor de revisión a cualquier modelo comprado, sea cual sea su propósito."
+          ],
+          "correcta": 0,
+          "explicacion": "El §6.3 establece que los principios de validación y monitoreo siguen aplicando a modelos externos y que el rigor depende del riesgo, la exposición y el propósito. Vigilar solo la continuidad deja fuera el desempeño. Aplicar el mismo rigor a todos omite la materialidad de cada uso."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-7",
+      "preguntas": [
+        {
+          "enunciado": "Un banco ficticio quiere aplicar una condición de elegibilidad clara y estable. Con los mismos datos, la respuesta debe ser siempre igual y quedar disponible para auditoría. ¿Qué técnica elegirías?",
+          "opciones": [
+            "Entrenar un modelo predictivo con resultados históricos de elegibilidad y definir un umbral.",
+            "Implementar una regla de negocio que aplique el criterio explícito a cada caso.",
+            "Usar IA generativa para interpretar la política y redactar la decisión en cada solicitud."
+          ],
+          "correcta": 1,
+          "explicacion": "El §7 recomienda una regla para criterios claros y estables por su exactitud y facilidad de auditoría. El modelo predictivo estima un resultado a partir de casos históricos. La IA generativa produce texto y ofrece menor reproducibilidad para aplicar el criterio."
+        },
+        {
+          "enunciado": "Un equipo ficticio necesita estimar a quién llamar por riesgo de fuga desde datos históricos y luego preparar el guion de cada llamada. ¿Cómo repartirías el trabajo?",
+          "opciones": [
+            "Asignar ambas tareas a IA generativa y revisar una muestra de los guiones antes de llamar.",
+            "Usar una regla fija de elegibilidad para estimar la fuga y el modelo predictivo para escribir los guiones.",
+            "Estimar la fuga con un modelo predictivo y redactar con IA generativa, con revisión humana del guion."
+          ],
+          "correcta": 2,
+          "explicacion": "El §7.1 asigna la estimación desde datos estructurados al modelo predictivo y la redacción a IA generativa con revisión humana. Revisar guiones deja sin resolver la estimación si ambas tareas se entregan al generador. Una regla fija aplica un criterio y un modelo predictivo entrega puntajes, por lo que esa segunda combinación tampoco cumple los dos objetivos."
+        },
+        {
+          "enunciado": "Un asistente generativo propone una consulta SQL para calcular el costo de una campaña ficticia. ¿Qué harías antes de confiar en ese cálculo?",
+          "opciones": [
+            "Ejecutar la consulta con datos de prueba y comprobar el resultado.",
+            "Pedirle al asistente que entregue el monto final junto con una explicación detallada de la aritmética.",
+            "Pedir una segunda consulta y aceptar la primera si ambas se ven parecidas al leerlas."
+          ],
+          "correcta": 0,
+          "explicacion": "El §7.1 permite usar IA generativa para proponer código, y pide ejecutar y verificar el cálculo con datos de prueba. Una explicación del asistente y la similitud entre consultas no comprueban el resultado de la ejecución."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-8",
+      "preguntas": [
+        {
+          "enunciado": "Un informe ficticio de fraude recomienda lanzar un modelo por su exactitud. Omite qué tan frecuente es el fraude y cómo rinde la regla que ya opera. ¿Qué pedirías para evaluar si hay una mejora?",
+          "opciones": [
+            "La tasa base de fraude y una comparación de desempeño con la regla vigente.",
+            "La exactitud de cada mes de entrenamiento para confirmar que el valor se mantiene estable.",
+            "Una explicación de las variables más influyentes en los casos correctamente clasificados."
+          ],
+          "correcta": 0,
+          "explicacion": "El §8.1 pide conocer la tasa base y comparar el modelo con una referencia. El desempeño en entrenamiento y la explicación de variables aportan información distinta. Ninguno muestra si el modelo mejora lo que el banco obtiene hoy."
+        },
+        {
+          "enunciado": "En la comparación ficticia del apunte, el modelo B detecta más fraudes que el A y también emite más alertas. ¿Por qué un alza en el costo de revisar cada alerta puede favorecer al modelo A?",
+          "opciones": [
+            "Porque la exactitud de A mejora automáticamente cuando aumenta el costo de revisar.",
+            "Porque la sensibilidad de B cae al encarecerse las revisiones, incluso si se mantiene el umbral.",
+            "Porque revisar el mayor volumen de alertas de B puede costar más que el ahorro por los fraudes adicionales que detecta."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.2 suma el costo de revisar alertas y el de dejar pasar fraudes. Si revisar cuesta más, el volumen de B puede volverlo más caro. El cambio de precio por revisión no altera los aciertos ni los fraudes detectados en las matrices dadas."
+        },
+        {
+          "enunciado": "Tras una buena prueba inicial, el equipo propone revisar el modelo de fraude cuando alguien note un problema. ¿Qué pedirías para convertir esa propuesta en un plan de seguimiento?",
+          "opciones": [
+            "Que el equipo repita la prueba inicial periódicamente y compare los resultados con el informe de lanzamiento.",
+            "Que se informe el puntaje promedio cuando cambie el producto y se evalúen las responsabilidades en ese momento.",
+            "Que queden definidos los rangos aceptables, la frecuencia, quién recibe el reporte y qué hacer ante una caída."
+          ],
+          "correcta": 2,
+          "explicacion": "El §8.3 pide definir rangos, frecuencia, responsables y acciones, además de contrastar predicciones con resultados reales. Repetir la prueba inicial vuelve a mirar los mismos casos. Informar solo el puntaje promedio ante un cambio deja el seguimiento sin criterios de desempeño ni responsables acordados."
+        }
+      ]
+    },
+    {
+      "capitulo": "capitulo-9",
+      "preguntas": [
+        {
+          "enunciado": "Estás redactando una minuta. El informe que recibiste trae un porcentaje de desempeño, pero omite la matriz de confusión, la fecha de prueba y el umbral. ¿Cómo tratarías la cifra?",
+          "opciones": [
+            "La repetiría con una nota sobre los datos faltantes para que el comité la interprete con cautela.",
+            "Pediría el informe completo antes de repetir la cifra en la minuta.",
+            "La incluiría si el equipo confirma que el porcentaje proviene de la versión más reciente."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9 pide contar con la matriz, la fecha de prueba y el umbral antes de repetir las cifras en un documento. Una nota sobre los faltantes o una confirmación de versión deja sin respaldo la interpretación del porcentaje."
+        },
+        {
+          "enunciado": "Para practicar métricas con un asistente de IA, alguien propone usar una base real de clientes y darle la instrucción de omitir los datos sensibles en la respuesta. ¿Cómo harías el ejercicio?",
+          "opciones": [
+            "Usaría una tabla ficticia del apunte o construiría una para el ejercicio.",
+            "Quitaría los nombres de la base real y pediría al asistente que entregue solo métricas agregadas.",
+            "Usaría una muestra pequeña de la base real y revisaría que la respuesta no muestre datos individuales."
+          ],
+          "correcta": 0,
+          "explicacion": "El §9 indica practicar con datos ficticios o públicos y señala que una instrucción en el prompt no es un control. Quitar solo los nombres o usar una muestra pequeña sigue usando registros reales de clientes para el ejercicio."
+        },
+        {
+          "enunciado": "Un resultado de IA influirá en una decisión de crédito en un banco ficticio. Ya existe una persona a cargo del monitoreo general. ¿Qué falta aclarar sobre el uso del resultado en cada caso?",
+          "opciones": [
+            "Quién actualizará el prompt para que el asistente justifique cada recomendación con más detalle.",
+            "Quién puede explicar el resultado y quién puede revisarlo antes de que se use en la decisión.",
+            "Quién firmará el informe mensual que consolida las decisiones tomadas con el resultado."
+          ],
+          "correcta": 1,
+          "explicacion": "El §9 pide identificar quién puede explicar y revisar un resultado que influirá en una decisión sobre una persona. Cambiar el prompt deja la explicación a cargo de la herramienta. Firmar un informe agregado después de decidir no define la revisión de cada caso."
+        }
+      ]
+    }
+  ]
+}
