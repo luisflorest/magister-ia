@@ -439,11 +439,11 @@
         <p class="juego-level"><span class="juego-emblem" data-juego-emblem></span><span><strong data-juego-level></strong> <span data-juego-xp></span></span></p>
         <div class="juego-bar" aria-hidden="true"><span data-juego-bar></span></div>
         <p class="juego-next" data-juego-next></p>
-        <p class="juego-streak" data-juego-streak></p>
-        <p class="juego-streak juego-goal"><label>Meta semanal <select data-juego-goal aria-label="Días de estudio por semana"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> días</label> <span data-juego-freeze></span></p>
-        <p class="juego-streak" data-juego-challenge></p>
-        <p class="juego-streak" data-juego-labs></p>
-        <p class="juego-streak"><label><input type="checkbox" data-juego-sound> 🔔 Sonidos</label></p>
+        <p class="juego-streak juego-ico juego-ico-racha" data-juego-streak></p>
+        <p class="juego-streak juego-goal"><label>Meta semanal <select data-juego-goal aria-label="Días de estudio por semana"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> días</label> <span class="juego-ico juego-ico-hielo" data-juego-freeze></span></p>
+        <p class="juego-streak juego-ico juego-ico-meta" data-juego-challenge></p>
+        <p class="juego-streak juego-ico juego-ico-lab" data-juego-labs></p>
+        <p class="juego-streak"><label><input type="checkbox" data-juego-sound> Sonidos</label></p>
         <ul class="juego-majors" data-juego-majors aria-label="Insignias mayores: un examen por bloque"></ul>
         <details class="juego-badges-wrap"><summary>Insignias <span data-juego-badges-count></span></summary><ul class="juego-badges" data-juego-badges></ul></details>
       </div>`;
@@ -469,7 +469,7 @@
     mapCard.className = "juego-map";
     mapCard.setAttribute("aria-labelledby", "juego-map-title");
     mapCard.innerHTML = `
-      <h3 id="juego-map-title">🗺️ Mapa del recorrido</h3>
+      <h3 id="juego-map-title">Mapa del recorrido</h3>
       <p class="juego-map-sum" data-map-sum></p>
       <ol class="juego-map-blocks" data-map-blocks style="--cols: ${BLOCKS.map((b) => `${b.weeks.length}fr`).join(" ")}"></ol>`;
     stack.append(mapCard);
@@ -483,7 +483,7 @@
     calCard.className = "juego-cal";
     calCard.setAttribute("aria-labelledby", "juego-cal-title");
     calCard.innerHTML = `
-      <h3 id="juego-cal-title">📅 Días de estudio</h3>
+      <h3 id="juego-cal-title">Días de estudio</h3>
       <p class="juego-cal-sum" data-cal-sum></p>
       <ol class="juego-cal-grid" data-cal-grid aria-hidden="true"></ol>`;
     stack.append(calCard);
@@ -586,23 +586,23 @@
       : "Llegaste al nivel máximo";
     const s = info.streak;
     panel.querySelector("[data-juego-streak]").textContent =
-      `🔥 Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, s.goal)} de ${s.goal} días de estudio`;
+      `Racha: ${s.streak} ${s.streak === 1 ? "semana" : "semanas"} · mejor: ${s.best} · Esta semana: ${Math.min(s.daysThisWeek, s.goal)} de ${s.goal} días de estudio`;
     const sel = panel.querySelector("[data-juego-goal]");
     if (document.activeElement !== sel) sel.value = String(s.goal);
     const fz = panel.querySelector("[data-juego-freeze]");
-    fz.textContent = `🧊 Congelamientos: ${s.freezes} de ${FREEZE_MAX}`;
+    fz.textContent = `Congelamientos: ${s.freezes} de ${FREEZE_MAX}`;
     fz.title = `Ganas uno cada ${FREEZE_EVERY} semanas cumplidas seguidas y se usa solo si fallas una semana`;
 
     const ch = info.challenge;
     panel.querySelector("[data-juego-challenge]").textContent = ch.done
-      ? `🎯 Desafío de la semana cumplido: ${ch.text} (+${XP.desafio} XP)`
-      : `🎯 Desafío de la semana: ${ch.text} (${Math.min(ch.progress, ch.target)}/${ch.target}) · +${XP.desafio} XP`;
+      ? `Desafío de la semana cumplido: ${ch.text} (+${XP.desafio} XP)`
+      : `Desafío de la semana: ${ch.text} (${Math.min(ch.progress, ch.target)}/${ch.target}) · +${XP.desafio} XP`;
     const snd = panel.querySelector("[data-juego-sound]");
     snd.disabled = !window.JuegoSonidos;
     snd.checked = Boolean(window.JuegoSonidos?.isEnabled());
     panel.querySelector("[data-juego-labs]").textContent = info.labCount
-      ? `🧪 Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
-      : "🧪 Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
+      ? `Laboratorios con puntaje: ${info.labCount} · promedio ${info.labAvg} %`
+      : "Laboratorios: aún sin puntaje. Revisa tus respuestas en uno para guardarlo.";
 
     panel.querySelector("[data-juego-badges-count]").textContent = `${info.earned} de ${info.badges.length}`;
     panel.querySelector("[data-juego-majors]").replaceChildren(
@@ -656,7 +656,7 @@
     termCard.className = "juego-term";
     termCard.setAttribute("aria-labelledby", "juego-term-title");
     termCard.innerHTML = `
-      <h3 id="juego-term-title">💡 Término del día</h3>
+      <h3 id="juego-term-title">Término del día</h3>
       <p class="juego-term-word"></p>
       <p class="juego-term-hint">Explícalo en voz alta antes de mirar la definición.</p>
       <button type="button" class="btn-secondary" data-term-reveal>Ver definición</button>
@@ -704,7 +704,7 @@
     const play = (n) => isOn() && window.JuegoSonidos?.play(n);
     if (gained > 0) play("xp");
     if (now.challenge.done && !last.challenge.done) play("desafio");
-    if (gained > 0) toast(dayJustLogged ? `🔥 +${gained} XP por estudiar hoy` : `+${gained} XP`);
+    if (gained > 0) toast(dayJustLogged ? `+${gained} XP por estudiar hoy` : `+${gained} XP`);
     const newBadges = now.badges.filter((b) => b.ok && !last.badges.find((o) => o.id === b.id && o.ok));
     if (now.levelIdx > last.levelIdx) {
       play("nivel");

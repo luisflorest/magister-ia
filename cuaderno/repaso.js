@@ -57,7 +57,7 @@
   card.className = "juego-repaso";
   card.setAttribute("aria-labelledby", "juego-repaso-title");
   card.innerHTML = `
-    <h3 id="juego-repaso-title">🔁 Repaso espaciado</h3>
+    <h3 id="juego-repaso-title">Repaso espaciado</h3>
     <p class="juego-repaso-sum" data-rp-sum>Cargando preguntas…</p>
     <div data-rp-body></div>`;
   (document.querySelector(".juego-stack") || deskCard).append(card);
