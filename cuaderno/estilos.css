@@ -141,7 +141,7 @@
   --scrollbar-thumb-light: #8e8575;
   --scrollbar-thumb-dark: #546175;
 
-  --shadow-color-light: rgb(20 34 54 / 0.08);
+  --shadow-color-light: rgb(0 0 0 / 0.08);
   --shadow-color-dark: rgb(0 0 0 / 0.42);
 
   /* Block accents (6 curated tones, light & dark) */
@@ -1019,7 +1019,6 @@ a:hover {
   padding: 1.15rem 1.3rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-inline-start: 4px solid var(--warm);
   border-radius: var(--radius-md);
   box-shadow: 0 4px 16px var(--shadow-color);
 }
@@ -1359,7 +1358,6 @@ a:hover {
   padding: 1rem 1.2rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  border-inline-start-width: 4px;
   font-size: 0.94rem;
 }
 
@@ -1632,7 +1630,6 @@ html[data-focus-mode="true"] .lesson-layout > .lesson-column {
   padding: 0.55rem 0.85rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-inline-start: 4px solid var(--accent);
   border-radius: var(--radius-md);
   box-shadow: 0 8px 22px var(--shadow-color);
   font-size: 0.84rem;
@@ -2154,7 +2151,6 @@ li[data-study-state="done"] > .week-card-link {
   padding: 1.05rem 1.25rem;
   background: var(--bg-teal-tint);
   border: 1px solid var(--border-subtle);
-  border-inline-start: 4px solid var(--accent);
   border-radius: var(--radius-sm);
 }
 
@@ -2336,7 +2332,6 @@ li[data-study-state="done"] > .week-card-link {
 }
 
 .case {
-  border-inline-start: 4px solid var(--accent);
 }
 
 .case .eyebrow {
@@ -2349,7 +2344,6 @@ li[data-study-state="done"] > .week-card-link {
 
 /* Focus Card (Bitácora — semana activa) */
 .focus-card {
-  border-inline-start: 4px solid var(--warm);
 }
 
 .focus-card .btn-primary {
@@ -2669,7 +2663,6 @@ li[data-study-state="done"] > .week-card-link {
   margin: 0 0 0.95rem !important;
   padding: 0.75rem 0.95rem;
   background: var(--bg-tint);
-  border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-sm);
   font-size: 0.94rem;
   color: var(--ink-primary);
@@ -3118,7 +3111,6 @@ li[data-study-state="done"] > .week-card-link {
   border-radius: var(--radius-sm);
   background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
-  border-inline-start: 4px solid var(--border-strong);
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -3378,7 +3370,6 @@ li[data-study-state="done"] > .week-card-link {
   padding: 0.68rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  border-inline-start-width: 4px;
   font-size: 0.88rem;
   line-height: 1.5;
   max-inline-size: none !important;
@@ -4017,7 +4008,6 @@ details:not([open])::details-content {
 
 .control-question {
   margin-block-start: 1.2rem;
-  border-inline-start: 3px solid var(--accent-secondary);
 }
 
 /* Guided hint nested inside control-question */
@@ -4143,7 +4133,7 @@ details:not([open])::details-content {
 .is-review-target {
   background: var(--bg-teal-tint);
   border-radius: var(--radius-sm);
-  box-shadow: -0.45rem 0 0 var(--bg-teal-tint), 0.45rem 0 0 var(--bg-teal-tint), inset 3px 0 0 var(--accent);
+  box-shadow: -0.45rem 0 0 var(--bg-teal-tint), 0.45rem 0 0 var(--bg-teal-tint), 0 0 0 2px var(--accent);
   scroll-margin-top: 6rem;
   transition: background-color 0.25s ease;
 }
@@ -4396,7 +4386,6 @@ details:not([open])::details-content {
 }
 
 .week-visual .viz-lane {
-  border-inline-start: 4px solid var(--accent);
   background: var(--bg-elevated);
   padding: 0.72rem 0.9rem;
   border-radius: var(--radius-sm);
@@ -5104,7 +5093,6 @@ dialog::backdrop {
   }
 
   .flow-alerts li {
-    border-inline-start-width: 4px;
   }
 
   .exam-timer[data-timer-state="warn"],
@@ -5328,7 +5316,6 @@ dialog::backdrop {
   padding: 1.1rem 1.3rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
 }
 .juego-repaso, .juego-term { border-inline-start-color: var(--accent-secondary); }
@@ -5705,7 +5692,6 @@ dialog::backdrop {
 .unidad-chequeo .unidad-explicacion {
   margin-block-start: 0.45rem;
   padding: 0.55rem 0.7rem;
-  border-inline-start: 3px solid var(--border-strong);
   background: var(--bg-elevated);
 }
 
@@ -6162,15 +6148,14 @@ dialog::backdrop {
 
 /* --- Malla: sin rótulo sobre el título; las semanas van junto al nombre --- */
 .block h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; }
-.block-weeks { font-family: var(--font-sans); font-size: 0.55em; font-weight: 500; letter-spacing: 0; color: var(--ink-secondary); }
+.block-weeks { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--ink-secondary); }
 
 /* --- Auditoría de Impeccable: fuera las barras laterales de color --- */
 .tts-status-bar, .study-note, .case, .focus-card, .lab-prompt, .scenario-card,
 .week-visual .viz-lane, .prelim-banner, .flow-alerts li {
-  border-inline-start: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
-.is-review-target { box-shadow: 0 0 0 2px var(--accent); }
 
 /* --- Movimiento --- */
 @media (prefers-reduced-motion: no-preference) {
@@ -6273,7 +6258,7 @@ dialog::backdrop {
 .lesson-layout > .sidebar h2 {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   color: var(--ink-primary);
 }
 
