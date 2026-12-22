@@ -874,7 +874,7 @@ function editorialHero({ week, eyebrow, title, lead, extra, artwork }) {
   return `<header class="lesson-hero-editorial">
   <div class="wrap lesson-hero-grid">
     <div class="lesson-hero-copy">
-      <span class="eyebrow">${escapeHtml(eyebrow)}</span>
+      <p class="hero-semana">${escapeHtml(eyebrow)}</p>
       <h1>${escapeHtml(title)}</h1>
       <p>${escapeHtml(lead)}</p>
       ${extra.replaceAll('\n', '\n      ')}

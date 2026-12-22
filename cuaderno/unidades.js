@@ -32,6 +32,7 @@
       const status = links[index].querySelector(".unidad-estado");
       const label = isComplete(unit) ? "Completada" : unit.chapter === activeView ? "En curso" : "Pendiente";
       if (status.textContent !== label) status.textContent = label;
+      links[index].dataset.estado = isComplete(unit) ? "completada" : unit.chapter === activeView ? "en-curso" : "pendiente";
     });
     for (const link of links) {
       if (link === activeLink) link.setAttribute("aria-current", "step");
