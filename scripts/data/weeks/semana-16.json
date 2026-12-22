@@ -171,98 +171,112 @@
         "source": {
           "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/whats-new-in-copilot-studio-march-2025/",
           "label": "Anuncio oficial"
-        }
+        },
+        "topic": "Creación y conexión de flujos"
       },
       {
         "text": "Crear flujo de agente desde Tools > Add tool > Agent flow > Create new; entradas y salidas con Add an input / Add an output.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create",
           "label": "Crear el flujo"
-        }
+        },
+        "topic": "Creación y conexión de flujos"
       },
       {
         "text": "Guía en español: Herramientas > Añadir herramienta > Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente.",
         "source": {
           "url": "https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create",
           "label": "Guía en español"
-        }
+        },
+        "topic": "Creación y conexión de flujos"
       },
       {
         "text": "Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters",
           "label": "Tipos"
-        }
+        },
+        "topic": "Creación y conexión de flujos"
       },
       {
         "text": "Invocar flujo existente: Tools > Add a tool > Flow > Add and configure; Details define nombre, descripción, intención y confirmación.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow",
           "label": "Invocar el flujo"
-        }
+        },
+        "topic": "Creación y conexión de flujos"
       },
       {
         "text": "Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details",
           "label": "Configuración"
-        }
+        },
+        "topic": "Permisos y políticas de datos"
       },
       {
         "text": "Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings > Networking > Asynchronous response = Off.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create",
           "label": "Contrato y duración"
-        }
+        },
+        "topic": "Tiempos y límites de respuesta"
       },
       {
         "text": "Respuesta asíncrona: Respond to the agent > Settings > Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response",
           "label": "Asíncrono"
-        }
+        },
+        "topic": "Tiempos y límites de respuesta"
       },
       {
         "text": "Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs",
           "label": "Contrato clásico"
-        }
+        },
+        "topic": "Tiempos y límites de respuesta"
       },
       {
         "text": "Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling",
           "label": "Try/Catch y Run after"
-        }
+        },
+        "topic": "Manejo de errores"
       },
       {
         "text": "Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes",
           "label": "Códigos web y clásico"
-        }
+        },
+        "topic": "Manejo de errores"
       },
       {
         "text": "Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow",
           "label": "Creación y conexiones"
-        }
+        },
+        "topic": "Permisos y políticas de datos"
       },
       {
         "text": "DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
           "label": "Políticas de datos"
-        }
+        },
+        "topic": "Permisos y políticas de datos"
       },
       {
         "text": "PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones.",
         "source": {
           "url": "https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations",
           "label": "Solicitudes y asignaciones"
-        }
+        },
+        "topic": "Consumo y capacidad"
       }
     ]
   }

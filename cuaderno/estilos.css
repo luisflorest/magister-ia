@@ -2397,6 +2397,20 @@ li[data-study-state="done"] > .week-card-link {
   color: var(--ink-primary);
 }
 
+.week-notes {
+  margin-block-end: 2.3rem;
+  scroll-margin-block-start: 6rem;
+}
+
+.week-notes .details-body h3 {
+  margin-block: 1.1rem 0.4rem;
+  font-size: 1rem;
+}
+
+.week-notes .details-body h3:first-child {
+  margin-block-start: 0.25rem;
+}
+
 .bib-group {
   border-color: var(--border-subtle);
   background: var(--bg-surface);

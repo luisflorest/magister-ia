@@ -83,23 +83,7 @@
     <figure class="hero-art"><img src="assets/semana-16/hero-agente-accion.svg" alt="El agente de Banco Andino invoca un flujo de agente. El contrato declara entradas y salidas. La confirmación pide autorización antes de escribir. El flujo usa Try/Catch y responde con estado y folio. Todo se comprueba en el panel de prueba del entorno autorizado." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="update-banner" role="note" id="actualizacion-s16">
-  <p><strong>Verificación del 09-12-2026</strong></p>
-  <p>Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent. <a href="https://www.microsoft.com/en-us/copilot/blog/copilot-studio/whats-new-in-copilot-studio-march-2025/">Anuncio oficial</a>.</p>
-  <p>Crear flujo de agente desde Tools &gt; Add tool &gt; Agent flow &gt; Create new; entradas y salidas con Add an input / Add an output. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Crear el flujo</a>.</p>
-  <p>Guía en español: Herramientas &gt; Añadir herramienta &gt; Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente. <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create">Guía en español</a>.</p>
-  <p>Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters">Tipos</a>.</p>
-  <p>Invocar flujo existente: Tools &gt; Add a tool &gt; Flow &gt; Add and configure; Details define nombre, descripción, intención y confirmación. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow">Invocar el flujo</a>.</p>
-  <p>Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details">Configuración</a>.</p>
-  <p>Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings &gt; Networking &gt; Asynchronous response = Off. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Contrato y duración</a>.</p>
-  <p>Respuesta asíncrona: Respond to the agent &gt; Settings &gt; Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Asíncrono</a>.</p>
-  <p>Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs">Contrato clásico</a>.</p>
-  <p>Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent. <a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a>.</p>
-  <p>Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002. <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes">Códigos web y clásico</a>.</p>
-  <p>Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow">Creación y conexiones</a>.</p>
-  <p>DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP. <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Políticas de datos</a>.</p>
-  <p>PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones. <a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations">Solicitudes y asignaciones</a>.</p>
-</div></div>
+
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -116,6 +100,7 @@
       <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#actualizacion-s16">Notas complementarias</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
       <a href="#esquema">Cómo se conecta</a>
       <a href="#mision-banco-austral">Misión Banco Austral · Desafío 4: Agente con acción y gobierno</a>
@@ -1041,6 +1026,30 @@
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
+<details class="bib-group week-notes" id="actualizacion-s16" data-nosnippet data-tts-skip="true">
+  <summary>Notas complementarias y actualizaciones <span class="bib-count">Verificación del 09-12-2026</span></summary>
+  <div class="details-body">
+    <h3>Creación y conexión de flujos</h3>
+    <p>Flujos de agente anunciados en GA el 31-03-2025; plantilla estándar usa When an agent calls the flow y Respond to the agent. <a href="https://www.microsoft.com/en-us/copilot/blog/copilot-studio/whats-new-in-copilot-studio-march-2025/">Anuncio oficial</a>.</p>
+    <p>Crear flujo de agente desde Tools &gt; Add tool &gt; Agent flow &gt; Create new; entradas y salidas con Add an input / Add an output. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Crear el flujo</a>.</p>
+    <p>Guía en español: Herramientas &gt; Añadir herramienta &gt; Flujo de agente, Crear nuevo, Cuando un agente llama al flujo, Responder al agente. <a href="https://learn.microsoft.com/es-es/microsoft-copilot-studio/advanced-flow-create">Guía en español</a>.</p>
+    <p>Tipos de contrato clásico: Number, String, Boolean; la cadena se elige como Text en el ejemplo oficial. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/3-create-workflow-tools#input-parameters">Tipos</a>.</p>
+    <p>Invocar flujo existente: Tools &gt; Add a tool &gt; Flow &gt; Add and configure; Details define nombre, descripción, intención y confirmación. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-use-flow">Invocar el flujo</a>.</p>
+    <h3>Permisos y políticas de datos</h3>
+    <p>Confirmación antes de ejecutar: Ask the end user before running = Yes; desactivada por defecto. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent#details">Configuración</a>.</p>
+    <p>Identidad que escribe: conexión con Provided by run-only user o conexión fija; valida permisos efectivos en SharePoint. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create#manage-which-connections-are-used-by-the-flow">Creación y conexiones</a>.</p>
+    <p>DLP clásica: Business, Non-Business, Blocked; SharePoint ejemplo no bloqueable; ACP en modo mixto o solo ACP. <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Políticas de datos</a>.</p>
+    <h3>Tiempos y límites de respuesta</h3>
+    <p>Tiempo de espera síncrono agente→flujo: 100 segundos hasta Respond to the agent; Settings &gt; Networking &gt; Asynchronous response = Off. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-create">Contrato y duración</a>.</p>
+    <p>Respuesta asíncrona: Respond to the agent &gt; Settings &gt; Asynchronous response = On; disponible en infraestructura nueva; Teams con devolución documentada. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response">Asíncrono</a>.</p>
+    <p>Límite de salida clásica: 1 MB recibido por el agente desde el flujo en una acción. <a href="https://learn.microsoft.com/en-us/training/modules/copilot-studio-structured-automation/5-add-workflow-tools-agents#inputs">Contrato clásico</a>.</p>
+    <h3>Manejo de errores</h3>
+    <p>Manejo de errores con Scope Try/Catch y Run after en Catch; todas las rutas deben llegar a Respond to the agent. <a href="https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling">Try/Catch y Run after</a>.</p>
+    <p>Códigos de error del agente: FlowActionTimedOut (100 s), FlowActionBadGateway (502), FlowActionBadRequest, FlowActionException, 3000, 3002. <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/authoring/error-codes">Códigos web y clásico</a>.</p>
+    <h3>Consumo y capacidad</h3>
+    <p>PPR y Copilot Credits: 250.000 PPR/tenant/24 h para flujos de agente con paquete Copilot Studio; tarifa 13 créditos/100 acciones. <a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations">Solicitudes y asignaciones</a>.</p>
+  </div>
+</details>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>

@@ -987,11 +987,21 @@ function updateParagraph({ text, source }) {
   return `${escapeHtml(text)} ${externalLink(source.url, source.label)}.`;
 }
 
-function updateBanner({ id, dateLabel, paragraphs }) {
-  return `<div class="update-banner" role="note" id="${escapeHtml(id)}">
-  <p><strong>${escapeHtml(dateLabel)}</strong></p>
-${paragraphs.map(paragraph => `  <p>${updateParagraph(paragraph)}</p>`).join('\n')}
-</div>`;
+function updateNotes({ id, dateLabel, paragraphs }) {
+  const groups = new Map();
+  for (const paragraph of paragraphs) {
+    const topic = paragraph.topic || 'Otras notas';
+    if (!groups.has(topic)) groups.set(topic, []);
+    groups.get(topic).push(updateParagraph(paragraph));
+  }
+  const notes = Array.from(groups, ([topic, lines]) =>
+    `    <h3>${escapeHtml(topic)}</h3>\n${lines.map(line => `    <p>${line}</p>`).join('\n')}`);
+  return `<details class="bib-group week-notes" id="${escapeHtml(id)}" data-nosnippet data-tts-skip="true">
+  <summary>Notas complementarias y actualizaciones <span class="bib-count">${escapeHtml(dateLabel)}</span></summary>
+  <div class="details-body">
+${notes.join('\n')}
+  </div>
+</details>`;
 }
 
 function glossaryHtml(week, table, cards, immersive = false) {
@@ -1128,6 +1138,7 @@ function weekHtml(entry, entries, items) {
     let blocks = section.blocks;
     const id = sectionId(section.title);
     const textTitle = id === 'fuentes' ? 'Bibliografía y ruta de lectura' : section.title;
+    if (id === 'fuentes' && update) anchors.set(update.id, 'Notas complementarias');
     anchors.set(id, textTitle.replace(/^\d+\.\s*/, ''));
     const introduction = (week === '03' && id === 'capitulo-3')
       ? update.paragraphs[0].text
@@ -1170,7 +1181,7 @@ function weekHtml(entry, entries, items) {
     if (id === 'tutor') return tutorHtml(blocks, context);
     if (id === 'fuentes') {
       const skip = immersive ? ' data-nosnippet data-tts-skip="true"' : '';
-      return `<section class="study-chapter refs" id="fuentes"${skip}><h2>Bibliografía y ruta de lectura</h2>
+      return `${update ? updateNotes(update) + '\n' : ''}<section class="study-chapter refs" id="fuentes"${skip}><h2>Bibliografía y ruta de lectura</h2>
 ${bibliographyHtml(entry.bibliography, blocks, context)}
 </section>`;
     }
@@ -1279,7 +1290,7 @@ ${unitNavigation ? unitNavigation.trimEnd() + '\n' : ''}${neighborsNav}
 
   return pageHtml({ page: 'semana', week, title, description: subtitle, edition, content: `
 ${pageHero}
-${prelim || update ? `<div class="wrap">${prelim}${update ? updateBanner(update) : ''}</div>` : ''}
+${prelim ? `<div class="wrap">${prelim}</div>` : ''}
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>

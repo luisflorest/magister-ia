@@ -11,6 +11,19 @@
 (() => {
   "use strict";
 
+  const notes = document.querySelector("details.week-notes");
+  if (notes) {
+    const revealNotes = () => {
+      if (location.hash === "#" + notes.id) notes.open = true;
+    };
+    revealNotes();
+    window.addEventListener("hashchange", revealNotes);
+    // El mismo enlace debe volver a abrir las notas si se cerraron manualmente.
+    for (const link of document.querySelectorAll('a[href="#' + notes.id + '"]')) {
+      link.addEventListener("click", () => { notes.open = true; });
+    }
+  }
+
   const COLOR_SCHEME_KEY = "color-scheme";
   const PROGRESS_KEY = "magister-ia:progress:v1";
   const PREFS_KEY = "magister-ia:prefs:v1";

@@ -84,14 +84,7 @@
     <figure class="hero-art"><img src="assets/semana-14/hero-rag-claude.svg" alt="El cuaderno en Python busca fragmentos de normativa pública, entrega la evidencia a Claude y devuelve una respuesta con citas que se revisan contra el documento original." width="920" height="512" fetchpriority="high" decoding="async"></figure>
   </div>
 </header>
-<div class="wrap"><div class="update-banner" role="note" id="actualizacion-w14">
-  <p><strong>Verificación del 08-12-2026</strong></p>
-  <p>La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k, incluso con su valor por defecto. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">Migración de la API</a>.</p>
-  <p>Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. <a href="https://devguide.python.org/versions/">Versiones de Python</a>.</p>
-  <p>Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Ciclo de vida de modelos</a>.</p>
-  <p>Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. <a href="https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground">Ayuda de Playground</a>.</p>
-  <p>La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley 21.855 en Ley Chile</a>.</p>
-</div></div>
+
 <div class="wrap lesson-layout">
   <aside class="sidebar">
     <h2>En esta lectura</h2>
@@ -108,6 +101,7 @@
       <a href="#capitulo-10">Glosario</a>
       <a href="#autoevaluacion">Autoevaluación</a>
       <a href="#tutor">Cómo usar este apunte con el tutor</a>
+      <a href="#actualizacion-w14">Notas complementarias</a>
       <a href="#fuentes">Bibliografía y ruta de lectura</a>
       <a href="#esquema">Cómo se conecta</a>
       <a href="#caso">Caso ficticio</a>
@@ -868,6 +862,20 @@ Al cerrar, hazme seis preguntas, tres sobre esta semana, dos de semanas anterior
   <p class="copy-status sr-only" role="status" aria-live="polite"></p>
 
 </section>
+<details class="bib-group week-notes" id="actualizacion-w14" data-nosnippet data-tts-skip="true">
+  <summary>Notas complementarias y actualizaciones <span class="bib-count">Verificación del 08-12-2026</span></summary>
+  <div class="details-body">
+    <h3>API y modelos disponibles</h3>
+    <p>La versión de la API del 21-10-2026 devuelve error 400 cuando recibe temperature, top_p o top_k, incluso con su valor por defecto. El cuaderno usa el kit de desarrollo para Python 2.18.0 y omite esos parámetros. <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21">Migración de la API</a>.</p>
+    <p>Claude Sonnet 4.5 se retiró de la API de Claude el 30-11-2026. El ejemplo fija claude-sonnet-5-5. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Ciclo de vida de modelos</a>.</p>
+    <h3>Compatibilidad de Python</h3>
+    <p>Python 3.10 llegó al fin de su ciclo de soporte el 01-10-2026. Para partir en Windows, usa Python 3.14 o una rama posterior con soporte. <a href="https://devguide.python.org/versions/">Versiones de Python</a>.</p>
+    <h3>Pruebas en Playground</h3>
+    <p>Playground permite probar solicitudes y revisar respuestas. La evaluación integrada del antiguo Workbench se retiró. <a href="https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground">Ayuda de Playground</a>.</p>
+    <h3>Protección de datos en Chile</h3>
+    <p>La Ley 21.855 fija el 15-10-2027 como fecha de entrada en vigencia de las modificaciones de la Ley 21.719. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">Ley 21.855 en Ley Chile</a>.</p>
+  </div>
+</details>
 <section class="study-chapter refs" id="fuentes"><h2>Bibliografía y ruta de lectura</h2>
 <div class="study-note reading-route">
   <h3>Ruta mínima de la semana (unas 2 horas)</h3>
