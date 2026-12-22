@@ -1337,10 +1337,10 @@ function indexHtml(entries) {
   const desk = `<header class="desk-hero">
   <div class="wrap study-desk">
     <div class="desk-main">
-      <span class="eyebrow">PROGRAMA AUTODIDACTA · 20 SEMANAS</span>
       <h1>${title}</h1>
       <p>${lead}</p>
       <div class="active-week-card">
+        <p class="hoy-label">Hoy te toca</p>
         <h2 data-desk-week-kicker>Semana 1 en curso · ${escapeHtml(entries[0].weekTitle)}</h2>
         <p id="desk-next-step" data-next-step>Siguiente paso: 1. ${escapeHtml(cycleSteps[0][1])}</p>
         <div class="hero-actions">
@@ -1373,8 +1373,7 @@ ${blocks.map(([id, label]) => `      <a href="#${id}">${label}</a>`).join('\n')}
   </aside>
   <div>
 ${blocks.map(([id, label, first, last]) => `    <section class="block" id="${id}" data-block="${id}">
-      <span class="eyebrow">Semanas ${first} a ${last}</span>
-      <h2>${label}</h2>
+      <h2>${label} <span class="block-weeks">Semanas ${first} a ${last}</span></h2>
       <ul class="week-list">
 ${entries.slice(first - 1, last).map(({ week, number, title, date, edition }) => {
     const tag = edition ? '' : '<span class="draft-tag">Borrador</span>';

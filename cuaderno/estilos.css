@@ -6005,3 +6005,187 @@ dialog::backdrop {
   .active-week-card .btn-primary:hover { transform: translateY(-1px); }
   .active-week-card .btn-primary { transition: transform 200ms var(--ease-out-suave), filter 200ms ease; }
 }
+
+/* ==========================================================================
+   Rediseño completo (dic-2026) · mismos colores, distribución nueva.
+   Criterios: auditoría de Impeccable (sin barras laterales, sin rótulos
+   en mayúsculas sobre títulos), Taste (empezar dentro de la tarea, cifras
+   legibles, un solo foco) y movimiento al estilo Emil Kowalski
+   (salidas suaves, < 1 s, solo transform/opacity, respeta reducir movimiento).
+   ========================================================================== */
+@property --avance-anim {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* --- Banda "hoy": portada y avance dentro de un mismo panel oscuro --- */
+.desk-hero { background: var(--bg-canvas); border-block-end: 0; padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2rem, 4vw, 3rem); }
+.study-desk {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  column-gap: 0;
+  align-items: stretch;
+}
+.study-desk::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1 / span 2;
+  z-index: -1;
+  background: var(--hoy-bg);
+  border-radius: 28px;
+  box-shadow: 0 24px 48px -28px rgb(10 20 35 / 0.6);
+}
+.study-desk > .desk-main { grid-column: 1; grid-row: 1; padding: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1.25rem, 4.5vw, 2.75rem) 0.5rem; color: var(--hoy-ink); }
+.study-desk > .desk-progress-card { grid-column: 1; grid-row: 2; }
+.study-desk > .juego-stack { grid-column: 1 / -1; grid-row: 3; margin-block-start: clamp(1.25rem, 3vw, 2rem); }
+
+.desk-main h1 {
+  color: var(--hoy-ink);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  margin: 0 0 0.4rem;
+}
+.desk-main > p { color: var(--hoy-muted); font-size: clamp(0.98rem, 1.3vw, 1.08rem); max-inline-size: 48ch; }
+
+.active-week-card {
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 3vw, 1.6rem) 0 0;
+  background: transparent;
+  border: 0;
+  border-block-start: 1px solid rgb(246 242 234 / 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  gap: 0.3rem;
+}
+.active-week-card::before { content: none; }
+.hoy-label { margin: 0; font-weight: 600; font-size: 1rem; color: var(--hoy-accent); }
+.active-week-card h2,
+.active-week-card h3 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); line-height: 1.12; }
+.active-week-card .hero-actions { padding-block-start: 1.25rem; }
+
+/* Avance: anillo grande dentro de la banda, cifras debajo */
+.desk-progress-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "anillo titulo" "anillo cifras";
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.35rem;
+  margin: 0;
+  padding: 1.25rem clamp(1.25rem, 4.5vw, 2.75rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--hoy-ink);
+  --avance-anim: var(--avance, 0);
+}
+.desk-progress-card > h2 { grid-area: titulo; align-self: end; color: var(--hoy-ink); font-size: 1.15rem; }
+.desk-progress-card .desk-stats { grid-area: cifras; align-self: start; padding: 0.35rem 0 0; margin: 0; }
+.desk-progress-card .desk-stats > * { border-color: rgb(246 242 234 / 0.16); }
+.desk-progress-card .desk-stats strong { color: var(--hoy-ink); font-family: var(--font-serif); font-size: 1.35rem; }
+.desk-progress-card .desk-stats span { color: var(--hoy-muted); }
+.desk-progress-card::before,
+.desk-progress-card::after { grid-area: anillo; inline-size: clamp(6rem, 22vw, 9.5rem); aspect-ratio: 1; border-radius: 50%; }
+.desk-progress-card::before {
+  content: "";
+  background: conic-gradient(var(--hoy-accent) calc(var(--avance-anim) * 1%), rgb(246 242 234 / 0.14) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.8rem), #000 calc(100% - 0.75rem));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 0.8rem), #000 calc(100% - 0.75rem));
+}
+.desk-progress-card::after { color: var(--hoy-ink); font-size: clamp(1.5rem, 3.2vw, 2.2rem); }
+
+@media (min-width: 960px) {
+  .study-desk { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .study-desk::before { grid-row: 1; }
+  .study-desk > .desk-main { grid-column: 1; grid-row: 1; padding-block-end: clamp(1.75rem, 3vw, 2.5rem); }
+  .study-desk > .desk-progress-card {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "anillo" "titulo" "cifras";
+    justify-items: center;
+    text-align: center;
+    align-content: center;
+    padding: 2.5rem 2rem;
+    border-inline-start: 1px solid rgb(246 242 234 / 0.12);
+  }
+  .desk-progress-card > h2 { align-self: center; margin-block-start: 1rem; }
+  .desk-progress-card .desk-stats { justify-content: center; }
+  .study-desk > .juego-stack { grid-row: 2; }
+}
+
+/* --- Debajo de la banda: "para hoy" en dos tarjetas, nivel a lo ancho --- */
+.study-desk .juego-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.juego-repaso, .juego-term, .juego-panel, .juego-map, .juego-cal {
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  box-shadow: none;
+}
+.juego-repaso { background: var(--bg-teal-tint); border-color: transparent; }
+.juego-term { background: var(--bg-surface); }
+@media (min-width: 760px) {
+  .study-desk .juego-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-desk .juego-stack > * { grid-column: 1 / -1; grid-row: auto; }
+  .study-desk .juego-stack > .juego-repaso { grid-column: 1; grid-row: 1; }
+  .study-desk .juego-stack > .juego-term { grid-column: 2; grid-row: 1; }
+  .study-desk .juego-stack > .juego-panel { grid-row: 2; }
+}
+
+/* Tu nivel en horizontal: nivel y barra a la izquierda, cuatro fichas a la derecha */
+@media (min-width: 960px) {
+  .juego-panel .juego-body:not([hidden]) {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+    column-gap: 0.85rem;
+    row-gap: 0.5rem;
+    align-items: start;
+  }
+  .juego-body > .juego-level { grid-column: 1; grid-row: 1; }
+  .juego-body > .juego-bar { grid-column: 1; grid-row: 2; align-self: center; }
+  .juego-body > .juego-next { grid-column: 1; grid-row: 3; }
+  .juego-body > .juego-streak:has(input[type="checkbox"]) { grid-column: 1; grid-row: 4; }
+  .juego-body > .juego-ico-racha { grid-column: 2; grid-row: 1 / span 4; }
+  .juego-body > .juego-goal { grid-column: 3; grid-row: 1 / span 4; }
+  .juego-body > .juego-ico-meta { grid-column: 4; grid-row: 1 / span 4; }
+  .juego-body > .juego-ico-lab { grid-column: 5; grid-row: 1 / span 4; }
+  .juego-body > .juego-majors { grid-column: 1 / -1; grid-row: 5; margin-block-start: 0.6rem; }
+  .juego-body > .juego-badges-wrap { grid-column: 1 / -1; grid-row: 6; }
+  .juego-body > .juego-ico-racha,
+  .juego-body > .juego-goal,
+  .juego-body > .juego-ico-meta,
+  .juego-body > .juego-ico-lab { align-self: stretch; }
+}
+
+/* --- Malla: sin rótulo sobre el título; las semanas van junto al nombre --- */
+.block h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; }
+.block-weeks { font-family: var(--font-sans); font-size: 0.55em; font-weight: 500; letter-spacing: 0; color: var(--ink-secondary); }
+
+/* --- Auditoría de Impeccable: fuera las barras laterales de color --- */
+.tts-status-bar, .study-note, .case, .focus-card, .lab-prompt, .scenario-card,
+.week-visual .viz-lane, .prelim-banner, .flow-alerts li {
+  border-inline-start: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.is-review-target { box-shadow: 0 0 0 2px var(--accent); }
+
+/* --- Movimiento --- */
+@media (prefers-reduced-motion: no-preference) {
+  .desk-progress-card { transition: --avance-anim 1100ms var(--ease-out-suave) 250ms; }
+  .study-desk::before { animation: tema-banda 520ms var(--ease-out-suave) both; }
+  .desk-main, .desk-progress-card { animation: tema-subir 520ms var(--ease-out-suave) both; }
+  .desk-progress-card { animation-delay: 90ms; }
+  .juego-body > .juego-ico-racha, .juego-body > .juego-goal,
+  .juego-body > .juego-ico-meta, .juego-body > .juego-ico-lab {
+    transition: transform 200ms var(--ease-out-suave), background-color 200ms ease;
+  }
+  .juego-body > .juego-ico-racha:hover, .juego-body > .juego-goal:hover,
+  .juego-body > .juego-ico-meta:hover, .juego-body > .juego-ico-lab:hover { transform: translateY(-2px); }
+  .week-card-link { transition: transform 200ms var(--ease-out-suave), border-color 200ms ease, background-color 200ms ease; }
+  .week-card-link:hover { transform: translateY(-2px); }
+  .week-card-link:active { transform: scale(0.99); }
+}
+@keyframes tema-banda { from { opacity: 0; transform: scale(0.985); } }
