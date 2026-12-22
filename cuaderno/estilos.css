@@ -5883,7 +5883,7 @@ dialog::backdrop {
 .active-week-card h2,
 .active-week-card h3 {
   color: var(--hoy-ink);
-  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-size: clamp(1.5rem, 2.6vw, 1.85rem);
   line-height: 1.12;
   letter-spacing: -0.01em;
 }
@@ -5984,6 +5984,7 @@ dialog::backdrop {
 
 @media (max-width: 560px) {
   .desk-progress-card { grid-template-areas: "anillo titulo" "cifras cifras"; }
+  .desk-progress-card > h2 { align-self: center; }
   .desk-progress-card .desk-stats { padding-block-start: 0.8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
