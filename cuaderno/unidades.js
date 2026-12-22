@@ -97,6 +97,17 @@
     reveal(target, Boolean(target) || (!initial && !hash));
   }
 
+  // Mover cada etiqueta completa conserva el valor original que usa la corrección.
+  function shuffleOptions(field) {
+    const options = Array.from(field.querySelectorAll(".unidad-opcion"));
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    const explanation = field.querySelector(".unidad-explicacion");
+    for (const option of options) field.insertBefore(option, explanation);
+  }
+
   function initCheck({ check, readButton }) {
     const form = check.querySelector("form");
     const fields = Array.from(form.querySelectorAll("fieldset"));
@@ -104,6 +115,7 @@
     const submit = form.querySelector('button[type="submit"]');
     const retry = form.querySelector('button[type="reset"]');
     const continueLink = form.querySelector(".unidad-continuar");
+    fields.forEach(shuffleOptions);
     submit.hidden = false;
 
     form.addEventListener("submit", event => {
@@ -135,6 +147,7 @@
     form.addEventListener("reset", () => {
       for (const field of fields) {
         field.disabled = false;
+        shuffleOptions(field);
         field.querySelector(".unidad-explicacion").hidden = true;
         field.removeAttribute("aria-describedby");
       }

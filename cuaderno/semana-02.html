@@ -190,6 +190,7 @@
 <nav aria-label="Esquemas y laboratorios de la semana" data-tts-skip="true">
   <ul class="viz-jump" role="list">
     <li><a href="#visual-deriva">Sobreajuste y deriva</a></li>
+    <li><a href="#sim-diagnostico-ml-title">¿Sobreajuste o deriva?</a></li>
     <li><a href="#visual-matriz">Matriz de confusión</a></li>
     <li><a href="#sim-ml-title">Simulador de umbral</a></li>
     <li><a href="#sim-chooser-title">Selector de técnica</a></li>
@@ -542,6 +543,16 @@
   </div>
   <figcaption>Ubica la caída de desempeño respecto de la puesta en producción y revisa qué cambió en los datos.</figcaption>
 </figure>
+<section class="interactive-lab" data-nosnippet data-tts-skip="true" data-sim="diagnostico-ml" aria-labelledby="sim-diagnostico-ml-title">
+  <span class="lab-kicker">Laboratorio interactivo · Caso ficticio</span>
+  <h4 id="sim-diagnostico-ml-title">¿Sobreajuste o deriva?</h4>
+  <p>Un modelo prioriza reclamos para revisión. Compara su desempeño al entrenar, al validar con casos separados y al recibir reclamos recientes. Abre cada escenario para contrastar tu diagnóstico.</p>
+  <div data-case-picker>
+    <details name="diagnostico-ml"><summary>Solo acierta con los casos de entrenamiento</summary><p>Sospecha sobreajuste. La brecha ya existía antes del despliegue. Revisa si el modelo memorizó particularidades de los casos y compara con uno más simple usando la misma validación.</p></details>
+    <details name="diagnostico-ml"><summary>Validaba bien, pero empeoró al cambiar el canal de ingreso</summary><p>Investiga deriva. Compara los motivos y el desempeño por canal antes y después del cambio. Descarta primero que se estén perdiendo campos al cargar los reclamos.</p></details>
+    <details name="diagnostico-ml"><summary>Falla incluso con los casos de entrenamiento</summary><p>La señal apunta a subajuste o información insuficiente. Revisa las etiquetas y si los datos disponibles permiten distinguir casos urgentes antes de aumentar la complejidad.</p></details>
+  </div>
+</section>
 <h3 id="capitulo-4-3">4.3 Cómo se vigila un modelo en producción</h3>
 <p>La deriva no se ve mirando el modelo, sino los datos y los resultados a lo largo del tiempo. <a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI</a>, una empresa de herramientas de monitoreo, describe cuatro familias de señales para las variables de entrada: estadísticos de resumen (promedio, mediana, cuantiles), pruebas estadísticas (Kolmogorov-Smirnov para variables numéricas y chi-cuadrado para categóricas), medidas de distancia entre distribuciones (entre ellas el índice de estabilidad poblacional, PSI, de uso común en riesgo de crédito) y reglas simples, como una alerta cuando aparece una categoría nueva o una variable sale de su rango habitual.</p>
 <p>Cada señal tiene su límite. Las pruebas estadísticas pueden marcar diferencias mínimas cuando hay muchísimos datos, y que una diferencia sea estadísticamente significativa no significa que importe para el negocio. Por eso un buen monitoreo combina la señal sobre las entradas con el seguimiento del desempeño real, que solo se puede calcular cuando llegan las etiquetas: la fuga de un cliente, por ejemplo, se confirma tres meses después de la predicción. Mientras dure ese desfase, las alertas sobre las entradas son el aviso más temprano que existe.</p>
@@ -1504,7 +1515,7 @@
       </div>
       <details class="quiz-criteria" data-tts-skip="true">
         <summary>Ver criterios clave</summary>
-        <div class="details-body"><ul><li>Mencionar dos tareas concretas (ej. cálculo exacto de cuotas o reglas determinísticas, puntaje de riesgo (scoring) o pronóstico con datos de tabla) y su alternativa adecuada (reglas, SQL o Excel, o aprendizaje automático clásico).</li></ul></div>
+        <div class="details-body"><ul><li>Identificar dos tareas concretas del área y explicar qué falla sería inaceptable en cada una, como alterar una cuota o aplicar mal una regla de elegibilidad.</li><li>Proponer y justificar una alternativa para cada tarea. Por ejemplo, calcular la cuota con una fórmula verificable y evaluar la elegibilidad con reglas explícitas.</li></ul></div>
       </details>
     </div>
   </details>
@@ -1540,9 +1551,9 @@
     <summary>Videos <span class="bib-count">(3)</span></summary>
     <div class="details-body">
       <ul class="bibliography">
-  <li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">Starmer, J. / StatQuest. Machine Learning Fundamentals: Bias and Variance. YouTube. Inglés.</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Esencial. Explicación visual y breve de sesgo, varianza y sobreajuste. Complementa la sección 4.1.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=4jRBRDbJemM">Starmer, J. / StatQuest. ROC and AUC, Clearly Explained! YouTube. Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Para profundizar. Cómo se construye la curva ROC variando el umbral y qué mide el AUC. Complementa la sección 5.4.</p></li>
-  <li><a href="https://www.youtube.com/watch?v=aircAruvnKk">Sanderson, G. / 3Blue1Brown. But what is a neural network? Deep learning, capítulo 1. YouTube. Inglés.</a> <span class="bib-tag">Video en la lectura</span><p>Para profundizar. Qué es una red neuronal y cómo aprende, con animaciones. Da contexto a los modelos complejos de la sección 6.2.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=EuBBz3bI-aA">StatQuest · Bias and Variance</a> <span class="bib-tag">En ruta mínima</span> <span class="bib-tag">Video en la lectura</span><p>Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=4jRBRDbJemM">StatQuest · ROC and AUC, Clearly Explained!</a> <span class="bib-tag">Video en la lectura</span><p>Sigue cómo se construye la curva ROC al variar el umbral de alerta.</p></li>
+  <li><a href="https://www.youtube.com/watch?v=aircAruvnKk">3Blue1Brown · But what is a neural network?</a> <span class="bib-tag">Video en la lectura</span><p>Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción.</p></li>
       </ul>
     </div>
   </details>

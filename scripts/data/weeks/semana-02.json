@@ -14,6 +14,10 @@
       "Sobreajuste y deriva"
     ],
     [
+      "sim-diagnostico-ml-title",
+      "¿Sobreajuste o deriva?"
+    ],
+    [
       "visual-matriz",
       "Matriz de confusión"
     ],
@@ -101,7 +105,8 @@
         "id": "EuBBz3bI-aA",
         "title": "StatQuest · Bias and Variance",
         "duration": "6 min · Inglés / subt. ES",
-        "description": "Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste."
+        "description": "Compara los errores en entrenamiento y validación para distinguir sobreajuste y subajuste.",
+        "inBibliography": true
       }
     ],
     "5.3": [
@@ -116,7 +121,8 @@
         "id": "4jRBRDbJemM",
         "title": "StatQuest · ROC and AUC, Clearly Explained!",
         "duration": "16 min · Inglés / subt. ES",
-        "description": "Sigue cómo se construye la curva ROC al variar el umbral de alerta."
+        "description": "Sigue cómo se construye la curva ROC al variar el umbral de alerta.",
+        "inBibliography": true
       }
     ],
     "6.2": [
@@ -125,7 +131,8 @@
         "id": "aircAruvnKk",
         "title": "3Blue1Brown · But what is a neural network?",
         "duration": "19 min · Audio/subt. ES",
-        "description": "Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción."
+        "description": "Recorre las capas de una red neuronal y cómo transforman sus entradas en una predicción.",
+        "inBibliography": true
       }
     ],
     "8.1": [
@@ -134,6 +141,12 @@
         "file": "informe-modelo",
         "alt": "Seis tarjetas numeradas con las preguntas para leer el informe de un modelo: decisión, datos y fechas, tasa base y referencia, umbral y costos, calibración y grupos, y monitoreo con responsable.",
         "caption": "Haz estas seis preguntas antes de aceptar una cifra de desempeño: sin ellas, una métrica aislada no alcanza para decidir."
+      }
+    ],
+    "4.2": [
+      {
+        "type": "lab",
+        "html": "<section class=\"interactive-lab\" data-sim=\"diagnostico-ml\" aria-labelledby=\"sim-diagnostico-ml-title\">\n  <span class=\"lab-kicker\">Laboratorio interactivo · Caso ficticio</span>\n  <h4 id=\"sim-diagnostico-ml-title\">¿Sobreajuste o deriva?</h4>\n  <p>Un modelo prioriza reclamos para revisión. Compara su desempeño al entrenar, al validar con casos separados y al recibir reclamos recientes. Abre cada escenario para contrastar tu diagnóstico.</p>\n  <div data-case-picker>\n    <details name=\"diagnostico-ml\"><summary>Solo acierta con los casos de entrenamiento</summary><p>Sospecha sobreajuste. La brecha ya existía antes del despliegue. Revisa si el modelo memorizó particularidades de los casos y compara con uno más simple usando la misma validación.</p></details>\n    <details name=\"diagnostico-ml\"><summary>Validaba bien, pero empeoró al cambiar el canal de ingreso</summary><p>Investiga deriva. Compara los motivos y el desempeño por canal antes y después del cambio. Descarta primero que se estén perdiendo campos al cargar los reclamos.</p></details>\n    <details name=\"diagnostico-ml\"><summary>Falla incluso con los casos de entrenamiento</summary><p>La señal apunta a subajuste o información insuficiente. Revisa las etiquetas y si los datos disponibles permiten distinguir casos urgentes antes de aumentar la complejidad.</p></details>\n  </div>\n</section>"
       }
     ]
   },
@@ -223,7 +236,8 @@
       "anchor": "capitulo-7",
       "label": "§7 Cuándo no usar IA generativa",
       "criteria": [
-        "Mencionar dos tareas concretas (ej. cálculo exacto de cuotas o reglas determinísticas, puntaje de riesgo (scoring) o pronóstico con datos de tabla) y su alternativa adecuada (reglas, SQL o Excel, o aprendizaje automático clásico)."
+        "Identificar dos tareas concretas del área y explicar qué falla sería inaceptable en cada una, como alterar una cuota o aplicar mal una regla de elegibilidad.",
+        "Proponer y justificar una alternativa para cada tarea. Por ejemplo, calcular la cuota con una fórmula verificable y evaluar la elegibilidad con reglas explícitas."
       ]
     }
   },

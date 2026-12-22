@@ -214,8 +214,9 @@ async function validate(week, checkUrls) {
   const entries = [];
   const report = (pass, message) => entries.push({ level: pass ? 'PASS' : 'FAIL', message });
 
-  report(chapters.length === 9 && new Set(chapterNodes).size === 9,
-    `Capítulos: ${chapters.length} en datos, ${new Set(chapterNodes).size} en HTML (esperados: 9)`);
+  const expectedChapters = week === '03' ? 10 : 9;
+  report(chapters.length === expectedChapters && new Set(chapterNodes).size === expectedChapters,
+    `Capítulos: ${chapters.length} en datos, ${new Set(chapterNodes).size} en HTML (esperados: ${expectedChapters})`);
   const terms = entriesOfGlossary(glossary).size;
   const renderedTerms = nodes.filter(node => node.name === 'tr' && /^glosario-\d+-/.test(node.attrs.id ?? '')).length;
   report(terms >= 12 && terms === renderedTerms, `Glosario: ${terms} términos en datos, ${renderedTerms} en HTML (mínimo: 12)`);

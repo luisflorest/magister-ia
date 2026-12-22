@@ -248,7 +248,8 @@
       "anchor": "capitulo-3-1",
       "label": "§3.1 Protección de datos empresarial",
       "criteria": [
-        "La protección empresarial (no usar prompts/respuestas para entrenar modelos públicos y controles del tenant) solo aplica al entrar con la cuenta corporativa (Entra ID), no con una cuenta personal."
+        "Distinguir la cuenta corporativa de Entra ID de una cuenta personal, aunque se use el mismo equipo.",
+        "Explicar cómo la identidad vincula la sesión con los controles de la organización y por qué una sesión personal no hereda esas protecciones."
       ]
     },
     "4": {
@@ -279,21 +280,24 @@
       "anchor": "capitulo-4",
       "label": "§4 Qué tareas rinden y cuáles no",
       "criteria": [
-        "Porque el ahorro real es tiempo ahorrado menos tiempo de revisión/corrección; si corregir un borrador impreciso toma más que hacerlo manual, el ahorro neto es negativo."
+        "Comparar el tiempo manual con el tiempo total que exige preparar la solicitud, generar el borrador, revisarlo y corregirlo.",
+        "Interpretar el resultado. Si revisar y corregir consume más que el tiempo ganado, el flujo con IA aumenta el trabajo."
       ]
     },
     "8": {
       "anchor": "capitulo-5",
       "label": "§5 Documentar un flujo",
       "criteria": [
-        "Nombrar los cuatro elementos de Microsoft: Objetivo (qué quieres), Contexto (para qué y para quién), Fuentes (qué información usar) y Expectativas (formato, largo y tono), aplicados al correo de seguimiento."
+        "Identificar objetivo, contexto, fuentes y expectativas.",
+        "Aplicar los cuatro elementos al correo. Por ejemplo, pedir confirmación de un acuerdo al canal, explicar el motivo, usar la minuta y solicitar una respuesta breve con responsable y fecha."
       ]
     },
     "9": {
       "anchor": "capitulo-3-3",
       "label": "§3.3 Gemini en Google Workspace",
       "criteria": [
-        "NotebookLM trabaja estrictamente anclado a las fuentes que tú subes y cita de qué pasaje sale cada afirmación, reduciendo alucinaciones frente a un chat abierto."
+        "Explicar cómo NotebookLM usa las fuentes seleccionadas para responder sobre un conjunto acotado de documentos, a diferencia de una conversación general sin esas fuentes.",
+        "Mostrar cómo verificar una afirmación abriendo la cita y comparándola con el pasaje original. Una cita por sí sola no garantiza que la interpretación sea correcta."
       ]
     },
     "10": {
