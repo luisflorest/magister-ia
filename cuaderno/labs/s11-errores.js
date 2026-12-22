@@ -243,8 +243,8 @@ function mostrarRevision(feedback, escenario, resultado, mostrarPendientes) {
   if (feedback.hidden) return;
   const acierto = resultado.estado === "Correcto" || resultado.estado === "Válida con condiciones";
   feedback.style.cssText = FEEDBACK_CSS + (acierto
-    ? " border-inline-start:4px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);"
-    : " border-inline-start:4px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);");
+    ? " border:1px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);"
+    : " border:1px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);");
   const texto = elemento("p", "", "margin:0;");
   texto.append(elemento("strong", `${resultado.estado} · `), resultado.detalle);
   feedback.replaceChildren(texto);

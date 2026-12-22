@@ -68,7 +68,7 @@ La lectura toma unos 60 minutos. El capítulo 2 resume el programa completo y la
 
 :::aviso ANTES DE EMPEZAR
 - Nunca uses datos reales de clientes en herramientas personales. Lo que toque datos del banco se prueba solo en el entorno corporativo y con autorización.
-- La demostración y el portafolio usan datos ficticios o públicos. No lleves a la defensa nada que identifique a una persona real.
+- La demostración y el portafolio usan datos ficticios o públicos, así que no lleves a la defensa nada que identifique a una persona real.
 - La nota la pone un evaluador externo, en un chat nuevo y con una herramienta distinta de la que usaste como tutor esa semana. Tú no calificas tu propio trabajo.
 :::
 
@@ -144,7 +144,7 @@ Una respuesta de examen que funciona tiene tres partes breves. Primero, nombra e
 
 ## 3.2 Preguntas integradoras: ejemplos de práctica
 
-Las siguientes preguntas muestran el tipo de razonamiento que se espera. No son las del examen. Cada una une al menos dos bloques.
+Las siguientes preguntas muestran el tipo de razonamiento que se espera, pero no son las del examen. Cada una une al menos dos bloques.
 
 Tabla 4. Preguntas integradoras de práctica
 
@@ -171,7 +171,7 @@ El laboratorio reúne seis situaciones que mezclan bloques. Elige la respuesta m
 
 ## 4.1 Qué es y qué se evalúa
 
-La defensa es una presentación breve de tu proyecto ante una persona del banco, seguida de preguntas. No es una demostración técnica para especialistas ni una venta. Esa persona quiere decidir si el problema es real, si la solución se entiende, si los riesgos están controlados y si vale la pena un siguiente paso. Por eso conviene hablar el idioma de su trabajo y reservar el detalle técnico para cuando lo pida.
+La defensa es una presentación breve de tu proyecto ante una persona del banco, seguida de preguntas; no es una demostración técnica para especialistas ni una venta. Esa persona quiere decidir si el problema es real, si la solución se entiende, si los riesgos están controlados y si vale la pena un siguiente paso. Por eso conviene hablar el idioma de su trabajo y reservar el detalle técnico para cuando lo pida.
 
 La defensa alimenta los cuatro criterios de la rúbrica. Tu explicación de por qué funciona y dónde falla muestra el dominio conceptual. La demostración y los diez casos muestran la ejecución. El análisis de riesgos y datos personales muestra el gobierno. El dolor, el beneficiario y la métrica muestran la aplicabilidad. Cada lámina debería apuntar a uno de esos criterios.
 
@@ -201,7 +201,7 @@ Si la demostración falla en vivo, no improvises. Di qué falló, muestra la cap
 
 **Pregunta de control.** Tu demostración se cae a los dos minutos de empezar. ¿Qué haces?
 
-:::pista Reconoce la falla en una frase, muestra la captura o la grabación del plan B con datos ficticios y continúa con la evidencia de los diez casos. No improvises ni intentes reparar en vivo con datos reales.
+:::pista Reconoce la falla en una frase, muestra la captura o la grabación del plan B con datos ficticios y continúa con la evidencia de los diez casos, sin improvisar ni intentar reparar en vivo con datos reales.
 
 # 5. Preguntas difíciles y cómo responderlas
 

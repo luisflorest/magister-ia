@@ -480,7 +480,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           if (listEl) {
             listEl.textContent = "";
             ev.criteria.forEach((c) => {
-              const li = make("li", null, "min-width:0; margin:0 0 0.4rem; padding:0.5rem 0.7rem; overflow-wrap:anywhere; border-radius:var(--radius-sm); border-inline-start:4px solid " +
+              const li = make("li", null, "min-width:0; margin:0 0 0.4rem; padding:0.5rem 0.7rem; overflow-wrap:anywhere; border-radius:var(--radius-sm); border:1px solid " +
                 (c.ok ? "var(--accent)" : "var(--danger-border)") + "; background:" + (c.ok ? "var(--badge-complete-bg)" : "var(--danger-bg)") + "; color:" + (c.ok ? "var(--badge-complete-ink)" : "var(--danger-ink)") + ";");
               li.appendChild(make("strong", (c.ok ? "✓ Cumple · " : "✗ Falta · ") + c.label));
               if (!c.ok) li.appendChild(make("span", ": " + c.hint + "."));

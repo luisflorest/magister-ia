@@ -455,7 +455,7 @@ function initCaseBuilder(lab, copyTextWithFallback) {
         const li = make(
           "li",
           null,
-          "min-width:0; margin:0 0 0.4rem; padding:0.45rem 0.65rem; overflow-wrap:anywhere; border-radius:var(--radius-sm); border-inline-start:4px solid " +
+          "min-width:0; margin:0 0 0.4rem; padding:0.45rem 0.65rem; overflow-wrap:anywhere; border-radius:var(--radius-sm); border:1px solid " +
           (c.ok ? "var(--accent)" : "var(--danger-border)") +
           "; background:" + (c.ok ? "var(--badge-complete-bg)" : "var(--danger-bg)") +
           "; color:" + (c.ok ? "var(--badge-complete-ink)" : "var(--danger-ink)") + ";"

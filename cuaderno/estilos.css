@@ -1018,7 +1018,6 @@ a:hover {
   margin-block-start: 1.4rem;
   padding: 1.15rem 1.3rem;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: 0 4px 16px var(--shadow-color);
 }
@@ -1364,14 +1363,12 @@ a:hover {
 .update-banner {
   background: var(--banner-update-bg);
   border-color: var(--border-subtle);
-  border-inline-start-color: var(--banner-update-border);
   color: var(--banner-update-ink);
 }
 
 .prelim-banner {
   background: var(--banner-prelim-bg);
   border-color: var(--border-subtle);
-  border-inline-start-color: var(--banner-prelim-border);
   color: var(--banner-prelim-ink);
 }
 
@@ -3485,13 +3482,9 @@ li[data-study-state="done"] > .week-card-link {
   display: grid;
   gap: 0.88rem;
   min-inline-size: 0;
-  padding: clamp(1rem, 3vw, 1.35rem);
+  padding: 1rem 0 0;
   margin-block: 0 0.95rem;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
-  border-block-start: 4px solid var(--accent);
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 16px var(--shadow-color);
+  border-block-start: 1px solid var(--border-subtle);
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -3770,6 +3763,7 @@ li[data-study-state="done"] > .week-card-link {
   overflow: auto;
   max-inline-size: 100%;
   margin-block: 1.2rem;
+  padding: 0.4rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
@@ -5535,8 +5529,6 @@ dialog::backdrop {
   flex-direction: column;
   padding: 1.3rem 1.45rem;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-block-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   box-shadow: 0 4px 16px var(--shadow-color);
 }
@@ -5554,20 +5546,19 @@ dialog::backdrop {
 }
 .desk-progress-card .desk-stats {
   display: flex;
-  gap: 0;
+  gap: 0.5rem;
   margin: auto 0 0;
   padding-block-start: 1.1rem;
 }
 .desk-progress-card .desk-stats > * {
   flex: 1;
-  padding: 0 0.9rem;
-  background: none;
+  padding: 0.6rem 0.8rem;
+  background: rgb(255 255 255 / 0.06);
   border: 0;
-  border-inline-start: 1px solid var(--border-subtle);
-  border-radius: 0;
+  border-radius: 12px;
   text-align: start;
 }
-.desk-progress-card .desk-stats > :first-child { padding-inline-start: 0; border-inline-start: 0; }
+.desk-progress-card .desk-stats > :first-child { border-inline-start: 0; }
 @media screen and (min-width: 861px) {
   .study-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; column-gap: 1.25rem; row-gap: 0; }
   .study-desk > .juego-stack { margin-block-start: 1.75rem; }
@@ -5944,8 +5935,7 @@ dialog::backdrop {
   font-size: clamp(1.5rem, 3vw, 1.9rem);
   color: var(--ink-primary);
 }
-.desk-progress-card .desk-stats > * { padding: 0 0.8rem; }
-.desk-progress-card .desk-stats > :first-child { padding-inline-start: 0; }
+.desk-progress-card .desk-stats > * { padding: 0.6rem 0.8rem; }
 
 /* Tu nivel: cifras grandes y las metas como fichas en dos columnas */
 .juego-body:not([hidden]) {
@@ -6041,7 +6031,6 @@ dialog::backdrop {
   padding: clamp(1.25rem, 3vw, 1.6rem) 0 0;
   background: transparent;
   border: 0;
-  border-block-start: 1px solid rgb(246 242 234 / 0.16);
   border-radius: 0;
   box-shadow: none;
   gap: 0.3rem;
@@ -6592,4 +6581,19 @@ dialog::backdrop {
 @keyframes semana-subir {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Contexto sobre el título en bitácora y portafolio, sin mayúsculas */
+.hero .hero-contexto {
+  margin: 0;
+  color: #8be6dc;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+/* Recuadros de los laboratorios: margen interior para que nada toque el borde */
+fieldset[style*="border:1px solid"] {
+  padding: 0.75rem 0.9rem 0.9rem;
 }

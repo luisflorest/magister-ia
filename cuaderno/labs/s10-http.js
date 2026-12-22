@@ -665,11 +665,11 @@ function initHttpExplainer(lab, copyTextWithFallback) {
       if (!shouldShow) return;
 
       if (res.ok) {
-        box.style.cssText = "min-width:0; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); overflow-wrap:anywhere; border-inline-start:4px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);";
+        box.style.cssText = "min-width:0; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); overflow-wrap:anywhere; border:1px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);";
         box.appendChild(make("strong", "Correcto · "));
         box.appendChild(make("span", res.explicacion));
       } else {
-        box.style.cssText = "min-width:0; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); overflow-wrap:anywhere; border-inline-start:4px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);";
+        box.style.cssText = "min-width:0; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); overflow-wrap:anywhere; border:1px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);";
         box.appendChild(make("strong", res.respondido ? "Revisar · " : "Faltan respuestas · "));
         const ul = make("ul", null, "margin:0.35rem 0 0.25rem; padding-inline-start:1.25rem;");
         res.fallos.forEach((f) => ul.appendChild(make("li", f)));

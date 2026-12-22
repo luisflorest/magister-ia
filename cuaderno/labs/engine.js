@@ -7,8 +7,8 @@
   const CARD = GRID + " padding:0.85rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); background:var(--bg-canvas);";
   const FIELD = "box-sizing:border-box; inline-size:100%; max-inline-size:100%; min-width:0; min-block-size:2.5rem; padding:0.45rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--ink-primary); font:inherit;";
   const FEEDBACK = "min-width:0; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); overflow-wrap:anywhere;";
-  const CORRECT = " border-inline-start:4px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);";
-  const REVIEW = " border-inline-start:4px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);";
+  const CORRECT = " border:1px solid var(--accent); background:var(--badge-complete-bg); color:var(--badge-complete-ink);";
+  const REVIEW = " border:1px solid var(--danger-border); background:var(--danger-bg); color:var(--danger-ink);";
   const WRAP = "min-width:0; overflow-wrap:anywhere;";
   const LABEL = "display:flex; align-items:baseline; gap:0.45rem; margin:0.2rem 0; min-width:0;";
 
@@ -175,7 +175,7 @@
     let saved = stored?.type === type ? stored.answers : null;
     let reviewed = stored?.type === type && stored.reviewed === true;
     const controls = element("div", "", "display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); min-width:0; margin-block-end:1rem;");
-    const notice = element("p", NOTICE, "margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-inline-start:4px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;");
+    const notice = element("p", NOTICE, "margin:0 0 1rem; padding:0.7rem 0.9rem; min-width:0; overflow-wrap:anywhere; background:var(--banner-prelim-bg); border:1px solid var(--banner-prelim-border); border-radius:var(--radius-sm); color:var(--banner-prelim-ink); font-weight:650;");
     notice.setAttribute("role", "note");
     const source = document.createDocumentFragment();
     if (type === "mapeo-campos") {

@@ -534,13 +534,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           box.textContent = "";
           if (!state.revealed) return;
           if (it.status === "pending") {
-            box.style.cssText = "min-width:0; margin-block-start:0.6rem; overflow-wrap:anywhere; padding:0.6rem 0.75rem; border-inline-start:4px solid var(--border-strong); background:var(--bg-tint); border-radius:var(--radius-sm);";
+            box.style.cssText = "min-width:0; margin-block-start:0.6rem; overflow-wrap:anywhere; padding:0.6rem 0.75rem; border:1px solid var(--border-strong); background:var(--bg-tint); border-radius:var(--radius-sm);";
             box.appendChild(make("strong", "Sin responder · Referencia: " + DECISIONS[it.ref].label));
             box.appendChild(make("p", "Clasifica esta acción para ver si coincide con la referencia.", "margin:0.3rem 0 0;"));
             return;
           }
           const hit = it.status === "hit";
-          box.style.cssText = "min-width:0; margin-block-start:0.6rem; overflow-wrap:anywhere; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); border-inline-start:4px solid " +
+          box.style.cssText = "min-width:0; margin-block-start:0.6rem; overflow-wrap:anywhere; padding:0.6rem 0.75rem; border-radius:var(--radius-sm); border:1px solid " +
             (hit ? "var(--accent)" : "var(--danger-border)") + "; background:" + (hit ? "var(--badge-complete-bg)" : "var(--danger-bg)") + "; color:" + (hit ? "var(--badge-complete-ink)" : "var(--danger-ink)") + ";";
           const head = make("strong", (hit ? "✓ Acierto" : "✗ Fallo") + " · Tu elección: " + DECISIONS[it.user].label + " · Referencia: " + DECISIONS[it.ref].label);
           box.appendChild(head);

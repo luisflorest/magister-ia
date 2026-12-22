@@ -190,7 +190,7 @@
 <li>Prueba en <strong>Test your agent</strong>:<ul>
 <li>Caso feliz: pide `lab-alfa`, «Mejorar avisos», «Prueba equipo». Confirma. Verifica fila y folio.</li>
 <li>Dato faltante: omite `detalle`. El agente debe pedirlo antes de invocar.</li>
-<li>Rechazo: entrega los tres datos y rechaza la confirmación. No debe aparecer fila.</li>
+<li>Rechazo: entrega los tres datos y rechaza la confirmación; no debe aparecer fila.</li>
 </ul></li>
 <li>Revisa en Power Automate <strong>Run history</strong> la ejecución, entradas, salidas y el ID de la fila creada.</li>
 <li>Pregunta de control: ¿qué pasa si la conexión del flujo usa una cuenta con más permisos que la persona del chat?</li>
@@ -564,7 +564,7 @@
 <li>Usa `Title` para el título de la iniciativa.</li>
 <li>Agrega dos columnas de texto: `Detalle` y `CodigoPrueba`.</li>
 <li>En `CodigoPrueba` activa <strong>Valores únicos</strong> (SharePoint impide duplicados en esa columna).</li>
-<li>Usa solo datos ficticios. No cargues información real de clientes ni del banco.</li>
+<li>Usa solo datos ficticios y no cargues información real de clientes ni del banco.</li>
 </ol>
 <p class="study-caption">La columna de código único sirve para probar la rama de error `Catch` cuando el flujo intenta insertar un duplicado.</p>
 <h3 id="capitulo-7-3">7.3 Crear el flujo síncrono de agente</h3>

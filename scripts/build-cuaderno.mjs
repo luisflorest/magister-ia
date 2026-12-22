@@ -720,7 +720,7 @@ ${publicPortfolio ? '' : searchDialog + '\n'}</body>
 function hero({ eyebrow, title, lead, extra = '' }) {
   return `<header class="hero">
   <div class="wrap">
-    <span class="eyebrow">${escapeHtml(eyebrow)}</span>
+    <p class="hero-contexto">${escapeHtml(eyebrow)}</p>
     <h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(lead)}</p>
 ${extra}

@@ -126,7 +126,7 @@ Una conexión fija con acceso de escritura puede crear una fila que la persona d
 4. Prueba en **Test your agent**:
   - Caso feliz: pide `lab-alfa`, «Mejorar avisos», «Prueba equipo». Confirma. Verifica fila y folio.
   - Dato faltante: omite `detalle`. El agente debe pedirlo antes de invocar.
-  - Rechazo: entrega los tres datos y rechaza la confirmación. No debe aparecer fila.
+  - Rechazo: entrega los tres datos y rechaza la confirmación; no debe aparecer fila.
 5. Revisa en Power Automate **Run history** la ejecución, entradas, salidas y el ID de la fila creada.
 6. Pregunta de control: ¿qué pasa si la conexión del flujo usa una cuenta con más permisos que la persona del chat?
 
@@ -537,7 +537,7 @@ El caso: Camila Rojas quiere registrar una iniciativa de prueba. El agente pide 
 2. Usa `Title` para el título de la iniciativa.
 3. Agrega dos columnas de texto: `Detalle` y `CodigoPrueba`.
 4. En `CodigoPrueba` activa **Valores únicos** (SharePoint impide duplicados en esa columna).
-5. Usa solo datos ficticios. No cargues información real de clientes ni del banco.
+5. Usa solo datos ficticios y no cargues información real de clientes ni del banco.
 
 :::nota
 La columna de código único sirve para probar la rama de error `Catch` cuando el flujo intenta insertar un duplicado.
