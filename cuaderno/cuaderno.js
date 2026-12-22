@@ -1175,6 +1175,10 @@
         globalBar.max = TOTAL_STEPS;
         globalBar.value = totalCompletedSteps;
       }
+      if (deskCard) {
+        const avance = TOTAL_STEPS ? Math.round((totalCompletedSteps / TOTAL_STEPS) * 100) : 0;
+        deskCard.style.setProperty("--avance", String(avance));
+      }
 
       if (globalText) {
         globalText.textContent = deskCard
