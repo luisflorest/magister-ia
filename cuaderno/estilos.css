@@ -6039,7 +6039,7 @@ dialog::backdrop {
   border-radius: 28px;
   box-shadow: 0 24px 48px -28px rgb(10 20 35 / 0.6);
 }
-.study-desk > .desk-main { grid-column: 1; grid-row: 1; padding: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1.25rem, 4.5vw, 2.75rem) 0.5rem; color: var(--hoy-ink); }
+.study-desk > .desk-main { display: block; grid-column: 1; grid-row: 1; padding: clamp(1.5rem, 4.5vw, 2.75rem) clamp(1.25rem, 4.5vw, 2.75rem) 0.5rem; color: var(--hoy-ink); }
 .study-desk > .desk-progress-card { grid-column: 1; grid-row: 2; }
 .study-desk > .juego-stack { grid-column: 1 / -1; grid-row: 3; margin-block-start: clamp(1.25rem, 3vw, 2rem); }
 
