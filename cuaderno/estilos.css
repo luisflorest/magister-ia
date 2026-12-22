@@ -6189,4 +6189,4 @@ dialog::backdrop {
   .week-card-link:active { transform: scale(0.99); }
 }
 @keyframes tema-banda { from { opacity: 0; transform: scale(0.985); } }
-.study-desk .desk-progress-card .desk-stats span { color: var(--hoy-muted); }
+.study-desk .desk-progress-card .desk-stats span:not([data-stat-weeks]):not([data-stat-steps]):not([data-stat-gaps]) { color: var(--hoy-muted); }
