@@ -116,6 +116,7 @@
         if (correct) score += 1;
         const explanation = field.querySelector(".unidad-explicacion");
         explanation.querySelector("[data-unidad-veredicto]").textContent = correct ? "Correcta." : "Incorrecta.";
+        explanation.dataset.veredicto = correct ? "ok" : "no";
         explanation.hidden = false;
         field.setAttribute("aria-describedby", explanation.id);
         field.disabled = true;
@@ -136,6 +137,7 @@
       for (const field of fields) {
         field.disabled = false;
         field.querySelector(".unidad-explicacion").hidden = true;
+        delete field.querySelector(".unidad-explicacion").dataset.veredicto;
         field.removeAttribute("aria-describedby");
       }
       result.textContent = "";

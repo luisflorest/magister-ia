@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
 /* ==========================================================================
    Cuaderno de Estudio · Magíster IA Autodidacta
    Stripe Press × Brilliant.org Editorial Learning Theme
@@ -5730,3 +5732,118 @@ dialog::backdrop {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   }
 }
+
+
+/* ==========================================================================
+   Tema A + C (dic-2026): pulido editorial (Impeccable) + movimiento suave
+   (criterios de Emil Kowalski). Capa final: solo sobrescribe estilo, no
+   contenido. Toda animación respeta prefers-reduced-motion.
+   ========================================================================== */
+:root {
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ease-out-suave: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Portada: una sola tarjeta protagonista ("hoy te toca") */
+.desk-hero { background: var(--bg-canvas); }
+.desk-main h1 { letter-spacing: -0.02em; }
+.active-week-card {
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px var(--shadow-color);
+  padding: clamp(1.2rem, 3.5vw, 1.6rem);
+}
+.active-week-card h2,
+.active-week-card h3 {
+  color: var(--header-ink);
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  line-height: 1.2;
+}
+#desk-next-step,
+.active-week-card p { color: var(--header-muted); font-size: 1rem; }
+.active-week-card .btn-primary {
+  background: var(--header-accent);
+  border-color: var(--header-accent);
+  color: #0a1718;
+}
+.active-week-card .btn-primary:hover { filter: brightness(1.06); }
+.active-week-card .btn-secondary {
+  background: transparent;
+  color: var(--header-ink);
+  border-color: color-mix(in srgb, var(--header-ink) 35%, transparent);
+}
+.active-week-card .btn-secondary:hover { border-color: var(--header-ink); }
+.desk-progress-card {
+  border-block-start-width: 1px;
+  border-color: var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* Tarjetas de la pila de juego: sin borde lateral, misma familia visual */
+.juego-repaso, .juego-term, .juego-panel, .juego-map, .juego-cal {
+  border-inline-start-width: 1px;
+  border-inline-start-color: var(--border-subtle);
+  border-radius: 16px;
+}
+.juego-stack h3 { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: -0.005em; }
+.juego-bar { block-size: 0.55rem; }
+.juego-bar span { background: var(--accent); }
+
+/* Iconos de línea en lugar de emojis */
+.juego-ico::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.17em;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+.juego-ico-racha { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 2 0-2-1-4 0-6z'/%3E%3C/svg%3E"); }
+.juego-ico-racha::before { color: var(--warm); }
+.juego-ico-hielo { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9'/%3E%3C/svg%3E"); }
+.juego-ico-hielo::before { color: var(--accent-secondary); }
+.juego-ico-meta { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.juego-ico-meta::before { color: var(--accent-secondary); }
+.juego-ico-lab { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E"); }
+.juego-ico-lab::before { color: var(--accent); }
+
+/* Lección: tarjeta de control y explicación con color según resultado */
+.unidad-chequeo { border-radius: 16px; }
+.unidad-opcion { border-radius: 10px; }
+.unidad-chequeo .unidad-explicacion { border-radius: 10px; border-inline-start: 0; }
+.unidad-chequeo .unidad-explicacion[data-veredicto="ok"] { background: var(--badge-complete-bg); color: var(--badge-complete-ink); }
+.unidad-chequeo .unidad-explicacion[data-veredicto="no"] { background: var(--state-active-bg); color: var(--state-active-ink); }
+
+/* Movimiento (C): corto, con salida suave y sin rebote */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary, .btn-secondary, .juego-switch, .unidad-opcion {
+    transition: transform 160ms var(--ease-out-suave), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+  .btn-primary:active, .btn-secondary:active, .juego-switch:active { transform: scale(0.97); }
+  .unidad-opcion:active { transform: scale(0.99); }
+  .juego-bar span { transition: inline-size 700ms var(--ease-out-suave); }
+  .juego-toast {
+    animation: tema-toast-in 320ms var(--ease-out-suave);
+    transition: opacity 400ms ease, transform 400ms var(--ease-out-suave);
+  }
+  .juego-toast.is-out { transform: translateY(-0.5rem); }
+  .active-week-card, .desk-progress-card, .juego-stack > * {
+    animation: tema-subir 480ms var(--ease-out-suave) both;
+  }
+  .desk-progress-card { animation-delay: 60ms; }
+  .juego-stack > :nth-child(1) { animation-delay: 120ms; }
+  .juego-stack > :nth-child(2) { animation-delay: 170ms; }
+  .juego-stack > :nth-child(3) { animation-delay: 220ms; }
+  .juego-stack > :nth-child(n+4) { animation-delay: 270ms; }
+  .unidad-chequeo .unidad-explicacion:not([hidden]) { animation: tema-aparecer 300ms var(--ease-out-suave); }
+}
+@keyframes tema-subir { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tema-toast-in { from { opacity: 0; transform: translateY(10px) scale(0.95); } }
+@keyframes tema-aparecer { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
